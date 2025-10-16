@@ -1,5 +1,5 @@
 # Producer responsibility prototype
-Building on the design work of https://github.com/defra-design/cpr-prototype this repository explores solutions for different types of producers that are registering for, reporting data to, meeting obligations of and paying for the Extended Producer Responsibility service. 
+This repository builds on [defra-design/cpr-prototype](https://github.com/defra-design/cpr-prototype) to explore how different producer types register, report data, meet obligations, and make payments within the Extended Producer Responsibility (EPR) service.
 
 ## User groups include:
 - Small and large producers (Direct producers)
