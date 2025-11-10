@@ -1,0 +1,30 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "testing" %}
+{% set version = "testing" %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: serviceName,
+        navigation: [
+            {
+              href: "/{{version}}",
+              text: "Home"
+            },
+            {
+              href: "#",
+              text: "Manage account"
+            },
+            {
+              href: "#",
+              text: "My profile"
+            },
+            {
+              href: "#",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
