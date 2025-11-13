@@ -16,3 +16,13 @@ router.post('/form-handler', function(request, response) {
 		response.redirect(`/${version}/registration/pay-by-phone`)
 	}
 })
+
+router.post('/reg-update', function(request, response) {
+
+	var howToPay = request.session.data['regUpdate']
+	if (howToPay == "regUpdate"){
+		response.redirect(`/${version}/registration/scheme-reg-details`)
+	} else {
+		response.redirect(`/${version}/registration/scheme-reg-details`)
+	}
+})
