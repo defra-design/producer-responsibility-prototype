@@ -1,0 +1,48 @@
+{% extends "/layouts/v2.html" %}
+
+{% block pageTitle %}
+  How to pay your registration fee – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <form action="/form-handler" method="post" novalidate>
+
+        {{ govukRadios({
+          name: "howToPay",
+          fieldset: {
+            legend: {
+              text: "How do you want to pay your registration fee?",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          items: [
+            {
+              value: "transfer",
+              text: "Pay by bank transfer"
+            },
+            {
+              value: "online",
+              text: "Pay online"
+            },
+            {
+              value: "phone",
+              text: "Pay by phone"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}
