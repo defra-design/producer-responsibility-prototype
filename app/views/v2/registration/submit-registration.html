@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block content %}
+
 <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
 <h1 class="govuk-heading-l">
   Members' organisation details
@@ -12,34 +13,19 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <form method="POST" action="application-confirmation">
-      <div class="govuk-form-group">
-        <div class="govuk-inset-text">
-          <p class="govuk-body"><strong>Compliance scheme: COMPLIANCE LTD</strong><br />
-          <strong>Regulator: Environment Agency (England)</strong>.</p>
+      {% include version ~ "/includes/company-regulator-text.njk" %}
+      
+      {% include version ~ "/includes/packaging-data-advisory.njk" %}
+
+      <p class="govuk-body">You must be an approved or delegated person to submit your data and complete the application.</p>
+      <h2 class="app-task-list__section">Additional information</h2>
+      <p class="govuk-body">Use the comment box to enter additional information which may assist the regulator. For example, an agreement over a part-payment.</p>
+      <fieldset id="textarea-fieldset" class="govuk-fieldset">
+        <div class="govuk-form-group">
+          <textarea class="govuk-textarea" id="more-detail" name="moreDetail" rows="5" aria-describedby="more-detail-hint" style="margin-bottom: 0px !important;"></textarea>
         </div>
+      </fieldset>
 
-        <div class="govuk-warning-text">
-          <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
-          <strong class="govuk-warning-text__text">
-            <span class="govuk-visually-hidden">Warning</span>
-            Ensure your packaging data for 2025 has been reported before registering. Failure may result in
-            delays to your registration being assessed.
-          </strong>
-        </div>
-
-        <p class="govuk-body">You must be an approved or delegated person to submit your data and complete the
-          application.</p>
-
-        <h2 class="app-task-list__section">Additional information</h2>
-        <p class="govuk-body">Use the comment box to enter additional information which may assist the regulator. For example, an agreement over a part-payment.</p>
-
-        <fieldset id="textarea-fieldset" class="govuk-fieldset">
-          <div class="govuk-form-group">
-            <textarea class="govuk-textarea" id="more-detail" name="moreDetail" rows="5"
-                aria-describedby="more-detail-hint" style="margin-bottom: 0px !important;"></textarea>
-          </div>
-        </fieldset>
-      </div>
       <button class="govuk-button">Submit registration application</button>
     </form>
   </div>
