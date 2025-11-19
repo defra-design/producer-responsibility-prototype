@@ -22,4 +22,5 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Add your routes here
 
  require("./routes/v2.js");
+ require("./routes/testing.js");
 
