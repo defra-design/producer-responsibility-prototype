@@ -1,0 +1,27 @@
+{% extends "/layouts/testing.html" %}
+
+{% block pageTitle %}
+  Report your members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <h1 class="govuk-heading-l">
+      Upload your partner details file
+    </h1>
+    <div id="event-name-hint" class="govuk-hint">
+      File must be a CSV.
+    </div>
+    <form method="POST" action="loading-partner">
+      <div class="govuk-form-group">
+        <input class="govuk-file-upload" id="org-details" name="organisation-details-file" type="file">
+      </div>
+      {{ govukButton({
+      text: "Upload file"
+      })}}
+    </form>
+  </div>
+</div>
+{% endblock %}
