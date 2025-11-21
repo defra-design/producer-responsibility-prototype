@@ -4,6 +4,11 @@
   Check files and submit – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -37,7 +42,6 @@
                 Uploaded by
               </dt>
                   <dt class="govuk-summary-list__key">
-             
               </dt>
             </div>
             <div class="govuk-summary-list__row">
@@ -85,32 +89,30 @@
           </dl>
         </div>
       </div>
+      <h2 class="govuk-heading-m">Do you want to submit your members' organisation details?</h2>
 
-            <h2 class="govuk-heading-m">Do you want to submit your members' organisation details? </h2>
-        
-      <form id="agreementForm">
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+      <form action="/submit-org-files" method="post" novalidate>
         {{ govukRadios({
-        name: "agreement",
-        value: data['agreement'],
-        items: [
-        {
-        value: "pay-bank-transfer",
-        text: "Yes, I'd like to submit "
-
-        },
-        {
-        value: "pay-online",
-        text: "No, I don't want to do this right now"
-        }
-        ]
+          name: "submitOrgFiles",
+          items: [
+            {
+              value: "yes",
+              text: "Yes, I'd like to submit"
+            },
+            {
+              value: "no",
+              text: "No, I don't want to do this right now"
+            }
+          ]
         }) }}
+          
         {{ govukButton({
           text: "Continue",
-          preventDoubleClick: true,
-          href: 'declaration.html',
           classes: ''
-          }) }}
+        }) }}
       </form>
-</div>
+  </div>
 </div>
 {% endblock %}
