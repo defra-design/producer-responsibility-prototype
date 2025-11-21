@@ -17,12 +17,13 @@ router.post('/pay-form', function(request, response) {
 	}
 })
 
-router.post('/reg-update', function(request, response) {
+router.post('/submit-org-files', function(request, response) {
 
-	var howToPay = request.session.data['regUpdate']
-	if (howToPay == "regUpdate"){
-		response.redirect(`/${version}/registration/scheme-reg-details`)
+	var submitOrgFiles = request.session.data['submitOrgFiles']
+	if (submitOrgFiles == "yes"){
+		response.redirect(`/${version}/registration/declaration`)
 	} else {
-		response.redirect(`/${version}/registration/scheme-reg-details`)
+		response.redirect(`/${version}/registration/`)
 	}
 })
+
