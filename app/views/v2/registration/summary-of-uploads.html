@@ -1,7 +1,7 @@
 {% extends "/layouts/v2.html" %}
 
 {% block pageTitle %}
-  Check files and submit – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data.submitOrgFilesError %}Error: {% endif %}Check files and submit – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,107 +12,122 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-<span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
-<h1 class="govuk-heading-l">
-  Check files and continue
-</h1>
 
-<p>You have uploaded new organisation details. You can now submit them.</p>
+    {% if data.submitOrgFilesError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you want to submit your members' organisation details",
+            href: "#submitOrgFiles"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <h1 class="govuk-heading-l">
+      Check files and continue
+    </h1>
+
+    <p>You have uploaded new organisation details. You can now submit them.</p>
 
     <div class="govuk-summary-card">
-        <div class="govuk-summary-card__title-wrapper">
-          <h2 class="govuk-summary-card__title">Files uploaded</h2>
-          <ul class="govuk-summary-card__actions">
-            <li class="govuk-summary-card__action"> <a class="govuk-link" href="#">
-                Change<span class="govuk-visually-hidden"> file </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div class="govuk-summary-card__content">
-          <dl class="govuk-summary-list">
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                File name 
-              </dt> 
-              <dt class="govuk-summary-list__key">
-                Date uploaded
-              </dt>
-              <dt class="govuk-summary-list__key">
-                Uploaded by
-              </dt>
-                  <dt class="govuk-summary-list__key">
-              </dt>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dd class="govuk-summary-list__value">
-               orgdetails1.csv
-              </dd>
-              <dd class="govuk-summary-list__value">
-                10 October 2023, 2:00pm
-              </dd>
-              <dd class="govuk-summary-list__value">
-                John Smith
-               </dd>
-                <dd class="govuk-summary-list__value">
-                <a class="govuk-link" href="#">Download</a>
-               </dd>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dd class="govuk-summary-list__value">
-                branddetails1.csv
-              </dd>
-              <dd class="govuk-summary-list__value">
-                10 October 2023, 2:00pm
-              </dd>
-              <dd class="govuk-summary-list__value">
-                John Smith 
-              </dd>
-               <dd class="govuk-summary-list__value">
-                <a class="govuk-link" href="#">Download</a>
-               </dd>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dd class="govuk-summary-list__value">
-                partnerdetails1.csv
-              </dd>
-              <dd class="govuk-summary-list__value">
-               10 October 2023, 2:00pm
-              </dd>
-              <dd class="govuk-summary-list__value">
-                John Smith 
-              </dd>
-               <dd class="govuk-summary-list__value">
-                    <a class="govuk-link" href="#">Download</a>
-               </dd>
-            </div>
-          </dl>
-        </div>
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Files uploaded</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action"> <a class="govuk-link" href="#">
+              Change<span class="govuk-visually-hidden"> file </span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <h2 class="govuk-heading-m">Do you want to submit your members' organisation details?</h2>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              File name 
+            </dt> 
+            <dt class="govuk-summary-list__key">
+              Date uploaded
+            </dt>
+            <dt class="govuk-summary-list__key">
+              Uploaded by
+            </dt>
+                <dt class="govuk-summary-list__key">
+            </dt>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dd class="govuk-summary-list__value">
+             orgdetails1.csv
+            </dd>
+            <dd class="govuk-summary-list__value">
+              10 October 2023, 2:00pm
+            </dd>
+            <dd class="govuk-summary-list__value">
+              John Smith
+             </dd>
+              <dd class="govuk-summary-list__value">
+              <a class="govuk-link" href="#">Download</a>
+             </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dd class="govuk-summary-list__value">
+              branddetails1.csv
+            </dd>
+            <dd class="govuk-summary-list__value">
+              10 October 2023, 2:00pm
+            </dd>
+            <dd class="govuk-summary-list__value">
+              John Smith 
+            </dd>
+             <dd class="govuk-summary-list__value">
+              <a class="govuk-link" href="#">Download</a>
+             </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dd class="govuk-summary-list__value">
+              partnerdetails1.csv
+            </dd>
+            <dd class="govuk-summary-list__value">
+             10 October 2023, 2:00pm
+            </dd>
+            <dd class="govuk-summary-list__value">
+              John Smith 
+            </dd>
+             <dd class="govuk-summary-list__value">
+                  <a class="govuk-link" href="#">Download</a>
+             </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
 
-      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+    <h2 class="govuk-heading-m">Do you want to submit your members' organisation details?</h2>
 
-      <form action="/v2/submit-org-files" method="post" novalidate>
-        {{ govukRadios({
-          name: "submitOrgFiles",
-          items: [
-            {
-              value: "yes",
-              text: "Yes, I'd like to submit"
-            },
-            {
-              value: "no",
-              text: "No, I don't want to do this right now"
-            }
-          ]
-        }) }}
-          
-        {{ govukButton({
-          text: "Continue",
-          classes: ''
-        }) }}
-      </form>
+    {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+    <form action="/v2/submit-org-files" method="post" novalidate>
+      {{ govukRadios({
+        name: "submitOrgFiles",
+        errorMessage: { text: "Select yes if you want to submit your members' organisation details" } if data.submitOrgFilesError,
+        items: [
+          {
+            value: "yes",
+            text: "Yes, I'd like to submit"
+          },
+          {
+            value: "no",
+            text: "No, I don't want to do this right now"
+          }
+        ]
+      }) }}
+        
+      {{ govukButton({
+        text: "Continue",
+        classes: ''
+      }) }}
+    </form>
   </div>
 </div>
 {% endblock %}
