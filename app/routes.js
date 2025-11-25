@@ -21,6 +21,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
- require("./routes/v2.js");
- require("./routes/testing.js");
+// Mount version-specific routers with path prefixes
+router.use('/v2', require("./routes/v2.js"));
+router.use('/testing', require("./routes/testing.js"));
 

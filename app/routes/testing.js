@@ -1,3 +1,4 @@
+
 const version = 'testing'
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
@@ -51,7 +52,8 @@ router.post('/submit-org-files', function(request, response) {
 
     if (submitOrgFiles === "no") {
         request.session.data['submitOrgFiles'] = ''
-        return response.redirect(`/${version}/`)
+        return response.redirect(`/${version}/registration/`)
     }
 })
 
+module.exports = router
