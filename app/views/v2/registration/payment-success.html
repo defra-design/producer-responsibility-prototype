@@ -1,14 +1,50 @@
-{% extends "/layouts/v2.html" %}
+{% extends "/layouts/testing.html" %}
 
 {% block pageTitle %}
   Payment successful – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block beforeContent %}
+    {% set showBackLink = false %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
 {% block content %}
-<span class="govuk-caption-l">[Size] producer 2026 registration</span>
-<h1 class="govuk-heading-l">
-  Payment successful
-</h1>
-<p class="govuk-body"><a href="task-list-4" class="govuk-link">Submit your registration application</a></p>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Payment successful
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Your [size] producer [YYYY] registration fee has been paid
+        </h3>
+      </div>
+    </div>
+    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <h1 class="govuk-heading-l">
+      COMPLIANCE LTD
+    </h1>   
+
+
+    <form class="form" action="task-list-4" method="post">
+      <p class="govuk-body">We have sent an email confirmation to <a href="email@address.com"> email@address.com</a></p>
+      <p class="govuk-body">Your application reference: 222019EFGF</p>
+      <br>
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">
+        Submit your registration details as the last step before your application is reviewed.
+      </p>
+      <button class="govuk-button" data-module="govuk-button" id="submitButton" onclick="handleSubmit(event)">
+        Submit registration application
+      </button>
+    </form>
+  </div>
+</div>
 
 {% endblock %}
