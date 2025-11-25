@@ -6,7 +6,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Add your routes here
 
 // Handle payment method selection from how-to-pay page
-router.post('/pay-form', function(request, response) {
+router.post('/${version}/pay-form', function(request, response) {
     var howToPay = request.session.data['howToPay']
     
     if (howToPay === "transfer") {
@@ -20,7 +20,7 @@ router.post('/pay-form', function(request, response) {
 })
 
 // Handle submit organisation files decision from summary-of-uploads page
-router.post('/submit-org-files', function(request, response) {
+router.post('/${version}/submit-org-files', function(request, response) {
     var submitOrgFiles = request.session.data['submitOrgFiles']
     
     if (submitOrgFiles === "yes") {

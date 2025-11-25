@@ -8,13 +8,25 @@ const router = govukPrototypeKit.requests.setupRouter()
 router.post('/pay-form', function(request, response) {
     var howToPay = request.session.data['howToPay']
     
+    // Validation: check if a radio option was selected
+    if (!howToPay) {
+        request.session.data['howToPayError'] = true
+        return response.redirect(`/${version}/registration/how-to-pay`)
+    }
+    
+    // Clear any previous error
+    request.session.data['howToPayError'] = false
+    
     if (howToPay === "transfer") {
+        request.session.data['howToPay'] = ''
         return response.redirect(`/${version}/registration/pay-bank-transfer`)
     }
     if (howToPay === "online") {
+        request.session.data['howToPay'] = ''
         return response.redirect(`/${version}/registration/pay-online`)
     }
     // Default to pay by phone
+    request.session.data['howToPay'] = ''
     return response.redirect(`/${version}/registration/pay-by-phone`)
 })
 
@@ -22,10 +34,24 @@ router.post('/pay-form', function(request, response) {
 router.post('/submit-org-files', function(request, response) {
     var submitOrgFiles = request.session.data['submitOrgFiles']
     
+    // Validation: check if a radio option was selected
+    if (!submitOrgFiles) {
+        // Store error in session and redirect back
+        request.session.data['submitOrgFilesError'] = true
+        return response.redirect(`/${version}/registration/summary-of-uploads`)
+    }
+    
+    // Clear any previous error
+    request.session.data['submitOrgFilesError'] = false
+    
     if (submitOrgFiles === "yes") {
+        request.session.data['submitOrgFiles'] = ''
         return response.redirect(`/${version}/registration/declaration`)
     }
-    // User chose not to submit now, return to registration home
-    return response.redirect(`/${version}/registration/`)
+
+    if (submitOrgFiles === "no") {
+        request.session.data['submitOrgFiles'] = ''
+        return response.redirect(`/${version}/`)
+    }
 })
 
