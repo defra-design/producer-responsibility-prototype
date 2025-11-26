@@ -1,0 +1,46 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Declaration – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Declaration</h1>
+
+    <p class="govuk-body">By confirming your details, you agree that the information you've given is complete and correct.</p>
+
+    <p class="govuk-body">You also agree that you would like the regulator to approve an account for your organisation.</p>
+
+    {{ govukWarningText({
+      text: "You can be fined or prosecuted if you give the wrong information.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <form method="POST" action="/3r/enrolment/account-created">
+      {{ govukButton({
+        text: "Confirm details and create account"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

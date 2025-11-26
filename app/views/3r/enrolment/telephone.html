@@ -1,0 +1,59 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your telephone number? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/check-details">
+
+      <h1 class="govuk-heading-l">What is your telephone number?</h1>
+
+      <p class="govuk-body">We ask for this in case we need to call you directly with any queries about your organisation's account.</p>
+
+      {{ govukInput({
+        label: {
+          text: "Telephone number"
+        },
+        hint: {
+          text: "For international numbers include the country code"
+        },
+        id: "telephone",
+        name: "telephone",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukInsetText({
+        html: 'We may also contact you by email. We\'ll do this using the address you registered with for your GOV.UK account: <strong>adele@blondmail.com</strong>'
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

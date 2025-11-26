@@ -19,65 +19,102 @@
     <h1 class="govuk-heading-xl">
       {{ serviceName }} prototype
     </h1>
-    <h2 class="govuk-heading-l">Release 17</h2>
   </div>
 </div>
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h3 class="govuk-heading-m">
-      {{ govukTag({
-        text: "DEV",
-        classes: "govuk-tag--green"
-      }) }}
-      Development
-    </h3>
-    <p class="govuk-body">Stable version for delivery</p>
-    <p class="govuk-hint">Last updated: November 2025</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>
-        <a class="govuk-link" href="v2">CSO small producer registration — e2e</a>
-      </li>
-    </ul>
 
-    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+{% set r17Html %}
+<h2 class="govuk-heading-l">Release 17</h2>
 
-    <h3 class="govuk-heading-m">
-      {{ govukTag({
-        text: "R&D",
-        classes: "govuk-tag--blue"
-      }) }}
-      Research and design
-    </h3>
-    <p class="govuk-body">Experimental design and usability testing</p>
-    <p class="govuk-hint">Last updated: November 2025</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>
-        <a class="govuk-link" href="testing">CSO small producer registration — WiP</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="testing/registration/reg-fee_v1">Reg fee v1</a> | <a class="govuk-link" href="testing/registration/reg-fee_v2">Reg fee v2</a>
-      </li>
-    </ul>
+<h3 class="govuk-heading-m">
+  {{ govukTag({
+    text: "DEV",
+    classes: "govuk-tag--green"
+  }) }}
+  Development
+</h3>
+<p class="govuk-body">Stable version for delivery</p>
+<p class="govuk-hint">Last updated: November 2025</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    <a class="govuk-link" href="v2">CSO small producer registration — e2e</a>
+  </li>
+</ul>
 
-    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-    <h3 class="govuk-heading-m">
-      {{ govukTag({
-        text: "Atos",
-        classes: "govuk-tag--grey"
-      }) }}
-      Baseline prototype
-    </h3>
-    <p class="govuk-hint">Last updated: October 2025</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>
-        <a class="govuk-link" href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" rel="noreferrer noopener" target="_blank">CSO small producer registration — Baseline (Option 1) (opens in new tab)</a>
-        <br>
-        <span class="govuk-hint">Password: steel-glass-paper</span>
-      </li>
-    </ul>
+<h3 class="govuk-heading-m">
+  {{ govukTag({
+    text: "R&D",
+    classes: "govuk-tag--blue"
+  }) }}
+  Research and design
+</h3>
+<p class="govuk-body">Experimental design and usability testing</p>
+<p class="govuk-hint">Last updated: November 2025</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    <a class="govuk-link" href="testing">CSO small producer registration — WiP</a>
+  </li>
+  <li>
+    <a class="govuk-link" href="testing/registration/reg-fee_v1">Reg fee v1</a> | <a class="govuk-link" href="testing/registration/reg-fee_v2">Reg fee v2</a>
+  </li>
+</ul>
 
-  </div>
-</div>
+<hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+<h3 class="govuk-heading-m">
+  {{ govukTag({
+    text: "Atos",
+    classes: "govuk-tag--grey"
+  }) }}
+  Baseline prototype
+</h3>
+<p class="govuk-hint">Last updated: October 2025</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    <a class="govuk-link" href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" rel="noreferrer noopener" target="_blank">CSO small producer registration — Baseline (Option 1) (opens in new tab)</a>
+    <br>
+    <span class="govuk-hint">Password: steel-glass-paper</span>
+  </li>
+</ul>
+{% endset %}
+
+{% set threeRsHtml %}
+<h2 class="govuk-heading-l">Redesign, replatform, rearchitecture</h2>
+
+<h3 class="govuk-heading-m">
+  {{ govukTag({
+    text: "R&D",
+    classes: "govuk-tag--blue"
+  }) }}
+  Research and design
+</h3>
+<p class="govuk-body">Experimental design and usability testing</p>
+<p class="govuk-hint">Last updated: November 2025</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    <a class="govuk-link" href="3r/">Sign in</a>
+  </li>
+</ul>
+{% endset %}
+
+{{ govukTabs({
+  items: [
+    {
+      label: "R17",
+      id: "r17",
+      panel: {
+        html: r17Html
+      }
+    },
+    {
+      label: "3Rs",
+      id: "three-rs",
+      panel: {
+        html: threeRsHtml
+      }
+    }
+  ]
+}) }}
 
 {% endblock %}

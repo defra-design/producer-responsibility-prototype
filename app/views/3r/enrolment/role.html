@@ -1,0 +1,73 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your role in the organisation? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/your-name">
+
+      {{ govukRadios({
+        name: "role",
+        fieldset: {
+          legend: {
+            text: "What is your role in the organisation, as shown on Companies House?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "director",
+            text: "Director"
+          },
+          {
+            value: "company-secretary",
+            text: "Company secretary"
+          },
+          {
+            value: "partner",
+            text: "Partner"
+          },
+          {
+            value: "member",
+            text: "Member"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "none",
+            text: "None of the above"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
