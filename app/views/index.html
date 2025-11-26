@@ -2,6 +2,7 @@
 
 {% set pageName="Home" %}
 {%- from "govuk/components/tag/macro.njk" import govukTag -%}
+
 {% block beforeContent %}
     {{ govukPhaseBanner({
       tag: {
@@ -14,52 +15,68 @@
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+  <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-xl">
-      {{ serviceName }}
+      {{ serviceName }} prototype
     </h1>
     <h2 class="govuk-heading-l">Release 17</h2>
-
-    <ul class="govuk-task-list">
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          {{govukTag({
-            text: "DEV",
-            classes: "govuk-tag--green"
-          })}}
-          <a class="govuk-link govuk-task-list__link" href="v2" aria-describedby="before-you-start-1-status">
-          CSO small producer registration &mdash; e2e (Stable)</a>
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-1-status">
-          11/2025
-        </div>
-      </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          {{govukTag({
-            text: "R&D",
-            classes: "govuk-tag--blue"
-          })}}
-          <a class="govuk-link govuk-task-list__link" href="testing" aria-describedby="before-you-start-1-status">
-          CSO small producer registration &mdash; e2e (WIP)</a>
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-1-status">
-          11/2025
-        </div>
-      </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          {{govukTag({
-            text: "Atos",
-            classes: "govuk-tag--grey"
-          })}}
-          <a href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" target="_blank">CSO small producer registration &mdash; Baseline (Option 1)</a><br>PW:steel-glass-paper
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-2-status">
-            10/2025
-        </div>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "DEV",
+        classes: "govuk-tag--green"
+      }) }}
+      Development
+    </h3>
+    <p class="govuk-body">Stable version for delivery</p>
+    <p class="govuk-hint">Last updated: November 2025</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="v2">CSO small producer registration — e2e</a>
       </li>
     </ul>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "R&D",
+        classes: "govuk-tag--blue"
+      }) }}
+      Research and design
+    </h3>
+    <p class="govuk-body">Experimental design and usability testing</p>
+    <p class="govuk-hint">Last updated: November 2025</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="testing">CSO small producer registration — WiP</a>
+      </li>
+      <li>
+        <a class="govuk-link" href="testing/registration/reg-fee_v1">Reg fee v1</a> | <a class="govuk-link" href="testing/registration/reg-fee_v2">Reg fee v2</a>
+      </li>
+    </ul>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "Atos",
+        classes: "govuk-tag--grey"
+      }) }}
+      Baseline prototype
+    </h3>
+    <p class="govuk-hint">Last updated: October 2025</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" rel="noreferrer noopener" target="_blank">CSO small producer registration — Baseline (Option 1) (opens in new tab)</a>
+        <br>
+        <span class="govuk-hint">Password: steel-glass-paper</span>
+      </li>
+    </ul>
+
   </div>
 </div>
 
