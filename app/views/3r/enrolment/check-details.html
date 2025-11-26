@@ -1,0 +1,199 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your details – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Map role values to display text #}
+{% set roleDisplayText = {
+  "director": "Director",
+  "company-secretary": "Company secretary",
+  "partner": "Partner",
+  "member": "Member",
+  "none": "None of the above"
+} %}
+
+{# Map UK location values to display text #}
+{% set locationDisplayText = {
+  "england": "England",
+  "scotland": "Scotland",
+  "wales": "Wales",
+  "northern-ireland": "Northern Ireland"
+} %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Check your details</h1>
+
+    <h2 class="govuk-heading-m">Your organisation</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "A registered charity?"
+          },
+          value: {
+            text: "Yes" if data['registered-charity'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/registered-charity",
+                text: "Change",
+                visuallyHiddenText: "whether you are a registered charity"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Registered with Companies House?"
+          },
+          value: {
+            text: "Yes" if data['companies-house'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/companies-house",
+                text: "Change",
+                visuallyHiddenText: "whether you are registered with Companies House"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Companies House number"
+          },
+          value: {
+            text: data['companies-house-number'] if data['companies-house-number'] else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/companies-house-number",
+                text: "Change",
+                visuallyHiddenText: "Companies House number"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Organisation details"
+          },
+          value: {
+            html: "ACORN LIMITED<br>Crowthorne House<br>Wokingham<br>RG40 3GZ"
+          }
+        },
+        {
+          key: {
+            text: "UK nation"
+          },
+          value: {
+            text: locationDisplayText[data['uk-location']] if data['uk-location'] else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/uk-location",
+                text: "Change",
+                visuallyHiddenText: "UK nation"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <p class="govuk-body">
+      If the address is wrong, you'll need to <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" rel="noreferrer noopener" target="_blank">change it on Companies House (opens in a new tab)</a>.
+    </p>
+
+    <h2 class="govuk-heading-m">You</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Role"
+          },
+          value: {
+            text: roleDisplayText[data['role']] if data['role'] else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/role",
+                text: "Change",
+                visuallyHiddenText: "role"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Name"
+          },
+          value: {
+            text: (data['first-name'] ~ " " ~ data['last-name']) if (data['first-name'] and data['last-name']) else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/your-name",
+                text: "Change",
+                visuallyHiddenText: "name"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Telephone"
+          },
+          value: {
+            text: data['telephone'] if data['telephone'] else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/enrolment/telephone",
+                text: "Change",
+                visuallyHiddenText: "telephone number"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <form method="POST" action="/3r/enrolment/declaration">
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

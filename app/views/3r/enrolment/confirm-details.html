@@ -1,0 +1,64 @@
+{% extends "layouts/3r.html" %}
+
+{% set serviceName = "Report packaging data" %}
+
+{% block pageTitle %}
+  Confirm your organisation's details from Companies House – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Confirm your organisation's details from Companies House</h1>
+
+    <div class="govuk-inset-text">
+      <p class="govuk-body"><strong>ACORN LIMITED</strong></p>
+      
+      <p class="govuk-body">
+        Companies House number:<br>
+        04398269
+      </p>
+      
+      <p class="govuk-body">
+        Address:<br>
+        Crowthorne House<br>
+        Wokingham<br>
+        RG40 3GZ
+      </p>
+    </div>
+
+    {{ govukDetails({
+      summaryText: "These details are wrong",
+      html: '<p class="govuk-body">If these details are wrong, you should:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>check the Companies House number and make sure it\'s correct - if you entered it incorrectly, you can <a class="govuk-link" href="/3r/enrolment/companies-house-number">change your number</a></li>
+          <li>check Companies House to see if your organisation\'s details are correct - if they aren\'t, you can <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" rel="noreferrer noopener" target="_blank">change them on Companies House (opens in a new tab)</a></li>
+        </ul>'
+    }) }}
+
+    <form method="POST" action="/3r/enrolment/uk-location">
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
