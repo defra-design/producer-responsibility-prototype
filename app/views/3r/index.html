@@ -37,15 +37,17 @@
         spellcheck: false
       }) }}
 
-      {{ govukInput({
-        label: {
-          text: "Password"
-        },
-        id: "password",
-        name: "password",
-        type: "password",
-        autocomplete: "current-password"
-      }) }}
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="password">
+          Password
+        </label>
+        <div class="govuk-input__wrapper">
+          <input class="govuk-input" id="password" name="password" type="password" autocomplete="current-password">
+          <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="toggle-password" aria-label="Show password" style="margin-bottom: 0; margin-left: 10px;">
+            Show
+          </button>
+        </div>
+      </div>
 
       {{ govukButton({
         text: "Sign in"
