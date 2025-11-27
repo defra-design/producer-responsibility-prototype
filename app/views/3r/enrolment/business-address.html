@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your business address? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">What is your business address?</h1>
+
+    <p class="govuk-body">This could be your registered address or the address of your head office in the UK.</p>
+
+    <form method="POST" action="/3r/enrolment/select-address">
+
+      {{ govukInput({
+        label: {
+          text: "Postcode"
+        },
+        id: "postcode",
+        name: "postcode",
+        classes: "govuk-input--width-10",
+        autocomplete: "postal-code"
+      }) }}
+
+      {{ govukButton({
+        text: "Find address"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

@@ -11,16 +11,18 @@
 
 {% block content %}
 
+{% set orgName = data['trading-name'] if data['trading-name'] else "ACORN LIMITED" %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     {{ govukNotificationBanner({
       type: "success",
-      html: '<h3 class="govuk-notification-banner__heading">You\'ve created an account for ACORN LIMITED</h3>'
+      html: '<h3 class="govuk-notification-banner__heading">You\'ve created an account for ' + orgName + '</h3>'
     }) }}
 
     <span class="govuk-caption-l">Report packaging data</span>
-    <h1 class="govuk-heading-l">ACORN LIMITED</h1>
+    <h1 class="govuk-heading-l">{{ orgName }}</h1>
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
