@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You must get a director, company secretary, partner or member to create an account – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">You must get a director, company secretary, partner or member to create an account</h1>
+
+    <p class="govuk-body">Once they have created an account, they can add people. They can also give other people in the account permission to do things on their behalf.</p>
+
+    <h2 class="govuk-heading-m">Help someone else to create an account</h2>
+
+    <p class="govuk-body">You can share this link with your director, company secretary, partner or member, so they can create an account:</p>
+
+    {{ govukInput({
+      id: "share-link",
+      name: "share-link",
+      value: "http://www.gov.uk/guidance/create-an-account-to-report-packaging-data",
+      attributes: {
+        readonly: "readonly"
+      }
+    }) }}
+
+    <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="copy-link-button">
+      Copy link
+    </button>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var copyButton = document.getElementById('copy-link-button');
+    var linkInput = document.getElementById('share-link');
+    
+    if (copyButton && linkInput) {
+      copyButton.addEventListener('click', function() {
+        linkInput.select();
+        linkInput.setSelectionRange(0, 99999);
+        navigator.clipboard.writeText(linkInput.value);
+        copyButton.textContent = 'Link copied';
+        setTimeout(function() {
+          copyButton.textContent = 'Copy link';
+        }, 2000);
+      });
+    }
+  });
+</script>
+
+{% endblock %}
+

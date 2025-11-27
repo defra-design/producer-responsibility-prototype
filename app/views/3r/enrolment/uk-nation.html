@@ -1,0 +1,85 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your UK nation – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Your UK nation</h1>
+
+    <p class="govuk-body">We need to know which UK nation you're based in.</p>
+
+    <p class="govuk-body">For UK organisations this should be:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where your organisation is registered</li>
+      <li>your principal place of business (if you're not registered)</li>
+    </ul>
+
+    <p class="govuk-body">For non-UK organisations this should be one of the following:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where your head office is</li>
+      <li>your principal place of business</li>
+      <li>where your UK branch or UK postal address is</li>
+    </ul>
+
+    <form method="POST" action="/3r/enrolment/role-text">
+
+      {{ govukRadios({
+        name: "uk-nation",
+        idPrefix: "uk-nation",
+        fieldset: {
+          legend: {
+            text: "Where in the UK is your business based?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "england",
+            text: "England"
+          },
+          {
+            value: "scotland",
+            text: "Scotland"
+          },
+          {
+            value: "wales",
+            text: "Wales"
+          },
+          {
+            value: "northern-ireland",
+            text: "Northern Ireland"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

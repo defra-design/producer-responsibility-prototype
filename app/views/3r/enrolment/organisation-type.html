@@ -1,0 +1,74 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your organisation registered as? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/trading-name">
+
+      {{ govukRadios({
+        name: "organisation-type",
+        idPrefix: "organisation-type",
+        fieldset: {
+          legend: {
+            text: "What is your organisation registered as?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "non-uk-organisation",
+            text: "Non-UK organisation"
+          },
+          {
+            value: "partnership",
+            text: "Partnership"
+          },
+          {
+            value: "sole-trader",
+            text: "Sole trader"
+          },
+          {
+            value: "unincorporated-body",
+            text: "Unincorporated body"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "other",
+            text: "Other"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+
