@@ -52,7 +52,7 @@ router.post('/submit-org-files', function(request, response) {
 
     if (submitOrgFiles === "no") {
         request.session.data['submitOrgFiles'] = ''
-        return response.redirect(`/${version}/registration/`)
+        return response.redirect(`/${version}/registration/task-list`)
     }
 })
 
