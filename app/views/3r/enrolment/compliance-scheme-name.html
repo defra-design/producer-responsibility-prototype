@@ -4,12 +4,9 @@
   What is the name of the compliance scheme you're using? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: serviceName,
-    serviceUrl: "/3r"
-  }) }}
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
