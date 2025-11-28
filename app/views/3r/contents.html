@@ -1,0 +1,281 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  3Rs Prototype - Table of Contents
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'Table of contents for the 3Rs enrolment journey'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back to all prototypes",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">3Rs Prototype</h1>
+    <p class="govuk-body-l">Redesign, replatform, rearchitecture - Sign in and enrolment journey</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Entry points</h2>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r">Sign in</a>' },
+          { text: "Sign in page - start of journey" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/dashboard">Dashboard</a>' },
+          { text: "Account home (after enrolment)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/dashboard-cso">Dashboard (CSO)</a>' },
+          { text: "Account home for compliance scheme operators" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Enrolment journey</h2>
+
+    <h3 class="govuk-heading-m">Initial questions</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/registered-charity">Registered charity?</a>' },
+          { text: "Is your organisation a registered charity?" },
+          { html: 'Yes → <a class="govuk-link" href="/3r/enrolment/charity-not-required">Blocker</a><br>No → Companies House' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/charity-not-required">Charity not required</a>' },
+          { text: "Blocker page - charities don't need to register" },
+          { text: "End of journey" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/companies-house">Companies House?</a>' },
+          { text: "Is your organisation registered with Companies House?" },
+          { html: 'Yes → CH number<br>No → Organisation type' }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Companies House flow (Yes)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/companies-house-number">CH number</a>' },
+          { text: "Enter Companies House number" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/confirm-details">Confirm details</a>' },
+          { text: "Confirm organisation details from Companies House" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/uk-location">UK location</a>' },
+          { text: "Where in the UK is your organisation based?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/role">Role</a>' },
+          { text: "What is your role? (radio buttons)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/cannot-create-account">Cannot create account</a>' },
+          { text: "Blocker - must be director/secretary/partner/member" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Non-Companies House flow (No)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/organisation-type">Organisation type</a>' },
+          { text: "What is your organisation registered as?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/trading-name">Trading name</a>' },
+          { text: "What is your trading name?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/business-address">Business address</a>' },
+          { text: "Postcode lookup for business address" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/select-address">Select address</a>' },
+          { text: "Select address from lookup results" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/manual-address">Manual address</a>' },
+          { text: "Enter address manually" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/uk-nation">UK nation</a>' },
+          { text: "Where in the UK is your business based? (detailed)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/role-text">Role (text)</a>' },
+          { text: "What is your role? (free text input)" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Common pages (both flows)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/your-name">Your name</a>' },
+          { text: "What is your name?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/telephone">Telephone</a>' },
+          { text: "What is your telephone number?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/check-details">Check details</a>' },
+          { text: "Check your details before submitting" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/declaration">Declaration</a>' },
+          { text: "Declaration page" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/account-created">Account created</a>' },
+          { text: "Success - account has been created" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Compliance scheme</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/compliance-scheme">Using compliance scheme?</a>' },
+          { text: "Are you using a compliance scheme?" },
+          { html: 'Yes → Select scheme<br>No → Dashboard' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/compliance-scheme-name">Scheme name</a>' },
+          { text: "Select your compliance scheme" },
+          { text: "" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/confirm-compliance-scheme">Confirm scheme</a>' },
+          { text: "Confirm your compliance scheme choice" },
+          { text: "" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Journey flow diagram</h2>
+
+    <pre class="govuk-body" style="background: #f3f2f1; padding: 20px; overflow-x: auto; font-size: 14px;">
+Sign in
+    │
+    ▼
+Registered charity? ──Yes──► Charity not required (END)
+    │
+    No
+    │
+    ▼
+Companies House? ──────────────────────────────┐
+    │                                          │
+    Yes                                        No
+    │                                          │
+    ▼                                          ▼
+CH number                              Organisation type
+    │                                          │
+    ▼                                          ▼
+Confirm details                          Trading name
+    │                                          │
+    ▼                                          ▼
+UK location                            Business address
+    │                                          │
+    ▼                                          ▼
+Role (radio) ──None──► Cannot create    UK nation
+    │                  account (END)           │
+    │                                          ▼
+    │                                   Role (text)
+    │                                          │
+    └──────────────────┬───────────────────────┘
+                       │
+                       ▼
+                   Your name
+                       │
+                       ▼
+                   Telephone
+                       │
+                       ▼
+                  Check details
+                       │
+                       ▼
+                   Declaration
+                       │
+                       ▼
+                 Account created
+                       │
+                       ▼
+              Compliance scheme? ──No──► Dashboard
+                       │
+                      Yes
+                       │
+                       ▼
+                  Scheme name
+                       │
+                       ▼
+                Confirm scheme
+                       │
+                       ▼
+                   Dashboard
+    </pre>
+
+  </div>
+</div>
+
+{% endblock %}
+
