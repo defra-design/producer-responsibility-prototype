@@ -4,6 +4,182 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// ========================================
+// Check Registration Flow Routes
+// ========================================
+
+// UK Established question
+router.post('/check-registration/uk-established-answer', function(request, response) {
+    var ukEstablished = request.session.data['uk-established']
+    
+    if (ukEstablished === "no") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-not-uk`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/charity-status`)
+})
+
+// Charity Status question
+router.post('/check-registration/charity-status-answer', function(request, response) {
+    var charityStatus = request.session.data['charity-status']
+    
+    if (charityStatus === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-charity`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/insolvency`)
+})
+
+// Insolvency question
+router.post('/check-registration/insolvency-answer', function(request, response) {
+    var insolvency = request.session.data['insolvency']
+    
+    if (insolvency === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-insolvent`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/annual-turnover`)
+})
+
+// Annual Turnover question
+router.post('/check-registration/annual-turnover-answer', function(request, response) {
+    var annualTurnover = request.session.data['annual-turnover']
+    
+    // Store turnover category for later threshold calculation
+    request.session.data['turnover-category'] = annualTurnover
+    
+    if (annualTurnover === "under-1m") {
+        // Below turnover threshold - but could still be obligated via group
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/packaging-tonnage`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/packaging-tonnage`)
+})
+
+// Packaging Tonnage question
+router.post('/check-registration/packaging-tonnage-answer', function(request, response) {
+    var packagingTonnage = request.session.data['packaging-tonnage']
+    var annualTurnover = request.session.data['annual-turnover']
+    
+    // Check if below both thresholds (before checking group membership)
+    if (annualTurnover === "under-1m" && packagingTonnage === "under-25t") {
+        // Below both thresholds - check if part of a group
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/corporate-group`)
+    }
+    
+    // Check if below either threshold individually
+    if (annualTurnover === "under-1m" || packagingTonnage === "under-25t") {
+        // Below one threshold - check if part of a group
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/corporate-group`)
+    }
+    
+    // Meets threshold - continue to check packaging activities
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/packaging-activities`)
+})
+
+// Packaging Activities question
+router.post('/check-registration/packaging-activities-answer', function(request, response) {
+    var packagingActivities = request.session.data['packaging-activities']
+    
+    // Check if no activities selected or 'none' selected
+    if (!packagingActivities || packagingActivities.includes('none')) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-no-activities`)
+    }
+    
+    // Has activities - check online marketplace status
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/online-marketplace`)
+})
+
+// Online Marketplace question
+router.post('/check-registration/online-marketplace-answer', function(request, response) {
+    var onlineMarketplace = request.session.data['online-marketplace']
+    var annualTurnover = request.session.data['annual-turnover']
+    var packagingTonnage = request.session.data['packaging-tonnage']
+    
+    // Store OMP status
+    request.session.data['is-omp'] = (onlineMarketplace === "yes")
+    
+    // Check corporate group membership
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/corporate-group`)
+})
+
+// Corporate Group question
+router.post('/check-registration/corporate-group-answer', function(request, response) {
+    var corporateGroup = request.session.data['corporate-group']
+    
+    if (corporateGroup === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/group-threshold`)
+    }
+    
+    // Not in a group or not sure - determine result based on individual thresholds
+    var annualTurnover = request.session.data['annual-turnover']
+    var packagingTonnage = request.session.data['packaging-tonnage']
+    var packagingActivities = request.session.data['packaging-activities']
+    var isOmp = request.session.data['is-omp']
+    
+    // If OMP, show OMP result
+    if (isOmp) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-online-marketplace`)
+    }
+    
+    // Check if no activities or below thresholds
+    if (!packagingActivities || packagingActivities.includes('none')) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-no-activities`)
+    }
+    
+    // Below threshold check
+    if (annualTurnover === "under-1m" || packagingTonnage === "under-25t") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-below-threshold`)
+    }
+    
+    // Large producer: £2m+ turnover AND 50t+ packaging
+    if (annualTurnover === "2m-plus" && packagingTonnage === "50t-plus") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-large-producer`)
+    }
+    
+    // Small producer: meets minimum thresholds but not large producer thresholds
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-small-producer`)
+})
+
+// Group Threshold question
+router.post('/check-registration/group-threshold-answer', function(request, response) {
+    var groupThreshold = request.session.data['group-threshold']
+    
+    if (groupThreshold === "does-not-meet") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-below-threshold`)
+    }
+    
+    if (groupThreshold === "not-checked") {
+        // Needs to check - for now, continue to packaging activities
+        var packagingActivities = request.session.data['packaging-activities']
+        if (!packagingActivities) {
+            return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/packaging-activities`)
+        }
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/reporting-arrangement`)
+    }
+    
+    // Group meets threshold - check registration arrangement
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/reporting-arrangement`)
+})
+
+// Reporting Arrangement question
+router.post('/check-registration/reporting-arrangement-answer', function(request, response) {
+    var groupThreshold = request.session.data['group-threshold']
+    var isOmp = request.session.data['is-omp']
+    
+    // If OMP, show OMP result
+    if (isOmp) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-online-marketplace`)
+    }
+    
+    // Determine producer size based on group threshold
+    if (groupThreshold === "meets-large") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-large-producer`)
+    }
+    
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/result-small-producer`)
+})
+
+// ========================================
+// Enrolment Flow Routes
+// ========================================
+
 // Handle registered charity branching
 router.post('/enrolment/registered-charity-answer', function(request, response) {
     var registeredCharity = request.session.data['registered-charity']

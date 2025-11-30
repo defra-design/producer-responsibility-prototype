@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your obligations may be affected – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Your EPR obligations may be affected by insolvency</h1>
+
+    <p class="govuk-body">You told us your organisation has ceased trading due to an insolvency event or incapacity.</p>
+
+    <p class="govuk-body">This may affect your legal obligations under the EPR for packaging regulations.</p>
+
+    {{ govukWarningText({
+      text: "You should seek legal advice about your specific circumstances.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <h2 class="govuk-heading-m">What you should do</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Contact the environmental regulator for your nation</li>
+      <li>Seek advice from your insolvency practitioner</li>
+      <li>Review any existing registrations or obligations</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Contact the regulators</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "England" },
+          value: { text: "Environment Agency" }
+        },
+        {
+          key: { text: "Scotland" },
+          value: { text: "Scottish Environment Protection Agency (SEPA)" }
+        },
+        {
+          key: { text: "Wales" },
+          value: { text: "Natural Resources Wales" }
+        },
+        {
+          key: { text: "Northern Ireland" },
+          value: { text: "Northern Ireland Environment Agency (NIEA)" }
+        }
+      ]
+    }) }}
+
+    <p class="govuk-body govuk-!-margin-top-6">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
+

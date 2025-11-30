@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You need to register as an online marketplace operator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "You need to register as an online marketplace operator",
+      html: "You have obligations for packaging sold by non-UK sellers on your platform"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you need to register</h2>
+
+    <p class="govuk-body">You told us you operate an online marketplace that allows non-UK businesses to sell goods into the UK.</p>
+
+    <p class="govuk-body">As an Online Marketplace Operator (OMP), you have obligations under EPR for the packaging of goods sold by non-UK sellers through your platform.</p>
+
+    <h2 class="govuk-heading-m">Your obligations as an OMP</h2>
+
+    <p class="govuk-body">You must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Create an account on the Report Packaging Data (RPD) service</li>
+      <li>Report packaging data for goods sold by non-UK sellers on your platform</li>
+      <li>Pay fees and charges related to that packaging</li>
+      <li>Meet recycling obligations (if you meet the large producer threshold)</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "Your obligations as an OMP are in addition to any obligations you may have for your own packaging activities."
+    }) }}
+
+    <h2 class="govuk-heading-m">What you need to do next</h2>
+
+    {{ govukButton({
+      text: "Create an account and register",
+      href: "/3r/enrolment/registered-charity"
+    }) }}
+
+    <p class="govuk-body">Or you can:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected" rel="noreferrer noopener" target="_blank">Read the full guidance for OMPs (opens in new tab)</a></li>
+      <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr">Start again</a></li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}
+
