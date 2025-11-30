@@ -1,0 +1,62 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You do not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Based on your answers, you do not need to register",
+      html: "You do not perform any obligated packaging activities"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">You told us your organisation does not perform any of the packaging activities (producer functions) that create obligations under EPR.</p>
+
+    <p class="govuk-body">The obligated activities are:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Brand owner - supplying goods under your own brand</li>
+      <li>Packer/filler - packing or filling goods into packaging</li>
+      <li>Importer - importing packaged products into the UK</li>
+      <li>Distributor - supplying empty packaging</li>
+      <li>Service provider - hiring or loaning reusable packaging</li>
+      <li>Seller - selling packaging directly to end consumers</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "If you start performing any of these activities in the future, you may need to register."
+    }) }}
+
+    <h2 class="govuk-heading-m">What you can do next</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected" rel="noreferrer noopener" target="_blank">Read more about packaging activities (opens in new tab)</a></li>
+      <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr">Start again</a></li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}
+
