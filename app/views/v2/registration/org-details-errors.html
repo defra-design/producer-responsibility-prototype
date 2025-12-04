@@ -1,7 +1,7 @@
 {% extends "/layouts/v2.html" %}
 
 {% block pageTitle %}
-  Organisation details not uploaded – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data.reuploadError %}Error: {% endif %}Organisation details not uploaded – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,6 +12,19 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if data.reuploadError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#org-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <span class="govuk-caption-l">Small producer 2026 registration</span>
     <h1 class="govuk-heading-l">
       Organisation details not uploaded – fix errors and try again
@@ -29,15 +42,32 @@
       <li>Use the report to fix the errors. You may also need the <a href="https://www.gov.uk/government/publications/organisation-details-how-to-create-your-file-for-extended-producer-responsibility-epr-for-packaging/organisation-details-file-specification-for-extended-producer-responsibility" target="_blank" class="govuk-link govuk-link--no-visited-state"> file specification guidance (opens in new window)</a>.</li>
       <li>Upload the file again.</li>
     </ol>
-    <label class="govuk-label govuk-label--m govuk-!-margin-top-6" for="org-details" aria-describedby="organisation-file-hint">
-      Upload the file again
-    </label>
-    <input class="govuk-file-upload" id="org-details" name="organisation-details-file" type="file">
-    <div class="govuk-form-group govuk-!-margin-top-8">
-      <form method="POST" action="loading-success">
-        <button class="govuk-button ">Continue</button>
-      </form>
-    </div>
+    <form method="POST" action="loading-success" id="reupload-form">
+      <div class="govuk-form-group {% if data.reuploadError %}govuk-form-group--error{% endif %} govuk-!-margin-top-6">
+        <label class="govuk-label govuk-label--m" for="org-details">
+          Upload the file again
+        </label>
+        {% if data.reuploadError %}
+          <p id="org-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.reuploadError %}govuk-file-upload--error{% endif %}" id="org-details" name="organisation-details-file" type="file" aria-describedby="{% if data.reuploadError %}org-details-error{% endif %}">
+      </div>
+      <div class="govuk-!-margin-top-8">
+        <button class="govuk-button">Continue</button>
+      </div>
+    </form>
+
+    <script>
+      document.getElementById('reupload-form').addEventListener('submit', function(e) {
+        var fileInput = document.getElementById('org-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?reuploadError=true';
+        }
+      });
+    </script>
   </div>
 </div>
 
