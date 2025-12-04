@@ -1,7 +1,7 @@
 {% extends "/layouts/testing.html" %}
 
 {% block pageTitle %}
-  Register your members – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data.brandDetailsError %}Error: {% endif %}Register your members – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,21 +12,49 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if data.brandDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#brand-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
     <h1 class="govuk-heading-l">
       Upload your brand details file
     </h1>
-    <div id="event-name-hint" class="govuk-hint">
-      File must be a CSV.
-    </div>
-    <form method="POST" action="loading-brand">
-      <div class="govuk-form-group">
-        <input class="govuk-file-upload" id="org-details" name="organisation-details-file" type="file">
+    <form method="POST" action="loading-brand" id="brand-details-form">
+      <div class="govuk-form-group {% if data.brandDetailsError %}govuk-form-group--error{% endif %}">
+        <div id="brand-details-hint" class="govuk-hint">
+          File must be a CSV.
+        </div>
+        {% if data.brandDetailsError %}
+          <p id="brand-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.brandDetailsError %}govuk-file-upload--error{% endif %}" id="brand-details" name="organisation-details-file" type="file" aria-describedby="brand-details-hint {% if data.brandDetailsError %}brand-details-error{% endif %}">
       </div>
       {{ govukButton({
       text: "Upload file"
       })}}
     </form>
+
+    <script>
+      document.getElementById('brand-details-form').addEventListener('submit', function(e) {
+        var fileInput = document.getElementById('brand-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?brandDetailsError=true';
+        }
+      });
+    </script>
   </div>
 </div>
 {% endblock %}
