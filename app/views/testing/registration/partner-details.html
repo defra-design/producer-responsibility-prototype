@@ -1,7 +1,7 @@
 {% extends "/layouts/testing.html" %}
 
 {% block pageTitle %}
-  Report your members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data.partnerDetailsError %}Error: {% endif %}Report your members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,21 +12,49 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if data.partnerDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#partner-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
     <h1 class="govuk-heading-l">
       Upload your partner details file
     </h1>
-    <div id="event-name-hint" class="govuk-hint">
-      File must be a CSV.
-    </div>
-    <form method="POST" action="loading-partner">
-      <div class="govuk-form-group">
-        <input class="govuk-file-upload" id="org-details" name="organisation-details-file" type="file">
+    <form method="POST" action="loading-partner" id="partner-details-form">
+      <div class="govuk-form-group {% if data.partnerDetailsError %}govuk-form-group--error{% endif %}">
+        <div id="partner-details-hint" class="govuk-hint">
+          File must be a CSV.
+        </div>
+        {% if data.partnerDetailsError %}
+          <p id="partner-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.partnerDetailsError %}govuk-file-upload--error{% endif %}" id="partner-details" name="organisation-details-file" type="file" aria-describedby="partner-details-hint {% if data.partnerDetailsError %}partner-details-error{% endif %}">
       </div>
       {{ govukButton({
       text: "Upload file"
       })}}
     </form>
+
+    <script>
+      document.getElementById('partner-details-form').addEventListener('submit', function(e) {
+        var fileInput = document.getElementById('partner-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?partnerDetailsError=true';
+        }
+      });
+    </script>
   </div>
 </div>
 {% endblock %}

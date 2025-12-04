@@ -1,7 +1,7 @@
 {% extends "/layouts/v2.html" %}
 
 {% block pageTitle %}
-  Report your members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data.orgDetailsError %}Error: {% endif %}Report your members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
@@ -12,6 +12,19 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if data.orgDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#org-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
     <h1 class="govuk-heading-l">
       Report your members' organisation details
@@ -32,17 +45,32 @@
         class="govuk-link govuk-link--no-visited-state" href="#" target="_blank">Manage your subsidiaries</a>
       </li>
     </ul>
-    <form method="POST" action="loading-errors">
-      <div class="govuk-form-group">
+    <form method="POST" action="loading-errors" id="org-details-form">
+      <div class="govuk-form-group {% if data.orgDetailsError %}govuk-form-group--error{% endif %}">
         <p class="govuk-body">
           Do not close the window while the file is uploading. This may take a few minutes.
         </p>
-        <input class="govuk-file-upload" id="org-details" name="organisation-details-file" type="file">
+        {% if data.orgDetailsError %}
+          <p id="org-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.orgDetailsError %}govuk-file-upload--error{% endif %}" id="org-details" name="organisation-details-file" type="file" aria-describedby="{% if data.orgDetailsError %}org-details-error{% endif %}">
       </div>
       {{ govukButton({
       text: "Upload file"
       })}}
     </form>
+
+    <script>
+      document.getElementById('org-details-form').addEventListener('submit', function(e) {
+        var fileInput = document.getElementById('org-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?orgDetailsError=true';
+        }
+      });
+    </script>
   </div>
 </div>
 {% endblock %}
