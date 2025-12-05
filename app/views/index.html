@@ -263,12 +263,49 @@
 
       <h3 class="govuk-heading-s">Clear session data</h3>
       <p class="govuk-body-s">Clears all data entered during this session.</p>
-      <form action="/manage-prototype/clear-data" method="post">
+      <form id="clear-data-form" action="/manage-prototype/clear-data" method="post">
         {{ govukButton({
           text: "Clear data",
           classes: "govuk-button--secondary"
         }) }}
       </form>
+      <strong id="data-cleared-tag" class="govuk-tag govuk-tag--green" style="display: none; transition: opacity 0.5s ease-out;">
+        Data cleared
+      </strong>
+      <script>
+        document.getElementById('clear-data-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          sessionStorage.setItem('dataCleared', 'true');
+          fetch('/manage-prototype/clear-data', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded'
+            }
+          }).then(function() {
+            window.location.reload();
+          }).catch(function() {
+            window.location.reload();
+          });
+        });
+
+        // Show "Data cleared" tag on page load if data was just cleared
+        (function() {
+          if (sessionStorage.getItem('dataCleared') === 'true') {
+            sessionStorage.removeItem('dataCleared');
+            var tag = document.getElementById('data-cleared-tag');
+            tag.style.display = 'inline-block';
+            tag.style.opacity = '1';
+            
+            // Fade out after 3 seconds
+            setTimeout(function() {
+              tag.style.opacity = '0';
+              setTimeout(function() {
+                tag.style.display = 'none';
+              }, 500);
+            }, 3000);
+          }
+        })();
+      </script>
     </div>
   </div>
 </div>
