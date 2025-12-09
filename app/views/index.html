@@ -241,16 +241,45 @@
             document.getElementById('validation-off').checked = false;
           }
           
+          // Sync localStorage setting to session on page load
+          if (savedSetting) {
+            fetch('/prototype-settings/error-validation', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ errorValidation: savedSetting })
+            });
+          }
+          
           document.querySelectorAll('input[name="errorValidation"]').forEach(function(radio) {
             radio.addEventListener('change', function() {
-              localStorage.setItem('errorValidation', this.value);
+              var newValue = this.value;
+              localStorage.setItem('errorValidation', newValue);
               
-              // Clear session data and reload page
-              fetch('/manage-prototype/clear-data', {
+              // Save to session then clear other session data and reload
+              fetch('/prototype-settings/error-validation', {
                 method: 'POST',
                 headers: {
-                  'Content-Type': 'application/x-www-form-urlencoded'
-                }
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ errorValidation: newValue })
+              }).then(function() {
+                return fetch('/manage-prototype/clear-data', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                  }
+                });
+              }).then(function() {
+                // Re-save the setting after clearing (since clear-data wipes everything)
+                return fetch('/prototype-settings/error-validation', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify({ errorValidation: newValue })
+                });
               }).then(function() {
                 window.location.reload();
               }).catch(function() {

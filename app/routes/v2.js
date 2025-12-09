@@ -5,12 +5,17 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Helper function to check if validation is enabled
+function isValidationEnabled(request) {
+    return request.session.data['errorValidation'] === 'on'
+}
+
 // Handle payment method selection from how-to-pay page
 router.post('/pay-form', function(request, response) {
     var howToPay = request.session.data['howToPay']
     
-    // Validation: check if a radio option was selected
-    if (!howToPay) {
+    // Validation: check if a radio option was selected (only if validation is enabled)
+    if (isValidationEnabled(request) && !howToPay) {
         request.session.data['howToPayError'] = true
         return response.redirect(`/${version}/registration/how-to-pay`)
     }
@@ -35,8 +40,8 @@ router.post('/pay-form', function(request, response) {
 router.post('/submit-org-files', function(request, response) {
     var submitOrgFiles = request.session.data['submitOrgFiles']
     
-    // Validation: check if a radio option was selected
-    if (!submitOrgFiles) {
+    // Validation: check if a radio option was selected (only if validation is enabled)
+    if (isValidationEnabled(request) && !submitOrgFiles) {
         // Store error in session and redirect back
         request.session.data['submitOrgFilesError'] = true
         return response.redirect(`/${version}/registration/summary-of-uploads`)
