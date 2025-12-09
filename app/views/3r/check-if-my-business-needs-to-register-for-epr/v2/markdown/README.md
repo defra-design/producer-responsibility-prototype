@@ -38,9 +38,10 @@ This folder contains markdown documentation for each page in the "Check if your 
          │
          ▼
 ┌─────────────────┐
-│packaging-tonnage│
-└────────┬────────┘
-         │
+│packaging-tonnage│ ──────────────────▶┌──────────────────────┐
+└────────┬────────┘  (large producer)  │result-large-producer │
+         │                              └──────────────────────┘
+         │ (not large producer)
          ▼
 ┌─────────────────┐
 │ corporate-group │ ──┬──────────────▶ Results based on thresholds

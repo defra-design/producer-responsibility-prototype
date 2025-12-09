@@ -6,6 +6,8 @@ Is your organisation part of a corporate group? – GOV.UK
 ## Purpose
 Determines if the organisation is part of a corporate group with other packaging producers, as group membership can affect threshold calculations.
 
+**Note:** This page is only shown if the user does not individually meet the large producer threshold (£2m+ turnover AND 50t+ packaging). Large producers skip directly to the result page.
+
 ## URL
 `/3r/check-if-my-business-needs-to-register-for-epr/v2/corporate-group`
 

@@ -54,7 +54,7 @@ However, you must still create an RPD account yourself.
 
 ## Trigger Conditions
 This result is shown when:
-- Individual: turnover = "2m-plus" AND tonnage = "50t-plus"
+- Individual: turnover = "2m-plus" AND tonnage = "50t-plus" (skips corporate group questions)
 - OR Group threshold = "meets-large"
 
 ## Navigation
