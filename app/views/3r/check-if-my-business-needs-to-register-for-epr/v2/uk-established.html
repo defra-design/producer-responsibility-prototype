@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Where is your organisation registered? – {{ serviceName }} – GOV.UK
+  {% if data['error-uk-nation'] %}Error: {% endif %}Where is your organisation registered? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-uk-nation'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select where your organisation is registered",
+            href: "#uk-nation"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/uk-established-answer">
 
       {{ govukRadios({
@@ -43,29 +55,35 @@
         hint: {
           text: "Select the UK nation where your organisation has its registered office or principal place of business. This determines which environmental regulator you will deal with."
         },
+        errorMessage: { text: "Select where your organisation is registered" } if data['error-uk-nation'],
         items: [
           {
             value: "england",
-            text: "England"
+            text: "England",
+            checked: data['uk-nation'] == "england"
           },
           {
             value: "scotland",
-            text: "Scotland"
+            text: "Scotland",
+            checked: data['uk-nation'] == "scotland"
           },
           {
             value: "wales",
-            text: "Wales"
+            text: "Wales",
+            checked: data['uk-nation'] == "wales"
           },
           {
             value: "northern-ireland",
-            text: "Northern Ireland"
+            text: "Northern Ireland",
+            checked: data['uk-nation'] == "northern-ireland"
           },
           {
             divider: "or"
           },
           {
             value: "outside-uk",
-            text: "Registered outside of UK"
+            text: "Registered outside of UK",
+            checked: data['uk-nation'] == "outside-uk"
           }
         ]
       }) }}

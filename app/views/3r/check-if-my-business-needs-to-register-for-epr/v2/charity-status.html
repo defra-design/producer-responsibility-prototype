@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Is your organisation a registered charity? – {{ serviceName }} – GOV.UK
+  {% if data['error-charity-status'] %}Error: {% endif %}Is your organisation a registered charity? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-charity-status'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if your organisation is a registered charity",
+            href: "#charity-status"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/charity-status-answer">
 
       {{ govukRadios({
@@ -43,14 +55,17 @@
         hint: {
           text: "This means a charity within the legal meaning of section 1(1) of the Charities Act 2011 or section 202 of the Corporation Tax Act 2010."
         },
+        errorMessage: { text: "Select yes if your organisation is a registered charity" } if data['error-charity-status'],
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            checked: data['charity-status'] == "yes"
           },
           {
             value: "no",
-            text: "No"
+            text: "No",
+            checked: data['charity-status'] == "no"
           }
         ]
       }) }}

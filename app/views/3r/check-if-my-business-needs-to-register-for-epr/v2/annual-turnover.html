@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  What was your organisation's annual turnover? – {{ serviceName }} – GOV.UK
+  {% if data['error-annual-turnover'] %}Error: {% endif %}What was your organisation's annual turnover? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-annual-turnover'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select your organisation's annual turnover",
+            href: "#annual-turnover"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/annual-turnover-answer">
 
       {{ govukRadios({
@@ -43,18 +55,22 @@
         hint: {
           text: "This should be based on your most recent annual accounts before 7 April of the relevant year."
         },
+        errorMessage: { text: "Select your organisation's annual turnover" } if data['error-annual-turnover'],
         items: [
           {
             value: "under-1m",
-            text: "Less than £1 million"
+            text: "Less than £1 million",
+            checked: data['annual-turnover'] == "under-1m"
           },
           {
             value: "1m-to-2m",
-            text: "£1 million to less than £2 million"
+            text: "£1 million to less than £2 million",
+            checked: data['annual-turnover'] == "1m-to-2m"
           },
           {
             value: "2m-plus",
-            text: "£2 million or more"
+            text: "£2 million or more",
+            checked: data['annual-turnover'] == "2m-plus"
           }
         ]
       }) }}

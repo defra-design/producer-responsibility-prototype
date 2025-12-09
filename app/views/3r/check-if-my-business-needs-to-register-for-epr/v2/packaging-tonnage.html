@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  How much packaging did you handle last year? – {{ serviceName }} – GOV.UK
+  {% if data['error-packaging-tonnage'] %}Error: {% endif %}How much packaging did you handle last year? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-packaging-tonnage'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select how much packaging you handled last year",
+            href: "#packaging-tonnage"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/packaging-tonnage-answer">
 
       {{ govukRadios({
@@ -43,18 +55,22 @@
         hint: {
           text: "This is the total weight of all packaging your organisation imported or supplied to the UK market in the previous calendar year (the calculation year)."
         },
+        errorMessage: { text: "Select how much packaging you handled last year" } if data['error-packaging-tonnage'],
         items: [
           {
             value: "under-25t",
-            text: "Less than 25 tonnes"
+            text: "Less than 25 tonnes",
+            checked: data['packaging-tonnage'] == "under-25t"
           },
           {
             value: "25t-to-50t",
-            text: "25 tonnes to less than 50 tonnes"
+            text: "25 tonnes to less than 50 tonnes",
+            checked: data['packaging-tonnage'] == "25t-to-50t"
           },
           {
             value: "50t-plus",
-            text: "50 tonnes or more"
+            text: "50 tonnes or more",
+            checked: data['packaging-tonnage'] == "50t-plus"
           }
         ]
       }) }}
