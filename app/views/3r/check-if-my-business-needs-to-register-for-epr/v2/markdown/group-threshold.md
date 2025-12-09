@@ -6,6 +6,8 @@ Has your corporate group checked the aggregate thresholds? – GOV.UK
 ## Purpose
 For organisations in corporate groups, determines the group's aggregate threshold status. Options shown are filtered based on the individual's turnover and tonnage answers.
 
+**Note:** This page is only shown if the user is part of a corporate group AND does not individually meet the large producer threshold. Large producers skip directly to the result page from packaging-tonnage.
+
 ## URL
 `/3r/check-if-my-business-needs-to-register-for-epr/v2/group-threshold`
 

@@ -21,12 +21,27 @@
 
 {% block content %}
 
+{# Determine producer size based on turnover and tonnage #}
+{% set isLargeProducer = (data['annual-turnover'] == '2m-plus' and data['packaging-tonnage'] == '50t-plus') %}
+{% set isSmallProducer = (
+  (data['annual-turnover'] == '1m-to-2m' or data['annual-turnover'] == '2m-plus') and 
+  (data['packaging-tonnage'] == '25t-to-50t' or data['packaging-tonnage'] == '50t-plus')
+) and not isLargeProducer %}
+
+{# Check if group threshold overrides individual status #}
+{% if data['group-threshold'] == 'meets-large' %}
+  {% set isLargeProducer = true %}
+  {% set isSmallProducer = false %}
+{% elseif data['group-threshold'] == 'meets-small' %}
+  {% set isSmallProducer = true %}
+{% endif %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     {{ govukPanel({
       titleText: "You need to register as an online marketplace operator",
-      html: "You have obligations for packaging sold by non-UK sellers on your platform"
+      html: "You are classified as a <strong>" + ("large" if isLargeProducer else "small") + " producer</strong>"
     }) }}
 
     <h2 class="govuk-heading-m">Why you need to register</h2>
@@ -35,16 +50,54 @@
 
     <p class="govuk-body">As an Online Marketplace Operator (OMP), you have obligations under EPR for the packaging of goods sold by non-UK sellers through your platform.</p>
 
+    <h2 class="govuk-heading-m">Your producer classification</h2>
+
+    {% if isLargeProducer %}
+    <p class="govuk-body">Based on your answers, you are classified as a <strong>large producer</strong> because:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Your annual turnover is £2 million or more</li>
+      <li>You handle 50 tonnes or more of packaging</li>
+    </ul>
+    {% else %}
+    <p class="govuk-body">Based on your answers, you are classified as a <strong>small producer</strong> because:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Your annual turnover is £1 million or more (but less than £2 million)</li>
+      <li>You handle 25 tonnes or more of packaging (but less than 50 tonnes)</li>
+    </ul>
+    {% endif %}
+
     <h2 class="govuk-heading-m">Your obligations as an OMP</h2>
 
-    <p class="govuk-body">You must:</p>
+    {% if isLargeProducer %}
+    <p class="govuk-body">As a <strong>large producer</strong> OMP, you must:</p>
 
     <ul class="govuk-list govuk-list--bullet">
       <li>Create an account on the Report Packaging Data (RPD) service</li>
-      <li>Report packaging data for goods sold by non-UK sellers on your platform</li>
-      <li>Pay fees and charges related to that packaging</li>
-      <li>Meet recycling obligations (if you meet the large producer threshold)</li>
+      <li>Report your organisation details</li>
+      <li>Report packaging data for goods sold by non-UK sellers on your platform twice a year</li>
+      <li>Pay an annual registration fee</li>
+      <li>Meet recycling obligations by purchasing PRNs or PERNs</li>
+      <li>Pay the waste management fee when invoiced</li>
     </ul>
+
+    {{ govukWarningText({
+      text: "Large producer OMPs have full data reporting and recycling obligations.",
+      iconFallbackText: "Warning"
+    }) }}
+    {% else %}
+    <p class="govuk-body">As a <strong>small producer</strong> OMP, you must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Create an account on the Report Packaging Data (RPD) service</li>
+      <li>Report your organisation details</li>
+      <li>Pay an annual registration fee</li>
+      <li>Pay the waste management fee when invoiced</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "Small producer OMPs do not need to report detailed packaging data or buy PRNs/PERNs."
+    }) }}
+    {% endif %}
 
     {{ govukInsetText({
       text: "Your obligations as an OMP are in addition to any obligations you may have for your own packaging activities."

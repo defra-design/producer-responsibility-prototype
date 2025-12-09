@@ -238,7 +238,15 @@ router.post('/check-registration/v2/annual-turnover-answer', function(request, r
 
 // Packaging Tonnage question (v2)
 router.post('/check-registration/v2/packaging-tonnage-answer', function(request, response) {
-    // Continue to corporate group
+    var annualTurnover = request.session.data['annual-turnover']
+    var packagingTonnage = request.session.data['packaging-tonnage']
+    
+    // Large producer: £2m+ turnover AND 50t+ packaging - skip group questions
+    if (annualTurnover === "2m-plus" && packagingTonnage === "50t-plus") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v2/result-large-producer`)
+    }
+    
+    // Otherwise continue to corporate group
     return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v2/corporate-group`)
 })
 

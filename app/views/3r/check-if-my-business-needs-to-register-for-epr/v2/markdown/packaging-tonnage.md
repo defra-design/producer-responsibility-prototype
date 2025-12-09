@@ -47,7 +47,8 @@ Stores: `packaging-tonnage`
 - **Below threshold**: Less than 25 tonnes
 
 ## Routing Logic
-Always → `corporate-group.html`
+- If large producer (turnover = "2m-plus" AND tonnage = "50t-plus") → `result-large-producer.html` (skips group questions)
+- Otherwise → `corporate-group.html`
 
 ## Navigation
 - **Back Link**: `annual-turnover.html`
