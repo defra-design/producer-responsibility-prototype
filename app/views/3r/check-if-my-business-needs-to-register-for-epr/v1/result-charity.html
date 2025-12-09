@@ -1,0 +1,48 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You do not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "You do not need to register",
+      html: "Charities are exempt from EPR obligations"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">Your organisation is a registered charity.</p>
+
+    <p class="govuk-body">Charities within the legal meaning of section 1(1) of the Charities Act 2011 or section 202 of the Corporation Tax Act 2010 are exempt from extended producer responsibility (EPR) for packaging obligations.</p>
+
+    <h2 class="govuk-heading-m">What you can do next</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected" rel="noreferrer noopener" target="_blank">Read the guidance on who is affected by EPR (opens in new tab)</a></li>
+      <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v1">Start again</a></li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}
