@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Is your organisation part of a corporate group? – {{ serviceName }} – GOV.UK
+  {% if data['error-corporate-group'] %}Error: {% endif %}Is your organisation part of a corporate group? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-corporate-group'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select if your organisation is part of a corporate group",
+            href: "#corporate-group"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/corporate-group-answer">
 
       {{ govukRadios({
@@ -43,18 +55,22 @@
         hint: {
           text: "A corporate group means a parent company and its subsidiaries."
         },
+        errorMessage: { text: "Select if your organisation is part of a corporate group" } if data['error-corporate-group'],
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            checked: data['corporate-group'] == "yes"
           },
           {
             value: "no",
-            text: "No"
+            text: "No",
+            checked: data['corporate-group'] == "no"
           },
           {
             value: "not-sure",
-            text: "I'm not sure"
+            text: "I'm not sure",
+            checked: data['corporate-group'] == "not-sure"
           }
         ]
       }) }}

@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Has your organisation ceased trading due to insolvency or incapacity? – {{ serviceName }} – GOV.UK
+  {% if data['error-insolvency'] %}Error: {% endif %}Has your organisation ceased trading due to insolvency or incapacity? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-insolvency'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if your organisation has ceased trading due to insolvency or incapacity",
+            href: "#insolvency"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/insolvency-answer">
 
       {{ govukRadios({
@@ -43,14 +55,17 @@
         hint: {
           text: "This includes administration, liquidation, or the appointment of a receiver."
         },
+        errorMessage: { text: "Select yes if your organisation has ceased trading due to insolvency or incapacity" } if data['error-insolvency'],
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            checked: data['insolvency'] == "yes"
           },
           {
             value: "no",
-            text: "No"
+            text: "No",
+            checked: data['insolvency'] == "no"
           }
         ]
       }) }}

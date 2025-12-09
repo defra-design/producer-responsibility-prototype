@@ -29,7 +29,6 @@ As a small producer, you must:
 - Create an account on the Report Packaging Data (RPD) service
 - Report your organisation details
 - Pay an annual registration fee
-- Pay the waste management fee when invoiced
 
 ### Inset Text
 Small producers do not need to report packaging data or buy PRNs/PERNs.

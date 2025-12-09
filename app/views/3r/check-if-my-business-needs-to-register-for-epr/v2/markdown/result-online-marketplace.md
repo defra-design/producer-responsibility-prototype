@@ -54,7 +54,6 @@ Explains why the user is classified as large or small based on their turnover an
 - Create an account on the Report Packaging Data (RPD) service
 - Report your organisation details
 - Pay an annual registration fee
-- Pay the waste management fee when invoiced
 
 **Note**: Small producer OMPs do not need to report detailed packaging data or buy PRNs/PERNs.
 

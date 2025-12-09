@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Has your corporate group checked the aggregate thresholds? – {{ serviceName }} – GOV.UK
+  {% if data['error-group-threshold'] %}Error: {% endif %}Has your corporate group checked the aggregate thresholds? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -28,6 +28,18 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% if data['error-group-threshold'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select if your corporate group has checked the aggregate thresholds",
+            href: "#group-threshold"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <form method="POST" action="/3r/check-registration/v2/group-threshold-answer">
 
       {# Determine which options to show based on individual turnover and tonnage #}
@@ -52,7 +64,8 @@
         text: "Yes - the group meets the large producer threshold",
         hint: {
           text: "Combined turnover of £2 million or more AND combined packaging of 50 tonnes or more"
-        }
+        },
+        checked: data['group-threshold'] == "meets-large"
       }), radioItems) %}
 
       {# Small producer group option - show unless individual already meets large threshold #}
@@ -62,7 +75,8 @@
           text: "Yes - the group meets the small producer threshold",
           hint: {
             text: "Combined turnover of £1 million or more AND combined packaging of 25 tonnes or more (but below large producer thresholds)"
-          }
+          },
+          checked: data['group-threshold'] == "meets-small"
         }), radioItems) %}
       {% endif %}
 
@@ -70,14 +84,16 @@
       {% if belowThreshold %}
         {% set radioItems = (radioItems.push({
           value: "does-not-meet",
-          text: "Yes - the group does not meet either threshold"
+          text: "Yes - the group does not meet either threshold",
+          checked: data['group-threshold'] == "does-not-meet"
         }), radioItems) %}
       {% endif %}
 
       {# Not checked option - always show #}
       {% set radioItems = (radioItems.push({
         value: "not-checked",
-        text: "No - we have not checked the group totals yet"
+        text: "No - we have not checked the group totals yet",
+        checked: data['group-threshold'] == "not-checked"
       }), radioItems) %}
 
       {{ govukRadios({
@@ -90,6 +106,7 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
+        errorMessage: { text: "Select if your corporate group has checked the aggregate thresholds" } if data['error-group-threshold'],
         items: radioItems
       }) }}
 
