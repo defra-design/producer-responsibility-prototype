@@ -1,0 +1,110 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Has your corporate group checked the aggregate thresholds? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v2/corporate-group"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-registration/v2/group-threshold-answer">
+
+      {# Determine which options to show based on individual turnover and tonnage #}
+      {# Large producer individual: turnover 2m+ AND tonnage 50t+ #}
+      {# Small producer individual: (turnover 1m-2m or 2m+) AND (tonnage 25t-50t or 50t+) but not large #}
+
+      {% set meetsLargeIndividually = (data['annual-turnover'] == '2m-plus' and data['packaging-tonnage'] == '50t-plus') %}
+      
+      {% set meetsSmallIndividually = (
+        (data['annual-turnover'] == '1m-to-2m' or data['annual-turnover'] == '2m-plus') and 
+        (data['packaging-tonnage'] == '25t-to-50t' or data['packaging-tonnage'] == '50t-plus')
+      ) and not meetsLargeIndividually %}
+
+      {% set belowThreshold = not meetsLargeIndividually and not meetsSmallIndividually %}
+
+      {# Build the items array based on thresholds #}
+      {% set radioItems = [] %}
+
+      {# Large producer group option - always show #}
+      {% set radioItems = (radioItems.push({
+        value: "meets-large",
+        text: "Yes - the group meets the large producer threshold",
+        hint: {
+          text: "Combined turnover of £2 million or more AND combined packaging of 50 tonnes or more"
+        }
+      }), radioItems) %}
+
+      {# Small producer group option - show unless individual already meets large threshold #}
+      {% if not meetsLargeIndividually %}
+        {% set radioItems = (radioItems.push({
+          value: "meets-small",
+          text: "Yes - the group meets the small producer threshold",
+          hint: {
+            text: "Combined turnover of £1 million or more AND combined packaging of 25 tonnes or more (but below large producer thresholds)"
+          }
+        }), radioItems) %}
+      {% endif %}
+
+      {# Does not meet option - only show if individual is below both thresholds #}
+      {% if belowThreshold %}
+        {% set radioItems = (radioItems.push({
+          value: "does-not-meet",
+          text: "Yes - the group does not meet either threshold"
+        }), radioItems) %}
+      {% endif %}
+
+      {# Not checked option - always show #}
+      {% set radioItems = (radioItems.push({
+        value: "not-checked",
+        text: "No - we have not checked the group totals yet"
+      }), radioItems) %}
+
+      {{ govukRadios({
+        name: "group-threshold",
+        idPrefix: "group-threshold",
+        fieldset: {
+          legend: {
+            text: "Has your corporate group checked the aggregate turnover and total packaging supplied for all group members?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: radioItems
+      }) }}
+
+      {{ govukWarningText({
+        text: "If your group meets the threshold, all producer members within the group must register, even if they individually fall below the threshold.",
+        iconFallbackText: "Warning"
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

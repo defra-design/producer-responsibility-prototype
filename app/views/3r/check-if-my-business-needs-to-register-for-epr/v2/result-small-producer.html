@@ -1,0 +1,166 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You need to register as a small producer – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "You need to register as a small producer",
+      html: "You must register and pay a registration fee"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you need to register</h2>
+
+    <p class="govuk-body">Based on your answers, your organisation meets the small producer threshold:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Annual turnover of £1 million or more (but less than £2 million)</li>
+      <li>Total packaging handled of 25 tonnes or more (but less than 50 tonnes)</li>
+      <li>Performs at least one obligated packaging activity</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Your obligations as a small producer</h2>
+
+    <p class="govuk-body">As a small producer, you must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Create an account on the Report Packaging Data (RPD) service</li>
+      <li>Report your organisation details</li>
+      <li>Pay an annual registration fee</li>
+      <li>Pay the waste management fee when invoiced</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "Small producers do not need to report packaging data or buy PRNs/PERNs."
+    }) }}
+
+    <h2 class="govuk-heading-m">Your regulator</h2>
+
+    {% if data['uk-nation'] == 'england' %}
+    <p class="govuk-body">Based on your organisation's location, your environmental regulator is:</p>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Regulator" },
+          value: { text: "Environment Agency" }
+        },
+        {
+          key: { text: "Website" },
+          value: { html: '<a class="govuk-link" href="https://www.gov.uk/government/organisations/environment-agency" rel="noreferrer noopener" target="_blank">www.gov.uk/environment-agency (opens in new tab)</a>' }
+        },
+        {
+          key: { text: "Phone" },
+          value: { text: "03708 506 506" }
+        },
+        {
+          key: { text: "Email" },
+          value: { html: '<a class="govuk-link" href="mailto:enquiries@environment-agency.gov.uk">enquiries@environment-agency.gov.uk</a>' }
+        }
+      ]
+    }) }}
+    {% elseif data['uk-nation'] == 'scotland' %}
+    <p class="govuk-body">Based on your organisation's location, your environmental regulator is:</p>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Regulator" },
+          value: { text: "Scottish Environment Protection Agency (SEPA)" }
+        },
+        {
+          key: { text: "Website" },
+          value: { html: '<a class="govuk-link" href="https://www.sepa.org.uk" rel="noreferrer noopener" target="_blank">www.sepa.org.uk (opens in new tab)</a>' }
+        },
+        {
+          key: { text: "Phone" },
+          value: { text: "03000 99 66 99" }
+        },
+        {
+          key: { text: "Email" },
+          value: { html: '<a class="govuk-link" href="mailto:registry@sepa.org.uk">registry@sepa.org.uk</a>' }
+        }
+      ]
+    }) }}
+    {% elseif data['uk-nation'] == 'wales' %}
+    <p class="govuk-body">Based on your organisation's location, your environmental regulator is:</p>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Regulator" },
+          value: { text: "Natural Resources Wales" }
+        },
+        {
+          key: { text: "Website" },
+          value: { html: '<a class="govuk-link" href="https://naturalresources.wales" rel="noreferrer noopener" target="_blank">naturalresources.wales (opens in new tab)</a>' }
+        },
+        {
+          key: { text: "Phone" },
+          value: { text: "0300 065 3000" }
+        },
+        {
+          key: { text: "Email" },
+          value: { html: '<a class="govuk-link" href="mailto:enquiries@naturalresourceswales.gov.uk">enquiries@naturalresourceswales.gov.uk</a>' }
+        }
+      ]
+    }) }}
+    {% elseif data['uk-nation'] == 'northern-ireland' %}
+    <p class="govuk-body">Based on your organisation's location, your environmental regulator is:</p>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Regulator" },
+          value: { text: "Northern Ireland Environment Agency (NIEA)" }
+        },
+        {
+          key: { text: "Website" },
+          value: { html: '<a class="govuk-link" href="https://www.daera-ni.gov.uk/northern-ireland-environment-agency" rel="noreferrer noopener" target="_blank">www.daera-ni.gov.uk/niea (opens in new tab)</a>' }
+        },
+        {
+          key: { text: "Phone" },
+          value: { text: "0300 200 7856" }
+        },
+        {
+          key: { text: "Email" },
+          value: { html: '<a class="govuk-link" href="mailto:nieainfo@daera-ni.gov.uk">nieainfo@daera-ni.gov.uk</a>' }
+        }
+      ]
+    }) }}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">What you need to do next</h2>
+
+    {{ govukButton({
+      text: "Create an account and register",
+      href: "/3r/enrolment/registered-charity"
+    }) }}
+
+    <p class="govuk-body">Or you can:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected" rel="noreferrer noopener" target="_blank">Read the full guidance (opens in new tab)</a></li>
+      <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v2">Start again</a></li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}

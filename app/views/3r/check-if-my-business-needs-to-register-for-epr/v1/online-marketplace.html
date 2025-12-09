@@ -1,0 +1,80 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do you operate an online marketplace? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v1/packaging-activities"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-registration/v1/online-marketplace-answer">
+
+      {{ govukRadios({
+        name: "online-marketplace",
+        idPrefix: "online-marketplace",
+        fieldset: {
+          legend: {
+            text: "Do you operate an online marketplace?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "This means operating a website or app that specifically allows non-UK businesses to sell their goods into the UK."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "What is an online marketplace operator?",
+        html: '
+          <p class="govuk-body">An Online Marketplace Operator (OMP) is an organisation that:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>operates a website or application</li>
+            <li>allows non-UK businesses to sell packaged goods to UK consumers</li>
+            <li>facilitates the sale (not just advertising)</li>
+          </ul>
+          <p class="govuk-body">If you are an OMP, you may have additional obligations under EPR for packaging sold through your platform by non-UK sellers.</p>
+        '
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
