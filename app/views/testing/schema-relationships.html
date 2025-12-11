@@ -95,6 +95,60 @@
             border-left-color: var(--govuk-grey);
         }
 
+        .stat-card:nth-child(7) {
+            border-left-color: #17a2b8;
+        }
+
+        /* API indicator styles */
+        .api-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            background: #e3f2fd;
+            color: #1565c0;
+            margin-left: 5px;
+        }
+
+        .api-badge.lookup {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .api-badge.validate {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .api-icon {
+            width: 12px;
+            height: 12px;
+        }
+
+        .api-tooltip {
+            position: relative;
+            cursor: help;
+        }
+
+        .api-tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 12px;
+            background: #333;
+            color: white;
+            font-size: 11px;
+            border-radius: 4px;
+            white-space: nowrap;
+            z-index: 100;
+            margin-bottom: 5px;
+        }
+
         .stat-card h3 {
             font-size: 14px;
             color: var(--govuk-grey);
@@ -498,6 +552,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
+        }
+
+        .field-list li span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .field-list li.common {
@@ -699,6 +761,10 @@
                 <h3>Schema-specific</h3>
                 <div class="number" id="stat-unique">-</div>
             </div>
+            <div class="stat-card">
+                <h3>API available</h3>
+                <div class="number" id="stat-api">-</div>
+            </div>
         </div>
 
         <div class="main-content">
@@ -736,6 +802,10 @@
                         <div class="legend-item">
                             <span class="legend-dot" style="background: var(--govuk-border);"></span>
                             Unique field
+                        </div>
+                        <div class="legend-item">
+                            <span class="api-badge lookup">API</span>
+                            Public API available
                         </div>
                     </div>
                 </div>
@@ -820,6 +890,172 @@
             { file: 'epr_subsidiary_details_template_v0.8.csv', name: 'Subsidiary details' },
             { file: 'packaging_data_example_file_2025_LP_submission_v4.csv', name: 'Packaging data' }
         ];
+
+        // Fields available from public APIs
+        const publicApiFields = {
+            // Companies House API (https://developer.company-information.service.gov.uk/)
+            'companies_house_number': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Company registration number - used to lookup company details',
+                canLookup: true,
+                canValidate: true
+            },
+            'organisation_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Can be retrieved using company number',
+                canLookup: true,
+                canValidate: true
+            },
+            'trading_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Trading names may be available from company profile',
+                canLookup: true,
+                canValidate: false
+            },
+            'main_activity_sic': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'SIC codes available from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_addr_line1': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Registered office address from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_addr_line2': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Registered office address from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_city': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Registered office city from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_addr_county': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Registered office county from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_addr_postcode': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Postcode validation and lookup',
+                canLookup: true,
+                canValidate: true
+            },
+            'registered_addr_country': {
+                api: 'Companies House / Postcodes.io',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Country from company profile',
+                canLookup: true,
+                canValidate: true
+            },
+            // Postcode/Address APIs for all address fields
+            'audit_addr_postcode': {
+                api: 'Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Postcode validation and nation lookup',
+                canLookup: false,
+                canValidate: true
+            },
+            'service_of_notice_addr_postcode': {
+                api: 'Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Postcode validation and nation lookup',
+                canLookup: false,
+                canValidate: true
+            },
+            'principal_addr_postcode': {
+                api: 'Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Postcode validation and nation lookup',
+                canLookup: false,
+                canValidate: true
+            },
+            // Nation codes derivable from postcode
+            'home_nation_code': {
+                api: 'Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Can be derived from postcode (England, Scotland, Wales, NI)',
+                canLookup: true,
+                canValidate: true
+            },
+            'nation_code': {
+                api: 'Postcodes.io',
+                url: 'https://postcodes.io/',
+                description: 'Can be derived from postcode',
+                canLookup: true,
+                canValidate: true
+            },
+            // Country codes
+            'from_country': {
+                api: 'ISO 3166',
+                url: 'https://www.iso.org/iso-3166-country-codes.html',
+                description: 'Standard country code validation',
+                canLookup: false,
+                canValidate: true
+            },
+            'to_country': {
+                api: 'ISO 3166',
+                url: 'https://www.iso.org/iso-3166-country-codes.html',
+                description: 'Standard country code validation',
+                canLookup: false,
+                canValidate: true
+            }
+        };
+
+        // Helper function to check if field has API data
+        function getApiInfo(fieldName) {
+            // Direct match
+            if (publicApiFields[fieldName]) {
+                return publicApiFields[fieldName];
+            }
+            // Check for postcode fields
+            if (fieldName.includes('postcode')) {
+                return {
+                    api: 'Postcodes.io',
+                    url: 'https://postcodes.io/',
+                    description: 'Postcode validation and geographic data',
+                    canLookup: false,
+                    canValidate: true
+                };
+            }
+            // Check for phone number fields
+            if (fieldName.includes('phone')) {
+                return {
+                    api: 'Phone validation',
+                    url: '',
+                    description: 'Format validation available',
+                    canLookup: false,
+                    canValidate: true
+                };
+            }
+            // Check for email fields
+            if (fieldName.includes('email')) {
+                return {
+                    api: 'Email validation',
+                    url: '',
+                    description: 'Format and domain validation available',
+                    canLookup: false,
+                    canValidate: true
+                };
+            }
+            return null;
+        }
 
         // Global state
         let schemas = {};
@@ -931,6 +1167,9 @@
             const universalFields = commonFields.length;
             const sharedFields = partialCommonFields.length;
             const schemaSpecificFields = totalDistinctFields - universalFields - sharedFields;
+            
+            // Count fields with API availability
+            const apiFieldCount = Array.from(allFields).filter(f => getApiInfo(f) !== null).length;
 
             document.getElementById('stat-schemas').textContent = schemaCount;
             document.getElementById('stat-total').textContent = totalFields;
@@ -938,6 +1177,7 @@
             document.getElementById('stat-common').textContent = universalFields;
             document.getElementById('stat-shared').textContent = sharedFields;
             document.getElementById('stat-unique').textContent = schemaSpecificFields;
+            document.getElementById('stat-api').textContent = apiFieldCount;
         }
 
         // Update common fields highlight
@@ -1057,14 +1297,29 @@
             
             let html = '<svg class="connection-lines" id="connection-svg"></svg>';
             
+            // Count total API fields
+            const totalApiFields = Array.from(allFields).filter(f => getApiInfo(f) !== null);
+            const apiBySource = {};
+            totalApiFields.forEach(f => {
+                const info = getApiInfo(f);
+                if (info) {
+                    apiBySource[info.api] = (apiBySource[info.api] || 0) + 1;
+                }
+            });
+            const apiSummary = Object.entries(apiBySource).map(([api, count]) => `${api}: ${count}`).join(', ');
+            
             // Add central "hub" showing common fields
             html += `
-                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 120}px; border-color: var(--govuk-green); min-width: 240px;" id="node-hub">
+                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 120}px; border-color: var(--govuk-green); min-width: 280px;" id="node-hub">
                     <h3><span class="dot" style="background: var(--govuk-green);"></span> Common fields hub</h3>
                     <div class="field-count">${commonFields.length} universal + ${partialCommonFields.length} shared fields</div>
                     <div class="common-fields">
                         <strong>Universal:</strong> ${commonFields.join(', ') || 'None'}<br>
                         <strong>Partial:</strong> ${partialCommonFields.slice(0, 3).join(', ')}${partialCommonFields.length > 3 ? '...' : ''}
+                    </div>
+                    <div class="common-fields" style="margin-top: 8px; background: #e3f2fd;">
+                        <strong style="color: #1565c0;">🔗 API available:</strong> ${totalApiFields.length} fields<br>
+                        <span style="font-size: 10px; color: #666;">${apiSummary}</span>
                     </div>
                 </div>
             `;
@@ -1081,6 +1336,11 @@
                 const schemaUnique = schema.fields.filter(f => 
                     !commonFields.includes(f) && !partialCommonFields.includes(f)
                 );
+                const schemaApiFields = schema.fields.filter(f => getApiInfo(f) !== null);
+                const apiFieldsList = schemaApiFields.slice(0, 4).map(f => {
+                    const info = getApiInfo(f);
+                    return `<span style="font-size: 10px; background: #e3f2fd; padding: 1px 4px; border-radius: 3px; margin: 1px;">${f.replace(/_/g, '_<wbr>')}</span>`;
+                }).join(' ');
                 
                 html += `
                     <div class="schema-node" style="top: ${y}px; left: ${x}px; border-color: ${schema.color};" data-schema="${key}" id="node-${key}">
@@ -1091,12 +1351,16 @@
                             <strong>Shared:</strong> ${schemaPartial.length} fields<br>
                             <strong>Unique:</strong> ${schemaUnique.length} fields
                         </div>
+                        <div class="common-fields" style="margin-top: 8px; background: #e3f2fd;">
+                            <strong style="color: #1565c0;">🔗 API fields:</strong> ${schemaApiFields.length}<br>
+                            <div style="margin-top: 4px; line-height: 1.6;">${apiFieldsList}${schemaApiFields.length > 4 ? `<span style="font-size: 10px; color: #666;">+${schemaApiFields.length - 4} more</span>` : ''}</div>
+                        </div>
                     </div>
                 `;
             });
             
             wrapper.innerHTML = html;
-            wrapper.style.minHeight = '500px';
+            wrapper.style.minHeight = '550px';
             
             // Add click handlers to nodes
             document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
@@ -1175,7 +1439,7 @@
                 fieldsToShow = schemas[currentSchema].fields;
             }
 
-            let html = '<thead><tr><th class="row-header">Field name</th>';
+            let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header" style="background: #e3f2fd;">Public API</th>';
             schemaKeys.forEach(key => {
                 html += `<th style="background: ${schemas[key].color}">${schemas[key].name}</th>`;
             });
@@ -1184,8 +1448,11 @@
             fieldsToShow.forEach(field => {
                 const isCommon = commonFields.includes(field);
                 const isPartialCommon = partialCommonFields.includes(field);
+                const apiInfo = getApiInfo(field);
+                const apiCell = apiInfo ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍' : '✓'} ${apiInfo.api}</span>` : '—';
                 html += `<tr>
-                    <th class="row-header" style="${isCommon ? 'background: #d4edda; font-weight: bold;' : isPartialCommon ? 'background: #fff3cd;' : ''}">${field}</th>`;
+                    <th class="row-header" style="${isCommon ? 'background: #d4edda; font-weight: bold;' : isPartialCommon ? 'background: #fff3cd;' : ''}">${field}</th>
+                    <td style="text-align: left; background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>`;
                 schemaKeys.forEach(key => {
                     const hasField = schemas[key].fields.includes(field);
                     html += `<td class="${hasField ? 'has-field' : 'no-field'}">${hasField ? '✓' : '–'}</td>`;
@@ -1208,7 +1475,7 @@
                 schemasToShow = [currentSchema];
             }
 
-            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
+            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Public API</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
 
             schemasToShow.forEach(schemaKey => {
                 const schema = schemas[schemaKey];
@@ -1217,10 +1484,15 @@
                     const otherSchemas = Object.entries(schemas)
                         .filter(([key, s]) => key !== schemaKey && s.fields.includes(field))
                         .map(([_, s]) => s.name);
+                    const apiInfo = getApiInfo(field);
+                    const apiCell = apiInfo 
+                        ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍 Lookup' : '✓ Validate'}</span> <a href="${apiInfo.url}" target="_blank" style="font-size: 11px;">${apiInfo.api}</a>`
+                        : '—';
 
                     html += `<tr>
                         ${index === 0 ? `<td rowspan="${schema.fields.length}" style="background: ${schema.color}; color: white; font-weight: bold; vertical-align: top;">${schema.name}</td>` : ''}
                         <td>${field}</td>
+                        <td style="background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>
                         <td><span class="field-tag ${isCommon ? 'common' : 'unique'}">${isCommon ? 'Common' : otherSchemas.length > 0 ? 'Shared' : 'Unique'}</span></td>
                         <td>${otherSchemas.length > 0 ? otherSchemas.join(', ') : '—'}</td>
                     </tr>`;
@@ -1281,11 +1553,18 @@
 
             let html = '';
 
+            // Helper to render field with API info
+            const renderFieldWithApi = (field, badgeText, liClass) => {
+                const apiInfo = getApiInfo(field);
+                const apiBadge = apiInfo ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.api}: ${apiInfo.description}">${apiInfo.canLookup ? '🔍' : '✓'}</span>` : '';
+                return `<li class="${liClass}"><span>${field}${apiBadge}</span> <span class="badge">${badgeText}</span></li>`;
+            };
+
             if (commonInSchema.length > 0) {
                 html += `<h4 class="section-title">Universal fields (${commonInSchema.length})</h4>
                     <ul class="field-list">`;
                 commonInSchema.forEach(field => {
-                    html += `<li class="common">${field} <span class="badge">all schemas</span></li>`;
+                    html += renderFieldWithApi(field, 'all schemas', 'common');
                 });
                 html += '</ul>';
             }
@@ -1295,7 +1574,7 @@
                     <ul class="field-list">`;
                 partialInSchema.forEach(field => {
                     const count = fieldOccurrences[field];
-                    html += `<li class="common">${field} <span class="badge">${count} schemas</span></li>`;
+                    html += renderFieldWithApi(field, `${count} schemas`, 'common');
                 });
                 html += '</ul>';
             }
@@ -1304,7 +1583,25 @@
                 html += `<h4 class="section-title">Unique fields (${uniqueInSchema.length})</h4>
                     <ul class="field-list">`;
                 uniqueInSchema.forEach(field => {
-                    html += `<li class="unique">${field} <span class="badge">only here</span></li>`;
+                    html += renderFieldWithApi(field, 'only here', 'unique');
+                });
+                html += '</ul>';
+            }
+            
+            // Add API summary for this schema
+            const apiFieldsInSchema = schema.fields.filter(f => getApiInfo(f) !== null);
+            if (apiFieldsInSchema.length > 0) {
+                html += `<h4 class="section-title">Public API fields (${apiFieldsInSchema.length})</h4>
+                    <div style="font-size: 12px; color: var(--govuk-grey); margin-bottom: 10px;">
+                        Fields that can be looked up or validated via public APIs
+                    </div>
+                    <ul class="field-list">`;
+                apiFieldsInSchema.forEach(field => {
+                    const apiInfo = getApiInfo(field);
+                    html += `<li class="common" style="background: #e3f2fd; border-left-color: #1565c0;">
+                        <span>${field}</span>
+                        <span class="badge" style="background: #1565c0;">${apiInfo.api}</span>
+                    </li>`;
                 });
                 html += '</ul>';
             }
