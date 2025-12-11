@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV file data schema relationships</title>
+    <style>
+        :root {
+            --govuk-blue: #1d70b8;
+            --govuk-dark-blue: #003078;
+            --govuk-green: #00703c;
+            --govuk-red: #d4351c;
+            --govuk-yellow: #ffdd00;
+            --govuk-grey: #505a5f;
+            --govuk-light-grey: #f3f2f1;
+            --govuk-border: #b1b4b6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "GDS Transport", arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: #0b0c0c;
+        }
+
+        .header {
+            background: var(--govuk-dark-blue);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--govuk-blue);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--govuk-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--govuk-dark-blue);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--govuk-light-grey);
+        }
+
+        .schema-list {
+            list-style: none;
+        }
+
+        .schema-list li {
+            margin-bottom: 10px;
+        }
+
+        .schema-btn {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--govuk-border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schema-btn:hover {
+            border-color: var(--govuk-blue);
+            background: #f8f9ff;
+        }
+
+        .schema-btn.active {
+            border-color: var(--govuk-blue);
+            background: var(--govuk-blue);
+            color: white;
+        }
+
+        .schema-btn .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .schema-btn .count {
+            margin-left: auto;
+            background: var(--govuk-light-grey);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .schema-btn.active .count {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .view-toggle {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid var(--govuk-light-grey);
+        }
+
+        .view-toggle h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--govuk-grey);
+        }
+
+        .toggle-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid var(--govuk-border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--govuk-blue);
+        }
+
+        .toggle-btn.active {
+            background: var(--govuk-blue);
+            color: white;
+            border-color: var(--govuk-blue);
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--govuk-light-grey);
+        }
+
+        .content-header h2 {
+            font-size: 22px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        /* Diagram View */
+        .diagram-container {
+            min-height: 500px;
+            position: relative;
+        }
+
+        .schema-node {
+            position: absolute;
+            background: white;
+            border: 3px solid;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 220px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .schema-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .schema-node h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .schema-node .field-count {
+            font-size: 12px;
+            color: var(--govuk-grey);
+            margin-bottom: 8px;
+        }
+
+        .schema-node .common-fields {
+            font-size: 11px;
+            padding: 8px 10px;
+            background: var(--govuk-light-grey);
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .schema-node .common-fields strong {
+            color: var(--govuk-green);
+        }
+
+        /* Table View */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--govuk-light-grey);
+        }
+
+        .schema-table th {
+            background: var(--govuk-light-grey);
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+        }
+
+        .schema-table tr:hover {
+            background: #f8f9ff;
+        }
+
+        .field-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 3px;
+        }
+
+        .field-tag.common {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .field-tag.unique {
+            background: #e7e9eb;
+            color: #495057;
+        }
+
+        /* Comparison Matrix */
+        .matrix-container {
+            overflow-x: auto;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--govuk-border);
+        }
+
+        .matrix-table th {
+            background: var(--govuk-dark-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .matrix-table th.row-header {
+            background: var(--govuk-light-grey);
+            color: var(--govuk-dark-blue);
+            text-align: left;
+            max-width: 200px;
+            word-break: break-word;
+        }
+
+        .matrix-table td.has-field {
+            background: var(--govuk-green);
+            color: white;
+        }
+
+        .matrix-table td.no-field {
+            background: #f8f9fa;
+            color: #ccc;
+        }
+
+        /* Detail Panel */
+        .detail-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .detail-panel.open {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .detail-header {
+            padding: 25px;
+            border-bottom: 3px solid;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .detail-header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .detail-header .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--govuk-light-grey);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .detail-header .close-btn:hover {
+            background: var(--govuk-border);
+        }
+
+        .detail-content {
+            padding: 25px;
+        }
+
+        .field-list {
+            list-style: none;
+        }
+
+        .field-list li {
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .field-list li.common {
+            background: #d4edda;
+            border-left: 4px solid var(--govuk-green);
+        }
+
+        .field-list li.unique {
+            background: var(--govuk-light-grey);
+            border-left: 4px solid var(--govuk-border);
+        }
+
+        .field-list li .badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .field-list li.common .badge {
+            background: var(--govuk-green);
+            color: white;
+        }
+
+        .field-list li.unique .badge {
+            background: var(--govuk-grey);
+            color: white;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: var(--govuk-grey);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--govuk-light-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+        }
+
+        .overlay.open {
+            display: block;
+        }
+
+        /* Colors for schemas */
+        .color-brand { background: #e74c3c; }
+        .border-brand { border-color: #e74c3c; }
+        .color-org { background: #3498db; }
+        .border-org { border-color: #3498db; }
+        .color-partner { background: #9b59b6; }
+        .border-partner { border-color: #9b59b6; }
+        .color-subsidiary { background: #27ae60; }
+        .border-subsidiary { border-color: #27ae60; }
+        .color-packaging { background: #f39c12; }
+        .border-packaging { border-color: #f39c12; }
+
+        /* SVG Lines */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .connection-lines line {
+            stroke: var(--govuk-green);
+            stroke-width: 3;
+            stroke-dasharray: 8 4;
+            opacity: 0.6;
+        }
+
+        /* Common fields highlight */
+        .common-highlight {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid var(--govuk-green);
+        }
+
+        .common-highlight h3 {
+            color: var(--govuk-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .common-highlight .fields {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .common-highlight .field {
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CSV file data schema relationships</h1>
+        <p>Visualisation of data templates, common and unique fields</p>
+    </div>
+
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3>Total Schemas</h3>
+                <div class="number">5</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Fields</h3>
+                <div class="number">109</div>
+            </div>
+            <div class="stat-card">
+                <h3>Common Fields</h3>
+                <div class="number">2</div>
+            </div>
+            <div class="stat-card">
+                <h3>Unique Fields</h3>
+                <div class="number">107</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Data Schemas</h2>
+                <ul class="schema-list">
+                    <li>
+                        <button class="schema-btn active" data-schema="all">
+                            <span class="dot" style="background: linear-gradient(135deg, #e74c3c, #3498db);"></span>
+                            All Schemas
+                            <span class="count">5</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="schema-btn" data-schema="brand">
+                            <span class="dot color-brand"></span>
+                            Brand Details
+                            <span class="count">4</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="schema-btn" data-schema="organisation">
+                            <span class="dot color-org"></span>
+                            Organisation Details
+                            <span class="count">77</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="schema-btn" data-schema="partner">
+                            <span class="dot color-partner"></span>
+                            Partner Details
+                            <span class="count">6</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="schema-btn" data-schema="subsidiary">
+                            <span class="dot color-subsidiary"></span>
+                            Subsidiary Details
+                            <span class="count">7</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="schema-btn" data-schema="packaging">
+                            <span class="dot color-packaging"></span>
+                            Packaging Data
+                            <span class="count">15</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="view-toggle">
+                    <h3>View Mode</h3>
+                    <div class="toggle-btns">
+                        <button class="toggle-btn active" data-view="diagram">Diagram</button>
+                        <button class="toggle-btn" data-view="matrix">Matrix</button>
+                        <button class="toggle-btn" data-view="table">Table</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="content-header">
+                    <h2 id="view-title">Schema Relationship Diagram</h2>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--govuk-green);"></span>
+                            Common Field
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--govuk-border);"></span>
+                            Unique Field
+                        </div>
+                    </div>
+                </div>
+
+                <div class="common-highlight">
+                    <h3>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        Universal Fields (Present in ALL schemas)
+                    </h3>
+                    <div class="fields">
+                        <span class="field">organisation_id</span>
+                        <span class="field">subsidiary_id</span>
+                    </div>
+                </div>
+
+                <!-- Diagram View -->
+                <div id="diagram-view" class="diagram-container">
+                    <svg class="connection-lines" id="connection-svg"></svg>
+                    
+                    <div class="schema-node border-org" style="top: 50px; left: 50%;" data-schema="organisation" id="node-org">
+                        <h3><span class="dot color-org"></span> Organisation Details</h3>
+                        <div class="field-count">77 fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
+                            <strong>Shared:</strong> organisation_name, companies_house_number, organisation_size
+                        </div>
+                    </div>
+
+                    <div class="schema-node border-brand" style="top: 280px; left: 80px;" data-schema="brand" id="node-brand">
+                        <h3><span class="dot color-brand"></span> Brand Details</h3>
+                        <div class="field-count">4 fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
+                            <strong>Unique:</strong> brand_name, brand_type_code
+                        </div>
+                    </div>
+
+                    <div class="schema-node border-partner" style="top: 280px; left: 340px;" data-schema="partner" id="node-partner">
+                        <h3><span class="dot color-partner"></span> Partner Details</h3>
+                        <div class="field-count">6 fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
+                            <strong>Unique:</strong> partner_first_name, partner_last_name...
+                        </div>
+                    </div>
+
+                    <div class="schema-node border-subsidiary" style="top: 280px; left: 600px;" data-schema="subsidiary" id="node-subsidiary">
+                        <h3><span class="dot color-subsidiary"></span> Subsidiary Details</h3>
+                        <div class="field-count">7 fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
+                            <strong>Shared:</strong> organisation_name, companies_house_number
+                        </div>
+                    </div>
+
+                    <div class="schema-node border-packaging" style="top: 280px; left: 860px;" data-schema="packaging" id="node-packaging">
+                        <h3><span class="dot color-packaging"></span> Packaging Data</h3>
+                        <div class="field-count">15 fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
+                            <strong>Shared:</strong> organisation_size
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matrix View -->
+                <div id="matrix-view" class="matrix-container" style="display: none;">
+                    <table class="matrix-table" id="matrix-table">
+                        <!-- Generated by JavaScript -->
+                    </table>
+                </div>
+
+                <!-- Table View -->
+                <div id="table-view" class="table-container" style="display: none;">
+                    <table class="schema-table" id="schema-table">
+                        <!-- Generated by JavaScript -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="detail-panel" id="detail-panel">
+        <div class="detail-header" id="detail-header">
+            <h2 id="detail-title">Schema Details</h2>
+            <p id="detail-subtitle"></p>
+            <button class="close-btn" id="close-panel">&times;</button>
+        </div>
+        <div class="detail-content" id="detail-content">
+            <!-- Generated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Schema definitions
+        const schemas = {
+            brand: {
+                name: 'Brand Details',
+                color: '#e74c3c',
+                file: 'epr_brand_details_template.csv',
+                fields: ['organisation_id', 'subsidiary_id', 'brand_name', 'brand_type_code']
+            },
+            organisation: {
+                name: 'Organisation Details',
+                color: '#3498db',
+                file: 'epr_organisation_details_template.csv',
+                fields: [
+                    'organisation_id', 'subsidiary_id', 'organisation_name', 'trading_name', 
+                    'companies_house_number', 'home_nation_code', 'main_activity_sic', 
+                    'organisation_type_code', 'organisation_sub_type_code',
+                    'packaging_activity_so', 'packaging_activity_pf', 'packaging_activity_im',
+                    'packaging_activity_se', 'packaging_activity_hl', 'packaging_activity_om',
+                    'packaging_activity_sl', 'registration_type_code', 'turnover', 'total_tonnage',
+                    'produce_blank_packaging_flag', 'liable_for_disposal_costs_flag',
+                    'meet_reporting_requirements_flag',
+                    'registered_addr_line1', 'registered_addr_line2', 'registered_city',
+                    'registered_addr_county', 'registered_addr_postcode', 'registered_addr_country',
+                    'registered_addr_phone_number',
+                    'audit_addr_line1', 'audit_addr_line2', 'audit_addr_city',
+                    'audit_addr_county', 'audit_addr_postcode', 'audit_addr_country',
+                    'service_of_notice_addr_line1', 'service_of_notice_addr_line2',
+                    'service_of_notice_addr_city', 'service_of_notice_addr_county',
+                    'service_of_notice_addr_postcode', 'service_of_notice_addr_country',
+                    'service_of_notice_addr_phone_number',
+                    'principal_addr_line1', 'principal_addr_line2', 'principal_addr_city',
+                    'principal_addr_county', 'principal_addr_postcode', 'principal_addr_country',
+                    'principal_addr_phone_number',
+                    'sole_trader_first_name', 'sole_trader_last_name', 'sole_trader_phone_number',
+                    'sole_trader_email',
+                    'approved_person_first_name', 'approved_person_last_name',
+                    'approved_person_phone_number', 'approved_person_email', 'approved_person_job_title',
+                    'delegated_person_first_name', 'delegated_person_last_name',
+                    'delegated_person_phone_number', 'delegated_person_email', 'delegated_person_job_title',
+                    'primary_contact_person_first_name', 'primary_contact_person_last_name',
+                    'primary_contact_person_phone_number', 'primary_contact_person_email',
+                    'primary_contact_person_job_title',
+                    'secondary_contact_person_first_name', 'secondary_contact_person_last_name',
+                    'secondary_contact_person_phone_number', 'secondary_contact_person_email',
+                    'secondary_contact_person_job_title',
+                    'organisation_size', 'leaver_code', 'leaver_date', 'organisation_change_reason',
+                    'joiner_date'
+                ]
+            },
+            partner: {
+                name: 'Partner Details',
+                color: '#9b59b6',
+                file: 'epr_partner_details_template.csv',
+                fields: [
+                    'organisation_id', 'subsidiary_id', 'partner_first_name', 
+                    'partner_last_name', 'partner_phone_number', 'partner_email'
+                ]
+            },
+            subsidiary: {
+                name: 'Subsidiary Details',
+                color: '#27ae60',
+                file: 'epr_subsidiary_details_template.csv',
+                fields: [
+                    'organisation_id', 'subsidiary_id', 'organisation_name',
+                    'companies_house_number', 'parent_child', 'franchisee_licensee_tenant',
+                    'nation_code'
+                ]
+            },
+            packaging: {
+                name: 'Packaging Data',
+                color: '#f39c12',
+                file: 'packaging_data_example_file.csv',
+                fields: [
+                    'organisation_id', 'subsidiary_id', 'organisation_size', 'submission_period',
+                    'packaging_activity', 'packaging_type', 'packaging_class', 'packaging_material',
+                    'packaging_material_subtype', 'from_country', 'to_country',
+                    'packaging_material_weight', 'packaging_material_units',
+                    'transitional_packaging_units', 'ram_rag_rating'
+                ]
+            }
+        };
+
+        // Find common fields
+        const allFields = new Set();
+        const fieldOccurrences = {};
+        
+        Object.values(schemas).forEach(schema => {
+            schema.fields.forEach(field => {
+                allFields.add(field);
+                fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
+            });
+        });
+
+        const commonFields = Object.entries(fieldOccurrences)
+            .filter(([_, count]) => count === Object.keys(schemas).length)
+            .map(([field]) => field);
+
+        const partialCommonFields = Object.entries(fieldOccurrences)
+            .filter(([_, count]) => count > 1 && count < Object.keys(schemas).length)
+            .map(([field]) => field);
+
+        // DOM elements
+        const schemaButtons = document.querySelectorAll('.schema-btn');
+        const viewButtons = document.querySelectorAll('.toggle-btn');
+        const diagramView = document.getElementById('diagram-view');
+        const matrixView = document.getElementById('matrix-view');
+        const tableView = document.getElementById('table-view');
+        const detailPanel = document.getElementById('detail-panel');
+        const overlay = document.getElementById('overlay');
+        const viewTitle = document.getElementById('view-title');
+
+        let currentView = 'diagram';
+        let currentSchema = 'all';
+
+        // Event listeners
+        schemaButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                schemaButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentSchema = btn.dataset.schema;
+                updateView();
+            });
+        });
+
+        viewButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentView = btn.dataset.view;
+                updateView();
+            });
+        });
+
+        document.querySelectorAll('.schema-node').forEach(node => {
+            node.addEventListener('click', () => {
+                openDetailPanel(node.dataset.schema);
+            });
+        });
+
+        document.getElementById('close-panel').addEventListener('click', closeDetailPanel);
+        overlay.addEventListener('click', closeDetailPanel);
+
+        function updateView() {
+            diagramView.style.display = currentView === 'diagram' ? 'block' : 'none';
+            matrixView.style.display = currentView === 'matrix' ? 'block' : 'none';
+            tableView.style.display = currentView === 'table' ? 'block' : 'none';
+
+            switch(currentView) {
+                case 'diagram':
+                    viewTitle.textContent = 'Schema Relationship Diagram';
+                    updateDiagram();
+                    break;
+                case 'matrix':
+                    viewTitle.textContent = 'Field Comparison Matrix';
+                    renderMatrix();
+                    break;
+                case 'table':
+                    viewTitle.textContent = 'Detailed Field Listing';
+                    renderTable();
+                    break;
+            }
+        }
+
+        function updateDiagram() {
+            document.querySelectorAll('.schema-node').forEach(node => {
+                if (currentSchema === 'all' || node.dataset.schema === currentSchema) {
+                    node.style.opacity = '1';
+                    node.style.transform = 'scale(1)';
+                } else {
+                    node.style.opacity = '0.3';
+                    node.style.transform = 'scale(0.95)';
+                }
+            });
+            drawConnections();
+        }
+
+        function drawConnections() {
+            const svg = document.getElementById('connection-svg');
+            svg.innerHTML = '';
+            
+            const orgNode = document.getElementById('node-org');
+            const nodes = ['node-brand', 'node-partner', 'node-subsidiary', 'node-packaging'];
+            
+            const orgRect = orgNode.getBoundingClientRect();
+            const containerRect = diagramView.getBoundingClientRect();
+            
+            const orgX = orgRect.left - containerRect.left + orgRect.width / 2;
+            const orgY = orgRect.top - containerRect.top + orgRect.height;
+
+            nodes.forEach(nodeId => {
+                const node = document.getElementById(nodeId);
+                const nodeRect = node.getBoundingClientRect();
+                const nodeX = nodeRect.left - containerRect.left + nodeRect.width / 2;
+                const nodeY = nodeRect.top - containerRect.top;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', orgX);
+                line.setAttribute('y1', orgY);
+                line.setAttribute('x2', nodeX);
+                line.setAttribute('y2', nodeY);
+                svg.appendChild(line);
+            });
+        }
+
+        function renderMatrix() {
+            const table = document.getElementById('matrix-table');
+            const schemaKeys = Object.keys(schemas);
+            
+            // Get fields to display based on selection
+            let fieldsToShow;
+            if (currentSchema === 'all') {
+                fieldsToShow = Array.from(allFields).sort((a, b) => {
+                    // Sort by occurrence count (descending), then alphabetically
+                    const countDiff = (fieldOccurrences[b] || 0) - (fieldOccurrences[a] || 0);
+                    if (countDiff !== 0) return countDiff;
+                    return a.localeCompare(b);
+                });
+            } else {
+                fieldsToShow = schemas[currentSchema].fields;
+            }
+
+            let html = '<thead><tr><th class="row-header">Field Name</th>';
+            schemaKeys.forEach(key => {
+                html += `<th style="background: ${schemas[key].color}">${schemas[key].name}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+
+            fieldsToShow.forEach(field => {
+                const isCommon = commonFields.includes(field);
+                const isPartialCommon = partialCommonFields.includes(field);
+                html += `<tr>
+                    <th class="row-header" style="${isCommon ? 'background: #d4edda; font-weight: bold;' : isPartialCommon ? 'background: #fff3cd;' : ''}">${field}</th>`;
+                schemaKeys.forEach(key => {
+                    const hasField = schemas[key].fields.includes(field);
+                    html += `<td class="${hasField ? 'has-field' : 'no-field'}">${hasField ? '✓' : '–'}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody>';
+            table.innerHTML = html;
+        }
+
+        function renderTable() {
+            const table = document.getElementById('schema-table');
+            
+            let schemasToShow;
+            if (currentSchema === 'all') {
+                schemasToShow = Object.keys(schemas);
+            } else {
+                schemasToShow = [currentSchema];
+            }
+
+            let html = '<thead><tr><th>Schema</th><th>Field Name</th><th>Type</th><th>Also In</th></tr></thead><tbody>';
+
+            schemasToShow.forEach(schemaKey => {
+                const schema = schemas[schemaKey];
+                schema.fields.forEach((field, index) => {
+                    const isCommon = commonFields.includes(field);
+                    const otherSchemas = Object.entries(schemas)
+                        .filter(([key, s]) => key !== schemaKey && s.fields.includes(field))
+                        .map(([_, s]) => s.name);
+
+                    html += `<tr>
+                        ${index === 0 ? `<td rowspan="${schema.fields.length}" style="background: ${schema.color}; color: white; font-weight: bold; vertical-align: top;">${schema.name}</td>` : ''}
+                        <td>${field}</td>
+                        <td><span class="field-tag ${isCommon ? 'common' : 'unique'}">${isCommon ? 'Common' : otherSchemas.length > 0 ? 'Shared' : 'Unique'}</span></td>
+                        <td>${otherSchemas.length > 0 ? otherSchemas.join(', ') : '—'}</td>
+                    </tr>`;
+                });
+            });
+
+            html += '</tbody>';
+            table.innerHTML = html;
+        }
+
+        function openDetailPanel(schemaKey) {
+            const schema = schemas[schemaKey];
+            const panel = document.getElementById('detail-panel');
+            const header = document.getElementById('detail-header');
+            const title = document.getElementById('detail-title');
+            const subtitle = document.getElementById('detail-subtitle');
+            const content = document.getElementById('detail-content');
+
+            header.style.borderColor = schema.color;
+            title.textContent = schema.name;
+            subtitle.textContent = `${schema.fields.length} fields • ${schema.file}`;
+
+            const commonInSchema = schema.fields.filter(f => commonFields.includes(f));
+            const partialInSchema = schema.fields.filter(f => partialCommonFields.includes(f));
+            const uniqueInSchema = schema.fields.filter(f => 
+                !commonFields.includes(f) && !partialCommonFields.includes(f)
+            );
+
+            let html = '';
+
+            if (commonInSchema.length > 0) {
+                html += `<h4 class="section-title">Universal Fields (${commonInSchema.length})</h4>
+                    <ul class="field-list">`;
+                commonInSchema.forEach(field => {
+                    html += `<li class="common">${field} <span class="badge">All schemas</span></li>`;
+                });
+                html += '</ul>';
+            }
+
+            if (partialInSchema.length > 0) {
+                html += `<h4 class="section-title">Shared Fields (${partialInSchema.length})</h4>
+                    <ul class="field-list">`;
+                partialInSchema.forEach(field => {
+                    const count = fieldOccurrences[field];
+                    html += `<li class="common">${field} <span class="badge">${count} schemas</span></li>`;
+                });
+                html += '</ul>';
+            }
+
+            if (uniqueInSchema.length > 0) {
+                html += `<h4 class="section-title">Unique Fields (${uniqueInSchema.length})</h4>
+                    <ul class="field-list">`;
+                uniqueInSchema.forEach(field => {
+                    html += `<li class="unique">${field} <span class="badge">Only here</span></li>`;
+                });
+                html += '</ul>';
+            }
+
+            content.innerHTML = html;
+            panel.classList.add('open');
+            overlay.classList.add('open');
+        }
+
+        function closeDetailPanel() {
+            detailPanel.classList.remove('open');
+            overlay.classList.remove('open');
+        }
+
+        // Initial render
+        updateView();
+        window.addEventListener('resize', drawConnections);
+    </script>
+</body>
+</html>
+
