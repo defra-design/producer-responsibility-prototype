@@ -46,6 +46,20 @@
             margin-top: 8px;
         }
 
+        .source-info {
+            margin-top: 12px;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .source-info code {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
         .container {
             max-width: 1600px;
             margin: 0 auto;
@@ -66,7 +80,19 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
             border-left: 4px solid var(--govuk-blue);
             flex: 1;
-            min-width: 200px;
+            min-width: 150px;
+        }
+
+        .stat-card:nth-child(4) {
+            border-left-color: var(--govuk-green);
+        }
+
+        .stat-card:nth-child(5) {
+            border-left-color: #ffc107;
+        }
+
+        .stat-card:nth-child(6) {
+            border-left-color: var(--govuk-grey);
         }
 
         .stat-card h3 {
@@ -144,6 +170,14 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .schema-btn .name {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .schema-btn .count {
@@ -152,6 +186,7 @@
             padding: 2px 8px;
             border-radius: 10px;
             font-size: 12px;
+            flex-shrink: 0;
         }
 
         .schema-btn.active .count {
@@ -212,6 +247,8 @@
             margin-bottom: 25px;
             padding-bottom: 15px;
             border-bottom: 2px solid var(--govuk-light-grey);
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .content-header h2 {
@@ -240,6 +277,13 @@
         .diagram-container {
             min-height: 500px;
             position: relative;
+            overflow: auto;
+        }
+
+        .diagram-wrapper {
+            position: relative;
+            min-width: 100%;
+            min-height: 450px;
         }
 
         .schema-node {
@@ -248,7 +292,8 @@
             border: 3px solid;
             border-radius: 12px;
             padding: 20px;
-            min-width: 220px;
+            min-width: 200px;
+            max-width: 250px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -260,11 +305,12 @@
         }
 
         .schema-node h3 {
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 8px;
+            word-break: break-word;
         }
 
         .schema-node .field-count {
@@ -412,6 +458,7 @@
         .detail-header h2 {
             font-size: 20px;
             margin-bottom: 5px;
+            padding-right: 40px;
         }
 
         .detail-header .close-btn {
@@ -505,18 +552,6 @@
             display: block;
         }
 
-        /* Colors for schemas */
-        .color-brand { background: #e74c3c; }
-        .border-brand { border-color: #e74c3c; }
-        .color-org { background: #3498db; }
-        .border-org { border-color: #3498db; }
-        .color-partner { background: #9b59b6; }
-        .border-partner { border-color: #9b59b6; }
-        .color-subsidiary { background: #27ae60; }
-        .border-subsidiary { border-color: #27ae60; }
-        .color-packaging { background: #f39c12; }
-        .border-packaging { border-color: #f39c12; }
-
         /* SVG Lines */
         .connection-lines {
             position: absolute;
@@ -566,6 +601,58 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
+        .common-highlight.no-common {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+            border-color: #ffc107;
+        }
+
+        .common-highlight.no-common h3 {
+            color: #856404;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--govuk-grey);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--govuk-light-grey);
+            border-top-color: var(--govuk-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* File list */
+        .file-list {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--govuk-light-grey);
+        }
+
+        .file-list h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--govuk-grey);
+        }
+
+        .file-item {
+            font-size: 11px;
+            padding: 6px 10px;
+            background: var(--govuk-light-grey);
+            border-radius: 4px;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
         @media (max-width: 1200px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -581,161 +668,98 @@
     <div class="header">
         <h1>CSV file data schema relationships</h1>
         <p>Visualisation of data templates, common and unique fields</p>
+        <div class="source-info">
+            📁 Source folder: <code>/app/assets/downloads/csv_templates/</code>
+        </div>
     </div>
 
     <div class="container">
         <div class="stats-bar">
             <div class="stat-card">
-                <h3>Total Schemas</h3>
-                <div class="number">5</div>
+                <h3>Total schemas</h3>
+                <div class="number" id="stat-schemas">-</div>
             </div>
             <div class="stat-card">
-                <h3>Total Fields</h3>
-                <div class="number">109</div>
+                <h3>Total fields</h3>
+                <div class="number" id="stat-total">-</div>
             </div>
             <div class="stat-card">
-                <h3>Common Fields</h3>
-                <div class="number">2</div>
+                <h3>Distinct fields</h3>
+                <div class="number" id="stat-fields">-</div>
             </div>
             <div class="stat-card">
-                <h3>Unique Fields</h3>
-                <div class="number">107</div>
+                <h3>Universal fields</h3>
+                <div class="number" id="stat-common">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Shared fields</h3>
+                <div class="number" id="stat-shared">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Schema-specific</h3>
+                <div class="number" id="stat-unique">-</div>
             </div>
         </div>
 
         <div class="main-content">
             <div class="sidebar">
-                <h2>Data Schemas</h2>
-                <ul class="schema-list">
-                    <li>
-                        <button class="schema-btn active" data-schema="all">
-                            <span class="dot" style="background: linear-gradient(135deg, #e74c3c, #3498db);"></span>
-                            All Schemas
-                            <span class="count">5</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="schema-btn" data-schema="brand">
-                            <span class="dot color-brand"></span>
-                            Brand Details
-                            <span class="count">4</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="schema-btn" data-schema="organisation">
-                            <span class="dot color-org"></span>
-                            Organisation Details
-                            <span class="count">77</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="schema-btn" data-schema="partner">
-                            <span class="dot color-partner"></span>
-                            Partner Details
-                            <span class="count">6</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="schema-btn" data-schema="subsidiary">
-                            <span class="dot color-subsidiary"></span>
-                            Subsidiary Details
-                            <span class="count">7</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="schema-btn" data-schema="packaging">
-                            <span class="dot color-packaging"></span>
-                            Packaging Data
-                            <span class="count">15</span>
-                        </button>
+                <h2>Data schemas</h2>
+                <ul class="schema-list" id="schema-list">
+                    <li class="loading">
+                        <div class="loading-spinner"></div>
+                        Loading schemas...
                     </li>
                 </ul>
 
                 <div class="view-toggle">
-                    <h3>View Mode</h3>
+                    <h3>View mode</h3>
                     <div class="toggle-btns">
                         <button class="toggle-btn active" data-view="diagram">Diagram</button>
                         <button class="toggle-btn" data-view="matrix">Matrix</button>
                         <button class="toggle-btn" data-view="table">Table</button>
                     </div>
                 </div>
+
+                <div class="file-list" id="file-list">
+                    <h3>Source files</h3>
+                </div>
             </div>
 
             <div class="content-area">
                 <div class="content-header">
-                    <h2 id="view-title">Schema Relationship Diagram</h2>
+                    <h2 id="view-title">Schema relationship diagram</h2>
                     <div class="legend">
                         <div class="legend-item">
                             <span class="legend-dot" style="background: var(--govuk-green);"></span>
-                            Common Field
+                            Common field
                         </div>
                         <div class="legend-item">
                             <span class="legend-dot" style="background: var(--govuk-border);"></span>
-                            Unique Field
+                            Unique field
                         </div>
                     </div>
                 </div>
 
-                <div class="common-highlight">
+                <div class="common-highlight" id="common-highlight">
                     <h3>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
                         </svg>
-                        Universal Fields (Present in ALL schemas)
+                        Universal fields (present in all schemas)
                     </h3>
-                    <div class="fields">
-                        <span class="field">organisation_id</span>
-                        <span class="field">subsidiary_id</span>
+                    <div class="fields" id="common-fields">
+                        Loading...
                     </div>
                 </div>
 
                 <!-- Diagram View -->
                 <div id="diagram-view" class="diagram-container">
-                    <svg class="connection-lines" id="connection-svg"></svg>
-                    
-                    <div class="schema-node border-org" style="top: 50px; left: 50%;" data-schema="organisation" id="node-org">
-                        <h3><span class="dot color-org"></span> Organisation Details</h3>
-                        <div class="field-count">77 fields</div>
-                        <div class="common-fields">
-                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
-                            <strong>Shared:</strong> organisation_name, companies_house_number, organisation_size
-                        </div>
-                    </div>
-
-                    <div class="schema-node border-brand" style="top: 280px; left: 80px;" data-schema="brand" id="node-brand">
-                        <h3><span class="dot color-brand"></span> Brand Details</h3>
-                        <div class="field-count">4 fields</div>
-                        <div class="common-fields">
-                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
-                            <strong>Unique:</strong> brand_name, brand_type_code
-                        </div>
-                    </div>
-
-                    <div class="schema-node border-partner" style="top: 280px; left: 340px;" data-schema="partner" id="node-partner">
-                        <h3><span class="dot color-partner"></span> Partner Details</h3>
-                        <div class="field-count">6 fields</div>
-                        <div class="common-fields">
-                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
-                            <strong>Unique:</strong> partner_first_name, partner_last_name...
-                        </div>
-                    </div>
-
-                    <div class="schema-node border-subsidiary" style="top: 280px; left: 600px;" data-schema="subsidiary" id="node-subsidiary">
-                        <h3><span class="dot color-subsidiary"></span> Subsidiary Details</h3>
-                        <div class="field-count">7 fields</div>
-                        <div class="common-fields">
-                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
-                            <strong>Shared:</strong> organisation_name, companies_house_number
-                        </div>
-                    </div>
-
-                    <div class="schema-node border-packaging" style="top: 280px; left: 860px;" data-schema="packaging" id="node-packaging">
-                        <h3><span class="dot color-packaging"></span> Packaging Data</h3>
-                        <div class="field-count">15 fields</div>
-                        <div class="common-fields">
-                            <strong>Common:</strong> organisation_id, subsidiary_id<br>
-                            <strong>Shared:</strong> organisation_size
+                    <div class="diagram-wrapper" id="diagram-wrapper">
+                        <svg class="connection-lines" id="connection-svg"></svg>
+                        <div class="loading">
+                            <div class="loading-spinner"></div>
+                            Loading diagram...
                         </div>
                     </div>
                 </div>
@@ -761,7 +785,7 @@
     
     <div class="detail-panel" id="detail-panel">
         <div class="detail-header" id="detail-header">
-            <h2 id="detail-title">Schema Details</h2>
+            <h2 id="detail-title">Schema details</h2>
             <p id="detail-subtitle"></p>
             <button class="close-btn" id="close-panel">&times;</button>
         </div>
@@ -771,171 +795,359 @@
     </div>
 
     <script>
-        // Schema definitions
-        const schemas = {
-            brand: {
-                name: 'Brand Details',
-                color: '#e74c3c',
-                file: 'epr_brand_details_template.csv',
-                fields: ['organisation_id', 'subsidiary_id', 'brand_name', 'brand_type_code']
-            },
-            organisation: {
-                name: 'Organisation Details',
-                color: '#3498db',
-                file: 'epr_organisation_details_template.csv',
-                fields: [
-                    'organisation_id', 'subsidiary_id', 'organisation_name', 'trading_name', 
-                    'companies_house_number', 'home_nation_code', 'main_activity_sic', 
-                    'organisation_type_code', 'organisation_sub_type_code',
-                    'packaging_activity_so', 'packaging_activity_pf', 'packaging_activity_im',
-                    'packaging_activity_se', 'packaging_activity_hl', 'packaging_activity_om',
-                    'packaging_activity_sl', 'registration_type_code', 'turnover', 'total_tonnage',
-                    'produce_blank_packaging_flag', 'liable_for_disposal_costs_flag',
-                    'meet_reporting_requirements_flag',
-                    'registered_addr_line1', 'registered_addr_line2', 'registered_city',
-                    'registered_addr_county', 'registered_addr_postcode', 'registered_addr_country',
-                    'registered_addr_phone_number',
-                    'audit_addr_line1', 'audit_addr_line2', 'audit_addr_city',
-                    'audit_addr_county', 'audit_addr_postcode', 'audit_addr_country',
-                    'service_of_notice_addr_line1', 'service_of_notice_addr_line2',
-                    'service_of_notice_addr_city', 'service_of_notice_addr_county',
-                    'service_of_notice_addr_postcode', 'service_of_notice_addr_country',
-                    'service_of_notice_addr_phone_number',
-                    'principal_addr_line1', 'principal_addr_line2', 'principal_addr_city',
-                    'principal_addr_county', 'principal_addr_postcode', 'principal_addr_country',
-                    'principal_addr_phone_number',
-                    'sole_trader_first_name', 'sole_trader_last_name', 'sole_trader_phone_number',
-                    'sole_trader_email',
-                    'approved_person_first_name', 'approved_person_last_name',
-                    'approved_person_phone_number', 'approved_person_email', 'approved_person_job_title',
-                    'delegated_person_first_name', 'delegated_person_last_name',
-                    'delegated_person_phone_number', 'delegated_person_email', 'delegated_person_job_title',
-                    'primary_contact_person_first_name', 'primary_contact_person_last_name',
-                    'primary_contact_person_phone_number', 'primary_contact_person_email',
-                    'primary_contact_person_job_title',
-                    'secondary_contact_person_first_name', 'secondary_contact_person_last_name',
-                    'secondary_contact_person_phone_number', 'secondary_contact_person_email',
-                    'secondary_contact_person_job_title',
-                    'organisation_size', 'leaver_code', 'leaver_date', 'organisation_change_reason',
-                    'joiner_date'
-                ]
-            },
-            partner: {
-                name: 'Partner Details',
-                color: '#9b59b6',
-                file: 'epr_partner_details_template.csv',
-                fields: [
-                    'organisation_id', 'subsidiary_id', 'partner_first_name', 
-                    'partner_last_name', 'partner_phone_number', 'partner_email'
-                ]
-            },
-            subsidiary: {
-                name: 'Subsidiary Details',
-                color: '#27ae60',
-                file: 'epr_subsidiary_details_template.csv',
-                fields: [
-                    'organisation_id', 'subsidiary_id', 'organisation_name',
-                    'companies_house_number', 'parent_child', 'franchisee_licensee_tenant',
-                    'nation_code'
-                ]
-            },
-            packaging: {
-                name: 'Packaging Data',
-                color: '#f39c12',
-                file: 'packaging_data_example_file.csv',
-                fields: [
-                    'organisation_id', 'subsidiary_id', 'organisation_size', 'submission_period',
-                    'packaging_activity', 'packaging_type', 'packaging_class', 'packaging_material',
-                    'packaging_material_subtype', 'from_country', 'to_country',
-                    'packaging_material_weight', 'packaging_material_units',
-                    'transitional_packaging_units', 'ram_rag_rating'
-                ]
-            }
-        };
-
-        // Find common fields
-        const allFields = new Set();
-        const fieldOccurrences = {};
+        // Configuration - CSV files from csv_templates folder
+        const CSV_BASE_PATH = '/public/downloads/csv_templates/';
         
-        Object.values(schemas).forEach(schema => {
-            schema.fields.forEach(field => {
-                allFields.add(field);
-                fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
-            });
-        });
+        // Color palette for schemas
+        const schemaColors = [
+            '#e74c3c', // Red
+            '#3498db', // Blue
+            '#9b59b6', // Purple
+            '#27ae60', // Green
+            '#f39c12', // Orange
+            '#1abc9c', // Teal
+            '#e91e63', // Pink
+            '#00bcd4', // Cyan
+            '#ff5722', // Deep Orange
+            '#673ab7'  // Deep Purple
+        ];
 
-        const commonFields = Object.entries(fieldOccurrences)
-            .filter(([_, count]) => count === Object.keys(schemas).length)
-            .map(([field]) => field);
+        // CSV files to load from csv_templates folder
+        const csvFiles = [
+            { file: 'epr_organisation_details_template (9).csv', name: 'Organisation details' },
+            { file: 'epr_brand_details_template (3).csv', name: 'Brand details' },
+            { file: 'epr_partner_details_template (4).csv', name: 'Partner details' },
+            { file: 'epr_subsidiary_details_template_v0.8.csv', name: 'Subsidiary details' },
+            { file: 'packaging_data_example_file_2025_LP_submission_v4.csv', name: 'Packaging data' }
+        ];
 
-        const partialCommonFields = Object.entries(fieldOccurrences)
-            .filter(([_, count]) => count > 1 && count < Object.keys(schemas).length)
-            .map(([field]) => field);
-
-        // DOM elements
-        const schemaButtons = document.querySelectorAll('.schema-btn');
-        const viewButtons = document.querySelectorAll('.toggle-btn');
-        const diagramView = document.getElementById('diagram-view');
-        const matrixView = document.getElementById('matrix-view');
-        const tableView = document.getElementById('table-view');
-        const detailPanel = document.getElementById('detail-panel');
-        const overlay = document.getElementById('overlay');
-        const viewTitle = document.getElementById('view-title');
-
+        // Global state
+        let schemas = {};
+        let allFields = new Set();
+        let fieldOccurrences = {};
+        let commonFields = [];
+        let partialCommonFields = [];
         let currentView = 'diagram';
         let currentSchema = 'all';
 
-        // Event listeners
-        schemaButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                schemaButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentSchema = btn.dataset.schema;
-                updateView();
-            });
-        });
+        // Parse CSV header to get field names
+        function parseCSVHeader(csvText) {
+            const lines = csvText.trim().split('\n');
+            if (lines.length === 0) return [];
+            
+            // Get the first line (header) and clean it
+            const header = lines[0].replace(/\r/g, '').trim();
+            
+            // Parse CSV fields (handling quoted fields)
+            const fields = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < header.length; i++) {
+                const char = header[i];
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    fields.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            // Don't forget the last field
+            if (current.trim().length > 0) {
+                fields.push(current.trim());
+            }
+            
+            return fields.filter(f => f.length > 0);
+        }
 
-        viewButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                viewButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentView = btn.dataset.view;
-                updateView();
-            });
-        });
-
-        document.querySelectorAll('.schema-node').forEach(node => {
-            node.addEventListener('click', () => {
-                openDetailPanel(node.dataset.schema);
-            });
-        });
-
-        document.getElementById('close-panel').addEventListener('click', closeDetailPanel);
-        overlay.addEventListener('click', closeDetailPanel);
-
-        function updateView() {
-            diagramView.style.display = currentView === 'diagram' ? 'block' : 'none';
-            matrixView.style.display = currentView === 'matrix' ? 'block' : 'none';
-            tableView.style.display = currentView === 'table' ? 'block' : 'none';
-
-            switch(currentView) {
-                case 'diagram':
-                    viewTitle.textContent = 'Schema Relationship Diagram';
-                    updateDiagram();
-                    break;
-                case 'matrix':
-                    viewTitle.textContent = 'Field Comparison Matrix';
-                    renderMatrix();
-                    break;
-                case 'table':
-                    viewTitle.textContent = 'Detailed Field Listing';
-                    renderTable();
-                    break;
+        // Load a CSV file and extract schema
+        async function loadCSV(fileConfig, index) {
+            try {
+                const response = await fetch(CSV_BASE_PATH + fileConfig.file);
+                if (!response.ok) {
+                    console.warn(`Failed to load ${fileConfig.file}: ${response.status}`);
+                    return null;
+                }
+                
+                const text = await response.text();
+                const fields = parseCSVHeader(text);
+                
+                return {
+                    key: `schema_${index}`,
+                    name: fileConfig.name,
+                    file: fileConfig.file,
+                    color: schemaColors[index % schemaColors.length],
+                    fields: fields
+                };
+            } catch (error) {
+                console.warn(`Error loading ${fileConfig.file}:`, error);
+                return null;
             }
         }
 
+        // Load all CSV files
+        async function loadAllSchemas() {
+            const loadedSchemas = await Promise.all(
+                csvFiles.map((config, index) => loadCSV(config, index))
+            );
+            
+            // Filter out failed loads and build schemas object
+            schemas = {};
+            loadedSchemas.forEach(schema => {
+                if (schema) {
+                    schemas[schema.key] = schema;
+                }
+            });
+            
+            // Calculate field statistics
+            allFields = new Set();
+            fieldOccurrences = {};
+            
+            Object.values(schemas).forEach(schema => {
+                schema.fields.forEach(field => {
+                    allFields.add(field);
+                    fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
+                });
+            });
+
+            const schemaCount = Object.keys(schemas).length;
+            
+            commonFields = Object.entries(fieldOccurrences)
+                .filter(([_, count]) => count === schemaCount)
+                .map(([field]) => field);
+
+            partialCommonFields = Object.entries(fieldOccurrences)
+                .filter(([_, count]) => count > 1 && count < schemaCount)
+                .map(([field]) => field);
+        }
+
+        // Update statistics display
+        function updateStats() {
+            const schemaCount = Object.keys(schemas).length;
+            const totalFields = Object.values(schemas).reduce((sum, s) => sum + s.fields.length, 0);
+            const totalDistinctFields = allFields.size;
+            const universalFields = commonFields.length;
+            const sharedFields = partialCommonFields.length;
+            const schemaSpecificFields = totalDistinctFields - universalFields - sharedFields;
+
+            document.getElementById('stat-schemas').textContent = schemaCount;
+            document.getElementById('stat-total').textContent = totalFields;
+            document.getElementById('stat-fields').textContent = totalDistinctFields;
+            document.getElementById('stat-common').textContent = universalFields;
+            document.getElementById('stat-shared').textContent = sharedFields;
+            document.getElementById('stat-unique').textContent = schemaSpecificFields;
+        }
+
+        // Update common fields highlight
+        function updateCommonHighlight() {
+            const container = document.getElementById('common-highlight');
+            const fieldsDiv = document.getElementById('common-fields');
+            
+            if (commonFields.length === 0 && partialCommonFields.length === 0) {
+                container.classList.add('no-common');
+                container.querySelector('h3').innerHTML = `
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    No shared fields found
+                `;
+                fieldsDiv.innerHTML = '<span class="field" style="background: #fff3cd;">No fields are shared between schemas</span>';
+            } else {
+                container.classList.remove('no-common');
+                container.querySelector('h3').innerHTML = `
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    Shared fields across schemas
+                `;
+                
+                let html = '';
+                if (commonFields.length > 0) {
+                    html += `<div style="margin-bottom: 10px;"><strong style="font-size: 12px; color: #155724;">Universal (all ${Object.keys(schemas).length} schemas):</strong></div>`;
+                    html += commonFields.map(f => 
+                        `<span class="field" style="border: 2px solid #00703c;">${f}</span>`
+                    ).join('');
+                }
+                if (partialCommonFields.length > 0) {
+                    html += `<div style="margin: 15px 0 10px 0;"><strong style="font-size: 12px; color: #856404;">Shared (2+ schemas):</strong></div>`;
+                    html += partialCommonFields.map(f => 
+                        `<span class="field" style="background: #fff3cd; border: 2px solid #ffc107;">${f} <small>(${fieldOccurrences[f]})</small></span>`
+                    ).join('');
+                }
+                fieldsDiv.innerHTML = html;
+            }
+        }
+
+        // Render schema list in sidebar
+        function renderSchemaList() {
+            const list = document.getElementById('schema-list');
+            const schemaKeys = Object.keys(schemas);
+            
+            let html = `
+                <li>
+                    <button class="schema-btn active" data-schema="all">
+                        <span class="dot" style="background: linear-gradient(135deg, ${schemaColors[0]}, ${schemaColors[1]});"></span>
+                        <span class="name">All schemas</span>
+                        <span class="count">${schemaKeys.length}</span>
+                    </button>
+                </li>
+            `;
+            
+            schemaKeys.forEach(key => {
+                const schema = schemas[key];
+                html += `
+                    <li>
+                        <button class="schema-btn" data-schema="${key}">
+                            <span class="dot" style="background: ${schema.color};"></span>
+                            <span class="name">${schema.name}</span>
+                            <span class="count">${schema.fields.length}</span>
+                        </button>
+                    </li>
+                `;
+            });
+            
+            list.innerHTML = html;
+            
+            // Add event listeners
+            document.querySelectorAll('.schema-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.schema-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentSchema = btn.dataset.schema;
+                    updateView();
+                });
+            });
+        }
+
+        // Render file list
+        function renderFileList() {
+            const container = document.getElementById('file-list');
+            const schemaKeys = Object.keys(schemas);
+            
+            let html = '<h3>Source files</h3>';
+            schemaKeys.forEach(key => {
+                html += `<div class="file-item">${schemas[key].file}</div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Render diagram
+        function renderDiagram() {
+            const wrapper = document.getElementById('diagram-wrapper');
+            const schemaKeys = Object.keys(schemas);
+            const schemaCount = schemaKeys.length;
+            
+            if (schemaCount === 0) {
+                wrapper.innerHTML = '<div class="loading">No schemas loaded</div>';
+                return;
+            }
+            
+            // Calculate positions - central hub layout
+            const centerX = 450;
+            const centerY = 60;
+            const radius = 320;
+            const startAngle = Math.PI * 0.2;
+            const endAngle = Math.PI * 0.8;
+            
+            let html = '<svg class="connection-lines" id="connection-svg"></svg>';
+            
+            // Add central "hub" showing common fields
+            html += `
+                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 120}px; border-color: var(--govuk-green); min-width: 240px;" id="node-hub">
+                    <h3><span class="dot" style="background: var(--govuk-green);"></span> Common fields hub</h3>
+                    <div class="field-count">${commonFields.length} universal + ${partialCommonFields.length} shared fields</div>
+                    <div class="common-fields">
+                        <strong>Universal:</strong> ${commonFields.join(', ') || 'None'}<br>
+                        <strong>Partial:</strong> ${partialCommonFields.slice(0, 3).join(', ')}${partialCommonFields.length > 3 ? '...' : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Position schema nodes in an arc below the hub
+            schemaKeys.forEach((key, index) => {
+                const schema = schemas[key];
+                const angle = startAngle + (endAngle - startAngle) * (index / Math.max(schemaCount - 1, 1));
+                const x = centerX + Math.cos(angle) * radius - 100;
+                const y = centerY + 200 + Math.sin(angle) * 120;
+                
+                const schemaCommon = schema.fields.filter(f => commonFields.includes(f));
+                const schemaPartial = schema.fields.filter(f => partialCommonFields.includes(f));
+                const schemaUnique = schema.fields.filter(f => 
+                    !commonFields.includes(f) && !partialCommonFields.includes(f)
+                );
+                
+                html += `
+                    <div class="schema-node" style="top: ${y}px; left: ${x}px; border-color: ${schema.color};" data-schema="${key}" id="node-${key}">
+                        <h3><span class="dot" style="background: ${schema.color};"></span> ${schema.name}</h3>
+                        <div class="field-count">${schema.fields.length} fields</div>
+                        <div class="common-fields">
+                            <strong>Common:</strong> ${schemaCommon.length} fields<br>
+                            <strong>Shared:</strong> ${schemaPartial.length} fields<br>
+                            <strong>Unique:</strong> ${schemaUnique.length} fields
+                        </div>
+                    </div>
+                `;
+            });
+            
+            wrapper.innerHTML = html;
+            wrapper.style.minHeight = '500px';
+            
+            // Add click handlers to nodes
+            document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
+                node.addEventListener('click', () => {
+                    openDetailPanel(node.dataset.schema);
+                });
+            });
+            
+            // Draw connections after a short delay to ensure DOM is ready
+            setTimeout(drawConnections, 100);
+        }
+
+        // Draw connection lines
+        function drawConnections() {
+            const svg = document.getElementById('connection-svg');
+            if (!svg) return;
+            
+            svg.innerHTML = '';
+            
+            const hubNode = document.getElementById('node-hub');
+            const diagramView = document.getElementById('diagram-view');
+            
+            if (!hubNode || !diagramView) return;
+            
+            const hubRect = hubNode.getBoundingClientRect();
+            const containerRect = diagramView.getBoundingClientRect();
+            
+            const hubX = hubRect.left - containerRect.left + hubRect.width / 2;
+            const hubY = hubRect.top - containerRect.top + hubRect.height;
+
+            Object.keys(schemas).forEach(key => {
+                const node = document.getElementById(`node-${key}`);
+                if (!node) return;
+                
+                const nodeRect = node.getBoundingClientRect();
+                const nodeX = nodeRect.left - containerRect.left + nodeRect.width / 2;
+                const nodeY = nodeRect.top - containerRect.top;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', hubX);
+                line.setAttribute('y1', hubY);
+                line.setAttribute('x2', nodeX);
+                line.setAttribute('y2', nodeY);
+                line.setAttribute('stroke', schemas[key].color);
+                svg.appendChild(line);
+            });
+        }
+
+        // Update diagram visibility based on selection
         function updateDiagram() {
-            document.querySelectorAll('.schema-node').forEach(node => {
+            document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
                 if (currentSchema === 'all' || node.dataset.schema === currentSchema) {
                     node.style.opacity = '1';
                     node.style.transform = 'scale(1)';
@@ -947,43 +1159,14 @@
             drawConnections();
         }
 
-        function drawConnections() {
-            const svg = document.getElementById('connection-svg');
-            svg.innerHTML = '';
-            
-            const orgNode = document.getElementById('node-org');
-            const nodes = ['node-brand', 'node-partner', 'node-subsidiary', 'node-packaging'];
-            
-            const orgRect = orgNode.getBoundingClientRect();
-            const containerRect = diagramView.getBoundingClientRect();
-            
-            const orgX = orgRect.left - containerRect.left + orgRect.width / 2;
-            const orgY = orgRect.top - containerRect.top + orgRect.height;
-
-            nodes.forEach(nodeId => {
-                const node = document.getElementById(nodeId);
-                const nodeRect = node.getBoundingClientRect();
-                const nodeX = nodeRect.left - containerRect.left + nodeRect.width / 2;
-                const nodeY = nodeRect.top - containerRect.top;
-
-                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                line.setAttribute('x1', orgX);
-                line.setAttribute('y1', orgY);
-                line.setAttribute('x2', nodeX);
-                line.setAttribute('y2', nodeY);
-                svg.appendChild(line);
-            });
-        }
-
+        // Render matrix view
         function renderMatrix() {
             const table = document.getElementById('matrix-table');
             const schemaKeys = Object.keys(schemas);
             
-            // Get fields to display based on selection
             let fieldsToShow;
             if (currentSchema === 'all') {
                 fieldsToShow = Array.from(allFields).sort((a, b) => {
-                    // Sort by occurrence count (descending), then alphabetically
                     const countDiff = (fieldOccurrences[b] || 0) - (fieldOccurrences[a] || 0);
                     if (countDiff !== 0) return countDiff;
                     return a.localeCompare(b);
@@ -992,7 +1175,7 @@
                 fieldsToShow = schemas[currentSchema].fields;
             }
 
-            let html = '<thead><tr><th class="row-header">Field Name</th>';
+            let html = '<thead><tr><th class="row-header">Field name</th>';
             schemaKeys.forEach(key => {
                 html += `<th style="background: ${schemas[key].color}">${schemas[key].name}</th>`;
             });
@@ -1014,6 +1197,7 @@
             table.innerHTML = html;
         }
 
+        // Render table view
         function renderTable() {
             const table = document.getElementById('schema-table');
             
@@ -1024,7 +1208,7 @@
                 schemasToShow = [currentSchema];
             }
 
-            let html = '<thead><tr><th>Schema</th><th>Field Name</th><th>Type</th><th>Also In</th></tr></thead><tbody>';
+            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
 
             schemasToShow.forEach(schemaKey => {
                 const schema = schemas[schemaKey];
@@ -1047,8 +1231,38 @@
             table.innerHTML = html;
         }
 
+        // Update view based on current selection
+        function updateView() {
+            const diagramView = document.getElementById('diagram-view');
+            const matrixView = document.getElementById('matrix-view');
+            const tableView = document.getElementById('table-view');
+            const viewTitle = document.getElementById('view-title');
+
+            diagramView.style.display = currentView === 'diagram' ? 'block' : 'none';
+            matrixView.style.display = currentView === 'matrix' ? 'block' : 'none';
+            tableView.style.display = currentView === 'table' ? 'block' : 'none';
+
+            switch(currentView) {
+                case 'diagram':
+                    viewTitle.textContent = 'Schema relationship diagram';
+                    updateDiagram();
+                    break;
+                case 'matrix':
+                    viewTitle.textContent = 'Field comparison matrix';
+                    renderMatrix();
+                    break;
+                case 'table':
+                    viewTitle.textContent = 'Detailed field listing';
+                    renderTable();
+                    break;
+            }
+        }
+
+        // Open detail panel
         function openDetailPanel(schemaKey) {
             const schema = schemas[schemaKey];
+            if (!schema) return;
+            
             const panel = document.getElementById('detail-panel');
             const header = document.getElementById('detail-header');
             const title = document.getElementById('detail-title');
@@ -1068,16 +1282,16 @@
             let html = '';
 
             if (commonInSchema.length > 0) {
-                html += `<h4 class="section-title">Universal Fields (${commonInSchema.length})</h4>
+                html += `<h4 class="section-title">Universal fields (${commonInSchema.length})</h4>
                     <ul class="field-list">`;
                 commonInSchema.forEach(field => {
-                    html += `<li class="common">${field} <span class="badge">All schemas</span></li>`;
+                    html += `<li class="common">${field} <span class="badge">all schemas</span></li>`;
                 });
                 html += '</ul>';
             }
 
             if (partialInSchema.length > 0) {
-                html += `<h4 class="section-title">Shared Fields (${partialInSchema.length})</h4>
+                html += `<h4 class="section-title">Shared fields (${partialInSchema.length})</h4>
                     <ul class="field-list">`;
                 partialInSchema.forEach(field => {
                     const count = fieldOccurrences[field];
@@ -1087,28 +1301,55 @@
             }
 
             if (uniqueInSchema.length > 0) {
-                html += `<h4 class="section-title">Unique Fields (${uniqueInSchema.length})</h4>
+                html += `<h4 class="section-title">Unique fields (${uniqueInSchema.length})</h4>
                     <ul class="field-list">`;
                 uniqueInSchema.forEach(field => {
-                    html += `<li class="unique">${field} <span class="badge">Only here</span></li>`;
+                    html += `<li class="unique">${field} <span class="badge">only here</span></li>`;
                 });
                 html += '</ul>';
             }
 
             content.innerHTML = html;
             panel.classList.add('open');
-            overlay.classList.add('open');
+            document.getElementById('overlay').classList.add('open');
         }
 
+        // Close detail panel
         function closeDetailPanel() {
-            detailPanel.classList.remove('open');
-            overlay.classList.remove('open');
+            document.getElementById('detail-panel').classList.remove('open');
+            document.getElementById('overlay').classList.remove('open');
         }
 
-        // Initial render
-        updateView();
-        window.addEventListener('resize', drawConnections);
+        // Initialize
+        async function init() {
+            // Set up event listeners
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentView = btn.dataset.view;
+                    updateView();
+                });
+            });
+
+            document.getElementById('close-panel').addEventListener('click', closeDetailPanel);
+            document.getElementById('overlay').addEventListener('click', closeDetailPanel);
+            window.addEventListener('resize', drawConnections);
+
+            // Load schemas
+            await loadAllSchemas();
+            
+            // Update UI
+            updateStats();
+            updateCommonHighlight();
+            renderSchemaList();
+            renderFileList();
+            renderDiagram();
+            updateView();
+        }
+
+        // Start the app
+        init();
     </script>
 </body>
 </html>
-
