@@ -83,19 +83,15 @@
             min-width: 150px;
         }
 
-        .stat-card:nth-child(4) {
+        .stat-card:nth-child(3) {
             border-left-color: var(--govuk-green);
         }
 
-        .stat-card:nth-child(5) {
+        .stat-card:nth-child(4) {
             border-left-color: #ffc107;
         }
 
-        .stat-card:nth-child(6) {
-            border-left-color: var(--govuk-grey);
-        }
-
-        .stat-card:nth-child(7) {
+        .stat-card:nth-child(5) {
             border-left-color: #17a2b8;
         }
 
@@ -311,8 +307,9 @@
 
         .legend {
             display: flex;
-            gap: 20px;
-            font-size: 13px;
+            gap: 15px;
+            font-size: 12px;
+            flex-wrap: wrap;
         }
 
         .legend-item {
@@ -327,17 +324,18 @@
             border-radius: 3px;
         }
 
+
         /* Diagram View */
         .diagram-container {
-            min-height: 500px;
+            min-height: 650px;
             position: relative;
             overflow: auto;
         }
 
         .diagram-wrapper {
             position: relative;
-            min-width: 100%;
-            min-height: 450px;
+            min-width: 1100px;
+            min-height: 650px;
         }
 
         .schema-node {
@@ -631,47 +629,6 @@
             opacity: 0.6;
         }
 
-        /* Common fields highlight */
-        .common-highlight {
-            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 25px;
-            border: 2px solid var(--govuk-green);
-        }
-
-        .common-highlight h3 {
-            color: var(--govuk-green);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .common-highlight .fields {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .common-highlight .field {
-            background: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 13px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .common-highlight.no-common {
-            background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
-            border-color: #ffc107;
-        }
-
-        .common-highlight.no-common h3 {
-            color: #856404;
-        }
-
         /* Loading state */
         .loading {
             text-align: center;
@@ -746,20 +703,12 @@
                 <div class="number" id="stat-total">-</div>
             </div>
             <div class="stat-card">
-                <h3>Distinct fields</h3>
-                <div class="number" id="stat-fields">-</div>
-            </div>
-            <div class="stat-card">
                 <h3>Universal fields</h3>
                 <div class="number" id="stat-common">-</div>
             </div>
             <div class="stat-card">
                 <h3>Shared fields</h3>
                 <div class="number" id="stat-shared">-</div>
-            </div>
-            <div class="stat-card">
-                <h3>Schema-specific</h3>
-                <div class="number" id="stat-unique">-</div>
             </div>
             <div class="stat-card">
                 <h3>API available</h3>
@@ -794,33 +743,6 @@
             <div class="content-area">
                 <div class="content-header">
                     <h2 id="view-title">Schema relationship diagram</h2>
-                    <div class="legend">
-                        <div class="legend-item">
-                            <span class="legend-dot" style="background: var(--govuk-green);"></span>
-                            Common field
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-dot" style="background: var(--govuk-border);"></span>
-                            Unique field
-                        </div>
-                        <div class="legend-item">
-                            <span class="api-badge lookup">API</span>
-                            Public API available
-                        </div>
-                    </div>
-                </div>
-
-                <div class="common-highlight" id="common-highlight">
-                    <h3>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                        Universal fields (present in all schemas)
-                    </h3>
-                    <div class="fields" id="common-fields">
-                        Loading...
-                    </div>
                 </div>
 
                 <!-- Diagram View -->
@@ -921,6 +843,28 @@
                 description: 'SIC codes available from company profile',
                 canLookup: true,
                 canValidate: true
+            },
+            // Company officers from Companies House
+            'approved_person_first_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Officer/director names from company officers endpoint',
+                canLookup: true,
+                canValidate: false
+            },
+            'approved_person_last_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Officer/director names from company officers endpoint',
+                canLookup: true,
+                canValidate: false
+            },
+            'approved_person_job_title': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Officer role/occupation from company officers endpoint',
+                canLookup: true,
+                canValidate: false
             },
             'registered_addr_line1': {
                 api: 'Companies House / Postcodes.io',
@@ -1163,64 +1107,17 @@
         function updateStats() {
             const schemaCount = Object.keys(schemas).length;
             const totalFields = Object.values(schemas).reduce((sum, s) => sum + s.fields.length, 0);
-            const totalDistinctFields = allFields.size;
             const universalFields = commonFields.length;
             const sharedFields = partialCommonFields.length;
-            const schemaSpecificFields = totalDistinctFields - universalFields - sharedFields;
             
             // Count fields with API availability
             const apiFieldCount = Array.from(allFields).filter(f => getApiInfo(f) !== null).length;
 
             document.getElementById('stat-schemas').textContent = schemaCount;
             document.getElementById('stat-total').textContent = totalFields;
-            document.getElementById('stat-fields').textContent = totalDistinctFields;
             document.getElementById('stat-common').textContent = universalFields;
             document.getElementById('stat-shared').textContent = sharedFields;
-            document.getElementById('stat-unique').textContent = schemaSpecificFields;
             document.getElementById('stat-api').textContent = apiFieldCount;
-        }
-
-        // Update common fields highlight
-        function updateCommonHighlight() {
-            const container = document.getElementById('common-highlight');
-            const fieldsDiv = document.getElementById('common-fields');
-            
-            if (commonFields.length === 0 && partialCommonFields.length === 0) {
-                container.classList.add('no-common');
-                container.querySelector('h3').innerHTML = `
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                    No shared fields found
-                `;
-                fieldsDiv.innerHTML = '<span class="field" style="background: #fff3cd;">No fields are shared between schemas</span>';
-            } else {
-                container.classList.remove('no-common');
-                container.querySelector('h3').innerHTML = `
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                    </svg>
-                    Shared fields across schemas
-                `;
-                
-                let html = '';
-                if (commonFields.length > 0) {
-                    html += `<div style="margin-bottom: 10px;"><strong style="font-size: 12px; color: #155724;">Universal (all ${Object.keys(schemas).length} schemas):</strong></div>`;
-                    html += commonFields.map(f => 
-                        `<span class="field" style="border: 2px solid #00703c;">${f}</span>`
-                    ).join('');
-                }
-                if (partialCommonFields.length > 0) {
-                    html += `<div style="margin: 15px 0 10px 0;"><strong style="font-size: 12px; color: #856404;">Shared (2+ schemas):</strong></div>`;
-                    html += partialCommonFields.map(f => 
-                        `<span class="field" style="background: #fff3cd; border: 2px solid #ffc107;">${f} <small>(${fieldOccurrences[f]})</small></span>`
-                    ).join('');
-                }
-                fieldsDiv.innerHTML = html;
-            }
         }
 
         // Render schema list in sidebar
@@ -1289,11 +1186,11 @@
             }
             
             // Calculate positions - central hub layout
-            const centerX = 450;
-            const centerY = 60;
-            const radius = 320;
-            const startAngle = Math.PI * 0.2;
-            const endAngle = Math.PI * 0.8;
+            const centerX = 550;
+            const centerY = 30;
+            const radius = 480;
+            const startAngle = Math.PI * 0.15;
+            const endAngle = Math.PI * 0.85;
             
             let html = '<svg class="connection-lines" id="connection-svg"></svg>';
             
@@ -1310,7 +1207,7 @@
             
             // Add central "hub" showing common fields
             html += `
-                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 120}px; border-color: var(--govuk-green); min-width: 280px;" id="node-hub">
+                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 140}px; border-color: var(--govuk-green); min-width: 280px;" id="node-hub">
                     <h3><span class="dot" style="background: var(--govuk-green);"></span> Common fields hub</h3>
                     <div class="field-count">${commonFields.length} universal + ${partialCommonFields.length} shared fields</div>
                     <div class="common-fields">
@@ -1328,8 +1225,8 @@
             schemaKeys.forEach((key, index) => {
                 const schema = schemas[key];
                 const angle = startAngle + (endAngle - startAngle) * (index / Math.max(schemaCount - 1, 1));
-                const x = centerX + Math.cos(angle) * radius - 100;
-                const y = centerY + 200 + Math.sin(angle) * 120;
+                const x = centerX + Math.cos(angle) * radius - 125;
+                const y = centerY + 280 + Math.sin(angle) * 80;
                 
                 const schemaCommon = schema.fields.filter(f => commonFields.includes(f));
                 const schemaPartial = schema.fields.filter(f => partialCommonFields.includes(f));
@@ -1360,7 +1257,7 @@
             });
             
             wrapper.innerHTML = html;
-            wrapper.style.minHeight = '550px';
+            wrapper.style.minHeight = '650px';
             
             // Add click handlers to nodes
             document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
@@ -1513,7 +1410,7 @@
             diagramView.style.display = currentView === 'diagram' ? 'block' : 'none';
             matrixView.style.display = currentView === 'matrix' ? 'block' : 'none';
             tableView.style.display = currentView === 'table' ? 'block' : 'none';
-
+            
             switch(currentView) {
                 case 'diagram':
                     viewTitle.textContent = 'Schema relationship diagram';
@@ -1638,7 +1535,6 @@
             
             // Update UI
             updateStats();
-            updateCommonHighlight();
             renderSchemaList();
             renderFileList();
             renderDiagram();
