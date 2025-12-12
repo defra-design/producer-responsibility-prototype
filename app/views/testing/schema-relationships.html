@@ -813,6 +813,147 @@
             { file: 'packaging_data_example_file_2025_LP_submission_v4.csv', name: 'Packaging data' }
         ];
 
+        // Field descriptions (based on GOV.UK EPR guidance)
+        const fieldDescriptions = {
+            // General information
+            'organisation_id': 'The identification number assigned to an organisation when they create an account. This is 6 figures long.',
+            'subsidiary_id': 'An identification number assigned to a subsidiary by its parent company. Use the same unique ID for a subsidiary across all packaging and organisation data submissions.',
+            'organisation_name': 'Organisation name. Where applicable, this must exactly match your Companies House listing.',
+            'trading_name': 'The trading name for your organisation. Only include if different from organisation name.',
+            'companies_house_number': 'Companies House registration number. Give the full 8 digits including leading zeroes.',
+            'home_nation_code': 'Home nation code: the UK nation where an organisation is registered (EN, NI, SC, WS).',
+            'main_activity_sic': 'Main activity SIC: the Standard Industrial Classification code for your main packaging activity by tonnage.',
+            'organisation_type_code': 'Organisation type code as listed in Companies House (SOL, PAR, REG, PLC, LLP, LTD, LPA, COP, CIC, OUT, OTH).',
+            'organisation_sub_type_code': 'Organisation sub-type (LIC, POB, FRA, NAO, HCY, SUB, LFR, TEN, OTH).',
+            
+            // Packaging activities
+            'packaging_activity_so': 'Supplied under your brand: does the organisation supply goods to the UK market in primary, secondary or shipment packaging under its own brand?',
+            'packaging_activity_pf': 'Packed or filled as unbranded: does the organisation place goods into packaging that is unbranded when it is sold?',
+            'packaging_activity_im': 'Imported: does the organisation import packaging that contains goods into the UK to sell?',
+            'packaging_activity_se': 'Supplied as empty: does the organisation sell empty packaging to businesses with annual turnover less than £2 million and supply less than 50 tonnes of packaging a year?',
+            'packaging_activity_hl': 'Hired or loaned: does the organisation hire or loan out reusable packaging to UK organisations?',
+            'packaging_activity_om': 'Supplied through an online marketplace: does the organisation own an online marketplace that allows non-UK organisations to sell packaged products in the UK?',
+            'packaging_activity_sl': 'Selling: does the organisation sell empty or filled packaging directly to end consumers?',
+            
+            // Registration details
+            'registration_type_code': 'Registration type code: whether you are registering as a group (GR) or an individual (IN).',
+            'turnover': 'The organisation\'s most recent annual turnover in millions to 2 decimal places, based on the last audited accounts.',
+            'total_tonnage': 'Total weight of all packaging activities in the calculation year combined, in tonnes.',
+            'produce_blank_packaging_flag': 'Does the organisation put packaging on the market which has no brand names, identifying marks or trademarks?',
+            'liable_for_disposal_costs_flag': 'Does the organisation place household packaging on the market?',
+            'meet_reporting_requirements_flag': 'Confirm that you are able to oversee the process for this organisation to report its packaging activities.',
+            'organisation_size': 'Small or large organisation classification (S or L) based on EPR packaging thresholds.',
+            
+            // Registered address
+            'registered_addr_line1': 'Registered address line 1 (Companies House registered address).',
+            'registered_addr_line2': 'Registered address line 2.',
+            'registered_city': 'Registered address city.',
+            'registered_addr_county': 'Registered address county.',
+            'registered_addr_postcode': 'Registered address postcode.',
+            'registered_addr_country': 'Registered address country.',
+            'registered_addr_phone_number': 'Registered address phone number.',
+            
+            // Audit address
+            'audit_addr_line1': 'Audit address line 1 (where the regulator can start an audit of submitted information).',
+            'audit_addr_line2': 'Audit address line 2.',
+            'audit_addr_city': 'Audit address city.',
+            'audit_addr_county': 'Audit address county.',
+            'audit_addr_postcode': 'Audit address postcode.',
+            'audit_addr_country': 'Audit address country.',
+            
+            // Service of notice address
+            'service_of_notice_addr_line1': 'Service of notice address line 1 (where legal notices will be sent if different from registered address).',
+            'service_of_notice_addr_line2': 'Service of notice address line 2.',
+            'service_of_notice_addr_city': 'Service of notice address city.',
+            'service_of_notice_addr_county': 'Service of notice address county.',
+            'service_of_notice_addr_postcode': 'Service of notice address postcode.',
+            'service_of_notice_addr_country': 'Service of notice address country.',
+            'service_of_notice_addr_phone_number': 'Service of notice address phone number.',
+            
+            // Principal place of business address
+            'principal_addr_line1': 'Principal place of business address line 1.',
+            'principal_addr_line2': 'Principal place of business address line 2.',
+            'principal_addr_city': 'Principal place of business address city.',
+            'principal_addr_county': 'Principal place of business address county.',
+            'principal_addr_postcode': 'Principal place of business address postcode.',
+            'principal_addr_country': 'Principal place of business address country.',
+            'principal_addr_phone_number': 'Principal place of business address phone number.',
+            
+            // Sole trader details
+            'sole_trader_first_name': 'Sole trader first name.',
+            'sole_trader_last_name': 'Sole trader last name.',
+            'sole_trader_phone_number': 'Sole trader phone number.',
+            'sole_trader_email': 'Sole trader email address.',
+            
+            // Approved person
+            'approved_person_first_name': 'Approved person first name (the person in charge of submitting information to the environmental regulator).',
+            'approved_person_last_name': 'Approved person last name.',
+            'approved_person_phone_number': 'Approved person phone number.',
+            'approved_person_email': 'Approved person email address.',
+            'approved_person_job_title': 'Approved person job title.',
+            
+            // Delegated person
+            'delegated_person_first_name': 'Delegated person first name (another person who can submit information to the environmental regulator).',
+            'delegated_person_last_name': 'Delegated person last name.',
+            'delegated_person_phone_number': 'Delegated person phone number.',
+            'delegated_person_email': 'Delegated person email address.',
+            'delegated_person_job_title': 'Delegated person job title.',
+            
+            // Primary contact
+            'primary_contact_person_first_name': 'Primary contact first name (the first person to contact if there are questions about the process).',
+            'primary_contact_person_last_name': 'Primary contact last name.',
+            'primary_contact_person_phone_number': 'Primary contact phone number.',
+            'primary_contact_person_email': 'Primary contact email address.',
+            'primary_contact_person_job_title': 'Primary contact job title.',
+            
+            // Secondary contact
+            'secondary_contact_person_first_name': 'Secondary contact first name (the next person to contact if there are questions).',
+            'secondary_contact_person_last_name': 'Secondary contact last name.',
+            'secondary_contact_person_phone_number': 'Secondary contact phone number.',
+            'secondary_contact_person_email': 'Secondary contact email address.',
+            'secondary_contact_person_job_title': 'Secondary contact job title.',
+            
+            // Subsidiary details
+            'parent_child': 'Indicator showing whether the organisation is a parent or child company within a group structure.',
+            'franchisee_licensee_tenant': 'Flag indicating whether the reporting entity acts as a franchisee, licensee, or tenant.',
+            'nation_code': 'Code indicating the UK nation applicable to a subsidiary (EN, NI, SC, WS).',
+            
+            // Partner details
+            'partner_first_name': 'Partner first name (for organisations registered as a partnership).',
+            'partner_last_name': 'Partner last name.',
+            'partner_phone_number': 'Partner phone number.',
+            'partner_email': 'Partner email address.',
+            
+            // Brand details
+            'brand_name': 'The word or phrase used to identify the brand.',
+            'brand_type_code': 'Whether the brand identifier is a brand name (BN), trademark (TM) or other (OT).',
+            
+            // Leaver/joiner details
+            'leaver_code': 'Leaver code (mandatory for leavers) indicating the reason for leaving the group.',
+            'leaver_date': 'The date that the subsidiary left the group (DD/MM/YYYY format).',
+            'organisation_change_reason': 'The reason that the subsidiary left the group (up to 250 characters).',
+            'joiner_date': 'The date that the subsidiary joined the group (DD/MM/YYYY format).',
+            
+            // Packaging data fields
+            'submission_period': 'The reporting period for the data submission (e.g., 2025-H1 for first half of 2025).',
+            'packaging_activity': 'The packaging activity type (e.g., SO=Sold, PF=Packer/Filler, IM=Importer).',
+            'packaging_type': 'The type of packaging (e.g., HH=Household, NH=Non-Household, HDC=Drinks Containers).',
+            'packaging_class': 'Classification of the packaging (e.g., P1=Primary, P3=Shipment, B1=Beverage).',
+            'packaging_material': 'Material code for the packaging (e.g., PL=Plastic, GL=Glass, AL=Aluminium).',
+            'packaging_material_subtype': 'Further classification of the packaging material (e.g., Flexible, Rigid).',
+            'from_country': 'Country of origin for imported packaging.',
+            'to_country': 'Destination country for exported packaging.',
+            'packaging_material_weight': 'Weight of the packaging material in the specified units.',
+            'packaging_material_units': 'Number of packaging units for drinks container reporting.',
+            'transitional_packaging_units': 'Units count for transitional packaging arrangements.',
+            'ram_rag_rating': 'Recyclability Assessment Method rating (e.g., A=Recyclable, R=Not Recyclable, G=Glass).'
+        };
+
+        // Helper to get field description
+        function getFieldDescription(fieldName) {
+            return fieldDescriptions[fieldName] || '';
+        }
+
         // Fields available from public APIs
         const publicApiFields = {
             // Companies House API (https://developer.company-information.service.gov.uk/)
@@ -859,13 +1000,6 @@
                 canLookup: true,
                 canValidate: false
             },
-            'approved_person_job_title': {
-                api: 'Companies House',
-                url: 'https://developer.company-information.service.gov.uk/',
-                description: 'Officer role/occupation from company officers endpoint',
-                canLookup: true,
-                canValidate: false
-            },
             'registered_addr_line1': {
                 api: 'Companies House / Postcodes.io',
                 url: 'https://developer.company-information.service.gov.uk/',
@@ -907,6 +1041,21 @@
                 description: 'Country from company profile',
                 canLookup: true,
                 canValidate: true
+            },
+            // Partner details from Companies House (for partnerships/LLPs)
+            'partner_first_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Partner/member names available from officers endpoint for partnerships and LLPs',
+                canLookup: true,
+                canValidate: false
+            },
+            'partner_last_name': {
+                api: 'Companies House',
+                url: 'https://developer.company-information.service.gov.uk/',
+                description: 'Partner/member names available from officers endpoint for partnerships and LLPs',
+                canLookup: true,
+                canValidate: false
             },
             // Postcode/Address APIs for all address fields
             'audit_addr_postcode': {
@@ -1336,7 +1485,7 @@
                 fieldsToShow = schemas[currentSchema].fields;
             }
 
-            let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header" style="background: #e3f2fd;">Public API</th>';
+            let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header">Description</th><th class="row-header" style="background: #e3f2fd;">Public API</th>';
             schemaKeys.forEach(key => {
                 html += `<th style="background: ${schemas[key].color}">${schemas[key].name}</th>`;
             });
@@ -1346,9 +1495,11 @@
                 const isCommon = commonFields.includes(field);
                 const isPartialCommon = partialCommonFields.includes(field);
                 const apiInfo = getApiInfo(field);
+                const description = getFieldDescription(field);
                 const apiCell = apiInfo ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍' : '✓'} ${apiInfo.api}</span>` : '—';
                 html += `<tr>
                     <th class="row-header" style="${isCommon ? 'background: #d4edda; font-weight: bold;' : isPartialCommon ? 'background: #fff3cd;' : ''}">${field}</th>
+                    <td style="text-align: left; font-size: 11px; max-width: 300px; color: #505a5f;">${description || '—'}</td>
                     <td style="text-align: left; background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>`;
                 schemaKeys.forEach(key => {
                     const hasField = schemas[key].fields.includes(field);
@@ -1372,7 +1523,7 @@
                 schemasToShow = [currentSchema];
             }
 
-            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Public API</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
+            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Description</th><th>Public API</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
 
             schemasToShow.forEach(schemaKey => {
                 const schema = schemas[schemaKey];
@@ -1382,6 +1533,7 @@
                         .filter(([key, s]) => key !== schemaKey && s.fields.includes(field))
                         .map(([_, s]) => s.name);
                     const apiInfo = getApiInfo(field);
+                    const description = getFieldDescription(field);
                     const apiCell = apiInfo 
                         ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍 Lookup' : '✓ Validate'}</span> <a href="${apiInfo.url}" target="_blank" style="font-size: 11px;">${apiInfo.api}</a>`
                         : '—';
@@ -1389,6 +1541,7 @@
                     html += `<tr>
                         ${index === 0 ? `<td rowspan="${schema.fields.length}" style="background: ${schema.color}; color: white; font-weight: bold; vertical-align: top;">${schema.name}</td>` : ''}
                         <td>${field}</td>
+                        <td style="font-size: 11px; max-width: 250px; color: #505a5f;">${description || '—'}</td>
                         <td style="background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>
                         <td><span class="field-tag ${isCommon ? 'common' : 'unique'}">${isCommon ? 'Common' : otherSchemas.length > 0 ? 'Shared' : 'Unique'}</span></td>
                         <td>${otherSchemas.length > 0 ? otherSchemas.join(', ') : '—'}</td>
