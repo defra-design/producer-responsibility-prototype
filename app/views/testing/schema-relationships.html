@@ -672,6 +672,20 @@
             word-break: break-all;
         }
 
+        .file-item a {
+            color: var(--govuk-blue);
+            text-decoration: underline;
+        }
+
+        .file-item a:hover {
+            color: #003078;
+            text-decoration-thickness: 3px;
+        }
+
+        .file-item a:visited {
+            color: #4c2c92;
+        }
+
         @media (max-width: 1200px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -748,7 +762,7 @@
                 <!-- Diagram View -->
                 <div id="diagram-view" class="diagram-container">
                     <div class="diagram-wrapper" id="diagram-wrapper">
-                        <svg class="connection-lines" id="connection-svg"></svg>
+                    <svg class="connection-lines" id="connection-svg"></svg>
                         <div class="loading">
                             <div class="loading-spinner"></div>
                             Loading diagram...
@@ -1233,23 +1247,23 @@
             // Calculate field statistics
             allFields = new Set();
             fieldOccurrences = {};
-            
-            Object.values(schemas).forEach(schema => {
-                schema.fields.forEach(field => {
-                    allFields.add(field);
-                    fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
-                });
+        
+        Object.values(schemas).forEach(schema => {
+            schema.fields.forEach(field => {
+                allFields.add(field);
+                fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
             });
+        });
 
             const schemaCount = Object.keys(schemas).length;
             
             commonFields = Object.entries(fieldOccurrences)
                 .filter(([_, count]) => count === schemaCount)
-                .map(([field]) => field);
+            .map(([field]) => field);
 
             partialCommonFields = Object.entries(fieldOccurrences)
                 .filter(([_, count]) => count > 1 && count < schemaCount)
-                .map(([field]) => field);
+            .map(([field]) => field);
         }
 
         // Update statistics display
@@ -1298,16 +1312,16 @@
             });
             
             list.innerHTML = html;
-            
+
             // Add event listeners
             document.querySelectorAll('.schema-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
+            btn.addEventListener('click', () => {
                     document.querySelectorAll('.schema-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
+                btn.classList.add('active');
                     currentSchema = btn.dataset.schema;
-                    updateView();
-                });
+                updateView();
             });
+        });
         }
 
         // Render file list
@@ -1317,7 +1331,12 @@
             
             let html = '<h3>Source files</h3>';
             schemaKeys.forEach(key => {
-                html += `<div class="file-item">${schemas[key].file}</div>`;
+                const schema = schemas[key];
+                html += `<div class="file-item">
+                    <a href="${CSV_BASE_PATH}${schema.file}" download class="govuk-link" title="Download ${schema.name} CSV template">
+                        ${schema.file}
+                    </a>
+                </div>`;
             });
             
             container.innerHTML = html;
@@ -1675,13 +1694,13 @@
                     document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     currentView = btn.dataset.view;
-                    updateView();
+        updateView();
                 });
             });
 
             document.getElementById('close-panel').addEventListener('click', closeDetailPanel);
             document.getElementById('overlay').addEventListener('click', closeDetailPanel);
-            window.addEventListener('resize', drawConnections);
+        window.addEventListener('resize', drawConnections);
 
             // Load schemas
             await loadAllSchemas();
