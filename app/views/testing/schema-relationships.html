@@ -119,6 +119,21 @@
             color: #ef6c00;
         }
 
+        /* Account data (assumed) badge styles */
+        .assumed-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            background: #ce93d8;
+            color: white;
+            cursor: help;
+        }
+
         .api-icon {
             width: 12px;
             height: 12px;
@@ -327,25 +342,26 @@
 
         /* Diagram View */
         .diagram-container {
-            min-height: 650px;
+            min-height: 600px;
             position: relative;
             overflow: auto;
+            padding: 10px;
         }
 
         .diagram-wrapper {
             position: relative;
             min-width: 1100px;
-            min-height: 650px;
+            min-height: 550px;
         }
 
         .schema-node {
             position: absolute;
             background: white;
             border: 3px solid;
-            border-radius: 12px;
-            padding: 20px;
-            min-width: 200px;
-            max-width: 250px;
+            border-radius: 10px;
+            padding: 12px;
+            min-width: 160px;
+            max-width: 200px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -357,23 +373,23 @@
         }
 
         .schema-node h3 {
-            font-size: 13px;
-            margin-bottom: 10px;
+            font-size: 12px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             word-break: break-word;
         }
 
         .schema-node .field-count {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--govuk-grey);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .schema-node .common-fields {
-            font-size: 11px;
-            padding: 8px 10px;
+            font-size: 10px;
+            padding: 6px 8px;
             background: var(--govuk-light-grey);
             border-radius: 6px;
             margin-top: 10px;
@@ -721,8 +737,8 @@
                 <div class="number" id="stat-common">-</div>
             </div>
             <div class="stat-card">
-                <h3>Shared fields</h3>
-                <div class="number" id="stat-shared">-</div>
+                <h3>Account data (assumed)</h3>
+                <div class="number" id="stat-assumed">-</div>
             </div>
             <div class="stat-card">
                 <h3>API available</h3>
@@ -1164,6 +1180,131 @@
             return null;
         }
 
+        // Assumed known data - fields that can be pre-populated from existing sources
+        const assumedKnownData = {
+            // Organisation fields
+            'organisation_id': { source: 'Account data', description: 'Known from existing account registration' },
+            'subsidiary_id': { source: 'Account data', description: 'Known from existing account registration' },
+            'organisation_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'trading_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'companies_house_number': { source: 'Account data', description: 'Known from existing account registration' },
+            'organisation_type_code': { source: 'Account data', description: 'Known from existing account registration' },
+            'organisation_sub_type_code': { source: 'Account data', description: 'Known from existing account registration' },
+            'home_nation_code': { source: 'Account data', description: 'Known from existing account registration' },
+            'main_activity_sic': { source: 'Account data', description: 'Known from existing account registration' },
+            'registration_type_code': { source: 'Account data', description: 'Known from existing account registration' },
+            'parent_child': { source: 'Account data', description: 'Known from existing account registration' },
+            'submission_period': { source: 'Account data', description: 'Known from existing account registration' },
+            'joiner_date': { source: 'Account data', description: 'Known from existing account registration' },
+            'leaver_date': { source: 'Account data', description: 'Known from existing account registration' },
+            'leaver_code': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Approved person fields
+            'approved_person_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'approved_person_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'approved_person_job_title': { source: 'Account data', description: 'Known from existing account registration' },
+            'approved_person_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'approved_person_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Delegated person fields
+            'delegated_person_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'delegated_person_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'delegated_person_job_title': { source: 'Account data', description: 'Known from existing account registration' },
+            'delegated_person_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'delegated_person_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Partner fields
+            'partner_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'partner_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'partner_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'partner_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Primary contact fields
+            'primary_contact_person_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'primary_contact_person_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'primary_contact_person_job_title': { source: 'Account data', description: 'Known from existing account registration' },
+            'primary_contact_person_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'primary_contact_person_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Secondary contact fields
+            'secondary_contact_person_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'secondary_contact_person_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'secondary_contact_person_job_title': { source: 'Account data', description: 'Known from existing account registration' },
+            'secondary_contact_person_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'secondary_contact_person_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Sole trader fields
+            'sole_trader_email': { source: 'Account data', description: 'Known from existing account registration' },
+            'sole_trader_first_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'sole_trader_last_name': { source: 'Account data', description: 'Known from existing account registration' },
+            'sole_trader_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Principal address fields
+            'principal_addr_line1': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_line2': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_city': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_county': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_postcode': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_country': { source: 'Account data', description: 'Known from existing account registration' },
+            'principal_addr_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Registered address fields
+            'registered_addr_line1': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_addr_line2': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_city': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_addr_county': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_addr_postcode': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_addr_country': { source: 'Account data', description: 'Known from existing account registration' },
+            'registered_addr_phone_number': { source: 'Account data', description: 'Known from existing account registration' },
+            
+            // Service of notice address fields
+            'service_of_notice_addr_line1': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_line2': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_city': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_county': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_postcode': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_country': { source: 'Account data', description: 'Known from existing account registration' },
+            'service_of_notice_addr_phone_number': { source: 'Account data', description: 'Known from existing account registration' }
+        };
+
+        // Helper function to check if field has assumed known data
+        function getAssumedKnownData(fieldName) {
+            return assumedKnownData[fieldName] || null;
+        }
+
+        // Dataset definitions - groups of related fields by prefix
+        const datasetDefinitions = {
+            'partner_': { name: 'Partner', color: '#e91e63' },
+            'approved_person_': { name: 'Approved person', color: '#9c27b0' },
+            'delegated_person_': { name: 'Delegated person', color: '#673ab7' },
+            'primary_contact_person_': { name: 'Primary contact', color: '#3f51b5' },
+            'secondary_contact_person_': { name: 'Secondary contact', color: '#2196f3' },
+            'sole_trader_': { name: 'Sole trader', color: '#00bcd4' },
+            'audit_': { name: 'Audit', color: '#009688' },
+            'principal_addr_': { name: 'Principal address', color: '#4caf50' },
+            'registered_addr_': { name: 'Registered address', color: '#8bc34a' },
+            'service_of_notice_addr_': { name: 'Service of notice', color: '#cddc39' },
+            'brand_': { name: 'Brand', color: '#ffc107' },
+            'subsidiary_': { name: 'Subsidiary', color: '#ff9800' }
+        };
+
+        // Helper function to identify datasets in a schema's fields
+        function getSchemaDatasets(fields) {
+            const datasets = {};
+            fields.forEach(field => {
+                for (const [prefix, info] of Object.entries(datasetDefinitions)) {
+                    if (field.startsWith(prefix)) {
+                        if (!datasets[prefix]) {
+                            datasets[prefix] = { ...info, fields: [] };
+                        }
+                        datasets[prefix].fields.push(field);
+                        break;
+                    }
+                }
+            });
+            return datasets;
+        }
+
         // Global state
         let schemas = {};
         let allFields = new Set();
@@ -1271,15 +1412,17 @@
             const schemaCount = Object.keys(schemas).length;
             const totalFields = Object.values(schemas).reduce((sum, s) => sum + s.fields.length, 0);
             const universalFields = commonFields.length;
-            const sharedFields = partialCommonFields.length;
             
             // Count fields with API availability
             const apiFieldCount = Array.from(allFields).filter(f => getApiInfo(f) !== null).length;
+            
+            // Count fields with assumed known data
+            const assumedKnownCount = Array.from(allFields).filter(f => getAssumedKnownData(f) !== null).length;
 
             document.getElementById('stat-schemas').textContent = schemaCount;
             document.getElementById('stat-total').textContent = totalFields;
             document.getElementById('stat-common').textContent = universalFields;
-            document.getElementById('stat-shared').textContent = sharedFields;
+            document.getElementById('stat-assumed').textContent = assumedKnownCount;
             document.getElementById('stat-api').textContent = apiFieldCount;
         }
 
@@ -1353,12 +1496,14 @@
                 return;
             }
             
-            // Calculate positions - central hub layout
-            const centerX = 550;
-            const centerY = 30;
-            const radius = 480;
-            const startAngle = Math.PI * 0.15;
-            const endAngle = Math.PI * 0.85;
+            // Calculate positions - horizontal layout with equal spacing
+            const nodeWidth = 180;
+            const nodeSpacing = 30;
+            const totalWidth = (schemaCount * nodeWidth) + ((schemaCount - 1) * nodeSpacing);
+            const startX = 20;
+            const hubX = startX + (totalWidth / 2) - 110;
+            const hubY = 20;
+            const nodesY = 260;
             
             let html = '<svg class="connection-lines" id="connection-svg"></svg>';
             
@@ -1373,11 +1518,14 @@
             });
             const apiSummary = Object.entries(apiBySource).map(([api, count]) => `${api}: ${count}`).join(', ');
             
+            // Count assumed known data fields
+            const assumedKnownCount = Array.from(allFields).filter(f => getAssumedKnownData(f) !== null).length;
+            
             // Add central "hub" showing common fields
             html += `
-                <div class="schema-node" style="top: ${centerY}px; left: ${centerX - 140}px; border-color: var(--govuk-green); min-width: 280px;" id="node-hub">
+                <div class="schema-node" style="top: ${hubY}px; left: ${hubX}px; border-color: var(--govuk-green); min-width: 220px;" id="node-hub">
                     <h3><span class="dot" style="background: var(--govuk-green);"></span> Common fields hub</h3>
-                    <div class="field-count">${commonFields.length} universal + ${partialCommonFields.length} shared fields</div>
+                    <div class="field-count">${commonFields.length} universal + ${assumedKnownCount} assumed known</div>
                     <div class="common-fields">
                         <strong>Universal:</strong> ${commonFields.join(', ') || 'None'}<br>
                         <strong>Partial:</strong> ${partialCommonFields.slice(0, 3).join(', ')}${partialCommonFields.length > 3 ? '...' : ''}
@@ -1389,23 +1537,21 @@
                 </div>
             `;
             
-            // Position schema nodes in an arc below the hub
+            // Position schema nodes in a row with equal spacing
             schemaKeys.forEach((key, index) => {
                 const schema = schemas[key];
-                const angle = startAngle + (endAngle - startAngle) * (index / Math.max(schemaCount - 1, 1));
-                const x = centerX + Math.cos(angle) * radius - 125;
-                const y = centerY + 280 + Math.sin(angle) * 80;
+                const x = startX + (index * (nodeWidth + nodeSpacing));
+                const y = nodesY;
                 
                 const schemaCommon = schema.fields.filter(f => commonFields.includes(f));
                 const schemaPartial = schema.fields.filter(f => partialCommonFields.includes(f));
-                const schemaUnique = schema.fields.filter(f => 
-                    !commonFields.includes(f) && !partialCommonFields.includes(f)
-                );
-                const schemaApiFields = schema.fields.filter(f => getApiInfo(f) !== null);
-                const apiFieldsList = schemaApiFields.slice(0, 4).map(f => {
-                    const info = getApiInfo(f);
-                    return `<span style="font-size: 10px; background: #e3f2fd; padding: 1px 4px; border-radius: 3px; margin: 1px;">${f.replace(/_/g, '_<wbr>')}</span>`;
-                }).join(' ');
+                const schemaUnique = schema.fields.filter(f => !commonFields.includes(f) && !partialCommonFields.includes(f));
+                
+                // Get datasets and render badges
+                const datasets = Object.entries(getSchemaDatasets(schema.fields));
+                const datasetBadges = datasets.map(([_, ds]) => 
+                    `<span style="display: inline-block; font-size: 9px; background: ${ds.color}; color: white; padding: 2px 6px; border-radius: 10px; margin: 2px;">${ds.name} (${ds.fields.length})</span>`
+                ).join('');
                 
                 html += `
                     <div class="schema-node" style="top: ${y}px; left: ${x}px; border-color: ${schema.color};" data-schema="${key}" id="node-${key}">
@@ -1416,16 +1562,18 @@
                             <strong>Shared:</strong> ${schemaPartial.length} fields<br>
                             <strong>Unique:</strong> ${schemaUnique.length} fields
                         </div>
-                        <div class="common-fields" style="margin-top: 8px; background: #e3f2fd;">
-                            <strong style="color: #1565c0;">🔗 API fields:</strong> ${schemaApiFields.length}<br>
-                            <div style="margin-top: 4px; line-height: 1.6;">${apiFieldsList}${schemaApiFields.length > 4 ? `<span style="font-size: 10px; color: #666;">+${schemaApiFields.length - 4} more</span>` : ''}</div>
+                        ${datasets.length > 0 ? `
+                        <div class="common-fields" style="margin-top: 6px; background: #fafafa; border: 1px solid #e0e0e0;">
+                            <strong style="color: #424242;">📊 Datasets:</strong><br>
+                            <div style="margin-top: 4px; line-height: 1.6;">${datasetBadges}</div>
                         </div>
+                        ` : ''}
                     </div>
                 `;
             });
             
             wrapper.innerHTML = html;
-            wrapper.style.minHeight = '650px';
+            wrapper.style.minHeight = '550px';
             
             // Add click handlers to nodes
             document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
@@ -1438,7 +1586,7 @@
             setTimeout(drawConnections, 100);
         }
 
-        // Draw connection lines
+        // Draw connection lines from hub to schema nodes
         function drawConnections() {
             const svg = document.getElementById('connection-svg');
             if (!svg) return;
@@ -1447,12 +1595,10 @@
             
             const hubNode = document.getElementById('node-hub');
             const diagramView = document.getElementById('diagram-view');
-            
             if (!hubNode || !diagramView) return;
             
             const hubRect = hubNode.getBoundingClientRect();
             const containerRect = diagramView.getBoundingClientRect();
-            
             const hubX = hubRect.left - containerRect.left + hubRect.width / 2;
             const hubY = hubRect.top - containerRect.top + hubRect.height;
 
@@ -1461,14 +1607,11 @@
                 if (!node) return;
                 
                 const nodeRect = node.getBoundingClientRect();
-                const nodeX = nodeRect.left - containerRect.left + nodeRect.width / 2;
-                const nodeY = nodeRect.top - containerRect.top;
-
                 const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                 line.setAttribute('x1', hubX);
                 line.setAttribute('y1', hubY);
-                line.setAttribute('x2', nodeX);
-                line.setAttribute('y2', nodeY);
+                line.setAttribute('x2', nodeRect.left - containerRect.left + nodeRect.width / 2);
+                line.setAttribute('y2', nodeRect.top - containerRect.top);
                 line.setAttribute('stroke', schemas[key].color);
                 svg.appendChild(line);
             });
@@ -1504,7 +1647,7 @@
                 fieldsToShow = schemas[currentSchema].fields;
             }
 
-            let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header">Description</th><th class="row-header" style="background: #e3f2fd;">Public API</th>';
+            let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header">Description</th><th class="row-header" style="background: #e3f2fd;">Public API</th><th class="row-header" style="background: #f3e5f5;">Account data (assumed)</th>';
             schemaKeys.forEach(key => {
                 html += `<th style="background: ${schemas[key].color}">${schemas[key].name}</th>`;
             });
@@ -1515,11 +1658,14 @@
                 const isPartialCommon = partialCommonFields.includes(field);
                 const apiInfo = getApiInfo(field);
                 const description = getFieldDescription(field);
+                const assumedKnown = getAssumedKnownData(field);
                 const apiCell = apiInfo ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍' : '✓'} ${apiInfo.api}</span>` : '—';
+                const assumedCell = assumedKnown ? `<span class="assumed-badge" title="${assumedKnown.description}">✓</span>` : '—';
                 html += `<tr>
                     <th class="row-header" style="${isCommon ? 'background: #d4edda; font-weight: bold;' : isPartialCommon ? 'background: #fff3cd;' : ''}">${field}</th>
                     <td style="text-align: left; font-size: 11px; max-width: 300px; color: #505a5f;">${description || '—'}</td>
-                    <td style="text-align: left; background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>`;
+                    <td style="text-align: left; background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>
+                    <td style="text-align: left; background: ${assumedKnown ? '#f3e5f5' : '#f8f9fa'};">${assumedCell}</td>`;
                 schemaKeys.forEach(key => {
                     const hasField = schemas[key].fields.includes(field);
                     html += `<td class="${hasField ? 'has-field' : 'no-field'}">${hasField ? '✓' : '–'}</td>`;
@@ -1542,7 +1688,7 @@
                 schemasToShow = [currentSchema];
             }
 
-            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Description</th><th>Public API</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
+            let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Description</th><th>Public API</th><th>Account data (assumed)</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
 
             schemasToShow.forEach(schemaKey => {
                 const schema = schemas[schemaKey];
@@ -1553,8 +1699,12 @@
                         .map(([_, s]) => s.name);
                     const apiInfo = getApiInfo(field);
                     const description = getFieldDescription(field);
+                    const assumedKnown = getAssumedKnownData(field);
                     const apiCell = apiInfo 
                         ? `<span class="api-badge ${apiInfo.canLookup ? 'lookup' : 'validate'}" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍 Lookup' : '✓ Validate'}</span> <a href="${apiInfo.url}" target="_blank" style="font-size: 11px;">${apiInfo.api}</a>`
+                        : '—';
+                    const assumedCell = assumedKnown 
+                        ? `<span class="assumed-badge" title="${assumedKnown.description}">✓</span>`
                         : '—';
 
                     html += `<tr>
@@ -1562,6 +1712,7 @@
                         <td>${field}</td>
                         <td style="font-size: 11px; max-width: 250px; color: #505a5f;">${description || '—'}</td>
                         <td style="background: ${apiInfo ? '#e3f2fd' : '#f8f9fa'};">${apiCell}</td>
+                        <td style="background: ${assumedKnown ? '#f3e5f5' : '#f8f9fa'};">${assumedCell}</td>
                         <td><span class="field-tag ${isCommon ? 'common' : 'unique'}">${isCommon ? 'Common' : otherSchemas.length > 0 ? 'Shared' : 'Unique'}</span></td>
                         <td>${otherSchemas.length > 0 ? otherSchemas.join(', ') : '—'}</td>
                     </tr>`;
