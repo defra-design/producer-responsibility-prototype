@@ -1,0 +1,59 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You do not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Based on your answers, you do not need to register",
+      html: "You do not perform any packaging activities affected by EPR"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">You told us your organisation does not perform any packaging activities that mean you need to register for EPR.</p>
+
+    <p class="govuk-body">Those activities are:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>supplying goods under your own brand</li>
+      <li>packing or filling goods into packaging</li>
+      <li>importing packaged products into the UK</li>
+      <li>supplying empty packaging</li>
+      <li>hiring or loaning reusable packaging</li>
+      <li>selling packaging directly to end consumers</li>
+      <li>operating a website or app that allows non-UK businesses to sell goods into the UK</li>
+    </ul>
+
+    {{ govukInsetText({
+      html: 'If you start performing any of these activities in the future, you may need to register.<br><br>Read the full guidance on who is affected by <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">extended producer responsibility for packaging</a> regulations.'
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-packaging-tonnage'] %}Error: {% endif %}How much packaging did you handle last year? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-packaging-tonnage'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select how much packaging you handled last year",
+            href: "#packaging-tonnage"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/check-registration/v3/packaging-tonnage-answer">
+
+      {{ govukRadios({
+        name: "packaging-tonnage",
+        idPrefix: "packaging-tonnage",
+        fieldset: {
+          legend: {
+            text: "How much packaging did you handle last year?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "This is the total weight of all packaging your organisation imported or supplied to the UK market in the previous calendar year (the calculation year)."
+        },
+        errorMessage: { text: "Select how much packaging you handled last year" } if data['error-packaging-tonnage'],
+        items: [
+          {
+            value: "under-25t",
+            text: "Less than 25 tonnes",
+            checked: data['packaging-tonnage'] == "under-25t"
+          },
+          {
+            value: "25t-to-50t",
+            text: "25 tonnes to less than 50 tonnes",
+            checked: data['packaging-tonnage'] == "25t-to-50t"
+          },
+          {
+            value: "50t-plus",
+            text: "50 tonnes or more",
+            checked: data['packaging-tonnage'] == "50t-plus"
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "What packaging should I include?",
+        html: '
+          <p class="govuk-body">Include all packaging that you:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>imported into the UK</li>
+            <li>supplied to the UK market under your own brand</li>
+            <li>packed or filled with goods</li>
+            <li>distributed as empty packaging</li>
+            <li>hired or loaned as reusable packaging</li>
+            <li>sold directly to end consumers</li>
+          </ul>
+          <p class="govuk-body">This should be the combined total from all your packaging activities.</p>
+        '
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
