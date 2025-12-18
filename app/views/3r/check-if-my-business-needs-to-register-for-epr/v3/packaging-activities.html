@@ -1,0 +1,137 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-packaging-activities'] %}Error: {% endif %}What packaging activities does your organisation perform? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-packaging-activities'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select which packaging activities your organisation performs, or select 'None of these'",
+            href: "#packaging-activities"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/check-registration/v3/packaging-activities-answer">
+
+      {{ govukCheckboxes({
+        name: "packaging-activities",
+        idPrefix: "packaging-activities",
+        fieldset: {
+          legend: {
+            text: "What packaging activities does your organisation perform?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select all that apply."
+        },
+        errorMessage: { text: "Select which packaging activities your organisation performs, or select 'None of these'" } if data['error-packaging-activities'],
+        items: [
+          {
+            value: "brand-owner",
+            text: "Brand owner",
+            hint: {
+              text: "You supply goods to the UK market under your own brand"
+            },
+            checked: data['packaging-activities'] and "brand-owner" in data['packaging-activities']
+          },
+          {
+            value: "packer-filler",
+            text: "Packer/filler",
+            hint: {
+              text: "You pack or fill goods into packaging"
+            },
+            checked: data['packaging-activities'] and "packer-filler" in data['packaging-activities']
+          },
+          {
+            value: "importer",
+            text: "Importer",
+            hint: {
+              text: "You import packaged products into the UK to sell, or you are the first UK owner"
+            },
+            checked: data['packaging-activities'] and "importer" in data['packaging-activities']
+          },
+          {
+            value: "distributor",
+            text: "Distributor",
+            hint: {
+              text: "You supply empty packaging to other businesses"
+            },
+            checked: data['packaging-activities'] and "distributor" in data['packaging-activities']
+          },
+          {
+            value: "service-provider",
+            text: "Service provider",
+            hint: {
+              text: "You hire or loan out reusable packaging"
+            },
+            checked: data['packaging-activities'] and "service-provider" in data['packaging-activities']
+          },
+          {
+            value: "seller",
+            text: "Seller",
+            hint: {
+              text: "You sell empty or filled packaging directly to end consumers"
+            },
+            checked: data['packaging-activities'] and "seller" in data['packaging-activities']
+          },
+          {
+            value: "online-marketplace",
+            text: "Online marketplace operator",
+            hint: {
+              text: "You operate a website or app that allows non-UK businesses to sell their goods into the UK"
+            },
+            checked: data['packaging-activities'] and "online-marketplace" in data['packaging-activities']
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "none",
+            text: "None of these",
+            behaviour: "exclusive",
+            checked: data['packaging-activities'] and "none" in data['packaging-activities']
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
