@@ -7,15 +7,15 @@ Check if your business needs to register – GOV.UK
 This is the start page for the "Check if your business needs to register for EPR" service. It introduces users to the service and explains what they will need to complete the check.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3`
 
 ## Content
 
 ### Heading
-Check if your business needs to register for extended producer responsibility (EPR) for packaging
+Check if your organisation needs to register for extended producer responsibility for packaging
 
 ### Lead Paragraph
-Use this service to find out if you need to register as a packaging producer under extended producer responsibility regulations.
+Use this service to find out if you need to register as a packaging producer under extended producer responsibility (EPR) regulations.
 
 ### What the Service Asks About
 - The packaging activities you perform
@@ -27,15 +27,11 @@ Use this service to find out if you need to register as a packaging producer und
 ### Time to Complete
 About 5 minutes
 
-### Information Needed
-- Organisation's annual turnover
-- Total weight of packaging imported or supplied in the last calendar year
-
 ### Before You Start
-You may also need:
-- Your most recent annual accounts
-- Records of packaging imported or supplied to the UK market
-- Information about your corporate group structure (if applicable)
+You may need:
+- your most recent annual accounts
+- records of packaging you imported or supplied to the UK market
+- information about your corporate group structure (if applicable)
 
 ## Navigation
 - **Start Button**: Links to `uk-established.html`

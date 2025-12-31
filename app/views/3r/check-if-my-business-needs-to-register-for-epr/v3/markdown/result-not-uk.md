@@ -7,28 +7,26 @@ You may not need to register – GOV.UK
 Informs users that their organisation may not need to register because they are not registered in the UK.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/result-not-uk`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/result-not-uk`
 
 ## Result Type
 **Not obligated** - Outside UK
 
 ## Panel Content
-- **Title**: Based on your answers, you may not need to register
+- **Title**: Based on your answers, you do not need to register for EPR
 - **Classes**: govuk-panel--interruption
 
 ## Content
 
-### Why You May Not Need to Register
+### Why You Do Not Need to Register
 Your organisation is not registered in the United Kingdom.
 
-The EPR for packaging regulations apply to organisations that are registered in England, Scotland, Wales, or Northern Ireland.
+Extended producer responsibility for packaging applies to organisations registered in England, Scotland, Wales, or Northern Ireland.
 
 ### Warning Text
-If you sell goods into the UK through an online marketplace, the marketplace operator may have obligations on your behalf.
+If you sell goods into the UK through an online marketplace, the marketplace operator may need to take action under EPR.
 
-### What You Can Do Next
-- Read the guidance on who is affected by EPR (external link)
-- Start again
+Read the full guidance on who is affected by [EPR for packaging] (https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do).
 
 ## Trigger Conditions
 This result is shown when:

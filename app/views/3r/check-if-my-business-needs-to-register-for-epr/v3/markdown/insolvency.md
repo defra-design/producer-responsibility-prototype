@@ -7,13 +7,13 @@ Has your organisation ceased trading due to insolvency or incapacity? – GOV.UK
 Identifies organisations that have ceased trading due to insolvency, as this may affect their EPR obligations.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/insolvency`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/insolvency`
 
 ## Question
-**Has your organisation ceased trading due to an insolvency event or incapacity during the relevant year?**
+**Has your organisation ceased trading due to insolvency or incapacity?**
 
 ## Hint Text
-This includes administration, liquidation, or the appointment of a receiver.
+Insolvency includes administration, liquidation, or the appointment of a receiver. Incapacity relates to sole traders who can no longer carry out their role due to illness, for example.
 
 ## Input Type
 Radio buttons (single select)
@@ -33,7 +33,7 @@ Stores: `insolvency`
 
 ## Navigation
 - **Back Link**: `charity-status.html`
-- **Continue**: Submits to `/3r/check-registration/v2/insolvency-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/insolvency-answer`
 
 ## Flow Position
 **Step 5 of 9**

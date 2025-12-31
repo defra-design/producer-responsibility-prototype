@@ -7,13 +7,13 @@ What was your organisation's annual turnover? – GOV.UK
 Collects the organisation's annual turnover to determine which producer threshold they meet.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/annual-turnover`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover`
 
 ## Question
 **What was your organisation's annual turnover?**
 
 ## Hint Text
-This should be based on your most recent annual accounts before 7 April of the relevant year.
+Base this on your most recent annual accounts before 7 April of the relevant year.
 
 ## Input Type
 Radio buttons (single select)
@@ -28,7 +28,7 @@ Radio buttons (single select)
 ## Additional Information (Details Component)
 **What counts as turnover?**
 
-Turnover is the total value of sales made by your organisation during the financial year.
+Turnover is the total value of sales your organisation made during the financial year.
 
 This includes:
 - Sales of goods and services
@@ -50,7 +50,7 @@ Always → `packaging-tonnage.html`
 
 ## Navigation
 - **Back Link**: `insolvency.html`
-- **Continue**: Submits to `/3r/check-registration/v2/annual-turnover-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/annual-turnover-answer`
 
 ## Flow Position
 **Step 6 of 9**

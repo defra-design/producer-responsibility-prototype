@@ -9,10 +9,10 @@ For organisations in corporate groups, determines the group's aggregate threshol
 **Note:** This page is only shown if the user is part of a corporate group AND does not individually meet the large producer threshold. Large producers skip directly to the result page from packaging-tonnage.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/group-threshold`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/group-threshold`
 
 ## Question
-**Has your corporate group checked the aggregate turnover and total packaging supplied for all group members?**
+**Has your corporate group checked the combined turnover and total packaging supplied for all group members?**
 
 ## Input Type
 Radio buttons (single select) - dynamically filtered
@@ -22,18 +22,18 @@ Radio buttons (single select) - dynamically filtered
 ### Always Shown
 | Value | Label | Hint |
 |-------|-------|------|
-| `meets-large` | Yes - the group meets the large producer threshold | Combined turnover of £2 million or more AND combined packaging of 50 tonnes or more |
-| `not-checked` | No - we have not checked the group totals yet | |
+| `meets-large` | Yes – the group meets the large producer threshold | Combined turnover of £2 million or more **and** combined packaging of 50 tonnes or more |
+| `not-checked` | No – we have not checked the group totals yet | |
 
 ### Shown Unless Individual Meets Large Threshold
 | Value | Label | Hint |
 |-------|-------|------|
-| `meets-small` | Yes - the group meets the small producer threshold | Combined turnover of £1 million or more AND combined packaging of 25 tonnes or more (but below large producer thresholds) |
+| `meets-small` | Yes – the group meets the small producer threshold | Combined turnover of £1 million or more **and** combined packaging of 25 tonnes or more (but below large producer thresholds) |
 
 ### Shown Only If Individual Below Threshold
 | Value | Label |
 |-------|-------|
-| `does-not-meet` | Yes - the group does not meet either threshold |
+| `does-not-meet` | Yes – the group does not meet either threshold |
 
 ## Conditional Logic
 Options are filtered based on individual turnover (`annual-turnover`) and tonnage (`packaging-tonnage`):
@@ -58,7 +58,7 @@ Stores: `group-threshold`
 
 ## Navigation
 - **Back Link**: `corporate-group.html`
-- **Continue**: Submits to `/3r/check-registration/v2/group-threshold-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/group-threshold-answer`
 
 ## Flow Position
 **Step 9 of 9** (Final question before results)

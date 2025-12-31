@@ -7,13 +7,13 @@ What packaging activities does your organisation perform? – GOV.UK
 Identifies which packaging activities (producer functions) the organisation performs. This determines whether they have obligations under EPR and identifies online marketplace operators.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/packaging-activities`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-activities`
 
 ## Question
 **What packaging activities does your organisation perform?**
 
 ## Hint Text
-Select all that apply. These are also referred to as 'producer functions'.
+Select all that apply.
 
 ## Input Type
 Checkboxes (multiple select)
@@ -21,9 +21,9 @@ Checkboxes (multiple select)
 ## Options
 | Value | Label | Hint |
 |-------|-------|------|
-| `brand-owner` | Brand owner | You supply goods to the UK market under your own brand |
+| `brand-owner` | Brand owner | You supply packaged goods to the UK market under your own brand |
 | `packer-filler` | Packer/filler | You pack or fill goods into packaging |
-| `importer` | Importer | You import packaged products into the UK to sell, or you are the first UK owner |
+| `importer` | Importer | You import packaged products into the UK to sell, or you are the first UK owner of imported packaged products |
 | `distributor` | Distributor | You supply empty packaging to other businesses |
 | `service-provider` | Service provider | You hire or loan out reusable packaging |
 | `seller` | Seller | You sell empty or filled packaging directly to end consumers |
@@ -41,7 +41,7 @@ Checkboxes (multiple select)
 
 ## Navigation
 - **Back Link**: `uk-established.html`
-- **Continue**: Submits to `/3r/check-registration/v2/packaging-activities-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/packaging-activities-answer`
 
 ## Flow Position
 **Step 3 of 9**

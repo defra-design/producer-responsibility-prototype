@@ -7,31 +7,28 @@ You do not need to register – GOV.UK
 Informs users that their organisation does not need to register because they are below the registration thresholds.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/result-below-threshold`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/result-below-threshold`
 
 ## Result Type
 **Not obligated** - Below threshold
 
 ## Panel Content
 - **Title**: Based on your answers, you do not need to register
-- **Body**: You are below the registration threshold
+- **Body**: You are below the registration threshold for EPR
 
 ## Content
 
 ### Why You Do Not Need to Register
-To be obligated under EPR for packaging, you must meet **both** of these thresholds:
-- Annual turnover of £1 million or more
-- Total packaging handled of 25 tonnes or more
+To register for EPR for packaging, you must meet **both** of these thresholds:
+- have an annual turnover of £1 million or more
+- handle packaging of 25 tonnes or more a year
 
 Based on your answers, you do not meet one or both of these thresholds.
 
 ### Inset Text
 If your circumstances change and you meet both thresholds in the future, you will need to register.
 
-### What You Can Do Next
-- Read the full guidance on thresholds (external link)
-- Review your figures annually to check if you become obligated
-- Start again
+Read the full guidance on who is affected by [extended producer responsibility for packaging] (https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do).
 
 ## Trigger Conditions
 This result is shown when:
