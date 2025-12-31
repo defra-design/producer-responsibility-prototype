@@ -7,28 +7,28 @@ Your obligations may be affected – GOV.UK
 Informs users that their EPR obligations may be affected by their organisation's insolvency status and advises them to contact their regulator.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/result-insolvent`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/result-insolvent`
 
 ## Result Type
 **Special case** - Insolvency
 
 ## Heading
-Your EPR obligations may be affected by insolvency
+Your EPR obligations may be affected by insolvency or incapacity
 
 ## Content
 
 ### Explanation
-You told us your organisation has ceased trading due to an insolvency event or incapacity.
+You told us your organisation has ceased trading due to insolvency or incapacity.
 
-This may affect your legal obligations under the EPR for packaging regulations.
+This may affect your legal obligations under extended producer responsibility for packaging.
 
 ### Warning Text
 You should seek legal advice about your specific circumstances.
 
 ### What You Should Do
-- Contact the environmental regulator for your nation
-- Seek advice from your insolvency practitioner
-- Review any existing registrations or obligations
+You should also:
+- contact the environmental regulator for your nation
+- review any existing EPR registrations or obligations
 
 ### Your Regulator (Dynamic)
 Displays based on `uk-nation` selection:

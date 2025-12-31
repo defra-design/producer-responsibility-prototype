@@ -7,13 +7,13 @@ How much packaging did you handle last year? – GOV.UK
 Collects the total weight of packaging handled to determine which producer threshold the organisation meets.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/packaging-tonnage`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-tonnage`
 
 ## Question
 **How much packaging did you handle last year?**
 
 ## Hint Text
-This is the total weight of all packaging your organisation imported or supplied to the UK market in the previous calendar year (the calculation year).
+This is the total weight of all packaging your organisation imported or supplied to the UK market in the previous calendar year.
 
 ## Input Type
 Radio buttons (single select)
@@ -52,7 +52,7 @@ Stores: `packaging-tonnage`
 
 ## Navigation
 - **Back Link**: `annual-turnover.html`
-- **Continue**: Submits to `/3r/check-registration/v2/packaging-tonnage-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/packaging-tonnage-answer`
 
 ## Flow Position
 **Step 7 of 9**

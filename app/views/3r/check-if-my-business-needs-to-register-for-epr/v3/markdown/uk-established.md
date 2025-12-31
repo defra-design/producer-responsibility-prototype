@@ -7,7 +7,7 @@ Where is your organisation registered? – GOV.UK
 Determines which UK nation the organisation is registered in, which affects which environmental regulator they will deal with. Also identifies organisations registered outside the UK who may not need to register.
 
 ## URL
-`/3r/check-if-my-business-needs-to-register-for-epr/v2/uk-established`
+`/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established`
 
 ## Question
 **Where is your organisation registered?**
@@ -37,7 +37,7 @@ Stores: `uk-nation`
 
 ## Navigation
 - **Back Link**: `index.html` (start page)
-- **Continue**: Submits to `/3r/check-registration/v2/uk-established-answer`
+- **Continue**: Submits to `/3r/check-registration/v3/uk-established-answer`
 
 ## Flow Position
 **Step 2 of 9**

@@ -61,9 +61,9 @@
       {# Large producer group option - always show #}
       {% set radioItems = (radioItems.push({
         value: "meets-large",
-        text: "Yes - the group meets the large producer threshold",
+        text: "Yes – the group meets the large producer threshold",
         hint: {
-          text: "Combined turnover of £2 million or more AND combined packaging of 50 tonnes or more"
+          text: "Combined turnover of £2 million or more and combined packaging of 50 tonnes or more"
         },
         checked: data['group-threshold'] == "meets-large"
       }), radioItems) %}
@@ -72,9 +72,9 @@
       {% if not meetsLargeIndividually %}
         {% set radioItems = (radioItems.push({
           value: "meets-small",
-          text: "Yes - the group meets the small producer threshold",
+          text: "Yes – the group meets the small producer threshold",
           hint: {
-            text: "Combined turnover of £1 million or more AND combined packaging of 25 tonnes or more (but below large producer thresholds)"
+            text: "Combined turnover of £1 million or more and combined packaging of 25 tonnes or more (but below large producer thresholds)"
           },
           checked: data['group-threshold'] == "meets-small"
         }), radioItems) %}
@@ -84,7 +84,7 @@
       {% if belowThreshold %}
         {% set radioItems = (radioItems.push({
           value: "does-not-meet",
-          text: "Yes - the group does not meet either threshold",
+          text: "Yes – the group does not meet either threshold",
           checked: data['group-threshold'] == "does-not-meet"
         }), radioItems) %}
       {% endif %}
@@ -92,7 +92,7 @@
       {# Not checked option - always show #}
       {% set radioItems = (radioItems.push({
         value: "not-checked",
-        text: "No - we have not checked the group totals yet",
+        text: "No – we have not checked the group totals yet",
         checked: data['group-threshold'] == "not-checked"
       }), radioItems) %}
 
