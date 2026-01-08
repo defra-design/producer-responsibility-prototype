@@ -514,9 +514,14 @@ router.post('/check-registration/v3/packaging-tonnage-answer', function(request,
     request.session.data['error-packaging-tonnage'] = false
     
     var annualTurnover = request.session.data['annual-turnover']
+    var isOmp = request.session.data['is-omp']
     
     // Large producer: £2m+ turnover AND 50t+ packaging - skip group questions
     if (annualTurnover === "2m-plus" && packagingTonnage === "50t-plus") {
+        // If OMP, show OMP result page (which includes large producer conditional content)
+        if (isOmp) {
+            return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/result-online-marketplace`)
+        }
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/result-large-producer`)
     }
     
