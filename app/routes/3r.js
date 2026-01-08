@@ -403,8 +403,8 @@ router.post('/check-registration/v2/group-threshold-answer', function(request, r
 router.post('/check-registration/v3/uk-established-answer', function(request, response) {
     var ukNation = request.session.data['uk-nation']
     
-    // Validation: check if a selection was made
-    if (!ukNation) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !ukNation) {
         request.session.data['error-uk-nation'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/uk-established`)
     }
@@ -422,8 +422,8 @@ router.post('/check-registration/v3/uk-established-answer', function(request, re
 router.post('/check-registration/v3/packaging-activities-answer', function(request, response) {
     var packagingActivities = request.session.data['packaging-activities']
     
-    // Validation: check if at least one selection was made
-    if (!packagingActivities || packagingActivities.length === 0) {
+    // Validation: check if at least one selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && (!packagingActivities || packagingActivities.length === 0)) {
         request.session.data['error-packaging-activities'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/packaging-activities`)
     }
@@ -447,8 +447,8 @@ router.post('/check-registration/v3/packaging-activities-answer', function(reque
 router.post('/check-registration/v3/charity-status-answer', function(request, response) {
     var charityStatus = request.session.data['charity-status']
     
-    // Validation: check if a selection was made
-    if (!charityStatus) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !charityStatus) {
         request.session.data['error-charity-status'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/charity-status`)
     }
@@ -466,8 +466,8 @@ router.post('/check-registration/v3/charity-status-answer', function(request, re
 router.post('/check-registration/v3/insolvency-answer', function(request, response) {
     var insolvency = request.session.data['insolvency']
     
-    // Validation: check if a selection was made
-    if (!insolvency) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !insolvency) {
         request.session.data['error-insolvency'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/insolvency`)
     }
@@ -485,8 +485,8 @@ router.post('/check-registration/v3/insolvency-answer', function(request, respon
 router.post('/check-registration/v3/annual-turnover-answer', function(request, response) {
     var annualTurnover = request.session.data['annual-turnover']
     
-    // Validation: check if a selection was made
-    if (!annualTurnover) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !annualTurnover) {
         request.session.data['error-annual-turnover'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover`)
     }
@@ -504,8 +504,8 @@ router.post('/check-registration/v3/annual-turnover-answer', function(request, r
 router.post('/check-registration/v3/packaging-tonnage-answer', function(request, response) {
     var packagingTonnage = request.session.data['packaging-tonnage']
     
-    // Validation: check if a selection was made
-    if (!packagingTonnage) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !packagingTonnage) {
         request.session.data['error-packaging-tonnage'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/packaging-tonnage`)
     }
@@ -528,8 +528,8 @@ router.post('/check-registration/v3/packaging-tonnage-answer', function(request,
 router.post('/check-registration/v3/corporate-group-answer', function(request, response) {
     var corporateGroup = request.session.data['corporate-group']
     
-    // Validation: check if a selection was made
-    if (!corporateGroup) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !corporateGroup) {
         request.session.data['error-corporate-group'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/corporate-group`)
     }
@@ -569,8 +569,8 @@ router.post('/check-registration/v3/corporate-group-answer', function(request, r
 router.post('/check-registration/v3/group-threshold-answer', function(request, response) {
     var groupThreshold = request.session.data['group-threshold']
     
-    // Validation: check if a selection was made
-    if (!groupThreshold) {
+    // Validation: check if a selection was made (only if validation is enabled)
+    if (isValidationEnabled(request) && !groupThreshold) {
         request.session.data['error-group-threshold'] = true
         return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v3/group-threshold`)
     }
