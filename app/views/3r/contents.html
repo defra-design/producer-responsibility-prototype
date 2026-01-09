@@ -49,7 +49,11 @@
           { text: "Account home for compliance scheme operators" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr">Check if you need to register</a>' },
+          { html: '<a class="govuk-link" href="/3r/govuk">GOV.UK guidance page</a>' },
+          { text: "Step-by-step guidance for EPR" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Check if you need to register (v3)</a>' },
           { text: "Eligibility checker for direct producers" }
         ]
       ]
@@ -57,9 +61,13 @@
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-    <h2 class="govuk-heading-l">Check if you need to register (eligibility flow)</h2>
+    <h2 class="govuk-heading-l">Check if you need to register (v3)</h2>
 
     <p class="govuk-body">This flow helps direct producers understand if they need to register under EPR for packaging.</p>
+
+    {{ govukInsetText({
+      html: 'View the journey flow: <a href="/3r/check-if-my-business-needs-to-register-for-epr/v3/flow" class="govuk-link">Detailed documentation</a> | <a href="/3r/check-if-my-business-needs-to-register-for-epr/v3/flow-visual" class="govuk-link">Visual flowchart</a>'
+    }) }}
 
     <h3 class="govuk-heading-m">Questions</h3>
 
@@ -71,58 +79,48 @@
       ],
       rows: [
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr">Start page</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Start page</a>' },
           { text: "Introduction and what you'll need" },
           { text: "→ UK established" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/uk-established">UK established?</a>' },
-          { text: "Is your organisation established in the UK?" },
-          { html: 'Yes → Charity status<br>No → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-not-uk">Not UK result</a>' }
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established">UK established?</a>' },
+          { text: "Where is your organisation registered?" },
+          { html: 'UK nation → Packaging activities<br>Outside UK → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-not-uk">Not UK result</a>' }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/charity-status">Charity status</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-activities">Packaging activities</a>' },
+          { text: "What packaging activities do you perform?" },
+          { html: 'Has activities → Charity status<br>None → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-no-activities">No activities result</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/charity-status">Charity status</a>' },
           { text: "Is your organisation a registered charity?" },
-          { html: 'Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-charity">Charity exempt</a><br>No → Insolvency' }
+          { html: 'No → Insolvency<br>Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-charity">Charity exempt</a>' }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/insolvency">Insolvency</a>' },
-          { text: "Ceased trading due to insolvency?" },
-          { html: 'Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-insolvent">Insolvent result</a><br>No → Turnover' }
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/insolvency">Insolvency</a>' },
+          { text: "Ceased trading due to insolvency or incapacity?" },
+          { html: 'No → Annual turnover<br>Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-insolvent">Insolvent result</a>' }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/annual-turnover">Annual turnover</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover">Annual turnover</a>' },
           { text: "What was your annual turnover?" },
           { text: "→ Packaging tonnage" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/packaging-tonnage">Packaging tonnage</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-tonnage">Packaging tonnage</a>' },
           { text: "How much packaging did you handle?" },
-          { html: 'Below both thresholds → Corporate group<br>Meets thresholds → Packaging activities' }
+          { html: '£2m+ AND 50t+ → Result (Large/OMP)<br>Otherwise → Corporate group' }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/packaging-activities">Packaging activities</a>' },
-          { text: "What packaging activities do you perform?" },
-          { html: 'None → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-no-activities">No activities result</a><br>Has activities → Online marketplace' }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/online-marketplace">Online marketplace</a>' },
-          { text: "Do you operate an online marketplace?" },
-          { text: "→ Corporate group" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/corporate-group">Corporate group</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/corporate-group">Corporate group</a>' },
           { text: "Are you part of a corporate group?" },
-          { html: 'Yes → Group threshold<br>No → Calculate result' }
+          { html: 'Yes → Group threshold<br>No/Not sure → Calculate result' }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/group-threshold">Group threshold</a>' },
-          { text: "Does your group meet the threshold?" },
-          { text: "→ Reporting arrangement" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/reporting-arrangement">Reporting arrangement</a>' },
-          { text: "Group or individual registration?" },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/group-threshold">Group threshold</a>' },
+          { text: "Does your group meet the aggregate thresholds?" },
           { text: "→ Result page" }
         ]
       ]
@@ -137,36 +135,36 @@
       ],
       rows: [
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-not-uk">Not UK established</a>' },
-          { text: "Organisation not in UK - may not need to register" }
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-large-producer">Large producer</a>' },
+          { text: "Needs to register as a large producer (full obligations)" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-charity">Charity exempt</a>' },
-          { text: "Charities are exempt from EPR obligations" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-insolvent">Insolvent</a>' },
-          { text: "Obligations may be affected by insolvency" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-below-threshold">Below threshold</a>' },
-          { text: "Does not meet turnover/tonnage thresholds" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-no-activities">No activities</a>' },
-          { text: "Does not perform any obligated packaging activities" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-small-producer">Small producer</a>' },
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-small-producer">Small producer</a>' },
           { text: "Needs to register as a small producer" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-large-producer">Large producer</a>' },
-          { text: "Needs to register as a large producer" }
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-online-marketplace">Online marketplace operator</a>' },
+          { text: "Needs to register as an OMP (large or small classification)" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/result-online-marketplace">Online marketplace operator</a>' },
-          { text: "Needs to register as an OMP" }
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-below-threshold">Below threshold</a>' },
+          { text: "Does not meet turnover/tonnage thresholds" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-not-uk">Not UK established</a>' },
+          { text: "Organisation not in UK - EPR does not apply" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-no-activities">No activities</a>' },
+          { text: "Does not perform any obligated packaging activities" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-charity">Charity exempt</a>' },
+          { text: "Charities are not affected by EPR" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-insolvent">Insolvent</a>' },
+          { text: "Obligations may be affected by insolvency" }
         ]
       ]
     }) }}
@@ -329,273 +327,30 @@
         ]
       ]
     }) }}
-<!--
-    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-    <h2 class="govuk-heading-l">Eligibility checker flow diagram</h2>
-
-    <p class="govuk-body">This diagram shows all possible paths through the eligibility checker.</p>
-
-    <pre class="govuk-body" style="background: #f3f2f1; padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.6;">
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                        CHECK IF YOU NEED TO REGISTER                            │
-│                              FOR EPR PACKAGING                                  │
-└─────────────────────────────────────────────────────────────────────────────────┘
-
-                                    START
-                                      │
-                                      ▼
-                    ┌─────────────────────────────────────┐
-                    │  Is your organisation established   │
-                    │       in the United Kingdom?        │
-                    └─────────────────────────────────────┘
-                              │                 │
-                             YES               NO
-                              │                 │
-                              ▼                 ▼
-                              │         ┌──────────────┐
-                              │         │ RESULT:      │
-                              │         │ NOT UK       │
-                              │         │ (may not     │
-                              │         │ need to      │
-                              │         │ register)    │
-                              │         └──────────────┘
-                              ▼
-                    ┌─────────────────────────────────────┐
-                    │  Is your organisation a registered  │
-                    │             charity?                │
-                    └─────────────────────────────────────┘
-                              │                 │
-                             NO                YES
-                              │                 │
-                              ▼                 ▼
-                              │         ┌──────────────┐
-                              │         │ RESULT:      │
-                              │         │ CHARITY      │
-                              │         │ EXEMPT       │
-                              │         │ (no need to  │
-                              │         │ register)    │
-                              │         └──────────────┘
-                              ▼
-                    ┌─────────────────────────────────────┐
-                    │  Has your organisation ceased       │
-                    │  trading due to insolvency?         │
-                    └─────────────────────────────────────┘
-                              │                 │
-                             NO                YES
-                              │                 │
-                              ▼                 ▼
-                              │         ┌──────────────┐
-                              │         │ RESULT:      │
-                              │         │ INSOLVENT    │
-                              │         │ (seek legal  │
-                              │         │ advice)      │
-                              │         └──────────────┘
-                              ▼
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                         THRESHOLD ASSESSMENT                                    │
-└─────────────────────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-                    ┌─────────────────────────────────────┐
-                    │  What was your annual turnover?     │
-                    │                                     │
-                    │  • Under £1m                        │
-                    │  • £1m to £2m                       │
-                    │  • £2m or more                      │
-                    └─────────────────────────────────────┘
-                              │
-                              ▼
-                    ┌─────────────────────────────────────┐
-                    │  How much packaging did you handle? │
-                    │                                     │
-                    │  • Under 25 tonnes                  │
-                    │  • 25t to 50t                       │
-                    │  • 50 tonnes or more                │
-                    └─────────────────────────────────────┘
-                              │
-              ┌───────────────┴───────────────┐
-              │                               │
-    BELOW EITHER THRESHOLD           MEETS BOTH THRESHOLDS
-    (turnover < £1m OR               (turnover ≥ £1m AND
-     tonnage < 25t)                   tonnage ≥ 25t)
-              │                               │
-              ▼                               ▼
-┌──────────────────────────┐    ┌─────────────────────────────────────┐
-│  Is your organisation    │    │  What packaging activities do you   │
-│  part of a corporate     │    │  perform?                           │
-│  group with 2+ producer  │    │                                     │
-│  members?                │    │  □ Brand owner                      │
-└──────────────────────────┘    │  □ Packer/filler                    │
-        │           │           │  □ Importer                         │
-       NO          YES          │  □ Distributor                      │
-        │           │           │  □ Service provider                 │
-        ▼           ▼           │  □ Seller                           │
-┌──────────┐  ┌──────────┐      │  ○ None of these                    │
-│ RESULT:  │  │ Group    │      └─────────────────────────────────────┘
-│ BELOW    │  │threshold?│                    │
-│THRESHOLD │  └──────────┘              ┌─────┴─────┐
-│ (no need │        │                   │           │
-│ to       │   ┌────┴────┐          NONE      HAS ACTIVITIES
-│register) │   │         │           │              │
-└──────────┘   ▼         ▼           ▼              ▼
-          Does not    Meets      ┌──────────┐ ┌─────────────────────┐
-           meet      threshold   │ RESULT:  │ │ Do you operate an   │
-            │           │        │ NO       │ │ online marketplace  │
-            ▼           ▼        │ACTIVITIES│ │ for non-UK sellers? │
-      ┌──────────┐ ┌──────────┐  │ (no need │ └─────────────────────┘
-      │ RESULT:  │ │Reporting │  │ to       │         │
-      │ BELOW    │ │arrange-  │  │register) │   ┌─────┴─────┐
-      │THRESHOLD │ │ment?     │  └──────────┘   │           │
-      └──────────┘ └──────────┘                YES         NO
-                        │                       │           │
-                        ▼                       ▼           ▼
-              ┌─────────────────┐    (stores OMP status)    │
-              │ GR = Group      │               │           │
-              │ IN = Individual │               └─────┬─────┘
-              └─────────────────┘                     │
-                        │                             ▼
-                        ▼               ┌──────────────────────────┐
-          ┌─────────────────────────┐   │  Is your organisation    │
-          │  DETERMINE RESULT       │   │  part of a corporate     │
-          │  based on group         │   │  group with 2+ producer  │
-          │  threshold met          │   │  members?                │
-          └─────────────────────────┘   └──────────────────────────┘
-                   │                              │
-          ┌────────┴────────┐              ┌──────┴──────┐
-          ▼                 ▼              │             │
-   ┌────────────┐    ┌────────────┐       NO           YES
-   │  RESULT:   │    │  RESULT:   │        │             │
-   │  LARGE     │    │  SMALL     │        ▼             ▼
-   │  PRODUCER  │    │  PRODUCER  │  ┌──────────┐  ┌──────────────┐
-   │            │    │            │  │CALCULATE │  │Group         │
-   │ (full      │    │ (register  │  │RESULT    │  │threshold?    │
-   │ reporting  │    │ & pay fee) │  │(see      │  └──────────────┘
-   │ & PRNs)    │    │            │  │ below)   │        │
-   └────────────┘    └────────────┘  └──────────┘   ┌────┴────┐
-                                          │         │         │
-                                          ▼       Does not   Meets
-                                                   meet    threshold
-                                                    │         │
-                                                    ▼         ▼
-                                              ┌──────────┐ ┌──────────┐
-                                              │ RESULT:  │ │Reporting │
-                                              │ BELOW    │ │arrange-  │
-                                              │THRESHOLD │ │ment?     │
-                                              └──────────┘ └──────────┘
-                                                                │
-                                                                ▼
-                                                    ┌─────────────────┐
-                                                    │ DETERMINE RESULT│
-                                                    │ (see below)     │
-                                                    └─────────────────┘
-
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                         RESULT CALCULATION LOGIC                                │
-└─────────────────────────────────────────────────────────────────────────────────┘
-
-  If OMP = Yes ──────────────────────────────► ONLINE MARKETPLACE OPERATOR
-                                               (register as OMP)
-
-  If turnover ≥ £2m AND tonnage ≥ 50t ──────► LARGE PRODUCER
-                                               (full reporting + PRNs/PERNs)
-
-  If turnover ≥ £1m AND tonnage ≥ 25t ──────► SMALL PRODUCER
-  (but below large thresholds)                 (register + pay fee only)
-
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                              THRESHOLD SUMMARY                                  │
-└─────────────────────────────────────────────────────────────────────────────────┘
-
-  ┌─────────────────────┬──────────────────┬──────────────────────────────────────┐
-  │     Producer Type   │    Thresholds    │           Obligations                │
-  ├─────────────────────┼──────────────────┼──────────────────────────────────────┤
-  │  Not obligated      │ Turnover < £1m   │ None                                 │
-  │                     │ OR tonnage < 25t │                                      │
-  ├─────────────────────┼──────────────────┼──────────────────────────────────────┤
-  │  Small producer     │ Turnover ≥ £1m   │ • Register on RPD                    │
-  │                     │ AND tonnage ≥25t │ • Pay registration fee               │
-  │                     │ (below large)    │ • Pay waste management fee           │
-  ├─────────────────────┼──────────────────┼──────────────────────────────────────┤
-  │  Large producer     │ Turnover ≥ £2m   │ • Register on RPD                    │
-  │                     │ AND tonnage ≥50t │ • Report packaging data              │
-  │                     │                  │ • Buy PRNs/PERNs                     │
-  │                     │                  │ • Pay all fees                       │
-  ├─────────────────────┼──────────────────┼──────────────────────────────────────┤
-  │  OMP                │ Operates online  │ • Register on RPD                    │
-  │                     │ marketplace for  │ • Report data for non-UK sellers     │
-  │                     │ non-UK sellers   │ • Meet obligations for that packaging│
-  └─────────────────────┴──────────────────┴──────────────────────────────────────┘
-
-    </pre>
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-    <h2 class="govuk-heading-l">Enrolment journey flow diagram</h2>
+    <h2 class="govuk-heading-l">Previous versions</h2>
 
-    <pre class="govuk-body" style="background: #f3f2f1; padding: 20px; overflow-x: auto; font-size: 14px;">
-Sign in
-    │
-    ▼
-Registered charity? ──Yes──► Charity not required (END)
-    │
-    No
-    │
-    ▼
-Companies House? ──────────────────────────────┐
-    │                                          │
-    Yes                                        No
-    │                                          │
-    ▼                                          ▼
-CH number                              Organisation type
-    │                                          │
-    ▼                                          ▼
-Confirm details                          Trading name
-    │                                          │
-    ▼                                          ▼
-UK location                            Business address
-    │                                          │
-    ▼                                          ▼
-Role (radio) ──None──► Cannot create    UK nation
-    │                  account (END)           │
-    │                                          ▼
-    │                                   Role (text)
-    │                                          │
-    └──────────────────┬───────────────────────┘
-                       │
-                       ▼
-                   Your name
-                       │
-                       ▼
-                   Telephone
-                       │
-                       ▼
-                  Check details
-                       │
-                       ▼
-                   Declaration
-                       │
-                       ▼
-                 Account created
-                       │
-                       ▼
-              Compliance scheme? ──No──► Dashboard
-                       │
-                      Yes
-                       │
-                       ▼
-                  Scheme name
-                       │
-                       ▼
-                Confirm scheme
-                       │
-                       ▼
-                   Dashboard
-    </pre>
+    <p class="govuk-body">Earlier versions of the eligibility checker for reference.</p>
+
+    {{ govukDetails({
+      summaryText: "Version 1 and 2 links",
+      html: '
+      <h3 class="govuk-heading-s">Version 1</h3>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v1">Start page</a></li>
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v1/uk-established">UK established</a></li>
+      </ul>
+      <h3 class="govuk-heading-s">Version 2</h3>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v2">Start page</a></li>
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v2/uk-established">UK established</a></li>
+      </ul>
+      '
+    }) }}
 
   </div>
 </div>
--->
 
 {% endblock %}
-
