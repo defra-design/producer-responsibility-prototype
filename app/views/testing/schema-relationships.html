@@ -711,6 +711,226 @@
                 position: static;
             }
         }
+
+        /* Taxonomy View Styles */
+        .taxonomy-container {
+            padding: 10px;
+        }
+
+        .taxonomy-intro {
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 8px;
+            border-left: 4px solid var(--govuk-blue);
+        }
+
+        .taxonomy-intro p {
+            margin: 0;
+            color: var(--govuk-dark-blue);
+            font-size: 15px;
+        }
+
+        .taxonomy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+        }
+
+        .taxonomy-category {
+            background: white;
+            border-radius: 10px;
+            border: 2px solid var(--govuk-border);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .taxonomy-category:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-color: var(--govuk-blue);
+        }
+
+        .taxonomy-category__header {
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s ease;
+        }
+
+        .taxonomy-category__header:hover {
+            background: var(--govuk-light-grey);
+        }
+
+        .taxonomy-category__icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .taxonomy-category__info {
+            flex: 1;
+        }
+
+        .taxonomy-category__title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--govuk-dark-blue);
+            margin-bottom: 4px;
+        }
+
+        .taxonomy-category__subtitle {
+            font-size: 13px;
+            color: var(--govuk-grey);
+        }
+
+        .taxonomy-category__count {
+            background: var(--govuk-light-grey);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--govuk-dark-blue);
+        }
+
+        .taxonomy-category__toggle {
+            font-size: 20px;
+            color: var(--govuk-grey);
+            transition: transform 0.3s ease;
+        }
+
+        .taxonomy-category.open .taxonomy-category__toggle {
+            transform: rotate(180deg);
+        }
+
+        .taxonomy-category__content {
+            display: none;
+            border-top: 1px solid var(--govuk-light-grey);
+            padding: 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .taxonomy-category.open .taxonomy-category__content {
+            display: block;
+        }
+
+        .taxonomy-subcategory {
+            border-bottom: 1px solid var(--govuk-light-grey);
+        }
+
+        .taxonomy-subcategory:last-child {
+            border-bottom: none;
+        }
+
+        .taxonomy-subcategory__header {
+            padding: 12px 20px;
+            background: #fafafa;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--govuk-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .taxonomy-subcategory__header .sub-icon {
+            font-size: 14px;
+        }
+
+        .taxonomy-field {
+            padding: 12px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s ease;
+        }
+
+        .taxonomy-field:hover {
+            background: #f8f9ff;
+        }
+
+        .taxonomy-field:last-child {
+            border-bottom: none;
+        }
+
+        .taxonomy-field__name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #0b0c0c;
+            min-width: 200px;
+            word-break: break-word;
+        }
+
+        .taxonomy-field__desc {
+            font-size: 12px;
+            color: var(--govuk-grey);
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .taxonomy-field__badges {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .taxonomy-field__badge {
+            font-size: 9px;
+            padding: 3px 7px;
+            border-radius: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .taxonomy-field__badge--api {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .taxonomy-field__badge--account {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .taxonomy-field__badge--schema {
+            background: var(--govuk-light-grey);
+            color: var(--govuk-grey);
+        }
+
+        .taxonomy-empty {
+            padding: 20px;
+            text-align: center;
+            color: var(--govuk-grey);
+            font-style: italic;
+        }
+
+        /* Category color themes */
+        .taxonomy-category[data-category="organisation"] .taxonomy-category__icon { background: #e3f2fd; color: #1565c0; }
+        .taxonomy-category[data-category="people"] .taxonomy-category__icon { background: #f3e5f5; color: #7b1fa2; }
+        .taxonomy-category[data-category="addresses"] .taxonomy-category__icon { background: #e8f5e9; color: #2e7d32; }
+        .taxonomy-category[data-category="activities"] .taxonomy-category__icon { background: #fff3e0; color: #ef6c00; }
+        .taxonomy-category[data-category="packaging"] .taxonomy-category__icon { background: #fce4ec; color: #c2185b; }
+        .taxonomy-category[data-category="brands"] .taxonomy-category__icon { background: #fff8e1; color: #ff8f00; }
+        .taxonomy-category[data-category="group"] .taxonomy-category__icon { background: #ede7f6; color: #512da8; }
+
+        .taxonomy-category[data-category="organisation"] .taxonomy-category__header:hover { background: #e3f2fd; }
+        .taxonomy-category[data-category="people"] .taxonomy-category__header:hover { background: #f3e5f5; }
+        .taxonomy-category[data-category="addresses"] .taxonomy-category__header:hover { background: #e8f5e9; }
+        .taxonomy-category[data-category="activities"] .taxonomy-category__header:hover { background: #fff3e0; }
+        .taxonomy-category[data-category="packaging"] .taxonomy-category__header:hover { background: #fce4ec; }
+        .taxonomy-category[data-category="brands"] .taxonomy-category__header:hover { background: #fff8e1; }
+        .taxonomy-category[data-category="group"] .taxonomy-category__header:hover { background: #ede7f6; }
     </style>
 </head>
 <body>
@@ -758,10 +978,11 @@
 
                 <div class="view-toggle">
                     <h3>View mode</h3>
-                    <div class="toggle-btns">
+                    <div class="toggle-btns" style="flex-wrap: wrap;">
                         <button class="toggle-btn active" data-view="diagram">Diagram</button>
                         <button class="toggle-btn" data-view="matrix">Matrix</button>
                         <button class="toggle-btn" data-view="table">Table</button>
+                        <button class="toggle-btn" data-view="taxonomy">Taxonomy</button>
                     </div>
                 </div>
 
@@ -798,6 +1019,16 @@
                     <table class="schema-table" id="schema-table">
                         <!-- Generated by JavaScript -->
                     </table>
+                </div>
+
+                <!-- Taxonomy View -->
+                <div id="taxonomy-view" class="taxonomy-container" style="display: none;">
+                    <div class="taxonomy-intro">
+                        <p>Fields organised by what information you need to provide, grouped from a user perspective.</p>
+                    </div>
+                    <div class="taxonomy-grid" id="taxonomy-grid">
+                        <!-- Generated by JavaScript -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -1305,6 +1536,188 @@
             return datasets;
         }
 
+        // User-centred taxonomy categories
+        const userTaxonomy = {
+            organisation: {
+                name: 'About your organisation',
+                icon: '🏢',
+                description: 'Basic information about your business',
+                subcategories: {
+                    identity: {
+                        name: 'Identity & registration',
+                        icon: '🆔',
+                        patterns: ['organisation_id', 'organisation_name', 'trading_name', 'companies_house_number', 'organisation_type_code', 'organisation_sub_type_code']
+                    },
+                    location: {
+                        name: 'Where you operate',
+                        icon: '📍',
+                        patterns: ['home_nation_code', 'nation_code', 'main_activity_sic']
+                    },
+                    size: {
+                        name: 'Size & turnover',
+                        icon: '📊',
+                        patterns: ['turnover', 'total_tonnage', 'organisation_size']
+                    }
+                }
+            },
+            people: {
+                name: 'People in your organisation',
+                icon: '👥',
+                description: 'Contact details for key people',
+                subcategories: {
+                    approved: {
+                        name: 'Approved person (submits data)',
+                        icon: '✅',
+                        patterns: ['approved_person_']
+                    },
+                    delegated: {
+                        name: 'Delegated person (backup)',
+                        icon: '🔄',
+                        patterns: ['delegated_person_']
+                    },
+                    primary: {
+                        name: 'Primary contact',
+                        icon: '📞',
+                        patterns: ['primary_contact_person_']
+                    },
+                    secondary: {
+                        name: 'Secondary contact',
+                        icon: '📱',
+                        patterns: ['secondary_contact_person_']
+                    },
+                    sole_trader: {
+                        name: 'Sole trader details',
+                        icon: '👤',
+                        patterns: ['sole_trader_']
+                    },
+                    partner: {
+                        name: 'Partner details',
+                        icon: '🤝',
+                        patterns: ['partner_']
+                    }
+                }
+            },
+            addresses: {
+                name: 'Your addresses',
+                icon: '📬',
+                description: 'Different addresses we need',
+                subcategories: {
+                    registered: {
+                        name: 'Registered address (Companies House)',
+                        icon: '🏛️',
+                        patterns: ['registered_addr_', 'registered_city']
+                    },
+                    principal: {
+                        name: 'Principal place of business',
+                        icon: '🏪',
+                        patterns: ['principal_addr_']
+                    },
+                    audit: {
+                        name: 'Audit address',
+                        icon: '📋',
+                        patterns: ['audit_addr_', 'audit_city']
+                    },
+                    notice: {
+                        name: 'Service of notice address',
+                        icon: '📨',
+                        patterns: ['service_of_notice_addr_']
+                    }
+                }
+            },
+            activities: {
+                name: 'Your packaging activities',
+                icon: '📦',
+                description: 'What you do with packaging',
+                subcategories: {
+                    what_you_do: {
+                        name: 'Activities you perform',
+                        icon: '⚡',
+                        patterns: ['packaging_activity_so', 'packaging_activity_pf', 'packaging_activity_im', 'packaging_activity_se', 'packaging_activity_hl', 'packaging_activity_om', 'packaging_activity_sl']
+                    },
+                    obligations: {
+                        name: 'Your obligations',
+                        icon: '📜',
+                        patterns: ['produce_blank_packaging_flag', 'liable_for_disposal_costs_flag', 'meet_reporting_requirements_flag']
+                    }
+                }
+            },
+            packaging: {
+                name: 'Your packaging data',
+                icon: '🗃️',
+                description: 'Details about the packaging you handle',
+                subcategories: {
+                    submission: {
+                        name: 'Submission details',
+                        icon: '📅',
+                        patterns: ['submission_period', 'packaging_activity']
+                    },
+                    type: {
+                        name: 'Packaging type & class',
+                        icon: '🏷️',
+                        patterns: ['packaging_type', 'packaging_class']
+                    },
+                    material: {
+                        name: 'Materials & weight',
+                        icon: '⚖️',
+                        patterns: ['packaging_material', 'packaging_material_subtype', 'packaging_material_weight', 'packaging_material_units', 'transitional_packaging_units']
+                    },
+                    origin: {
+                        name: 'Origin & destination',
+                        icon: '🌍',
+                        patterns: ['from_country', 'to_country']
+                    },
+                    recyclability: {
+                        name: 'Recyclability',
+                        icon: '♻️',
+                        patterns: ['ram_rag_rating']
+                    }
+                }
+            },
+            brands: {
+                name: 'Brands you own',
+                icon: '™️',
+                description: 'Your brand information',
+                subcategories: {
+                    details: {
+                        name: 'Brand details',
+                        icon: '🏷️',
+                        patterns: ['brand_name', 'brand_type_code']
+                    }
+                }
+            },
+            group: {
+                name: 'Group structure',
+                icon: '🏗️',
+                description: 'If you are part of a corporate group',
+                subcategories: {
+                    structure: {
+                        name: 'Parent/subsidiary relationship',
+                        icon: '🔗',
+                        patterns: ['parent_child', 'subsidiary_id', 'franchisee_licensee_tenant', 'registration_type_code']
+                    },
+                    changes: {
+                        name: 'Joining or leaving a group',
+                        icon: '🚪',
+                        patterns: ['joiner_date', 'leaver_date', 'leaver_code', 'organisation_change_reason']
+                    }
+                }
+            }
+        };
+
+        // Helper to categorize a field
+        function categorizeField(fieldName) {
+            for (const [catKey, category] of Object.entries(userTaxonomy)) {
+                for (const [subKey, subcategory] of Object.entries(category.subcategories)) {
+                    for (const pattern of subcategory.patterns) {
+                        if (fieldName === pattern || fieldName.startsWith(pattern)) {
+                            return { category: catKey, subcategory: subKey };
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
         // Global state
         let schemas = {};
         let allFields = new Set();
@@ -1677,6 +2090,161 @@
             table.innerHTML = html;
         }
 
+        // Render taxonomy view
+        function renderTaxonomy() {
+            const grid = document.getElementById('taxonomy-grid');
+            const schemaKeys = Object.keys(schemas);
+            
+            // Get fields to show based on current selection
+            let fieldsToShow;
+            if (currentSchema === 'all') {
+                fieldsToShow = Array.from(allFields);
+            } else {
+                fieldsToShow = schemas[currentSchema].fields;
+            }
+            
+            // Organize fields by taxonomy
+            const categorizedFields = {};
+            const uncategorizedFields = [];
+            
+            fieldsToShow.forEach(field => {
+                const cat = categorizeField(field);
+                if (cat) {
+                    if (!categorizedFields[cat.category]) {
+                        categorizedFields[cat.category] = {};
+                    }
+                    if (!categorizedFields[cat.category][cat.subcategory]) {
+                        categorizedFields[cat.category][cat.subcategory] = [];
+                    }
+                    categorizedFields[cat.category][cat.subcategory].push(field);
+                } else {
+                    uncategorizedFields.push(field);
+                }
+            });
+            
+            let html = '';
+            
+            // Render each category
+            for (const [catKey, category] of Object.entries(userTaxonomy)) {
+                const catFields = categorizedFields[catKey];
+                if (!catFields) continue;
+                
+                // Count total fields in this category
+                let totalFields = 0;
+                for (const subFields of Object.values(catFields)) {
+                    totalFields += subFields.length;
+                }
+                
+                if (totalFields === 0) continue;
+                
+                html += `
+                    <div class="taxonomy-category" data-category="${catKey}">
+                        <div class="taxonomy-category__header" onclick="toggleTaxonomyCategory(this)">
+                            <div class="taxonomy-category__icon">${category.icon}</div>
+                            <div class="taxonomy-category__info">
+                                <div class="taxonomy-category__title">${category.name}</div>
+                                <div class="taxonomy-category__subtitle">${category.description}</div>
+                            </div>
+                            <div class="taxonomy-category__count">${totalFields} fields</div>
+                            <div class="taxonomy-category__toggle">▼</div>
+                        </div>
+                        <div class="taxonomy-category__content">
+                `;
+                
+                // Render subcategories
+                for (const [subKey, subcategory] of Object.entries(category.subcategories)) {
+                    const subFields = catFields[subKey];
+                    if (!subFields || subFields.length === 0) continue;
+                    
+                    html += `
+                        <div class="taxonomy-subcategory">
+                            <div class="taxonomy-subcategory__header">
+                                <span class="sub-icon">${subcategory.icon}</span>
+                                ${subcategory.name} (${subFields.length})
+                            </div>
+                    `;
+                    
+                    subFields.forEach(field => {
+                        const description = getFieldDescription(field) || 'No description available';
+                        const apiInfo = getApiInfo(field);
+                        const assumedKnown = getAssumedKnownData(field);
+                        
+                        // Find which schemas have this field
+                        const inSchemas = schemaKeys.filter(k => schemas[k].fields.includes(field));
+                        const schemaNames = inSchemas.map(k => schemas[k].name);
+                        
+                        html += `
+                            <div class="taxonomy-field">
+                                <div class="taxonomy-field__name">${field}</div>
+                                <div class="taxonomy-field__desc">${description}</div>
+                                <div class="taxonomy-field__badges">
+                                    ${apiInfo ? `<span class="taxonomy-field__badge taxonomy-field__badge--api" title="${apiInfo.description}">${apiInfo.canLookup ? '🔍' : '✓'} ${apiInfo.api}</span>` : ''}
+                                    ${assumedKnown ? `<span class="taxonomy-field__badge taxonomy-field__badge--account" title="${assumedKnown.description}">📋 Known</span>` : ''}
+                                    ${currentSchema === 'all' ? `<span class="taxonomy-field__badge taxonomy-field__badge--schema">${inSchemas.length} schema${inSchemas.length !== 1 ? 's' : ''}</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += '</div>';
+                }
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Add uncategorized fields if any
+            if (uncategorizedFields.length > 0) {
+                html += `
+                    <div class="taxonomy-category" data-category="other">
+                        <div class="taxonomy-category__header" onclick="toggleTaxonomyCategory(this)">
+                            <div class="taxonomy-category__icon" style="background: #eceff1; color: #607d8b;">❓</div>
+                            <div class="taxonomy-category__info">
+                                <div class="taxonomy-category__title">Other fields</div>
+                                <div class="taxonomy-category__subtitle">Fields not yet categorised</div>
+                            </div>
+                            <div class="taxonomy-category__count">${uncategorizedFields.length} fields</div>
+                            <div class="taxonomy-category__toggle">▼</div>
+                        </div>
+                        <div class="taxonomy-category__content">
+                `;
+                
+                uncategorizedFields.forEach(field => {
+                    const description = getFieldDescription(field) || 'No description available';
+                    const apiInfo = getApiInfo(field);
+                    const assumedKnown = getAssumedKnownData(field);
+                    const inSchemas = schemaKeys.filter(k => schemas[k].fields.includes(field));
+                    
+                    html += `
+                        <div class="taxonomy-field">
+                            <div class="taxonomy-field__name">${field}</div>
+                            <div class="taxonomy-field__desc">${description}</div>
+                            <div class="taxonomy-field__badges">
+                                ${apiInfo ? `<span class="taxonomy-field__badge taxonomy-field__badge--api">${apiInfo.api}</span>` : ''}
+                                ${assumedKnown ? `<span class="taxonomy-field__badge taxonomy-field__badge--account">📋 Known</span>` : ''}
+                                ${currentSchema === 'all' ? `<span class="taxonomy-field__badge taxonomy-field__badge--schema">${inSchemas.length} schema${inSchemas.length !== 1 ? 's' : ''}</span>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+            
+            grid.innerHTML = html;
+        }
+
+        // Toggle taxonomy category expansion
+        function toggleTaxonomyCategory(header) {
+            const category = header.parentElement;
+            category.classList.toggle('open');
+        }
+
         // Render table view
         function renderTable() {
             const table = document.getElementById('schema-table');
@@ -1728,16 +2296,22 @@
             const diagramView = document.getElementById('diagram-view');
             const matrixView = document.getElementById('matrix-view');
             const tableView = document.getElementById('table-view');
+            const taxonomyView = document.getElementById('taxonomy-view');
             const viewTitle = document.getElementById('view-title');
 
             diagramView.style.display = currentView === 'diagram' ? 'block' : 'none';
             matrixView.style.display = currentView === 'matrix' ? 'block' : 'none';
             tableView.style.display = currentView === 'table' ? 'block' : 'none';
+            taxonomyView.style.display = currentView === 'taxonomy' ? 'block' : 'none';
             
             switch(currentView) {
                 case 'diagram':
                     viewTitle.textContent = 'Schema relationship diagram';
                     updateDiagram();
+                    break;
+                case 'taxonomy':
+                    viewTitle.textContent = 'User-centred taxonomy';
+                    renderTaxonomy();
                     break;
                 case 'matrix':
                     viewTitle.textContent = 'Field comparison matrix';
