@@ -18,14 +18,22 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {{ govukPanel({
-      titleText: "Registration details confirmed",
-      html: "Your organisation details have been reviewed and saved"
+    {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+    {% set html %}
+      <h3 class="govuk-notification-banner__heading">
+        Registration details confirmed
+      </h3>
+    {% endset %}
+
+    {{ govukNotificationBanner({
+      html: html,
+      type: "success"
     }) }}
 
     <h2 class="govuk-heading-m">What happens next</h2>
 
-    <p class="govuk-body">You have completed the first section of your re-registration application.</p>
+    <p class="govuk-body">You have completed the first section of your 2026 application.</p>
 
     <p class="govuk-body">You now need to:</p>
 
