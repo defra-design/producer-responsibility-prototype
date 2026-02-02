@@ -604,6 +604,26 @@ router.post('/check-registration/v3/group-threshold-answer', function(request, r
 })
 
 // ========================================
+// Re-registration Flow Routes
+// ========================================
+
+// People details - validate approved person selection
+router.post('/registration/re-registration/people-details', function(request, response) {
+    // Mark form as submitted (for showing validation errors)
+    request.session.data['people-details-submitted'] = true
+    
+    var approvedPersonSelect = request.session.data['approved-person-select']
+    
+    // If no approved person selected, stay on page and show error
+    if (!approvedPersonSelect) {
+        return response.redirect(`/${version}/registration/re-registration/people-details`)
+    }
+    
+    // Valid selection - continue to people-details-2
+    return response.redirect(`/${version}/registration/re-registration/people-details-2`)
+})
+
+// ========================================
 // Enrolment Flow Routes
 // ========================================
 
