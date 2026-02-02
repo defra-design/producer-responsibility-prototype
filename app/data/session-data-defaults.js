@@ -20,14 +20,14 @@ module.exports = {
   // Approved person
   'approved-person-first-name': 'Jim',
   'approved-person-last-name': 'Wilson',
-  'approved-person-email': 'jim.wilson@directproducer.co.uk',
+  'approved-person-email': 'jim@directproducer.co.uk',
   'approved-person-phone': '01234 567890',
   'approved-person-job-title': 'Managing Director',
 
   // Delegated person
   'delegated-person-first-name': 'Sarah',
   'delegated-person-last-name': 'Thompson',
-  'delegated-person-email': 'sarah.thompson@directproducer.co.uk',
+  'delegated-person-email': 'sarah@directproducer.co.uk',
   'delegated-person-phone': '91234 567891',
   'delegated-person-job-title': 'Operations Director',
 
@@ -40,7 +40,7 @@ module.exports = {
   // Account management team
   'account-team-first-name': 'Alex',
   'account-team-last-name': 'Kumar',
-  'account-team-email': 'alex.kumar@directproducer.co.uk',
+  'account-team-email': 'alex@directproducer.co.uk',
   'account-team-permissions': 'manage-and-upload',
 
   // --- Addresses ---
