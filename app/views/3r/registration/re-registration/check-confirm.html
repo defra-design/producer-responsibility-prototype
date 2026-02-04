@@ -26,112 +26,45 @@
 
     <h2 class="govuk-heading-m">Companies House information</h2>
     <p class="govuk-body govuk-!-margin-bottom-0">You must use your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a> to update this information.</p>
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: {
-            text: "Organisation name"
-          },
-          value: {
-            text: data['organisation-name'] or "Direct Producer Ltd"
-          },
-          actions: {
-            items: [
-              {
-
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Companies House number"
-          },
-          value: {
-            text: data['companies-house-number'] or "12345678"
-          },
-          actions: {
-            items: [
-              {
-                
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Trading name"
-          },
-          value: {
-            text: data['trading-name'] or "Not provided"
-          },
-          actions: {
-            items: [
-              {
-              }
-            ]
-          }
-        },
-        
-        {
-          key: {
-            text: "Organisation type"
-          },
-          value: {
-            text: "Private limited company"
-          },
-          actions: {
-            items: [
-              {
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Main activity SIC code"
-          },
-          value: {
-            text: data['main-activity-sic'] or "46900"
-          },
-          actions: {
-            items: [
-              {
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Home nation"
-          },
-          value: {
-            text: "England" if (data['home-nation-code'] == "EN" or not data['home-nation-code']) else ("Scotland" if data['home-nation-code'] == "SC" else ("Wales" if data['home-nation-code'] == "WA" else "Northern Ireland"))
-          },
-          actions: {
-            items: [
-              {
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Registered address"
-          },
-          value: {
-            html: (data['registered-addr-line-1'] or "123 Business Park") + "<br>" + ((data['registered-addr-line-2'] + "<br>") if data['registered-addr-line-2'] else "Unit 4A<br>") + (data['registered-addr-city'] or "Reading") + "<br>" + ((data['registered-addr-county'] + "<br>") if data['registered-addr-county'] else "Berkshire<br>") + (data['registered-addr-postcode'] or "RG1 1AA")
-          },
-          actions: {
-            items: [
-              {
-              }
-            ]
-          }
-        }
-      ]
-    }) }}
-
+    <dl class="govuk-summary-list govuk-summary-list--no-border">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Organisation name</dt>
+        <dd class="govuk-summary-list__value">Direct Producer Ltd</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Companies House number</dt>
+        <dd class="govuk-summary-list__value">12345678</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Trading name</dt>
+        <dd class="govuk-summary-list__value">
+            Not provided
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Organisation type</dt>
+        <dd class="govuk-summary-list__value">Private limited company</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Main activity SIC code</dt>
+        <dd class="govuk-summary-list__value">Non-specialised wholesale trade (46900)</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Home nation</dt>
+        <dd class="govuk-summary-list__value">England</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Registered address</dt>
+        <dd class="govuk-summary-list__value">
+          123 Business Park<br>
+          Unit 4A<br>
+          Reading<br>
+          Berkshire<br>
+          RG1 1AA<br>
+        </dd>
+      </div>
+    </dl>
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Your addresses</h2>
 
     {{ govukSummaryList({
