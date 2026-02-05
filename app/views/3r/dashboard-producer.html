@@ -1,0 +1,467 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
+
+{# 2026 timeline content for Environment Agency #}
+{% set ea2026Html %}
+<p class="govuk-body">Complete these activities to stay compliant with extended producer responsibility (EPR) for packaging regulations.</p>
+
+<ol class="hmrc-timeline">
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--not-started">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (January to June)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2027-04-01">Deadline: 1 October 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--grey">Not yet started</strong>
+      </p>
+      <p class="govuk-body">Report the packaging you handled from January to June 2026.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (July to December)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-10-01">Deadline: 1 April 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+      </p>
+      <p class="govuk-body">Report the packaging you handled from July to December 2026.</p>
+      <p class="govuk-body"><a class="govuk-link" href="#">Continue uploading your data</a></p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Report change to organisation details</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-01-15">Submitted: 15 January 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Your organisation details were submitted and approved.</p>
+      <p class="govuk-body"><a class="govuk-link" href="#">View or update organisation details</a></p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">2026 registration application</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-01-28">Approved: 15 November 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Your registration for 2026 was approved by the Environment Agency.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">2026 registration application</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-02-10">Applied: 28 October 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body"><a href="#">Resubmit application</a></p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">2026 registration fee paid</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-02-10">Paid: 28 October 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration fee of £2,691 paid.</p>
+    </div>
+  </li>
+</ol>
+{% endset %}
+
+{# 2025 timeline content for Environment Agency #}
+{% set ea2025Html %}
+<p class="govuk-body">Your compliance activities from the previous reporting year.</p>
+
+<ol class="hmrc-timeline">
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Meet recycling obligations</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-12-20">Completed: 20 December 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">All PRNs and PERNs acquired to meet 2025 recycling obligations.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay waste management fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-11-12">Paid: 12 November 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Waste management fee paid.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (July to December)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-03-15">Submitted: 15 March 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Packaging data for July to December 2025 submitted.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (January to June)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-09-20">Submitted: 20 September 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Packaging data for January to June 2025 submitted.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-02-15">Paid: 15 February 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration fee paid.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Report organisation details</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-01-20">Submitted: 20 January 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Organisation details submitted and approved.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Register for 2025</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-01-28">Approved: 28 January 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration for 2025 approved.</p>
+    </div>
+  </li>
+</ol>
+{% endset %}
+
+{# 2026 timeline content for Natural Resources Wales #}
+{% set nrw2026Html %}
+<p class="govuk-body">Complete these activities to stay compliant with extended producer responsibility (EPR) for packaging regulations in Wales.</p>
+
+<ol class="hmrc-timeline">
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--not-started">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay waste management fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-11-30">Deadline: 30 days after invoice</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--grey">Awaiting invoice</strong>
+      </p>
+      <p class="govuk-body">You will receive an invoice based on your packaging data submissions.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--not-started">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (July to December)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2027-04-01">Deadline: 1 April 2027</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--grey">Not yet started</strong>
+      </p>
+      <p class="govuk-body">Report the packaging you handled from July to December 2026.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (January to June)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-09-28">Submitted: 28 September 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Packaging data for January to June 2026 submitted.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-02-12">Paid: 12 February 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration fee of £1,845 paid.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Report organisation details</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-01-18">Submitted: 18 January 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Your organisation details were submitted and approved.</p>
+      <p class="govuk-body"><a class="govuk-link" href="#">View or update organisation details</a></p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Register for 2026</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-01-30">Approved: 30 January 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Your registration for 2026 was approved by Natural Resources Wales.</p>
+    </div>
+  </li>
+</ol>
+{% endset %}
+
+{# 2025 timeline content for Natural Resources Wales #}
+{% set nrw2025Html %}
+<p class="govuk-body">Your compliance activities from the previous reporting year.</p>
+
+<ol class="hmrc-timeline">
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Meet recycling obligations</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-12-18">Completed: 18 December 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">All PRNs and PERNs acquired to meet 2025 recycling obligations.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay waste management fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-11-08">Paid: 8 November 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Waste management fee paid.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (July to December)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2026-03-10">Submitted: 10 March 2026</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Packaging data for July to December 2025 submitted.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data (January to June)</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-09-15">Submitted: 15 September 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Packaging data for January to June 2025 submitted.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-02-10">Paid: 10 February 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration fee paid.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Report organisation details</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-01-15">Submitted: 15 January 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Organisation details submitted and approved.</p>
+    </div>
+  </li>
+
+  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+    <h3 class="hmrc-timeline__event-title govuk-heading-s">Register for 2025</h3>
+    <time class="hmrc-timeline__event-meta" datetime="2025-01-25">Approved: 25 January 2025</time>
+    <div class="hmrc-timeline__event-content">
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green">Completed</strong>
+      </p>
+      <p class="govuk-body">Registration for 2025 approved.</p>
+    </div>
+  </li>
+</ol>
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+   <!-- {{ govukNotificationBanner({
+      type: "important",
+      html: '<p class="govuk-notification-banner__heading">You need to submit packaging data for July to December 2025 by 1 April 2026</p><p class="govuk-body"><a class="govuk-notification-banner__link" href="#">Submit your packaging data now</a></p>'
+    }) }}-->
+
+    <span class="govuk-caption-l">Packaging EPR</span>
+    <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {# Environment Agency tab content #}
+    {% set eaTabHtml %}
+    <h2 class="govuk-heading-l">Large producer compliance timeline</h2>
+
+    {{ govukAccordion({
+      id: "accordion-ea",
+      items: [
+        {
+          heading: {
+            text: "2026"
+          },
+          summary: {
+            text: "Current reporting year"
+          },
+          content: {
+            html: ea2026Html
+          },
+          expanded: true
+        },
+        {
+          heading: {
+            text: "2025"
+          },
+          summary: {
+            text: "Previous reporting year"
+          },
+          content: {
+            html: ea2025Html
+          }
+        }
+      ]
+    }) }}
+    {% endset %}
+
+    {# Natural Resources Wales tab content #}
+    {% set nrwTabHtml %}
+    <h2 class="govuk-heading-l">Large producer compliance timeline</h2>
+
+    {{ govukAccordion({
+      id: "accordion-nrw",
+      items: [
+        {
+          heading: {
+            text: "2026"
+          },
+          summary: {
+            text: "Current reporting year"
+          },
+          content: {
+            html: nrw2026Html
+          },
+          expanded: true
+        },
+        {
+          heading: {
+            text: "2025"
+          },
+          summary: {
+            text: "Previous reporting year"
+          },
+          content: {
+            html: nrw2025Html
+          }
+        }
+      ]
+    }) }}
+    {% endset %}
+
+    {{ govukTabs({
+      items: [
+        {
+          label: "Environment Agency",
+          id: "environment-agency",
+          panel: {
+            html: eaTabHtml
+          }
+        },
+        {
+          label: "Natural Resources Wales",
+          id: "natural-resources-wales",
+          panel: {
+            html: nrwTabHtml
+          }
+        }
+      ]
+    }) }}
+
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+
+    <h2 class="govuk-heading-m">Quick links</h2>
+
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Recycling obligations</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body"><a class="govuk-link" href="#">View and manage your PRNs and PERNs</a></p>
+        <p class="govuk-body"><a class="govuk-link" href="#">View compliance certificates</a></p>
+      </div>
+    </div>
+
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Organisation details</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body"><a class="govuk-link" href="#">Update your organisation information</a></p>
+        <p class="govuk-body"><a class="govuk-link" href="#">Manage your team members</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
