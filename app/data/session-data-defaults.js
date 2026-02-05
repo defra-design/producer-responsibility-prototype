@@ -57,7 +57,7 @@ module.exports = {
   'notice-same-as-registered': 'yes',
 
   // --- Packaging Activities ---
-  'packaging-activities': ['SO', 'PF', 'HL'],
+  'packaging-activities': ['Supplying', 'Packing or filling', 'Hiring or loaning'],
   'produce-blank-packaging-flag': 'no',
   'liable-for-disposal-costs-flag': 'no',
   'meet-reporting-requirements-flag': 'yes',
