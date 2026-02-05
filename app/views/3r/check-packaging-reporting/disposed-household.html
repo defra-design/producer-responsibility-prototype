@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the packaging likely to end up in a household or public bin? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/designed-for-business"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/disposed-household-answer">
+
+      {{ govukRadios({
+        name: "disposed-household",
+        idPrefix: "disposed-household",
+        fieldset: {
+          legend: {
+            text: "Is the packaging reasonably likely to be disposed of in a household or public bin?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Consider whether the packaging could end up in:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>a household bin</li><li>a street bin</li><li>a bin in a public place such as a park or train station</li></ul><p class="govuk-hint">If there is any reasonable likelihood, answer yes.</p>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it could reasonably end up in a household or public bin",
+            checked: data['disposed-household'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No, it would not reasonably end up in a household or public bin",
+            checked: data['disposed-household'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

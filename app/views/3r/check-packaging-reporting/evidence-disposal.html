@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do you have evidence it will not end up in household or public bins? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/disposed-household"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/evidence-disposal-answer">
+
+      {{ govukRadios({
+        name: "has-disposal-evidence",
+        idPrefix: "has-disposal-evidence",
+        fieldset: {
+          legend: {
+            text: "Do you have evidence to support that this packaging would not end up in household or public bins?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Evidence could include:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>take-back schemes you operate</li><li>contractual arrangements for commercial waste collection</li><li>industry data on disposal routes</li><li>product characteristics that make household disposal impractical</li></ul>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, I have evidence",
+            checked: data['has-disposal-evidence'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No, I do not have evidence",
+            checked: data['has-disposal-evidence'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

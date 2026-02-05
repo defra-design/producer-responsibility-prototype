@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is this packaging a drinks container? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/public-bins"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/drinks-container-answer">
+
+      {{ govukRadios({
+        name: "drinks-container",
+        idPrefix: "drinks-container",
+        fieldset: {
+          legend: {
+            text: "Is this packaging a drinks container?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">A drinks container is packaging that:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>is designed to contain a drink (not including dairy drinks with 75% or more milk content)</li><li>is between 50ml and 3 litres in capacity</li><li>is made from PET plastic, steel, aluminium or glass</li></ul><p class="govuk-hint">Examples include soft drink bottles, beer cans and water bottles.</p>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it is a drinks container",
+            checked: data['drinks-container'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No, it is not a drinks container",
+            checked: data['drinks-container'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
