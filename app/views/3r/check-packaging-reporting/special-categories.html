@@ -1,0 +1,54 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check for special reporting categories – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Check for special reporting categories</h1>
+
+    <p class="govuk-body">Some packaging needs to be reported in additional or specific categories, even after determining whether it is household or non-household.</p>
+
+    <p class="govuk-body">We will ask you about:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>packaging that commonly ends up in public bins</li>
+      <li>drinks containers</li>
+      <li>reusable packaging</li>
+      <li>self-managed waste</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "/3r/check-packaging-reporting/public-bins"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

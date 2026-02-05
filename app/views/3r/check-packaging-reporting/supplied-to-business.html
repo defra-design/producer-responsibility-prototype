@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the packaging supplied to a business or public institution? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/packaging-class"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/supplied-to-business-answer">
+
+      {{ govukRadios({
+        name: "supplied-to-business",
+        idPrefix: "supplied-to-business",
+        fieldset: {
+          legend: {
+            text: "Is the packaging supplied directly to a business or public institution?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Public institutions include schools, hospitals, prisons, government departments and charities.</p><p class="govuk-hint">Primary and shipment packaging must be reported as household unless you can demonstrate it meets specific conditions.</p>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['supplied-to-business'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['supplied-to-business'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the product designed only for business use? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/end-user"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/designed-for-business-answer">
+
+      {{ govukRadios({
+        name: "designed-for-business",
+        idPrefix: "designed-for-business",
+        fieldset: {
+          legend: {
+            text: "Is the product designed only for use by a business or public institution?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Examples of products designed only for business use include:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>industrial cleaning chemicals</li><li>catering-size food products (10kg or more)</li><li>medical equipment</li><li>commercial machinery parts</li></ul><p class="govuk-hint">If a product could reasonably be used by consumers at home, it is not designed only for business use.</p>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it is designed only for business or public institution use",
+            checked: data['designed-for-business'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No, it could reasonably be used by consumers",
+            checked: data['designed-for-business'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

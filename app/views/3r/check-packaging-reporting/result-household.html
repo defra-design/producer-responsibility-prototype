@@ -1,0 +1,63 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Report as household packaging – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Report as household packaging",
+      html: "This packaging should be reported in the household column"
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Why this is household packaging</h2>
+
+    <p class="govuk-body">Based on your answers, this packaging is likely to end up in household waste streams and be collected by local authorities.</p>
+
+    <p class="govuk-body">Primary and shipment packaging is classified as household by default unless you can demonstrate it meets specific conditions for non-household classification.</p>
+
+    <h2 class="govuk-heading-m">What to do next</h2>
+
+    <p class="govuk-body">You should now check if this packaging falls into any special reporting categories, such as:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>packaging that commonly ends up in public bins</li>
+      <li>drinks containers</li>
+      <li>reusable packaging</li>
+      <li>self-managed waste</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Check for special categories",
+      href: "/3r/check-packaging-reporting/special-categories"
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-packaging-reporting/start">Check another material</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

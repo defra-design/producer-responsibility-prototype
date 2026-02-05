@@ -1,0 +1,64 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Report as non-household packaging – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Report as non-household packaging",
+      html: "This packaging should be reported in the non-household column"
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Why this is non-household packaging</h2>
+
+    {% if data['packaging-class'] == "secondary-tertiary" %}
+    <p class="govuk-body">Secondary and tertiary packaging is always classified as non-household packaging because it is not supplied directly to consumers.</p>
+    {% else %}
+    <p class="govuk-body">Based on your answers, this primary or shipment packaging qualifies as non-household because:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>it is supplied to a business or public institution</li>
+      <li>you have evidence that it will not end up in household or public bins</li>
+    </ul>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">What to do next</h2>
+
+    <p class="govuk-body">Record the weight of this packaging material in your data file under the 'Non-household' column.</p>
+
+    <p class="govuk-body">You may also need to check if this packaging falls into any special reporting categories.</p>
+
+    {{ govukButton({
+      text: "Check for special categories",
+      href: "/3r/check-packaging-reporting/special-categories"
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-packaging-reporting/start">Check another material</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

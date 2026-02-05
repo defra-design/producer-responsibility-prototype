@@ -1,0 +1,200 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your reporting summary – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Your reporting summary</h1>
+
+    <p class="govuk-body-l">Based on your answers, here is how you should report this packaging.</p>
+
+    <h2 class="govuk-heading-m">Your answers</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Producer type"
+          },
+          value: {
+            text: "Large producer" if data['producer-status'] == "large" else "Small producer"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/producer-status",
+                text: "Change",
+                visuallyHiddenText: "producer type"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Packaging class"
+          },
+          value: {
+            text: "Secondary or tertiary" if data['packaging-class'] == "secondary-tertiary" else "Primary or shipment"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/packaging-class",
+                text: "Change",
+                visuallyHiddenText: "packaging class"
+              }
+            ]
+          }
+        } if data['packaging-class'],
+        {
+          key: {
+            text: "Commonly ends up in public bins"
+          },
+          value: {
+            text: "Yes" if data['public-bins'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/public-bins",
+                text: "Change",
+                visuallyHiddenText: "public bins answer"
+              }
+            ]
+          }
+        } if data['public-bins'],
+        {
+          key: {
+            text: "Drinks container"
+          },
+          value: {
+            text: "Yes" if data['drinks-container'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/drinks-container",
+                text: "Change",
+                visuallyHiddenText: "drinks container answer"
+              }
+            ]
+          }
+        } if data['drinks-container'],
+        {
+          key: {
+            text: "Reusable packaging"
+          },
+          value: {
+            text: "Yes" if data['is-reusable'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/reusable",
+                text: "Change",
+                visuallyHiddenText: "reusable packaging answer"
+              }
+            ]
+          }
+        } if data['is-reusable'],
+        {
+          key: {
+            text: "Self-managed waste"
+          },
+          value: {
+            text: "Self-managed consumer waste" if data['is-self-managed'] == "consumer" else ("Self-managed organisation waste" if data['is-self-managed'] == "organisation" else "No")
+          },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/self-managed",
+                text: "Change",
+                visuallyHiddenText: "self-managed waste answer"
+              }
+            ]
+          }
+        } if data['is-self-managed']
+      ] | selectattr("key") | list
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Data file columns to use</h2>
+
+    <p class="govuk-body">Based on your answers, record this packaging in the following columns of your data file:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      {% if data['producer-status'] == "small" %}
+        <li>Total packaging weight</li>
+        {% if data['drinks-container'] == "yes" %}
+        <li>Household drinks container</li>
+        {% endif %}
+      {% else %}
+        {% if data['packaging-class'] == "secondary-tertiary" or data['has-end-user-evidence'] == "yes" or data['has-disposal-evidence'] == "yes" %}
+        <li>Non-household packaging weight</li>
+        {% else %}
+        <li>Household packaging weight</li>
+        {% endif %}
+        {% if data['public-bins'] == "yes" %}
+        <li>Packaging commonly ends up in public bins</li>
+        {% endif %}
+        {% if data['drinks-container'] == "yes" %}
+        <li>{% if data['packaging-class'] == "secondary-tertiary" or data['has-end-user-evidence'] == "yes" or data['has-disposal-evidence'] == "yes" %}Non-household{% else %}Household{% endif %} drinks container</li>
+        {% endif %}
+        {% if data['is-reusable'] == "yes" %}
+        <li>Reusable packaging ({% if data['packaging-class'] == "primary-shipment" %}primary{% else %}non-primary{% endif %})</li>
+        {% endif %}
+        {% if data['is-self-managed'] == "consumer" %}
+        <li>Self-managed consumer waste</li>
+        {% elif data['is-self-managed'] == "organisation" %}
+        <li>Self-managed organisation waste</li>
+        {% endif %}
+      {% endif %}
+    </ul>
+
+    {{ govukInsetText({
+      text: "Make sure you record the weight in tonnes to 3 decimal places."
+    }) }}
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Check another material",
+        href: "/3r/check-packaging-reporting/start"
+      }) }}
+      {{ govukButton({
+        text: "Print this page",
+        classes: "govuk-button--secondary",
+        attributes: {
+          onclick: "window.print()"
+        }
+      }) }}
+    </div>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">Read the full guidance on EPR reporting requirements (opens in new tab)</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
