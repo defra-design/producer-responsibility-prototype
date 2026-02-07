@@ -675,127 +675,361 @@ router.post('/enrolment/compliance-scheme-answer', function(request, response) {
 })
 
 // ========================================
-// Check Packaging Reporting Flow Routes
+// Check Packaging Reporting Flow Routes (v1)
 // ========================================
 
 // Step 1: Producer Status
-router.post('/check-packaging-reporting/producer-status-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/producer-status-answer', function(request, response) {
     var producerStatus = request.session.data['producer-status']
     
     if (producerStatus === "small") {
         // Small producers have simplified reporting - show result
-        return response.redirect(`/${version}/check-packaging-reporting/result-small-producer`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-small-producer`)
     }
     // Large producers need more detailed assessment
-    return response.redirect(`/${version}/check-packaging-reporting/packaging-class`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/packaging-class`)
 })
 
 // Step 2: Packaging Class
-router.post('/check-packaging-reporting/packaging-class-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/packaging-class-answer', function(request, response) {
     var packagingClass = request.session.data['packaging-class']
     
     if (packagingClass === "secondary-tertiary") {
         // Secondary/Tertiary is always non-household
-        return response.redirect(`/${version}/check-packaging-reporting/result-non-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-non-household`)
     }
     // Primary/Shipment packaging needs further assessment
-    return response.redirect(`/${version}/check-packaging-reporting/supplied-to-business`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/supplied-to-business`)
 })
 
 // Step 3: Supplied to Business
-router.post('/check-packaging-reporting/supplied-to-business-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/supplied-to-business-answer', function(request, response) {
     var suppliedToBusiness = request.session.data['supplied-to-business']
     
     if (suppliedToBusiness === "no") {
         // Not supplied to business = Household
-        return response.redirect(`/${version}/check-packaging-reporting/result-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-household`)
     }
     // Supplied to business - check if end user
-    return response.redirect(`/${version}/check-packaging-reporting/end-user`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/end-user`)
 })
 
 // Step 3: End User
-router.post('/check-packaging-reporting/end-user-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/end-user-answer', function(request, response) {
     var isEndUser = request.session.data['is-end-user']
     
     if (isEndUser === "yes") {
         // Is end user - check for evidence
-        return response.redirect(`/${version}/check-packaging-reporting/evidence-end-user`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/evidence-end-user`)
     }
     // Supplies onwards - check if designed for business
-    return response.redirect(`/${version}/check-packaging-reporting/designed-for-business`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/designed-for-business`)
 })
 
 // Step 3: Evidence End User
-router.post('/check-packaging-reporting/evidence-end-user-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/evidence-end-user-answer', function(request, response) {
     var hasEvidence = request.session.data['has-end-user-evidence']
     
     if (hasEvidence === "yes") {
         // Has evidence - Non-household
-        return response.redirect(`/${version}/check-packaging-reporting/result-non-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-non-household`)
     }
     // No evidence - Household
-    return response.redirect(`/${version}/check-packaging-reporting/result-household`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/result-household`)
 })
 
 // Step 3: Designed for Business
-router.post('/check-packaging-reporting/designed-for-business-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/designed-for-business-answer', function(request, response) {
     var designedForBusiness = request.session.data['designed-for-business']
     
     if (designedForBusiness === "no") {
         // Could be used by consumers - Household
-        return response.redirect(`/${version}/check-packaging-reporting/result-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-household`)
     }
     // Designed only for business - check disposal
-    return response.redirect(`/${version}/check-packaging-reporting/disposed-household`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/disposed-household`)
 })
 
 // Step 3: Disposed in Household
-router.post('/check-packaging-reporting/disposed-household-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/disposed-household-answer', function(request, response) {
     var disposedHousehold = request.session.data['disposed-household']
     
     if (disposedHousehold === "yes") {
         // Likely to end up in household/public bin - Household
-        return response.redirect(`/${version}/check-packaging-reporting/result-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-household`)
     }
     // Not likely - check for evidence
-    return response.redirect(`/${version}/check-packaging-reporting/evidence-disposal`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/evidence-disposal`)
 })
 
 // Step 3: Evidence Disposal
-router.post('/check-packaging-reporting/evidence-disposal-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/evidence-disposal-answer', function(request, response) {
     var hasEvidence = request.session.data['has-disposal-evidence']
     
     if (hasEvidence === "yes") {
         // Has evidence - Non-household
-        return response.redirect(`/${version}/check-packaging-reporting/result-non-household`)
+        return response.redirect(`/${version}/check-packaging-reporting/v1/result-non-household`)
     }
     // No evidence - Household
-    return response.redirect(`/${version}/check-packaging-reporting/result-household`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/result-household`)
 })
 
 // Step 4: Public Bins
-router.post('/check-packaging-reporting/public-bins-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/public-bins-answer', function(request, response) {
     // Continue to drinks container question
-    return response.redirect(`/${version}/check-packaging-reporting/drinks-container`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/drinks-container`)
 })
 
 // Step 4: Drinks Container
-router.post('/check-packaging-reporting/drinks-container-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/drinks-container-answer', function(request, response) {
     // Continue to reusable question
-    return response.redirect(`/${version}/check-packaging-reporting/reusable`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/reusable`)
 })
 
 // Step 4: Reusable
-router.post('/check-packaging-reporting/reusable-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/reusable-answer', function(request, response) {
     // Continue to self-managed question
-    return response.redirect(`/${version}/check-packaging-reporting/self-managed`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/self-managed`)
 })
 
 // Step 4: Self-managed
-router.post('/check-packaging-reporting/self-managed-answer', function(request, response) {
+router.post('/check-packaging-reporting/v1/self-managed-answer', function(request, response) {
     // Show final summary
-    return response.redirect(`/${version}/check-packaging-reporting/result-summary`)
+    return response.redirect(`/${version}/check-packaging-reporting/v1/result-summary`)
+})
+
+// ========================================
+// Check Packaging Reporting Flow Routes (v2)
+// ========================================
+
+// Part 1: Producer Status
+router.post('/check-packaging-reporting/v2/producer-status-answer', function(request, response) {
+    // Always continue to packaging activity
+    return response.redirect(`/${version}/check-packaging-reporting/v2/packaging-activity`)
+})
+
+// Part 2: Packaging Activity
+router.post('/check-packaging-reporting/v2/packaging-activity-answer', function(request, response) {
+    // Always continue to packaging class
+    return response.redirect(`/${version}/check-packaging-reporting/v2/packaging-class`)
+})
+
+// Part 3: Packaging Class
+router.post('/check-packaging-reporting/v2/packaging-class-answer', function(request, response) {
+    var producerStatus = request.session.data['producer-status']
+    var packagingClass = request.session.data['packaging-class']
+    
+    if (producerStatus === 'large') {
+        // Large producers need to determine packaging type (Part 4)
+        // Secondary and tertiary are automatically non-household
+        if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
+            request.session.data['packaging-type-result'] = 'non-household'
+            return response.redirect(`/${version}/check-packaging-reporting/v2/public-bins`)
+        }
+        // Primary and shipment need further assessment
+        return response.redirect(`/${version}/check-packaging-reporting/v2/supplied-to-business`)
+    }
+    
+    // Small producers skip Part 4 and go directly to Part 5
+    return response.redirect(`/${version}/check-packaging-reporting/v2/drinks-container`)
+})
+
+// Part 4: Supplied to Business (Large producers only)
+router.post('/check-packaging-reporting/v2/supplied-to-business-answer', function(request, response) {
+    var suppliedToBusiness = request.session.data['supplied-to-business']
+    
+    if (suppliedToBusiness === 'no') {
+        // Not supplied to business = Household
+        request.session.data['packaging-type-result'] = 'household'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/public-bins`)
+    }
+    // Supplied to business - check if end user
+    return response.redirect(`/${version}/check-packaging-reporting/v2/end-user`)
+})
+
+// Part 4: End User
+router.post('/check-packaging-reporting/v2/end-user-answer', function(request, response) {
+    var isEndUser = request.session.data['is-end-user']
+    
+    if (isEndUser === 'yes') {
+        // Is end user - check for evidence
+        return response.redirect(`/${version}/check-packaging-reporting/v2/evidence-end-user`)
+    }
+    // Supplies onwards - check if designed for business
+    return response.redirect(`/${version}/check-packaging-reporting/v2/designed-for-business`)
+})
+
+// Part 4: Evidence End User
+router.post('/check-packaging-reporting/v2/evidence-end-user-answer', function(request, response) {
+    var hasEvidence = request.session.data['has-end-user-evidence']
+    
+    if (hasEvidence === 'yes') {
+        // Has evidence - Non-household
+        request.session.data['packaging-type-result'] = 'non-household'
+    } else {
+        // No evidence - Household
+        request.session.data['packaging-type-result'] = 'household'
+    }
+    return response.redirect(`/${version}/check-packaging-reporting/v2/public-bins`)
+})
+
+// Part 4: Designed for Business
+router.post('/check-packaging-reporting/v2/designed-for-business-answer', function(request, response) {
+    var designedForBusiness = request.session.data['designed-for-business']
+    
+    if (designedForBusiness === 'no') {
+        // Could be used by consumers - Household
+        request.session.data['packaging-type-result'] = 'household'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/public-bins`)
+    }
+    // Designed only for business - check disposal
+    return response.redirect(`/${version}/check-packaging-reporting/v2/disposed-household`)
+})
+
+// Part 4: Disposed in Household
+router.post('/check-packaging-reporting/v2/disposed-household-answer', function(request, response) {
+    var disposedHousehold = request.session.data['disposed-household']
+    
+    if (disposedHousehold === 'yes') {
+        // Likely to end up in household/public bin - Household
+        request.session.data['packaging-type-result'] = 'household'
+    } else {
+        // Not likely - Non-household
+        request.session.data['packaging-type-result'] = 'non-household'
+    }
+    return response.redirect(`/${version}/check-packaging-reporting/v2/public-bins`)
+})
+
+// Part 4: Public Bins
+router.post('/check-packaging-reporting/v2/public-bins-answer', function(request, response) {
+    var publicBins = request.session.data['public-bins']
+    
+    if (publicBins === 'yes') {
+        // Override previous result - report as public bins
+        request.session.data['packaging-type-result'] = 'public-bins'
+    }
+    // Continue to Part 5: Special categories
+    return response.redirect(`/${version}/check-packaging-reporting/v2/drinks-container`)
+})
+
+// Part 5: Drinks Container
+router.post('/check-packaging-reporting/v2/drinks-container-answer', function(request, response) {
+    return response.redirect(`/${version}/check-packaging-reporting/v2/reusable`)
+})
+
+// Part 5: Reusable
+router.post('/check-packaging-reporting/v2/reusable-answer', function(request, response) {
+    return response.redirect(`/${version}/check-packaging-reporting/v2/material-type`)
+})
+
+// Part 5: Material Type
+router.post('/check-packaging-reporting/v2/material-type-answer', function(request, response) {
+    return response.redirect(`/${version}/check-packaging-reporting/v2/packaging-weight`)
+})
+
+// Part 5: Packaging Weight
+router.post('/check-packaging-reporting/v2/packaging-weight-answer', function(request, response) {
+    var producerStatus = request.session.data['producer-status']
+    
+    if (producerStatus === 'large') {
+        // Large producers need recyclability assessment (Part 6)
+        return response.redirect(`/${version}/check-packaging-reporting/v2/medical-products`)
+    }
+    // Small producers go directly to summary
+    return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
+})
+
+// Part 6: Medical Products (Large producers only)
+router.post('/check-packaging-reporting/v2/medical-products-answer', function(request, response) {
+    var medicalProducts = request.session.data['medical-products']
+    
+    if (medicalProducts === 'yes') {
+        return response.redirect(`/${version}/check-packaging-reporting/v2/medical-required-red`)
+    }
+    return response.redirect(`/${version}/check-packaging-reporting/v2/automatic-red`)
+})
+
+// Part 6: Medical Required Red
+router.post('/check-packaging-reporting/v2/medical-required-red-answer', function(request, response) {
+    var medicalRequiredRed = request.session.data['medical-required-red']
+    
+    if (medicalRequiredRed === 'yes') {
+        // Required to be non-recyclable - Amber Medical
+        request.session.data['recyclability-result'] = 'amber-medical'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
+    }
+    // Continue to assess but flag as medical
+    request.session.data['is-medical'] = true
+    return response.redirect(`/${version}/check-packaging-reporting/v2/automatic-red`)
+})
+
+// Part 6: Automatic Red
+router.post('/check-packaging-reporting/v2/automatic-red-answer', function(request, response) {
+    var automaticRed = request.session.data['automatic-red']
+    var isMedical = request.session.data['is-medical']
+    
+    if (automaticRed === 'yes') {
+        // Contains automatic red items - Red
+        request.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
+    }
+    return response.redirect(`/${version}/check-packaging-reporting/v2/widely-collected`)
+})
+
+// Part 6: Widely Collected
+router.post('/check-packaging-reporting/v2/widely-collected-answer', function(request, response) {
+    var widelyCollected = request.session.data['widely-collected']
+    
+    if (widelyCollected === 'yes') {
+        // Widely collected - continue assessment
+        request.session.data['max-recyclability'] = 'green'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/sorted-reprocessed`)
+    }
+    // Not widely collected - check take-back scheme
+    return response.redirect(`/${version}/check-packaging-reporting/v2/take-back-scheme`)
+})
+
+// Part 6: Take-back Scheme
+router.post('/check-packaging-reporting/v2/take-back-scheme-answer', function(request, response) {
+    var takeBackScheme = request.session.data['take-back-scheme']
+    var isMedical = request.session.data['is-medical']
+    
+    if (takeBackScheme === 'yes') {
+        // Has take-back scheme - max is Amber
+        request.session.data['max-recyclability'] = 'amber'
+        return response.redirect(`/${version}/check-packaging-reporting/v2/sorted-reprocessed`)
+    }
+    // No take-back scheme - Red
+    request.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+    return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
+})
+
+// Part 6: Sorted and Reprocessed
+router.post('/check-packaging-reporting/v2/sorted-reprocessed-answer', function(request, response) {
+    var sortedReprocessed = request.session.data['sorted-reprocessed']
+    var maxRecyclability = request.session.data['max-recyclability'] || 'green'
+    var isMedical = request.session.data['is-medical']
+    
+    var result
+    
+    if (sortedReprocessed === 'significant-contaminants') {
+        // Significant contaminants - Red
+        result = 'red'
+    } else if (sortedReprocessed === 'minor-contaminants') {
+        // Minor contaminants - Amber
+        result = 'amber'
+    } else {
+        // No issues - Green (or Amber if max is amber from take-back)
+        result = maxRecyclability
+    }
+    
+    // Apply medical suffix if applicable
+    if (isMedical) {
+        result = result + '-medical'
+    }
+    
+    request.session.data['recyclability-result'] = result
+    return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
 })
 
 module.exports = router

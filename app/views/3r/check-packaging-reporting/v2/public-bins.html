@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Does this packaging commonly end up in public bins? – {{ serviceName }} – GOV.UK
+  Is the item on the list of packaging that commonly ends up in public bins? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -19,9 +19,10 @@
     },
     html: 'This is a prototype. It is not a real service.'
   }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
   {{ govukBackLink({
-    text: "Back",
-    href: "/3r/check-packaging-reporting/special-categories"
+    href: "javascript:history.back()"
   }) }}
 {% endblock %}
 
@@ -30,31 +31,38 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form method="POST" action="/3r/check-packaging-reporting/public-bins-answer">
+    <span class="govuk-caption-l">Part 4 of 6: Packaging type</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/public-bins-answer">
 
       {{ govukRadios({
         name: "public-bins",
         idPrefix: "public-bins",
         fieldset: {
           legend: {
-            text: "Does this packaging commonly end up in public bins?",
+            text: "Is the item on the list of packaging that commonly ends up in public bins?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          html: '<p class="govuk-hint">The following types of packaging commonly end up in public bins:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>packaging for food or drink consumed on the go (takeaway containers, cups, wrappers)</li><li>packaging for products typically used away from home</li><li>packaging from vending machines</li><li>packaging from retail locations without seating areas</li></ul>'
+          html: "<p class='govuk-hint'>Examples include:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>confectionery wrappers under 230g</li>
+            <li>crisp packets under 60g</li>
+            <li>takeaway food wrappers and containers</li>
+            <li>cartons under 850ml</li>
+            <li>single-serve drinks containers</li>
+          </ul>"
         },
         items: [
           {
             value: "yes",
-            text: "Yes, it commonly ends up in public bins",
-            checked: data['public-bins'] == "yes"
+            text: "Yes"
           },
           {
             value: "no",
-            text: "No, it does not commonly end up in public bins",
-            checked: data['public-bins'] == "no"
+            text: "No"
           }
         ]
       }) }}

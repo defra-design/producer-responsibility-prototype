@@ -1,0 +1,65 @@
+{% extends "layouts/3r.html" %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Check how to report your packaging</h1>
+
+    <p class="govuk-body-l">Use this tool to determine your reporting obligations under Extended Producer Responsibility (EPR) for packaging.</p>
+
+    <p class="govuk-body">This tool will help you:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>confirm your producer status (large or small)</li>
+      <li>identify the correct packaging activity code</li>
+      <li>determine the packaging class (primary, secondary, shipment, or tertiary)</li>
+      <li>work out if packaging is household or non-household (large producers only)</li>
+      <li>identify special reporting categories like drinks containers and reusable packaging</li>
+      <li>assess recyclability status (large producers only)</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p class="govuk-body">You will need to know:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's annual turnover</li>
+      <li>the total weight of packaging you supply</li>
+      <li>details about the specific packaging item you want to report</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/3r/check-packaging-reporting/v2/producer-status",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">If you need help</h2>
+
+    <p class="govuk-body">Read the <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-what-you-need-to-report" rel="noreferrer noopener" target="_blank">EPR packaging reporting guidance (opens in new tab)</a> for more information.</p>
+
+  </div>
+</div>
+
+{% endblock %}

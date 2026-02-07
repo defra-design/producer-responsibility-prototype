@@ -1,0 +1,82 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Can the packaging be sorted and reprocessed? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/sorted-reprocessed-answer">
+
+      {{ govukRadios({
+        name: "sorted-reprocessed",
+        idPrefix: "sorted-reprocessed",
+        fieldset: {
+          legend: {
+            text: "Can the packaging be sorted and reprocessed?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "<p class='govuk-hint'>Consult the material-specific guidance for your packaging type. Consider contaminants such as:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>PVC in plastic packaging</li>
+            <li>double-sided lamination in paper</li>
+            <li>mixed materials that cannot be separated</li>
+            <li>coatings or adhesives that affect recyclability</li>
+          </ul>"
+        },
+        items: [
+          {
+            value: "no-issues",
+            text: "No issues - it can be fully sorted and reprocessed"
+          },
+          {
+            value: "minor-contaminants",
+            text: "Minor contaminants - affects recycling quality but still recyclable"
+          },
+          {
+            value: "significant-contaminants",
+            text: "Significant contaminants - cannot be effectively recycled"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

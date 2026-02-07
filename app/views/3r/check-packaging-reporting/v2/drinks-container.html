@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the item a drinks container? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 5 of 6: Special categories</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/drinks-container-answer">
+
+      {{ govukRadios({
+        name: "drinks-container",
+        idPrefix: "drinks-container",
+        fieldset: {
+          legend: {
+            text: "Is the item a drinks container?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "<p class='govuk-hint'>A drinks container is a bottle or can that:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>is made of PET plastic, glass, steel, or aluminium</li>
+            <li>holds between 150ml and 3 litres</li>
+            <li>is designed to contain a drink</li>
+          </ul>"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Do you have evidence they are the end user? – {{ serviceName }} – GOV.UK
+  Is the packaging secondary or tertiary? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -19,9 +19,10 @@
     },
     html: 'This is a prototype. It is not a real service.'
   }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
   {{ govukBackLink({
-    text: "Back",
-    href: "/3r/check-packaging-reporting/end-user"
+    href: "/3r/check-packaging-reporting/v2/packaging-class"
   }) }}
 {% endblock %}
 
@@ -30,31 +31,31 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form method="POST" action="/3r/check-packaging-reporting/evidence-end-user-answer">
+    <span class="govuk-caption-l">Part 4 of 6: Packaging type</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/secondary-tertiary-answer">
 
       {{ govukRadios({
-        name: "has-end-user-evidence",
-        idPrefix: "has-end-user-evidence",
+        name: "secondary-tertiary",
+        idPrefix: "secondary-tertiary",
         fieldset: {
           legend: {
-            text: "Do you have sufficient evidence that they do not supply the packaging to anyone else?",
+            text: "Is the packaging secondary or tertiary?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          html: '<p class="govuk-hint">Evidence could include:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>contracts stating they are the end user</li><li>sales records showing direct supply for their own use</li><li>written confirmation from the business or institution</li></ul>'
+          text: "Secondary packaging groups sales units. Tertiary packaging is used for transport."
         },
         items: [
           {
             value: "yes",
-            text: "Yes, I have evidence",
-            checked: data['has-end-user-evidence'] == "yes"
+            text: "Yes"
           },
           {
             value: "no",
-            text: "No, I do not have evidence",
-            checked: data['has-end-user-evidence'] == "no"
+            text: "No, it is primary or shipment packaging"
           }
         ]
       }) }}

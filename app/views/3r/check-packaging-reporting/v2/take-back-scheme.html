@@ -1,0 +1,75 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is there a dedicated take-back scheme? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/widely-collected"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/take-back-scheme-answer">
+
+      {{ govukRadios({
+        name: "take-back-scheme",
+        idPrefix: "take-back-scheme",
+        fieldset: {
+          legend: {
+            text: "Is there a dedicated take-back scheme accessible to 75% of the population?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "A take-back scheme allows consumers to return packaging for recycling at designated collection points."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            hint: {
+              text: "Note: If collected through a take-back scheme only, the maximum recyclability rating will be Amber."
+            }
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
