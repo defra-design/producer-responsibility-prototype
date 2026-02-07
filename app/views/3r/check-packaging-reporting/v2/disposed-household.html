@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is it reasonably likely to be disposed of in a household or public bin? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/designed-for-business"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 4 of 6: Packaging type</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/disposed-household-answer">
+
+      {{ govukRadios({
+        name: "disposed-household",
+        idPrefix: "disposed-household",
+        fieldset: {
+          legend: {
+            text: "Is it reasonably likely to be disposed of in a household or public bin?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Consider where the packaging is most likely to end up after use."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Does the packaging contain medical products? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/packaging-weight"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/medical-products-answer">
+
+      {{ govukRadios({
+        name: "medical-products",
+        idPrefix: "medical-products",
+        fieldset: {
+          legend: {
+            text: "Does the packaging contain medical products?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Medical products include medicines, medical devices, and healthcare items."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

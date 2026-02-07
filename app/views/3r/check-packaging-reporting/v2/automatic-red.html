@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Does the packaging contain any automatic red items? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/automatic-red-answer">
+
+      {{ govukRadios({
+        name: "automatic-red",
+        idPrefix: "automatic-red",
+        fieldset: {
+          legend: {
+            text: "Does the packaging contain any 'automatic red' items?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "<p class='govuk-hint'>Automatic red items make packaging non-recyclable. Check if the packaging contains:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>integrated electronics or batteries</li>
+            <li>substances of very high concern (SVHC)</li>
+            <li>non-compliant inks</li>
+          </ul>"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it contains automatic red items"
+          },
+          {
+            value: "no",
+            text: "No, it does not contain any automatic red items"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

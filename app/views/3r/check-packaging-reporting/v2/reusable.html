@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Is the packaging supplied to a business or public institution? – {{ serviceName }} – GOV.UK
+  Is the packaging reusable? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -19,9 +19,10 @@
     },
     html: 'This is a prototype. It is not a real service.'
   }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
   {{ govukBackLink({
-    text: "Back",
-    href: "/3r/check-packaging-reporting/packaging-class"
+    href: "/3r/check-packaging-reporting/v2/drinks-container"
   }) }}
 {% endblock %}
 
@@ -30,31 +31,31 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form method="POST" action="/3r/check-packaging-reporting/supplied-to-business-answer">
+    <span class="govuk-caption-l">Part 5 of 6: Special categories</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/reusable-answer">
 
       {{ govukRadios({
-        name: "supplied-to-business",
-        idPrefix: "supplied-to-business",
+        name: "reusable",
+        idPrefix: "reusable",
         fieldset: {
           legend: {
-            text: "Is the packaging supplied directly to a business or public institution?",
+            text: "Is the packaging reusable?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          html: '<p class="govuk-hint">Public institutions include schools, hospitals, prisons, government departments and charities.</p><p class="govuk-hint">Primary and shipment packaging must be reported as household unless you can demonstrate it meets specific conditions.</p>'
+          text: "Reusable packaging is designed to be reused or refilled for the same purpose multiple times. Examples include returnable crates, pallets, and refillable bottles."
         },
         items: [
           {
             value: "yes",
-            text: "Yes",
-            checked: data['supplied-to-business'] == "yes"
+            text: "Yes"
           },
           {
             value: "no",
-            text: "No",
-            checked: data['supplied-to-business'] == "no"
+            text: "No"
           }
         ]
       }) }}
