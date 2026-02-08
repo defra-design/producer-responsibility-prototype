@@ -5,11 +5,27 @@
 {% endblock %}
 
 {% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "EPR home",
+        href: "#"
+      },
+      {
+        text: "Packaging EPR",
+        href: "#"
+      }
+    ]
+  }) }}
   {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
+
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 
 {% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
 
