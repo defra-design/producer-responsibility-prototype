@@ -487,9 +487,11 @@
 <div class="guidance-modal-overlay" id="guidance-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guidance-modal-title">
   <div class="guidance-modal">
     <div class="guidance-modal__header">
-      <span class="guidance-modal__header-icon">ⓘ</span>
+      <span class="guidance-modal__header-icon" aria-hidden="true">ⓘ</span>
       <span class="guidance-modal__header-title" id="guidance-modal-title">Extended Producer Responsibility (EPR) for packaging guidance</span>
-      <button class="guidance-modal__close" id="close-guidance-modal" aria-label="Close guidance">×</button>
+      <button class="guidance-modal__close" id="close-guidance-modal" type="button" aria-label="Close guidance">
+        <span aria-hidden="true">×</span>
+      </button>
     </div>
     
     <div class="guidance-modal__body">
@@ -631,11 +633,19 @@
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var modal = document.getElementById('guidance-modal');
+    var modalDialog = modal.querySelector('.guidance-modal');
     var openBtn = document.getElementById('open-guidance-modal');
     var closeBtn = document.getElementById('close-guidance-modal');
     var closeFooterBtn = document.getElementById('close-guidance-modal-btn');
     var contentArea = document.getElementById('guidance-content');
     var navLinks = document.querySelectorAll('.guidance-modal__nav-link');
+    
+    // Get all focusable elements within the modal
+    function getFocusableElements() {
+      return modalDialog.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+    }
     
     function openModal(e) {
       e.preventDefault();
@@ -658,6 +668,31 @@
       });
       if (activeLink) {
         activeLink.classList.add('guidance-modal__nav-link--active');
+      }
+    }
+    
+    // Focus trap - keep focus within modal (WCAG 2.4.3)
+    function trapFocus(e) {
+      if (modal.getAttribute('aria-hidden') === 'true') return;
+      
+      var focusableElements = getFocusableElements();
+      var firstElement = focusableElements[0];
+      var lastElement = focusableElements[focusableElements.length - 1];
+      
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          // Tab
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
       }
     }
     
@@ -717,10 +752,13 @@
       }
     });
     
-    // Close on Escape key
+    // Keyboard handling: Escape to close, Tab for focus trap
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
-        closeModal();
+      if (modal.getAttribute('aria-hidden') === 'false') {
+        if (e.key === 'Escape') {
+          closeModal();
+        }
+        trapFocus(e);
       }
     });
   });
