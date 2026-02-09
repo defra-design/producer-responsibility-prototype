@@ -1,23 +1,31 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Check your answers – {{ serviceName }} – GOV.UK
+  Compliance timeline – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Prototype"
-    },
-    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "EPR home",
+        href: "#"
+      },
+      {
+        text: "Packaging EPR",
+        href: "#"
+      }
+    ]
   }) }}
-  {{ govukBackLink({
-    text: "Back",
-    href: "#"
-  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
+
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
