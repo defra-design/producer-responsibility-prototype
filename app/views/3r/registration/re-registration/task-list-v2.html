@@ -1,28 +1,40 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Re-registration application – {{ serviceName }} – GOV.UK
+  Compliance timeline – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Prototype"
-    },
-    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "EPR home",
+        href: "#"
+      },
+      {
+        text: "Packaging EPR",
+        href: "#"
+      }
+    ]
   }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-xl">
+    <h1 class="govuk-heading-l">
       Apply to register
     </h1>
 
-    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Application incomplete</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Application incomplete</h2>
     <p class="govuk-body govuk-!-margin-bottom-7">You have completed 0 of 3 sections.</p>
 
     <ol class="govuk-task-list">
@@ -33,7 +45,7 @@
           </a>
         </div>
         <div class="govuk-task-list__status" id="section-1-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--grey">
             Not started
           </strong>
         </div>

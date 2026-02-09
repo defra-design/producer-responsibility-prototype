@@ -1,28 +1,36 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Check your answers – {{ serviceName }} – GOV.UK
+  Compliance timeline – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Prototype"
-    },
-    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "EPR home",
+        href: "#"
+      },
+      {
+        text: "Packaging EPR",
+        href: "#"
+      }
+    ]
   }) }}
-  {{ govukBackLink({
-    text: "Back",
-    href: "#"
-  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <h1 class="govuk-heading-l">Check and confirm your registration details</h1>
+    <h1 class="govuk-heading-l">Check your registration details</h1>
 
     <h2 class="govuk-heading-m">Companies House information</h2>
     <p class="govuk-body govuk-!-margin-bottom-0">You must use your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a> to update this information.</p>
