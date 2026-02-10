@@ -1,20 +1,27 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Is your organisation registered with Companies House? – {{ serviceName }} – GOV.UK
+  Circular economy services – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: serviceName,
-    serviceUrl: "/3r"
-  }) }}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -23,6 +30,23 @@
   <div class="govuk-grid-column-two-thirds">
 
     <form method="POST" action="/3r/enrolment/companies-house-answer">
+
+      {% set companiesHouseNumberHtml %}
+        {{ govukInput({
+          label: {
+            text: "What is your Companies House number?"
+          },
+          hint: {
+            text: "This is also known as your company registration number. It should be 8 characters, for example: 01234567 or AC012345."
+          },
+          id: "companies-house-number",
+          name: "companies-house-number",
+          classes: "govuk-input--width-10"
+        }) }}
+        <p class="govuk-body">
+          <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" rel="noreferrer noopener" target="_blank">Find your number on Companies House (opens in a new tab)</a>
+        </p>
+      {% endset %}
 
       {{ govukRadios({
         name: "companies-house",
@@ -36,7 +60,10 @@
         items: [
           {
             value: "yes",
-            text: "Yes"
+            text: "Yes",
+            conditional: {
+              html: companiesHouseNumberHtml
+            }
           },
           {
             value: "no",

@@ -1,25 +1,40 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Check your details – {{ serviceName }} – GOV.UK
+  Circular economy services – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: serviceName,
-    serviceUrl: "/3r"
-  }) }}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
-{# Map role values to display text (for Companies House users) #}
+{# Map role values to display names (for Companies House users) #}
+{% set roleDisplayName = {
+  "director": "James Wilson",
+  "company-secretary": "Sarah Thompson",
+  "partner": "Partner",
+  "member": "Member"
+} %}
+
+{# Map role values to display role titles #}
 {% set roleDisplayText = {
   "director": "Director",
   "company-secretary": "Company secretary",
@@ -253,63 +268,97 @@
 
     {% endif %}
 
-    <h2 class="govuk-heading-m">You</h2>
+    <h2 class="govuk-heading-m">Approved person</h2>
 
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: {
-            text: "Role"
+    {% if isCompaniesHouse %}
+      {# Companies House users - show name from role selection #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: roleDisplayName[data['role']] | default("James Wilson")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
           },
-          value: {
-            text: (roleDisplayText[data['role']] if data['role'] else data['role-text']) if (data['role'] or data['role-text']) else "Not provided"
+          {
+            key: {
+              text: "Role"
+            },
+            value: {
+              text: roleDisplayText[data['role']] | default("Director")
+            }
           },
-          actions: {
-            items: [
-              {
-                href: "/3r/enrolment/role" if isCompaniesHouse else "/3r/enrolment/role-text",
-                text: "Change",
-                visuallyHiddenText: "role"
-              }
-            ]
+          {
+            key: {
+              text: "Telephone"
+            },
+            value: {
+              text: data['telephone'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/telephone",
+                  text: "Change",
+                  visuallyHiddenText: "telephone number"
+                }
+              ]
+            }
           }
-        },
-        {
-          key: {
-            text: "Name"
+        ]
+      }) }}
+    {% else %}
+      {# Non-Companies House users #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: data['role-text'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role-text",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
           },
-          value: {
-            text: (data['first-name'] ~ " " ~ data['last-name']) if (data['first-name'] and data['last-name']) else "Not provided"
-          },
-          actions: {
-            items: [
-              {
-                href: "/3r/enrolment/your-name",
-                text: "Change",
-                visuallyHiddenText: "name"
-              }
-            ]
+          {
+            key: {
+              text: "Telephone"
+            },
+            value: {
+              text: data['telephone'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/telephone",
+                  text: "Change",
+                  visuallyHiddenText: "telephone number"
+                }
+              ]
+            }
           }
-        },
-        {
-          key: {
-            text: "Telephone"
-          },
-          value: {
-            text: data['telephone'] if data['telephone'] else "Not provided"
-          },
-          actions: {
-            items: [
-              {
-                href: "/3r/enrolment/telephone",
-                text: "Change",
-                visuallyHiddenText: "telephone number"
-              }
-            ]
-          }
-        }
-      ]
-    }) }}
+        ]
+      }) }}
+    {% endif %}
 
     <form method="POST" action="/3r/enrolment/declaration">
       {{ govukButton({

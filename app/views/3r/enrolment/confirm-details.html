@@ -1,22 +1,27 @@
 {% extends "layouts/3r.html" %}
 
-{% set serviceName = "Report packaging data" %}
-
 {% block pageTitle %}
-  Confirm your organisation's details from Companies House – {{ serviceName }} – GOV.UK
+  Circular economy services – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: serviceName,
-    serviceUrl: "/3r"
-  }) }}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -27,18 +32,17 @@
     <h1 class="govuk-heading-l">Confirm your organisation's details from Companies House</h1>
 
     <div class="govuk-inset-text">
-      <p class="govuk-body"><strong>PRODUCER LIMITED</strong></p>
-      
+      <p class="govuk-body-l"><strong>Direct Producer Ltd</strong></p>
       <p class="govuk-body">
         Companies House number:<br>
         {{ data['companies-house-number'] if data['companies-house-number'] else '04398269' }}
       </p>
-      
       <p class="govuk-body">
         Address:<br>
         Crowthorne House<br>
         Wokingham<br>
-        RG40 3GZ
+        RG40 3GZ<br>
+        UK
       </p>
     </div>
 
@@ -51,7 +55,7 @@
         </ul>'
     }) }}
 
-    <form method="POST" action="/3r/enrolment/uk-location">
+    <form method="POST" action="/3r/enrolment/role">
       {{ govukButton({
         text: "Continue"
       }) }}

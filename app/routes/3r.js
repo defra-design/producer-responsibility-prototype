@@ -644,8 +644,8 @@ router.post('/enrolment/companies-house-answer', function(request, response) {
     var companiesHouse = request.session.data['companies-house']
     
     if (companiesHouse === "yes") {
-        // Registered with Companies House - go to enter CH number
-        return response.redirect(`/${version}/enrolment/companies-house-number`)
+        // Registered with Companies House - go to confirm details (number entered via conditional reveal)
+        return response.redirect(`/${version}/enrolment/confirm-details`)
     }
     // Not registered with Companies House - go to organisation type
     return response.redirect(`/${version}/enrolment/organisation-type`)
@@ -659,8 +659,8 @@ router.post('/enrolment/role-answer', function(request, response) {
         // User is not a director/secretary/partner/member - show blocker page
         return response.redirect(`/${version}/enrolment/cannot-create-account`)
     }
-    // Continue to name page
-    return response.redirect(`/${version}/enrolment/your-name`)
+    // Director or Company secretary - continue to telephone page
+    return response.redirect(`/${version}/enrolment/telephone`)
 })
 
 // Handle compliance scheme branching
@@ -1030,6 +1030,49 @@ router.post('/check-packaging-reporting/v2/sorted-reprocessed-answer', function(
     
     request.session.data['recyclability-result'] = result
     return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
+})
+
+// =====================================================
+// Circular Economy - Add Service
+// =====================================================
+
+router.post('/circular-economy/add-service-confirm', function(request, response) {
+    var service = request.session.data['service']
+    
+    // Set the appropriate flag based on the service being added
+    if (service === 'dwt') {
+        request.session.data['service-dwt-added'] = true
+    } else if (service === 'reprocessors') {
+        request.session.data['service-reprocessors-added'] = true
+    } else if (service === 'packaging-epr') {
+        request.session.data['service-packaging-epr-added'] = true
+    } else if (service === 'batteries-epr') {
+        request.session.data['service-batteries-epr-added'] = true
+    } else if (service === 'tobacco-epr') {
+        request.session.data['service-tobacco-epr-added'] = true
+    }
+    
+    return response.redirect(`/${version}/circular-economy/add-service-confirm`)
+})
+
+// Remove service
+router.post('/circular-economy/remove-service-confirm', function(request, response) {
+    var service = request.session.data['service']
+    
+    // Remove the appropriate flag based on the service being removed
+    if (service === 'dwt') {
+        request.session.data['service-dwt-added'] = false
+    } else if (service === 'reprocessors') {
+        request.session.data['service-reprocessors-added'] = false
+    } else if (service === 'packaging-epr') {
+        request.session.data['service-packaging-epr-added'] = false
+    } else if (service === 'batteries-epr') {
+        request.session.data['service-batteries-epr-added'] = false
+    } else if (service === 'tobacco-epr') {
+        request.session.data['service-tobacco-epr-added'] = false
+    }
+    
+    return response.redirect(`/${version}/circular-economy`)
 })
 
 module.exports = router
