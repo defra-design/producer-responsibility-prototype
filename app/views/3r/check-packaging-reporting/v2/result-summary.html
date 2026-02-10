@@ -38,7 +38,7 @@
 
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Your reporting codes</h2>
 
-    <dl class="govuk-summary-list">
+    <dl class="govuk-summary-list" id="reporting-codes-list">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Producer status</dt>
         <dd class="govuk-summary-list__value">
@@ -189,6 +189,11 @@
       {% endif %}
     </dl>
 
+    <button type="button" class="govuk-button govuk-button--secondary" id="copy-codes-btn" data-module="govuk-button">
+      Copy data to clipboard
+    </button>
+    <span id="copy-confirmation" class="govuk-visually-hidden" aria-live="polite"></span>
+
     <h2 class="govuk-heading-m">Your answers</h2>
 
     {{ govukSummaryList({
@@ -287,6 +292,19 @@
       ]
     }) }}
 
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Add another packaging item to report",
+        href: "/3r/check-packaging-reporting/v2/start"
+      }) }}
+
+      {{ govukButton({
+        text: "Clear results and check another packaging item",
+        href: "/3r/dashboard-producer",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
     <h2 class="govuk-heading-m">What to do next</h2>
 
     <p class="govuk-body">Use these codes when submitting your packaging data. Make sure to include:</p>
@@ -307,20 +325,65 @@
       {% endif %}
     </ul>
 
-    <div class="govuk-button-group">
-      {{ govukButton({
-        text: "Check another packaging item",
-        href: "/3r/check-packaging-reporting/v2/start"
-      }) }}
-
-      <!--{{ govukButton({
-        text: "Return to dashboard",
-        href: "/3r/dashboard-producer",
-        classes: "govuk-button--secondary"
-      }) }}-->
-    </div>
-
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var copyBtn = document.getElementById('copy-codes-btn');
+    var confirmationEl = document.getElementById('copy-confirmation');
+    var reportingCodesList = document.getElementById('reporting-codes-list');
+    
+    if (copyBtn && reportingCodesList) {
+      copyBtn.addEventListener('click', function() {
+        // Get all dt (headers) and dd (values) from the reporting codes list
+        var rows = reportingCodesList.querySelectorAll('.govuk-summary-list__row');
+        var headers = [];
+        var values = [];
+        
+        rows.forEach(function(row) {
+          var dt = row.querySelector('.govuk-summary-list__key');
+          var dd = row.querySelector('.govuk-summary-list__value');
+          
+          if (dt && dd) {
+            // Get text content and clean up whitespace
+            var header = dt.textContent.trim();
+            var value = dd.textContent.trim().replace(/\s+/g, ' ');
+            
+            headers.push(header);
+            values.push(value);
+          }
+        });
+        
+        // Create tab-separated format (headers on first line, values on second)
+        var clipboardText = headers.join('\t') + '\n' + values.join('\t');
+        
+        // Copy to clipboard
+        navigator.clipboard.writeText(clipboardText).then(function() {
+          // Update button text temporarily
+          var originalText = copyBtn.textContent;
+          copyBtn.textContent = 'Copied';
+          
+          // Update screen reader announcement
+          confirmationEl.textContent = 'Reporting codes copied to clipboard';
+          confirmationEl.classList.remove('govuk-visually-hidden');
+          
+          // Reset after 3 seconds
+          setTimeout(function() {
+            copyBtn.textContent = originalText;
+            confirmationEl.classList.add('govuk-visually-hidden');
+          }, 3000);
+        }).catch(function(err) {
+          // Fallback for older browsers
+          console.error('Failed to copy:', err);
+          copyBtn.textContent = 'Copy failed';
+          setTimeout(function() {
+            copyBtn.textContent = 'Copy to clipboard';
+          }, 3000);
+        });
+      });
+    }
+  });
+</script>
 
 {% endblock %}
