@@ -1,20 +1,27 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Is your organisation a registered charity? – {{ serviceName }} – GOV.UK
+  Circular economy services – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: serviceName,
-    serviceUrl: "/3r"
-  }) }}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}

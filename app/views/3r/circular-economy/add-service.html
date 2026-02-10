@@ -1,0 +1,160 @@
+{% extends "layouts/3r.html" %}
+
+{% set serviceNames = {
+  'dwt': 'Digital waste tracking',
+  'reprocessors': 'Reprocessors and exporters',
+  'packaging-epr': 'Packaging EPR',
+  'batteries-epr': 'Batteries EPR',
+  'tobacco-epr': 'Tobacco EPR'
+} %}
+
+{% set serviceDescriptions = {
+  'dwt': 'Track waste from the point it leaves your premises until it reaches its final destination.',
+  'reprocessors': 'Register as an accredited reprocessor or exporter of packaging waste.',
+  'packaging-epr': 'Register as a packaging producer and report your packaging data.',
+  'batteries-epr': 'Register as a battery producer and report your battery data.',
+  'tobacco-epr': 'Register as a tobacco producer and report your tobacco product data.'
+} %}
+
+{% set serviceName = serviceNames[data['service']] or 'Service' %}
+{% set serviceDescription = serviceDescriptions[data['service']] or '' %}
+
+{% block pageTitle %}
+  Add {{ serviceName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Defra account",
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/circular-economy"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Add {{ serviceName }} to your account</h1>
+
+    <p class="govuk-body-l">{{ serviceDescription }}</p>
+
+    <h2 class="govuk-heading-m">What you'll need to provide</h2>
+
+    {% if data['service'] == 'dwt' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's registered address</li>
+      <li>details of the types of waste you handle</li>
+      <li>your waste carrier registration number (if applicable)</li>
+      <li>contact details for your organisation</li>
+    </ul>
+    {% elif data['service'] == 'reprocessors' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's registered address</li>
+      <li>details of your reprocessing or export activities</li>
+      <li>evidence of your accreditation</li>
+      <li>contact details for your organisation</li>
+    </ul>
+    {% elif data['service'] == 'packaging-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's Companies House number</li>
+      <li>your annual turnover</li>
+      <li>the amount of packaging you handle annually</li>
+      <li>details of your packaging activities (brand owner, importer, etc.)</li>
+      <li>contact details for the approved person</li>
+    </ul>
+    {% elif data['service'] == 'batteries-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's Companies House number</li>
+      <li>details of the batteries you produce or import</li>
+      <li>the quantity of batteries placed on the market annually</li>
+      <li>contact details for the approved person</li>
+    </ul>
+    {% elif data['service'] == 'tobacco-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's Companies House number</li>
+      <li>details of the tobacco products you manufacture or import</li>
+      <li>the quantity of tobacco products placed on the market annually</li>
+      <li>contact details for the approved person</li>
+    </ul>
+    {% else %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation's details</li>
+      <li>contact information</li>
+      <li>relevant activity information</li>
+    </ul>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">After you add this service</h2>
+
+    <p class="govuk-body">Once added, you'll be able to:</p>
+
+    {% if data['service'] == 'dwt' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>create and manage waste tracking records</li>
+      <li>view your waste movement history</li>
+      <li>receive notifications about your waste</li>
+    </ul>
+    {% elif data['service'] == 'reprocessors' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>issue PRNs and PERNs</li>
+      <li>manage your accreditation details</li>
+      <li>view your issued notes and transactions</li>
+    </ul>
+    {% elif data['service'] == 'packaging-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your annual registration</li>
+      <li>submit packaging data reports</li>
+      <li>pay fees and view your compliance status</li>
+    </ul>
+    {% elif data['service'] == 'batteries-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your annual registration</li>
+      <li>submit battery data reports</li>
+      <li>manage your producer compliance scheme membership</li>
+    </ul>
+    {% elif data['service'] == 'tobacco-epr' %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your annual registration</li>
+      <li>submit tobacco product data reports</li>
+      <li>pay fees and view your compliance status</li>
+    </ul>
+    {% else %}
+    <ul class="govuk-list govuk-list--bullet">
+      <li>manage your service registration</li>
+      <li>submit required data</li>
+      <li>view your compliance status</li>
+    </ul>
+    {% endif %}
+
+    {{ govukWarningText({
+      text: "By adding this service, you confirm that your organisation is required to comply with the relevant regulations.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <form method="POST" action="add-service-confirm">
+      <input type="hidden" name="service" value="{{ data['service'] }}">
+      
+      {{ govukButton({
+        text: "Add " + serviceName + " to your account"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
