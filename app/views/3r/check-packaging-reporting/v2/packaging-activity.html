@@ -30,9 +30,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
     <span class="govuk-caption-l">Part 2 of 6</span>
-
     <form method="POST" action="/3r/check-packaging-reporting/v2/packaging-activity-answer">
 
       {{ govukRadios({
@@ -40,7 +38,7 @@
         idPrefix: "packaging-activity",
         fieldset: {
           legend: {
-            text: "Which activity describes your supply of this packaging?",
+            text: "Which activity describes how you supply this packaging?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
@@ -51,44 +49,44 @@
         items: [
           {
             value: "brand",
-            text: "Supplied under your brand",
+            text: "Supply under your brand",
             hint: {
-              text: "You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import."
+              text: "You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import"
             }
           },
           {
             value: "packed-filled",
-            text: "Packed or filled",
+            text: "Pack or fill",
             hint: {
-              text: "You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)."
+              text: "You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)"
             }
           },
           {
-            value: "imported",
-            text: "Imported",
+            value: "import",
+            text: "Import",
             hint: {
-              text: "You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner."
+              text: "You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner"
             }
           },
           {
             value: "empty",
-            text: "Supplied as empty",
+            text: "Supply as empty",
             hint: {
-              text: "You manufacture or import empty packaging and supply it to a business that is not a large producer."
+              text: "You manufacture or import empty packaging and supply it to a business that is not a large producer"
             }
           },
           {
-            value: "hired-loaned",
-            text: "Hired or loaned",
+            value: "hire-loan",
+            text: "Hire or loan",
             hint: {
-              text: "You hire or loan out reusable packaging (report on first supply only)."
+              text: "You hire or loan out reusable packaging (report on first supply only)"
             }
           },
           {
             value: "online-marketplace",
             text: "Supplied through an online marketplace",
             hint: {
-              text: "You operate a website allowing non-UK businesses to sell goods into the UK."
+              text: "You operate a website allowing non-UK businesses to sell goods into the UK"
             }
           }
         ]
@@ -101,6 +99,399 @@
     </form>
 
   </div>
+  <div class="govuk-grid-column-one-third">
+
+    <aside class="govuk-!-margin-top-6" role="complementary">
+      <h2 class="govuk-heading-s">Get help</h2>
+      <nav aria-label="Related content">
+        <ul class="govuk-list govuk-!-font-size-16">
+          <li>
+            <a href="#" class="open-guidance-modal" data-target="guidance-ram">
+              Find out more about packaging activities</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+  </div>
 </div>
+
+<!-- Guidance Modal Lightbox -->
+<div class="guidance-modal-overlay" id="guidance-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guidance-modal-title">
+  <div class="guidance-modal">
+    <div class="guidance-modal__header">
+      <span class="guidance-modal__header-icon" aria-hidden="true">ⓘ</span>
+      <span class="guidance-modal__header-title" id="guidance-modal-title">Extended Producer Responsibility (EPR) for packaging guidance</span>
+      <button class="guidance-modal__close" id="close-guidance-modal" type="button" aria-label="Close guidance">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    
+    <div class="guidance-modal__body">
+      <div class="guidance-modal__content" id="guidance-content">
+        <h2 class="govuk-heading-l" id="guidance-what-is-epr">What is EPR?</h2>
+        <p class="govuk-body">Extended Producer Responsibility (EPR) is a policy that shifts the financial burden of managing packaging waste from local authorities to <strong>producers</strong>. It treats packaging with a "cradle-to-grave" responsibility.</p>
+        <p class="govuk-body">EPR incentivizes companies to design more sustainable packaging through fee modulation based on recyclability.</p>
+        <h3 class="govuk-heading-m" id="guidance-thresholds">Thresholds for small and large producers</h3>
+        <p class="govuk-body">Obligations are determined by your organisation's annual turnover and the total weight of packaging you supply or import.</p>
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Producer size</th>
+              <th scope="col" class="govuk-table__header">Turnover</th>
+              <th scope="col" class="govuk-table__header">Packaging tonnage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Small producer</td>
+              <td class="govuk-table__cell">> £1m up to £2m</td>
+              <td class="govuk-table__cell">> 25 tonnes</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Small producer (alt)</td>
+              <td class="govuk-table__cell">> £1m</td>
+              <td class="govuk-table__cell">25 to 50 tonnes</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Large producer</td>
+              <td class="govuk-table__cell">≥ £2m</td>
+              <td class="govuk-table__cell">> 50 tonnes</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="govuk-heading-m" id="guidance-key-roles">Key roles and account permissions</h3>
+        
+        <p class="govuk-body">Every organisation must have verified users to manage their account.</p>
+        
+        <h4 class="govuk-heading-s" id="guidance-approved-person">Approved person</h4>
+        <p class="govuk-body">The legally responsible entity for your organisation's EPR compliance. Must be a director, company secretary, or partner. Signs registration applications and verifies data accuracy.</p>
+        
+        <h4 class="govuk-heading-s" id="guidance-delegated-person">Delegated person</h4>
+        <p class="govuk-body">An individual authorised by the Approved Person to perform statutory duties. Once approved (up to 28 days), they can sign and submit data on behalf of the Approved Person.</p>
+        
+        <h4 class="govuk-heading-s" id="guidance-standard-user">Standard user</h4>
+        <p class="govuk-body">Personnel invited to assist with administrative data preparation. They <strong>cannot legally submit or verify</strong> data to the regulator.</p>
+
+        <h3 class="govuk-heading-m" id="guidance-key-deadlines">Key deadlines</h3>
+        
+        <h4 class="govuk-heading-s" id="guidance-large-producers">Large producers (6-monthly reporting)</h4>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>1 April:</strong> Submit packaging data for July – December of previous year</li>
+          <li><strong>1 October:</strong> Submit data for January – June of current year</li>
+          <li><strong>Registration:</strong> Large producers must register by 1 October in the year preceding</li>
+        </ul>
+        
+        <h4 class="govuk-heading-s" id="guidance-small-producers">Small producers (annual reporting)</h4>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>1 April:</strong> Register and submit full data report for previous calendar year</li>
+        </ul>
+
+        <h3 class="govuk-heading-m" id="update-org-details">Updates to organisation details during the reporting year</h3>
+        <p class="govuk-body">If there have been changes to your organisation during the year, you need to report them by uploading an updated organisation details file.</p>
+
+        <p class="govuk-body">This includes changes such as adding or removing subsidiaries or changes to how an organisation’s packaging data will be reported.</p>
+
+        <p class="govuk-body">Compliance schemes should also report members leaving and joining using an updated file.</p>
+
+        <p class="govuk-body">Do not remove rows containing subsidiaries that are leaving - just fill in the leaver information for them, including the mandatory ‘leaver code’.</p>
+
+        <p class="govuk-body">If your organisation becomes insolvent and is no longer trading contact the environmental regulators immediately.</p>
+
+        <p class="govuk-body">There is more detail about groups, subsidiaries and how mid-year changes affect their reporting and obligations in the ‘agreed positions and technical interpretations’ guidance, produced by the environmental regulators. It is currently stored on the National Packaging Waste Database.</p>
+
+        <h3 class="govuk-heading-m" id="guidance-registration-fees">Registration fees (per year)</h3>
+        
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Type</th>
+              <th scope="col" class="govuk-table__header">Direct registration</th>
+              <th scope="col" class="govuk-table__header">Via compliance scheme</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Large producer</td>
+              <td class="govuk-table__cell">£2,620</td>
+              <td class="govuk-table__cell">£1,685</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Small producer</td>
+              <td class="govuk-table__cell">£1,216</td>
+              <td class="govuk-table__cell">£631</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Late fee</td>
+              <td class="govuk-table__cell">+ £332</td>
+              <td class="govuk-table__cell">+ £332</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="govuk-heading-m" id="guidance-ram">Recyclability assessment methodology (RAM)</h3>
+        
+        <p class="govuk-body">Starting in 2025, large producers supplying household packaging must assess their items using the RAM.</p>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Ratings:</strong> Materials are rated Red, Amber, or Green based on UK infrastructure capabilities</li>
+          <li><strong>Automatic Reds:</strong> Items containing integrated batteries, electronic components, or certain hazardous substances</li>
+          <li><strong>Fee modulation:</strong> From 2026, "Red" items will incur higher fees, while "Green" items receive lower rates</li>
+        </ul>
+
+        <h3 class="govuk-heading-m" id="guidance-packaging-activities">Packaging activities</h3>
+        
+        <p class="govuk-body">You may need to act if you do any of the following:</p>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li>supply packaged goods to the UK market under your own brand</li>
+          <li>place goods into packaging</li>
+          <li>import products in packaging</li>
+          <li>own an online marketplace</li>
+          <li>hire or loan out reusable packaging</li>
+          <li>supply empty packaging</li>
+        </ul>
+
+        <h3 class="govuk-heading-m" id="guidance-obligations">What you may need to do</h3>
+        
+        <p class="govuk-body">Depending on whether you're classed as a small or large organisation, you may need to:</p>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li>collect and report data on the packaging you supply or import</li>
+          <li>pay a waste management fee</li>
+          <li>pay scheme administrator costs</li>
+          <li>pay a charge to the environmental regulator</li>
+          <li>get packaging waste recycling notes (PRNs) or packaging waste export recycling notes (PERNs) to meet your recycling obligations</li>
+          <li>report nation data – information about which nation in the UK packaging is supplied and discarded in</li>
+        </ul>
+
+        <h3 class="govuk-heading-m" id="guidance-nation-data">Nation data</h3>
+        
+        <p class="govuk-body">Nation data is information about which nation in the UK packaging is supplied in and which nation it is discarded in.</p>
+        
+        <p class="govuk-body">You must submit nation data if you:</p>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li>supply filled or empty packaging directly to customers in the UK, where they are the end user</li>
+          <li>supply empty packaging to UK organisations that are not legally obligated, or are classed as small</li>
+          <li>hire or loan out reusable packaging</li>
+          <li>own an online marketplace where non-UK organisations sell to UK users</li>
+          <li>import packaged goods into the UK for your own use and discard the packaging</li>
+        </ul>
+
+        <h3 class="govuk-heading-m" id="guidance-compliance-schemes">Compliance schemes</h3>
+        
+        <p class="govuk-body">Compliance schemes are third parties that help organisations meet EPR for packaging requirements. They can:</p>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li>pay your registration fees on your behalf</li>
+          <li>report your packaging data</li>
+          <li>get PRNs or PERNs to meet your recycling obligations</li>
+        </ul>
+        
+        <p class="govuk-body">A compliance scheme cannot register your organisation on the service and you will have to make your waste management payments yourself.</p>
+
+        <h3 class="govuk-heading-m" id="guidance-regulators">Regulatory bodies by nation</h3>
+        
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>England:</strong> Environment Agency (EA)</li>
+          <li><strong>Wales:</strong> Natural Resources Wales (NRW)</li>
+          <li><strong>Scotland:</strong> Scottish Environment Protection Agency (SEPA)</li>
+          <li><strong>Northern Ireland:</strong> Northern Ireland Environment Agency (NIEA)</li>
+        </ul>
+      </div>
+      
+      <div class="guidance-modal__sidebar">
+        <h3 class="govuk-heading-s">Help topics</h3>
+        <ul class="guidance-modal__nav">
+          <li><a href="#guidance-what-is-epr" class="guidance-modal__nav-link" data-target="guidance-what-is-epr">What is EPR?</a></li>
+          <li><a href="#guidance-thresholds" class="guidance-modal__nav-link" data-target="guidance-thresholds">Thresholds</a></li>
+          <li><a href="#guidance-key-roles" class="guidance-modal__nav-link" data-target="guidance-key-roles">Key roles</a></li>
+          <li><a href="#guidance-key-deadlines" class="guidance-modal__nav-link" data-target="guidance-key-deadlines">Key deadlines</a></li>
+          <li><a href="#update-org-details" class="guidance-modal__nav-link" data-target="update-org-details">Organisation details</a></li>
+          <li><a href="#guidance-registration-fees" class="guidance-modal__nav-link" data-target="guidance-registration-fees">Registration fees</a></li>
+          <li><a href="#guidance-ram" class="guidance-modal__nav-link" data-target="guidance-ram">RAM assessment</a></li>
+          <li><a href="#guidance-packaging-activities" class="guidance-modal__nav-link" data-target="guidance-packaging-activities">Packaging activities</a></li>
+          <li><a href="#guidance-obligations" class="guidance-modal__nav-link" data-target="guidance-obligations">Obligations</a></li>
+          <li><a href="#guidance-nation-data" class="guidance-modal__nav-link" data-target="guidance-nation-data">Nation data</a></li>
+          <li><a href="#guidance-compliance-schemes" class="guidance-modal__nav-link" data-target="guidance-compliance-schemes">Compliance schemes</a></li>
+          <li><a href="#guidance-regulators" class="guidance-modal__nav-link" data-target="guidance-regulators">Regulatory bodies</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="guidance-modal__footer">
+      <p class="govuk-body">Need help? Read the <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" target="_blank" rel="noopener noreferrer">full EPR guidance on GOV.UK (opens in new tab)</a>.</p>
+      <button class="govuk-button govuk-button--secondary" id="close-guidance-modal-btn">Close help</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('guidance-modal');
+    var modalDialog = modal.querySelector('.guidance-modal');
+    var openBtns = document.querySelectorAll('.open-guidance-modal');
+    var closeBtn = document.getElementById('close-guidance-modal');
+    var closeFooterBtn = document.getElementById('close-guidance-modal-btn');
+    var contentArea = document.getElementById('guidance-content');
+    var navLinks = document.querySelectorAll('.guidance-modal__nav-link');
+    var lastOpenBtn = null;
+    
+    // Get all focusable elements within the modal
+    function getFocusableElements() {
+      return modalDialog.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+    }
+    
+    function openModal(e, targetSection) {
+      e.preventDefault();
+      lastOpenBtn = e.currentTarget;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+      
+      // If a target section is specified, scroll to it
+      if (targetSection) {
+        var targetElement = document.getElementById(targetSection);
+        if (targetElement && contentArea) {
+          // Small delay to ensure modal is rendered
+          setTimeout(function() {
+            var offsetTop = targetElement.offsetTop - contentArea.offsetTop;
+            contentArea.scrollTo({
+              top: offsetTop - 20,
+              behavior: 'smooth'
+            });
+            // Update active nav link
+            var matchingNavLink = document.querySelector('.guidance-modal__nav-link[data-target="' + targetSection + '"]');
+            if (matchingNavLink) {
+              setActiveLink(matchingNavLink);
+            }
+          }, 100);
+        }
+      } else {
+        // Set first link as active on open
+        setActiveLink(navLinks[0]);
+      }
+    }
+    
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastOpenBtn) {
+        lastOpenBtn.focus();
+      }
+    }
+    
+    function setActiveLink(activeLink) {
+      navLinks.forEach(function(link) {
+        link.classList.remove('guidance-modal__nav-link--active');
+      });
+      if (activeLink) {
+        activeLink.classList.add('guidance-modal__nav-link--active');
+      }
+    }
+    
+    // Focus trap - keep focus within modal (WCAG 2.4.3)
+    function trapFocus(e) {
+      if (modal.getAttribute('aria-hidden') === 'true') return;
+      
+      var focusableElements = getFocusableElements();
+      var firstElement = focusableElements[0];
+      var lastElement = focusableElements[focusableElements.length - 1];
+      
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          // Shift + Tab
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          // Tab
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+    }
+    
+    // Handle navigation link clicks
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var targetId = this.getAttribute('data-target');
+        var targetElement = document.getElementById(targetId);
+        
+        if (targetElement && contentArea) {
+          // Scroll the content area to the target element
+          var offsetTop = targetElement.offsetTop - contentArea.offsetTop;
+          contentArea.scrollTo({
+            top: offsetTop - 20,
+            behavior: 'smooth'
+          });
+          
+          // Update active state
+          setActiveLink(this);
+        }
+      });
+    });
+    
+    // Update active link on scroll
+    if (contentArea) {
+      contentArea.addEventListener('scroll', function() {
+        var scrollTop = contentArea.scrollTop;
+        var activeLink = null;
+        
+        navLinks.forEach(function(link) {
+          var targetId = link.getAttribute('data-target');
+          var targetElement = document.getElementById(targetId);
+          
+          if (targetElement) {
+            var elementTop = targetElement.offsetTop - contentArea.offsetTop;
+            if (scrollTop >= elementTop - 50) {
+              activeLink = link;
+            }
+          }
+        });
+        
+        if (activeLink) {
+          setActiveLink(activeLink);
+        }
+      });
+    }
+    
+    // Handle all modal open triggers
+    openBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        var targetSection = this.getAttribute('data-target');
+        openModal(e, targetSection);
+      });
+    });
+    
+    closeBtn.addEventListener('click', closeModal);
+    closeFooterBtn.addEventListener('click', closeModal);
+    
+    // Close on overlay click
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    
+    // Keyboard handling: Escape to close, Tab for focus trap
+    document.addEventListener('keydown', function(e) {
+      if (modal.getAttribute('aria-hidden') === 'false') {
+        if (e.key === 'Escape') {
+          closeModal();
+        }
+        trapFocus(e);
+      }
+    });
+  });
+</script>
 
 {% endblock %}
