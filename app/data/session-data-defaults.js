@@ -68,8 +68,8 @@ module.exports = {
   'brand-type-code-1': 'BN',
 
   // --- Group Structure ---
-  'registration-type-code': 'IN',
-  'franchisee-licensee-tenant': 'no',
+  'registration-type-code': 'GR',
+  'franchisee-licensee-tenant': 'yes',
   'group-change': 'none'
 
 }
