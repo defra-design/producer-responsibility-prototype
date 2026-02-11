@@ -1075,4 +1075,15 @@ router.post('/circular-economy/remove-service-confirm', function(request, respon
     return response.redirect(`/${version}/circular-economy`)
 })
 
+// =====================================================
+// Registration - Submit Application
+// =====================================================
+
+router.post('/registration/re-registration/application-confirmation', function(request, response) {
+    // Set flag to indicate registration has been submitted
+    request.session.data['registration-submitted'] = true
+    
+    return response.redirect(`/${version}/registration/re-registration/application-confirmation`)
+})
+
 module.exports = router
