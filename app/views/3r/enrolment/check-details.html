@@ -113,12 +113,12 @@
               text: "Companies House number"
             },
             value: {
-              text: data['companies-house-number'] if data['companies-house-number'] else "Not provided"
+              text: data['companies-house-number'] | default("12345678")
             },
             actions: {
               items: [
                 {
-                  href: "/3r/enrolment/companies-house-number",
+                  href: "/3r/enrolment/companies-house",
                   text: "Change",
                   visuallyHiddenText: "Companies House number"
                 }
@@ -297,6 +297,15 @@
             },
             value: {
               text: roleDisplayText[data['role']] | default("Director")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role",
+                  text: "Change",
+                  visuallyHiddenText: "role"
+                }
+              ]
             }
           },
           {
