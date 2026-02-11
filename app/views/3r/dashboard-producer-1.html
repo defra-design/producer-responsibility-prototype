@@ -51,7 +51,7 @@
 <ol class="hmrc-timeline">
   <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
     <h3 class="hmrc-timeline__event-title govuk-heading-s">2026 small producer registration</h3>
-    <time class="hmrc-timeline__event-meta" datetime="2026-10-01">Submitted on 10 February 2026</time>
+    <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
     <div class="hmrc-timeline__event-content">
       <p class="govuk-body">
         <strong class="govuk-tag govuk-tag--blue">Processing</strong>
@@ -62,7 +62,7 @@
 
   <li class="hmrc-timeline__event hmrc-timeline__event--completed">
     <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration fee</h3>
-    <time class="hmrc-timeline__event-meta" datetime="2026-10-01">Paid on 10 February 2026</time>
+    <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Paid on </time>
     <div class="hmrc-timeline__event-content">
       <p class="govuk-body">
         <strong class="govuk-tag govuk-tag--green">Completed</strong>
@@ -72,7 +72,7 @@
 
   <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
     <h3 class="hmrc-timeline__event-title govuk-heading-s">Packaging report</h3>
-    <time class="hmrc-timeline__event-meta" datetime="2026-10-01">Submitted on 10 February 2026</time>
+    <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
     <div class="hmrc-timeline__event-content">
       <p class="govuk-body">
         <strong class="govuk-tag govuk-tag--blue">Processing</strong>
@@ -83,7 +83,7 @@
 
   <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
     <h3 class="hmrc-timeline__event-title govuk-heading-s">Organisation details updated</h3>
-    <time class="hmrc-timeline__event-meta" datetime="2026-10-01">Submitted on 10 February 2026</time>
+    <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
     <div class="hmrc-timeline__event-content">
       <p class="govuk-body">
         <strong class="govuk-tag govuk-tag--blue">Processing</strong>
@@ -343,6 +343,24 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
+    // Format today's date
+    var today = new Date();
+    var options = { day: 'numeric', month: 'long', year: 'numeric' };
+    var formattedDate = today.toLocaleDateString('en-GB', options);
+    var isoDate = today.toISOString().split('T')[0];
+    
+    // Update "Submitted on" dates
+    document.querySelectorAll('.dynamic-date').forEach(function(el) {
+      el.textContent = 'Submitted on ' + formattedDate;
+      el.setAttribute('datetime', isoDate);
+    });
+    
+    // Update "Paid on" date
+    document.querySelectorAll('.dynamic-date-paid').forEach(function(el) {
+      el.textContent = 'Paid on ' + formattedDate;
+      el.setAttribute('datetime', isoDate);
+    });
+    
     var modal = document.getElementById('guidance-modal');
     var modalDialog = modal.querySelector('.guidance-modal');
     var openBtns = document.querySelectorAll('.open-guidance-modal');
