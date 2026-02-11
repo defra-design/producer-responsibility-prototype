@@ -1076,6 +1076,17 @@ router.post('/circular-economy/remove-service-confirm', function(request, respon
 })
 
 // =====================================================
+// Registration - Packaging Report Method
+// =====================================================
+
+router.post('/registration/re-registration/packaging-report-method-answer', function(request, response) {
+    var packagingReportMethod = request.session.data['packaging-report-method']
+    
+    // Both options lead to pom.html for now (can be customised later)
+    return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+// =====================================================
 // Registration - Submit Application
 // =====================================================
 
