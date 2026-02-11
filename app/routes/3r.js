@@ -1082,7 +1082,12 @@ router.post('/circular-economy/remove-service-confirm', function(request, respon
 router.post('/registration/re-registration/packaging-report-method-answer', function(request, response) {
     var packagingReportMethod = request.session.data['packaging-report-method']
     
-    // Both options lead to pom.html for now (can be customised later)
+    if (packagingReportMethod === 'upload-csv') {
+        // Reload the same page (for CSV upload functionality)
+        return response.redirect(`/${version}/registration/re-registration/packaging-report-method`)
+    }
+    
+    // Update previous report - continue to pom
     return response.redirect(`/${version}/registration/re-registration/pom`)
 })
 
