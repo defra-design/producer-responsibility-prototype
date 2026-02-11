@@ -151,14 +151,16 @@
               Packaging EPR
             </dt>
             <dd class="govuk-summary-list__value">
-              {% if data['service-packaging-epr-added'] %}
-                <strong class="govuk-tag govuk-tag--green">Added</strong>
-              {% else %}
+              {% if data['service-packaging-epr-added'] == false %}
                 <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
               {% endif %}
             </dd>
             <dd class="govuk-summary-list__actions">
-              {% if data['service-packaging-epr-added'] %}
+              {% if data['service-packaging-epr-added'] == false %}
+                <a class="govuk-link" href="circular-economy/add-service?service=packaging-epr">Add<span class="govuk-visually-hidden"> packaging EPR</span></a>
+              {% else %}
                 <ul class="govuk-summary-list__actions-list">
                   <li class="govuk-summary-list__actions-list-item">
                     <a class="govuk-link" href="/3r/dashboard-producer-1">Manage<span class="govuk-visually-hidden"> packaging EPR</span></a>
@@ -167,8 +169,6 @@
                     <a class="govuk-link" href="circular-economy/remove-service?service=packaging-epr">Remove<span class="govuk-visually-hidden"> packaging EPR</span></a>
                   </li>
                 </ul>
-              {% else %}
-                <a class="govuk-link" href="circular-economy/add-service?service=packaging-epr">Add<span class="govuk-visually-hidden"> packaging EPR</span></a>
               {% endif %}
             </dd>
           </div>
