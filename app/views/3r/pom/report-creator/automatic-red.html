@@ -1,0 +1,73 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/pom/report-creator/automatic-red-answer">
+
+      {{ govukRadios({
+        name: "automatic-red",
+        idPrefix: "automatic-red",
+        fieldset: {
+          legend: {
+            text: "Does the packaging contain any 'automatic red' items?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "<p class='govuk-hint'>Automatic red items make packaging non-recyclable. Check if the packaging contains:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>integrated electronics or batteries</li>
+            <li>substances of very high concern (SVHC)</li>
+            <li>non-compliant inks</li>
+          </ul>"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it contains automatic red items"
+          },
+          {
+            value: "no",
+            text: "No, it does not contain any automatic red items"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

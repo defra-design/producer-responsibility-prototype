@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Packaging data submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Your packaging report data has been confirmed.
+        </h3>
+      </div>
+    </div>
+
+    <span class="govuk-caption-l">2026 small producer registration</span>
+    <h1 class="govuk-heading-l">
+      Direct Producer Ltd
+    </h1>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">What happens next</h2>
+
+    <p class="govuk-body">You have completed section 1 of 3 of your registration application.</p>
+
+    <p class="govuk-body">You now need to:</p>
+
+    <ol class="govuk-list govuk-list--number">
+      <li>Pay your registration fee</li>
+      <li>Submit your application</li>
+    </ol>
+
+    {{ govukButton({
+      text: "Continue to pay your registration fee",
+      href: "/3r/registration/re-registration/task-list-3"
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

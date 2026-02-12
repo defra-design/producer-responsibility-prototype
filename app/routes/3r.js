@@ -1032,6 +1032,333 @@ router.post('/check-packaging-reporting/v2/sorted-reprocessed-answer', function(
     return response.redirect(`/${version}/check-packaging-reporting/v2/result-summary`)
 })
 
+// ========================================
+// POM Report Creator (standalone journey – same flow as check-packaging-reporting v2)
+// ========================================
+
+var reportCreatorBase = version + '/pom/report-creator'
+
+router.post('/pom/report-creator/producer-status-answer', function(request, response) {
+    return response.redirect(`/${reportCreatorBase}/packaging-activity`)
+})
+
+router.post('/pom/report-creator/packaging-activity-answer', function(request, response) {
+    return response.redirect(`/${reportCreatorBase}/packaging-class`)
+})
+
+router.post('/pom/report-creator/packaging-class-answer', function(request, response) {
+    var producerStatus = request.session.data['producer-status']
+    var packagingClass = request.session.data['packaging-class']
+
+    if (producerStatus === 'large') {
+        if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
+            request.session.data['packaging-type-result'] = 'non-household'
+            return response.redirect(`/${reportCreatorBase}/public-bins`)
+        }
+        return response.redirect(`/${reportCreatorBase}/supplied-to-business`)
+    }
+    return response.redirect(`/${reportCreatorBase}/drinks-container`)
+})
+
+router.post('/pom/report-creator/secondary-tertiary-answer', function(request, response) {
+    request.session.data['packaging-type-result'] = 'non-household'
+    return response.redirect(`/${reportCreatorBase}/public-bins`)
+})
+
+router.post('/pom/report-creator/supplied-to-business-answer', function(request, response) {
+    var suppliedToBusiness = request.session.data['supplied-to-business']
+    if (suppliedToBusiness === 'no') {
+        request.session.data['packaging-type-result'] = 'household'
+        return response.redirect(`/${reportCreatorBase}/public-bins`)
+    }
+    return response.redirect(`/${reportCreatorBase}/end-user`)
+})
+
+router.post('/pom/report-creator/end-user-answer', function(request, response) {
+    var isEndUser = request.session.data['is-end-user']
+    if (isEndUser === 'yes') {
+        return response.redirect(`/${reportCreatorBase}/evidence-end-user`)
+    }
+    return response.redirect(`/${reportCreatorBase}/designed-for-business`)
+})
+
+router.post('/pom/report-creator/evidence-end-user-answer', function(request, response) {
+    var hasEvidence = request.session.data['has-end-user-evidence']
+    if (hasEvidence === 'yes') {
+        request.session.data['packaging-type-result'] = 'non-household'
+    } else {
+        request.session.data['packaging-type-result'] = 'household'
+    }
+    return response.redirect(`/${reportCreatorBase}/public-bins`)
+})
+
+router.post('/pom/report-creator/designed-for-business-answer', function(request, response) {
+    var designedForBusiness = request.session.data['designed-for-business']
+    if (designedForBusiness === 'no') {
+        request.session.data['packaging-type-result'] = 'household'
+        return response.redirect(`/${reportCreatorBase}/public-bins`)
+    }
+    return response.redirect(`/${reportCreatorBase}/disposed-household`)
+})
+
+router.post('/pom/report-creator/disposed-household-answer', function(request, response) {
+    var disposedHousehold = request.session.data['disposed-household']
+    if (disposedHousehold === 'yes') {
+        request.session.data['packaging-type-result'] = 'household'
+    } else {
+        request.session.data['packaging-type-result'] = 'non-household'
+    }
+    return response.redirect(`/${reportCreatorBase}/public-bins`)
+})
+
+router.post('/pom/report-creator/public-bins-answer', function(request, response) {
+    var publicBins = request.session.data['public-bins']
+    if (publicBins === 'yes') {
+        request.session.data['packaging-type-result'] = 'public-bins'
+    }
+    return response.redirect(`/${reportCreatorBase}/drinks-container`)
+})
+
+router.post('/pom/report-creator/drinks-container-answer', function(request, response) {
+    return response.redirect(`/${reportCreatorBase}/reusable`)
+})
+
+router.post('/pom/report-creator/reusable-answer', function(request, response) {
+    return response.redirect(`/${reportCreatorBase}/material-type`)
+})
+
+router.post('/pom/report-creator/material-type-answer', function(request, response) {
+    return response.redirect(`/${reportCreatorBase}/packaging-weight`)
+})
+
+router.post('/pom/report-creator/packaging-weight-answer', function(request, response) {
+    var producerStatus = request.session.data['producer-status']
+    if (producerStatus === 'large') {
+        return response.redirect(`/${reportCreatorBase}/medical-products`)
+    }
+    return response.redirect(`/${reportCreatorBase}/add-reference`)
+})
+
+router.post('/pom/report-creator/medical-products-answer', function(request, response) {
+    var medicalProducts = request.session.data['medical-products']
+    if (medicalProducts === 'yes') {
+        return response.redirect(`/${reportCreatorBase}/medical-required-red`)
+    }
+    return response.redirect(`/${reportCreatorBase}/automatic-red`)
+})
+
+router.post('/pom/report-creator/medical-required-red-answer', function(request, response) {
+    var medicalRequiredRed = request.session.data['medical-required-red']
+    if (medicalRequiredRed === 'yes') {
+        request.session.data['recyclability-result'] = 'amber-medical'
+        return response.redirect(`/${reportCreatorBase}/add-reference`)
+    }
+    request.session.data['is-medical'] = true
+    return response.redirect(`/${reportCreatorBase}/automatic-red`)
+})
+
+router.post('/pom/report-creator/automatic-red-answer', function(request, response) {
+    var automaticRed = request.session.data['automatic-red']
+    var isMedical = request.session.data['is-medical']
+    if (automaticRed === 'yes') {
+        request.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+        return response.redirect(`/${reportCreatorBase}/add-reference`)
+    }
+    return response.redirect(`/${reportCreatorBase}/widely-collected`)
+})
+
+router.post('/pom/report-creator/widely-collected-answer', function(request, response) {
+    var widelyCollected = request.session.data['widely-collected']
+    if (widelyCollected === 'yes') {
+        request.session.data['max-recyclability'] = 'green'
+        return response.redirect(`/${reportCreatorBase}/sorted-reprocessed`)
+    }
+    return response.redirect(`/${reportCreatorBase}/take-back-scheme`)
+})
+
+router.post('/pom/report-creator/take-back-scheme-answer', function(request, response) {
+    var takeBackScheme = request.session.data['take-back-scheme']
+    var isMedical = request.session.data['is-medical']
+    if (takeBackScheme === 'yes') {
+        request.session.data['max-recyclability'] = 'amber'
+        return response.redirect(`/${reportCreatorBase}/sorted-reprocessed`)
+    }
+    request.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+    return response.redirect(`/${reportCreatorBase}/add-reference`)
+})
+
+router.post('/pom/report-creator/sorted-reprocessed-answer', function(request, response) {
+    var sortedReprocessed = request.session.data['sorted-reprocessed']
+    var maxRecyclability = request.session.data['max-recyclability'] || 'green'
+    var isMedical = request.session.data['is-medical']
+    var result
+    if (sortedReprocessed === 'significant-contaminants') {
+        result = 'red'
+    } else if (sortedReprocessed === 'minor-contaminants') {
+        result = 'amber'
+    } else {
+        result = maxRecyclability
+    }
+    if (isMedical) {
+        result = result + '-medical'
+    }
+    request.session.data['recyclability-result'] = result
+    return response.redirect(`/${reportCreatorBase}/add-reference`)
+})
+
+router.post('/pom/report-creator/add-reference-answer', function(request, response) {
+    var addReference = request.session.data['add-reference']
+    if (addReference !== 'yes') {
+        var prevResults = request.session.data['report-creator-previous-results'] || []
+        var itemNumber = prevResults.length + 1
+        request.session.data['packaging-data-reference'] = 'Packaging item ' + itemNumber
+    }
+    return response.redirect(`/${reportCreatorBase}/result-summary`)
+})
+
+var reportCreatorDataKeys = [
+    'producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result',
+    'supplied-to-business', 'is-end-user', 'has-end-user-evidence', 'designed-for-business',
+    'disposed-household', 'public-bins', 'drinks-container', 'reusable', 'material-type',
+    'packaging-weight', 'drinks-container-units', 'medical-products', 'medical-required-red',
+    'automatic-red', 'is-medical', 'widely-collected', 'max-recyclability', 'take-back-scheme',
+    'sorted-reprocessed', 'recyclability-result', 'result-summary-next', 'packaging-data-reference', 'add-reference'
+]
+
+router.post('/pom/report-creator/result-summary-answer', function(request, response) {
+    var next = request.session.data['result-summary-next']
+    if (next === 'finish-submit') {
+        return response.redirect(`/${version}/pom/confirmation`)
+    }
+    if (next === 'clear-data') {
+        return response.redirect(`/${reportCreatorBase}/clear-data-confirm`)
+    }
+    if (next === 'add-more') {
+        var prev = {}
+        reportCreatorDataKeys.forEach(function(key) {
+            if (request.session.data[key] !== undefined) {
+                prev[key] = request.session.data[key]
+            }
+        })
+        if (!request.session.data['report-creator-previous-results']) {
+            request.session.data['report-creator-previous-results'] = []
+        }
+        request.session.data['report-creator-previous-results'].push(prev)
+        return response.redirect(`/${reportCreatorBase}/producer-status`)
+    }
+    return response.redirect(`/${reportCreatorBase}/start`)
+})
+
+router.post('/pom/report-creator/clear-data-confirm-answer', function(request, response) {
+    var confirm = request.session.data['clear-data-confirm']
+    if (confirm === 'yes') {
+        reportCreatorDataKeys.forEach(function(key) {
+            delete request.session.data[key]
+        })
+        request.session.data['report-creator-previous-results'] = []
+        return response.redirect(`/${reportCreatorBase}/start`)
+    }
+    return response.redirect(`/${reportCreatorBase}/result-summary`)
+})
+
+function reportCreatorRowToCsvCells(d) {
+    var ref = (d['packaging-data-reference'] || '').trim()
+    var producerStatus = d['producer-status'] === 'large' ? 'Large producer' : 'Small producer'
+    var activityMap = { brand: 'Brand owner (BO)', 'packed-filled': 'Packer/filler (PF)', imported: 'Importer (IM)', empty: 'Seller of empty packaging (SE)', 'hired-loaned': 'Hirer/loaner (HL)', 'online-marketplace': 'Online marketplace (OM)' }
+    var activity = activityMap[d['packaging-activity']] || 'Not specified'
+    var classMap = { primary: 'Primary (P1)', secondary: 'Secondary (P2)', shipment: 'Shipment (P3)', tertiary: 'Tertiary (P4)' }
+    var packagingClass = classMap[d['packaging-class']] || 'Not specified'
+    var typeMap = { 'non-household': 'Non-household (NH)', household: 'Household (HH)', 'public-bins': 'Packaging commonly ending up in public bins (PB)' }
+    var packagingType = d['producer-status'] === 'large' ? (typeMap[d['packaging-type-result']] || (d['packaging-type-result'] || 'Not determined')) : ''
+    var specialCategory = d['drinks-container'] === 'yes' ? (d['packaging-type-result'] === 'non-household' ? 'Non-household drinks container (NHDC)' : 'Household drinks container (HDC)') : ''
+    var reusable = (d['reusable'] === 'yes' && d['producer-status'] === 'large') ? (d['packaging-class'] === 'primary' ? 'Reusable primary packaging (RP)' : 'Reusable non-primary packaging (RNP)') : ''
+    var materialMap = { aluminium: 'Aluminium (AL)', glass: 'Glass (GL)', steel: 'Steel (ST)', wood: 'Wood (WD)', 'paper-board': 'Paper or board (PC)', 'fibre-composite': 'Fibre-based composite (FC)', 'plastic-rigid': 'Plastic - rigid (PL-RI)', 'plastic-flexible': 'Plastic - flexible (PL-FL)', plastic: 'Plastic (PL)', other: 'Other (OT)' }
+    var material = materialMap[d['material-type']] || 'Not specified'
+    var weight = (d['packaging-weight'] || 'Not specified') + ' kg'
+    var drinksUnits = (d['drinks-container'] === 'yes' && d['drinks-container-units']) ? String(d['drinks-container-units']) : ''
+    var recyclabilityMap = { green: 'Green - Recyclable', amber: 'Amber - Partially recyclable', red: 'Red - Not recyclable', 'amber-medical': 'Amber - Medical', 'green-medical': 'Green - Medical', 'red-medical': 'Red - Medical' }
+    var recyclability = d['producer-status'] === 'large' ? (recyclabilityMap[d['recyclability-result']] || (d['recyclability-result'] || 'Not determined')) : ''
+    return [ref, producerStatus, activity, packagingClass, packagingType, specialCategory, reusable, material, weight, drinksUnits, recyclability]
+}
+
+// Packaging data 2025 LP submission schema (packaging_data_example_file_2025_LP_submission_v4.csv)
+var PACKAGING_DATA_SCHEMA_HEADERS = ['organisation_id', 'subsidiary_id', 'organisation_size', 'submission_period', 'packaging_activity', 'packaging_type', 'packaging_class', 'packaging_material', 'packaging_material_subtype', 'from_country', 'to_country', 'packaging_material_weight', 'packaging_material_units', 'transitional_packaging_units', 'ram_rag_rating']
+
+function reportCreatorRowToSchemaRow(d) {
+    var organisationSize = d['producer-status'] === 'large' ? 'L' : 'S'
+    var activitySchemaMap = { brand: 'BO', 'packed-filled': 'PF', imported: 'IM', empty: 'SE', 'hired-loaned': 'HL', 'online-marketplace': 'OM' }
+    var packagingActivity = activitySchemaMap[d['packaging-activity']] || ''
+    var packagingClassMap = { primary: 'P1', secondary: 'P2', shipment: 'P3', tertiary: 'P4' }
+    var packagingClass = packagingClassMap[d['packaging-class']] || ''
+    var packagingType = ''
+    if (d['drinks-container'] === 'yes') {
+        packagingType = d['packaging-type-result'] === 'non-household' ? 'NHDC' : 'HDC'
+    } else if (d['producer-status'] === 'large') {
+        var typeSchemaMap = { 'non-household': 'NH', household: 'HH', 'public-bins': 'PB' }
+        packagingType = typeSchemaMap[d['packaging-type-result']] || ''
+    }
+    var materialSchemaMap = { aluminium: 'AL', glass: 'GL', steel: 'ST', wood: 'WD', 'paper-board': 'PC', 'fibre-composite': 'FC', 'plastic-rigid': 'PL', 'plastic-flexible': 'PL', plastic: 'PL', other: 'OT' }
+    var packagingMaterial = materialSchemaMap[d['material-type']] || ''
+    var packagingMaterialSubtype = ''
+    if (d['material-type'] === 'plastic-rigid') packagingMaterialSubtype = 'Rigid'
+    else if (d['material-type'] === 'plastic-flexible') packagingMaterialSubtype = 'Flexible'
+    var weight = (d['packaging-weight'] != null && d['packaging-weight'] !== '') ? String(d['packaging-weight']) : ''
+    var packagingMaterialUnits = (d['drinks-container'] === 'yes' && d['drinks-container-units']) ? String(d['drinks-container-units']) : ''
+    var ramRagMap = { green: 'G', amber: 'A', red: 'R', 'amber-medical': 'A-M', 'green-medical': 'G-M', 'red-medical': 'R-M' }
+    var ramRagRating = d['producer-status'] === 'large' ? (ramRagMap[d['recyclability-result']] || '') : ''
+    return ['', '', organisationSize, '', packagingActivity, packagingType, packagingClass, packagingMaterial, packagingMaterialSubtype, '', '', weight, packagingMaterialUnits, '', ramRagRating]
+}
+
+function escapeCsvCell(val) {
+    var s = String(val == null ? '' : val)
+    if (s.indexOf(',') >= 0 || s.indexOf('"') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0) {
+        return '"' + s.replace(/"/g, '""') + '"'
+    }
+    return s
+}
+
+router.get('/pom/report-creator/current-packaging-row', function(request, response) {
+    var current = {}
+    reportCreatorDataKeys.forEach(function(key) {
+        if (request.session.data[key] !== undefined) {
+            current[key] = request.session.data[key]
+        }
+    })
+    if (Object.keys(current).length === 0) {
+        return response.json({ headers: PACKAGING_DATA_SCHEMA_HEADERS, row: [] })
+    }
+    response.json({
+        headers: PACKAGING_DATA_SCHEMA_HEADERS,
+        row: reportCreatorRowToSchemaRow(current)
+    })
+})
+
+router.get('/pom/report-creator/download-results-csv', function(request, response) {
+    var prevResults = request.session.data['report-creator-previous-results'] || []
+    var headers = PACKAGING_DATA_SCHEMA_HEADERS
+    var rows = []
+    prevResults.forEach(function(prev) {
+        rows.push(reportCreatorRowToSchemaRow(prev))
+    })
+    var current = {}
+    reportCreatorDataKeys.forEach(function(key) {
+        if (request.session.data[key] !== undefined) {
+            current[key] = request.session.data[key]
+        }
+    })
+    if (Object.keys(current).length > 0) {
+        rows.push(reportCreatorRowToSchemaRow(current))
+    }
+    var csvLines = [headers.map(escapeCsvCell).join(',')]
+    rows.forEach(function(cells) {
+        csvLines.push(cells.map(escapeCsvCell).join(','))
+    })
+    var csv = csvLines.join('\r\n')
+    response.setHeader('Content-Type', 'text/csv; charset=utf-8')
+    response.setHeader('Content-Disposition', 'attachment; filename="packaging-data-results.csv"')
+    response.send('\uFEFF' + csv)
+})
+
 // =====================================================
 // Circular Economy - Add Service
 // =====================================================
@@ -1087,7 +1414,11 @@ router.post('/registration/re-registration/packaging-report-method-answer', func
         return response.redirect(`/${version}/registration/re-registration/packaging-report-method`)
     }
     
-    // Update previous report - continue to pom
+    // Create a new packaging report – go to report creator
+    if (packagingReportMethod === 'create-new') {
+        return response.redirect(`/${version}/pom/report-creator/start`)
+    }
+    
     return response.redirect(`/${version}/registration/re-registration/pom`)
 })
 
@@ -1100,6 +1431,109 @@ router.post('/registration/re-registration/application-confirmation', function(r
     request.session.data['registration-submitted'] = true
     
     return response.redirect(`/${version}/registration/re-registration/application-confirmation`)
+})
+
+// =====================================================
+// POM – Packaging data entry (CSV-style form)
+// =====================================================
+
+// Load a row into session for editing, then show add form
+router.get('/pom/edit/:index', function(request, response) {
+    var index = parseInt(request.params.index, 10)
+    var rows = request.session.data['pom-rows'] || []
+    var row = rows[index]
+    if (row) {
+        request.session.data['pom-organisation-size'] = row.organisation_size
+        request.session.data['pom-submission-period'] = row.submission_period
+        request.session.data['pom-subsidiary-id'] = row.subsidiary_id || ''
+        request.session.data['pom-packaging-activity'] = row.packaging_activity
+        request.session.data['pom-packaging-type'] = row.packaging_type
+        request.session.data['pom-packaging-class'] = row.packaging_class
+        request.session.data['pom-packaging-material'] = row.packaging_material
+        var sub = row.packaging_material_subtype || ''
+        request.session.data['pom-packaging-material-subtype'] = (sub === 'Rigid' || sub === 'Flexible') ? sub : 'Other'
+        request.session.data['pom-packaging-material-subtype-other'] = (sub && sub !== 'Rigid' && sub !== 'Flexible') ? sub : ''
+        request.session.data['pom-from-country'] = row.from_country || ''
+        request.session.data['pom-to-country'] = row.to_country || ''
+        request.session.data['pom-packaging-material-weight'] = row.packaging_material_weight
+        request.session.data['pom-packaging-material-units'] = row.packaging_material_units || ''
+        request.session.data['pom-ram-rag-rating'] = row.ram_rag_rating || ''
+        request.session.data['pom-edit-index'] = String(index)
+    }
+    return response.redirect(`/${version}/pom/add`)
+})
+
+// Save one row (new or update)
+router.post('/pom/add-answer', function(request, response) {
+    var body = request.body
+    var editIndex = body['pom-edit-index']
+    var subtype = body['pom-packaging-material-subtype']
+    var subtypeOther = body['pom-packaging-material-subtype-other']
+    var packagingMaterialSubtype = (subtype === 'Other' && subtypeOther) ? subtypeOther : (subtype || '')
+
+    var row = {
+        organisation_size: body['pom-organisation-size'] || '',
+        submission_period: body['pom-submission-period'] || '',
+        subsidiary_id: body['pom-subsidiary-id'] || '',
+        packaging_activity: body['pom-packaging-activity'] || '',
+        packaging_type: body['pom-packaging-type'] || '',
+        packaging_class: body['pom-packaging-class'] || '',
+        packaging_material: body['pom-packaging-material'] || '',
+        packaging_material_subtype: packagingMaterialSubtype,
+        from_country: body['pom-from-country'] || '',
+        to_country: body['pom-to-country'] || '',
+        packaging_material_weight: body['pom-packaging-material-weight'] || '',
+        packaging_material_units: body['pom-packaging-material-units'] || '',
+        ram_rag_rating: body['pom-ram-rag-rating'] || ''
+    }
+
+    var rows = request.session.data['pom-rows'] || []
+    if (editIndex !== '' && editIndex !== undefined && !isNaN(parseInt(editIndex, 10))) {
+        var idx = parseInt(editIndex, 10)
+        if (idx >= 0 && idx < rows.length) {
+            rows[idx] = row
+        } else {
+            rows.push(row)
+        }
+    } else {
+        rows.push(row)
+    }
+    request.session.data['pom-rows'] = rows
+
+    // Clear form fields and edit index
+    request.session.data['pom-edit-index'] = ''
+    request.session.data['pom-organisation-size'] = ''
+    request.session.data['pom-submission-period'] = ''
+    request.session.data['pom-subsidiary-id'] = ''
+    request.session.data['pom-packaging-activity'] = ''
+    request.session.data['pom-packaging-type'] = ''
+    request.session.data['pom-packaging-class'] = ''
+    request.session.data['pom-packaging-material'] = ''
+    request.session.data['pom-packaging-material-subtype'] = ''
+    request.session.data['pom-packaging-material-subtype-other'] = ''
+    request.session.data['pom-from-country'] = ''
+    request.session.data['pom-to-country'] = ''
+    request.session.data['pom-packaging-material-weight'] = ''
+    request.session.data['pom-packaging-material-units'] = ''
+    request.session.data['pom-ram-rag-rating'] = ''
+
+    return response.redirect(`/${version}/pom/start`)
+})
+
+// Remove one row
+router.get('/pom/remove-row', function(request, response) {
+    var index = parseInt(request.query.index, 10)
+    var rows = request.session.data['pom-rows'] || []
+    if (!isNaN(index) && index >= 0 && index < rows.length) {
+        rows.splice(index, 1)
+        request.session.data['pom-rows'] = rows
+    }
+    return response.redirect(`/${version}/pom/check-answers`)
+})
+
+// Confirm submit – go to confirmation
+router.post('/pom/confirm', function(request, response) {
+    return response.redirect(`/${version}/pom/confirmation`)
 })
 
 module.exports = router
