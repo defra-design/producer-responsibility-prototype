@@ -1448,9 +1448,14 @@ router.post('/registration/re-registration/packaging-report-method-answer', func
 // =====================================================
 
 router.post('/registration/re-registration/application-confirmation', function(request, response) {
-    // Set flag to indicate registration has been submitted
+    // Set flag and submission date so dashboard shows updated content
     request.session.data['registration-submitted'] = true
-    
+    var now = new Date()
+    var day = now.getDate()
+    var month = now.toLocaleString('en-GB', { month: 'long' })
+    var year = now.getFullYear()
+    request.session.data['registration-submitted-date'] = day + ' ' + month + ' ' + year
+
     return response.redirect(`/${version}/registration/re-registration/application-confirmation`)
 })
 
