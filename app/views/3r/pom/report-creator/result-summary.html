@@ -30,10 +30,16 @@
   <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <h1 class="govuk-heading-l">Your packaging report</h1>
 
-    {# Current (newest) card first #}
+    {# Current (newest) card first – only show when there is current data #}
+    {% if data['producer-status'] %}
     <div class="govuk-summary-card govuk-!-margin-bottom-4">
       <div class="govuk-summary-card__title-wrapper">
         <h2 class="govuk-summary-card__title">{{ data['packaging-data-reference'] or 'Current packaging data' }}</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/remove-current">Remove<span class="govuk-visually-hidden"> this packaging data</span></a>
+          </li>
+        </ul>
       </div>
       <div class="govuk-summary-card__content">
         <dl class="govuk-summary-list govuk-summary-list--no-border" id="reporting-codes-list">
@@ -225,11 +231,18 @@
         </dl>
       </div>
     </div>
+    {% endif %}
 
-    {% for prev in (data['report-creator-previous-results'] or []) | reverse %}
+    {% set prevResults = data['report-creator-previous-results'] or [] %}
+    {% for prev in prevResults | reverse %}
     <div class="govuk-summary-card govuk-!-margin-bottom-4">
       <div class="govuk-summary-card__title-wrapper">
         <h2 class="govuk-summary-card__title">{{ prev['packaging-data-reference'] or ('Packaging data ' ~ loop.index) }}</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/remove-result?index={{ prevResults.length - 1 - loop.index0 }}">Remove<span class="govuk-visually-hidden"> this packaging data</span></a>
+          </li>
+        </ul>
       </div>
       <div class="govuk-summary-card__content">
         <dl class="govuk-summary-list govuk-summary-list--no-border">

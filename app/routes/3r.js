@@ -1261,6 +1261,27 @@ router.post('/pom/report-creator/clear-data-confirm-answer', function(request, r
     return response.redirect(`/${reportCreatorBase}/result-summary`)
 })
 
+router.get('/pom/report-creator/remove-current', function(request, response) {
+    reportCreatorDataKeys.forEach(function(key) {
+        delete request.session.data[key]
+    })
+    var prevResults = request.session.data['report-creator-previous-results'] || []
+    if (prevResults.length === 0) {
+        return response.redirect(`/${reportCreatorBase}/start`)
+    }
+    return response.redirect(`/${reportCreatorBase}/result-summary`)
+})
+
+router.get('/pom/report-creator/remove-result', function(request, response) {
+    var index = parseInt(request.query.index, 10)
+    var prevResults = request.session.data['report-creator-previous-results'] || []
+    if (!isNaN(index) && index >= 0 && index < prevResults.length) {
+        prevResults.splice(index, 1)
+        request.session.data['report-creator-previous-results'] = prevResults
+    }
+    return response.redirect(`/${reportCreatorBase}/result-summary`)
+})
+
 function reportCreatorRowToCsvCells(d) {
     var ref = (d['packaging-data-reference'] || '').trim()
     var producerStatus = d['producer-status'] === 'large' ? 'Large producer' : 'Small producer'
