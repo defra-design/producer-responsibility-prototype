@@ -28,14 +28,13 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <span class="govuk-caption-l">Part 5 of 5: Your reference</span>
 
     <form method="POST" action="/3r/pom/report-creator/add-reference-answer">
 
       {% set referenceConditionalHtml %}
         <div class="govuk-form-group govuk-!-margin-top-4">
-          <label class="govuk-label govuk-label--s" for="packaging-data-reference">Reference or label</label>
-          <div id="packaging-data-reference-hint" class="govuk-hint">This reference will not be added to the final packaging report</div>
+          <label class="govuk-label govuk-label--s" for="packaging-data-reference">Your reference</label>
           <input class="govuk-input govuk-input--width-two-thirds" id="packaging-data-reference" name="packaging-data-reference" type="text" value="{{ data['packaging-data-reference'] }}" spellcheck="false" autocomplete="off" aria-describedby="packaging-data-reference-hint">
         </div>
       {% endset %}
@@ -45,13 +44,13 @@
         idPrefix: "add-reference",
         fieldset: {
           legend: {
-            text: "Do you want to add a reference for this packaging data?",
+            text: "Do you want to add an optional reference for this packaging data?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          text: "You can add an optional label for this data group to help you check your answers."
+          text: "This will not be added to your final packaging report."
         },
         items: [
           {
