@@ -6,5 +6,6 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const addFilter = govukPrototypeKit.views.addFilter
 
-// Add your filters here
+// Reverse an array (newest first when used with report-creator previous results)
+addFilter('reverse', (arr) => Array.isArray(arr) ? [...arr].reverse() : [])
 

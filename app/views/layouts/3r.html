@@ -19,8 +19,25 @@
             {
               href: "/3r/",
               text: "Sign out"
+            },
+            {
+              html: 'English &nbsp; | &nbsp; <a href="#">Cymraeg</a>'
             }
           ]
     })}}
 
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  (function() {
+    var list = document.querySelector('.govuk-service-navigation__list');
+    if (list) {
+      var lastLi = list.querySelector('li:last-child');
+      if (lastLi) {
+        lastLi.classList.add('app-service-nav__item--end');
+      }
+    }
+  })();
+</script>
 {% endblock %}

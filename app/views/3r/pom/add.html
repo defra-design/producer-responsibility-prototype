@@ -1,0 +1,295 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Add packaging data row – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@3.0.1/dist/accessible-autocomplete.min.css" />
+  <style>
+    #pom-subsidiary-id-container .autocomplete__input,
+    #pom-subsidiary-id-container .autocomplete__menu,
+    #pom-subsidiary-id-container .autocomplete__option {
+      font-family: "GDS Transport", arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l">Add packaging data row</h1>
+    <p class="govuk-body">Enter one row of data as it would appear in your packaging data CSV. Use the codes from the <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-data-how-to-create-your-file-for-extended-producer-responsibility/file-specification-for-packaging-data-from-2025" target="_blank" rel="noopener">2025 file specification (opens in new tab)</a>.</p>
+
+    <form method="POST" action="add-answer">
+      <input type="hidden" name="pom-edit-index" value="{{ data['pom-edit-index'] or '' }}">
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Organisation</h2>
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="pom-subsidiary-id">
+          Subsidiary name (optional)
+        </label>
+        <div id="pom-subsidiary-id-container" class="govuk-!-width-one-half">
+          <select id="pom-subsidiary-id" name="pom-subsidiary-id" class="govuk-select" aria-describedby="pom-subsidiary-id-hint">
+            <option value="">Leave blank</option>
+            {% for opt in (data['pom-subsidiary-options'] or []) %}
+              <option value="{{ opt.value }}" {{ 'selected' if data['pom-subsidiary-id'] == opt.value else '' }}>{{ opt.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="pom-subsidiary-id-hint" class="govuk-hint govuk-!-margin-top-1">
+          Use if you're a parent company reporting for a subsidiary.
+        </div>
+      </div>
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Activity and packaging type</h2>
+      {{ govukSelect({
+        id: "pom-packaging-activity",
+        name: "pom-packaging-activity",
+        value: data["pom-packaging-activity"],
+        label: {
+          text: "Packaging activity",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "How you placed the packaging on the UK market." },
+        items: [
+          { value: "", text: "Select activity" },
+          { value: "SO", text: "SO – Supplied under your brand" },
+          { value: "PF", text: "PF – Packed or filled as unbranded" },
+          { value: "IM", text: "IM – Imported" },
+          { value: "SE", text: "SE – Supplied as empty" },
+          { value: "HL", text: "HL – Hired or loaned" },
+          { value: "OM", text: "OM – Supplied through an online marketplace" }
+        ]
+      }) }}
+
+      {{ govukSelect({
+        id: "pom-packaging-type",
+        name: "pom-packaging-type",
+        value: data["pom-packaging-type"],
+        label: {
+          text: "Packaging type",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "Household, non-household, drinks containers, etc." },
+        items: [
+          { value: "", text: "Select type" },
+          { value: "HH", text: "HH – Household packaging" },
+          { value: "NH", text: "NH – Non-household packaging" },
+          { value: "HDC", text: "HDC – Household drinks containers" },
+          { value: "NDC", text: "NDC – Non-household drinks containers" },
+          { value: "SP", text: "SP – Small organisation packaging – all (small only)" },
+          { value: "CW", text: "CW – Self-managed consumer waste" },
+          { value: "OW", text: "OW – Self-managed organisation waste" },
+          { value: "PB", text: "PB – Commonly ends up in public bins" },
+          { value: "RU", text: "RU – Reusable packaging" }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Packaging class and material</h2>
+      {{ govukSelect({
+        id: "pom-packaging-class",
+        name: "pom-packaging-class",
+        value: data["pom-packaging-class"],
+        label: {
+          text: "Packaging class",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "Primary, secondary, shipment, tertiary, or special class." },
+        items: [
+          { value: "", text: "Select class" },
+          { value: "P1", text: "P1 – Primary" },
+          { value: "P2", text: "P2 – Secondary" },
+          { value: "P3", text: "P3 – Shipment" },
+          { value: "P4", text: "P4 – Tertiary" },
+          { value: "P5", text: "P5 – Non-primary reusable (RU only)" },
+          { value: "P6", text: "P6 – Online marketplace total (OM only)" },
+          { value: "O1", text: "O1 – Self-managed consumer waste – all (CW only)" },
+          { value: "O2", text: "O2 – Organisation waste – origin (OW only)" },
+          { value: "B1", text: "B1 – Public bin (PB only)" }
+        ]
+      }) }}
+
+      {{ govukSelect({
+        id: "pom-packaging-material",
+        name: "pom-packaging-material",
+        value: data["pom-packaging-material"],
+        label: {
+          text: "Packaging material",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "Material code for this packaging." },
+        items: [
+          { value: "", text: "Select material" },
+          { value: "AL", text: "AL – Aluminium" },
+          { value: "FC", text: "FC – Fibre composite" },
+          { value: "GL", text: "GL – Glass" },
+          { value: "PC", text: "PC – Paper or card" },
+          { value: "PL", text: "PL – Plastic (use subtype below for HH/PB)" },
+          { value: "ST", text: "ST – Steel" },
+          { value: "WD", text: "WD – Wood" },
+          { value: "OT", text: "OT – Other (give subtype below)" }
+        ]
+      }) }}
+
+      {{ govukSelect({
+        id: "pom-packaging-material-subtype",
+        name: "pom-packaging-material-subtype",
+        value: data["pom-packaging-material-subtype"],
+        label: {
+          text: "Packaging material subtype (optional)",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "For Plastic: Rigid or Flexible. For Other: name the material. Leave blank otherwise." },
+        items: [
+          { value: "", text: "Leave blank if not required" },
+          { value: "Rigid", text: "Rigid (plastic)" },
+          { value: "Flexible", text: "Flexible (plastic)" },
+          { value: "Other", text: "Other – enter name in next field" }
+        ]
+      }) }}
+
+      {{ govukInput({
+        id: "pom-packaging-material-subtype-other",
+        name: "pom-packaging-material-subtype-other",
+        label: {
+          text: "Other material name (if subtype is Other)",
+          classes: "govuk-label--s"
+        },
+        value: data["pom-packaging-material-subtype-other"],
+        classes: "govuk-input--width-20"
+      }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Nation (for self-managed waste only)</h2>
+      <p class="govuk-body govuk-hint">Only complete for packaging types CW (self-managed consumer waste) or OW (self-managed organisation waste).</p>
+      {{ govukSelect({
+        id: "pom-from-country",
+        name: "pom-from-country",
+        value: data["pom-from-country"],
+        label: {
+          text: "From (country in UK)",
+          classes: "govuk-label--s"
+        },
+        items: [
+          { value: "", text: "Leave blank if not applicable" },
+          { value: "EN", text: "EN – England" },
+          { value: "NI", text: "NI – Northern Ireland" },
+          { value: "SC", text: "SC – Scotland" },
+          { value: "WS", text: "WS – Wales" }
+        ]
+      }) }}
+
+      {{ govukSelect({
+        id: "pom-to-country",
+        name: "pom-to-country",
+        value: data["pom-to-country"],
+        label: {
+          text: "To (country in UK)",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "If waste is transferred to another UK country." },
+        items: [
+          { value: "", text: "Leave blank if not applicable" },
+          { value: "EN", text: "EN – England" },
+          { value: "NI", text: "NI – Northern Ireland" },
+          { value: "SC", text: "SC – Scotland" },
+          { value: "WS", text: "WS – Wales" }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Weight and units</h2>
+      {{ govukInput({
+        id: "pom-packaging-material-weight",
+        name: "pom-packaging-material-weight",
+        type: "number",
+        label: {
+          text: "Packaging material weight (kg)",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "Whole numbers only. Do not include 'kg' or 'kilograms'." },
+        value: data["pom-packaging-material-weight"],
+        classes: "govuk-input--width-5",
+        attributes: { min: "0", step: "1" }
+      }) }}
+
+      {{ govukInput({
+        id: "pom-packaging-material-units",
+        name: "pom-packaging-material-units",
+        type: "number",
+        label: {
+          text: "Packaging material quantity (units)",
+          classes: "govuk-label--s"
+        },
+        hint: { text: "Only for drinks containers (HDC or NDC). Leave blank otherwise." },
+        value: data["pom-packaging-material-units"],
+        classes: "govuk-input--width-10",
+        attributes: { min: "0", step: "1" }
+      }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-6">Recyclability (large producers, household only)</h2>
+      <p class="govuk-body govuk-hint">Only for large producers reporting household (HH) or public bins (PB) packaging. Leave blank if not submitting RAM data.</p>
+      {{ govukSelect({
+        id: "pom-ram-rag-rating",
+        name: "pom-ram-rag-rating",
+        value: data["pom-ram-rag-rating"],
+        label: {
+          text: "Recyclability assessment rating",
+          classes: "govuk-label--s"
+        },
+        items: [
+          { value: "", text: "Leave blank if not applicable" },
+          { value: "R", text: "R – Red" },
+          { value: "A", text: "A – Amber" },
+          { value: "G", text: "G – Green" },
+          { value: "R-M", text: "R-M – Red (medical)" },
+          { value: "A-M", text: "A-M – Amber (medical)" },
+          { value: "G-M", text: "G-M – Green (medical)" }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save this row"
+      }) }}
+    </form>
+
+    <p class="govuk-body govuk-!-margin-top-4">
+      <a class="govuk-link" href="start">Cancel and return to packaging data</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@3.0.1/dist/accessible-autocomplete.min.js"></script>
+  <script>
+    (function() {
+      function initSubsidiaryAutocomplete() {
+        var select = document.getElementById('pom-subsidiary-id');
+        if (!select || typeof accessibleAutocomplete === 'undefined') return;
+        accessibleAutocomplete.enhanceSelectElement({
+          selectElement: select,
+          autoselect: true,
+          showAllValues: false,
+          inputClasses: 'govuk-input govuk-input--width-one-half'
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSubsidiaryAutocomplete);
+      } else {
+        initSubsidiaryAutocomplete();
+      }
+    })();
+  </script>
+{% endblock %}

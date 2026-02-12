@@ -1,0 +1,89 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 3 of 6</span>
+
+    <form method="POST" action="/3r/pom/report-creator/packaging-class-answer">
+
+      {{ govukRadios({
+        name: "packaging-class",
+        idPrefix: "packaging-class",
+        fieldset: {
+          legend: {
+            text: "What is the function of the packaging?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select the packaging class that best describes this item."
+        },
+        items: [
+          {
+            value: "primary",
+            text: "Primary",
+            hint: {
+              text: "It contains the single sales unit sold to the user (for example, a crisp packet or a tin of peas)."
+            }
+          },
+          {
+            value: "secondary",
+            text: "Secondary",
+            hint: {
+              text: "It groups several sales units for purchase or shelf replenishment (for example, a cardboard box containing 12 bags of crisps)."
+            }
+          },
+          {
+            value: "shipment",
+            text: "Shipment",
+            hint: {
+              text: "It is added to primary packaging for delivery directly to a consumer (for example, a mail-order box or bubble wrap)."
+            }
+          },
+          {
+            value: "tertiary",
+            text: "Tertiary",
+            hint: {
+              text: "It is used to transport grouped sales units or secondary packaging (for example, a pallet or pallet wrap), but it is not shipment packaging."
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
