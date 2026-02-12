@@ -39,36 +39,21 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <span class="govuk-caption-l">2026 EPR compliance</span>
     <h1 class="govuk-heading-l">
       Declaration
     </h1>
-    <p class="govuk-body">By Confirming and submitting the files to the environmental regulator, you are agreeing that: </p>
+    <p class="govuk-body">By confirming and submitting your registration application to the environmental regulator, you are agreeing that: </p>
     <ul class="govuk-list govuk-list--bullet">
       <li>you can act on behalf of your organisation</li>
       <li>the data you are submitting is accurate</li>
     </ul>
-
+    <p class="govuk-body">Submitted by:</p>
+    <div class="govuk-inset-text">
+      <h2 class="govuk-heading-m">James Wilson, Director</h2>
+      <p class="govuk-body-s">EPR Approved person</p>
+    </div>
     <form id="declaration-form" method="post" action="application-confirmation">
-      <div class="govuk-form-group {% if data.declarationError %}govuk-form-group--error{% endif %}">
-        <label class="govuk-label govuk-label--m" for="full-name">
-          Enter your full name
-        </label>
-        {% if data.declarationError %}
-          <p id="full-name-error" class="govuk-error-message">
-            <span class="govuk-visually-hidden">Error:</span> Enter your full name
-          </p>
-        {% endif %}
-        <input class="govuk-input {% if data.declarationError %}govuk-input--error{% endif %}" id="full-name" name="full-name" type="text" aria-describedby="{% if data.declarationError %}full-name-error{% endif %}">
-      </div>
-
-      <div class="govuk-warning-text">
-        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
-        <strong class="govuk-warning-text__text">
-          <span class="govuk-visually-hidden">Warning</span>
-          Your organisation may face enforcement action if the data is inaccurate
-        </strong>
-      </div>
 
       {{ govukButton({
         text: "Confirm and submit",
