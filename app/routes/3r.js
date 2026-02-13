@@ -1437,7 +1437,7 @@ router.post('/registration/re-registration/packaging-report-method-answer', func
     
     // Create a new packaging report – go to report creator
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/start`)
+        return response.redirect(`/${version}/pom/report-creator/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
