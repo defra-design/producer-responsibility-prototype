@@ -5,6 +5,22 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Add your routes here
 
 // ========================================
+// GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
+// ========================================
+
+router.post('/govuk/sign-in-answer', function (request, response) {
+  var signInMethod = request.body['sign-in-method']
+  if (signInMethod === 'one-login') {
+    return response.redirect(`/${version}/govuk/one-login`)
+  }
+  if (signInMethod === 'government-gateway' || signInMethod === 'local-authority') {
+    // Prototype: send other methods to One Login page for demo
+    return response.redirect(`/${version}/govuk/one-login`)
+  }
+  return response.redirect(`/${version}/govuk/sign-in`)
+})
+
+// ========================================
 // Prototype Settings Routes
 // ========================================
 
