@@ -24,21 +24,25 @@
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader({
-    homepageUrl: "/",
-    serviceName: "Defra account",
-    serviceUrl: "/3r"
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Waste and Circular Economy",
+    navigation: [
+      {
+        href: "#",
+        text: "Organisation details"
+      },
+      {
+        href: "/3r/",
+        text: "Sign out"
+      },
+      {
+        html: "English &nbsp; | &nbsp; <a href='#'>Cymraeg</a>"
+      }
+    ]
   }) }}
 {% endblock %}
 
-{% block beforeContent %}
-  {{ govukPhaseBanner({
-    tag: {
-      text: "Prototype"
-    },
-    html: 'This is a prototype. It is not a real service.'
-  }) }}
-{% endblock %}
 
 {% block content %}
 
