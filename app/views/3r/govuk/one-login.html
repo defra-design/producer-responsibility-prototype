@@ -4,6 +4,13 @@
   Create your GOV.UK One Login or sign in – {{ serviceName }} – GOV.UK
 {% endblock %}
 
+{% block header %}
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Your Defra account"
+  }) }}
+{% endblock %}
+
 {% block beforeContent %}
   {% set showBackLink = true %}
   {% include version ~ "/includes/before-content.njk" %}
@@ -28,10 +35,10 @@
     <p class="govuk-body">You can also use GOV.UK One Login in Welsh (Cymraeg).</p>
 
     <div class="govuk-button-group govuk-!-margin-top-6">
-      <a href="enter-password" role="button" draggable="false" class="govuk-button">
+      <a href="enter-email" role="button" draggable="false" class="govuk-button">
         Create your GOV.UK One Login
       </a>
-      <a href="enter-password" class="govuk-button govuk-button--secondary">
+      <a href="enter-email" class="govuk-button govuk-button--secondary">
         Sign in
       </a>
     </div>
