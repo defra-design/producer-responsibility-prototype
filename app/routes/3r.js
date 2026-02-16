@@ -1424,15 +1424,14 @@ router.post('/circular-economy/remove-service-confirm', function(request, respon
 })
 
 // =====================================================
-// Registration - Packaging Report Method
+// POM - Packaging Report Method (how to report: create new or upload CSV)
 // =====================================================
 
-router.post('/registration/re-registration/packaging-report-method-answer', function(request, response) {
+router.post('/pom/packaging-report-method-answer', function(request, response) {
     var packagingReportMethod = request.session.data['packaging-report-method']
     
     if (packagingReportMethod === 'upload-csv') {
-        // Reload the same page (for CSV upload functionality)
-        return response.redirect(`/${version}/registration/re-registration/packaging-report-method`)
+        return response.redirect(`/${version}/pom/packaging-report-upload`)
     }
     
     // Create a new packaging report – go to report creator
@@ -1441,6 +1440,11 @@ router.post('/registration/re-registration/packaging-report-method-answer', func
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+router.post('/pom/packaging-report-upload-answer', function(request, response) {
+    // Prototype: redirect to loading page (file upload not processed)
+    return response.redirect(`/${version}/pom/loading-pom`)
 })
 
 // =====================================================
