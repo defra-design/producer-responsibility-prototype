@@ -1,7 +1,7 @@
 {% extends "govuk-prototype-kit/layouts/govuk-branded.html" %}
 
 {% block pageTitle %}
-  Extended producer responsibility for packaging: step by step – {{ serviceName }} – GOV.UK
+  Report packaging data – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block header %}
@@ -12,165 +12,117 @@
 {% endblock %}
 
 {% block beforeContent %}
-    {{ govukPhaseBanner({
-      tag: {
-        text: "Prototype"
-      },
-      html: 'This is a prototype. It is not a real service.'
-    }) }}
-{% endblock %}
-
-{% block pageScripts %}
-  <script type="text/javascript">
-    var $element = document.querySelector('#step-by-step-navigation')
-    var stepByStepNavigation = new GOVUK.Modules.AppStepNav($element).init()
-  </script>
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Home", href: "/" },
+      { text: "Services and information", href: "#" },
+      { text: "Environment", href: "#" },
+      { text: "Waste and recycling", href: "#" },
+      { text: "Packaging waste", href: "#" },
+      { text: "Report packaging data", href: "" }
+    ]
+  }) }}
+  <span class="govuk-caption-l">Guidance</span>
 {% endblock %}
 
 {% block content %}
 
-
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">
-      Extended producer responsibility for packaging: check if you’re affected
-    </h1>
-
-    <p class="govuk-body-l">
-      Find out if your organisation needs to register for EPR and what you would need to report and pay.
-    </p>
-
-  </div>
-</div>
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <div data-module="appstepnav" id="step-by-step-navigation" class="app-step-nav js-hidden app-step-nav--large" data-show-text="Show" data-hide-text="Hide" data-show-all-text="Show all steps" data-hide-all-text="Hide all steps">
-      <ol class="app-step-nav__steps">
+    <h1 class="govuk-heading-l">Report packaging data</h1>
 
-        <!-- Step 1: Check if your company needs to register -->
-        <li class="app-step-nav__step js-step" id="check-if-you-need-to-register">
-          <div class="app-step-nav__header js-toggle-panel" data-position="1">
-            <h2 class="app-step-nav__title">
-              <span class="app-step-nav__circle app-step-nav__circle--number">
-                <span class="app-step-nav__circle-inner">
-                  <span class="app-step-nav__circle-background">
-                    <span class="govuk-visually-hidden govuk-!-display-none-print">Step</span> 1<span class="govuk-visually-hidden govuk-!-display-none-print" aria-hidden="true">:</span>
-                  </span>
-                </span>
-              </span>
-
-              <span class="js-step-title">
-                Check if your organisation needs to register
-              </span>
-            </h2>
-          </div>
-
-          <div class="app-step-nav__panel js-panel" id="step-panel-check-if-you-need-to-register-1">
-            <p class="app-step-nav__paragraph">You might need to register for EPR, depending on:</p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>the packaging activities you do</li>
-              <li>how much packaging you handle</li>
-              <li>your annual turnover</li>
-            </ul>
-
-            <ol class="app-step-nav__list" data-length="4">
-              <li class="app-step-nav__list-item js-list-item">
-                <a data-position="1.1" class="app-step-nav__link js-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Find out if you need to register</a>
-              </li>
-            </ol>
-          </div>
-        </li>
-
-        <!-- Step 2: What you need to report -->
-        <li class="app-step-nav__step js-step" id="what-you-need-to-report">
-          <div class="app-step-nav__header js-toggle-panel" data-position="2">
-            <h2 class="app-step-nav__title">
-              <span class="app-step-nav__circle app-step-nav__circle--number">
-                <span class="app-step-nav__circle-inner">
-                  <span class="app-step-nav__circle-background">
-                    <span class="govuk-visually-hidden govuk-!-display-none-print">Step</span> 2<span class="govuk-visually-hidden govuk-!-display-none-print" aria-hidden="true">:</span>
-                  </span>
-                </span>
-              </span>
-
-              <span class="js-step-title">
-                What you need to report
-              </span>
-            </h2>
-          </div>
-
-          <div class="app-step-nav__panel js-panel" id="step-panel-what-you-need-to-report-2">
-            <p class="app-step-nav__paragraph">If you do need to register for EPR, you’ll have to report on your packaging activities during the year.</p>
-
-            <ol class="app-step-nav__list" data-length="4">
-              <li class="app-step-nav__list-item js-list-item">
-                <a data-position="2.1" class="app-step-nav__link js-link" href="/3r/check-packaging-reporting/v2/start">Check how to report your packaging activity</a>
-              </li>
-              <li class="app-step-nav__list-item js-list-item">
-            </ol>
-          </div>
-        </li>
-
-        <!-- Step 3: Obligations and fees -->
-        <li class="app-step-nav__step js-step" id="obligations-and-fees">
-          <div class="app-step-nav__header js-toggle-panel" data-position="3">
-            <h2 class="app-step-nav__title">
-              <span class="app-step-nav__circle app-step-nav__circle--number">
-                <span class="app-step-nav__circle-inner">
-                  <span class="app-step-nav__circle-background">
-                    <span class="govuk-visually-hidden govuk-!-display-none-print">Step</span> 3<span class="govuk-visually-hidden govuk-!-display-none-print" aria-hidden="true">:</span>
-                  </span>
-                </span>
-              </span>
-
-              <span class="js-step-title">
-                Your annual payments
-              </span>
-            </h2>
-          </div>
-
-          <div class="app-step-nav__panel js-panel" id="step-panel-obligations-and-fees-3">
-            <p class="app-step-nav__paragraph">If you’re affected by EPR, you’ll need to pay for some of the costs of recycling and disposing of packaging.</p>
-
-            <ol class="app-step-nav__list" data-length="5">
-              <li class="app-step-nav__list-item js-list-item">
-                <a data-position="3.1" class="app-step-nav__link js-link" href="/3r">Find out what you’ll need to pay</a>
-              </li>
-            </ol>
-          </div>
-        </li>
-
-      </ol>
+    <p class="govuk-body">Sign in or create an account for your organisation to report packaging data. This is how you show you comply with extended producer responsibility (EPR) for packaging.</p>
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+    <div class="guidance-metadata govuk-!-margin-bottom-6">
+      <dl class="guidance-metadata__list">
+        <dt class="guidance-metadata__key">Published</dt>
+        <dd class="guidance-metadata__value">18 August 2023</dd>
+        <dt class="guidance-metadata__key">From</dt>
+        <dd class="guidance-metadata__value">Department for Environment, Food & Rural Affairs and Environment Agency</dd>
+        <dt class="guidance-metadata__key">Last updated</dt>
+        <dd class="guidance-metadata__value">18 August 2023</dd>
+      </dl>
     </div>
+
+    <nav class="govuk-body govuk-!-margin-bottom-9" aria-label="Contents">
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Contents</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="#what-you-can-do">What you can do in your account</a></li>
+        <li><a class="govuk-link" href="#who-can-create">Who can create an account</a></li>
+        <li><a class="govuk-link" href="#approval">Getting approval to submit data</a></li>
+        <li><a class="govuk-link" href="#sign-in">Sign in or create an account</a></li>
+        <li><a class="govuk-link" href="#get-help">Get help to report packaging data</a></li>
+        <li><a class="govuk-link" href="#privacy">Privacy and data protection</a></li>
+        <li><a class="govuk-link" href="#feedback">Tell us what you think</a></li>
+        <li><a class="govuk-link" href="#explore">Explore the topic</a></li>
+      </ul>
+    </nav>
+
+    <h2 class="govuk-heading-m" id="what-you-can-do">What you can do in your account</h2>
+    <p class="govuk-body">When you sign in, you can:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>add and update your organisation details</li>
+      <li>report packaging data</li>
+      <li>bulk upload packaging data</li>
+      <li>view your submission history</li>
+      <li>manage team members and their access</li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="who-can-create">Who can create an account</h2>
+    <p class="govuk-body">Organisations that can create an account include:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>brand owners</li>
+      <li>packagers</li>
+      <li>importers</li>
+      <li>distributors</li>
+      <li>online marketplaces</li>
+      <li>service providers</li>
+    </ul>
+    <p class="govuk-body">You can also create an account if you are an individual who is responsible for reporting packaging data for an organisation.</p>
+
+    <h2 class="govuk-heading-m" id="approval">Getting approval to submit data</h2>
+    <p class="govuk-body">The Environment Agency will review your account and may need to approve it before you can submit data. This can take up to 20 days.</p>
+
+    <h2 class="govuk-heading-m" id="sign-in">Sign in or create an account</h2>
+    <p class="govuk-body">Use the service to sign in with your Defra account or create one if you do not have it yet.</p>
+    {{ govukButton({
+      text: "Start now",
+      href: "/3r/govuk/sign-in",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m" id="get-help">Get help to report packaging data</h2>
+    <p class="govuk-body">If you need help reporting your packaging data, contact the Environment Agency:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Telephone: 020 7946 0100</li>
+      <li>Email: packaging producer responsibility@environment-agency.gov.uk</li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="privacy">Privacy and data protection</h2>
+    <p class="govuk-body"><a class="govuk-link" href="#">Find out how we manage your data</a> when you use this service.</p>
+
+    <h2 class="govuk-heading-m" id="feedback">Tell us what you think</h2>
+    <p class="govuk-body">Your feedback helps us improve this service. <a class="govuk-link" href="#">Give feedback</a> or <a class="govuk-link" href="#">report a problem with this page</a>.</p>
+
+    <h2 class="govuk-heading-m" id="explore">Explore the topic</h2>
+    <p class="govuk-body"><a class="govuk-link" href="#">Waste and recycling (collection and disposal)</a></p>
 
   </div>
 
   <div class="govuk-grid-column-one-third">
-
     <aside class="govuk-!-margin-top-6" role="complementary">
       <h2 class="govuk-heading-s">Related content</h2>
       <nav aria-label="Related content">
         <ul class="govuk-list govuk-!-font-size-16">
-          <li>
-            <a href="#">
-              What is packaging?</a>
-          </li>
-          <li>
-            <a href="#">
-              What do the packaging activities mean?
-            </a>
-          </li>
-          <li>
-            <a class="govuk-link" href="#">EPR fees and charges</a>
-          </li>
+          <li><a class="govuk-link" href="#">Services that use GOV.UK One Login</a></li>
+          <li><a class="govuk-link" href="#">Guidance on how to report packaging data</a></li>
+          <li><a class="govuk-link" href="#">Extended Producer Responsibility (EPR) for packaging</a></li>
+          <li><a class="govuk-link" href="/3r/govuk/checker">Check if you're affected by EPR for packaging</a></li>
         </ul>
       </nav>
     </aside>
-
   </div>
 </div>
 
 {% endblock %}
-
