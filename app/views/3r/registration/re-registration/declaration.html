@@ -48,17 +48,25 @@
       <li>you can act on behalf of your organisation</li>
       <li>the registration and packaging data you are submitting is accurate</li>
     </ul>
-    <p class="govuk-body">Submitted by:</p>
-    <div class="govuk-inset-text">
+    <div class="govuk-inset-text">    
+      <p class="govuk-body">Submitted by:</p>
       <h2 class="govuk-heading-m">James Wilson, Director</h2>
       <p class="govuk-body-s">EPR approved person</p>
     </div>
-    <form id="declaration-form" method="post" action="application-confirmation">
-
+    <form id="declaration-form" method="post" action="application-confirmation" class="govuk-!-display-inline-block govuk-!-margin-right-4">
       {{ govukButton({
-        text: "Confirm and submit",
+        text: "Continue and submit",
         preventDoubleClick: true,
         classes: 'govuk-!-margin-top-4'
+      }) }}
+    </form>
+
+    <form method="post" action="declaration-answer" class="govuk-!-display-inline-block">
+      <input type="hidden" name="declaration-agree" value="no">
+      {{ govukButton({
+        text: "Change registration or packaging data",
+        preventDoubleClick: true,
+        classes: 'govuk-!-margin-top-4 govuk-button--secondary'
       }) }}
     </form>
 
