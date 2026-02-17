@@ -1464,6 +1464,29 @@ router.post('/pom/packaging-report-upload-answer', function(request, response) {
 })
 
 // =====================================================
+// Registration - Declaration answer (agree / change data)
+// =====================================================
+
+router.post('/registration/re-registration/declaration-answer', function (request, response) {
+    var agree = request.body['declaration-agree']
+    if (agree === 'yes') {
+        request.session.data['registration-submitted'] = true
+        var now = new Date()
+        var day = now.getDate()
+        var month = now.toLocaleString('en-GB', { month: 'long' })
+        var year = now.getFullYear()
+        request.session.data['registration-submitted-date'] = day + ' ' + month + ' ' + year
+        return response.redirect(`/${version}/registration/re-registration/application-confirmation`)
+    }
+    // No – set task list statuses: in progress, in progress, completed, cannot start yet
+    request.session.data['re-registration-section-1-status'] = 'in-progress'
+    request.session.data['re-registration-section-2-status'] = 'in-progress'
+    request.session.data['re-registration-section-3-status'] = 'completed'
+    request.session.data['re-registration-section-4-status'] = 'cannot-start-yet'
+    return response.redirect(`/${version}/registration/re-registration/task-list-1`)
+})
+
+// =====================================================
 // Registration - Submit Application
 // =====================================================
 

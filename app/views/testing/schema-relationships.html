@@ -402,6 +402,8 @@
         /* Table View */
         .table-container {
             overflow-x: auto;
+            max-height: calc(100vh - 220px);
+            overflow-y: auto;
         }
 
         .schema-table {
@@ -417,11 +419,13 @@
             border-bottom: 1px solid var(--govuk-light-grey);
         }
 
-        .schema-table th {
+        .schema-table thead th {
             background: var(--govuk-light-grey);
             font-weight: 700;
             position: sticky;
             top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.08);
         }
 
         .schema-table tr:hover {
@@ -451,6 +455,8 @@
         /* Comparison Matrix */
         .matrix-container {
             overflow-x: auto;
+            max-height: calc(100vh - 220px);
+            overflow-y: auto;
         }
 
         .matrix-table {
@@ -466,13 +472,17 @@
             border: 1px solid var(--govuk-border);
         }
 
-        .matrix-table th {
+        .matrix-table thead th {
             background: var(--govuk-dark-blue);
             color: white;
             font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.15);
         }
 
-        .matrix-table th.row-header {
+        .matrix-table thead th.row-header {
             background: var(--govuk-light-grey);
             color: var(--govuk-dark-blue);
             text-align: left;

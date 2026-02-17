@@ -25,6 +25,16 @@
 
 {% block content %}
 
+{% set s1 = data['re-registration-section-1-status'] or 'not-started' %}
+{% set s2 = data['re-registration-section-2-status'] or 'cannot-start-yet' %}
+{% set s3 = data['re-registration-section-3-status'] or 'cannot-start-yet' %}
+{% set s4 = data['re-registration-section-4-status'] or 'cannot-start-yet' %}
+{% set c1 = 1 if s1 == 'completed' else 0 %}
+{% set c2 = 1 if s2 == 'completed' else 0 %}
+{% set c3 = 1 if s3 == 'completed' else 0 %}
+{% set c4 = 1 if s4 == 'completed' else 0 %}
+{% set completedCount = c1 + c2 + c3 + c4 %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <span class="govuk-caption-l">2026 EPR compliance</span>
@@ -33,49 +43,87 @@
     </h1>
 
     <h2 class="govuk-heading-m govuk-!-margin-bottom-2">Application incomplete</h2>
-    <p class="govuk-body govuk-!-margin-bottom-7">You have completed 0 of 4 sections.</p>
+    <p class="govuk-body govuk-!-margin-bottom-7">You have completed {{ completedCount }} of 4 sections.</p>
 
     <ol class="govuk-task-list">
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+      <li class="govuk-task-list__item {{ 'govuk-task-list__item--with-link' if s1 !== 'completed' else '' }}">
         <div class="govuk-task-list__name-and-hint">
+          {% if s1 !== 'completed' %}
           <a class="govuk-link govuk-task-list__link" href="check-confirm" aria-describedby="section-1-status">
             Check your registration details
           </a>
+          {% else %}
+          Check your registration details
+          {% endif %}
         </div>
         <div class="govuk-task-list__status" id="section-1-status">
-          <strong class="govuk-tag govuk-tag--grey">
-            Not started
-          </strong>
+          {% if s1 == 'completed' %}
+          <strong class="govuk-tag">Completed</strong>
+          {% elif s1 == 'in-progress' %}
+          <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+          {% elif s1 == 'cannot-start-yet' %}
+          <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+          {% endif %}
         </div>
       </li>
-      <li class="govuk-task-list__item">
+      <li class="govuk-task-list__item {{ 'govuk-task-list__item--with-link' if s2 === 'in-progress' or s2 === 'not-started' else '' }}">
         <div class="govuk-task-list__name-and-hint">
+          {% if s2 === 'in-progress' or s2 === 'not-started' %}
+          <a class="govuk-link govuk-task-list__link" href="/3r/pom/packaging-report-method" aria-describedby="section-2-status">
+            Report your packaging data
+          </a>
+          {% else %}
           Report your packaging data
+          {% endif %}
         </div>
         <div class="govuk-task-list__status" id="section-2-status">
-          <strong class="govuk-tag govuk-tag--grey">
-            Cannot start yet
-          </strong>
+          {% if s2 == 'completed' %}
+          <strong class="govuk-tag govuk-tag--blue">Completed</strong>
+          {% elif s2 == 'in-progress' %}
+          <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+          {% elif s2 == 'cannot-start-yet' %}
+          <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+          {% endif %}
         </div>
       </li>
-      <li class="govuk-task-list__item">
+      <li class="govuk-task-list__item {{ 'govuk-task-list__item--with-link' if s3 !== 'completed' and s3 !== 'cannot-start-yet' else '' }}">
         <div class="govuk-task-list__name-and-hint">
+          {% if s3 === 'in-progress' or s3 === 'not-started' %}
+          <a class="govuk-link govuk-task-list__link" href="reg-fee-dp" aria-describedby="section-3-status">Pay your registration fee</a>
+          {% else %}
           Pay your registration fee
+          {% endif %}
         </div>
         <div class="govuk-task-list__status" id="section-3-status">
-          <strong class="govuk-tag govuk-tag--grey">
-            Cannot start yet
-          </strong>
+          {% if s3 == 'completed' %}
+          <strong class="govuk-tag">Completed</strong>
+          {% elif s3 == 'in-progress' %}
+          <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+          {% elif s3 == 'cannot-start-yet' %}
+          <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+          {% endif %}
         </div>
       </li>
       <li class="govuk-task-list__item">
-        <div class="govuk-task-list__name-and-hint" id="section-4-status">
+        <div class="govuk-task-list__name-and-hint" id="section-4-name">
           Submit your registration application
         </div>
-        <div class="govuk-task-list__status" id="section-3-status">
-          <strong class="govuk-tag govuk-tag--grey">
-            Cannot start yet
-          </strong>
+        <div class="govuk-task-list__status" id="section-4-status">
+          {% if s4 == 'completed' %}
+          <strong class="govuk-tag">Completed</strong>
+          {% elif s4 == 'in-progress' %}
+          <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+          {% elif s4 == 'cannot-start-yet' %}
+          <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+          {% endif %}
         </div>
       </li>
     </ol>
