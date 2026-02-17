@@ -72,6 +72,50 @@
     </dl>
     <button class="govuk-button govuk-button--secondary">Refresh details</button>
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+
+  <h2 class="govuk-heading-m govuk-!-margin-top-8">Your turnover and tonnage</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Annual turnover"
+          },
+          value: {
+            text: "£" + (data['turnover'] or "1.50")
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "annual turnover"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Total packaging tonnage"
+          },
+          value: {
+            text: (data['total-tonnage'] or "45.00") + " tonnes"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "total tonnage"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Your addresses</h2>
 
     {{ govukSummaryList({
@@ -129,47 +173,6 @@
         }
       ]
     }) }}
-  <h2 class="govuk-heading-m govuk-!-margin-top-8">Your turnover and tonnage</h2>
-
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: {
-            text: "Annual turnover"
-          },
-          value: {
-            text: "£" + (data['turnover'] or "1.50")
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "annual turnover"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Total packaging tonnage"
-          },
-          value: {
-            text: (data['total-tonnage'] or "45.00") + " tonnes"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "total tonnage"
-              }
-            ]
-          }
-        }
-      ]
-    }) }}
-
     <h2 class="govuk-heading-m govuk-!-margin-top-8">People in your organisation</h2>
 
     {{ govukSummaryList({
