@@ -244,6 +244,24 @@
             </div>
           </fieldset>
         </div>
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Chatbot
+            </legend>
+            <p class="govuk-body-s">When on, the help chatbot is visible on 3r pages. When off, it is hidden.</p>
+            <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hide-chatbot-on" name="hideChatbot" type="radio" value="on" checked>
+                <label class="govuk-label govuk-radios__label" for="hide-chatbot-on">On</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hide-chatbot-off" name="hideChatbot" type="radio" value="off">
+                <label class="govuk-label govuk-radios__label" for="hide-chatbot-off">Off</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
       </form>
       <script>
         (function() {
@@ -251,6 +269,13 @@
           if (savedSetting === 'on') {
             document.getElementById('validation-on').checked = true;
             document.getElementById('validation-off').checked = false;
+          }
+          var savedChatbot = localStorage.getItem('hideChatbot');
+          if (savedChatbot === 'off') {
+            var onEl = document.getElementById('hide-chatbot-on');
+            var offEl = document.getElementById('hide-chatbot-off');
+            if (onEl) onEl.checked = false;
+            if (offEl) offEl.checked = true;
           }
           
           // Sync localStorage setting to session on page load
@@ -297,6 +322,13 @@
               }).catch(function() {
                 window.location.reload();
               });
+            });
+          });
+          document.querySelectorAll('input[name="hideChatbot"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+              var v = this.value;
+              localStorage.setItem('hideChatbot', v);
+              window.location.reload();
             });
           });
         })();

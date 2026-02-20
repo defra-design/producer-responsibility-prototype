@@ -1463,6 +1463,17 @@ router.post('/pom/packaging-report-upload-answer', function(request, response) {
     return response.redirect(`/${version}/pom/loading-pom`)
 })
 
+router.post('/pom/check-packaging-data-error-answer', function(request, response) {
+    var choice = request.body['check-packaging-data-error-choice']
+    if (choice === 'upload-again') {
+        return response.redirect(`/${version}/pom/packaging-report-upload?uploadAgain=1`)
+    }
+    if (choice === 'fix-one-by-one') {
+        return response.redirect(`/${version}/pom/fix-packaging-data/1`)
+    }
+    return response.redirect(`/${version}/pom/check-packaging-data-error`)
+})
+
 // =====================================================
 // Registration - Declaration answer (agree / change data)
 // =====================================================
