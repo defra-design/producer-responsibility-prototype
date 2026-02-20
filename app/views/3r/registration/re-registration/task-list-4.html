@@ -55,24 +55,45 @@
           </strong>
         </div>
       </li>
-      <li class="govuk-task-list__item">
+      <li class="govuk-task-list__item {% if data.howToPay == 'transfer' or data.howToPay == 'phone' %}govuk-task-list__item--with-link{% endif %}">
         <div class="govuk-task-list__name-and-hint">
-          Pay your registration fee
+          {% if data.howToPay == 'transfer' or data.howToPay == 'phone' %}
+            <a class="govuk-link govuk-task-list__link" href="how-to-pay" aria-describedby="section-3-status">Pay your registration fee</a><br>
+            <span class="govuk-task-list__hint">Online payments are confirmed immediately. Payments by phone or bank transfer may take up to 3 working days to complete.</span>
+          {% else %}
+            Pay your registration fee<br>
+          {% endif %}
         </div>
         <div class="govuk-task-list__status" id="section-3-status">
-          <strong class="govuk-tag govuk-tag--blue">
-            Completed
-          </strong>
+          {% if data.howToPay == 'transfer' or data.howToPay == 'phone' %}
+            <strong class="govuk-tag govuk-tag--yellow">
+              Pending
+            </strong>
+          {% else %}
+            <strong class="govuk-tag govuk-tag--blue">
+              Completed
+            </strong>
+          {% endif %}
         </div>
       </li>
       <li class="govuk-task-list__item">
         <div class="govuk-task-list__name-and-hint">
-          <a class="govuk-link govuk-task-list__link" href="declaration" aria-describedby="section-4-status">Submit your registration application</a>
+          {% if data.howToPay == 'transfer' or data.howToPay == 'phone' %}
+            Submit your registration application
+          {% else %}
+            <a class="govuk-link govuk-task-list__link" href="declaration" aria-describedby="section-4-status">Submit your registration application</a>
+          {% endif %}
         </div>
-        <div class="govuk-task-list__status" id="section-3-status">
-          <strong class="govuk-tag govuk-tag--grey">
-            Not started
-          </strong>
+        <div class="govuk-task-list__status" id="section-4-status">
+          {% if data.howToPay == 'transfer' or data.howToPay == 'phone' %}
+            <strong class="govuk-tag govuk-tag--grey">
+              Cannot start yet
+            </strong>
+          {% else %}
+            <strong class="govuk-tag govuk-tag--grey">
+              Not started
+            </strong>
+          {% endif %}
         </div>
       </li>
     </ol>
