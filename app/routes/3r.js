@@ -1,3 +1,4 @@
+const path = require('path')
 const version = '3r'
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
@@ -1456,6 +1457,13 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+// Serve default packaging data CSV when no file is selected on upload
+router.get('/pom/default-packaging-data.csv', function (request, response) {
+  var csvPath = path.join(__dirname, '..', 'data', '2025-packaging-data.csv')
+  response.type('text/csv')
+  response.sendFile(csvPath)
 })
 
 router.post('/pom/packaging-report-upload-answer', function(request, response) {
