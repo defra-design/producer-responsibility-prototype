@@ -1513,6 +1513,19 @@ router.post('/registration/re-registration/application-confirmation', function(r
     return response.redirect(`/${version}/registration/re-registration/application-confirmation`)
 })
 
+// How to pay – redirect to bank transfer, online or by phone
+router.post('/registration/re-registration/pay-online', function (request, response) {
+    var howToPay = request.session.data['howToPay']
+    if (howToPay === 'transfer') {
+        return response.redirect(`/${version}/registration/re-registration/pay-bank-transfer`)
+    }
+    if (howToPay === 'phone') {
+        return response.redirect(`/${version}/registration/re-registration/pay-by-phone`)
+    }
+    // online – stay on pay-online flow (card details)
+    return response.redirect(`/${version}/registration/re-registration/pay-online`)
+})
+
 // =====================================================
 // POM – Packaging data entry (CSV-style form)
 // =====================================================
