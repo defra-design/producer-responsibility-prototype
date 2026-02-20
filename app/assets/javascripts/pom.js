@@ -202,7 +202,7 @@
     if (transposedContainer && headers.length > 0) {
       var thFirst = '<th scope="col" class="govuk-table__header">Field</th>'
       var thRest = rows.map(function (_, idx) {
-        return '<th scope="col" class="govuk-table__header">Type ' + (idx + 1) + '</th>'
+        return '<th scope="col" class="govuk-table__header">Group ' + (idx + 1) + '</th>'
       }).join('')
       var transposedThead = '<thead class="govuk-table__head"><tr class="govuk-table__row">' + thFirst + thRest + '</tr></thead>'
       var transposedBodyRows = headers.map(function (h, i) {
@@ -289,13 +289,13 @@
           var link = document.querySelector('a[href="#' + errorIds[p] + '"]')
           if (link) {
             link.id = 'error-link-' + (p + 1)
-            link.textContent = '' + fieldName + ' in type ' + typeNum + ' has an error '
+            link.textContent = '' + fieldName + ' in group ' + typeNum + ' has an error '
           }
           pomFixErrors.push({
             headerKey: headerKey,
             headerLabel: headerLabel(headerKey),
             rowIndex: item.rowIndex,
-            typeLabel: 'Type ' + (item.rowIndex + 1),
+            typeLabel: 'Group ' + (item.rowIndex + 1),
             currentValue: corruptedValue,
             headerIndex: item.headerIndex
           })
