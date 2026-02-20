@@ -84,39 +84,51 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault()
       var file = fileInput.files && fileInput.files[0]
-      if (!file) {
-        var errorEl = document.getElementById('packaging-report-upload-error')
-        var formGroup = fileInput.closest('.govuk-form-group')
-        if (formGroup) formGroup.classList.add('govuk-form-group--error')
-        if (errorEl) {
-          errorEl.textContent = 'Select a CSV file to upload'
-          errorEl.style.display = 'block'
-        } else if (formGroup) {
-          var p = document.createElement('p')
-          p.id = 'packaging-report-upload-error'
-          p.className = 'govuk-error-message'
-          p.setAttribute('role', 'alert')
-          p.textContent = 'Select a CSV file to upload'
-          fileInput.parentNode.insertBefore(p, fileInput)
+      var formGroup = fileInput.closest('.govuk-form-group')
+      var err = document.getElementById('packaging-report-upload-error')
+
+      function useCsvText (text, filename) {
+        var parsed = parseCsv(text)
+        parsed.filename = filename || ''
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(parsed))
+        } catch (e) {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '' }))
         }
+        window.location.href = '/3r/pom/loading-pom'
+      }
+
+      if (!file) {
+        formGroup && formGroup.classList.remove('govuk-form-group--error')
+        if (err) err.style.display = 'none'
+        fetch('/3r/pom/default-packaging-data.csv')
+          .then(function (res) { return res.text() })
+          .then(function (text) {
+            useCsvText(text, '2025-packaging-data.csv')
+          })
+          .catch(function () {
+            if (formGroup) formGroup.classList.add('govuk-form-group--error')
+            if (err) {
+              err.textContent = 'Select a CSV file to upload'
+              err.style.display = 'block'
+            } else if (formGroup) {
+              var p = document.createElement('p')
+              p.id = 'packaging-report-upload-error'
+              p.className = 'govuk-error-message'
+              p.setAttribute('role', 'alert')
+              p.textContent = 'Select a CSV file to upload'
+              fileInput.parentNode.insertBefore(p, fileInput)
+            }
+          })
         return
       }
-      var formGroup = fileInput.closest('.govuk-form-group')
-      if (formGroup) formGroup.classList.remove('govuk-form-group--error')
-      var err = document.getElementById('packaging-report-upload-error')
+      formGroup && formGroup.classList.remove('govuk-form-group--error')
       if (err) err.style.display = 'none'
 
       var reader = new FileReader()
       reader.onload = function (ev) {
         var text = ev.target && ev.target.result
-        var parsed = parseCsv(text)
-        parsed.filename = file.name || ''
-        try {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(parsed))
-        } catch (err) {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '' }))
-        }
-        window.location.href = '/3r/pom/loading-pom'
+        useCsvText(text, file.name || '')
       }
       reader.onerror = function () {
         window.location.href = '/3r/pom/loading-pom'
@@ -277,7 +289,7 @@
           var link = document.querySelector('a[href="#' + errorIds[p] + '"]')
           if (link) {
             link.id = 'error-link-' + (p + 1)
-            link.textContent = 'Wrong value for ' + fieldName + ' in Type ' + typeNum + ' packaging '
+            link.textContent = '' + fieldName + ' in type ' + typeNum + ' packaging has an error '
           }
           pomFixErrors.push({
             headerKey: headerKey,
