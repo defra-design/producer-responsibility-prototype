@@ -289,7 +289,7 @@
           var link = document.querySelector('a[href="#' + errorIds[p] + '"]')
           if (link) {
             link.id = 'error-link-' + (p + 1)
-            link.textContent = '' + fieldName + ' in type ' + typeNum + ' packaging has an error '
+            link.textContent = '' + fieldName + ' in type ' + typeNum + ' has an error '
           }
           pomFixErrors.push({
             headerKey: headerKey,
