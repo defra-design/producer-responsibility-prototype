@@ -38,78 +38,146 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-l">Your 2026 compliance tasks</h2>
+    <h2 class="govuk-heading-l">Your compliance tasks</h2>
+    <p class="govuk-body">Complete these activities to comply with your EPR for packaging requirements.</p>
     {% if data['registration-submitted'] %}
-    <p class="govuk-body">Complete these activities to comply with your EPR for packaging requirements this year.</p>
+    {% set timeline2026Html %}
+    <ol class="hmrc-timeline">
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta dynamic-date" datetime="{{ data['registration-submitted-date'] or '' }}">Submitted on {{ data['registration-submitted-date'] or '' }}</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--blue">Processing</strong>
+          </p>
+          <p class="govuk-body-s">The regulator has 12 weeks to respond</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Received on </time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+          <p class="govuk-body-s">The regulator has received payment</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--blue">Processing</strong>
+          </p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s">The regulator has 12 weeks to respond</li>
+            <li class="govuk-body-s"><a href="#">Resubmit packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--blue">Processing</strong>
+          </p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s">The regulator has 12 weeks to respond</li>
+            <li class="govuk-body-s"><a href="#">Resubmit organisation data</a></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    {% endset %}
     {% else %}
-    <p class="govuk-body">Complete these activities to comply with your EPR for packaging requirements this year.</p>
+    {% set timeline2026Html %}
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        {{ govukButton({
+          text: "Start registration",
+          classes: "govuk-button govuk-!-margin-bottom-4",
+          href: "/3r/registration/re-registration/task-list-1"
+        }) }}
+        <p class="govuk-body-s">You must register by 1 April 2026</p>
+    {% endset %}
     {% endif %}
 
-{% if data['registration-submitted'] %}
-{# Show timeline content after registration application has been submitted #}
-<ol class="hmrc-timeline">
-  <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
-    <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
-    <div class="hmrc-timeline__event-content">
-      <time class="hmrc-timeline__event-meta dynamic-date" datetime="{{ data['registration-submitted-date'] or '' }}">Submitted on {{ data['registration-submitted-date'] or '' }}</time>
-      <p class="govuk-body">
-        <strong class="govuk-tag govuk-tag--blue">Processing</strong>
-      </p>
-      <p class="govuk-body-s">The regulator has 12 weeks to respond</p>
-    </div>
-  </li>
+    {% set timeline2025Html %}
+    <ol class="hmrc-timeline">
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta">Received on 15 February 2025</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a href="#">Resubmit packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a href="#">Resubmit organisation data</a></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    {% endset %}
 
-  <li class="hmrc-timeline__event hmrc-timeline__event--completed">
-    <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration fee</h3>
-    <div class="hmrc-timeline__event-content">
-      <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Paid on </time>
-      <p class="govuk-body">
-        <strong class="govuk-tag govuk-tag--green">Completed</strong>
-      </p>
-      <p class="govuk-body-s">The regulator has received payment</p>
-    </div>
-  </li>
-
-  <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
-    <h3 class="hmrc-timeline__event-title govuk-heading-s">2025 packaging data</h3>
-    <div class="hmrc-timeline__event-content">
-      <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
-      <p class="govuk-body">
-        <strong class="govuk-tag govuk-tag--blue">Processing</strong>
-      </p>
-      <ul class="govuk-list govuk-!-margin-bottom-0">
-        <li class="govuk-body-s">The regulator has 28 days to respond</li>
-        <li class="govuk-body-s"><a href="#">Resubmit packaging data</a></li>
-      </ul>
-    </div>
-  </li>
-
-  <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
-    <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration details updated</h3>
-    <div class="hmrc-timeline__event-content">
-      <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on </time>
-      <p class="govuk-body">
-        <strong class="govuk-tag govuk-tag--blue">Processing</strong>
-      </p>
-      <ul class="govuk-list govuk-!-margin-bottom-0">
-        <li class="govuk-body-s">The regulator has 28 days to respond</li>
-        <li class="govuk-body-s"><a href="#">Resubmit registration details</a></li>
-      </ul>
-    </div>
-  </li>
-</ol>
-{% else %}
-{# Show apply to register button before submission #}
-    <h3 class="govuk-heading-m">Apply to register for EPR</h3>
-
-      {{ govukButton({
-        text: "Start registration",
-        classes: "govuk-button govuk-!-margin-bottom-4",
-        href: "/3r/registration/re-registration/task-list-1"
-      }) }}
-
-    <p>You must register by 1 April 2026</p>
-{% endif %}
+    {{ govukAccordion({
+      id: "accordion-compliance",
+      items: [
+        {
+          heading: {
+            text: "2026 compliance incomplete"
+          },
+          summary: {
+            text: ""
+          },
+          content: {
+            html: timeline2026Html
+          },
+          expanded: true
+        },
+        {
+          heading: {
+            text: "2025 compliance completed"
+          },
+          summary: {
+            text: ""
+          },
+          content: {
+            html: timeline2025Html
+          }
+        }
+      ]
+    }) }}
   </div>
 
   <div class="govuk-grid-column-one-third">
@@ -362,7 +430,7 @@
     
     // Update "Paid on" date
     document.querySelectorAll('.dynamic-date-paid').forEach(function(el) {
-      el.textContent = 'Paid on ' + formattedDate;
+      el.textContent = 'Payment received on ' + formattedDate;
       el.setAttribute('datetime', isoDate);
     });
     
