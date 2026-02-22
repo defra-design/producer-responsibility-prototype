@@ -176,8 +176,9 @@
 
     var captionText = filename.replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-    // First table (only if container exists)
-    if (container) {
+    var isErrorPage = !!document.getElementById('pom-error-version')
+    // First table (only if container exists and not error page - error page builds it after corruption)
+    if (container && !isErrorPage) {
       var theadCells = headers.map(function (h) {
         return '<th scope="col" class="govuk-table__header">' + headerLabel(h) + '</th>'
       }).join('')
@@ -202,7 +203,7 @@
     if (transposedContainer && headers.length > 0) {
       var thFirst = '<th scope="col" class="govuk-table__header">Field</th>'
       var thRest = rows.map(function (_, idx) {
-        return '<th scope="col" class="govuk-table__header">Group ' + (idx + 1) + '</th>'
+        return '<th scope="col" class="govuk-table__header">Item ' + (idx + 1) + '</th>'
       }).join('')
       var transposedThead = '<thead class="govuk-table__head"><tr class="govuk-table__row">' + thFirst + thRest + '</tr></thead>'
       var transposedBodyRows = headers.map(function (h, i) {
@@ -214,12 +215,16 @@
         return '<tr class="govuk-table__row">' + labelCell + valueCells + '</tr>'
       }).join('')
       var transposedTbody = '<tbody class="govuk-table__body">' + transposedBodyRows + '</tbody>'
+      var transposedCaptionBar = isErrorPage
+        ? '<div class="govuk-table__caption-bar" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;"><span class="govuk-table__caption govuk-heading-m" style="margin: 0;">' + captionText + '</span><a href="#" class="govuk-link govuk-body pom-flip-table" data-view="rows">Show columns as rows</a></div>'
+        : '<caption class="govuk-table__caption govuk-heading-m">' + captionText + '</caption>'
+      var transposedTableContent = isErrorPage
+        ? transposedCaptionBar + '<table class="govuk-table"><caption class="govuk-visually-hidden">' + captionText + '</caption>' + transposedThead + transposedTbody + '</table>'
+        : '<table class="govuk-table">' + transposedCaptionBar + transposedThead + transposedTbody + '</table>'
       transposedContainer.innerHTML =
         '<div class="govuk-body" style="overflow-x: auto;">' +
-        '<table class="govuk-table">' +
-        '<caption class="govuk-table__caption govuk-heading-m">' + captionText + '</caption>' +
-        transposedThead + transposedTbody +
-        '</table></div>'
+        transposedTableContent +
+        '</div>'
     } else if (transposedContainer && (headers.length === 0 || rows.length === 0)) {
       transposedContainer.innerHTML = '<p class="govuk-body">No data to display.</p>'
     }
@@ -257,17 +262,18 @@
           var txt = (td.textContent || '').trim()
           if (txt && txt !== 'No data') valueCells.push({ cell: td, headerIndex: headerIndex, rowIndex: rowIndex })
         }
-        function shuffle (arr) {
-          for (var i = arr.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1))
-            var t = arr[i]
-            arr[i] = arr[j]
-            arr[j] = t
-          }
-          return arr
-        }
+        // One error per item (row), in item order
+        var byItem = {}
+        valueCells.forEach(function (c) {
+          if (!byItem[c.rowIndex]) byItem[c.rowIndex] = []
+          byItem[c.rowIndex].push(c)
+        })
+        var itemIndices = Object.keys(byItem).map(Number).sort(function (a, b) { return a - b }).slice(0, 3)
+        var picked = itemIndices.map(function (rowIdx) {
+          var cells = byItem[rowIdx]
+          return cells[Math.floor(Math.random() * cells.length)]
+        })
         var maxErrors = 3
-        var picked = shuffle(valueCells.slice()).slice(0, maxErrors)
         var errorIds = ['error-cell-1', 'error-cell-2', 'error-cell-3']
         var pomFixErrors = []
         for (var p = 0; p < picked.length; p++) {
@@ -285,17 +291,17 @@
           var tr = cell.closest('tr')
           var fieldTh = tr ? tr.querySelector('th') : null
           var fieldName = fieldTh ? (fieldTh.textContent || '').trim() : 'Field'
-          var typeNum = cell.cellIndex
+          var itemNum = item.rowIndex + 1
           var link = document.querySelector('a[href="#' + errorIds[p] + '"]')
           if (link) {
             link.id = 'error-link-' + (p + 1)
-            link.textContent = '' + fieldName + ' in group ' + typeNum + ' has an error '
+            link.textContent = 'Item ' + itemNum + ': ' + fieldName + ' has an error '
           }
           pomFixErrors.push({
             headerKey: headerKey,
             headerLabel: headerLabel(headerKey),
             rowIndex: item.rowIndex,
-            typeLabel: 'Group ' + (item.rowIndex + 1),
+            typeLabel: 'Item ' + (item.rowIndex + 1),
             currentValue: corruptedValue,
             headerIndex: item.headerIndex
           })
@@ -316,13 +322,104 @@
           alertDiv.setAttribute('aria-labelledby', 'pom-error-summary-title')
           alertDiv.setAttribute('aria-atomic', 'true')
         }
+        // Build normal (fields as columns) table for flip view, with corrupted data and error highlighting
+        if (container) {
+          var theadCellsErr = headers.map(function (h) {
+            return '<th scope="col" class="govuk-table__header">' + headerLabel(h) + '</th>'
+          }).join('')
+          var theadErr = '<thead class="govuk-table__head"><tr class="govuk-table__row">' + theadCellsErr + '</tr></thead>'
+          var tbodyRowsErr = rows.map(function (row, rowIdx) {
+            var cells = headers.map(function (h, headerIdx) {
+              var val = row[headerIdx] !== undefined ? row[headerIdx] : ''
+              var cellContent = formatCell(val, h, row, headers)
+              var isErrorCell = false
+              var errorCellId = ''
+              var errorLinkId = ''
+              for (var errIdx = 0; errIdx < pomFixErrors.length; errIdx++) {
+                var err = pomFixErrors[errIdx]
+                if (err.rowIndex === rowIdx && err.headerIndex === headerIdx) {
+                  isErrorCell = true
+                  errorCellId = 'error-cell-' + (errIdx + 1)
+                  errorLinkId = 'error-link-' + (errIdx + 1)
+                  break
+                }
+              }
+              var tdClass = 'govuk-table__cell' + (isErrorCell ? ' pom-cell--error' : '')
+              var tdAttrs = isErrorCell ? ' id="' + errorCellId + '" tabindex="-1" aria-describedby="' + errorLinkId + '"' : ''
+              return '<td class="' + tdClass + '"' + tdAttrs + '>' + cellContent + '</td>'
+            }).join('')
+            return '<tr class="govuk-table__row">' + cells + '</tr>'
+          }).join('')
+          var tbodyErr = '<tbody class="govuk-table__body">' + tbodyRowsErr + '</tbody>'
+          var flippedCaptionBar = '<div class="govuk-table__caption-bar" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;"><span class="govuk-table__caption govuk-heading-m" style="margin: 0;">' + captionText + '</span><a href="#" class="govuk-link govuk-body pom-flip-table" data-view="columns">Show rows as columns</a></div>'
+          container.innerHTML =
+            flippedCaptionBar +
+            '<div class="govuk-body" style="overflow-x: auto;">' +
+            '<table class="govuk-table">' +
+            '<caption class="govuk-table__caption govuk-visually-hidden">' + captionText + '</caption>' +
+            theadErr + tbodyErr +
+            '</table></div>'
+          // Show items as rows (normal table) on load; hide transposed so error anchors target visible table
+          stripErrorCellIds(transposedContainer)
+          transposedContainer.style.display = 'none'
+          transposedContainer.setAttribute('aria-hidden', 'true')
+          container.style.display = 'block'
+          container.removeAttribute('aria-hidden')
+        }
       }
     }
+  }
+
+  function stripErrorCellIds (parentEl) {
+    if (!parentEl) return
+    var cells = parentEl.querySelectorAll('.pom-cell--error[id^="error-cell-"]')
+    cells.forEach(function (cell) {
+      cell.removeAttribute('id')
+      cell.removeAttribute('tabindex')
+      cell.removeAttribute('aria-describedby')
+    })
+  }
+
+  function restoreTransposedErrorCellIds (transposedContainer) {
+    if (!transposedContainer) return
+    var cells = transposedContainer.querySelectorAll('.pom-cell--error')
+    cells.forEach(function (cell, idx) {
+      cell.id = 'error-cell-' + (idx + 1)
+      cell.setAttribute('tabindex', '-1')
+      cell.setAttribute('aria-describedby', 'error-link-' + (idx + 1))
+    })
+  }
+
+  function initFlipTable () {
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest && e.target.closest('.pom-flip-table')
+      if (!link) return
+      e.preventDefault()
+      var transposedContainer = document.getElementById('pom-uploaded-data-transposed-container')
+      var container = document.getElementById('pom-uploaded-data-container')
+      if (!transposedContainer || !container) return
+      var view = link.getAttribute('data-view')
+      if (view === 'rows') {
+        stripErrorCellIds(transposedContainer)
+        transposedContainer.style.display = 'none'
+        transposedContainer.setAttribute('aria-hidden', 'true')
+        container.style.display = 'block'
+        container.removeAttribute('aria-hidden')
+      } else {
+        stripErrorCellIds(container)
+        container.style.display = 'none'
+        container.setAttribute('aria-hidden', 'true')
+        transposedContainer.style.display = 'block'
+        transposedContainer.removeAttribute('aria-hidden')
+        restoreTransposedErrorCellIds(transposedContainer)
+      }
+    })
   }
 
   function init () {
     initUploadForm()
     renderCheckPageTable()
+    initFlipTable()
   }
 
   if (document.readyState === 'loading') {
