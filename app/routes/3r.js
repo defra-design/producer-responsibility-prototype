@@ -1245,7 +1245,7 @@ var reportCreatorDataKeys = [
 router.post('/pom/report-creator/result-summary-answer', function(request, response) {
     var next = request.session.data['result-summary-next']
     if (next === 'finish-submit') {
-        return response.redirect(`/${version}/pom/confirmation`)
+        return response.redirect(`/${version}/pom/loading-confirmation`)
     }
     if (next === 'clear-data') {
         return response.redirect(`/${reportCreatorBase}/clear-data-confirm`)
