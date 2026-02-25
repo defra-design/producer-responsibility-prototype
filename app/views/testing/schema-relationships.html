@@ -204,6 +204,36 @@
             margin-bottom: 10px;
         }
 
+        .schema-list-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .schema-list-item .schema-visibility-cb {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--govuk-blue);
+        }
+
+        .schema-list-item .schema-btn {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .schema-list-item .schema-btn.hidden-in-analysis {
+            opacity: 0.6;
+        }
+
+        .schema-list-label {
+            font-size: 11px;
+            color: var(--govuk-grey);
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
         .schema-btn {
             width: 100%;
             padding: 12px 15px;
@@ -1081,7 +1111,9 @@
             { file: 'epr_brand_details_template (3).csv', name: 'Brand details' },
             { file: 'epr_partner_details_template (4).csv', name: 'Partner details' },
             { file: 'epr_subsidiary_details_template_v0.8.csv', name: 'Subsidiary details' },
-            { file: 'packaging_data_example_file_2025_LP_submission_v4.csv', name: 'Packaging data' }
+            { file: 'packaging_data_example_file_2025_LP_submission_v4.csv', name: 'Packaging data' },
+            { file: 'packaging-waste-exporter-schema.csv', name: 'Packaging waste exporter' },
+            { file: 'packaging-waste-reprocessor-schema.csv', name: 'Packaging waste reprocessor' }
         ];
 
         // Field descriptions (based on GOV.UK EPR guidance)
@@ -1736,6 +1768,7 @@
         let partialCommonFields = [];
         let currentView = 'diagram';
         let currentSchema = 'all';
+        let visibleSchemaKeys = new Set();
 
         // Parse CSV header to get field names
         function parseCSVHeader(csvText) {
@@ -1807,33 +1840,38 @@
                     schemas[schema.key] = schema;
                 }
             });
-            
-            // Calculate field statistics
+
+            visibleSchemaKeys = new Set(Object.keys(schemas));
+            computeFieldStats();
+        }
+
+        // Calculate field statistics from visible schemas only
+        function computeFieldStats() {
+            const visibleKeys = Array.from(visibleSchemaKeys);
             allFields = new Set();
             fieldOccurrences = {};
-        
-        Object.values(schemas).forEach(schema => {
-            schema.fields.forEach(field => {
-                allFields.add(field);
-                fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
+            visibleKeys.forEach(key => {
+                const schema = schemas[key];
+                if (!schema) return;
+                schema.fields.forEach(field => {
+                    allFields.add(field);
+                    fieldOccurrences[field] = (fieldOccurrences[field] || 0) + 1;
+                });
             });
-        });
-
-            const schemaCount = Object.keys(schemas).length;
-            
+            const schemaCount = visibleKeys.length;
             commonFields = Object.entries(fieldOccurrences)
                 .filter(([_, count]) => count === schemaCount)
-            .map(([field]) => field);
-
+                .map(([field]) => field);
             partialCommonFields = Object.entries(fieldOccurrences)
                 .filter(([_, count]) => count > 1 && count < schemaCount)
-            .map(([field]) => field);
+                .map(([field]) => field);
         }
 
         // Update statistics display
         function updateStats() {
-            const schemaCount = Object.keys(schemas).length;
-            const totalFields = Object.values(schemas).reduce((sum, s) => sum + s.fields.length, 0);
+            const visibleKeys = Array.from(visibleSchemaKeys);
+            const schemaCount = visibleKeys.length;
+            const totalFields = visibleKeys.reduce((sum, key) => sum + (schemas[key] ? schemas[key].fields.length : 0), 0);
             const universalFields = commonFields.length;
             
             // Count fields with API availability
@@ -1849,26 +1887,40 @@
             document.getElementById('stat-api').textContent = apiFieldCount;
         }
 
+        // Refresh analysis when visibility changes
+        function refreshAnalysisFromVisibility() {
+            computeFieldStats();
+            updateStats();
+            renderSchemaList();
+            renderDiagram();
+            updateView();
+        }
+
         // Render schema list in sidebar
         function renderSchemaList() {
             const list = document.getElementById('schema-list');
             const schemaKeys = Object.keys(schemas);
+            const visibleCount = visibleSchemaKeys.size;
             
             let html = `
                 <li>
-                    <button class="schema-btn active" data-schema="all">
+                    <button class="schema-btn ${currentSchema === 'all' ? 'active' : ''}" data-schema="all">
                         <span class="dot" style="background: linear-gradient(135deg, ${schemaColors[0]}, ${schemaColors[1]});"></span>
                         <span class="name">All schemas</span>
-                        <span class="count">${schemaKeys.length}</span>
+                        <span class="count">${visibleCount}</span>
                     </button>
                 </li>
+                <li class="schema-list-label">Show in analysis:</li>
             `;
             
             schemaKeys.forEach(key => {
                 const schema = schemas[key];
+                const isVisible = visibleSchemaKeys.has(key);
+                const isLastVisible = isVisible && visibleCount === 1;
                 html += `
-                    <li>
-                        <button class="schema-btn" data-schema="${key}">
+                    <li class="schema-list-item">
+                        <input type="checkbox" class="schema-visibility-cb" data-schema="${key}" ${isVisible ? 'checked' : ''} ${isLastVisible ? 'disabled title="Keep at least one schema visible"' : ''}>
+                        <button class="schema-btn ${currentSchema === key ? 'active' : ''} ${!isVisible ? 'hidden-in-analysis' : ''}" data-schema="${key}">
                             <span class="dot" style="background: ${schema.color};"></span>
                             <span class="name">${schema.name}</span>
                             <span class="count">${schema.fields.length}</span>
@@ -1879,15 +1931,30 @@
             
             list.innerHTML = html;
 
-            // Add event listeners
             document.querySelectorAll('.schema-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
+                btn.addEventListener('click', (e) => {
+                    if (e.target.closest('.schema-visibility-cb')) return;
                     document.querySelectorAll('.schema-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+                    btn.classList.add('active');
                     currentSchema = btn.dataset.schema;
-                updateView();
+                    updateView();
+                });
             });
-        });
+
+            document.querySelectorAll('.schema-visibility-cb').forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    e.stopPropagation();
+                    const key = cb.dataset.schema;
+                    if (cb.checked) {
+                        visibleSchemaKeys.add(key);
+                    } else {
+                        if (visibleSchemaKeys.size <= 1) return;
+                        visibleSchemaKeys.delete(key);
+                        if (currentSchema === key) currentSchema = 'all';
+                    }
+                    refreshAnalysisFromVisibility();
+                });
+            });
         }
 
         // Render file list
@@ -1911,7 +1978,7 @@
         // Render diagram
         function renderDiagram() {
             const wrapper = document.getElementById('diagram-wrapper');
-            const schemaKeys = Object.keys(schemas);
+            const schemaKeys = Array.from(visibleSchemaKeys).filter(k => schemas[k]);
             const schemaCount = schemaKeys.length;
             
             if (schemaCount === 0) {
@@ -2025,7 +2092,7 @@
             const hubX = hubRect.left - containerRect.left + hubRect.width / 2;
             const hubY = hubRect.top - containerRect.top + hubRect.height;
             
-            Object.keys(schemas).forEach(key => {
+            Array.from(visibleSchemaKeys).forEach(key => {
                 const node = document.getElementById(`node-${key}`);
                 if (!node) return;
 
@@ -2043,6 +2110,13 @@
         // Update diagram visibility based on selection
         function updateDiagram() {
             document.querySelectorAll('.schema-node[data-schema]').forEach(node => {
+                const inVisible = visibleSchemaKeys.has(node.dataset.schema);
+                if (!inVisible) {
+                    node.style.opacity = '0';
+                    node.style.pointerEvents = 'none';
+                    return;
+                }
+                node.style.pointerEvents = '';
                 if (currentSchema === 'all' || node.dataset.schema === currentSchema) {
                     node.style.opacity = '1';
                     node.style.transform = 'scale(1)';
@@ -2057,7 +2131,7 @@
         // Render matrix view
         function renderMatrix() {
             const table = document.getElementById('matrix-table');
-            const schemaKeys = Object.keys(schemas);
+            const schemaKeys = Array.from(visibleSchemaKeys).filter(k => schemas[k]);
             
             let fieldsToShow;
             if (currentSchema === 'all') {
@@ -2067,7 +2141,7 @@
                     return a.localeCompare(b);
                 });
             } else {
-                fieldsToShow = schemas[currentSchema].fields;
+                fieldsToShow = visibleSchemaKeys.has(currentSchema) ? schemas[currentSchema].fields : [];
             }
 
             let html = '<thead><tr><th class="row-header">Field name</th><th class="row-header">Description</th><th class="row-header" style="background: #e3f2fd;">Public API</th><th class="row-header" style="background: #f3e5f5;">Account data (assumed)</th>';
@@ -2103,14 +2177,14 @@
         // Render taxonomy view
         function renderTaxonomy() {
             const grid = document.getElementById('taxonomy-grid');
-            const schemaKeys = Object.keys(schemas);
+            const schemaKeys = Array.from(visibleSchemaKeys).filter(k => schemas[k]);
             
             // Get fields to show based on current selection
             let fieldsToShow;
             if (currentSchema === 'all') {
                 fieldsToShow = Array.from(allFields);
             } else {
-                fieldsToShow = schemas[currentSchema].fields;
+                fieldsToShow = visibleSchemaKeys.has(currentSchema) ? schemas[currentSchema].fields : [];
             }
             
             // Organize fields by taxonomy
@@ -2261,9 +2335,9 @@
             
             let schemasToShow;
             if (currentSchema === 'all') {
-                schemasToShow = Object.keys(schemas);
+                schemasToShow = Array.from(visibleSchemaKeys).filter(k => schemas[k]);
             } else {
-                schemasToShow = [currentSchema];
+                schemasToShow = visibleSchemaKeys.has(currentSchema) ? [currentSchema] : [];
             }
 
             let html = '<thead><tr><th>Schema</th><th>Field name</th><th>Description</th><th>Public API</th><th>Account data (assumed)</th><th>Type</th><th>Also in</th></tr></thead><tbody>';
