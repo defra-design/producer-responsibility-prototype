@@ -1,0 +1,96 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Developer hub – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Account management",
+        href: "/3r/account-management"
+      },
+      {
+        text: "Developer hub",
+        href: "/3r/developer-hub"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Developer hub</h1>
+    <p class="govuk-body-l">Use our APIs to integrate your systems with extended producer responsibility (EPR) for packaging. Submit packaging data, organisation details, and manage compliance programmatically.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Getting started</h2>
+    <p class="govuk-body">Before you integrate, you need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>an organisation account with this service</li>
+      <li>to be an approved person or have the right permissions for your organisation</li>
+      <li>to understand which data you need to submit (packaging data, organisation details, or both)</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Available APIs</h2>
+
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Packaging data API</h3>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link" href="#">Documentation<span class="govuk-visually-hidden"> for Packaging data API</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">Submit and manage packaging data for EPR compliance. Report materials, weights, activity codes, and recyclability. Supports validation and bulk submission.</p>
+      </div>
+    </div>
+
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Organisation details API</h3>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link" href="#">Documentation<span class="govuk-visually-hidden"> for Organisation details API</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">Submit and update organisation details, contacts, and addresses. Use this to keep your registration and contact information in sync with your own systems.</p>
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">API keys and access</h2>
+    <p class="govuk-body">To use the APIs you need an API key linked to your organisation. Keys are managed from your account and can be scoped to specific APIs or roles.</p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="#">Manage API keys<span class="govuk-visually-hidden"> in account settings</span></a>
+    </p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Support</h2>
+    <p class="govuk-body">For technical questions, sandbox access, or to report an issue with the API:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>read the <a class="govuk-link" href="#">API documentation</a> and terms of use</li>
+      <li>contact the <a class="govuk-link" href="#">developer support team</a></li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}
