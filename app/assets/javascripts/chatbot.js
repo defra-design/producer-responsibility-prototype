@@ -7,7 +7,7 @@
   function run () {
     var widget = document.getElementById('chatbot-widget')
     if (!widget) return
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('hideChatbot') === 'off') {
+    if (typeof localStorage !== 'undefined' && (localStorage.getItem('hideChatbot') === 'off' || localStorage.getItem('hideChatbot') === null)) {
       widget.style.display = 'none'
       return
     }
