@@ -274,15 +274,11 @@
             document.getElementById('validation-off').checked = false;
           }
           var savedChatbot = localStorage.getItem('hideChatbot');
-          if (savedChatbot === undefined || savedChatbot === null) {
-            localStorage.setItem('hideChatbot', 'off');
-            savedChatbot = 'off';
-          }
-          if (savedChatbot === 'off') {
+          if (savedChatbot === 'on') {
             var onEl = document.getElementById('hide-chatbot-on');
             var offEl = document.getElementById('hide-chatbot-off');
-            if (onEl) onEl.checked = false;
-            if (offEl) offEl.checked = true;
+            if (onEl) onEl.checked = true;
+            if (offEl) offEl.checked = false;
           }
           
           // Sync localStorage setting to session on page load

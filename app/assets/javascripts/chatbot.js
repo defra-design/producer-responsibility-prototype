@@ -1,13 +1,13 @@
 /**
  * Simple help chatbot for the 3r prototype.
  * Shows predefined answers for common EPR/packaging questions.
- * Chatbot toggle (on main index): 'on' = visible, 'off' = hidden. We run after DOM ready so the widget exists.
+ * Chatbot toggle (main index): 'on' = visible, 'off' or unset = hidden. We run after DOM ready so the widget exists.
  */
 (function () {
   function run () {
     var widget = document.getElementById('chatbot-widget')
     if (!widget) return
-    if (typeof localStorage !== 'undefined' && (localStorage.getItem('hideChatbot') === 'off' || localStorage.getItem('hideChatbot') === null)) {
+    if (typeof localStorage === 'undefined' || localStorage.getItem('hideChatbot') !== 'on') {
       widget.style.display = 'none'
       return
     }
