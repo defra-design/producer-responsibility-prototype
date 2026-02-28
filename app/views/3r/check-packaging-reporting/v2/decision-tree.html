@@ -299,6 +299,7 @@ flowchart TD
     <h3 class="govuk-heading-m">Part 3: Packaging class</h3>
     <p class="govuk-body">Classifies packaging as primary, secondary, shipment, or tertiary.</p>
 
+    {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 4: Packaging type (Large producers only)</h3>
     <p class="govuk-body">Determines if packaging is household, non-household, or commonly ends up in public bins. Secondary and tertiary packaging is automatically non-household.</p>
 
@@ -320,10 +321,12 @@ flowchart TD
         [{ text: "On public bins list (overrides above)" }, { text: "Public bins" }]
       ]
     }) }}
+    {% endif %}
 
     <h3 class="govuk-heading-m">Part 5: Special categories</h3>
     <p class="govuk-body">Captures drinks container status, reusability, material type, and weight.</p>
 
+    {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 6: Recyclability assessment (Large producers only)</h3>
     <p class="govuk-body">Determines the recyclability rating (green, amber, or red) using the Recyclability Assessment Methodology (RAM).</p>
 
@@ -340,6 +343,7 @@ flowchart TD
         [{ html: "<strong class='govuk-tag govuk-tag--red'>Red</strong>" }, { text: "Contains automatic red items, not widely collected with no take-back, or significant contaminants" }]
       ]
     }) }}
+    {% endif %}
 
     <div class="govuk-button-group govuk-!-margin-top-6">
       {{ govukButton({
