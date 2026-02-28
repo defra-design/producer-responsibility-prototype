@@ -819,6 +819,16 @@ router.post('/check-packaging-reporting/v1/self-managed-answer', function(reques
 // Check Packaging Reporting Flow Routes (v2)
 // ========================================
 
+// Decision tree page: reload with ?tab= so only one Mermaid diagram is rendered (avoids syntax error when switching tabs)
+router.get('/check-packaging-reporting/v2/decision-tree', function(request, response) {
+    var tab = request.query.tab
+    if (tab !== 'small' && tab !== 'large') {
+        tab = 'full'
+    }
+    response.locals.tab = tab
+    response.render('3r/check-packaging-reporting/v2/decision-tree')
+})
+
 // Part 1: Producer Status
 router.post('/check-packaging-reporting/v2/producer-status-answer', function(request, response) {
     // Always continue to packaging activity
