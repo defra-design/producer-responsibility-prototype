@@ -31,10 +31,27 @@
   <div class="govuk-grid-column-full">
 
     <h1 class="govuk-heading-xl">Check packaging reporting decision tree</h1>
-    
-    <p class="govuk-body-l">This diagram shows the flow of questions in the check packaging reporting tool.</p>
 
-    <details class="govuk-details">
+    <p class="govuk-body-l">This diagram shows the flow of questions in the check packaging reporting tool. Choose a view for the full flow, small producer path only, or large producer path only. Changing the view reloads the page so the diagram renders correctly.</p>
+
+    {% set currentTab = tab or 'full' %}
+
+    <div class="govuk-tabs">
+      <ul class="govuk-tabs__list" role="navigation" aria-label="Decision tree views">
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'full' }}" href="/3r/check-packaging-reporting/v2/decision-tree">Full view</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'small' }}" href="/3r/check-packaging-reporting/v2/decision-tree?tab=small">Small producer</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'large' }}" href="/3r/check-packaging-reporting/v2/decision-tree?tab=large">Large producer</a>
+        </li>
+      </ul>
+      <div class="govuk-tabs__panel" id="tab-content">
+    {% if currentTab == 'full' %}
+    <p class="govuk-body">Combined flow for both small and large producers. The path branches after producer status and again for packaging class.</p>
+    <details class="govuk-details govuk-!-margin-bottom-4">
       <summary class="govuk-details__summary">
         <span class="govuk-details__summary-text">About this diagram</span>
       </summary>
@@ -46,111 +63,232 @@
           <li>The flow branches based on producer status (large or small)</li>
           <li>Large producers answer additional questions about packaging type and recyclability</li>
         </ul>
-        <p class="govuk-body govuk-!-margin-top-4">A text summary of the flow is provided below the diagram.</p>
       </div>
     </details>
-
-    <p class="govuk-body"><a class="govuk-link" href="#flow-summary">Skip to text summary of the flow</a></p>
-
-    <div class="decision-tree-container" role="img" aria-label="Decision tree flowchart showing the check packaging reporting process. A text summary is provided below.">
-      <pre class="mermaid" aria-hidden="true">
+    <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Full decision tree flowchart. A text summary is provided below.">
+      <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
 flowchart TD
-    subgraph Part1["Part 1: Producer status"]
-        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    subgraph F_Part1["Part 1 - Producer status"]
+        F_START([Start]) --> F_Q1{"Are you a large or small producer?"}
     end
 
-    subgraph Part2["Part 2: Packaging activity"]
-        Q1 -->|Large| Q2{Which activity describes<br/>your supply of packaging?}
-        Q1 -->|Small| Q2
+    subgraph F_Part2["Part 2 - Packaging activity"]
+        F_Q1 -->|Large| F_Q2{"Which activity describes your supply of packaging?"}
+        F_Q1 -->|Small| F_Q2
     end
 
-    subgraph Part3["Part 3: Packaging class"]
-        Q2 --> Q3{What is the function<br/>of the packaging?}
+    subgraph F_Part3["Part 3 - Packaging class"]
+        F_Q2 --> F_Q3{"What is the function of the packaging?"}
     end
 
-    Q3 -->|Primary/Shipment<br/>+ Large| Part4
-    Q3 -->|Secondary/Tertiary<br/>+ Large| NH1[Non-household]
-    Q3 -->|Small producer| Part5
+    F_Q3 -->|Primary or Shipment - Large| F_Part4
+    F_Q3 -->|Secondary or Tertiary - Large| F_NH1[Non-household]
+    F_Q3 -->|Small producer| F_Part5
 
-    subgraph Part4["Part 4: Packaging type (Large producers only)"]
+    subgraph F_Part4["Part 4 - Packaging type - Large only"]
         direction TB
-        Q4{Supplied to<br/>business?}
-        Q4 -->|No| HH1[Household]
-        Q4 -->|Yes| Q5{Is business<br/>the end user?}
-        Q5 -->|Yes| Q6{Evidence packaging<br/>disposed commercially?}
-        Q5 -->|No| Q7{Designed only<br/>for business use?}
-        Q6 -->|Yes| NH2[Non-household]
-        Q6 -->|No| HH2[Household]
-        Q7 -->|No| HH3[Household]
-        Q7 -->|Yes| Q8{Likely disposed in<br/>household/public bin?}
-        Q8 -->|Yes| HH4[Household]
-        Q8 -->|No| NH3[Non-household]
-        
-        HH1 --> Q9{On public bins list?}
-        HH2 --> Q9
-        HH3 --> Q9
-        HH4 --> Q9
-        NH1 --> Q9
-        NH2 --> Q9
-        NH3 --> Q9
-        
-        Q9 -->|Yes| PB[Public bins]
-        Q9 -->|No| KEEP[Keep type]
-        PB --> Part5
-        KEEP --> Part5
+        F_Q4{"Supplied to business?"}
+        F_Q4 -->|No| F_HH1[Household]
+        F_Q4 -->|Yes| F_Q5{"Is business the end user?"}
+        F_Q5 -->|Yes| F_Q6{"Evidence packaging disposed commercially?"}
+        F_Q5 -->|No| F_Q7{"Designed only for business use?"}
+        F_Q6 -->|Yes| F_NH2[Non-household]
+        F_Q6 -->|No| F_HH2[Household]
+        F_Q7 -->|No| F_HH3[Household]
+        F_Q7 -->|Yes| F_Q8{"Likely disposed in household or public bin?"}
+        F_Q8 -->|Yes| F_HH4[Household]
+        F_Q8 -->|No| F_NH3[Non-household]
+        F_HH1 --> F_Q9{"On public bins list?"}
+        F_HH2 --> F_Q9
+        F_HH3 --> F_Q9
+        F_HH4 --> F_Q9
+        F_NH1 --> F_Q9
+        F_NH2 --> F_Q9
+        F_NH3 --> F_Q9
+        F_Q9 -->|Yes| F_PB[Public bins]
+        F_Q9 -->|No| F_KEEP[Keep type]
+        F_PB --> F_Part5
+        F_KEEP --> F_Part5
     end
 
-    subgraph Part5["Part 5: Special categories"]
+    subgraph F_Part5["Part 5 - Special categories"]
         direction TB
-        Q10{Is item a<br/>drinks container?}
-        Q10 --> Q11{Is packaging<br/>reusable?}
-        Q11 --> Q12{Material type?}
-        Q12 --> Q13[Enter weight]
+        F_Q10{"Is item a drinks container?"}
+        F_Q10 --> F_Q11{"Is packaging reusable?"}
+        F_Q11 --> F_Q12{"Material type?"}
+        F_Q12 --> F_Q13[Enter weight]
     end
 
-    Q13 -->|Large| Part6
-    Q13 -->|Small| RESULT
+    F_Q13 -->|Large| F_Part6
+    F_Q13 -->|Small| F_RESULT
 
-    subgraph Part6["Part 6: Recyclability (Large producers only)"]
+    subgraph F_Part6["Part 6 - Recyclability - Large only"]
         direction TB
-        Q14{Medical product<br/>packaging?}
-        Q14 -->|Yes| Q15{Required to be<br/>non-recyclable?}
-        Q14 -->|No| Q16{Contains automatic<br/>red items?}
-        Q15 -->|Yes| AMBER_MED[Amber - Medical]
-        Q15 -->|No| Q16
-        Q16 -->|Yes| RED[Red - Not recyclable]
-        Q16 -->|No| Q17{Widely collected<br/>for recycling?}
-        Q17 -->|Yes| Q18{Can be sorted<br/>and reprocessed?}
-        Q17 -->|No| Q19{Take-back<br/>scheme?}
-        Q19 -->|Yes| Q18
-        Q19 -->|No| RED2[Red - Not recyclable]
-        Q18 -->|No issues| GREEN[Green - Recyclable]
-        Q18 -->|Minor contaminants| AMBER[Amber - Partially recyclable]
-        Q18 -->|Significant contaminants| RED3[Red - Not recyclable]
+        F_Q14{"Medical product packaging?"}
+        F_Q14 -->|Yes| F_Q15{"Required to be non-recyclable?"}
+        F_Q14 -->|No| F_Q16{"Contains automatic red items?"}
+        F_Q15 -->|Yes| F_AMBER_MED[Amber - Medical]
+        F_Q15 -->|No| F_Q16
+        F_Q16 -->|Yes| F_RED[Red - Not recyclable]
+        F_Q16 -->|No| F_Q17{"Widely collected for recycling?"}
+        F_Q17 -->|Yes| F_Q18{"Can be sorted and reprocessed?"}
+        F_Q17 -->|No| F_Q19{"Take-back scheme?"}
+        F_Q19 -->|Yes| F_Q18
+        F_Q19 -->|No| F_RED2[Red - Not recyclable]
+        F_Q18 -->|No issues| F_GREEN[Green - Recyclable]
+        F_Q18 -->|Minor contaminants| F_AMBER[Amber - Partially recyclable]
+        F_Q18 -->|Significant contaminants| F_RED3[Red - Not recyclable]
     end
 
-    AMBER_MED --> RESULT
-    RED --> RESULT
-    RED2 --> RESULT
-    GREEN --> RESULT
-    AMBER --> RESULT
-    RED3 --> RESULT
+    F_AMBER_MED --> F_RESULT
+    F_RED --> F_RESULT
+    F_RED2 --> F_RESULT
+    F_GREEN --> F_RESULT
+    F_AMBER --> F_RESULT
+    F_RED3 --> F_RESULT
 
-    RESULT([Result Summary])
+    F_RESULT([Result Summary])
 
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
-    
-    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q14,Q15,Q16,Q17,Q18,Q19 question
-    class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
-    class HH1,HH2,HH3,HH4,NH1,NH2,NH3,PB,KEEP,Q13 state
-    class START start
+    class F_Q1,F_Q2,F_Q3,F_Q4,F_Q5,F_Q6,F_Q7,F_Q8,F_Q9,F_Q10,F_Q11,F_Q12,F_Q14,F_Q15,F_Q16,F_Q17,F_Q18,F_Q19 question
+    class F_RESULT,F_GREEN,F_AMBER,F_RED,F_RED2,F_RED3,F_AMBER_MED outcome
+    class F_HH1,F_HH2,F_HH3,F_HH4,F_NH1,F_NH2,F_NH3,F_PB,F_KEEP,F_Q13 state
+    class F_START start
       </pre>
     </div>
+    <h2 class="govuk-heading-l govuk-!-margin-top-6" id="flow-summary-full">Flow summary (full)</h2>
+    <p class="govuk-body">Part 1: Producer status → Part 2: Packaging activity → Part 3: Packaging class → Part 4: Packaging type (large only) → Part 5: Special categories → Part 6: Recyclability (large only) → Result.</p>
+    </div>
+    {% endif %}
 
-    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary</h2>
+    {% if currentTab == 'small' %}
+    <p class="govuk-body">Small producers do not answer packaging type (Part 4) or recyclability (Part 6). They go from packaging class straight to special categories and weight, then to the result summary.</p>
+    <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Small producer decision tree flowchart.">
+      <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    S_START([Start]) --> S_Q1["Producer status - Small"]
+    S_Q1 --> S_Q2{"Which activity describes your supply of packaging?"}
+    S_Q2 --> S_Q3{"What is the function of the packaging?"}
+    S_Q3 --> S_Q10{"Is item a drinks container?"}
+    S_Q10 --> S_Q11{"Is packaging reusable?"}
+    S_Q11 --> S_Q12{"Material type?"}
+    S_Q12 --> S_Q13[Enter weight]
+    S_Q13 --> S_RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class S_Q2,S_Q3,S_Q10,S_Q11,S_Q12 question
+    class S_RESULT outcome
+    class S_Q1,S_Q13 state
+    class S_START start
+      </pre>
+    </div>
+    <h2 class="govuk-heading-l govuk-!-margin-top-6">Small producer flow summary</h2>
+    <ul class="govuk-list govuk-list--number">
+      <li><strong>Producer status</strong> – Small producer</li>
+      <li><strong>Packaging activity</strong> – Brand owner, packer/filler, importer, etc.</li>
+      <li><strong>Packaging class</strong> – Primary, secondary, shipment, or tertiary</li>
+      <li><strong>Special categories</strong> – Drinks container, reusability, material type, weight</li>
+      <li><strong>Result summary</strong> – No packaging type or recyclability rating required</li>
+    </ul>
+    {% endif %}
+
+    {% if currentTab == 'large' %}
+    <p class="govuk-body">Large producers answer packaging type (household, non-household, public bins) and then the full recyclability assessment (Part 6) before reaching the result summary.</p>
+    <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Large producer decision tree flowchart.">
+      <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    STARTA([Start]) --> Q1A["Producer status - Large"]
+    Q1A --> Q2A{"Which activity describes your supply of packaging?"}
+    Q2A --> Q3A{"What is the function of the packaging?"}
+    Q3A -->|Primary or Shipment| Q4A{"Supplied to business?"}
+    Q3A -->|Secondary or Tertiary| NH1A[Non-household]
+    Q4A -->|No| HH1A[Household]
+    Q4A -->|Yes| Q5A{"Is business the end user?"}
+    Q5A -->|Yes| Q6A{"Evidence packaging disposed commercially?"}
+    Q5A -->|No| Q7A{"Designed only for business use?"}
+    Q6A -->|Yes| NH2A[Non-household]
+    Q6A -->|No| HH2A[Household]
+    Q7A -->|No| HH3A[Household]
+    Q7A -->|Yes| Q8A{"Likely disposed in household or public bin?"}
+    Q8A -->|Yes| HH4A[Household]
+    Q8A -->|No| NH3A[Non-household]
+    HH1A --> Q9A{"On public bins list?"}
+    HH2A --> Q9A
+    HH3A --> Q9A
+    HH4A --> Q9A
+    NH1A --> Q9A
+    NH2A --> Q9A
+    NH3A --> Q9A
+    Q9A -->|Yes| PBA[Public bins]
+    Q9A -->|No| TYPEA[Keep type]
+    PBA --> Q10A
+    TYPEA --> Q10A
+
+    subgraph PART5A["Part 5 - Special categories"]
+        Q10A{"Is item a drinks container?"}
+        Q10A --> Q11A{"Is packaging reusable?"}
+        Q11A --> Q12A{"Material type?"}
+        Q12A --> Q13A[Enter weight]
+    end
+
+    Q13A --> Q14A
+
+    subgraph PART6A["Part 6 - Recyclability"]
+        Q14A{"Medical product packaging?"}
+        Q14A -->|Yes| Q15A{"Required to be non-recyclable?"}
+        Q14A -->|No| Q16A{"Contains automatic red items?"}
+        Q15A -->|Yes| AMBER_MEDA[Amber - Medical]
+        Q15A -->|No| Q16A
+        Q16A -->|Yes| REDA[Red]
+        Q16A -->|No| Q17A{"Widely collected for recycling?"}
+        Q17A -->|Yes| Q18A{"Can be sorted and reprocessed?"}
+        Q17A -->|No| Q19A{"Take-back scheme?"}
+        Q19A -->|Yes| Q18A
+        Q19A -->|No| RED2A[Red]
+        Q18A -->|No issues| GREENA[Green]
+        Q18A -->|Minor| AMBERA[Amber]
+        Q18A -->|Significant| RED3A[Red]
+    end
+
+    AMBER_MEDA --> RESULTA
+    REDA --> RESULTA
+    RED2A --> RESULTA
+    GREENA --> RESULTA
+    AMBERA --> RESULTA
+    RED3A --> RESULTA
+    RESULTA([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1A,Q2A,Q3A,Q4A,Q5A,Q6A,Q7A,Q8A,Q9A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
+    class RESULTA,GREENA,AMBERA,REDA,RED2A,RED3A,AMBER_MEDA outcome
+    class HH1A,HH2A,HH3A,HH4A,NH1A,NH2A,NH3A,PBA,TYPEA,Q13A state
+    class STARTA start
+      </pre>
+    </div>
+    <h2 class="govuk-heading-l govuk-!-margin-top-6">Large producer flow summary</h2>
+    <ul class="govuk-list govuk-list--number">
+      <li><strong>Producer status</strong> – Large producer</li>
+      <li><strong>Packaging activity</strong> – Which activity describes your supply</li>
+      <li><strong>Packaging class</strong> – Primary/shipment leads to packaging type; secondary/tertiary → non-household</li>
+      <li><strong>Packaging type</strong> – Household, non-household, or public bins (see table in full view)</li>
+      <li><strong>Special categories</strong> – Drinks container, reusability, material, weight</li>
+      <li><strong>Recyclability</strong> – Green, amber, or red rating (RAM)</li>
+      <li><strong>Result summary</strong></li>
+    </ul>
+    {% endif %}
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary (reference)</h2>
 
     <h3 class="govuk-heading-m">Part 1: Producer status</h3>
     <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
@@ -214,13 +352,25 @@ flowchart TD
 </div>
 
 <style>
+  /* Active tab: whole li white with grey left/top/right, white bottom to meet panel */
+  .govuk-tabs__list-item:has(.govuk-tabs__tab--selected) {
+    background-color: #fff;
+    border: 1px solid #b1b4b6;
+    border-bottom-color: #fff;
+    margin-bottom: -1px;
+  }
+  .govuk-tabs__tab--selected {
+    background-color: #fff;
+    color: #0b0c0c;
+    border: 0;
+  }
+
   .decision-tree-container {
     background: #f3f2f1;
     padding: 20px;
     border-radius: 0;
     overflow-x: auto;
     margin-bottom: 30px;
-    /* Allow keyboard scrolling */
     -webkit-overflow-scrolling: touch;
   }
   
@@ -234,14 +384,12 @@ flowchart TD
     padding: 20px;
   }
   
-  /* Ensure sufficient contrast for Mermaid edge labels */
   .mermaid .edgeLabel {
     background-color: #fff !important;
     color: #0b0c0c !important;
     padding: 2px 4px;
   }
   
-  /* High contrast mode support */
   @media (forced-colors: active) {
     .decision-tree-container {
       border: 2px solid currentColor;
