@@ -162,6 +162,8 @@
     var headers = data.headers || []
     var rows = data.rows || []
     var filename = (data.filename || '').trim() || 'Packaging data from uploaded CSV'
+    var filenamePlaceholder = document.getElementById('pom-csv-filename-placeholder')
+    if (filenamePlaceholder) filenamePlaceholder.textContent = (data.filename || '').trim() || 'your file'
     var rowCount = rows.length
 
     if (rowCountEl) {
