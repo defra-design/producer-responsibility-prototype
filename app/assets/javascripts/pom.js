@@ -144,6 +144,7 @@
     var transposedContainer = document.getElementById('pom-uploaded-data-transposed-container')
     if (!container && !transposedContainer) return
 
+    // Always read latest from sessionStorage so corrected values from fix-packaging-data flow are shown
     var stored
     try {
       stored = sessionStorage.getItem(STORAGE_KEY)
@@ -237,9 +238,7 @@
     function corruptValue (val, headerKey) {
       var s = (val === undefined || val === null) ? '' : String(val).trim()
       if (headerKey === 'packaging_material_weight') {
-        if (s.length === 0) return '0O'
-        var pos = Math.floor(Math.random() * s.length)
-        return s.slice(0, pos) + 'O' + s.slice(pos + 1)
+        return '15O0'
       }
       if (s.length === 0) return 'X'
       var idx = Math.floor(Math.random() * s.length)
