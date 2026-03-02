@@ -1,0 +1,98 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Error: Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set errorCount = 3 %}
+{% set csvFilename = data['pom-csv-filename'] or '2025-packaging-data.csv' %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l">Check your packaging data</h1>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+<div class="govuk-inset-text">
+  <p class="govuk-body">{{ errorCount }} errors found in {{ csvFilename }}</p>
+</div>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Row</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row" id="error-1">
+          <td class="govuk-table__cell">Invalid value</td>
+          <td class="govuk-table__cell">3</td>
+          <td class="govuk-table__cell">packaging_material</td>
+        </tr>
+        <tr class="govuk-table__row" id="error-2">
+          <td class="govuk-table__cell">Weight must be a number</td>
+          <td class="govuk-table__cell">5</td>
+          <td class="govuk-table__cell">packaging_material_weight</td>
+        </tr>
+        <tr class="govuk-table__row" id="error-3">
+          <td class="govuk-table__cell">Missing required value</td>
+          <td class="govuk-table__cell">7</td>
+          <td class="govuk-table__cell">packaging_activity</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form method="post" action="check-packaging-data-error-answer" class="govuk-!-margin-top-9">
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+      {{ govukRadios({
+        name: "check-packaging-data-error-choice",
+        idPrefix: "check-packaging-data-error-choice",
+        fieldset: {
+          legend: {
+            text: "How do you want to fix the errors?",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "fix-one-by-one",
+            text: "Fix problems one by one"
+          },
+          {
+            value: "upload-again",
+            text: "Correct data in CSV and upload again"
+          }
+        ]
+      }) }}
+      {{ govukButton({
+        text: "Continue",
+        preventDoubleClick: true
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

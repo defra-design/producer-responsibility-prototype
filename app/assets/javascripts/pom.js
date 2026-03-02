@@ -215,9 +215,10 @@
         return '<tr class="govuk-table__row">' + labelCell + valueCells + '</tr>'
       }).join('')
       var transposedTbody = '<tbody class="govuk-table__body">' + transposedBodyRows + '</tbody>'
+      var hideFilenameCaption = !!document.getElementById('pom-check-confirm-page')
       var transposedCaptionBar = isErrorPage
         ? '<div class="govuk-table__caption-bar" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;"><span class="govuk-table__caption govuk-heading-m" style="margin: 0;">' + captionText + '</span><a href="#" class="govuk-link govuk-body pom-flip-table" data-view="rows">Show columns as rows</a></div>'
-        : '<caption class="govuk-table__caption govuk-heading-m">' + captionText + '</caption>'
+        : (hideFilenameCaption ? '' : '<caption class="govuk-table__caption govuk-heading-m">' + captionText + '</caption>')
       var transposedTableContent = isErrorPage
         ? transposedCaptionBar + '<table class="govuk-table"><caption class="govuk-visually-hidden">' + captionText + '</caption>' + transposedThead + transposedTbody + '</table>'
         : '<table class="govuk-table">' + transposedCaptionBar + transposedThead + transposedTbody + '</table>'
