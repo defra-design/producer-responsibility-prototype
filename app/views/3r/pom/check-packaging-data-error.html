@@ -95,4 +95,49 @@
   </div>
 </div>
 
+<script>
+(function () {
+  // Seed pomFixErrors so "Fix one by one" shows questions matching the 3 reported errors:
+  // 1. packaging_material, Row 3  2. packaging_material_weight, Row 5  3. packaging_activity, Row 7
+  var STORAGE_KEY = 'pomUploadedCsvData'
+  var FIX_ERRORS_KEY = 'pomFixErrors'
+  var HEADER_LABELS = {
+    packaging_material: 'Packaging material',
+    packaging_material_weight: 'Weight (kg)',
+    packaging_activity: 'Packaging activity'
+  }
+  var reported = [
+    { headerKey: 'packaging_material', rowIndex: 2, rowDisplay: 3, errorMessage: 'Invalid value' },
+    { headerKey: 'packaging_material_weight', rowIndex: 4, rowDisplay: 5, errorMessage: 'Weight must be a number' },
+    { headerKey: 'packaging_activity', rowIndex: 6, rowDisplay: 7, errorMessage: 'Missing required value' }
+  ]
+  var data = { headers: [], rows: [], filename: '' }
+  try {
+    var raw = sessionStorage.getItem(STORAGE_KEY)
+    if (raw) data = JSON.parse(raw)
+  } catch (e) {}
+  var headers = data.headers || []
+  var rows = data.rows || []
+  var pomFixErrors = reported.map(function (r) {
+    var headerIndex = headers.indexOf(r.headerKey)
+    if (headerIndex === -1) headerIndex = 0
+    var currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined)
+      ? String(rows[r.rowIndex][headerIndex]).trim()
+      : (r.headerKey === 'packaging_material_weight' ? '0O' : (r.headerKey === 'packaging_activity' ? '' : 'X'))
+    return {
+      headerKey: r.headerKey,
+      headerLabel: HEADER_LABELS[r.headerKey] || r.headerKey.replace(/_/g, ' '),
+      rowIndex: r.rowIndex,
+      headerIndex: headerIndex,
+      typeLabel: 'Item ' + r.rowDisplay,
+      currentValue: currentValue,
+      errorMessage: r.errorMessage
+    }
+  })
+  try {
+    sessionStorage.setItem(FIX_ERRORS_KEY, JSON.stringify(pomFixErrors))
+  } catch (e) {}
+})()
+</script>
+
 {% endblock %}

@@ -115,6 +115,10 @@
       container.innerHTML = '<p class="govuk-body">No error to fix for this step. <a class="govuk-link" href="/3r/pom/check-packaging-data">Return to check your packaging data</a>.</p>'
       return
     }
+    // Always show kg for weight field (never tonnes). Use "weight in kg" without brackets for GOV.UK style.
+    if (error.headerKey === 'packaging_material_weight') {
+      error.headerLabel = 'weight in kg'
+    }
     var basePath = getBasePath()
     var legend = 'Correct ' + error.headerLabel + ' for ' + error.typeLabel
     var currentVal = (error.currentValue || '').trim()
@@ -127,9 +131,10 @@
       container.innerHTML =
         '<form id="pom-fix-form" class="govuk-!-margin-top-6" method="get" action="' + escapeHtml(action) + '">' +
         '<input type="hidden" name="pom-fix-step" value="' + step + '">' +
+        (error.errorMessage ? '<p class="govuk-body govuk-!-margin-bottom-4"><strong>Error:</strong> ' + escapeHtml(error.errorMessage) + '. Row ' + (error.rowIndex + 1) + ', ' + escapeHtml(error.headerLabel) + '.</p>' : '') +
         '<div class="govuk-form-group">' +
         '<label class="govuk-label govuk-label--m" for="' + weightInputId + '">' + escapeHtml(legend) + '</label>' +
-        '<div id="' + weightHintId + '" class="govuk-hint">Current value: ' + escapeHtml(currentVal || '(empty)') + '. Enter the weight in whole kilograms.</div>' +
+        '<div id="' + weightHintId + '" class="govuk-hint">Current value: ' + escapeHtml(currentVal || 'empty') + '. Enter the weight in whole kilograms.</div>' +
         '<div class="govuk-input__wrapper">' +
         '<input class="govuk-input govuk-input--width-10" id="' + weightInputId + '" name="pom-fix-value" type="text" inputmode="numeric" spellcheck="false" value="" aria-describedby="' + weightHintId + '">' +
         '<div class="govuk-input__suffix" aria-hidden="true">kg</div>' +
@@ -154,10 +159,11 @@
       container.innerHTML =
         '<form id="pom-fix-form" class="govuk-!-margin-top-6" method="get" action="' + escapeHtml(action) + '">' +
         '<input type="hidden" name="pom-fix-step" value="' + step + '">' +
+        (error.errorMessage ? '<p class="govuk-body govuk-!-margin-bottom-4"><strong>Error:</strong> ' + escapeHtml(error.errorMessage) + '. Row ' + (error.rowIndex + 1) + ', ' + escapeHtml(error.headerLabel) + '.</p>' : '') +
         '<div class="govuk-form-group">' +
         '<fieldset class="govuk-fieldset">' +
         '<legend class="govuk-fieldset__legend govuk-fieldset__legend--m">' + escapeHtml(legend) + '</legend>' +
-        '<p class="govuk-body">Current value: <strong>' + escapeHtml(currentVal || '(empty)') + '</strong></p>' +
+        '<p class="govuk-body">Current value: <strong>' + escapeHtml(currentVal || 'empty') + '</strong></p>' +
         '<div class="govuk-radios" data-module="govuk-radios">' + radios + '</div>' +
         '</fieldset>' +
         '</div>' +
