@@ -12,61 +12,58 @@
       { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
     ]
   }) }}
-  {% set showBackLink = true %}
+  {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
-<div id="pom-error-version">
+{% set errorCount = 3 %}
+{% set csvFilename = data['pom-csv-filename'] or '2025-packaging-data.csv' %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
-    {{ govukErrorSummary({
-      titleHtml: '<span id="pom-error-summary-title">There is a problem</span>',
-      attributes: {
-        "id": "pom-error-summary"  
-      },
-      errorList: [
-        {
-          text: "Check the value in the table below (see highlighted cells)",
-          href: "#error-cell-1",
-          attributes: { "id": "error-link-1" }
-        },
-        {
-          text: "Check the value in the table below (see highlighted cells)",
-          href: "#error-cell-2",
-          attributes: { "id": "error-link-2" }
-        },
-        {
-          text: "Check the value in the table below (see highlighted cells)",
-          href: "#error-cell-3",
-          attributes: { "id": "error-link-3" }
-        }
-      ]
-    }) }}
 
     <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <h1 class="govuk-heading-l">Check your packaging data</h1>
 
-    <p class="govuk-body">Review the packaging data from your file.</p> 
+  </div>
+</div>
 
-    <!--<ul class="govuk-list govuk-list--bullet">
-      <li>correct the data in your CSV file and <a class="govuk-link" href="/3r/pom/packaging-report-upload">upload the file again</a>.</li>
-      <li>fix the problems one by one</li>
-    </ul>-->
-</div>
-</div>
 <div class="govuk-grid-row">
-<div class="govuk-grid-column-full">
-    <div id="pom-uploaded-data-transposed-container">
-      <p class="govuk-body">Loading…</p>
-    </div>
-    <div id="pom-uploaded-data-container" style="display: none;" aria-hidden="true">
-      <!-- Populated by JS when user clicks "Show as rows" against Field column -->
-    </div>
+  <div class="govuk-grid-column-full">
+<div class="govuk-inset-text">
+  <p class="govuk-body">{{ errorCount }} errors found in {{ csvFilename }}</p>
+</div>
 
-    <form method="post" action="check-packaging-data-error-answer" class="govuk-!-margin-top-6">
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Row</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row" id="error-1">
+          <td class="govuk-table__cell">Invalid value</td>
+          <td class="govuk-table__cell">3</td>
+          <td class="govuk-table__cell">packaging_material</td>
+        </tr>
+        <tr class="govuk-table__row" id="error-2">
+          <td class="govuk-table__cell">Weight must be a number</td>
+          <td class="govuk-table__cell">5</td>
+          <td class="govuk-table__cell">packaging_material_weight</td>
+        </tr>
+        <tr class="govuk-table__row" id="error-3">
+          <td class="govuk-table__cell">Missing required value</td>
+          <td class="govuk-table__cell">7</td>
+          <td class="govuk-table__cell">packaging_activity</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form method="post" action="check-packaging-data-error-answer" class="govuk-!-margin-top-9">
       {% from "govuk/components/radios/macro.njk" import govukRadios %}
       {{ govukRadios({
         name: "check-packaging-data-error-choice",
@@ -80,12 +77,12 @@
         },
         items: [
           {
-            value: "upload-again",
-            text: "Correct data in CSV and upload again"
-          },
-          {
             value: "fix-one-by-one",
             text: "Fix problems one by one"
+          },
+          {
+            value: "upload-again",
+            text: "Correct data in CSV and upload again"
           }
         ]
       }) }}
@@ -96,7 +93,6 @@
     </form>
 
   </div>
-</div>
 </div>
 
 {% endblock %}
