@@ -118,12 +118,19 @@
   } catch (e) {}
   var headers = data.headers || []
   var rows = data.rows || []
-  var pomFixErrors = reported.map(function (r) {
+  var pomFixErrors = reported.map(function (r, idx) {
     var headerIndex = headers.indexOf(r.headerKey)
     if (headerIndex === -1) headerIndex = 0
-    var currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined)
-      ? String(rows[r.rowIndex][headerIndex]).trim()
-      : (r.headerKey === 'packaging_material_weight' ? '0O' : (r.headerKey === 'packaging_activity' ? '' : 'X'))
+    var currentValue
+    if (idx === 0) {
+      currentValue = 'X'
+    } else if (r.headerKey === 'packaging_material_weight') {
+      currentValue = '15O0'
+    } else if (r.headerKey === 'packaging_activity') {
+      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : ''
+    } else {
+      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : 'X'
+    }
     return {
       headerKey: r.headerKey,
       headerLabel: HEADER_LABELS[r.headerKey] || r.headerKey.replace(/_/g, ' '),

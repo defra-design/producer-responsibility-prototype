@@ -118,6 +118,8 @@
     // Always show kg for weight field (never tonnes). Use "weight in kg" without brackets for GOV.UK style.
     if (error.headerKey === 'packaging_material_weight') {
       error.headerLabel = 'weight in kg'
+      // Ensure prototype always shows 15O0 (not 0O) as the incorrect value for the fix step
+      if ((error.currentValue || '').trim() === '0O') error.currentValue = '15O0'
     }
     var basePath = getBasePath()
     var legend = 'Correct ' + error.headerLabel + ' for ' + error.typeLabel
