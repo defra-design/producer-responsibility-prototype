@@ -142,7 +142,7 @@
         '<div class="govuk-input__suffix" aria-hidden="true">kg</div>' +
         '</div>' +
         '</div>' +
-        '<button type="submit" class="govuk-button">Continue</button>' +
+        '<button type="submit" class="govuk-button">Save and continue</button>' +
         '</form>'
     } else {
       var options = POM_FIX_OPTIONS[error.headerKey]
@@ -169,7 +169,7 @@
         '<div class="govuk-radios" data-module="govuk-radios">' + radios + '</div>' +
         '</fieldset>' +
         '</div>' +
-        '<button type="submit" class="govuk-button">Continue</button>' +
+        '<button type="submit" class="govuk-button">Save and continue</button>' +
         '</form>'
     }
 
