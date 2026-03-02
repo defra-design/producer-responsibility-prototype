@@ -1,12 +1,19 @@
-{% extends "/layouts/v2.html" %}
+{% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
   Uploading packaging data – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
