@@ -1,11 +1,12 @@
 /**
  * POM (Packaging data) – upload CSV handling and check page table rendering.
  * - On packaging-report-upload: read file client-side, parse CSV, store in sessionStorage, redirect to loading.
- * - On check-packaging-data: read from sessionStorage and render the table.
+ * - On check-packaging-data: use data from sessionStorage (uploaded CSV or default, with any corrections from the fix flow). If none, load default CSV then render.
  */
 (function () {
   var STORAGE_KEY = 'pomUploadedCsvData'
   var DEFAULT_ORG_ID = '120478'
+  var DEFAULT_CSV_PATH = '/3r/pom/default-packaging-data.csv'
 
   /**
    * Parse CSV text into { headers: string[], rows: string[][] }
@@ -47,7 +48,7 @@
   }
 
   /**
-   * Human-friendly column name (e.g. packaging_material_weight -> Weight (tonnes)).
+   * Human-friendly column name (e.g. packaging_material_weight -> Weight (kg)).
    */
   function headerLabel (key) {
     var labels = {
@@ -62,7 +63,7 @@
       packaging_material_subtype: 'Packaging material subtype',
       from_country: 'From country',
       to_country: 'To country',
-      packaging_material_weight: 'Weight (tonnes)',
+      packaging_material_weight: 'Weight (kg)',
       packaging_material_units: 'Units',
       transitional_packaging_units: 'Transitional units',
       ram_rag_rating: 'RAM RAG rating'
@@ -230,7 +231,7 @@
       transposedContainer.innerHTML = '<p class="govuk-body">No data to display.</p>'
     }
 
-    // Error version: only Packaging type, Packaging class, Packaging material, Weight (tonnes), RAM RAG rating
+    // Error version: only Packaging type, Packaging class, Packaging material, Weight (kg), RAM RAG rating
     // Corrupt each chosen value by one character so it fails validation but is correctable in the fix flow
     var ERROR_HEADERS = ['packaging_type', 'packaging_class', 'packaging_material', 'packaging_material_weight', 'ram_rag_rating']
     function corruptValue (val, headerKey) {
@@ -419,7 +420,29 @@
 
   function init () {
     initUploadForm()
-    renderCheckPageTable()
+    var transposedContainer = document.getElementById('pom-uploaded-data-transposed-container')
+    var checkPage = document.getElementById('pom-check-confirm-page')
+    var hasStored = false
+    try {
+      hasStored = !!sessionStorage.getItem(STORAGE_KEY)
+    } catch (e) {}
+    if (checkPage && transposedContainer && !hasStored) {
+      fetch(DEFAULT_CSV_PATH)
+        .then(function (res) { return res.text() })
+        .then(function (text) {
+          var parsed = parseCsv(text)
+          parsed.filename = '2025-packaging-data.csv'
+          try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(parsed))
+          } catch (e) {}
+          renderCheckPageTable()
+        })
+        .catch(function () {
+          renderCheckPageTable()
+        })
+    } else {
+      renderCheckPageTable()
+    }
     initFlipTable()
   }
 
