@@ -1461,6 +1461,10 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/packaging-report-upload`)
     }
     
+    if (packagingReportMethod === 'update-last') {
+        return response.redirect(`/${version}/pom/pom`)
+    }
+    
     // Create a new packaging report – go to report creator
     if (packagingReportMethod === 'create-new') {
         return response.redirect(`/${version}/pom/report-creator/producer-status`)
