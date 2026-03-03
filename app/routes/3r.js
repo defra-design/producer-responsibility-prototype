@@ -1094,7 +1094,7 @@ router.post('/pom/report-creator/secondary-tertiary-answer', function(request, r
 
 router.post('/pom/report-creator/supplied-to-business-answer', function(request, response) {
     var suppliedToBusiness = request.session.data['supplied-to-business']
-    if (suppliedToBusiness === 'no') {
+    if (suppliedToBusiness === 'yes') {
         request.session.data['packaging-type-result'] = 'household'
         return response.redirect(`/${reportCreatorBase}/public-bins`)
     }
