@@ -30,7 +30,7 @@
 
     <h1 class="govuk-heading-xl">Check packaging reporting decision tree</h1>
     
-    <p class="govuk-body-l">This diagram shows the flow of questions in the check packaging reporting tool.</p>
+    <p class="govuk-body-l">This diagram shows the flow of questions in the check packaging reporting tool. Choose <strong>Large producer</strong>, <strong>Small producer</strong>, or <strong>Complete decision tree</strong> to view the flow. Changing the view reloads the page so the diagram renders correctly.</p>
 
     <details class="govuk-details">
       <summary class="govuk-details__summary">
@@ -38,11 +38,12 @@
       </summary>
       <div class="govuk-details__text">
         <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Large producer</strong>: full flow including packaging type (Part 4) and recyclability (Part 6)</li>
+          <li><strong>Small producer</strong>: flow from producer status through to special categories and result (no packaging type or recyclability)</li>
+          <li><strong>Complete decision tree</strong>: combined flow for both large and small producers with all branches</li>
           <li><strong>Blue boxes</strong> are questions</li>
           <li><strong>Dark green boxes</strong> are outcomes/results</li>
           <li><strong>Dark grey boxes</strong> are intermediate states</li>
-          <li>The flow branches based on producer status (large or small)</li>
-          <li>Large producers answer additional questions about packaging type and recyclability</li>
           <li><strong>Click any question or result box</strong> to go to that page in the tool</li>
         </ul>
         <p class="govuk-body govuk-!-margin-top-4">A text summary of the flow is provided below the diagram.</p>
@@ -51,7 +52,180 @@
 
     <p class="govuk-body"><a class="govuk-link" href="#flow-summary">Skip to text summary of the flow</a></p>
 
-    <div class="decision-tree-container" role="img" aria-label="Decision tree flowchart showing the check packaging reporting process. A text summary is provided below.">
+    {% set currentView = view or 'large' %}
+    <div class="govuk-tabs">
+      <h2 class="govuk-tabs__title">Flow view</h2>
+      <ul class="govuk-tabs__list" role="navigation" aria-label="Decision tree views">
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'large' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'large' }}" href="/3r/pom/report-creator/decision-tree">Large producer</a>
+        </li>
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'small' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'small' }}" href="/3r/pom/report-creator/decision-tree?view=small">Small producer</a>
+        </li>
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'screenshots' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'screenshots' }}" href="/3r/pom/report-creator/decision-tree?view=screenshots">Complete decision tree</a>
+        </li>
+      </ul>
+      <div class="govuk-tabs__panel" id="tab-content">
+    {% if currentView == 'large' %}
+    <div class="decision-tree-container" role="img" aria-label="Decision tree for large producers. A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Producer status"]
+        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    end
+    subgraph Part2["Part 2: Packaging activity"]
+        Q1 --> Q2{Which activity describes<br/>your supply of packaging?}
+    end
+    subgraph Part3["Part 3: Packaging class"]
+        Q2 --> Q3{What is the function<br/>of the packaging?}
+    end
+    Q3 -->|Primary/Shipment| Part4
+    Q3 -->|Secondary/Tertiary| NH1[Non-household]
+
+    subgraph Part4["Part 4: Packaging type"]
+        direction TB
+        Q4{Supplied to<br/>business?}
+        Q4 -->|No| HH1[Household]
+        Q4 -->|Yes| Q5{Is business<br/>the end user?}
+        Q5 -->|Yes| Q6{Evidence packaging<br/>disposed commercially?}
+        Q5 -->|No| Q7{Designed only<br/>for business use?}
+        Q6 -->|Yes| NH2[Non-household]
+        Q6 -->|No| HH2[Household]
+        Q7 -->|No| HH3[Household]
+        Q7 -->|Yes| Q8{Likely disposed in<br/>household/public bin?}
+        Q8 -->|Yes| HH4[Household]
+        Q8 -->|No| NH3[Non-household]
+        HH1 --> Q9{On public bins list?}
+        HH2 --> Q9
+        HH3 --> Q9
+        HH4 --> Q9
+        NH1 --> Q9
+        NH2 --> Q9
+        NH3 --> Q9
+        Q9 -->|Yes| PB[Public bins]
+        Q9 -->|No| KEEP[Keep type]
+        PB --> Part5
+        KEEP --> Part5
+    end
+
+    subgraph Part5["Part 5: Special categories"]
+        direction TB
+        Q10{Is item a<br/>drinks container?}
+        Q10 --> Q11{Is packaging<br/>reusable?}
+        Q11 --> Q12{Material type?}
+        Q12 --> Q13[Enter weight]
+    end
+    Q13 --> Part6
+
+    subgraph Part6["Part 6: Recyclability"]
+        direction TB
+        Q14{Medical product<br/>packaging?}
+        Q14 -->|Yes| Q15{Required to be<br/>non-recyclable?}
+        Q14 -->|No| Q16{Contains automatic<br/>red items?}
+        Q15 -->|Yes| AMBER_MED[Amber - Medical]
+        Q15 -->|No| Q16
+        Q16 -->|Yes| RED[Red - Not recyclable]
+        Q16 -->|No| Q17{Widely collected<br/>for recycling?}
+        Q17 -->|Yes| Q18{Can be sorted<br/>and reprocessed?}
+        Q17 -->|No| Q19{Take-back<br/>scheme?}
+        Q19 -->|Yes| Q18
+        Q19 -->|No| RED2[Red - Not recyclable]
+        Q18 -->|No issues| GREEN[Green - Recyclable]
+        Q18 -->|Minor contaminants| AMBER[Amber - Partially recyclable]
+        Q18 -->|Significant contaminants| RED3[Red - Not recyclable]
+    end
+    AMBER_MED --> ADDREF
+    RED --> ADDREF
+    RED2 --> ADDREF
+    GREEN --> ADDREF
+    AMBER --> ADDREF
+    RED3 --> ADDREF
+    ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q14,Q15,Q16,Q17,Q18,Q19 question
+    class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
+    class HH1,HH2,HH3,HH4,NH1,NH2,NH3,PB,KEEP,Q13,ADDREF state
+    class START start
+
+    click START href "/3r/pom/report-creator/start" "Start"
+    click Q1 href "/3r/pom/report-creator/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/packaging-class" "Packaging class"
+    click Q4 href "/3r/pom/report-creator/supplied-to-business" "Supplied to business?"
+    click Q5 href "/3r/pom/report-creator/end-user" "End user?"
+    click Q6 href "/3r/pom/report-creator/evidence-end-user" "Evidence end user?"
+    click Q7 href "/3r/pom/report-creator/designed-for-business" "Designed for business?"
+    click Q8 href "/3r/pom/report-creator/disposed-household" "Disposed household?"
+    click Q9 href "/3r/pom/report-creator/public-bins" "Public bins?"
+    click Q10 href "/3r/pom/report-creator/drinks-container" "Drinks container?"
+    click Q11 href "/3r/pom/report-creator/reusable" "Reusable?"
+    click Q12 href "/3r/pom/report-creator/material-type" "Material type"
+    click Q13 href "/3r/pom/report-creator/packaging-weight" "Packaging weight"
+    click Q14 href "/3r/pom/report-creator/medical-products" "Medical products?"
+    click Q15 href "/3r/pom/report-creator/medical-required-red" "Medical required red?"
+    click Q16 href "/3r/pom/report-creator/automatic-red" "Automatic red?"
+    click Q17 href "/3r/pom/report-creator/widely-collected" "Widely collected?"
+    click Q18 href "/3r/pom/report-creator/sorted-reprocessed" "Sorted and reprocessed?"
+    click Q19 href "/3r/pom/report-creator/take-back-scheme" "Take-back scheme?"
+    click ADDREF href "/3r/pom/report-creator/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/result-summary" "Result summary"
+      </pre>
+    </div>
+    {% elif currentView == 'small' %}
+    <div class="decision-tree-container" role="img" aria-label="Decision tree for small producers. A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Producer status"]
+        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    end
+    subgraph Part2["Part 2: Packaging activity"]
+        Q1 --> Q2{Which activity describes<br/>your supply of packaging?}
+    end
+    subgraph Part3["Part 3: Packaging class"]
+        Q2 --> Q3{What is the function<br/>of the packaging?}
+    end
+    Q3 --> Part5
+
+    subgraph Part5["Part 5: Special categories"]
+        direction TB
+        Q10{Is item a<br/>drinks container?}
+        Q10 --> Q11{Is packaging<br/>reusable?}
+        Q11 --> Q12{Material type?}
+        Q12 --> Q13[Enter weight]
+    end
+    Q13 --> ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1,Q2,Q3,Q10,Q11,Q12 question
+    class RESULT outcome
+    class Q13,ADDREF state
+    class START start
+
+    click START href "/3r/pom/report-creator/start" "Start"
+    click Q1 href "/3r/pom/report-creator/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/packaging-class" "Packaging class"
+    click Q10 href "/3r/pom/report-creator/drinks-container" "Drinks container?"
+    click Q11 href "/3r/pom/report-creator/reusable" "Reusable?"
+    click Q12 href "/3r/pom/report-creator/material-type" "Material type"
+    click Q13 href "/3r/pom/report-creator/packaging-weight" "Packaging weight"
+    click ADDREF href "/3r/pom/report-creator/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/result-summary" "Result summary"
+      </pre>
+    </div>
+    {% elif currentView == 'screenshots' %}
+    <p class="govuk-body govuk-!-margin-bottom-4">Combined flow for both large and small producers. The path branches after producer status and again after packaging class.</p>
+    <div class="decision-tree-container" role="img" aria-label="Complete decision tree for large and small producers. A text summary is provided below.">
       <pre class="mermaid" aria-hidden="true">
 flowchart TD
     subgraph Part1["Part 1: Producer status"]
@@ -84,7 +258,6 @@ flowchart TD
         Q7 -->|Yes| Q8{Likely disposed in<br/>household/public bin?}
         Q8 -->|Yes| HH4[Household]
         Q8 -->|No| NH3[Non-household]
-        
         HH1 --> Q9{On public bins list?}
         HH2 --> Q9
         HH3 --> Q9
@@ -92,7 +265,6 @@ flowchart TD
         NH1 --> Q9
         NH2 --> Q9
         NH3 --> Q9
-        
         Q9 -->|Yes| PB[Public bins]
         Q9 -->|No| KEEP[Keep type]
         PB --> Part5
@@ -142,7 +314,6 @@ flowchart TD
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
-    
     class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q14,Q15,Q16,Q17,Q18,Q19 question
     class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
     class HH1,HH2,HH3,HH4,NH1,NH2,NH3,PB,KEEP,Q13,ADDREF state
@@ -171,6 +342,9 @@ flowchart TD
     click ADDREF href "/3r/pom/report-creator/add-reference" "Add reference"
     click RESULT href "/3r/pom/report-creator/result-summary" "Result summary"
       </pre>
+    </div>
+    {% endif %}
+      </div>
     </div>
 
     <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary</h2>

@@ -1070,6 +1070,13 @@ router.post('/check-packaging-reporting/v2/sorted-reprocessed-answer', function(
 
 var reportCreatorBase = version + '/pom/report-creator'
 
+// Decision tree: use ?view=large, ?view=small or ?view=screenshots so only one Mermaid diagram is rendered (avoids syntax error when switching tabs)
+router.get('/pom/report-creator/decision-tree', function (request, response) {
+  var view = request.query.view
+  if (view !== 'small' && view !== 'screenshots') view = 'large'
+  response.render('3r/pom/report-creator/decision-tree', { view: view })
+})
+
 router.post('/pom/report-creator/producer-status-answer', function(request, response) {
     return response.redirect(`/${reportCreatorBase}/packaging-activity`)
 })
