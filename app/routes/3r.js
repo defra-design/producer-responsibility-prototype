@@ -5,6 +5,11 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Recycling obligations dashboard (targets by material, progress, PRN/PERN)
+router.get('/obligations', function (request, response) {
+  response.render('3r/obligations/index')
+})
+
 // ========================================
 // GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
 // ========================================
