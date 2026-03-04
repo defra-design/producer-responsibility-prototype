@@ -38,16 +38,49 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">2025 recycling obligations</h2>
+    <div class="govuk-tabs" data-module="govuk-tabs">
+      <h2 class="govuk-tabs__title">Contents</h2>
+      <ul class="govuk-tabs__list" role="tablist">
+        <li class="govuk-tabs__list-item govuk-tabs__list-item--selected" role="presentation">
+          <a class="govuk-tabs__tab" href="#obligations" id="tab_obligations" role="tab" aria-controls="obligations" aria-selected="true" tabindex="0">Recycling obligations</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab" href="#prn-market" id="tab_prn-market" role="tab" aria-controls="prn-market" aria-selected="false" tabindex="-1">Price and volume data</a>
+        </li>
+      </ul>
+
+      <section class="govuk-tabs__panel" id="obligations" role="tabpanel" aria-labelledby="tab_obligations">
+    <h2 class="govuk-heading-m govuk-!-margin-top-4">2026 recycling obligations</h2>
     <p class="govuk-body">Targets are calculated as a percentage of the packaging weight you reported. The table shows how much tonnage you have left to accept (as PRN or PERN) and an estimted market value for the remaining tonnage.</p>
 
+    {% from "govuk/components/radios/macro.njk" import govukRadios %}
+    <div class="obligations-table-caption-bar">
+      <span class="govuk-table__caption govuk-table__caption--m">Recycling targets</span>
+      <div class="obligations-table-caption-bar__radios">
+        {{ govukRadios({
+          name: "obligations-sort",
+          idPrefix: "obligations-sort",
+          fieldset: {
+            legend: {
+              text: "Sort recycling notes by",
+              classes: "govuk-visually-hidden"
+            }
+          },
+          items: [
+            { value: "least", text: "Least recycling notes (5)", checked: true },
+            { value: "cheapest", text: "Cheapest recycling notes (17)" }
+          ],
+          classes: "govuk-radios--inline govuk-radios--small"
+        }) }}
+      </div>
+    </div>
     {{ govukTable({
-      caption: "Recycling targets by material and progress",
-      captionClasses: "govuk-table__caption--m",
+      caption: "Recycling targets",
+      captionClasses: "govuk-visually-hidden",
       firstCellIsHeader: false,
       head: [
         { html: '<span class="govuk-!-font-weight-bold govuk-!-display-block">Accept all</span><div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-top-1"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-all" aria-label="Accept all materials"><label class="govuk-label govuk-checkboxes__label" for="accept-all"><span class="govuk-visually-hidden">Accept all</span></label></div></div>' },
-        { text: "Material" },
+        { text: "Material (number of recycling notes)" },
         { text: "Target (tonnes)", format: "numeric" },
         { text: "Accepted (tonnes)", format: "numeric" },
         { text: "Left to accept (tonnes)", format: "numeric" },
@@ -56,14 +89,14 @@
       rows: [
         [
           { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-paper" name="accept-material" value="paper" aria-label="Accept evidence for Paper and card"><label class="govuk-label govuk-checkboxes__label" for="accept-paper"><span class="govuk-visually-hidden">Accept evidence for Paper and card</span></label></div></div>' },
-          { text: "Paper and card" },
+          { html: 'Paper and card <span id="obligations-material-paper">(1)</span>' },
           { text: "45.2", format: "numeric" },
           { text: "38.1", format: "numeric" },
           { text: "7.1", format: "numeric" },
-          { text: "£1,420", format: "numeric" }
+          { html: '<span id="obligations-value-paper">£1,633</span>', format: "numeric" }
         ],
         [
-          { text: "Accepted" },
+          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
           { text: "Glass" },
           { text: "22.5", format: "numeric" },
           { text: "22.5", format: "numeric" },
@@ -72,22 +105,22 @@
         ],
         [
           { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-plastic" name="accept-material" value="plastic" aria-label="Accept evidence for Plastic"><label class="govuk-label govuk-checkboxes__label" for="accept-plastic"><span class="govuk-visually-hidden">Accept evidence for Plastic</span></label></div></div>' },
-          { text: "Plastic" },
+          { html: 'Plastic <span id="obligations-material-plastic">(1)</span>' },
           { text: "18.9", format: "numeric" },
           { text: "12.0", format: "numeric" },
           { text: "6.9", format: "numeric" },
-          { text: "£4,830", format: "numeric" }
+          { html: '<span id="obligations-value-plastic">£5,555</span>', format: "numeric" }
         ],
         [
           { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-aluminium" name="accept-material" value="aluminium" aria-label="Accept evidence for Aluminium"><label class="govuk-label govuk-checkboxes__label" for="accept-aluminium"><span class="govuk-visually-hidden">Accept evidence for Aluminium</span></label></div></div>' },
-          { text: "Aluminium" },
+          { html: 'Aluminium <span id="obligations-material-aluminium">(1)</span>' },
           { text: "3.2", format: "numeric" },
           { text: "1.8", format: "numeric" },
           { text: "1.4", format: "numeric" },
-          { text: "£1,120", format: "numeric" }
+          { html: '<span id="obligations-value-aluminium">£1,288</span>', format: "numeric" }
         ],
         [
-          { text: "Accepted" },
+          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
           { text: "Steel" },
           { text: "2.1", format: "numeric" },
           { text: "2.1", format: "numeric" },
@@ -95,7 +128,7 @@
           { text: "£0", format: "numeric" }
         ],
         [
-          { text: "Accepted" },
+          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
           { text: "Wood" },
           { text: "1.5", format: "numeric" },
           { text: "1.5", format: "numeric" },
@@ -104,11 +137,11 @@
         ],
         [
           { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-fibre" name="accept-material" value="fibre-composite" aria-label="Accept evidence for Fibre-based composite"><label class="govuk-label govuk-checkboxes__label" for="accept-fibre"><span class="govuk-visually-hidden">Accept evidence for Fibre-based composite</span></label></div></div>' },
-          { text: "Fibre-based composite" },
+          { html: 'Fibre-based composite <span id="obligations-material-fibre">(1)</span>' },
           { text: "0.8", format: "numeric" },
           { text: "0.3", format: "numeric" },
           { text: "0.5", format: "numeric" },
-          { text: "£200", format: "numeric" }
+          { html: '<span id="obligations-value-fibre">£230</span>', format: "numeric" }
         ]
       ]
     }) }}
@@ -116,8 +149,10 @@
     <div class="govuk-grid-row govuk-!-margin-top-4">
       <div class="govuk-grid-column-one-half">
         <div class="govuk-body">
-          <strong>Total left to accept:</strong> 15.9 tonnes<br>
-          <strong>Total estimated market value:</strong> £7,570
+          <ul class="govuk-list">
+            <li><strong>Total left to accept:</strong> 15.9 tonnes</li>
+            <li><strong>Total estimated market value:</strong> <span id="obligations-total-value">£8,706</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -132,6 +167,37 @@
         href: "#"
       }) }}
       <a class="govuk-link govuk-link--no-visited-state" href="/3r/dashboard-producer-1">Back to dashboard</a>
+    </div>
+      </section>
+
+      <section class="govuk-tabs__panel govuk-tabs__panel--hidden" id="prn-market" role="tabpanel" aria-labelledby="tab_prn-market">
+        <h2 class="govuk-heading-m govuk-!-margin-top-4">PRN price and packaging volume data</h2>
+        <p class="govuk-body">Regulated data submitted by accredited reprocessors and exporters for average price per tonne from the sale of packaging recycling and export notes.</p>
+
+        <h3 class="govuk-heading-s govuk-!-margin-top-6">Average price by material (£/tonne)</h3>
+        <p class="govuk-body govuk-hint">Compliance year 2025. Bar length is relative to the highest value.</p>
+        <ul class="prn-chart prn-chart--price" aria-hidden="true">
+          <li><span class="prn-chart__label">Plastic</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 100%;"></span></span><span class="prn-chart__value">£350.00</span></li>
+          <li><span class="prn-chart__label">Glass Remelt</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 34.3%;"></span></span><span class="prn-chart__value">£120.00</span></li>
+          <li><span class="prn-chart__label">Glass Other</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 28.6%;"></span></span><span class="prn-chart__value">£100.00</span></li>
+          <li><span class="prn-chart__label">Wood</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 4.3%;"></span></span><span class="prn-chart__value">£15.00</span></li>
+          <li><span class="prn-chart__label">Aluminium</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 1.4%;"></span></span><span class="prn-chart__value">£4.80</span></li>
+          <li><span class="prn-chart__label">Steel</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 3%;"></span></span><span class="prn-chart__value">£0.40</span></li>
+          <li><span class="prn-chart__label">Paper</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 3%;"></span></span><span class="prn-chart__value">£0.15</span></li>
+        </ul>
+
+        <h3 class="govuk-heading-s govuk-!-margin-top-6">Total volume by material (tonnes)</h3>
+        <p class="govuk-body govuk-hint">Total volume traded. Bar length is relative to the highest value.</p>
+        <ul class="prn-chart prn-chart--volume" aria-hidden="true">
+          <li><span class="prn-chart__label">Plastic</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 100%;"></span></span><span class="prn-chart__value">1,085,000</span></li>
+          <li><span class="prn-chart__label">Paper and card</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 54.9%;"></span></span><span class="prn-chart__value">3,450,000</span></li>
+          <li><span class="prn-chart__label">Glass Remelt</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 51.2%;"></span></span><span class="prn-chart__value">1,665,000</span></li>
+          <li><span class="prn-chart__label">Wood</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 29.6%;"></span></span><span class="prn-chart__value">570,000</span></li>
+          <li><span class="prn-chart__label">Glass Other</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 29.3%;"></span></span><span class="prn-chart__value">409,158</span></li>
+          <li><span class="prn-chart__label">Steel</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 21.6%;"></span></span><span class="prn-chart__value">335,000</span></li>
+          <li><span class="prn-chart__label">Aluminium</span><span class="prn-chart__bar-wrap"><span class="prn-chart__bar" style="width: 6.1%;"></span></span><span class="prn-chart__value">150,000</span></li>
+        </ul>
+      </section>
     </div>
   </div>
 </div>
@@ -153,6 +219,38 @@
     }
     materialCheckboxes.forEach(function (cb) {
       cb.addEventListener('change', updateAcceptAll);
+    });
+  })();
+
+  (function () {
+    var least = {
+      materials: { paper: '(1)', plastic: '(1)', aluminium: '(1)', fibre: '(1)' },
+      values: { paper: '£1,633', plastic: '£5,555', aluminium: '£1,288', fibre: '£230' },
+      total: '£8,706'
+    };
+    var cheapest = {
+      materials: { paper: '(4)', plastic: '(6)', aluminium: '(4)', fibre: '(3)' },
+      values: { paper: '£1,388', plastic: '£4,722', aluminium: '£1,095', fibre: '£196' },
+      total: '£7,401'
+    };
+
+    function applyView(view) {
+      var ids = ['paper', 'plastic', 'aluminium', 'fibre'];
+      ids.forEach(function (id) {
+        var m = document.getElementById('obligations-material-' + id);
+        var v = document.getElementById('obligations-value-' + id);
+        if (m) m.textContent = view.materials[id];
+        if (v) v.textContent = view.values[id];
+      });
+      var t = document.getElementById('obligations-total-value');
+      if (t) t.textContent = view.total;
+    }
+
+    var radios = document.querySelectorAll('input[name="obligations-sort"]');
+    radios.forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        applyView(this.value === 'cheapest' ? cheapest : least);
+      });
     });
   })();
 </script>
