@@ -42,17 +42,24 @@
     <p class="govuk-body">Complete these activities to comply with your EPR for packaging requirements.</p>
     {% if data['registration-submitted'] %}
     {% set timeline2026Html %}
+    <div class="app-accordion-timeline-wrapper">
+    <ol class="hmrc-timeline">
       <li class="hmrc-timeline__event">
-        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay notice of liability<h3>
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay packaging liability</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Received on </time>
+          <time class="hmrc-timeline__event-meta" datetime="">Calculated after packaging data accepted</time>
           <p class="govuk-body">
-            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+            <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
           </p>
-          <ul class="govuk-list govuk-!-margin-bottom-0">
-            <li class="govuk-body-s">PackUK has received payment</li>
-            <li class="govuk-body-s"><a href="#">View invoice</a></li>
-          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Manage recycling obligations (PRNs and PERNs)</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta" datetime="">Calculated after packaging data accepted</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+          </p>
         </div>
       </li>
       <li class="hmrc-timeline__event">
@@ -68,7 +75,7 @@
       <li class="hmrc-timeline__event">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Received on </time>
+          <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Paid on </time>
           <p class="govuk-body">
             <strong class="govuk-tag govuk-tag--green">Completed</strong>
           </p>
@@ -102,62 +109,110 @@
         </div>
       </li>
     </ol>
+    </div>
     {% endset %}
     {% else %}
     {% set timeline2026Html %}
+    <div class="app-accordion-timeline-wrapper">
+    <ol class="hmrc-timeline">
+      <li class="hmrc-timeline__event">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <div class="hmrc-timeline__event-content">
         {{ govukButton({
           text: "Start registration",
           classes: "govuk-button govuk-!-margin-bottom-4",
           href: "/3r/registration/re-registration/task-list-1"
         }) }}
         <p class="govuk-body-s">You must register by 1 April 2026</p>
+        </div>
+      </li>
+    </ol>
+    </div>
     {% endset %}
     {% endif %}
 
     {% set timeline2025Html %}
+    <div class="app-accordion-timeline-wrapper">
+    <p class="govuk-body govuk-!-margin-bottom-4">Below is the step-by-step progression for fulfilling your financial and recycling obligations.</p>
     <ol class="hmrc-timeline">
       <!--<li class="hmrc-timeline__event">
-        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay notice of liability</h3>
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Monitor for recalculations and penalties</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta dynamic-date-paid" datetime="">Received on </time>
+          <time class="hmrc-timeline__event-meta" datetime="">Ongoing</time>
           <p class="govuk-body">
-            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+            <strong class="govuk-tag govuk-tag--grey">Information</strong>
           </p>
-          <ul class="govuk-list govuk-!-margin-bottom-0">
-            <li class="govuk-body-s">PackUK has received payment</li>
-            <li class="govuk-body-s"><a href="#">View invoice</a></li>
-          </ul>
+          <p class="govuk-body-s">If you resubmit data or a regulator audit reveals errors, your invoice may be recalculated in January or February. Late payment (after 50 days) triggers a Variable Monetary Penalty. From 2026, fees will be modulated by recyclability.</p>
         </div>
       </li>-->
       <li class="hmrc-timeline__event">
-        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Certificate of compliance</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <time class="hmrc-timeline__event-meta" datetime="">Deadline 31 January</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Complete</strong>
+          </p>
+          <p class="govuk-body-s">An Approved Person must sign the certificate to confirm compliance with recycling obligations for the year.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View certificate of compliance</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay packaging liability</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta" datetime="">Paid on 30 November</time>
           <p class="govuk-body">
             <strong class="govuk-tag govuk-tag--green">Completed</strong>
           </p>
+          <p class="govuk-body-s">Large producers of household packaging are charged disposal fees and an administration fee. Your fee may be reduced with evidence of <a href="#">self-managed consumer waste</a>.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View invoice</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Manage recycling obligations (PRNs and PERNs)</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta" datetime="">After registration and packaging data accepted</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+          <p class="govuk-body-s">Accept PRNs/PERNs towards your recycling obligations. Notes for December waste can be accepted for current or following year.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View your calculated obligations</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <div class="hmrc-timeline__event-content">
+          <time class="hmrc-timeline__event-meta" datetime="">Submitted on 30 September</time>
+          <p class="govuk-body">
+            <strong class="govuk-tag govuk-tag--green">Completed</strong>
+          </p>
+          <p class="govuk-body-s">The regulator has 12 weeks to respond</p>
         </div>
       </li>
       <li class="hmrc-timeline__event">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta">Received on 15 February 2025</time>
-          <ul class="govuk-list govuk-!-margin-bottom-0">
-            <li class="govuk-body-s">
+          <time class="hmrc-timeline__event-meta" datetime="">Received on 30 September</time>
+          <p class="govuk-body">
             <strong class="govuk-tag govuk-tag--green">Completed</strong>
-            </li>
-          </ul>
+          </p>
+          <p class="govuk-body-s">The regulator has received payment</p>
         </div>
       </li>
       <li class="hmrc-timeline__event">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <time class="hmrc-timeline__event-meta" datetime="">Submitted on 30 September</time>
           <p class="govuk-body">
             <strong class="govuk-tag govuk-tag--green">Completed</strong>
           </p>
           <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s">The regulator has 12 weeks to respond</li>
             <li class="govuk-body-s"><a href="#">Resubmit packaging data</a></li>
           </ul>
         </div>
@@ -165,16 +220,18 @@
       <li class="hmrc-timeline__event">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h3>
         <div class="hmrc-timeline__event-content">
-          <time class="hmrc-timeline__event-meta">Approved on 10 February 2025</time>
+          <time class="hmrc-timeline__event-meta" datetime="">Submitted on 30 September</time>
           <p class="govuk-body">
             <strong class="govuk-tag govuk-tag--green">Completed</strong>
           </p>
           <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s">The regulator has 12 weeks to respond</li>
             <li class="govuk-body-s"><a href="#">Resubmit organisation data</a></li>
           </ul>
         </div>
       </li>
     </ol>
+    </div>
     {% endset %}
 
     {{ govukAccordion({
@@ -196,7 +253,7 @@
         },
         {
           heading: {
-            text: "2025 compliance completed"
+            text: "2025 compliance complete"
           },
           summary: {
             text: ""
@@ -214,8 +271,10 @@
       <h3 class="govuk-heading-m">Account actions</h3>
       <ul class="govuk-list">
         <li><a class="govuk-link" href="#">Update your organisation details</a></li>
-        <!--<li><a class="govuk-link" href="#">Manage your recycling obligations</a></li>
-        <li><a class="govuk-link" href="#">Manage your compliance certificates</a></li>-->
+        <li><a class="govuk-link" href="#">Update your packaging data</a></li>
+        <li><a class="govuk-link" href="#">View scheme invoices</a></li>
+        <li><a class="govuk-link" href="/3r/obligations">View and manage your recycling obligations</a></li>
+        <li><a class="govuk-link" href="#">Manage your compliance certificates</a></li>
         <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
         <li><a class="govuk-link" href="#">Add a compliance scheme</a></li>
       </ul>

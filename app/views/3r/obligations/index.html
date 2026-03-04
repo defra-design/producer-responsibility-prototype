@@ -1,0 +1,160 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Recycling obligations – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      },
+      {
+        text: "Recycling obligations",
+        href: "/3r/obligations"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">View and manage your recycling obligations</h1>
+    <p class="govuk-body-l">Your recycling targets by packaging material and progress towards meeting them with PRNs and PERNs. Accept evidence in the RPD service by the deadline.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">2025 recycling obligations</h2>
+    <p class="govuk-body">Targets are calculated as a percentage of the packaging weight you reported. The table shows how much tonnage you have left to accept (as PRN or PERN) and an estimted market value for the remaining tonnage.</p>
+
+    {{ govukTable({
+      caption: "Recycling targets by material and progress",
+      captionClasses: "govuk-table__caption--m",
+      firstCellIsHeader: false,
+      head: [
+        { html: '<span class="govuk-!-font-weight-bold govuk-!-display-block">Accept all</span><div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-top-1"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-all" aria-label="Accept all materials"><label class="govuk-label govuk-checkboxes__label" for="accept-all"><span class="govuk-visually-hidden">Accept all</span></label></div></div>' },
+        { text: "Material" },
+        { text: "Target (tonnes)", format: "numeric" },
+        { text: "Accepted (tonnes)", format: "numeric" },
+        { text: "Left to accept (tonnes)", format: "numeric" },
+        { text: "Estimated value", format: "numeric" }
+      ],
+      rows: [
+        [
+          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-paper" name="accept-material" value="paper" aria-label="Accept evidence for Paper and card"><label class="govuk-label govuk-checkboxes__label" for="accept-paper"><span class="govuk-visually-hidden">Accept evidence for Paper and card</span></label></div></div>' },
+          { text: "Paper and card" },
+          { text: "45.2", format: "numeric" },
+          { text: "38.1", format: "numeric" },
+          { text: "7.1", format: "numeric" },
+          { text: "£1,420", format: "numeric" }
+        ],
+        [
+          { text: "Accepted" },
+          { text: "Glass" },
+          { text: "22.5", format: "numeric" },
+          { text: "22.5", format: "numeric" },
+          { text: "0", format: "numeric" },
+          { text: "£0", format: "numeric" }
+        ],
+        [
+          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-plastic" name="accept-material" value="plastic" aria-label="Accept evidence for Plastic"><label class="govuk-label govuk-checkboxes__label" for="accept-plastic"><span class="govuk-visually-hidden">Accept evidence for Plastic</span></label></div></div>' },
+          { text: "Plastic" },
+          { text: "18.9", format: "numeric" },
+          { text: "12.0", format: "numeric" },
+          { text: "6.9", format: "numeric" },
+          { text: "£4,830", format: "numeric" }
+        ],
+        [
+          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-aluminium" name="accept-material" value="aluminium" aria-label="Accept evidence for Aluminium"><label class="govuk-label govuk-checkboxes__label" for="accept-aluminium"><span class="govuk-visually-hidden">Accept evidence for Aluminium</span></label></div></div>' },
+          { text: "Aluminium" },
+          { text: "3.2", format: "numeric" },
+          { text: "1.8", format: "numeric" },
+          { text: "1.4", format: "numeric" },
+          { text: "£1,120", format: "numeric" }
+        ],
+        [
+          { text: "Accepted" },
+          { text: "Steel" },
+          { text: "2.1", format: "numeric" },
+          { text: "2.1", format: "numeric" },
+          { text: "0", format: "numeric" },
+          { text: "£0", format: "numeric" }
+        ],
+        [
+          { text: "Accepted" },
+          { text: "Wood" },
+          { text: "1.5", format: "numeric" },
+          { text: "1.5", format: "numeric" },
+          { text: "0", format: "numeric" },
+          { text: "£0", format: "numeric" }
+        ],
+        [
+          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-fibre" name="accept-material" value="fibre-composite" aria-label="Accept evidence for Fibre-based composite"><label class="govuk-label govuk-checkboxes__label" for="accept-fibre"><span class="govuk-visually-hidden">Accept evidence for Fibre-based composite</span></label></div></div>' },
+          { text: "Fibre-based composite" },
+          { text: "0.8", format: "numeric" },
+          { text: "0.3", format: "numeric" },
+          { text: "0.5", format: "numeric" },
+          { text: "£200", format: "numeric" }
+        ]
+      ]
+    }) }}
+
+    <div class="govuk-grid-row govuk-!-margin-top-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="govuk-body">
+          <strong>Total left to accept:</strong> 15.9 tonnes<br>
+          <strong>Total estimated market value:</strong> £7,570
+        </div>
+      </div>
+    </div>
+
+    <div class="govuk-inset-text govuk-!-margin-top-6">
+      <p class="govuk-body">Market values are estimated and can change. You must accept enough PRNs or PERNs for each material to meet your obligations by <strong>31 January</strong> of the following year.</p>
+    </div>
+
+    <div class="govuk-button-group govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Accept packaging notes",
+        href: "#"
+      }) }}
+      <a class="govuk-link govuk-link--no-visited-state" href="/3r/dashboard-producer-1">Back to dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var acceptAll = document.getElementById('accept-all');
+    var materialCheckboxes = document.querySelectorAll('input[name="accept-material"]');
+    if (!acceptAll || !materialCheckboxes.length) return;
+
+    acceptAll.addEventListener('change', function () {
+      materialCheckboxes.forEach(function (cb) { cb.checked = acceptAll.checked; });
+    });
+
+    function updateAcceptAll() {
+      var checked = document.querySelectorAll('input[name="accept-material"]:checked').length;
+      acceptAll.checked = checked === materialCheckboxes.length;
+      acceptAll.indeterminate = checked > 0 && checked < materialCheckboxes.length;
+    }
+    materialCheckboxes.forEach(function (cb) {
+      cb.addEventListener('change', updateAcceptAll);
+    });
+  })();
+</script>
+
+{% endblock %}
