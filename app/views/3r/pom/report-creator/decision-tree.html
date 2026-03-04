@@ -43,6 +43,7 @@
           <li><strong>Dark grey boxes</strong> are intermediate states</li>
           <li>The flow branches based on producer status (large or small)</li>
           <li>Large producers answer additional questions about packaging type and recyclability</li>
+          <li><strong>Click any question or result box</strong> to go to that page in the tool</li>
         </ul>
         <p class="govuk-body govuk-!-margin-top-4">A text summary of the flow is provided below the diagram.</p>
       </div>
@@ -127,14 +128,15 @@ flowchart TD
         Q18 -->|Significant contaminants| RED3[Red - Not recyclable]
     end
 
-    AMBER_MED --> RESULT
-    RED --> RESULT
-    RED2 --> RESULT
-    GREEN --> RESULT
-    AMBER --> RESULT
-    RED3 --> RESULT
+    AMBER_MED --> ADDREF
+    RED --> ADDREF
+    RED2 --> ADDREF
+    GREEN --> ADDREF
+    AMBER --> ADDREF
+    RED3 --> ADDREF
 
-    RESULT([Result Summary])
+    ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
 
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
@@ -143,8 +145,31 @@ flowchart TD
     
     class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q14,Q15,Q16,Q17,Q18,Q19 question
     class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
-    class HH1,HH2,HH3,HH4,NH1,NH2,NH3,PB,KEEP,Q13 state
+    class HH1,HH2,HH3,HH4,NH1,NH2,NH3,PB,KEEP,Q13,ADDREF state
     class START start
+
+    click START href "/3r/pom/report-creator/start" "Start"
+    click Q1 href "/3r/pom/report-creator/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/packaging-class" "Packaging class"
+    click Q4 href "/3r/pom/report-creator/supplied-to-business" "Supplied to business?"
+    click Q5 href "/3r/pom/report-creator/end-user" "End user?"
+    click Q6 href "/3r/pom/report-creator/evidence-end-user" "Evidence end user?"
+    click Q7 href "/3r/pom/report-creator/designed-for-business" "Designed for business?"
+    click Q8 href "/3r/pom/report-creator/disposed-household" "Disposed household?"
+    click Q9 href "/3r/pom/report-creator/public-bins" "Public bins?"
+    click Q10 href "/3r/pom/report-creator/drinks-container" "Drinks container?"
+    click Q11 href "/3r/pom/report-creator/reusable" "Reusable?"
+    click Q12 href "/3r/pom/report-creator/material-type" "Material type"
+    click Q13 href "/3r/pom/report-creator/packaging-weight" "Packaging weight"
+    click Q14 href "/3r/pom/report-creator/medical-products" "Medical products?"
+    click Q15 href "/3r/pom/report-creator/medical-required-red" "Medical required red?"
+    click Q16 href "/3r/pom/report-creator/automatic-red" "Automatic red?"
+    click Q17 href "/3r/pom/report-creator/widely-collected" "Widely collected?"
+    click Q18 href "/3r/pom/report-creator/sorted-reprocessed" "Sorted and reprocessed?"
+    click Q19 href "/3r/pom/report-creator/take-back-scheme" "Take-back scheme?"
+    click ADDREF href "/3r/pom/report-creator/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/result-summary" "Result summary"
       </pre>
     </div>
 
@@ -186,6 +211,9 @@ flowchart TD
 
     <h3 class="govuk-heading-m">Part 6: Recyclability assessment (Large producers only)</h3>
     <p class="govuk-body">Determines the recyclability rating (green, amber, or red) using the Recyclability Assessment Methodology (RAM).</p>
+
+    <h3 class="govuk-heading-m">Add reference and result</h3>
+    <p class="govuk-body">After the recyclability outcome, you add a reference for the packaging item and see the result summary.</p>
 
     {{ govukTable({
       caption: "Recyclability outcomes",
@@ -251,6 +279,7 @@ flowchart TD
 <script>
   mermaid.initialize({ 
     startOnLoad: true,
+    securityLevel: 'loose',
     theme: 'base',
     themeVariables: {
       primaryColor: '#1d70b8',
