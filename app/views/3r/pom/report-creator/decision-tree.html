@@ -47,6 +47,7 @@
           <li><strong>Click any question or result box</strong> to go to that page in the tool</li>
         </ul>
         <p class="govuk-body govuk-!-margin-top-4">A text summary of the flow is provided below the diagram.</p>
+        <p class="govuk-body">See <a class="govuk-link" href="#flow-summary">How the questions determine which codes to report</a> for a list of each question and how it sets the reporting codes (activity code, packaging class, packaging type, special categories, material, recyclability).</p>
       </div>
     </details>
 
@@ -348,6 +349,116 @@ flowchart TD
     </div>
 
     <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary</h2>
+
+    <h3 class="govuk-heading-m">How the questions determine which codes to report</h3>
+    <p class="govuk-body">Each question in the tool sets or influences the codes that appear in your packaging data submission. The table below lists each question in flow order and explains how your answer determines the code used.</p>
+
+    {{ govukTable({
+      caption: "Questions and reporting codes",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question" },
+        { text: "How it determines the code" },
+        { text: "Flow" }
+      ],
+      rows: [
+        [
+          { text: "Are you a large or small producer?" },
+          { html: "Sets <strong>Producer status</strong> (Large producer / Small producer). This controls which later questions you see: large producers get Packaging type (Part 4) and Recyclability (Part 6); small producers do not. It also affects the Special category for drinks containers (HDC vs NHDC)." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Which activity describes how you supply this packaging?" },
+          { html: "Sets <strong>Activity code</strong>: Supply under your brand → Brand owner (BO); Pack or fill → Packer/filler (PF); Import → Importer (IM); Supply as empty → Seller of empty packaging (SE); Hire or loan → Hirer/loaner (HL); Supply through an online marketplace → Online marketplace (OM)." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What is the function of the packaging?" },
+          { html: "Sets <strong>Packaging class</strong>: Primary → Primary (P1); Secondary → Secondary (P2); Shipment → Shipment (P3); Tertiary → Tertiary (P4). For large producers, choosing Secondary or Tertiary also sets Packaging type to Non-household (NH) without asking Part 4 questions." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Is the packaging supplied directly to consumers?" },
+          { html: "Only asked for large producers with Primary or Shipment packaging. Answer <strong>Yes</strong> (supplied to consumers) → Packaging type is Household (HH). Answer <strong>No</strong> (supplied to business) → leads to further questions to decide between Household and Non-household." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Does the business or public institution remove and discard the packaging?" },
+          { html: "Only asked when packaging is supplied to business. <strong>Yes</strong> (business is end user) → next question (evidence). <strong>No</strong> (they sell on) → product could be consumer use → Household (HH)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Do you have evidence that they do not supply the packaging to anyone else?" },
+          { html: "When business is end user: <strong>Yes, I have evidence</strong> → Non-household (NH). <strong>No, I do not have evidence</strong> → Household (HH)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the product designed only for use by a business or public institution?" },
+          { html: "When business is not end user: <strong>No</strong> (could be used by consumers) → Household (HH). <strong>Yes</strong> (business-only) → next question (where disposed)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is this packaging likely to end up in household waste?" },
+          { html: "For business-only products: <strong>Yes</strong> → Household (HH). <strong>No</strong> → Non-household (NH)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the item on the list of packaging that commonly ends up in public bins?" },
+          { html: "If <strong>Yes</strong>, Packaging type is set to <strong>Public bins (PB)</strong>, overriding any previous Household or Non-household result. If No, the type from earlier steps is kept (HH or NH)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the item a drinks container?" },
+          { html: "If <strong>Yes</strong>, a <strong>Special category</strong> is reported: Household drinks container (HDC) for small producers or when packaging type is Household; Non-household drinks container (NHDC) when packaging type is Non-household. If No, no drinks container code is reported. Also controls whether you are asked for Drinks container units later." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Is the packaging reusable?" },
+          { html: "If <strong>Yes</strong>, a <strong>Reusable packaging</strong> code is reported: Reusable primary packaging (RP) when packaging class is Primary, otherwise Reusable non-primary packaging (RNP). If No, no reusable code is reported. Only affects large producers." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What material is the packaging made of?" },
+          { html: "Sets <strong>Material</strong> code: Aluminium (AL), Fibre-based composite (FC), Glass (GL), Paper or board (PC), Plastic - flexible (PL-FL), Plastic - rigid (PL-RI), Steel (ST), Wood (WD), Other (OT). Small producers may see a single Plastic (PL) option instead of rigid/flexible." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What is the weight of the packaging?" },
+          { html: "Sets <strong>Weight</strong> (in kg) reported for the item. If the item is a drinks container, you also enter <strong>Drinks container units</strong> (number of units)." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Does the packaging contain medical products?" },
+          { html: "Only for large producers. <strong>Yes</strong> → next question (required to be non-recyclable). <strong>No</strong> → standard recyclability path (automatic red, widely collected, etc.)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the medical packaging required to be non-recyclable by law or regulation?" },
+          { html: "For medical packaging: <strong>Yes</strong> → <strong>Amber - Medical</strong>. <strong>No</strong> → continues to automatic red / widely collected questions." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Does the packaging contain any 'automatic red' items?" },
+          { html: "e.g. integrated batteries, electronics, certain hazardous substances. <strong>Yes</strong> → <strong>Red - Not recyclable</strong>. <strong>No</strong> → next question." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the packaging widely collected at kerbside?" },
+          { html: "<strong>Yes</strong> → next question (sorted and reprocessed). <strong>No</strong> → Take-back scheme? If no take-back → <strong>Red - Not recyclable</strong>." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Can the packaging be sorted and reprocessed?" },
+          { html: "No issues → <strong>Green - Recyclable</strong>. Minor contaminants → <strong>Amber - Partially recyclable</strong>. Significant contaminants → <strong>Red - Not recyclable</strong>." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is there a dedicated take-back scheme accessible to 75% of the population?" },
+          { html: "When not widely collected: <strong>Yes</strong> → leads to sorted/reprocessed question. <strong>No</strong> → <strong>Red - Not recyclable</strong>." },
+          { text: "Large" }
+        ]
+      ]
+    }) }}
 
     <h3 class="govuk-heading-m">Part 1: Producer status</h3>
     <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
