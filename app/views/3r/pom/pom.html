@@ -34,76 +34,112 @@
 <p class="govuk-body">This is the last approved packaging data you submitted. You must update anything that has changed.</p>
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Packaging data</h2>
 
+    {% set packagingRows = [
+      { activityCode: 'Brand owner (BO)', packagingClass: 'Primary (P1)', specialCategory: 'Household drinks container (HDC)', material: 'Aluminium (AL)', weight: '1,000', units: '100,000' },
+      { activityCode: 'Packer/filler (PF)', packagingClass: 'Secondary (P2)', specialCategory: 'Household drinks container (HDC)', material: 'Fibre-based composite (FC)', weight: '129', units: '1,300,000' },
+      { activityCode: '—', packagingClass: 'Tertiary (P4)', specialCategory: '—', material: 'Glass (GL)', weight: '700', units: '' }
+    ] %}
 
-    <dl class="govuk-summary-list">
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Producer status</dt>
-        <dd class="govuk-summary-list__value">
-          Small producer
-        </dd>
-        <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> producer status</span></a>
-        </dd>
+    {% for row in packagingRows %}
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">{{ 'Packaging item ' ~ loop.index }}</h2>
       </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Activity code</dt>
-        <dd class="govuk-summary-list__value">
-          Brand owner (BO)
-        </dd>
+        <dd class="govuk-summary-list__value">{{ row.activityCode }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> activity code</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Packaging class</dt>
-        <dd class="govuk-summary-list__value">
-          Primary (P1)
-        </dd>
+        <dd class="govuk-summary-list__value">{{ row.packagingClass }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> packaging class</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Special category</dt>
-        <dd class="govuk-summary-list__value">
-          Household drinks container (HDC)
-        </dd>
+        <dd class="govuk-summary-list__value">{{ row.specialCategory }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> special category</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Material</dt>
-        <dd class="govuk-summary-list__value">
-          Plastic (PL)
-        </dd>
+        <dd class="govuk-summary-list__value">{{ row.material }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> material</span></a>
         </dd>
       </div>
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Weight</dt>
-        <dd class="govuk-summary-list__value">150 kg</dd>
+        <dd class="govuk-summary-list__value">{{ row.weight }} kg</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> weight</span></a>
         </dd>
       </div>
+      {% if row.units %}
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">Drinks container units</dt>
-        <dd class="govuk-summary-list__value">100000</dd>
+        <dd class="govuk-summary-list__value">{{ row.units }}</dd>
         <dd class="govuk-summary-list__actions">
           <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> drinks container units</span></a>
         </dd>
       </div>
-    </dl>
+      {% endif %}
+        </dl>
+      </div>
+    </div>
+    {% endfor %}
+
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Now confirm your packaging data</h2>
 
     <p class="govuk-body">By confirming you are agreeing that, to the best of your knowledge, the details you are providing are correct.</p>
+
+    <div class="govuk-button-group">
+      <a href="/3r/pom/report-creator/download-results-csv" role="button" draggable="false" class="govuk-button govuk-button--secondary" download>
+        Download data
+      </a>
+    </div>
+
+    <form method="POST" action="/3r/pom/pom-answer">
+      {{ govukRadios({
+        name: "pom-next",
+        idPrefix: "pom-next",
+        fieldset: {
+          legend: {
+            text: "What do you want to do next?",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "add-more",
+            text: "Add more packaging data"
+          },
+          {
+            value: "clear-data",
+            text: "Clear data and start again"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "finish-submit",
+            text: "Confirm packaging data"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+    </form>
   </div>
 </div>
-
-{{ govukButton({
-  text: "Confirm and continue",
-  href: "loading-confirmation"
-}) }}
 {% endblock %}
