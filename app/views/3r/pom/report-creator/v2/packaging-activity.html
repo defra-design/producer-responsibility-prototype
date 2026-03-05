@@ -1,0 +1,49 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data (v2)</span>
+    <form method="POST" action="/3r/pom/report-creator/v2/packaging-activity-answer">
+      {{ govukRadios({
+        name: "packaging-activity",
+        idPrefix: "packaging-activity",
+        fieldset: {
+          legend: {
+            text: "Which activity describes how you supply this packaging?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select the activity that applies to this specific packaging item." },
+        items: [
+          { value: "brand", text: "Supply under your brand", hint: { text: "You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import" } },
+          { value: "packed-filled", text: "Pack or fill", hint: { text: "You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)" } },
+          { value: "import", text: "Import", hint: { text: "You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner" } },
+          { value: "empty", text: "Supply as empty", hint: { text: "You manufacture or import empty packaging and supply it to a business that is not a large producer" } },
+          { value: "hire-loan", text: "Hire or loan", hint: { text: "You hire or loan out reusable packaging (report on first supply only)" } },
+          { value: "online-marketplace", text: "Supply through an online marketplace", hint: { text: "You operate a website allowing non-UK businesses to sell goods into the UK" } }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
