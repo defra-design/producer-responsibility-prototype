@@ -1354,8 +1354,11 @@ router.get('/pom/report-creator/v2/material-type', function (req, res) {
 router.get('/pom/report-creator/v2/packaging-weight', function (req, res) {
   res.render('3r/pom/report-creator/v2/packaging-weight')
 })
-router.get('/pom/report-creator/v2/medical-packaging', function (req, res) {
-  res.render('3r/pom/report-creator/v2/medical-packaging')
+router.get('/pom/report-creator/v2/medical-products', function (req, res) {
+  res.render('3r/pom/report-creator/v2/medical-products')
+})
+router.get('/pom/report-creator/v2/medical-required-red', function (req, res) {
+  res.render('3r/pom/report-creator/v2/medical-required-red')
 })
 router.get('/pom/report-creator/v2/automatic-red', function (req, res) {
   res.render('3r/pom/report-creator/v2/automatic-red')
@@ -1429,25 +1432,27 @@ router.post('/pom/report-creator/v2/material-type-answer', function (req, res) {
 router.post('/pom/report-creator/v2/packaging-weight-answer', function (req, res) {
   var producerStatus = req.session.data['producer-status']
   if (producerStatus === 'large') {
-    return res.redirect(`/${reportCreatorV2Base}/medical-packaging`)
+    return res.redirect(`/${reportCreatorV2Base}/medical-products`)
   }
   return res.redirect(`/${reportCreatorV2Base}/add-reference`)
 })
 
-router.post('/pom/report-creator/v2/medical-packaging-answer', function (req, res) {
-  var answer = req.session.data['medical-packaging']
-  if (answer === 'no') {
-    if (req.session.data['is-medical']) delete req.session.data['is-medical']
-    return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
+router.post('/pom/report-creator/v2/medical-products-answer', function (req, res) {
+  var medicalProducts = req.session.data['medical-products']
+  if (medicalProducts === 'yes') {
+    return res.redirect(`/${reportCreatorV2Base}/medical-required-red`)
   }
-  if (answer === 'yes-required-red') {
+  if (req.session.data['is-medical']) delete req.session.data['is-medical']
+  return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
+})
+
+router.post('/pom/report-creator/v2/medical-required-red-answer', function (req, res) {
+  var medicalRequiredRed = req.session.data['medical-required-red']
+  if (medicalRequiredRed === 'yes') {
     req.session.data['recyclability-result'] = 'amber-medical'
     return res.redirect(`/${reportCreatorV2Base}/add-reference`)
   }
-  if (answer === 'yes-not-required') {
-    req.session.data['is-medical'] = true
-    return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
-  }
+  req.session.data['is-medical'] = true
   return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
 })
 

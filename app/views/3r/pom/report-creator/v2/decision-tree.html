@@ -24,7 +24,7 @@
 
     <h1 class="govuk-heading-xl">Check packaging reporting decision tree (v2 – optimised flow)</h1>
 
-    <p class="govuk-body-l">This diagram shows the flow of questions in the <strong>optimised</strong> check packaging reporting tool (v2). It uses fewer questions: a single packaging type question, a merged medical packaging question, and a merged collection route question. Choose <strong>Large producer</strong>, <strong>Small producer</strong>, or <strong>Complete decision tree</strong> to view the flow. Changing the view reloads the page so the diagram renders correctly.</p>
+    <p class="govuk-body-l">This diagram shows the flow of questions in the <strong>optimised</strong> check packaging reporting tool (v2). It uses fewer questions: a single packaging type question and a merged collection route question. Choose <strong>Large producer</strong>, <strong>Small producer</strong>, or <strong>Complete decision tree</strong> to view the flow. Changing the view reloads the page so the diagram renders correctly.</p>
 
     <details class="govuk-details">
       <summary class="govuk-details__summary">
@@ -32,7 +32,7 @@
       </summary>
       <div class="govuk-details__text">
         <ul class="govuk-list govuk-list--bullet">
-          <li><strong>Large producer</strong>: full flow with single packaging type (Part 4), special categories, and merged recyclability questions (Part 6)</li>
+          <li><strong>Large producer</strong>: full flow with single packaging type (Part 4), special categories, and recyclability (Part 6) – medical products then required non-recyclable, same as original flow</li>
           <li><strong>Small producer</strong>: flow from producer status through to material and weight (no packaging type, no reusable question, no recyclability)</li>
           <li><strong>Complete decision tree</strong>: combined flow for both large and small producers with all branches</li>
           <li><strong>Blue boxes</strong> are questions</li>
@@ -92,18 +92,19 @@ flowchart TD
 
     subgraph Part6["Part 6: Recyclability"]
         direction TB
-        Q9{Medical packaging?<br/>Required non-recyclable?}
-        Q9 -->|No| Q10{Contains automatic<br/>red items?}
-        Q9 -->|Yes, required| AMBER_MED[Amber - Medical]
-        Q9 -->|Yes, not required| Q10
-        Q10 -->|Yes| RED[Red - Not recyclable]
-        Q10 -->|No| Q11{How collected<br/>for recycling?}
-        Q11 -->|Kerbside| Q12{Can be sorted<br/>and reprocessed?}
-        Q11 -->|Take-back only| Q12
-        Q11 -->|Neither| RED2[Red - Not recyclable]
-        Q12 -->|No issues| GREEN[Green - Recyclable]
-        Q12 -->|Minor contaminants| AMBER[Amber - Partially recyclable]
-        Q12 -->|Significant| RED3[Red - Not recyclable]
+        Q9{Medical product<br/>packaging?}
+        Q9 -->|Yes| Q10{Required to be<br/>non-recyclable?}
+        Q9 -->|No| Q11{Contains automatic<br/>red items?}
+        Q10 -->|Yes| AMBER_MED[Amber - Medical]
+        Q10 -->|No| Q11
+        Q11 -->|Yes| RED[Red - Not recyclable]
+        Q11 -->|No| Q12{How collected<br/>for recycling?}
+        Q12 -->|Kerbside| Q13{Can be sorted<br/>and reprocessed?}
+        Q12 -->|Take-back only| Q13
+        Q12 -->|Neither| RED2[Red - Not recyclable]
+        Q13 -->|No issues| GREEN[Green - Recyclable]
+        Q13 -->|Minor contaminants| AMBER[Amber - Partially recyclable]
+        Q13 -->|Significant| RED3[Red - Not recyclable]
     end
     AMBER_MED --> ADDREF
     RED --> ADDREF
@@ -118,7 +119,7 @@ flowchart TD
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
-    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q9,Q10,Q11,Q12 question
+    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q9,Q10,Q11,Q12,Q13 question
     class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
     class Q8,ADDREF state
     class START start
@@ -132,10 +133,11 @@ flowchart TD
     click Q6 href "/3r/pom/report-creator/v2/reusable" "Reusable?"
     click Q7 href "/3r/pom/report-creator/v2/material-type" "Material type"
     click Q8 href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
-    click Q9 href "/3r/pom/report-creator/v2/medical-packaging" "Medical packaging?"
-    click Q10 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
-    click Q11 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
-    click Q12 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
+    click Q9 href "/3r/pom/report-creator/v2/medical-products" "Medical products?"
+    click Q10 href "/3r/pom/report-creator/v2/medical-required-red" "Medical required red?"
+    click Q11 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
+    click Q12 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
+    click Q13 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
     click ADDREF href "/3r/pom/report-creator/v2/add-reference" "Add reference"
     click RESULT href "/3r/pom/report-creator/v2/result-summary" "Result summary"
       </pre>
@@ -224,20 +226,24 @@ flowchart TD
 
     subgraph Part6["Part 6: Recyclability - Large only"]
         direction TB
-        Q9{Medical packaging?}
-        Q9 --> Q10{Automatic red?}
-        Q10 --> Q11{Collection route?}
-        Q11 --> Q12{Sorted and<br/>reprocessed?}
+        Q9{Medical product<br/>packaging?}
+        Q9 -->|Yes| Q10{Required<br/>non-recyclable?}
+        Q9 -->|No| Q11{Automatic red?}
+        Q10 -->|Yes| AMBER_MED[Amber - Medical]
+        Q10 -->|No| Q11
+        Q11 --> Q12{Collection route?}
+        Q12 --> Q13{Sorted and<br/>reprocessed?}
     end
-    Q12 --> ADDREF[Add reference]
+    AMBER_MED --> ADDREF
+    Q13 --> ADDREF[Add reference]
     ADDREF --> RESULT([Result Summary])
 
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
-    class Q1,Q2,Q3,Q4,Q4S,Q5,Q5S,Q6,Q6S,Q7,Q9,Q10,Q11,Q12 question
-    class RESULT outcome
+    class Q1,Q2,Q3,Q4,Q4S,Q5,Q5S,Q6,Q6S,Q7,Q9,Q10,Q11,Q12,Q13 question
+    class RESULT,AMBER_MED outcome
     class Q8,Q6S,ADDREF state
     class START start
 
@@ -253,10 +259,11 @@ flowchart TD
     click Q6S href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
     click Q7 href "/3r/pom/report-creator/v2/material-type" "Material type"
     click Q8 href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
-    click Q9 href "/3r/pom/report-creator/v2/medical-packaging" "Medical packaging?"
-    click Q10 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
-    click Q11 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
-    click Q12 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
+    click Q9 href "/3r/pom/report-creator/v2/medical-products" "Medical products?"
+    click Q10 href "/3r/pom/report-creator/v2/medical-required-red" "Medical required red?"
+    click Q11 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
+    click Q12 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
+    click Q13 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
     click ADDREF href "/3r/pom/report-creator/v2/add-reference" "Add reference"
     click RESULT href "/3r/pom/report-creator/v2/result-summary" "Result summary"
       </pre>
@@ -320,8 +327,13 @@ flowchart TD
           { text: "Small and Large" }
         ],
         [
-          { text: "Does the packaging contain medical products, and if so, is it required to be non-recyclable?" },
-          { html: "Single merged question. <strong>No</strong> → automatic red. <strong>Yes, required</strong> → <strong>Amber - Medical</strong>. <strong>Yes, not required</strong> → automatic red then collection route." },
+          { text: "Does the packaging contain medical products?" },
+          { html: "Only for large producers. <strong>Yes</strong> → next question (required to be non-recyclable). <strong>No</strong> → standard recyclability path (automatic red, collection route, etc.)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the medical packaging required to be non-recyclable by law or regulation?" },
+          { html: "For medical packaging: <strong>Yes</strong> → <strong>Amber - Medical</strong>. <strong>No</strong> → continues to automatic red then collection route questions." },
           { text: "Large" }
         ],
         [
@@ -358,7 +370,7 @@ flowchart TD
     <p class="govuk-body">Drinks container, then (for large only) reusable, then material type, then weight. Small producers skip the reusable question.</p>
 
     <h3 class="govuk-heading-m">Part 6: Recyclability (Large producers only, v2)</h3>
-    <p class="govuk-body">Medical packaging (merged question), then automatic red, then collection route (merged: kerbside / take-back / neither), then sorted and reprocessed. Same outcomes (Green, Amber, Red, including medical variants) as the original flow.</p>
+    <p class="govuk-body">Medical products packaging, then (if yes) required to be non-recyclable; then automatic red, then collection route (merged: kerbside / take-back / neither), then sorted and reprocessed. Same outcomes (Green, Amber, Red, including medical variants) as the original flow.</p>
 
     <h3 class="govuk-heading-m">Add reference and result</h3>
     <p class="govuk-body">After the recyclability outcome (or after weight for small producers), you add a reference for the packaging item and see the result summary.</p>
