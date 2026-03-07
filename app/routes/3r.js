@@ -1726,9 +1726,9 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator
+    // Create a new packaging report – go to report creator (v2)
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
@@ -1797,6 +1797,26 @@ router.post('/registration/re-registration/application-confirmation', function(r
 })
 
 // How to pay – redirect to bank transfer, online or by phone
+router.get('/registration/re-registration/reg-fee-dp', function (request, response) {
+  var producerStatus = request.session.data['producer-status'] || 'large'
+  response.render('3r/registration/re-registration/reg-fee-dp', { producerStatus: producerStatus })
+})
+
+router.get('/registration/re-registration/pay-online', function (request, response) {
+  var producerStatus = request.session.data['producer-status'] || 'large'
+  response.render('3r/registration/re-registration/pay-online', { producerStatus: producerStatus })
+})
+
+router.get('/registration/re-registration/pay-bank-transfer', function (request, response) {
+  var producerStatus = request.session.data['producer-status'] || 'large'
+  response.render('3r/registration/re-registration/pay-bank-transfer', { producerStatus: producerStatus })
+})
+
+router.get('/registration/re-registration/pay-by-phone', function (request, response) {
+  var producerStatus = request.session.data['producer-status'] || 'large'
+  response.render('3r/registration/re-registration/pay-by-phone', { producerStatus: producerStatus })
+})
+
 router.post('/registration/re-registration/pay-online', function (request, response) {
     var howToPay = request.session.data['howToPay']
     if (howToPay === 'transfer') {
