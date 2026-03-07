@@ -10,6 +10,10 @@ router.get('/obligations', function (request, response) {
   response.render('3r/obligations/index')
 })
 
+router.get('/obligations/v2', function (request, response) {
+  response.render('3r/obligations/v2')
+})
+
 // ========================================
 // GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
 // ========================================
