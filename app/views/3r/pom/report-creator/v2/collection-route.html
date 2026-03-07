@@ -20,7 +20,7 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data (v2)</span>
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <form method="POST" action="/3r/pom/report-creator/v2/collection-route-answer">
       {{ govukRadios({
         name: "collection-route",
@@ -33,12 +33,12 @@
           }
         },
         hint: {
-          text: "Widely collected means collected by at least 75% of local authorities. A take-back scheme allows consumers to return packaging at designated points; if only collected via take-back, the maximum rating is Amber."
+          text: "Widely collected means collected by at least 75% of local authorities. A take-back scheme allows consumers to return packaging at designated points."
         },
         items: [
           { value: "kerbside", text: "Widely collected at kerbside" },
-          { value: "take-back-only", text: "Only via a dedicated take-back scheme (e.g. accessible to 75% of the population)" },
-          { value: "neither", text: "Neither widely collected nor a take-back scheme" }
+          { value: "take-back-only", text: "Only via a dedicated take-back scheme" },
+          { value: "neither", text: "Not collected at kerbside, and no take-back scheme available" }
         ]
       }) }}
       {{ govukButton({ text: "Continue" }) }}
