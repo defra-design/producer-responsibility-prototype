@@ -44,11 +44,6 @@
     <div class="govuk-summary-card govuk-!-margin-bottom-4">
       <div class="govuk-summary-card__title-wrapper">
         <h2 class="govuk-summary-card__title">{{ 'Packaging item ' ~ loop.index }}</h2>
-        <ul class="govuk-summary-card__actions">
-          <li class="govuk-summary-card__action">
-            <a class="govuk-link govuk-link--destructive" href="#">Remove</a><span aria-hidden="true"> | </span><a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> packaging item {{ loop.index }}</span></a>
-          </li>
-        </ul>
       </div>
       <div class="govuk-summary-card__content">
         <dl class="govuk-summary-list govuk-summary-list--no-border">
@@ -101,13 +96,17 @@
     </div>
     {% endfor %}
 
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Now confirm your packaging data</h2>
+
+    <p class="govuk-body">By confirming you are agreeing that, to the best of your knowledge, the details you are providing are correct.</p>
+
     <div class="govuk-button-group">
       <a href="/3r/pom/report-creator/download-results-csv" role="button" draggable="false" class="govuk-button govuk-button--secondary" download>
         Download data
       </a>
     </div>
 
-    <form method="POST" action="/3r/pom/confirmation" id="pom-next-form">
+    <form method="POST" action="/3r/pom/pom-answer">
       {{ govukRadios({
         name: "pom-next",
         idPrefix: "pom-next",
@@ -124,6 +123,10 @@
             text: "Add more packaging data"
           },
           {
+            value: "clear-data",
+            text: "Clear data and start again"
+          },
+          {
             divider: "or"
           },
           {
@@ -137,14 +140,6 @@
         text: "Save and continue"
       }) }}
     </form>
-    <script>
-      document.getElementById('pom-next-form').addEventListener('submit', function(e) {
-        var selected = document.querySelector('input[name="pom-next"]:checked');
-        if (selected && selected.value === 'add-more') {
-          e.preventDefault();
-        }
-      });
-    </script>
   </div>
 </div>
 {% endblock %}
