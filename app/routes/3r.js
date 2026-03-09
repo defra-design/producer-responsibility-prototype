@@ -10,10 +10,6 @@ router.get('/obligations', function (request, response) {
   response.render('3r/obligations/index')
 })
 
-router.get('/obligations/v2', function (request, response) {
-  response.render('3r/obligations/v2')
-})
-
 // ========================================
 // GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
 // ========================================
@@ -1325,255 +1321,6 @@ router.get('/pom/report-creator/remove-result', function(request, response) {
     return response.redirect(`/${reportCreatorBase}/result-summary`)
 })
 
-// ========================================
-// POM Report Creator v2 (optimised flow: single packaging type, merged medical, merged collection route, skip reusable for small)
-// ========================================
-
-var reportCreatorV2Base = version + '/pom/report-creator/v2'
-
-router.get('/pom/report-creator/v2/start', function (req, res) {
-  res.render('3r/pom/report-creator/v2/start')
-})
-router.get('/pom/report-creator/v2/producer-status', function (req, res) {
-  res.render('3r/pom/report-creator/v2/producer-status')
-})
-router.get('/pom/report-creator/v2/packaging-activity', function (req, res) {
-  res.render('3r/pom/report-creator/v2/packaging-activity')
-})
-router.get('/pom/report-creator/v2/packaging-class', function (req, res) {
-  res.render('3r/pom/report-creator/v2/packaging-class')
-})
-router.get('/pom/report-creator/v2/packaging-type', function (req, res) {
-  res.render('3r/pom/report-creator/v2/packaging-type')
-})
-router.get('/pom/report-creator/v2/drinks-container', function (req, res) {
-  res.render('3r/pom/report-creator/v2/drinks-container')
-})
-router.get('/pom/report-creator/v2/reusable', function (req, res) {
-  res.render('3r/pom/report-creator/v2/reusable')
-})
-router.get('/pom/report-creator/v2/material-type', function (req, res) {
-  res.render('3r/pom/report-creator/v2/material-type')
-})
-router.get('/pom/report-creator/v2/packaging-weight', function (req, res) {
-  res.render('3r/pom/report-creator/v2/packaging-weight')
-})
-router.get('/pom/report-creator/v2/medical-products', function (req, res) {
-  res.render('3r/pom/report-creator/v2/medical-products')
-})
-router.get('/pom/report-creator/v2/medical-required-red', function (req, res) {
-  res.render('3r/pom/report-creator/v2/medical-required-red')
-})
-router.get('/pom/report-creator/v2/automatic-red', function (req, res) {
-  res.render('3r/pom/report-creator/v2/automatic-red')
-})
-router.get('/pom/report-creator/v2/collection-route', function (req, res) {
-  res.render('3r/pom/report-creator/v2/collection-route')
-})
-router.get('/pom/report-creator/v2/sorted-reprocessed', function (req, res) {
-  res.render('3r/pom/report-creator/v2/sorted-reprocessed')
-})
-router.get('/pom/report-creator/v2/add-reference', function (req, res) {
-  res.render('3r/pom/report-creator/v2/add-reference')
-})
-router.get('/pom/report-creator/v2/result-summary', function (req, res) {
-  res.render('3r/pom/report-creator/v2/result-summary')
-})
-router.get('/pom/report-creator/v2/clear-data-confirm', function (req, res) {
-  res.render('3r/pom/report-creator/v2/clear-data-confirm')
-})
-
-router.get('/pom/report-creator/v2/decision-tree', function (req, res) {
-  var view = req.query.view || 'large'
-  res.render('3r/pom/report-creator/v2/decision-tree', { view: view })
-})
-
-router.post('/pom/report-creator/v2/producer-status-answer', function (req, res) {
-  return res.redirect(`/${reportCreatorV2Base}/packaging-activity`)
-})
-
-router.post('/pom/report-creator/v2/packaging-activity-answer', function (req, res) {
-  return res.redirect(`/${reportCreatorV2Base}/packaging-class`)
-})
-
-router.post('/pom/report-creator/v2/packaging-class-answer', function (req, res) {
-  var producerStatus = req.session.data['producer-status']
-  var packagingClass = req.session.data['packaging-class']
-  if (producerStatus === 'small') {
-    req.session.data['packaging-type-result'] = 'household'
-    return res.redirect(`/${reportCreatorV2Base}/drinks-container`)
-  }
-  if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
-    req.session.data['packaging-type-result'] = 'non-household'
-  }
-  return res.redirect(`/${reportCreatorV2Base}/packaging-type`)
-})
-
-router.post('/pom/report-creator/v2/packaging-type-answer', function (req, res) {
-  var result = req.session.data['packaging-type-result']
-  if (result === 'household' || result === 'non-household' || result === 'public-bins') {
-    // already set from form
-  }
-  return res.redirect(`/${reportCreatorV2Base}/drinks-container`)
-})
-
-router.post('/pom/report-creator/v2/drinks-container-answer', function (req, res) {
-  var producerStatus = req.session.data['producer-status']
-  if (producerStatus === 'small') {
-    return res.redirect(`/${reportCreatorV2Base}/material-type`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/reusable`)
-})
-
-router.post('/pom/report-creator/v2/reusable-answer', function (req, res) {
-  return res.redirect(`/${reportCreatorV2Base}/material-type`)
-})
-
-router.post('/pom/report-creator/v2/material-type-answer', function (req, res) {
-  return res.redirect(`/${reportCreatorV2Base}/packaging-weight`)
-})
-
-router.post('/pom/report-creator/v2/packaging-weight-answer', function (req, res) {
-  var producerStatus = req.session.data['producer-status']
-  if (producerStatus === 'large') {
-    return res.redirect(`/${reportCreatorV2Base}/medical-products`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-})
-
-router.post('/pom/report-creator/v2/medical-products-answer', function (req, res) {
-  var medicalProducts = req.session.data['medical-products']
-  if (medicalProducts === 'yes') {
-    return res.redirect(`/${reportCreatorV2Base}/medical-required-red`)
-  }
-  if (req.session.data['is-medical']) delete req.session.data['is-medical']
-  return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
-})
-
-router.post('/pom/report-creator/v2/medical-required-red-answer', function (req, res) {
-  var medicalRequiredRed = req.session.data['medical-required-red']
-  if (medicalRequiredRed === 'yes') {
-    req.session.data['recyclability-result'] = 'amber-medical'
-    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-  }
-  req.session.data['is-medical'] = true
-  return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
-})
-
-router.post('/pom/report-creator/v2/automatic-red-answer', function (req, res) {
-  var automaticRed = req.session.data['automatic-red']
-  var isMedical = req.session.data['is-medical']
-  if (automaticRed === 'yes') {
-    req.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
-    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/collection-route`)
-})
-
-router.post('/pom/report-creator/v2/collection-route-answer', function (req, res) {
-  var route = req.session.data['collection-route']
-  var isMedical = req.session.data['is-medical']
-  if (route === 'kerbside') {
-    req.session.data['max-recyclability'] = 'green'
-    return res.redirect(`/${reportCreatorV2Base}/sorted-reprocessed`)
-  }
-  if (route === 'take-back-only') {
-    req.session.data['max-recyclability'] = 'amber'
-    return res.redirect(`/${reportCreatorV2Base}/sorted-reprocessed`)
-  }
-  if (route === 'neither') {
-    req.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
-    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-})
-
-router.post('/pom/report-creator/v2/sorted-reprocessed-answer', function (req, res) {
-  var sortedReprocessed = req.session.data['sorted-reprocessed']
-  var maxRecyclability = req.session.data['max-recyclability'] || 'green'
-  var isMedical = req.session.data['is-medical']
-  var result
-  if (sortedReprocessed === 'significant-contaminants') {
-    result = 'red'
-  } else if (sortedReprocessed === 'minor-contaminants') {
-    result = 'amber'
-  } else {
-    result = maxRecyclability
-  }
-  if (isMedical) {
-    result = result + '-medical'
-  }
-  req.session.data['recyclability-result'] = result
-  return res.redirect(`/${reportCreatorV2Base}/add-reference`)
-})
-
-router.post('/pom/report-creator/v2/add-reference-answer', function (req, res) {
-  var addReference = req.session.data['add-reference']
-  if (addReference !== 'yes') {
-    var prevResults = req.session.data['report-creator-previous-results'] || []
-    var itemNumber = prevResults.length + 1
-    req.session.data['packaging-data-reference'] = 'Packaging item ' + itemNumber
-  }
-  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
-})
-
-router.post('/pom/report-creator/v2/result-summary-answer', function (req, res) {
-  var next = req.session.data['result-summary-next']
-  if (next === 'finish-submit') {
-    return res.redirect(`/${version}/pom/loading-confirmation`)
-  }
-  if (next === 'clear-data') {
-    return res.redirect(`/${reportCreatorV2Base}/clear-data-confirm`)
-  }
-  if (next === 'add-more') {
-    var prev = {}
-    reportCreatorDataKeys.forEach(function (key) {
-      if (req.session.data[key] !== undefined) {
-        prev[key] = req.session.data[key]
-      }
-    })
-    if (!req.session.data['report-creator-previous-results']) {
-      req.session.data['report-creator-previous-results'] = []
-    }
-    req.session.data['report-creator-previous-results'].push(prev)
-    return res.redirect(`/${reportCreatorV2Base}/producer-status`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/start`)
-})
-
-router.post('/pom/report-creator/v2/clear-data-confirm-answer', function (req, res) {
-  var confirm = req.session.data['clear-data-confirm']
-  if (confirm === 'yes') {
-    reportCreatorDataKeys.forEach(function (key) {
-      delete req.session.data[key]
-    })
-    req.session.data['report-creator-previous-results'] = []
-    return res.redirect(`/${reportCreatorV2Base}/start`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
-})
-
-router.get('/pom/report-creator/v2/remove-current', function (req, res) {
-  reportCreatorDataKeys.forEach(function (key) {
-    delete req.session.data[key]
-  })
-  var prevResults = req.session.data['report-creator-previous-results'] || []
-  if (prevResults.length === 0) {
-    return res.redirect(`/${reportCreatorV2Base}/start`)
-  }
-  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
-})
-
-router.get('/pom/report-creator/v2/remove-result', function (req, res) {
-  var index = parseInt(req.query.index, 10)
-  var prevResults = req.session.data['report-creator-previous-results'] || []
-  if (!isNaN(index) && index >= 0 && index < prevResults.length) {
-    prevResults.splice(index, 1)
-    req.session.data['report-creator-previous-results'] = prevResults
-  }
-  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
-})
-
 function reportCreatorRowToCsvCells(d) {
     var ref = (d['packaging-data-reference'] || '').trim()
     var producerStatus = d['producer-status'] === 'large' ? 'Large producer' : 'Small producer'
@@ -1730,9 +1477,9 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator (v2)
+    // Create a new packaging report – go to report creator
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
@@ -1801,26 +1548,6 @@ router.post('/registration/re-registration/application-confirmation', function(r
 })
 
 // How to pay – redirect to bank transfer, online or by phone
-router.get('/registration/re-registration/reg-fee-dp', function (request, response) {
-  var producerStatus = request.session.data['producer-status'] || 'large'
-  response.render('3r/registration/re-registration/reg-fee-dp', { producerStatus: producerStatus })
-})
-
-router.get('/registration/re-registration/pay-online', function (request, response) {
-  var producerStatus = request.session.data['producer-status'] || 'large'
-  response.render('3r/registration/re-registration/pay-online', { producerStatus: producerStatus })
-})
-
-router.get('/registration/re-registration/pay-bank-transfer', function (request, response) {
-  var producerStatus = request.session.data['producer-status'] || 'large'
-  response.render('3r/registration/re-registration/pay-bank-transfer', { producerStatus: producerStatus })
-})
-
-router.get('/registration/re-registration/pay-by-phone', function (request, response) {
-  var producerStatus = request.session.data['producer-status'] || 'large'
-  response.render('3r/registration/re-registration/pay-by-phone', { producerStatus: producerStatus })
-})
-
 router.post('/registration/re-registration/pay-online', function (request, response) {
     var howToPay = request.session.data['howToPay']
     if (howToPay === 'transfer') {
