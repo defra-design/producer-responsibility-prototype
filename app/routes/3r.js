@@ -1681,6 +1681,15 @@ router.post('/pom/packaging-report-upload-answer', function(request, response) {
     return response.redirect(`/${version}/pom/loading-pom`)
 })
 
+router.post('/pom/pom-answer', function(request, response) {
+    var pomNext = request.session.data['pom-next']
+    if (pomNext === 'finish-submit') {
+        return response.redirect(`/${version}/pom/loading-confirmation`)
+    }
+    // First two options (add-more, clear-data) reload the same page
+    return response.redirect(`/${version}/pom/pom`)
+})
+
 router.post('/pom/check-packaging-data-error-answer', function(request, response) {
     var choice = request.body['check-packaging-data-error-choice']
     if (choice === 'upload-again') {
