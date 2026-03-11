@@ -1207,7 +1207,7 @@ v2Post('add-reference-answer', function (req, res) {
   var addReference = req.session.data['add-reference']
   if (addReference !== 'yes') {
     var prevResults = req.session.data['report-creator-previous-results'] || []
-    req.session.data['packaging-data-reference'] = 'Packaging item ' + (prevResults.length + 1)
+    req.session.data['packaging-data-reference'] = 'Packaging component ' + (prevResults.length + 1)
   }
   return res.redirect(`/${reportCreatorV2Base}/result-summary`)
 })
