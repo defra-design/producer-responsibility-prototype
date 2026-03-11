@@ -1077,6 +1077,190 @@ router.get('/pom/report-creator/decision-tree', function (request, response) {
   response.render('3r/pom/report-creator/decision-tree', { view: view })
 })
 
+// ========================================
+// POM Report Creator v2 (optimised flow – single packaging type, merged collection route)
+// ========================================
+var reportCreatorV2Base = version + '/pom/report-creator/v2'
+var reportCreatorV2View = '3r/pom/report-creator/v2'
+
+function v2Get (path, viewName) {
+  router.get('/pom/report-creator/v2/' + path, function (req, res) {
+    res.render(viewName ? reportCreatorV2View + '/' + viewName : reportCreatorV2View + '/' + path)
+  })
+}
+function v2Post (path, fn) {
+  router.post('/pom/report-creator/v2/' + path, fn)
+}
+
+v2Get('start')
+v2Get('producer-status')
+v2Get('packaging-activity')
+v2Get('packaging-class')
+v2Get('packaging-type')
+v2Get('drinks-container')
+v2Get('reusable')
+v2Get('material-type')
+v2Get('packaging-weight')
+v2Get('medical-products')
+v2Get('medical-required-red')
+v2Get('automatic-red')
+v2Get('collection-route')
+v2Get('sorted-reprocessed')
+v2Get('add-reference')
+v2Get('result-summary')
+v2Get('clear-data-confirm')
+router.get('/pom/report-creator/v2/decision-tree', function (req, res) {
+  var view = req.query.view
+  if (view !== 'small' && view !== 'screenshots') view = 'large'
+  res.render(reportCreatorV2View + '/decision-tree', { view: view })
+})
+
+v2Post('producer-status-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV2Base}/packaging-activity`)
+})
+v2Post('packaging-activity-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV2Base}/packaging-class`)
+})
+v2Post('packaging-class-answer', function (req, res) {
+  var producerStatus = req.session.data['producer-status']
+  var packagingClass = req.session.data['packaging-class']
+  if (producerStatus === 'large') {
+    if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
+      req.session.data['packaging-type-result'] = 'non-household'
+      return res.redirect(`/${reportCreatorV2Base}/drinks-container`)
+    }
+    return res.redirect(`/${reportCreatorV2Base}/packaging-type`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/drinks-container`)
+})
+v2Post('packaging-type-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV2Base}/drinks-container`)
+})
+v2Post('drinks-container-answer', function (req, res) {
+  var producerStatus = req.session.data['producer-status']
+  if (producerStatus === 'large') {
+    return res.redirect(`/${reportCreatorV2Base}/reusable`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/material-type`)
+})
+v2Post('reusable-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV2Base}/material-type`)
+})
+v2Post('material-type-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV2Base}/packaging-weight`)
+})
+v2Post('packaging-weight-answer', function (req, res) {
+  var producerStatus = req.session.data['producer-status']
+  if (producerStatus === 'large') {
+    return res.redirect(`/${reportCreatorV2Base}/medical-products`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/add-reference`)
+})
+v2Post('medical-products-answer', function (req, res) {
+  var medicalProducts = req.session.data['medical-products']
+  if (medicalProducts === 'yes') {
+    return res.redirect(`/${reportCreatorV2Base}/medical-required-red`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
+})
+v2Post('medical-required-red-answer', function (req, res) {
+  var medicalRequiredRed = req.session.data['medical-required-red']
+  if (medicalRequiredRed === 'yes') {
+    req.session.data['recyclability-result'] = 'amber-medical'
+    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
+  }
+  req.session.data['is-medical'] = true
+  return res.redirect(`/${reportCreatorV2Base}/automatic-red`)
+})
+v2Post('automatic-red-answer', function (req, res) {
+  var automaticRed = req.session.data['automatic-red']
+  var isMedical = req.session.data['is-medical']
+  if (automaticRed === 'yes') {
+    req.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/collection-route`)
+})
+v2Post('collection-route-answer', function (req, res) {
+  var route = req.session.data['collection-route']
+  if (route === 'neither') {
+    req.session.data['recyclability-result'] = req.session.data['is-medical'] ? 'red-medical' : 'red'
+    return res.redirect(`/${reportCreatorV2Base}/add-reference`)
+  }
+  if (route === 'kerbside') req.session.data['max-recyclability'] = 'green'
+  if (route === 'take-back-only') req.session.data['max-recyclability'] = 'amber'
+  return res.redirect(`/${reportCreatorV2Base}/sorted-reprocessed`)
+})
+v2Post('sorted-reprocessed-answer', function (req, res) {
+  var sortedReprocessed = req.session.data['sorted-reprocessed']
+  var maxRecyclability = req.session.data['max-recyclability'] || 'green'
+  var isMedical = req.session.data['is-medical']
+  var result
+  if (sortedReprocessed === 'significant-contaminants') result = 'red'
+  else if (sortedReprocessed === 'minor-contaminants') result = 'amber'
+  else result = maxRecyclability
+  if (isMedical) result = result + '-medical'
+  req.session.data['recyclability-result'] = result
+  return res.redirect(`/${reportCreatorV2Base}/add-reference`)
+})
+v2Post('add-reference-answer', function (req, res) {
+  var addReference = req.session.data['add-reference']
+  if (addReference !== 'yes') {
+    var prevResults = req.session.data['report-creator-previous-results'] || []
+    req.session.data['packaging-data-reference'] = 'Packaging item ' + (prevResults.length + 1)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
+})
+v2Post('result-summary-answer', function (req, res) {
+  var next = req.session.data['result-summary-next']
+  if (next === 'finish-submit') {
+    return res.redirect(`/${version}/pom/loading-confirmation`)
+  }
+  if (next === 'clear-data') {
+    return res.redirect(`/${reportCreatorV2Base}/clear-data-confirm`)
+  }
+  if (next === 'add-more') {
+    var v2Keys = ['producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result', 'drinks-container', 'drinks-container-units', 'reusable', 'material-type', 'packaging-weight', 'medical-products', 'medical-required-red', 'automatic-red', 'is-medical', 'collection-route', 'max-recyclability', 'sorted-reprocessed', 'recyclability-result', 'packaging-data-reference', 'add-reference']
+    var prev = {}
+    v2Keys.forEach(function (k) {
+      if (req.session.data[k] !== undefined) prev[k] = req.session.data[k]
+    })
+    if (!req.session.data['report-creator-previous-results']) req.session.data['report-creator-previous-results'] = []
+    req.session.data['report-creator-previous-results'].push(prev)
+    v2Keys.forEach(function (k) { delete req.session.data[k] })
+    return res.redirect(`/${reportCreatorV2Base}/producer-status`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/start`)
+})
+v2Post('clear-data-confirm-answer', function (req, res) {
+  var confirm = req.session.data['clear-data-confirm']
+  if (confirm === 'yes') {
+    var keys = ['producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result', 'drinks-container', 'reusable', 'material-type', 'packaging-weight', 'medical-products', 'medical-required-red', 'automatic-red', 'is-medical', 'collection-route', 'max-recyclability', 'sorted-reprocessed', 'recyclability-result', 'packaging-data-reference', 'add-reference']
+    keys.forEach(function (k) { delete req.session.data[k] })
+    req.session.data['report-creator-previous-results'] = []
+    return res.redirect(`/${reportCreatorV2Base}/producer-status`)
+  }
+  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
+})
+
+router.get('/pom/report-creator/v2/remove-current', function (req, res) {
+  var keys = ['producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result', 'drinks-container', 'reusable', 'material-type', 'packaging-weight', 'medical-products', 'medical-required-red', 'automatic-red', 'is-medical', 'collection-route', 'max-recyclability', 'sorted-reprocessed', 'recyclability-result', 'packaging-data-reference', 'add-reference']
+  keys.forEach(function (k) { delete req.session.data[k] })
+  var prevResults = req.session.data['report-creator-previous-results'] || []
+  if (prevResults.length === 0) return res.redirect(`/${reportCreatorV2Base}/start`)
+  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
+})
+
+router.get('/pom/report-creator/v2/remove-result', function (req, res) {
+  var index = parseInt(req.query.index, 10)
+  var prevResults = req.session.data['report-creator-previous-results'] || []
+  if (!isNaN(index) && index >= 0 && index < prevResults.length) {
+    prevResults.splice(index, 1)
+    req.session.data['report-creator-previous-results'] = prevResults
+  }
+  return res.redirect(`/${reportCreatorV2Base}/result-summary`)
+})
+
 router.post('/pom/report-creator/producer-status-answer', function(request, response) {
     return response.redirect(`/${reportCreatorBase}/packaging-activity`)
 })
@@ -1477,9 +1661,9 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator
+    // Create a new packaging report – go to report creator v2
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
