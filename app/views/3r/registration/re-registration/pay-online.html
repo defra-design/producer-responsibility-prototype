@@ -24,13 +24,14 @@
 {% endblock %}
 
 {% block content %}
+{% set producerStatus = data['producer-status'] or 'large' %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <span class="govuk-caption-l">2026 EPR compliance: payment</span>
     <h1 class="govuk-heading-l">
       Pay online
     </h1>
-    <p class="govuk-body">Pay the registration fee of <strong>{% if producerStatus === 'small' %}£3,876.00{% else %}£22,257.00{% endif %}</strong> directly using the GOV.UK secure payments service.</p>
+    <p class="govuk-body">Pay the registration fee of <strong>{% if producerStatus === 'small' %}£3,876.00{% else %}£21,871.00{% endif %}</strong> directly using the GOV.UK secure payments service.</p>
     <form method="POST" action="payment-card-details">
       <button class="govuk-button">Pay online now</button>
     </form>
