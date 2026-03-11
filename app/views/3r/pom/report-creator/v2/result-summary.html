@@ -26,7 +26,7 @@
     {% if data['producer-status'] %}
     <div class="govuk-summary-card govuk-!-margin-bottom-4">
       <div class="govuk-summary-card__title-wrapper">
-        <h2 class="govuk-summary-card__title">{{ data['packaging-data-reference'] or 'Current packaging data' }}</h2>
+        <h2 class="govuk-summary-card__title">{{ data['packaging-data-reference'] or 'Packaging component' }}</h2>
         <ul class="govuk-summary-card__actions">
           <li class="govuk-summary-card__action">
             <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/v2/remove-current">Remove</a><span aria-hidden="true"> | </span><a class="govuk-link" href="/3r/pom/report-creator/v2/add-reference">Change<span class="govuk-visually-hidden"> reference</span></a>
@@ -171,7 +171,7 @@
     {% for prev in prevResults | reverse %}
     <div class="govuk-summary-card govuk-!-margin-bottom-4">
       <div class="govuk-summary-card__title-wrapper">
-        <h2 class="govuk-summary-card__title">{{ prev['packaging-data-reference'] or ('Packaging data ' ~ loop.index) }}</h2>
+        <h2 class="govuk-summary-card__title">{{ prev['packaging-data-reference'] or ('Packaging component ' ~ loop.index) }}</h2>
         <ul class="govuk-summary-card__actions">
           <li class="govuk-summary-card__action">
             <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/v2/remove-result?index={{ prevResults.length - 1 - loop.index0 }}">Remove</a><span aria-hidden="true"> | </span><a class="govuk-link" href="/3r/pom/report-creator/v2/add-reference">Change<span class="govuk-visually-hidden"> reference</span></a>
