@@ -27,78 +27,6 @@
   </div>
 </div>
 
-<!-- Summary panel: single number + deadline to reduce cognitive load -->
-<div class="govuk-grid-row govuk-!-margin-bottom-6">
-  <div class="govuk-grid-column-full">
-    <div class="govuk-summary-card">
-      <div class="govuk-summary-card__title-wrapper">
-        <h2 class="govuk-summary-card__title">Compliance certification</h2>
-      </div>
-      <div class="govuk-summary-card__content">
-        <dl class="govuk-summary-list govuk-summary-list--no-border">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Tonnes left to accept</dt>
-            <dd class="govuk-summary-list__value"><strong class="govuk-!-font-size-24">17.9</strong> across 4 materials</dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Direct Producer Ltd 2026 recycling targets</dt>
-            <dd class="govuk-summary-list__value">
-              {{ govukTable({
-                caption: "2026 recycling obligations",
-                captionClasses: "govuk-visually-hidden",
-                firstCellIsHeader: false,
-                head: [
-                  { text: "Met" },
-                  { text: "Outstanding" }
-                ],
-                rows: [
-                  [
-                    { html: 'Glass (22.5t)<br>Steel (2.1t)<br>Wood (1.5t)' },
-                    { html: 'Paper and card (7.1t)<br>Plastic (6.9t)<br>Aluminium (1.4t)<br>Fibre based composites (0.5t)' }
-                  ]
-                ]
-              }) }}
-              <details class="govuk-details govuk-!-margin-bottom-3" data-module="govuk-details">
-                <summary class="govuk-details__summary">
-                  <span class="govuk-details__summary-text">Your 2025 packaging data and 2026 recycling targets</span>
-                </summary>
-                <div class="govuk-details__text">
-                  <p class="govuk-body">Your 2026 targets are calculated as a percentage of the packaging weight you reported for each material in your 2025 data. Each material has a separate target and must be met with PRNs or PERNs for that material only.</p>
-                  <p class="govuk-body">For example, for <strong>paper and card</strong> your target is 45.2 tonnes. You have accepted 38.1 tonnes, so you have <strong>7.1 tonnes left to accept</strong>. For <strong>plastic</strong> the target is 18.9 tonnes, with 12.0 accepted and 6.9 left. You have already met your obligations for glass (22.5t), steel (2.1t) and wood (1.5t).</p>
-                  <p class="govuk-body">The Obligations by material table shows the target, accepted and left to accept for every material. Only PRNs or PERNs from accredited reprocessors and exporters count. Evidence is verified against the regulator's accredited operator list.</p>
-                </div>
-              </details>
-              <details class="govuk-details govuk-!-margin-bottom-4" data-module="govuk-details">
-                <summary class="govuk-details__summary">
-                  <span class="govuk-details__summary-text">About PRNs, PERNs and evidence quality</span>
-                </summary>
-                <div class="govuk-details__text">
-                  <p class="govuk-body"><strong>PRNs</strong> (packaging waste recycling notes) and <strong>PERNs</strong> (packaging waste export recycling notes) are evidence that packaging has been recycled or exported for recycling. They are issued by accredited reprocessors and exporters.</p>
-                  <p class="govuk-body">When you accept a note in this service, it is matched to an accredited operator. This helps ensure evidence quality and supports confidence in the system. You can only use notes that appear in the service and that meet the rules for the obligation year.</p>
-                  <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener noreferrer">Read more about recycling obligations and evidence on GOV.UK (opens in new tab)</a>.</p>
-                </div>
-              </details>
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">Compliance declaration</dt>
-            <dd class="govuk-summary-list__value">{{ govukButton({
-                  text: "Make declaration",
-                  href: "#",
-                  classes: "govuk-button--secondary"
-                }) }}
-                <p>by 31 January 2027</p>
-            </dd>
-          </div><!--
-          <p>The certificate of compliance must explicitly state whether the producer has complied with its specific recycling obligations for that year.</p>
-          <p>It must include the name of the producer, the name of the approved person signing it, and the date.</p>
-          <p>The certificate must be submitted to the appropriate environmental regulator on or before 31 January of the year immediately following the relevant year</p>-->
-        </dl>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- Main table: in first tab; second tab for market information -->
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
@@ -134,7 +62,7 @@
           { text: "45.2", format: "numeric" },
           { text: "38.1", format: "numeric" },
           { text: "7.1", format: "numeric" },
-          { html: '<span class="govuk-tag govuk-tag--yellow">Outstanding</span>' }
+          { html: '<span class="govuk-tag govuk-tag--yellow">Unmet</span>' }
         ],
         [
           { html: 'Accepted' },
@@ -150,7 +78,7 @@
           { text: "18.9", format: "numeric" },
           { text: "12.0", format: "numeric" },
           { text: "6.9", format: "numeric" },
-          { html: '<span class="govuk-tag govuk-tag--yellow">Outstanding</span>' }
+          { html: '<span class="govuk-tag govuk-tag--yellow">Unmet</span>' }
         ],
         [
           { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-aluminium" name="accept-material" value="aluminium" aria-label="Accept evidence for Aluminium"><label class="govuk-label govuk-checkboxes__label" for="accept-aluminium"><span class="govuk-visually-hidden">Accept evidence for Aluminium</span></label></div></div>' },
@@ -158,7 +86,7 @@
           { text: "3.2", format: "numeric" },
           { text: "1.8", format: "numeric" },
           { text: "1.4", format: "numeric" },
-          { html: '<span class="govuk-tag govuk-tag--yellow">Outstanding</span>' }
+          { html: '<span class="govuk-tag govuk-tag--yellow">Unmet</span>' }
         ],
         [
           { html: 'Accepted' },
@@ -182,7 +110,7 @@
           { text: "0.8", format: "numeric" },
           { text: "0.3", format: "numeric" },
           { text: "0.5", format: "numeric" },
-          { html: '<span class="govuk-tag govuk-tag--yellow">Outstanding</span>' }
+          { html: '<span class="govuk-tag govuk-tag--yellow">Unmet</span>' }
         ]
       ]
     }) }}
@@ -190,6 +118,7 @@
     <div class="govuk-button-group govuk-!-margin-top-6">
       {{ govukButton({
         text: "Accept packaging notes",
+        classes: "govuk-!-margin-bottom-0",
         href: "#"
       }) }}
     </div>
@@ -425,6 +354,78 @@
             </ul>
           </div>
         </details>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary panel: single number + deadline to reduce cognitive load -->
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Compliance certification</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Target (tonnes)</dt>
+            <dd class="govuk-summary-list__value"><strong class="govuk-!-font-size-24">17.9</strong> across 4 materials</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Direct Producer Ltd 2026 recycling targets</dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukTable({
+                caption: "2026 recycling obligations",
+                captionClasses: "govuk-visually-hidden",
+                firstCellIsHeader: false,
+                head: [
+                  { text: "Met" },
+                  { text: "Unmet" }
+                ],
+                rows: [
+                  [
+                    { html: 'Glass (22.5t)<br>Steel (2.1t)<br>Wood (1.5t)' },
+                    { html: 'Paper and card (7.1t)<br>Plastic (6.9t)<br>Aluminium (1.4t)<br>Fibre based composites (0.5t)' }
+                  ]
+                ]
+              }) }}
+              <details class="govuk-details govuk-!-margin-bottom-3" data-module="govuk-details">
+                <summary class="govuk-details__summary">
+                  <span class="govuk-details__summary-text">Your 2025 packaging data and 2026 recycling targets</span>
+                </summary>
+                <div class="govuk-details__text">
+                  <p class="govuk-body">Your 2026 targets are calculated as a percentage of the packaging weight you reported for each material in your 2025 data. Each material has a separate target and must be met with PRNs or PERNs for that material only.</p>
+                  <p class="govuk-body">For example, for <strong>paper and card</strong> your target is 45.2 tonnes. You have accepted 38.1 tonnes, so you have <strong>7.1 tonnes left to accept</strong>. For <strong>plastic</strong> the target is 18.9 tonnes, with 12.0 accepted and 6.9 left. You have already met your obligations for glass (22.5t), steel (2.1t) and wood (1.5t).</p>
+                  <p class="govuk-body">The Obligations by material table shows the target, accepted and left to accept for every material. Only PRNs or PERNs from accredited reprocessors and exporters count. Evidence is verified against the regulator's accredited operator list.</p>
+                </div>
+              </details>
+              <details class="govuk-details govuk-!-margin-bottom-4" data-module="govuk-details">
+                <summary class="govuk-details__summary">
+                  <span class="govuk-details__summary-text">About PRNs, PERNs and evidence quality</span>
+                </summary>
+                <div class="govuk-details__text">
+                  <p class="govuk-body"><strong>PRNs</strong> (packaging waste recycling notes) and <strong>PERNs</strong> (packaging waste export recycling notes) are evidence that packaging has been recycled or exported for recycling. They are issued by accredited reprocessors and exporters.</p>
+                  <p class="govuk-body">When you accept a note in this service, it is matched to an accredited operator. This helps ensure evidence quality and supports confidence in the system. You can only use notes that appear in the service and that meet the rules for the obligation year.</p>
+                  <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener noreferrer">Read more about recycling obligations and evidence on GOV.UK (opens in new tab)</a>.</p>
+                </div>
+              </details>
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Compliance declaration</dt>
+            <dd class="govuk-summary-list__value">{{ govukButton({
+                  text: "Make declaration",
+                  href: "#",
+                  classes: "govuk-button--secondary"
+                }) }}
+                <p>by 31 January 2027</p>
+            </dd>
+          </div><!--
+          <p>The certificate of compliance must explicitly state whether the producer has complied with its specific recycling obligations for that year.</p>
+          <p>It must include the name of the producer, the name of the approved person signing it, and the date.</p>
+          <p>The certificate must be submitted to the appropriate environmental regulator on or before 31 January of the year immediately following the relevant year</p>-->
+        </dl>
       </div>
     </div>
   </div>
