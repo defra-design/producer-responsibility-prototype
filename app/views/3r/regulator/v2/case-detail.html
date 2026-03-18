@@ -1,0 +1,58 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Case {{ caseItem.id }} – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "Cases & investigations", href: "/3r/regulator/v2/cases" },
+      { text: caseItem.id, href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">{{ caseItem.id }}</h1>
+<p class="govuk-body-l">{{ caseItem.summary }}</p>
+
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Organisation</dt>
+    <dd class="govuk-summary-list__value"><a class="govuk-link" href="/3r/regulator/v2/organisations/{{ caseItem.organisationId }}">{{ caseItem.organisationName }}</a></dd>
+  </div>
+  {% if caseItem.assignedTo %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Assigned to</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.assignedTo }}</dd>
+  </div>
+  {% endif %}
+  {% if caseItem.dueDate %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Due date</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.dueDate }}</dd>
+  </div>
+  {% endif %}
+  {% if caseItem.closedAt %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Closed</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.closedAt }}</dd>
+  </div>
+  {% endif %}
+</dl>
+
+<h2 class="govuk-heading-m">Tasks & evidence</h2>
+<p class="govuk-body">Task assignment, document management, evidence tracking and internal notes are managed in the case workspace.</p>
+
+<p class="govuk-body"><a class="govuk-link" href="/3r/regulator/v2/cases">Back to cases</a></p>
+
+{% endblock %}

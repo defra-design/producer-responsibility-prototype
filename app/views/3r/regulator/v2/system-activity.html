@@ -1,0 +1,90 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  System activity – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "System activity", href: "/3r/regulator/v2/system-activity" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">System activity monitoring</h1>
+    <p class="govuk-body-l">Operational activity across the regulatory ecosystem. National overview, sector-level analysis.</p>
+  </div>
+</div>
+
+{% set activity = data['regulator-v2-system-activity'] or {} %}
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-one-half">
+    <h2 class="govuk-heading-m">Overview</h2>
+    <dl class="govuk-summary-list govuk-summary-list--no-border">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Total active organisations</dt>
+        <dd class="govuk-summary-list__value">{{ activity.totalActiveOrganisations }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Transactions (last 24h)</dt>
+        <dd class="govuk-summary-list__value">{{ activity.transactionsLast24h }}</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<h2 class="govuk-heading-m">Sector activity</h2>
+{% set sectorBreakdown = activity.sectorBreakdown or [] %}
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">Activity by sector</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Sector</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Active</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Submissions this month</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for s in sectorBreakdown %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ s.sector }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ s.active }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ s.submissionsThisMonth }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Activity trend (transactions by week)</h2>
+{% set trend = data['regulator-v2-activity-trend'] or [] %}
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">Weekly transaction volume</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Week</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Transactions</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for t in trend %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ t.week }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ t.transactions }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

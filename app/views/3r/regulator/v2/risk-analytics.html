@@ -1,0 +1,255 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Risk & analytics – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "#" },
+      { text: "Packaging EPR", href: "#" },
+      { text: "Risk & analytics", href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Automated risk detection and analytics</h1>
+    <p class="govuk-body-l">Identify compliance risks using the latest, verified operational data.</p>
+    {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+    {{ govukInsetText({
+      html: '<p class="govuk-body">Risk indicators include:<br><strong>drop-offs</strong>, <strong>missed obligations</strong>, <strong>transaction</strong> and <strong>financial inconsistencies</strong>.</p>
+      <a href="#" class="govuk-link">Adjust risk levers</a> to identify specific compliance risks.'
+    }) }}
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+<h2 class="govuk-heading-m">Risk scores by organisation</h2>
+{% set risks = riskScores or data['regulator-v2-risk-scores'] or [] %}
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">Risk index, priority and indicators per organisation</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Organisation</th>
+      <th scope="col" class="govuk-table__header">Priority</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Risk&nbsp;index</th>
+      <th scope="col" class="govuk-table__header">Indicators</th>
+      <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for r in risks %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="/3r/regulator/v2/organisations/{{ r.organisationId }}">{{ r.organisationName }}</a></td>
+      <td class="govuk-table__cell">
+        {% if r.category === 'High' %}
+          <span class="govuk-tag govuk-tag--red">{{ r.category }}</span>
+        {% elif r.category === 'Medium' %}
+          <span class="govuk-tag govuk-tag--yellow">{{ r.category }}</span>
+        {% else %}
+          <span class="govuk-tag govuk-tag--green">{{ r.category }}</span>
+        {% endif %}
+      </td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.score }}</td>
+      <td class="govuk-table__cell">{% if r.indicators %}{{ r.indicators | join(', ') }}{% else %}–{% endif %}</td>
+      <td class="govuk-table__cell">
+        <a href="/3r/regulator/v2/cases?create={{ r.organisationId }}" class="govuk-button govuk-button--secondary govuk-!-margin-0">Create&nbsp;case</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Risk indicators summary</h2>
+{% set riskTrend = riskIndicatorsTrend or data['regulator-v2-risk-indicators-trend'] or [] %}
+<figcaption id="risk-trend-caption" class="govuk-body-s govuk-!-margin-top-6 govuk-!-margin-bottom-4">
+  Volume of risk indicators by category: 6‑monthly figures 2021–2027 (trends fall from 2026).<br>Y-axis: volume. X-axis: year.
+</figcaption>
+<script type="application/json" id="risk-indicators-trend-json">{{ riskIndicatorsTrendJson | default('[]') | safe }}</script>
+<figure class="govuk-!-margin-bottom-4" aria-labelledby="risk-trend-caption" aria-describedby="risk-trend-caption">
+  <div id="risk-indicators-chart" class="app-line-chart app-line-chart--yoy app-line-chart--full-width" role="img" aria-labelledby="risk-trend-caption">
+    <svg class="app-line-chart__svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" focusable="false" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <title>Risk indicators trend by category (6‑monthly, 2021–2027). Four series: drop-offs, missed obligations, transaction anomalies, financial inconsistencies. Y-axis: volume. X-axis: year. Exact values are in the table under “View data in a table”.</title>
+      <g aria-hidden="true">
+        <line id="risk-trend-axis-y" x1="100" y1="25" x2="100" y2="200" stroke="#b1b4b6" stroke-width="1"/>
+        <line id="risk-trend-axis-x" x1="100" y1="200" x2="640" y2="200" stroke="#b1b4b6" stroke-width="1"/>
+      </g>
+      <g id="risk-trend-y-axis" class="app-line-chart__axis-label" aria-hidden="true"></g>
+      <g id="risk-trend-lines" aria-hidden="true"></g>
+      <g id="risk-trend-labels" class="app-line-chart__labels" aria-hidden="true"></g>
+      <g id="risk-trend-legend" class="app-line-chart__legend" aria-hidden="true"></g>
+    </svg>
+  </div>
+
+  <details class="govuk-details govuk-!-margin-top-4 govuk-!-margin-bottom-4" data-module="govuk-details" id="risk-trend-details">
+    <summary class="govuk-details__summary">
+      <span class="govuk-details__summary-text">View data in a table</span>
+    </summary>
+    <div class="govuk-details__text">
+      <table id="risk-trend-table" class="govuk-table" aria-describedby="risk-trend-table-caption">
+        <caption id="risk-trend-table-caption" class="govuk-table__caption govuk-visually-hidden">Risk indicators 2021–2027 by 6‑month period and category. Period, drop-offs, missed obligations, transaction anomalies, financial inconsistencies.</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Period</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Drop-offs</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Missed obligations</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Transaction anomalies</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Financial inconsistencies</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for row in riskTrend %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">{{ row.period }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.dropOffs }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.missedObligations }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.transactionAnomalies }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.financialInconsistencies }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script>
+    (function() {
+      var jsonEl = document.getElementById('risk-indicators-trend-json');
+      var rows = [];
+      if (jsonEl && jsonEl.textContent) {
+        try {
+          rows = JSON.parse(jsonEl.textContent);
+        } catch (e) {}
+      }
+      if (!rows.length) return;
+      var series = [
+        { key: 'dropOffs', name: 'Drop-offs', color: '#d4351c' },
+        { key: 'missedObligations', name: 'Missed obligations', color: '#1d70b8' },
+        { key: 'transactionAnomalies', name: 'Transaction anomalies', color: '#f47738' },
+        { key: 'financialInconsistencies', name: 'Financial inconsistencies', color: '#00703c' }
+      ].map(function(s) {
+        return {
+          name: s.name,
+          color: s.color,
+          values: rows.map(function(r) { return parseInt(r[s.key], 10) || 0; })
+        };
+      });
+      var linesGroup = document.getElementById('risk-trend-lines');
+      if (!linesGroup) return;
+      var padding = { left: 100, right: 40, top: 25, bottom: 55 };
+      var chartWidth = 540;
+      var chartHeight = 175;
+      var n = rows.length;
+      var yMin = 0;
+      var dataMax = Math.max.apply(null, series.reduce(function(acc, s) { return acc.concat(s.values); }, []));
+      var yMax = Math.max(100, Math.ceil((dataMax + 50) / 200) * 200);
+      var yRange = yMax - yMin || 1;
+      var xStep = chartWidth / Math.max(1, n - 1);
+      var ns = 'http://www.w3.org/2000/svg';
+      series.forEach(function(s) {
+        var points = s.values.map(function(val, i) {
+          var x = padding.left + i * xStep;
+          var y = padding.top + chartHeight - ((val - yMin) / yRange * chartHeight);
+          return x + ',' + y;
+        }).join(' ');
+        var poly = document.createElementNS(ns, 'polyline');
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', s.color);
+        poly.setAttribute('stroke-width', '2');
+        poly.setAttribute('stroke-linecap', 'round');
+        poly.setAttribute('stroke-linejoin', 'round');
+        poly.setAttribute('points', points);
+        poly.setAttribute('aria-hidden', 'true');
+        linesGroup.appendChild(poly);
+      });
+      var yAxisGroup = document.getElementById('risk-trend-y-axis');
+      if (yAxisGroup) {
+        var yStep = Math.ceil(yMax / 5 / 100) * 100 || 200;
+        if (yStep < 100) yStep = 100;
+        for (var v = 0; v <= yMax; v += yStep) {
+          var y = padding.top + chartHeight - ((v - yMin) / yRange * chartHeight);
+          var t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', padding.left - 10);
+          t.setAttribute('y', y + 4);
+          t.setAttribute('text-anchor', 'end');
+          t.setAttribute('font-size', '11');
+          t.textContent = v.toLocaleString();
+          yAxisGroup.appendChild(t);
+        }
+        var volLabel = document.createElementNS(ns, 'text');
+        volLabel.setAttribute('x', 28);
+        volLabel.setAttribute('y', padding.top + chartHeight / 2);
+        volLabel.setAttribute('text-anchor', 'middle');
+        volLabel.setAttribute('font-size', '11');
+        volLabel.setAttribute('transform', 'rotate(-90 28 ' + (padding.top + chartHeight / 2) + ')');
+        volLabel.textContent = 'Volume';
+        yAxisGroup.appendChild(volLabel);
+      }
+      var labelGroup = document.getElementById('risk-trend-labels');
+      if (labelGroup && n > 0) {
+        var yearsShown = {};
+        rows.forEach(function(row, i) {
+          var y = row.year;
+          if (y && !yearsShown[y]) {
+            yearsShown[y] = true;
+            var midIndex = i + 0.5;
+            var x = padding.left + midIndex * xStep;
+            var t = document.createElementNS(ns, 'text');
+            t.setAttribute('x', x);
+            t.setAttribute('y', 215);
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('class', 'app-line-chart__axis-label');
+            t.setAttribute('font-size', '11');
+            t.textContent = String(y);
+            labelGroup.appendChild(t);
+          }
+        });
+        var yearAxisLabel = document.createElementNS(ns, 'text');
+        yearAxisLabel.setAttribute('x', padding.left + chartWidth / 2);
+        yearAxisLabel.setAttribute('y', 242);
+        yearAxisLabel.setAttribute('text-anchor', 'middle');
+        yearAxisLabel.setAttribute('class', 'app-line-chart__axis-label');
+        yearAxisLabel.setAttribute('font-size', '11');
+        yearAxisLabel.textContent = 'Year';
+        labelGroup.appendChild(yearAxisLabel);
+      }
+      var legendGroup = document.getElementById('risk-trend-legend');
+      if (legendGroup) {
+        series.forEach(function(s, i) {
+          var x = padding.left + (i % 2) * 220;
+          var row = Math.floor(i / 2);
+          var y = 256 + row * 18;
+          var line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', x);
+          line.setAttribute('y1', y);
+          line.setAttribute('x2', x + 24);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', s.color);
+          line.setAttribute('stroke-width', '3');
+          legendGroup.appendChild(line);
+          var t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', x + 28);
+          t.setAttribute('y', y + 4);
+          t.setAttribute('class', 'app-line-chart__axis-label');
+          t.setAttribute('font-size', '12');
+          t.textContent = s.name;
+          legendGroup.appendChild(t);
+        });
+      }
+    })();
+  </script>
+{% endblock %}

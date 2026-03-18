@@ -1,0 +1,75 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Reporting & insights – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "Reporting & insights", href: "/3r/regulator/v2/reporting" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Regulatory reporting & performance insights</h1>
+    <p class="govuk-body-l">Report on regulatory performance and scheme activity. For regulatory leadership, government oversight and policy teams.</p>
+  </div>
+</div>
+
+<p class="govuk-body">Report types: compliance performance, enforcement statistics, regulatory workload analysis, scheme participation reports. Outputs: interactive dashboards, exportable reports, automated briefings.</p>
+
+{% set stats = data['regulator-v2-performance-stats'] or {} %}
+<h2 class="govuk-heading-m">Performance summary</h2>
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">Regulatory performance metrics</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Metric</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Value</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Compliance performance</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.compliancePerformance }}%</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Enforcement cases opened</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.enforcementCasesOpened }}</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Enforcement cases closed</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.enforcementCasesClosed }}</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Average case resolution (days)</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.avgCaseResolutionDays }}</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">Scheme participation rate</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.schemeParticipationRate }}%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Report options</h2>
+<ul class="govuk-list govuk-list--spaced">
+  <li><a class="govuk-link" href="#">Compliance performance report</a></li>
+  <li><a class="govuk-link" href="#">Enforcement statistics</a></li>
+  <li><a class="govuk-link" href="#">Regulatory workload analysis</a></li>
+  <li><a class="govuk-link" href="#">Scheme participation report</a></li>
+</ul>
+
+{% endblock %}

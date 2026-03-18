@@ -1,0 +1,103 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Cases & investigations – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "Cases & investigations", href: "/3r/regulator/v2/cases" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Cases & investigations</h1>
+    <p class="govuk-body-l">Manage investigations and regulatory cases. Task assignment, evidence tracking, workflow.</p>
+  </div>
+</div>
+
+{% set kanban = data['regulator-v2-kanban-cases'] or {} %}
+
+<div class="govuk-grid-row govuk-!-margin-bottom-4" role="region" aria-label="Case workflow board">
+  <div class="govuk-grid-column-one-fifth">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">New</h2>
+    <ul class="govuk-list app-regulator-kanban-column">
+      {% for c in kanban.new or [] %}
+      <li class="app-regulator-kanban-card govuk-!-margin-bottom-2">
+        <a class="govuk-link govuk-!-font-weight-bold" href="/3r/regulator/v2/cases/{{ c.id }}">{{ c.id }}</a>
+        <p class="govuk-body-s govuk-!-margin-0">{{ c.organisationName }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">{{ c.summary }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-fifth">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Under review</h2>
+    <ul class="govuk-list app-regulator-kanban-column">
+      {% for c in kanban.underReview or [] %}
+      <li class="app-regulator-kanban-card govuk-!-margin-bottom-2">
+        <a class="govuk-link govuk-!-font-weight-bold" href="/3r/regulator/v2/cases/{{ c.id }}">{{ c.id }}</a>
+        <p class="govuk-body-s govuk-!-margin-0">{{ c.organisationName }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">{{ c.summary }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">Assigned to {{ c.assignedTo }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-fifth">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Investigation</h2>
+    <ul class="govuk-list app-regulator-kanban-column">
+      {% for c in kanban.investigation or [] %}
+      <li class="app-regulator-kanban-card govuk-!-margin-bottom-2">
+        <a class="govuk-link govuk-!-font-weight-bold" href="/3r/regulator/v2/cases/{{ c.id }}">{{ c.id }}</a>
+        <p class="govuk-body-s govuk-!-margin-0">{{ c.organisationName }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">{{ c.summary }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">Due {{ c.dueDate }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-fifth">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Enforcement</h2>
+    <ul class="govuk-list app-regulator-kanban-column">
+      {% for c in kanban.enforcement or [] %}
+      <li class="app-regulator-kanban-card govuk-!-margin-bottom-2">
+        <a class="govuk-link govuk-!-font-weight-bold" href="/3r/regulator/v2/cases/{{ c.id }}">{{ c.id }}</a>
+        <p class="govuk-body-s govuk-!-margin-0">{{ c.organisationName }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">{{ c.summary }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="govuk-grid-column-one-fifth">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Closed</h2>
+    <ul class="govuk-list app-regulator-kanban-column">
+      {% for c in kanban.closed or [] %}
+      <li class="app-regulator-kanban-card app-regulator-kanban-card--closed govuk-!-margin-bottom-2">
+        <a class="govuk-link govuk-!-font-weight-bold" href="/3r/regulator/v2/cases/{{ c.id }}">{{ c.id }}</a>
+        <p class="govuk-body-s govuk-!-margin-0">{{ c.organisationName }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-1">Closed {{ c.closedAt }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .app-regulator-kanban-card { padding: 12px; background: #f3f2f1; border-left: 4px solid #1d70b8; }
+  .app-regulator-kanban-card--closed { border-left-color: #505a5f; }
+</style>
+
+{% endblock %}

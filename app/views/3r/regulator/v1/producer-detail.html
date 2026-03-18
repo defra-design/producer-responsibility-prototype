@@ -1,0 +1,86 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Producer details – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Producers", href: "/3r/regulator/producers" },
+      { text: producer.organisationName if producer is defined else producerId, href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% if not producer %}
+  <p class="govuk-body">Producer not found.</p>
+  <p class="govuk-body"><a class="govuk-link" href="/3r/regulator/producers">Back to producers</a></p>
+  {% else %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">{{ producer.organisationName }}</h1>
+    <p class="govuk-body">Companies House number: {{ producer.companiesHouseNumber }}. Confirm organisation and approved persons via Companies House.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">Details</h2>
+    <dl class="govuk-summary-list govuk-summary-list--no-border">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Registration status</dt>
+        <dd class="govuk-summary-list__value">{{ producer.registrationStatus }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Compliance status</dt>
+        <dd class="govuk-summary-list__value">
+          {% if producer.complianceStatus == 'Compliant' %}
+            <span class="govuk-tag govuk-tag--green">Compliant</span>
+          {% elif producer.complianceStatus == 'Under review' %}
+            <span class="govuk-tag govuk-tag--yellow">Under review</span>
+          {% else %}
+            <span class="govuk-tag govuk-tag--red">Non-compliant</span>
+          {% endif %}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Approved person</dt>
+        <dd class="govuk-summary-list__value">{{ producer.approvedPerson }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Last submission</dt>
+        <dd class="govuk-summary-list__value">{{ producer.lastSubmissionDate }} ({{ producer.submissionYear }})</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Obligation met</dt>
+        <dd class="govuk-summary-list__value">{{ 'Yes' if producer.obligationMet else 'No' }}</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Fees paid</dt>
+        <dd class="govuk-summary-list__value">{{ 'Yes' if producer.feesPaid else 'No' }}</dd>
+      </div>
+    </dl>
+    {% if producer.dataAnomalies and producer.dataAnomalies.length %}
+    <h2 class="govuk-heading-m">Anomalies</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      {% for a in producer.dataAnomalies %}
+      <li>{{ a }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p class="govuk-body"><a class="govuk-link" href="/3r/regulator/submissions">View submissions</a> · <a class="govuk-link" href="/3r/regulator/cases">View cases</a> · <a class="govuk-link" href="/3r/regulator/obligations">View obligations</a> · <a class="govuk-link" href="/3r/regulator/payments">View payments</a></p>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

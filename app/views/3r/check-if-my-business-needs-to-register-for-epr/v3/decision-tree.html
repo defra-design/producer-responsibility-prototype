@@ -58,19 +58,19 @@ flowchart TD
     subgraph Part1["Part 1: Eligibility checks"]
         START([Start]) --> Q1{Q1: Where is your<br/>organisation registered?}
         Q1 -->|Outside UK| R_NOTUK[Not UK:<br/>Cannot register]
-        Q1 -->|UK nation| Q2{Q2: What packaging<br/>activities do you perform?}
+        Q1 -->|UK nation| Q2{Q2: What packaging<br/>activities does your<br/>organisation perform?}
         Q2 -->|None| R_NOACT[No activities:<br/>No registration needed]
         Q2 -->|Activities selected| Q3{Q3: Is your organisation<br/>a registered charity?}
         Q3 -->|Yes| R_CHARITY[Charity:<br/>Exempt from EPR]
-        Q3 -->|No| Q4{Q4: Has your organisation<br/>ceased trading due to<br/>insolvency?}
+        Q3 -->|No| Q4{Q4: Ceased trading due to<br/>insolvency or incapacity?}
         Q4 -->|Yes| R_INSOLV[Insolvent:<br/>No registration needed]
     end
 
     Q4 -->|No| Part2
 
     subgraph Part2["Part 2: Threshold assessment"]
-        Q5{Q5: What is your<br/>annual turnover?}
-        Q5 --> Q6{Q6: How much packaging<br/>did you handle?}
+        Q5{Q5: What is your<br/>organisation's annual<br/>turnover?}
+        Q5 --> Q6{Q6: How much packaging<br/>did you handle last year?}
     end
 
     Q6 -->|£2m+ AND 50t+<br/>AND is OMP| R_OMP_L[Online marketplace:<br/>Large producer]
@@ -79,7 +79,7 @@ flowchart TD
 
     subgraph Part3["Part 3: Group assessment"]
         Q7{Q7: Is your organisation<br/>part of a corporate group?}
-        Q7 -->|Yes| Q8{Q8: Does your group<br/>meet aggregate thresholds?}
+        Q7 -->|Yes| Q8{Q8: Does your corporate<br/>group meet aggregate<br/>thresholds?}
     end
 
     Q7 -->|No / Not sure| CALC1{Individual<br/>threshold check}
@@ -125,7 +125,7 @@ flowchart TD
         [{ text: "Q1: Where is your organisation registered?" }, { text: "Outside UK" }, { text: "Cannot register for UK EPR" }],
         [{ text: "Q2: What packaging activities do you perform?" }, { text: "None of the listed activities" }, { text: "No registration needed" }],
         [{ text: "Q3: Is your organisation a registered charity?" }, { text: "Yes" }, { text: "Exempt from EPR" }],
-        [{ text: "Q4: Has your organisation ceased trading due to insolvency?" }, { text: "Yes" }, { text: "No registration needed" }]
+        [{ text: "Q4: Has your organisation ceased trading due to insolvency or incapacity?" }, { text: "Yes" }, { text: "No registration needed" }]
       ]
     }) }}
 
@@ -193,7 +193,7 @@ flowchart TD
         [{ html: "<strong class='govuk-tag govuk-tag--grey'>Not UK</strong>" }, { text: "Organisation registered outside UK" }],
         [{ html: "<strong class='govuk-tag govuk-tag--grey'>No activities</strong>" }, { text: "No obligated packaging activities" }],
         [{ html: "<strong class='govuk-tag govuk-tag--grey'>Charity</strong>" }, { text: "Registered charity (exempt)" }],
-        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Insolvent</strong>" }, { text: "Ceased trading due to insolvency/incapacity" }]
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Insolvent</strong>" }, { text: "Ceased trading due to insolvency or incapacity" }]
       ]
     }) }}
 

@@ -1,0 +1,147 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Organisation profile – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "Organisations", href: "/3r/regulator/v2/organisations" },
+      { text: organisation.organisationName or organisation.name, href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">{{ organisation.organisationName or organisation.name }}</h1>
+<p class="govuk-body-l">Organisation intelligence profile – identity, compliance, operational activity, risk, case history.</p>
+
+{# 1. Organisation Identity #}
+<h2 class="govuk-heading-m">Organisation identity</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Registration status</dt>
+    <dd class="govuk-summary-list__value">{{ organisation.registrationStatus or 'Registered' }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Companies House number</dt>
+    <dd class="govuk-summary-list__value">{{ organisation.companiesHouseNumber }}</dd>
+    <dd class="govuk-summary-list__actions"><a class="govuk-link" href="#">Verify via Companies House</a></dd>
+  </div>
+  {% if profile %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Ownership structure</dt>
+    <dd class="govuk-summary-list__value">{{ profile.ownershipStructure }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Licences</dt>
+    <dd class="govuk-summary-list__value">{{ profile.licenses | join(', ') if profile.licenses else '–' }}</dd>
+  </div>
+  {% endif %}
+</dl>
+
+{# 2. Compliance Status #}
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Compliance status</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Status</dt>
+    <dd class="govuk-summary-list__value">{{ organisation.complianceStatus or profile.complianceStatus or '–' }}</dd>
+  </div>
+  {% if profile and profile.filingHistory %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Filing history</dt>
+    <dd class="govuk-summary-list__value">
+      {% for f in profile.filingHistory %}
+        {{ f.year }}: {{ 'Submitted' if f.submitted else 'Not submitted' }}{% if not loop.last %}; {% endif %}
+      {% endfor %}
+    </dd>
+  </div>
+  {% if profile.outstandingRequirements and profile.outstandingRequirements.length %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Outstanding requirements</dt>
+    <dd class="govuk-summary-list__value">{{ profile.outstandingRequirements | join(', ') }}</dd>
+  </div>
+  {% endif %}
+  {% endif %}
+</dl>
+
+{# 3. Operational activity (if profile) #}
+{% if profile and profile.transactionVolumes %}
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Operational activity</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Transaction volume (monthly avg)</dt>
+    <dd class="govuk-summary-list__value">{{ profile.transactionVolumes.monthlyAvg }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Trend</dt>
+    <dd class="govuk-summary-list__value">{{ profile.transactionVolumes.trend }}</dd>
+  </div>
+</dl>
+{% endif %}
+
+{# 4. Risk profile #}
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Risk profile</h2>
+{% if profile %}
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Risk score</dt>
+    <dd class="govuk-summary-list__value">{{ profile.riskScore }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Category</dt>
+    <dd class="govuk-summary-list__value">
+      {% if profile.riskCategory === 'High' %}
+        <span class="govuk-tag govuk-tag--red">{{ profile.riskCategory }}</span>
+      {% elif profile.riskCategory === 'Medium' %}
+        <span class="govuk-tag govuk-tag--yellow">{{ profile.riskCategory }}</span>
+      {% else %}
+        <span class="govuk-tag govuk-tag--green">{{ profile.riskCategory }}</span>
+      {% endif %}
+    </dd>
+  </div>
+  {% if profile.riskDrivers and profile.riskDrivers.length %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Risk drivers</dt>
+    <dd class="govuk-summary-list__value">{{ profile.riskDrivers | join(', ') }}</dd>
+  </div>
+  {% endif %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Historical incidents</dt>
+    <dd class="govuk-summary-list__value">{{ profile.historicalIncidents }}</dd>
+  </div>
+</dl>
+{% else %}
+<p class="govuk-body"><a class="govuk-link" href="/3r/regulator/v2/risk-analytics">View risk & analytics</a></p>
+{% endif %}
+
+{# 5. Case history #}
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Case history</h2>
+<p class="govuk-body">Investigations and enforcement actions.</p>
+<p class="govuk-body"><a class="govuk-link" href="/3r/regulator/v2/cases">Cases & investigations</a></p>
+
+{# 6. Legitimacy verification #}
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Organisation legitimacy verification</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Companies House verified</dt>
+    <dd class="govuk-summary-list__value">{{ 'Yes' if (profile and profile.companiesHouseVerified) else 'Check required' }}</dd>
+  </div>
+  {% if profile and profile.lastAudit %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Last audit</dt>
+    <dd class="govuk-summary-list__value">{{ profile.lastAudit }}</dd>
+  </div>
+  {% endif %}
+</dl>
+
+{% endblock %}
