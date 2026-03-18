@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Reports – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Reports", href: "/3r/regulator/reports" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Reports</h1>
+    <p class="govuk-body">Produce reports on submissions, compliance, and scheme outcomes. Use RPD as the live system instead of spreadsheet trackers.</p>
+  </div>
+</div>
+
+{% set stats = data['regulator-scheme-stats'] or {} %}
+<div class="govuk-grid-row govuk-!-margin-top-6">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">Scheme summary</h2>
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Scheme outcome statistics</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Metric</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Count</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Total producers</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.totalProducers or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Compliant</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.compliantCount or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Under review</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.underReviewCount or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Non-compliant</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.nonCompliantCount or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Open cases</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.openCasesCount or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Submissions received (2025)</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.submissionsReceived2025 or 0 }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Submissions overdue (2025)</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ stats.submissionsOverdue2025 or 0 }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Regulator dashboard – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Dashboard", href: "/3r/regulator/dashboard" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Regulator dashboard</h1>
+    <p class="govuk-body-l">Assign and track producer compliance cases, submissions, and investigations. Use RPD as the live system.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row govuk-!-margin-bottom-6">
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Producers</h2>
+        <a class="govuk-link govuk-summary-card__action" href="/3r/regulator/producers">View all</a>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Total</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].totalProducers }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Compliant</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].compliantCount }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Under review</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].underReviewCount }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Non-compliant</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].nonCompliantCount }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Open cases</h2>
+        <a class="govuk-link govuk-summary-card__action" href="/3r/regulator/cases">View all</a>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body govuk-!-font-size-36 govuk-!-font-weight-bold">{{ data['regulator-scheme-stats'].openCasesCount }}</p>
+        <p class="govuk-body-s">Assign and track compliance cases and investigations.</p>
+      </div>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Submissions 2025</h2>
+        <a class="govuk-link govuk-summary-card__action" href="/3r/regulator/submissions">View all</a>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Received</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].submissionsReceived2025 }}</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Overdue</dt>
+            <dd class="govuk-summary-list__value">{{ data['regulator-scheme-stats'].submissionsOverdue2025 }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m">Quick links</h2>
+    <ul class="govuk-list govuk-list--spaced">
+      <li><a class="govuk-link" href="/3r/regulator/producers">Producers – details, approved persons, submissions, obligations, payments</a></li>
+      <li><a class="govuk-link" href="/3r/regulator/cases">Cases – assign and track compliance cases and investigations</a></li>
+      <li><a class="govuk-link" href="/3r/regulator/submissions">Submissions – versions, resubmissions, regulator decisions</a></li>
+      <li><a class="govuk-link" href="/3r/regulator/obligations">Obligations – recycling and reporting requirements, PRN</a></li>
+      <li><a class="govuk-link" href="/3r/regulator/payments">Payments – registration fees, disposal fees</a></li>
+      <li><a class="govuk-link" href="/3r/regulator/reports">Reports – submissions, compliance, scheme outcomes</a></li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+  <script src="/public/javascripts/regulator.js"></script>
+{% endblock %}

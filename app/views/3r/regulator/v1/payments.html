@@ -1,0 +1,65 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Payments – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Payments", href: "/3r/regulator/payments" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Payments</h1>
+    <p class="govuk-body">Check registration fees, disposal fees, and other payments.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% set payments = data['regulator-payments'] or [] %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Payments by producer: type, period, amount, status</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Producer ID</th>
+          <th scope="col" class="govuk-table__header">Type</th>
+          <th scope="col" class="govuk-table__header">Period</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount (£)</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Paid</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for p in payments %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="/3r/regulator/producers/{{ p.producerId }}">{{ p.producerId }}</a></td>
+          <td class="govuk-table__cell">{{ p.type }}</td>
+          <td class="govuk-table__cell">{{ p.period }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ p.amount }}</td>
+          <td class="govuk-table__cell">{{ p.status }}</td>
+          <td class="govuk-table__cell">{{ p.paidAt or '–' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if payments.length === 0 %}
+    <p class="govuk-body">No payment records found.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

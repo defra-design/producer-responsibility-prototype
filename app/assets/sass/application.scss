@@ -60,7 +60,69 @@
 }
 
 .govuk-header {
-  background-color: #000000; }
+  background-color: #000000;
+}
+
+// Regulator layout: old black GOV.UK header (per screenshot)
+// Single dark bar with white crown + GOV.UK + service name, thin blue line underneath
+body.regulator-layout .govuk-header {
+  background-color: #0b0c0c;
+  border-bottom: 4px solid #1d70b8;
+
+  .govuk-header__container {
+    border-bottom: 0;
+  }
+
+  // Logo: white crown and GOV.UK text on dark (no separate blue block)
+  .govuk-header__link--homepage,
+  .govuk-header__logo a {
+    color: #ffffff;
+    padding: 0;
+    margin: 0;
+    background: none;
+    text-decoration: none;
+
+    &:hover {
+      color: #ffffff;
+      background: none;
+      text-decoration: underline;
+    }
+
+    &:focus {
+      color: #0b0c0c;
+      background-color: #ffdd00;
+    }
+  }
+
+  // Crown and GOV.UK text white
+  .govuk-header__link--homepage .govuk-header__logotype,
+  .govuk-header__logo .govuk-header__logotype,
+  .govuk-header__link--homepage svg,
+  .govuk-header__logo svg {
+    fill: #ffffff;
+  }
+
+  .govuk-header__link--homepage,
+  .govuk-header__logo {
+    color: #ffffff;
+  }
+
+  .govuk-header__link--service-name {
+    color: #ffffff;
+  }
+
+  .govuk-header__navigation-item a {
+    color: #ffffff;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus {
+      color: #0b0c0c;
+    }
+  }
+}
 
 // 3r layout: push last service nav item (language toggle) to the right
 .govuk-service-navigation__container {
@@ -693,4 +755,32 @@
       margin-bottom: 0;
     }
   }
+}
+
+// Compliance rate trend line chart (regulator v2 risk-analytics)
+.app-line-chart {
+  max-width: 640px;
+  margin-bottom: 0;
+
+  &--full-width {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.app-line-chart__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.app-line-chart--yoy .app-line-chart__legend line {
+  stroke-linecap: round;
+}
+
+.app-line-chart__axis-label {
+  fill: #505a5f;
+  font-family: "GDS Transport", arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

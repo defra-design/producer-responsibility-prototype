@@ -1,0 +1,78 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Submission details – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Submissions", href: "/3r/regulator/submissions" },
+      { text: submission.id if submission is defined else submissionId, href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% if not submission %}
+  <p class="govuk-body">Submission not found.</p>
+  <p class="govuk-body"><a class="govuk-link" href="/3r/regulator/submissions">Back to submissions</a></p>
+{% else %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">{{ submission.id }}</h1>
+    <p class="govuk-body">{{ submission.producerName }} – {{ submission.year }} packaging data. Version {{ submission.version }}{% if submission.isResubmission %} (resubmission){% endif %}.</p>
+  </div>
+</div>
+<dl class="govuk-summary-list govuk-summary-list--no-border">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Producer</dt>
+    <dd class="govuk-summary-list__value"><a class="govuk-link" href="/3r/regulator/producers/{{ submission.producerId }}">{{ submission.producerName }}</a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Year</dt>
+    <dd class="govuk-summary-list__value">{{ submission.year }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Version</dt>
+    <dd class="govuk-summary-list__value">{{ submission.version }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Submitted</dt>
+    <dd class="govuk-summary-list__value">{{ submission.submittedAt }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Status</dt>
+    <dd class="govuk-summary-list__value">{{ submission.status }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Regulator decision</dt>
+    <dd class="govuk-summary-list__value">{{ submission.regulatorDecision or '–' }}</dd>
+  </div>
+  {% if submission.regulatorDecisionBy %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Decision by</dt>
+    <dd class="govuk-summary-list__value">{{ submission.regulatorDecisionBy }} on {{ submission.regulatorDecisionAt }}</dd>
+  </div>
+  {% endif %}
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Total tonnage</dt>
+    <dd class="govuk-summary-list__value">{{ submission.totalTonnage }} tonnes</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Packaging activities</dt>
+    <dd class="govuk-summary-list__value">{{ submission.packagingActivities | join(', ') }}</dd>
+  </div>
+</dl>
+<p class="govuk-body"><a class="govuk-link" href="/3r/regulator/obligations">Compare year-on-year / view obligations</a></p>
+{% endif %}
+
+{% endblock %}

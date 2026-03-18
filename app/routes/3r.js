@@ -5,6 +5,10 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Regulator service (RPD – assign/track cases, submissions, producers, obligations, payments, reports)
+router.use('/regulator/v2', require('./regulator-v2.js'))
+router.use('/regulator', require('./regulator.js'))
+
 // Recycling obligations dashboard (targets by material, progress, PRN/PERN)
 router.get('/obligations', function (request, response) {
   response.render('3r/obligations/index')

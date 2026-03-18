@@ -1,0 +1,36 @@
+{#
+  Regulator layout – uses the old black GOV.UK header (transactional style).
+  Use this layout for all regulator views (v1 and v2) under app/views/3r/regulator/.
+#}
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "3r regulator regulator-layout" %}
+{% set version = "3r" %}
+
+{% block header %}
+  {% set serviceName = "Regulator Service: Packaging EPR" %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk",
+    serviceName: serviceName,
+    serviceUrl: "/3r/regulator"
+  }) }}
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script>
+    (function() {
+      var list = document.querySelector('.govuk-service-navigation__list');
+      if (list) {
+        var lastLi = list.querySelector('li:last-child');
+        if (lastLi) {
+          lastLi.classList.add('app-service-nav__item--end');
+        }
+      }
+    })();
+  </script>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% include "3r/includes/chatbot.njk" %}
+{% endblock %}
