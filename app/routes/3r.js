@@ -14,6 +14,11 @@ router.get('/obligations', function (request, response) {
   response.render('3r/obligations/index')
 })
 
+// Recycling obligations – compliance certificate in first tab (v2 layout)
+router.get('/obligations/v2', function (request, response) {
+  response.render('3r/obligations/index-v2')
+})
+
 // ========================================
 // GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
 // ========================================
