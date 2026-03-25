@@ -9,18 +9,9 @@
 
   {{ govukBreadcrumbs({
     items: [
-      {
-        text: "Waste and Circular Economy",
-        href: "/3r/circular-economy"
-      },
-      {
-        text: "Packaging EPR",
-        href: "/3r/dashboard-producer-1"
-      },
-      {
-        text: "Recycling obligations",
-        href: "/3r/obligations"
-      }
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Recycling obligations", href: "/3r/obligations" }
     ]
   }) }}
   {% set showBackLink = true %}
@@ -30,155 +21,90 @@
 {% block content %}
 
 <div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Your 2026 recycling obligations</h1>
+  </div>
+</div>
+<div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">View and manage your recycling obligations</h1>
-    <p class="govuk-body-l">Your recycling targets by packaging material and progress towards meeting them with PRNs and PERNs.</p>
+    <p class="govuk-body-l">You need to accept packaging recycling notes for your target tonnage. You cannot use excess recycling notes from one material for another.</p>
+    <details class="govuk-details govuk-!-margin-bottom-6" data-module="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">About recycling notes and planning ahead</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">Packaging recycling notes (PRN) and packaging export recycling notes (PERN) are evidence that packaging waste has been recycled or exported correctly. They are issued by <a href="https://www.gov.uk/government/publications/epr-for-packaging-list-of-registered-and-accredited-reprocessors-and-exporters" target="_blank">accredited reprocessors and exporters (opens in a new tab)</a>.</p>
+        <p class="govuk-body">When you accept recycling notes in this service it ensures evidence quality. You can only use these recycling notes toward your 2026 obligations.</p>
+        <p class="govuk-body">The price of packaging waste recycling notes (PRNs and PERNs) can vary significantly according to supply and demand. Recycling notes to meet obligations in a particular material, for example plastic or glass, may not always be available.</p>
+      </div>
+    </details>
   </div>
 </div>
 
+<!-- Main table: first-tab content retained without tabs -->
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <h2 class="govuk-heading-m govuk-!-margin-top-4">2026 recycling obligations</h2>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-two-thirds">
-        <p class="govuk-body">Targets are calculated as a percentage of the packaging weight you reported. The table shows how much tonnage you have left to accept (as PRN or PERN) and an estimted market value for the remaining tonnage.</p>
-      </div>
-    </div>
-    {% from "govuk/components/radios/macro.njk" import govukRadios %}
+    
+        <h2 class="govuk-heading-m govuk-!-margin-top-0">Direct Producer Ltd - Obligations summary</h2>
 
     {{ govukTable({
-      caption: "Recycling targets",
+      caption: "2026 recycling obligations by material with indicative 2025 PRN ranges and patterns",
       captionClasses: "govuk-visually-hidden",
+      classes: "govuk-!-margin-bottom-2",
       firstCellIsHeader: false,
       head: [
-        { html: '<span class="govuk-!-font-weight-bold govuk-!-display-block">Accept all</span><div class="govuk-checkboxes govuk-checkboxes--small govuk-!-margin-top-1"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-all" aria-label="Accept all materials"><label class="govuk-label govuk-checkboxes__label" for="accept-all"><span class="govuk-visually-hidden">Accept all</span></label></div></div>' },
         { text: "Material" },
-        { text: "Target (tonnes)", format: "numeric" },
-        { text: "Accepted (tonnes)", format: "numeric" },
-        { text: "Left to accept (tonnes)", format: "numeric" },
-        { text: "Estimated value", format: "numeric" }
+        { text: "Obligation" },
+        { text: "Status" }
       ],
       rows: [
         [
-          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-paper" name="accept-material" value="paper" aria-label="Accept evidence for Paper and card"><label class="govuk-label govuk-checkboxes__label" for="accept-paper"><span class="govuk-visually-hidden">Accept evidence for Paper and card</span></label></div></div>' },
-          { html: 'Paper and card' },
-          { text: "45.2", format: "numeric" },
-          { text: "38.1", format: "numeric" },
-          { text: "7.1", format: "numeric" },
-          { html: '<span id="obligations-value-paper">£1,633</span>', format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Aluminium</a>' },
+          { text: "1.4 tonnes outstanding" },
+          { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
         ],
         [
-          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
-          { text: "Glass" },
-          { text: "22.5", format: "numeric" },
-          { text: "22.5", format: "numeric" },
-          { text: "0", format: "numeric" },
-          { text: "£0", format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Fibre based composites</a>' },
+          { text: "0.5 tonnes outstanding" },
+          { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
         ],
         [
-          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-plastic" name="accept-material" value="plastic" aria-label="Accept evidence for Plastic"><label class="govuk-label govuk-checkboxes__label" for="accept-plastic"><span class="govuk-visually-hidden">Accept evidence for Plastic</span></label></div></div>' },
-          { html: 'Plastic' },
-          { text: "18.9", format: "numeric" },
-          { text: "12.0", format: "numeric" },
-          { text: "6.9", format: "numeric" },
-          { html: '<span id="obligations-value-plastic">£5,555</span>', format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Glass</a>' },
+          { text: "0 tonnes outstanding (22.5 tonnes met)" },
+          { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
         ],
         [
-          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-aluminium" name="accept-material" value="aluminium" aria-label="Accept evidence for Aluminium"><label class="govuk-label govuk-checkboxes__label" for="accept-aluminium"><span class="govuk-visually-hidden">Accept evidence for Aluminium</span></label></div></div>' },
-          { html: 'Aluminium' },
-          { text: "3.2", format: "numeric" },
-          { text: "1.8", format: "numeric" },
-          { text: "1.4", format: "numeric" },
-          { html: '<span id="obligations-value-aluminium">£1,288</span>', format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Paper and card</a>' },
+          { text: "7.1 tonnes outstanding" },
+          { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
         ],
         [
-          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
-          { text: "Steel" },
-          { text: "2.1", format: "numeric" },
-          { text: "2.1", format: "numeric" },
-          { text: "0", format: "numeric" },
-          { text: "£0", format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Plastic</a>' },
+          { text: "6.9 tonnes outstanding" },
+          { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
         ],
         [
-          { html: '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' },
-          { text: "Wood" },
-          { text: "1.5", format: "numeric" },
-          { text: "1.5", format: "numeric" },
-          { text: "0", format: "numeric" },
-          { text: "£0", format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Steel</a>' },
+          { text: "0 tonnes outstanding (2.1 tonnes met)" },
+          { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
         ],
         [
-          { html: '<div class="govuk-checkboxes govuk-checkboxes--small"><div class="govuk-checkboxes__item"><input type="checkbox" class="govuk-checkboxes__input" id="accept-fibre" name="accept-material" value="fibre-composite" aria-label="Accept evidence for Fibre-based composite"><label class="govuk-label govuk-checkboxes__label" for="accept-fibre"><span class="govuk-visually-hidden">Accept evidence for Fibre-based composite</span></label></div></div>' },
-          { html: 'Fibre-based composite' },
-          { text: "0.8", format: "numeric" },
-          { text: "0.3", format: "numeric" },
-          { text: "0.5", format: "numeric" },
-          { html: '<span id="obligations-value-fibre">£230</span>', format: "numeric" }
+          { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Wood</a>' },
+          { text: "0 tonnes outstanding (1.5 tonnes met)" },
+          { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
         ]
       ]
     }) }}
 
     <div class="govuk-button-group govuk-!-margin-top-6">
       {{ govukButton({
-        text: "Accept packaging notes",
-        href: "#"
+        text: "Make compliance declaration",
+        href: "#",
+        classes: "govuk-button"
       }) }}
-      <a class="govuk-link govuk-link--no-visited-state" href="/3r/dashboard-producer-1">Back to dashboard</a>
+      <p>by 31 January 2027</p>
     </div>
   </div>
 </div>
-
-<script>
-  (function () {
-    var acceptAll = document.getElementById('accept-all');
-    var materialCheckboxes = document.querySelectorAll('input[name="accept-material"]');
-    if (!acceptAll || !materialCheckboxes.length) return;
-
-    acceptAll.addEventListener('change', function () {
-      materialCheckboxes.forEach(function (cb) { cb.checked = acceptAll.checked; });
-    });
-
-    function updateAcceptAll() {
-      var checked = document.querySelectorAll('input[name="accept-material"]:checked').length;
-      acceptAll.checked = checked === materialCheckboxes.length;
-      acceptAll.indeterminate = checked > 0 && checked < materialCheckboxes.length;
-    }
-    materialCheckboxes.forEach(function (cb) {
-      cb.addEventListener('change', updateAcceptAll);
-    });
-  })();
-
-  (function () {
-    var least = {
-      materials: { paper: '(1)', plastic: '(1)', aluminium: '(1)', fibre: '(1)' },
-      values: { paper: '£1,633', plastic: '£5,555', aluminium: '£1,288', fibre: '£230' },
-      total: '£8,706'
-    };
-    var cheapest = {
-      materials: { paper: '(4)', plastic: '(6)', aluminium: '(4)', fibre: '(3)' },
-      values: { paper: '£1,388', plastic: '£4,722', aluminium: '£1,095', fibre: '£196' },
-      total: '£7,401'
-    };
-
-    function applyView(view) {
-      var ids = ['paper', 'plastic', 'aluminium', 'fibre'];
-      ids.forEach(function (id) {
-        var m = document.getElementById('obligations-material-' + id);
-        var v = document.getElementById('obligations-value-' + id);
-        if (m) m.textContent = view.materials[id];
-        if (v) v.textContent = view.values[id];
-      });
-      var t = document.getElementById('obligations-total-value');
-      if (t) t.textContent = view.total;
-    }
-
-    var radios = document.querySelectorAll('input[name="obligations-sort"]');
-    radios.forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        applyView(this.value === 'cheapest' ? cheapest : least);
-      });
-    });
-  })();
-</script>
 
 {% endblock %}
