@@ -1,0 +1,96 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Recycling obligations (compliance certificate view) – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Recycling obligations", href: "/3r/obligations/v2" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Your 2026 recycling obligations</h1>
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <p class="govuk-body-l">You need to accept packaging recycling notes for your target tonnage. You cannot use excess recycling notes from one material for another.</p>
+    <details class="govuk-details govuk-!-margin-bottom-6" data-module="govuk-details">
+                <summary class="govuk-details__summary">
+                  <span class="govuk-details__summary-text">About recycling notes and evidence quality</span>
+                </summary>
+                <div class="govuk-details__text">
+                  <p class="govuk-body">Packaging recycling notes (PRN) and packaging export recycling notes (PERN) are evidence that packaging waste has been recycled or exported correctly. They are issued by <a href="https://www.gov.uk/government/publications/epr-for-packaging-list-of-registered-and-accredited-reprocessors-and-exporters" target="_blank">accredited reprocessors and exporters (opens in a new tab)</a>.</p>
+                  <p class="govuk-body">When you accept recycling notes in this service it ensures evidence quality. You can only use these recycling notes toward your 2026 obligations.</p>
+                </div>
+              </details>
+  </div>
+</div>
+
+<!-- v2: Obligation summary with example PRN price columns -->
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+        <h2 class="govuk-heading-m govuk-!-margin-top-0" id="obligation-summary-prn-price-heading">Obligation summary</h2>
+        <p class="govuk-body govuk-!-margin-bottom-4">The price of packaging waste recycling notes (PRNs and PERNs) can vary significantly according to supply and demand. Recycling notes to meet obligations in a particular material, for example plastic or glass, may not always be available.</p>
+
+        {{ govukTable({
+          caption: "2026 recycling obligations by material with indicative 2025 PRN ranges and patterns",
+          captionClasses: "govuk-visually-hidden",
+          classes: "govuk-!-margin-bottom-2",
+          firstCellIsHeader: false,
+          head: [
+            { text: "Material" },
+            { text: "Obligation" },
+            { text: "Status" }
+          ],
+          rows: [
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Aluminium</a>' },
+              { text: "3,768 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
+            ],
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Glass</a>' },
+              { text: "0 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
+            ],
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Paper, board or fibre-based composite material</a>' },
+              { text: "0 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
+            ],
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Plastic</a>' },
+              { text: "3,606 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
+            ],
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Steel</a>' },
+              { text: "278 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--yellow">Not met</span>' }
+            ],
+            [
+              { html: '<a class="govuk-link govuk-!-font-weight-bold" href="#">Wood</a>' },
+              { text: "0 tonnes outstanding" },
+              { html: '<span class="govuk-tag govuk-tag--green">Met</span>' }
+            ]
+          ]
+        }) }}
+  </div>
+</div>
+
+
+{% endblock %}
