@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+
+    <form method="POST" action="/3r/pom/report-creator/v3/designed-for-business-answer">
+
+      {{ govukRadios({
+        name: "designed-for-business",
+        idPrefix: "designed-for-business",
+        fieldset: {
+          legend: {
+            text: "Is the product designed only for use by a business or public institution?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Consider the size, weight, and distribution channels. For example, a 20kg drum of jam is designed for business use, while a 350g jar is designed for consumers."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it is designed only for business use"
+          },
+          {
+            value: "no",
+            text: "No, it could be used by consumers"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <form method="POST" action="/3r/pom/report-creator/v3/material-type-answer">
+      {% if data['producer-status'] == 'large' %}
+      {{ govukRadios({
+        name: "material-type",
+        idPrefix: "material-type",
+        fieldset: {
+          legend: {
+            text: "What material is the packaging made of?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select the main material. As a large producer, you must specify whether plastic is rigid or flexible."
+        },
+        items: [
+          { value: "aluminium", text: "Aluminium" },
+          { value: "fibre-composite", text: "Fibre-based composite" },
+          { value: "glass", text: "Glass" },
+          { value: "paper-board", text: "Paper or board" },
+          { value: "plastic-flexible", text: "Plastic - flexible", hint: { text: "Soft plastic that can be easily bent or scrunched, such as bags, films, and pouches." } },
+          { value: "plastic-rigid", text: "Plastic - rigid", hint: { text: "Hard plastic that holds its shape, such as bottles, tubs, and trays." } },
+          { value: "steel", text: "Steel" },
+          { value: "wood", text: "Wood" },
+          { value: "other", text: "Other" }
+        ]
+      }) }}
+      {% else %}
+      {{ govukRadios({
+        name: "material-type",
+        idPrefix: "material-type",
+        fieldset: {
+          legend: {
+            text: "What material is the packaging made of?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select the main material." },
+        items: [
+          { value: "aluminium", text: "Aluminium" },
+          { value: "fibre-composite", text: "Fibre-based composite" },
+          { value: "glass", text: "Glass" },
+          { value: "paper-board", text: "Paper or board" },
+          { value: "plastic", text: "Plastic" },
+          { value: "steel", text: "Steel" },
+          { value: "wood", text: "Wood" },
+          { value: "other", text: "Other" }
+        ]
+      }) }}
+      {% endif %}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,295 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+
+    <form method="POST" action="/3r/pom/report-creator/v3/public-bins-answer">
+
+      {{ govukRadios({
+        name: "public-bins",
+        idPrefix: "public-bins",
+        fieldset: {
+          legend: {
+            text: "Is the item on the list of packaging that commonly ends up in public bins?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: "<p class='govuk-hint'>View  <a href='#' class='open-guidance-modal' data-target='packaging-public-bins'>the list</a>. Common examples include:</p>
+          <ul class='govuk-hint govuk-list govuk-list--bullet'>
+            <li>confectionery wrappers under 230g</li>
+            <li>crisp packets under 60g</li>
+            <li>takeaway food wrappers and containers</li>
+            <li>cartons under 850ml</li>
+            <li>single-serve drinks containers</li>
+          </ul>"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+
+<!-- Guidance Modal Lightbox -->
+<div class="guidance-modal-overlay" id="guidance-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guidance-modal-title">
+  <div class="guidance-modal">
+    <div class="guidance-modal__header">
+      <span class="guidance-modal__header-icon" aria-hidden="true">ⓘ</span>
+      <span class="guidance-modal__header-title" id="guidance-modal-title">Extended Producer Responsibility (EPR) for packaging guidance</span>
+      <button class="guidance-modal__close" id="close-guidance-modal" type="button" aria-label="Close guidance">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="guidance-modal__body">
+      <div class="guidance-modal__content" id="guidance-content">
+        <h2 class="govuk-heading-l" id="guidance-what-is-epr">What is EPR?</h2>
+        <p class="govuk-body">Extended Producer Responsibility (EPR) is a policy that shifts the financial burden of managing packaging waste from local authorities to <strong>producers</strong>. It treats packaging with a "cradle-to-grave" responsibility.</p>
+        <p class="govuk-body">EPR incentivizes companies to design more sustainable packaging through fee modulation based on recyclability.</p>
+        <h3 class="govuk-heading-m" id="guidance-thresholds">Thresholds for small and large producers</h3>
+        <p class="govuk-body">Obligations are determined by your organisation's annual turnover and the total weight of packaging you supply or import.</p>
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">Producer size</th>
+              <th scope="col" class="govuk-table__header">Turnover</th>
+              <th scope="col" class="govuk-table__header">Packaging tonnage</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Small producer</td>
+              <td class="govuk-table__cell">> £1m up to £2m</td>
+              <td class="govuk-table__cell">> 25 tonnes</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Small producer (alt)</td>
+              <td class="govuk-table__cell">> £1m</td>
+              <td class="govuk-table__cell">25 to 50 tonnes</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">Large producer</td>
+              <td class="govuk-table__cell">≥ £2m</td>
+              <td class="govuk-table__cell">> 50 tonnes</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="govuk-heading-m" id="packaging-public-bins">Packaging that commonly ends up in public bins</h3>
+
+        <ul class="govuk-list govuk-list--bullet">
+          <li>packaging provided to consumers with take-away food or drink, including wraps, boxes, cups, cup-holders, bags and paper</li>
+          <li>packaging on confectionery, where the confectionery weighs less than 230g, including chewing gum packaging and chocolate wrappers</li>
+          <li>packaging on cigarettes, cigars, tobacco, e-cigarettes and vaping refills</li>
+          <li>packaging around straws - for example, a paper or cellophane wrapper crisp packets or packaging on other savoury snacks, where the crisps or snacks weigh less than 60g</li>
+          <li>packaging on single portions of food which can be consumed immediately without further preparation, including sausage rolls, sushi, sandwiches, biscuits and individual cakes</li>
+          <li>cartons holding 850ml or less of drink, whose contents can be consumed immediately without dilution</li>
+          <li>pouches containing less than 600ml of drink, whose contents can be consumed immediately without dilution</li>
+        </ul>
+      </div>
+
+      <div class="guidance-modal__sidebar">
+        <h3 class="govuk-heading-s">Help topics</h3>
+        <ul class="guidance-modal__nav">
+          <li><a href="#guidance-what-is-epr" class="guidance-modal__nav-link" data-target="guidance-what-is-epr">What is EPR?</a></li>
+          <li><a href="#guidance-thresholds" class="guidance-modal__nav-link" data-target="guidance-thresholds">Thresholds</a></li>
+          <li><a href="#packaging-public-bins" class="guidance-modal__nav-link" data-target="packaging-public-bins">Packaging that commonly ends up in public bins</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="guidance-modal__footer">
+      <p class="govuk-body">Need help? Read the <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" target="_blank" rel="noopener noreferrer">full EPR guidance on GOV.UK (opens in new tab)</a>.</p>
+      <button class="govuk-button govuk-button--secondary" id="close-guidance-modal-btn">Close help</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('guidance-modal');
+    var modalDialog = modal.querySelector('.guidance-modal');
+    var openBtns = document.querySelectorAll('.open-guidance-modal');
+    var closeBtn = document.getElementById('close-guidance-modal');
+    var closeFooterBtn = document.getElementById('close-guidance-modal-btn');
+    var contentArea = document.getElementById('guidance-content');
+    var navLinks = document.querySelectorAll('.guidance-modal__nav-link');
+    var lastOpenBtn = null;
+
+    function getFocusableElements() {
+      return modalDialog.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+    }
+
+    function openModal(e, targetSection) {
+      e.preventDefault();
+      lastOpenBtn = e.currentTarget;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+      if (targetSection) {
+        var targetElement = document.getElementById(targetSection);
+        if (targetElement && contentArea) {
+          setTimeout(function() {
+            var offsetTop = targetElement.offsetTop - contentArea.offsetTop;
+            contentArea.scrollTo({
+              top: offsetTop - 20,
+              behavior: 'smooth'
+            });
+            var matchingNavLink = document.querySelector('.guidance-modal__nav-link[data-target="' + targetSection + '"]');
+            if (matchingNavLink) {
+              setActiveLink(matchingNavLink);
+            }
+          }, 100);
+        }
+      } else {
+        setActiveLink(navLinks[0]);
+      }
+    }
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastOpenBtn) {
+        lastOpenBtn.focus();
+      }
+    }
+
+    function setActiveLink(activeLink) {
+      navLinks.forEach(function(link) {
+        link.classList.remove('guidance-modal__nav-link--active');
+      });
+      if (activeLink) {
+        activeLink.classList.add('guidance-modal__nav-link--active');
+      }
+    }
+
+    function trapFocus(e) {
+      if (modal.getAttribute('aria-hidden') === 'true') return;
+      var focusableElements = getFocusableElements();
+      var firstElement = focusableElements[0];
+      var lastElement = focusableElements[focusableElements.length - 1];
+      if (e.key === 'Tab') {
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+    }
+
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        var targetId = this.getAttribute('data-target');
+        var targetElement = document.getElementById(targetId);
+        if (targetElement && contentArea) {
+          var offsetTop = targetElement.offsetTop - contentArea.offsetTop;
+          contentArea.scrollTo({
+            top: offsetTop - 20,
+            behavior: 'smooth'
+          });
+          setActiveLink(this);
+        }
+      });
+    });
+
+    if (contentArea) {
+      contentArea.addEventListener('scroll', function() {
+        var scrollTop = contentArea.scrollTop;
+        var activeLink = null;
+        navLinks.forEach(function(link) {
+          var targetId = link.getAttribute('data-target');
+          var targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            var elementTop = targetElement.offsetTop - contentArea.offsetTop;
+            if (scrollTop >= elementTop - 50) {
+              activeLink = link;
+            }
+          }
+        });
+        if (activeLink) {
+          setActiveLink(activeLink);
+        }
+      });
+    }
+
+    openBtns.forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        var targetSection = this.getAttribute('data-target');
+        openModal(e, targetSection);
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    closeFooterBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (modal.getAttribute('aria-hidden') === 'false') {
+        if (e.key === 'Escape') {
+          closeModal();
+        }
+        trapFocus(e);
+      }
+    });
+  });
+</script>
+
+{% endblock %}
