@@ -1,8 +1,69 @@
-# CLAUDE.md — Producer Responsibility Prototype
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+npm run dev     # Start dev server with hot reload (use this during active development)
+npm run serve   # Start without hot reload
+npm run start   # Production start
+```
+
+The server runs on http://localhost:3000 by default.
+
+---
 
 ## Project overview
 
 This is a GOV.UK Prototype Kit (v13) project built with Nunjucks templates and Express routes. It prototypes producer responsibility services (Packaging EPR, DWT, etc.) under the `3r` namespace. All work must follow the GOV.UK Design System and GOV.UK Service Standard.
+
+---
+
+## Service areas and router structure
+
+All routes are mounted in `app/routes.js`, which delegates to three sub-routers:
+
+| Mount point | Router file | Covers |
+|---|---|---|
+| `/v2` | `app/routes/v2.js` | Legacy registration flow |
+| `/testing` | `app/routes/testing.js` | Testing/staging pages |
+| `/3r` | `app/routes/3r.js` | All active producer responsibility work |
+
+`app/routes/3r.js` is the primary routes file. It in turn mounts:
+- `/3r/regulator` → `routes/regulator.js` (case/submission management)
+- `/3r/regulator/v2` → `routes/regulator-v2.js` (updated regulator view)
+
+Active service areas under `/3r`:
+
+| URL prefix | Purpose |
+|---|---|
+| `/3r/pom/report-creator/` | POM packaging data entry (unversioned baseline) |
+| `/3r/pom/report-creator/v2/` | Optimised POM flow (current) — uses `v2Get`/`v2Post` helpers |
+| `/3r/pom/report-creator/v3/` | Next iteration of POM flow (add `v3Get`/`v3Post` when building out) |
+| `/3r/check-registration/v1/` | EPR eligibility checker v1 |
+| `/3r/check-registration/v2/` | EPR eligibility checker v2 (adds inline validation) |
+| `/3r/check-registration/v3/` | EPR eligibility checker v3 |
+| `/3r/regulator/` | Regulator dashboard (cases, submissions, obligations, payments) |
+| `/3r/obligations/` | Recycling obligations targets and PRN/PERN tracking |
+| `/3r/enrolment/` | Organisation enrolment (account creation, address, compliance scheme) |
+
+Views mirror the URL structure under `app/views/3r/`.
+
+### `v2Get` / `v2Post` helpers
+
+These shorthand functions in `3r.js` reduce boilerplate for the POM v2 flow:
+
+```js
+function v2Get(path, viewName) { /* renders 3r/pom/report-creator/v2/<path> */ }
+function v2Post(path, fn)      { /* registers POST at /pom/report-creator/v2/<path> */ }
+```
+
+When adding a new version (e.g. v3), define equivalent `v3Get`/`v3Post` helpers at the bottom of `3r.js` with the appropriate base path.
+
+### Prototype error validation toggle
+
+A session flag `errorValidation` (set via `POST /3r/prototype-settings/error-validation`) enables/disables field validation. Check it in POST handlers using the `isValidationEnabled(request)` helper defined in `3r.js`. Store error flags as `error-<field-name>` in session and check them in the view.
 
 ---
 
