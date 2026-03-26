@@ -1,0 +1,49 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You do not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "You do not need to register",
+      html: "Charities are not affected by EPR"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">Your organisation is a registered charity.</p>
+
+    <p class="govuk-body">Charities are exempt from extended producer responsibility for packaging obligations.</p>
+
+    <p class="govuk-body">Read the full guidance on <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">who is affected by EPR</a>.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v4/start">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

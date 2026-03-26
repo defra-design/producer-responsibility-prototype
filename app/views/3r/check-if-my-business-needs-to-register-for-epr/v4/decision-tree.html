@@ -1,0 +1,431 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Decision tree – Check if your business needs to register for EPR – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v4/start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Check if your business needs to register decision tree</h1>
+    
+    <p class="govuk-body-l">This diagram shows the flow of questions to determine if your organisation needs to register for extended producer responsibility (EPR) for packaging.</p>
+
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">About this diagram</span>
+      </summary>
+      <div class="govuk-details__text">
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Blue boxes</strong> are questions</li>
+          <li><strong>Dark green boxes</strong> are outcomes where registration is required</li>
+          <li><strong>Dark grey boxes</strong> are outcomes where registration is not required</li>
+          <li>The flow has 8 questions maximum, with 4 early exits for organisations that don't need to register</li>
+          <li>Producer classification depends on both turnover and packaging tonnage thresholds</li>
+        </ul>
+        <p class="govuk-body govuk-!-margin-top-4">Below the diagram, each question page is set out with the same heading, hint, answer options and expandable details as in the journey. A shorter text summary of the flow follows that.</p>
+      </div>
+    </details>
+
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="#question-pages">Skip to question page copy (headings, hints, options and details)</a></li>
+      <li><a class="govuk-link" href="#flow-summary">Skip to text summary of the flow</a></li>
+    </ul>
+
+    <div class="decision-tree-container" role="img" aria-label="Decision tree flowchart showing the check if business needs to register for EPR process. A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Eligibility checks"]
+        START([Start]) --> Q1{Q1: Where is your<br/>organisation registered?}
+        Q1 -->|Outside UK| R_NOTUK[Not UK:<br/>Cannot register]
+        Q1 -->|UK nation| Q2{Q2: What packaging<br/>activities does your<br/>organisation perform?}
+        Q2 -->|None| R_NOACT[No activities:<br/>No registration needed]
+        Q2 -->|Activities selected| Q3{Q3: Is your organisation<br/>a registered charity?}
+        Q3 -->|Yes| R_CHARITY[Charity:<br/>Exempt from EPR]
+        Q3 -->|No| Q4{Q4: Has your organisation ceased<br/>trading due to insolvency or<br/>incapacity?}
+        Q4 -->|Yes| R_INSOLV[Insolvent:<br/>No registration needed]
+    end
+
+    Q4 -->|No| Part2
+
+    subgraph Part2["Part 2: Threshold assessment"]
+        Q5{Q5: What was your<br/>organisation's annual<br/>turnover?}
+        Q5 --> Q6{Q6: How much packaging<br/>did you handle last year?}
+    end
+
+    Q6 -->|£2m+ AND 50t+<br/>AND online<br/>marketplace operator| R_OMP_L[Online marketplace<br/>operator: large producer]
+    Q6 -->|£2m+ AND 50t+<br/>not marketplace operator| R_LARGE[Large producer:<br/>Must register]
+    Q6 -->|Below large<br/>thresholds| Part3
+
+    subgraph Part3["Part 3: Group assessment"]
+        Q7{Q7: Is your organisation part of<br/>a corporate group where two or<br/>more members are also packaging<br/>producers?}
+        Q7 -->|Yes| Q8{Q8: Has your corporate group<br/>checked the combined turnover<br/>and total packaging supplied for<br/>all group members?}
+    end
+
+    Q7 -->|No| CALC1{Individual<br/>threshold check}
+    
+    CALC1 -->|Under £1m OR<br/>under 25t| R_BELOW[Below threshold:<br/>No registration needed]
+    CALC1 -->|Online<br/>marketplace operator| R_OMP_S[Online marketplace<br/>operator: small producer]
+    CALC1 -->|£2m+ AND 50t+| R_LARGE2[Large producer:<br/>Must register]
+    CALC1 -->|Meets small<br/>threshold| R_SMALL[Small producer:<br/>Must register]
+
+    Q8 -->|Does not meet| R_BELOW2[Below threshold:<br/>No registration needed]
+    Q8 -->|Online<br/>marketplace operator| R_OMP_G[Online marketplace<br/>operator: by group size]
+    Q8 -->|Meets large| R_LARGE3[Large producer:<br/>Must register]
+    Q8 -->|Meets small| R_SMALL2[Small producer:<br/>Must register]
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef mustRegister fill:#00703c,color:#fff,stroke:#005a30
+    classDef noRegister fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    classDef calc fill:#912b88,color:#fff,stroke:#6f2266
+    
+    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8 question
+    class R_LARGE,R_LARGE2,R_LARGE3,R_SMALL,R_SMALL2,R_OMP_L,R_OMP_S,R_OMP_G mustRegister
+    class R_NOTUK,R_NOACT,R_CHARITY,R_INSOLV,R_BELOW,R_BELOW2 noRegister
+    class CALC1 calc
+    class START start
+      </pre>
+    </div>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="question-pages">Question pages (same content as the journey)</h2>
+    <p class="govuk-body">Each block below matches the page up to and including the main heading (H1), with the same hint text, answer labels and optional details as on the live question pages in this prototype.</p>
+
+    <h3 class="govuk-heading-m" id="question-page-q1">Question 1</h3>
+    <h4 class="govuk-heading-s">Where is your organisation registered?</h4>
+    <p class="govuk-body">Select the UK nation where your organisation has its registered office or principal place of business. This determines which environmental regulator you will deal with.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>England</li>
+      <li>Scotland</li>
+      <li>Wales</li>
+      <li>Northern Ireland</li>
+      <li>Registered outside of UK</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q2">Question 2</h3>
+    <h4 class="govuk-heading-s">What packaging activities does your organisation perform?</h4>
+    <p class="govuk-body">Select all that apply.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Brand owner</strong> — You supply packaged goods to the UK market under your own brand</li>
+      <li><strong>Packer/filler</strong> — You pack or fill goods into packaging</li>
+      <li><strong>Importer</strong> — You import packaged products into the UK to sell, or you are the first UK owner of imported packaged products</li>
+      <li><strong>Distributor</strong> — You supply empty packaging to other businesses</li>
+      <li><strong>Service provider</strong> — You hire or loan out reusable packaging</li>
+      <li><strong>Seller</strong> — You sell empty or filled packaging directly to end consumers</li>
+      <li><strong>Online marketplace operator</strong> — You operate a website or app that allows non-UK businesses to sell their goods into the UK</li>
+      <li><strong>None of these</strong></li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q3">Question 3</h3>
+    <h4 class="govuk-heading-s">Is your organisation a registered charity?</h4>
+    <p class="govuk-body">This means a charity within the legal meaning of <a class="govuk-link" href="https://www.legislation.gov.uk/ukpga/2011/25/section/1" rel="noreferrer noopener" target="_blank">section 1(1) of the Charities Act 2011 (opens in a new tab)</a> or <a class="govuk-link" href="https://www.legislation.gov.uk/ukpga/2010/4/section/202" rel="noreferrer noopener" target="_blank">section 202 of the Corporation Tax Act 2010 (opens in a new tab)</a>.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Yes</li>
+      <li>No</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q4">Question 4</h3>
+    <h4 class="govuk-heading-s">Has your organisation ceased trading due to insolvency or incapacity?</h4>
+    <p class="govuk-body">Insolvency includes administration, liquidation, or the appointment of a receiver. Incapacity relates to sole traders who can no longer carry out their role due to illness, for example.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Yes</li>
+      <li>No</li>
+    </ul>
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q5">Question 5</h3>
+    <h4 class="govuk-heading-s">What was your organisation's annual turnover?</h4>
+    <p class="govuk-body">Base this on your most recent annual accounts before 7 April of the relevant year.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Less than £1 million</li>
+      <li>£1 million to less than £2 million</li>
+      <li>£2 million or more</li>
+    </ul>
+    {{ govukDetails({
+      summaryText: "What counts as turnover?",
+      html: '
+        <p class="govuk-body">Turnover is the total value of sales your organisation made during the financial year.</p>
+        <p class="govuk-body">This includes:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>sales of goods and services</li>
+          <li>commissions received</li>
+          <li>tips and gratuities</li>
+        </ul>
+        <p class="govuk-body">It does not include VAT or money from selling business assets.</p>
+      '
+    }) }}
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q6">Question 6</h3>
+    <h4 class="govuk-heading-s">How much packaging did you handle last year?</h4>
+    <p class="govuk-body">This is the total weight of all packaging your organisation imported or supplied to the UK market in the previous calendar year.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Less than 25 tonnes</li>
+      <li>25 tonnes to less than 50 tonnes</li>
+      <li>50 tonnes or more</li>
+    </ul>
+    {{ govukDetails({
+      summaryText: "What packaging should I include?",
+      html: '
+        <p class="govuk-body">Include all packaging that you:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>imported into the UK</li>
+          <li>supplied to the UK market under your own brand</li>
+          <li>packed or filled with goods</li>
+          <li>distributed as empty packaging</li>
+          <li>hired or loaned as reusable packaging</li>
+          <li>sold directly to end consumers</li>
+        </ul>
+        <p class="govuk-body">This should be the combined total from all your packaging activities.</p>
+      '
+    }) }}
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q7">Question 7</h3>
+    <h4 class="govuk-heading-s">Is your organisation part of a corporate group where two or more members are also packaging producers?</h4>
+    <p class="govuk-body">A corporate group means a parent company and its subsidiaries.</p>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong></p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Yes</li>
+      <li>No</li>
+    </ul>
+    {{ govukDetails({
+      summaryText: "Why does this matter?",
+      html: '
+        <p class="govuk-body">If your organisation is part of a corporate group, the thresholds for EPR registration may be calculated at the group level.</p>
+        <p class="govuk-body">This means if the group collectively meets the packaging turnover and tonnage thresholds for EPR, all producer members within the group will have to register. They will have to register regardless of their individual turnover or tonnage.</p>
+      '
+    }) }}
+
+    <h3 class="govuk-heading-m govuk-!-margin-top-8" id="question-page-q8">Question 8</h3>
+    <h4 class="govuk-heading-s">Has your corporate group checked the combined turnover and total packaging supplied for all group members?</h4>
+    <p class="govuk-body govuk-!-margin-bottom-1"><strong class="govuk-!-font-weight-bold">Options</strong> (which appear depends on your answers to turnover and packaging questions)</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Yes – the group meets the large producer threshold</strong> — Combined turnover of £2 million or more and combined packaging of 50 tonnes or more</li>
+      <li><strong>Yes – the group meets the small producer threshold</strong> — Combined turnover of £1 million or more and combined packaging of 25 tonnes or more (but below large producer thresholds) <span class="govuk-body-s">(not shown if you already meet the large producer threshold on your own figures)</span></li>
+      <li><strong>Yes – the group does not meet either threshold</strong> <span class="govuk-body-s">(only shown if your own turnover and packaging are below both small and large producer thresholds)</span></li>
+      <li><strong>No – we have not checked the group totals yet</strong></li>
+    </ul>
+    {{ govukWarningText({
+      text: "If your group meets the threshold, all producer members within the group must register, even if they individually fall below the threshold.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible govuk-!-margin-top-8">
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-2" id="flow-summary">Flow summary</h2>
+    <p class="govuk-body">For the exact wording on each step (hints, options and details), see <a class="govuk-link" href="#question-pages">question pages (same content as the journey)</a> above.</p>
+
+    <h3 class="govuk-heading-m">Part 1: Eligibility checks</h3>
+    <p class="govuk-body">The first 4 questions determine if your organisation is eligible to register, or if it's exempt from EPR requirements.</p>
+
+    {{ govukTable({
+      caption: "Early exit conditions",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question" },
+        { text: "Exit condition" },
+        { text: "Result" }
+      ],
+      rows: [
+        [{ text: "Q1: Where is your organisation registered?" }, { text: "Outside UK" }, { text: "Cannot register for UK EPR" }],
+        [{ text: "Q2: What packaging activities does your organisation perform?" }, { text: "None of these" }, { text: "No registration needed" }],
+        [{ text: "Q3: Is your organisation a registered charity?" }, { text: "Yes" }, { text: "Exempt from EPR" }],
+        [{ text: "Q4: Has your organisation ceased trading due to insolvency or incapacity?" }, { text: "Yes" }, { text: "No registration needed" }]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Part 2: Threshold assessment</h3>
+    <p class="govuk-body">Questions 5 and 6 capture your turnover and packaging tonnage to determine your producer classification.</p>
+
+    {{ govukTable({
+      caption: "Questions (same wording as the journey)",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Step" },
+        { text: "Question" }
+      ],
+      rows: [
+        [{ text: "Q5" }, { text: "What was your organisation's annual turnover?" }],
+        [{ text: "Q6" }, { text: "How much packaging did you handle last year?" }]
+      ]
+    }) }}
+
+    {{ govukTable({
+      caption: "Producer thresholds",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Classification" },
+        { text: "Turnover requirement" },
+        { text: "Packaging requirement" }
+      ],
+      rows: [
+        [{ html: "<strong class='govuk-tag govuk-tag--green'>Large producer</strong>" }, { text: "£2 million or more" }, { text: "50 tonnes or more" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--blue'>Small producer</strong>" }, { text: "£1 million to £2 million" }, { text: "25 to 50 tonnes" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Below threshold</strong>" }, { text: "Under £1 million" }, { text: "Under 25 tonnes" }]
+      ]
+    }) }}
+
+    {{ govukWarningText({
+      text: "Both turnover AND packaging thresholds must be met. If either is below the minimum, the organisation does not need to register (unless part of a group that meets thresholds).",
+      iconFallbackText: "Important"
+    }) }}
+
+    <h3 class="govuk-heading-m">Part 3: Corporate group assessment</h3>
+    <p class="govuk-body">If your organisation is part of a corporate group, the aggregate thresholds of the entire group may apply instead of your individual thresholds.</p>
+
+    {{ govukTable({
+      caption: "Questions (same wording as the journey)",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Step" },
+        { text: "Question" }
+      ],
+      rows: [
+        [{ text: "Q7" }, { text: "Is your organisation part of a corporate group where two or more members are also packaging producers?" }],
+        [{ text: "Q8" }, { text: "Has your corporate group checked the combined turnover and total packaging supplied for all group members?" }]
+      ]
+    }) }}
+
+    {{ govukInsetText({
+      text: "A small subsidiary of a large corporate group may still have large producer obligations if the group as a whole meets the large producer thresholds."
+    }) }}
+
+    <h3 class="govuk-heading-m">Online marketplace operators</h3>
+    <p class="govuk-body">If you selected <strong>Online marketplace operator</strong> as one of your packaging activities, you will be directed to specific guidance about your obligations as an online marketplace operator, which may differ from standard producers.</p>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Result outcomes</h2>
+
+    <h3 class="govuk-heading-m">Must register</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Result" },
+        { text: "Condition" },
+        { text: "Key obligations" }
+      ],
+      rows: [
+        [{ html: "<strong class='govuk-tag govuk-tag--green'>Large producer</strong>" }, { text: "£2m+ turnover AND 50t+ packaging" }, { text: "Report twice yearly, buy packaging recycling notes (PRNs) and packaging export recycling notes (PERNs), pay waste management fee" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--blue'>Small producer</strong>" }, { text: "£1m-£2m turnover AND 25t-50t packaging" }, { text: "Report once yearly, pay registration fee" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--purple'>Online marketplace operator</strong>" }, { text: "Online marketplace operator activity and meets relevant threshold" }, { text: "Obligations vary based on size classification" }]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Does not need to register</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Result" },
+        { text: "Condition" }
+      ],
+      rows: [
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Below threshold</strong>" }, { text: "Under £1m turnover OR under 25t packaging" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Not UK</strong>" }, { text: "Organisation registered outside UK" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>No activities</strong>" }, { text: "No obligated packaging activities" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Charity</strong>" }, { text: "Registered charity (exempt)" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--grey'>Insolvent</strong>" }, { text: "Ceased trading due to insolvency or incapacity" }]
+      ]
+    }) }}
+
+    <div class="govuk-button-group govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Start the checker",
+        href: "/3r/check-if-my-business-needs-to-register-for-epr/v4/start"
+      }) }}
+      {{ govukButton({
+        text: "View flow documentation",
+        href: "/3r/check-if-my-business-needs-to-register-for-epr/v4/flow",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .decision-tree-container {
+    background: #f3f2f1;
+    padding: 20px;
+    border-radius: 0;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    /* Allow keyboard scrolling */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .decision-tree-container:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 0;
+  }
+  
+  .mermaid {
+    background: #fff;
+    padding: 20px;
+  }
+  
+  /* Ensure sufficient contrast for Mermaid edge labels */
+  .mermaid .edgeLabel {
+    background-color: #fff !important;
+    color: #0b0c0c !important;
+    padding: 2px 4px;
+  }
+  
+  /* High contrast mode support */
+  @media (forced-colors: active) {
+    .decision-tree-container {
+      border: 2px solid currentColor;
+    }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ 
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#1d70b8',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#003078',
+      lineColor: '#505a5f',
+      secondaryColor: '#f3f2f1',
+      tertiaryColor: '#fff'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 50
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-charity-status'] %}Error: {% endif %}Is your organisation a registered charity? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v4/packaging-activities"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-charity-status'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if your organisation is a registered charity",
+            href: "#charity-status"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/check-registration/v4/charity-status-answer">
+
+      {{ govukRadios({
+        name: "charity-status",
+        idPrefix: "charity-status",
+        fieldset: {
+          legend: {
+            text: "Is your organisation a registered charity?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: 'This means a charity within the legal meaning of <a class="govuk-link" href="https://www.legislation.gov.uk/ukpga/2011/25/section/1" rel="noreferrer noopener" target="_blank">section 1(1) of the Charities Act 2011</a> or <a class="govuk-link" href="https://www.legislation.gov.uk/ukpga/2010/4/section/202" rel="noreferrer noopener" target="_blank">section 202 of the Corporation Tax Act 2010</a>.'
+        },
+        errorMessage: { text: "Select yes if your organisation is a registered charity" } if data['error-charity-status'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['charity-status'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['charity-status'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
