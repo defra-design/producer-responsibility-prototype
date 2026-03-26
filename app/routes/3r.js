@@ -1270,6 +1270,301 @@ router.get('/pom/report-creator/v2/remove-result', function (req, res) {
   return res.redirect(`/${reportCreatorV2Base}/result-summary`)
 })
 
+// =====================================================
+// Report Creator V3
+// =====================================================
+
+var reportCreatorV3Base = version + '/pom/report-creator/v3'
+var reportCreatorV3View = '3r/pom/report-creator/v3'
+
+// Change links from result summary use ?return=summary; POST handlers shortcut back when possible
+router.use('/pom/report-creator/v3', function (req, res, next) {
+  if (req.method === 'GET' && req.query.return === 'summary') {
+    req.session.data['v3-return-to-summary'] = true
+  }
+  next()
+})
+
+function v3ReturnToSummary (req) {
+  return req.session.data['v3-return-to-summary'] === true
+}
+
+function v3RedirectToV3ResultSummary (req, res) {
+  delete req.session.data['v3-return-to-summary']
+  return res.redirect(`/${reportCreatorV3Base}/result-summary`)
+}
+
+function v3Get (path, viewName) {
+  router.get('/pom/report-creator/v3/' + path, function (req, res) {
+    res.render(viewName ? reportCreatorV3View + '/' + viewName : reportCreatorV3View + '/' + path)
+  })
+}
+function v3Post (path, fn) {
+  router.post('/pom/report-creator/v3/' + path, fn)
+}
+
+v3Get('start')
+v3Get('producer-status')
+v3Get('packaging-activity')
+v3Get('packaging-class')
+v3Get('packaging-type')
+v3Get('supplied-to-business')
+v3Get('end-user')
+v3Get('evidence-end-user')
+v3Get('designed-for-business')
+v3Get('disposed-household')
+v3Get('public-bins')
+v3Get('drinks-container')
+v3Get('reusable')
+v3Get('material-type')
+v3Get('packaging-weight')
+v3Get('medical-products')
+v3Get('medical-required-red')
+v3Get('automatic-red')
+v3Get('collection-route')
+v3Get('sorted-reprocessed')
+v3Get('add-reference')
+router.get('/pom/report-creator/v3/result-summary', function (req, res) {
+  delete req.session.data['v3-return-to-summary']
+  res.render(reportCreatorV3View + '/result-summary')
+})
+v3Get('clear-data-confirm')
+v3Get('self-managed-own-cost')
+v3Get('self-managed-collection-type')
+v3Get('self-managed-recycled')
+v3Get('self-managed-nation-collected')
+v3Get('self-managed-nation-recycling')
+
+router.get('/pom/report-creator/v3/decision-tree', function (req, res) {
+  var tab = req.query.tab || 'full'
+  var allowed = ['full', 'small', 'large', 'selfmanaged']
+  if (allowed.indexOf(tab) === -1) tab = 'full'
+  res.render(reportCreatorV3View + '/decision-tree', { tab: tab })
+})
+
+v3Post('producer-status-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV3Base}/add-reference`)
+})
+v3Post('packaging-activity-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/packaging-class`)
+})
+v3Post('packaging-class-answer', function (req, res) {
+  var producerStatus = req.session.data['producer-status']
+  var packagingClass = req.session.data['packaging-class']
+  if (producerStatus === 'large') {
+    if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
+      req.session.data['packaging-type-result'] = 'non-household'
+      return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+    }
+    return res.redirect(`/${reportCreatorV3Base}/supplied-to-business`)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/drinks-container`)
+})
+v3Post('packaging-type-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/drinks-container`)
+})
+v3Post('supplied-to-business-answer', function (req, res) {
+  var val = req.session.data['supplied-to-business']
+  if (val === 'yes') return res.redirect(`/${reportCreatorV3Base}/end-user`)
+  req.session.data['packaging-type-result'] = 'household'
+  return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+})
+v3Post('end-user-answer', function (req, res) {
+  var val = req.session.data['is-end-user']
+  if (val === 'yes') return res.redirect(`/${reportCreatorV3Base}/evidence-end-user`)
+  return res.redirect(`/${reportCreatorV3Base}/designed-for-business`)
+})
+v3Post('evidence-end-user-answer', function (req, res) {
+  var val = req.session.data['has-end-user-evidence']
+  req.session.data['packaging-type-result'] = val === 'yes' ? 'non-household' : 'household'
+  return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+})
+v3Post('designed-for-business-answer', function (req, res) {
+  var val = req.session.data['designed-for-business']
+  if (val === 'yes') return res.redirect(`/${reportCreatorV3Base}/disposed-household`)
+  req.session.data['packaging-type-result'] = 'household'
+  return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+})
+v3Post('disposed-household-answer', function (req, res) {
+  var val = req.session.data['disposed-household']
+  req.session.data['packaging-type-result'] = val === 'yes' ? 'household' : 'non-household'
+  return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+})
+v3Post('public-bins-answer', function (req, res) {
+  var val = req.session.data['public-bins']
+  if (val === 'yes') req.session.data['packaging-type-result'] = 'public-bins'
+  return res.redirect(`/${reportCreatorV3Base}/packaging-type`)
+})
+v3Post('drinks-container-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/reusable`)
+})
+v3Post('reusable-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/material-type`)
+})
+v3Post('material-type-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/packaging-weight`)
+})
+v3Post('packaging-weight-answer', function (req, res) {
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  var producerStatus = req.session.data['producer-status']
+  if (producerStatus === 'large') return res.redirect(`/${reportCreatorV3Base}/medical-products`)
+  return v3RedirectToV3ResultSummary(req, res)
+})
+v3Post('medical-products-answer', function (req, res) {
+  var val = req.session.data['medical-products']
+  if (val === 'yes') {
+    req.session.data['is-medical'] = true
+    return res.redirect(`/${reportCreatorV3Base}/medical-required-red`)
+  }
+  req.session.data['is-medical'] = false
+  return res.redirect(`/${reportCreatorV3Base}/automatic-red`)
+})
+v3Post('medical-required-red-answer', function (req, res) {
+  var val = req.session.data['medical-required-red']
+  if (val === 'yes') {
+    req.session.data['recyclability-result'] = 'amber-medical'
+    return v3RedirectToV3ResultSummary(req, res)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/automatic-red`)
+})
+v3Post('automatic-red-answer', function (req, res) {
+  var val = req.session.data['automatic-red']
+  var isMedical = req.session.data['is-medical']
+  if (val === 'yes') {
+    req.session.data['recyclability-result'] = isMedical ? 'red-medical' : 'red'
+    return v3RedirectToV3ResultSummary(req, res)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/collection-route`)
+})
+v3Post('collection-route-answer', function (req, res) {
+  var route = req.session.data['collection-route']
+  // Derive kerbside answer for self-managed flow
+  req.session.data['sm-kerbside'] = route === 'kerbside' ? 'yes' : 'no'
+  if (route === 'neither') {
+    req.session.data['recyclability-result'] = req.session.data['is-medical'] ? 'red-medical' : 'red'
+    return v3RedirectToV3ResultSummary(req, res)
+  }
+  if (route === 'kerbside') req.session.data['max-recyclability'] = 'green'
+  if (route === 'take-back-only') req.session.data['max-recyclability'] = 'amber'
+  return res.redirect(`/${reportCreatorV3Base}/sorted-reprocessed`)
+})
+v3Post('sorted-reprocessed-answer', function (req, res) {
+  var sortedReprocessed = req.session.data['sorted-reprocessed']
+  var maxRecyclability = req.session.data['max-recyclability'] || 'green'
+  var isMedical = req.session.data['is-medical']
+  var result
+  if (sortedReprocessed === 'significant-contaminants') result = 'red'
+  else if (sortedReprocessed === 'minor-contaminants') result = 'amber'
+  else result = maxRecyclability
+  if (isMedical) result = result + '-medical'
+  req.session.data['recyclability-result'] = result
+  if (v3ReturnToSummary(req) && req.session.data['self-managed-own-cost'] === 'no') {
+    return v3RedirectToV3ResultSummary(req, res)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/self-managed-own-cost`)
+})
+v3Post('add-reference-answer', function (req, res) {
+  var addReference = req.session.data['add-reference']
+  if (addReference !== 'yes') {
+    var prevResults = req.session.data['report-creator-v3-previous-results'] || []
+    var itemNumber = prevResults.length + 1
+    req.session.data['packaging-data-reference'] = 'Packaging item ' + itemNumber
+  }
+  if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
+  return res.redirect(`/${reportCreatorV3Base}/packaging-activity`)
+})
+v3Post('self-managed-own-cost-answer', function (req, res) {
+  var val = req.session.data['self-managed-own-cost']
+  if (val === 'yes') {
+    // Non-household (NH) — e.g. supplied to businesses and disposed commercially: skip collection-type → nation data
+    if (req.session.data['packaging-type-result'] === 'non-household') {
+      req.session.data['sm-org'] = 'yes'
+      return res.redirect(`/${reportCreatorV3Base}/self-managed-nation-collected`)
+    }
+    return res.redirect(`/${reportCreatorV3Base}/self-managed-collection-type`)
+  }
+  return v3RedirectToV3ResultSummary(req, res)
+})
+v3Post('self-managed-collection-type-answer', function (req, res) {
+  var val = req.session.data['self-managed-collection-type']
+  if (val === 'from-consumers') {
+    return res.redirect(`/${reportCreatorV3Base}/self-managed-recycled`)
+  }
+  if (val === 'on-site') {
+    // Skip self-managed-recycled; nation-recycling needs sm-org (normally set in recycled-answer)
+    req.session.data['sm-org'] = 'yes'
+    return res.redirect(`/${reportCreatorV3Base}/self-managed-nation-collected`)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/self-managed-recycled`)
+})
+v3Post('self-managed-recycled-answer', function (req, res) {
+  var val = req.session.data['self-managed-recycled']
+  if (val !== 'yes') return v3RedirectToV3ResultSummary(req, res)
+  // Set sm-org based on collection-route (kerbside = classify as org waste first)
+  var smKerbside = req.session.data['sm-kerbside']
+  req.session.data['sm-org'] = smKerbside === 'yes' ? 'yes' : 'no'
+  return res.redirect(`/${reportCreatorV3Base}/self-managed-nation-collected`)
+})
+v3Post('self-managed-nation-collected-answer', function (req, res) {
+  return res.redirect(`/${reportCreatorV3Base}/self-managed-nation-recycling`)
+})
+v3Post('self-managed-nation-recycling-answer', function (req, res) {
+  // Determine CM or OM outcome
+  var smOrg = req.session.data['sm-org']
+  req.session.data['sm-outcome'] = smOrg === 'yes' ? 'OM' : 'CM'
+  return v3RedirectToV3ResultSummary(req, res)
+})
+v3Post('result-summary-answer', function (req, res) {
+  var next = req.session.data['result-summary-next']
+  if (next === 'finish-submit') return res.redirect(`/${version}/pom/loading-confirmation`)
+  if (next === 'clear-data') return res.redirect(`/${reportCreatorV3Base}/clear-data-confirm`)
+  if (next === 'add-more') {
+    var v3Keys = [
+      'producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result',
+      'supplied-to-business', 'is-end-user', 'has-end-user-evidence', 'designed-for-business',
+      'disposed-household', 'public-bins', 'drinks-container', 'reusable', 'material-type',
+      'packaging-weight', 'drinks-container-units', 'medical-products', 'medical-required-red',
+      'automatic-red', 'is-medical', 'collection-route', 'sm-kerbside', 'max-recyclability',
+      'sorted-reprocessed', 'recyclability-result', 'skip-self-managed',
+      'self-managed-own-cost', 'self-managed-collection-type', 'self-managed-recycled',
+      'self-managed-nation-collected', 'self-managed-nation-recycling', 'sm-org', 'sm-outcome',
+      'packaging-data-reference', 'add-reference'
+    ]
+    var prev = {}
+    v3Keys.forEach(function (k) { if (req.session.data[k] !== undefined) prev[k] = req.session.data[k] })
+    if (!req.session.data['report-creator-v3-previous-results']) req.session.data['report-creator-v3-previous-results'] = []
+    req.session.data['report-creator-v3-previous-results'].push(prev)
+    v3Keys.forEach(function (k) { delete req.session.data[k] })
+    return res.redirect(`/${reportCreatorV3Base}/producer-status`)
+  }
+  return res.redirect(`/${reportCreatorV3Base}/start`)
+})
+v3Post('clear-data-confirm-answer', function (req, res) {
+  var confirm = req.session.data['clear-data-confirm']
+  if (confirm === 'yes') {
+    var keys = [
+      'producer-status', 'packaging-activity', 'packaging-class', 'packaging-type-result',
+      'supplied-to-business', 'is-end-user', 'has-end-user-evidence', 'designed-for-business',
+      'disposed-household', 'public-bins', 'drinks-container', 'reusable', 'material-type',
+      'packaging-weight', 'drinks-container-units', 'medical-products', 'medical-required-red',
+      'automatic-red', 'is-medical', 'collection-route', 'sm-kerbside', 'max-recyclability',
+      'sorted-reprocessed', 'recyclability-result', 'skip-self-managed',
+      'self-managed-own-cost', 'self-managed-collection-type', 'self-managed-recycled',
+      'self-managed-nation-collected', 'self-managed-nation-recycling', 'sm-org', 'sm-outcome',
+      'packaging-data-reference', 'add-reference'
+    ]
+    keys.forEach(function (k) { delete req.session.data[k] })
+    req.session.data['report-creator-v3-previous-results'] = []
+    return res.redirect(`/${reportCreatorV3Base}/producer-status`)
+  }
+  return v3RedirectToV3ResultSummary(req, res)
+})
+
 router.post('/pom/report-creator/producer-status-answer', function(request, response) {
     return response.redirect(`/${reportCreatorBase}/packaging-activity`)
 })
