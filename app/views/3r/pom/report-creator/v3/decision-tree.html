@@ -95,32 +95,12 @@ flowchart TD
     F_Q3 -->|"Primary or Shipment (Large)"| F_Part4
     F_Q3 -->|"Secondary or Tertiary (Large)"| F_NH1[Non-household]
     F_Q3 -->|Small producer| F_Part5
+    F_NH1 --> F_Part5
 
     subgraph F_Part4["Part 4 - Packaging type (Large only)"]
-        direction TB
-        F_Q4{"Is the packaging supplied\ndirectly to consumers?"}
-        F_Q4 -->|No| F_HH1[Household]
-        F_Q4 -->|Yes| F_Q5{"Does the business or public institution\nremove and discard the packaging?"}
-        F_Q5 -->|Yes| F_Q6{"Do you have evidence they do not\nsupply the packaging to anyone else?"}
-        F_Q5 -->|No| F_Q7{"Is the product designed only for\nbusiness or public institution use?"}
-        F_Q6 -->|Yes| F_NH2[Non-household]
-        F_Q6 -->|No| F_HH2[Household]
-        F_Q7 -->|No| F_HH3[Household]
-        F_Q7 -->|Yes| F_Q8{"Is this packaging likely to end up\nin household waste?"}
-        F_Q8 -->|Yes| F_HH4[Household]
-        F_Q8 -->|No| F_NH3[Non-household]
-        F_HH1 --> F_Q9{"Is the item on the list of packaging\nthat commonly ends up in public bins?"}
-        F_HH2 --> F_Q9
-        F_HH3 --> F_Q9
-        F_HH4 --> F_Q9
-        F_NH1 --> F_Q9
-        F_NH2 --> F_Q9
-        F_NH3 --> F_Q9
-        F_Q9 -->|Yes| F_PB[Public bins]
-        F_Q9 -->|No| F_KEEP[Keep type]
-        F_PB --> F_Part5
-        F_KEEP --> F_Part5
+        F_Q4{"What packaging type\napplies to this item?\nHousehold / Non-household / Public bins"}
     end
+    F_Q4 --> F_Part5
 
     subgraph F_Part5["Part 5 - Special categories"]
         direction TB
@@ -193,12 +173,7 @@ flowchart TD
     click F_Q_REF href "/3r/pom/report-creator/v3/add-reference" "Add reference"
     click F_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
     click F_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
-    click F_Q4 href "/3r/pom/report-creator/v3/supplied-to-business" "Supplied directly to consumers"
-    click F_Q5 href "/3r/pom/report-creator/v3/end-user" "Discarded by business or public institution"
-    click F_Q6 href "/3r/pom/report-creator/v3/evidence-end-user" "Evidence they do not supply onwards"
-    click F_Q7 href "/3r/pom/report-creator/v3/designed-for-business" "Designed only for business use"
-    click F_Q8 href "/3r/pom/report-creator/v3/disposed-household" "Likely to end up in household waste"
-    click F_Q9 href "/3r/pom/report-creator/v3/public-bins" "Public bins list check"
+    click F_Q4 href "/3r/pom/report-creator/v3/packaging-type" "Packaging type"
     click F_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
     click F_Q11 href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
     click F_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
@@ -223,10 +198,10 @@ flowchart TD
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
     classDef skip fill:#d4351c,color:#fff,stroke:#942514
 
-    class F_Q1,F_Q2,F_Q3,F_Q4,F_Q5,F_Q6,F_Q7,F_Q8,F_Q9,F_Q10,F_Q11,F_Q12,F_Q14,F_Q15,F_Q16,F_Q17,F_Q18,F_Q19 question
+    class F_Q1,F_Q2,F_Q3,F_Q4,F_Q10,F_Q11,F_Q12,F_Q14,F_Q15,F_Q16,F_Q17,F_Q18,F_Q19 question
     class F_SM_Q2,F_SM_TYPE,F_SM_Q3,F_SM_NATION_C,F_SM_NATION_R question
     class F_RESULT,F_GREEN,F_AMBER,F_RED,F_RED2,F_RED3,F_AMBER_MED,F_SM_CM,F_SM_OM,F_RESULT_SMALL outcome
-    class F_HH1,F_HH2,F_HH3,F_HH4,F_NH1,F_NH2,F_NH3,F_PB,F_KEEP,F_Q13,F_SM_CONSUMER,F_SM_ONSITE,F_SM_ORG state
+    class F_NH1,F_Q13,F_SM_CONSUMER,F_SM_ONSITE,F_SM_ORG state
     class F_START start
     class F_SM_SKIP2,F_SM_NOREPORT skip
           </pre>
@@ -248,8 +223,7 @@ flowchart TD
     S_Q_REF --> S_Q2{"Which activity describes\nhow you supply this packaging?"}
     S_Q2 --> S_Q3{"What is the function\nof the packaging?"}
     S_Q3 --> S_Q10{"Is the item a drinks container?"}
-    S_Q10 --> S_Q11{"Is the packaging reusable?"}
-    S_Q11 --> S_Q12{"What material is the packaging\nmade of?"}
+    S_Q10 --> S_Q12{"What material is the packaging\nmade of?"}
     S_Q12 --> S_Q13[Enter weight]
     S_Q13 --> S_RESULT([Result Summary])
 
@@ -259,7 +233,6 @@ flowchart TD
     click S_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
     click S_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
     click S_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
-    click S_Q11 href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
     click S_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
     click S_Q13 href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
     click S_RESULT href "/3r/pom/report-creator/v3/result-summary" "Result summary"
@@ -269,7 +242,7 @@ flowchart TD
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
 
-    class S_Q_REF,S_Q2,S_Q3,S_Q10,S_Q11,S_Q12 question
+    class S_Q_REF,S_Q2,S_Q3,S_Q10,S_Q12 question
     class S_RESULT outcome
     class S_Q1,S_Q13 state
     class S_START start
@@ -281,7 +254,7 @@ flowchart TD
           <li><strong>Reference</strong> – Add a packaging item reference (or use the default reference)</li>
           <li><strong>Packaging activity</strong> – How you supply this packaging (brand, pack/fill, import, and so on)</li>
           <li><strong>Packaging class</strong> – Primary, secondary, shipment, or tertiary</li>
-          <li><strong>Special categories</strong> – Drinks container, reusability, material type, weight</li>
+          <li><strong>Special categories</strong> – Drinks container, material type, weight (no reusable question)</li>
           <li><strong>Result summary</strong> – No packaging type, recyclability rating, or self-managed waste section required</li>
         </ol>
         {% endif %}
@@ -298,29 +271,10 @@ flowchart TD
     Q1A --> Q_REFA{"Add a reference\nfor this packaging item?"}
     Q_REFA --> Q2A{"Which activity describes\nhow you supply this packaging?"}
     Q2A --> Q3A{"What is the function\nof the packaging?"}
-    Q3A -->|Primary or Shipment| Q4A{"Is the packaging supplied\ndirectly to consumers?"}
+    Q3A -->|Primary or Shipment| Q4A{"What packaging type\napplies to this item?\nHousehold / Non-household / Public bins"}
     Q3A -->|Secondary or Tertiary| NH1A[Non-household]
-    Q4A -->|No| HH1A[Household]
-    Q4A -->|Yes| Q5A{"Does the business or public institution\nremove and discard the packaging?"}
-    Q5A -->|Yes| Q6A{"Do you have evidence they do not\nsupply the packaging to anyone else?"}
-    Q5A -->|No| Q7A{"Is the product designed only for\nbusiness or public institution use?"}
-    Q6A -->|Yes| NH2A[Non-household]
-    Q6A -->|No| HH2A[Household]
-    Q7A -->|No| HH3A[Household]
-    Q7A -->|Yes| Q8A{"Is this packaging likely to end up\nin household waste?"}
-    Q8A -->|Yes| HH4A[Household]
-    Q8A -->|No| NH3A[Non-household]
-    HH1A --> Q9A{"Is the item on the list of packaging\nthat commonly ends up in public bins?"}
-    HH2A --> Q9A
-    HH3A --> Q9A
-    HH4A --> Q9A
-    NH1A --> Q9A
-    NH2A --> Q9A
-    NH3A --> Q9A
-    Q9A -->|Yes| PBA[Public bins]
-    Q9A -->|No| TYPEA[Keep type]
-    PBA --> Q10A
-    TYPEA --> Q10A
+    NH1A --> Q10A
+    Q4A --> Q10A
 
     subgraph PART5A["Part 5 - Special categories"]
         Q10A{"Is the item a drinks container?"}
@@ -387,12 +341,7 @@ flowchart TD
     click Q_REFA href "/3r/pom/report-creator/v3/add-reference" "Add reference"
     click Q2A href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
     click Q3A href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
-    click Q4A href "/3r/pom/report-creator/v3/supplied-to-business" "Supplied directly to consumers"
-    click Q5A href "/3r/pom/report-creator/v3/end-user" "Discarded by business or public institution"
-    click Q6A href "/3r/pom/report-creator/v3/evidence-end-user" "Evidence they do not supply onwards"
-    click Q7A href "/3r/pom/report-creator/v3/designed-for-business" "Designed only for business use"
-    click Q8A href "/3r/pom/report-creator/v3/disposed-household" "Likely to end up in household waste"
-    click Q9A href "/3r/pom/report-creator/v3/public-bins" "Public bins list check"
+    click Q4A href "/3r/pom/report-creator/v3/packaging-type" "Packaging type"
     click Q10A href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
     click Q11A href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
     click Q12A href "/3r/pom/report-creator/v3/material-type" "Material type"
@@ -416,10 +365,10 @@ flowchart TD
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
     classDef skip fill:#d4351c,color:#fff,stroke:#942514
 
-    class Q_REFA,Q2A,Q3A,Q4A,Q5A,Q6A,Q7A,Q8A,Q9A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
+    class Q_REFA,Q2A,Q3A,Q4A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
     class LA_SM_Q2,LA_SM_TYPE,LA_SM_Q3,LA_SM_NATION_C,LA_SM_NATION_R question
     class RESULTA,GREENA,AMBERA,REDA,RED2A,RED3A,AMBER_MEDA,LA_SM_CM,LA_SM_OM outcome
-    class Q1A,HH1A,HH2A,HH3A,HH4A,NH1A,NH2A,NH3A,PBA,TYPEA,Q13A,LA_SM_CONSUMER,LA_SM_ONSITE,LA_SM_ORG state
+    class Q1A,NH1A,Q13A,LA_SM_CONSUMER,LA_SM_ONSITE,LA_SM_ORG state
     class STARTA start
     class LA_SM_SKIP2,LA_SM_NOREPORT skip
           </pre>
@@ -560,30 +509,11 @@ flowchart TD
 
     {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 4: Packaging type (Large producers only)</h3>
-    <p class="govuk-body">Determines if packaging is household, non-household, or commonly ends up in public bins. Secondary and tertiary packaging is automatically non-household.</p>
-
-    {{ govukTable({
-      caption: "Packaging type decision logic",
-      captionClasses: "govuk-table__caption--s",
-      head: [
-        { text: "Scenario" },
-        { text: "Result" }
-      ],
-      rows: [
-        [{ text: "Secondary or tertiary packaging" }, { text: "Non-household" }],
-        [{ text: "Not supplied directly to consumers (supplied to a business or public institution)" }, { text: "Household" }],
-        [{ text: "Business or public institution removes and discards packaging — evidence they do not supply it onward" }, { text: "Non-household" }],
-        [{ text: "Business or public institution removes and discards packaging — no such evidence" }, { text: "Household" }],
-        [{ text: "Product not designed only for business or public institution use" }, { text: "Household" }],
-        [{ text: "Designed only for business or public institution use — likely to end up in household waste" }, { text: "Household" }],
-        [{ text: "Designed only for business or public institution use — not likely in household waste" }, { text: "Non-household" }],
-        [{ text: "On the list of packaging that commonly ends up in public bins (overrides above)" }, { text: "Public bins" }]
-      ]
-    }) }}
+    <p class="govuk-body">One question: Household (HH), Non-household (NH), or Packaging commonly ending up in public bins (PB). Secondary and tertiary packaging is automatically non-household and skips this question.</p>
     {% endif %}
 
     <h3 class="govuk-heading-m">Part 5: Special categories</h3>
-    <p class="govuk-body">Captures drinks container status, reusability, material type, and weight.</p>
+    <p class="govuk-body">Captures drinks container status, material type, and weight. Reusability is only asked for large producers.</p>
 
     {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 6: Recyclability assessment (Large producers only)</h3>
