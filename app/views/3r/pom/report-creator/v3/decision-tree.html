@@ -83,9 +83,9 @@ flowchart TD
         F_START([Start]) --> F_Q1{"Are you a large or\nsmall producer?"}
     end
 
-    subgraph F_Part2["Part 2 - Packaging activity"]
-        F_Q1 -->|Large| F_Q2{"Which activity describes\nhow you supply this packaging?"}
-        F_Q1 -->|Small| F_Q2
+    subgraph F_Part2["Part 2 - Reference and packaging activity"]
+        F_Q1 --> F_Q_REF{"Add a reference\nfor this packaging item?"}
+        F_Q_REF --> F_Q2{"Which activity describes\nhow you supply this packaging?"}
     end
 
     subgraph F_Part3["Part 3 - Packaging class"]
@@ -188,6 +188,35 @@ flowchart TD
 
     F_RESULT([Result Summary])
 
+    click F_START href "/3r/pom/report-creator/v3/start" "Start"
+    click F_Q1 href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click F_Q_REF href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click F_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click F_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click F_Q4 href "/3r/pom/report-creator/v3/supplied-to-business" "Supplied directly to consumers"
+    click F_Q5 href "/3r/pom/report-creator/v3/end-user" "Discarded by business or public institution"
+    click F_Q6 href "/3r/pom/report-creator/v3/evidence-end-user" "Evidence they do not supply onwards"
+    click F_Q7 href "/3r/pom/report-creator/v3/designed-for-business" "Designed only for business use"
+    click F_Q8 href "/3r/pom/report-creator/v3/disposed-household" "Likely to end up in household waste"
+    click F_Q9 href "/3r/pom/report-creator/v3/public-bins" "Public bins list check"
+    click F_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click F_Q11 href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
+    click F_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click F_Q13 href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click F_Q14 href "/3r/pom/report-creator/v3/medical-products" "Medical products"
+    click F_Q15 href "/3r/pom/report-creator/v3/medical-required-red" "Medical required red"
+    click F_Q16 href "/3r/pom/report-creator/v3/automatic-red" "Automatic red"
+    click F_Q17 href "/3r/pom/report-creator/v3/collection-route" "Collection route"
+    click F_Q18 href "/3r/pom/report-creator/v3/sorted-reprocessed" "Sorted and reprocessed"
+    click F_Q19 href "/3r/pom/report-creator/v3/collection-route" "Take-back or neither"
+    click F_SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click F_SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click F_SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click F_SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click F_SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+    click F_RESULT href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+    click F_RESULT_SMALL href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
@@ -203,7 +232,7 @@ flowchart TD
           </pre>
         </div>
         <h2 class="govuk-heading-l govuk-!-margin-top-6" id="flow-summary-full">Flow summary (full)</h2>
-        <p class="govuk-body">Small producer: Part 1 → Part 2 → Part 3 → Part 5 → Result Summary. Large producer: Part 1 → Part 2 → Part 3 → Part 4 → Part 5 → Part 6 → if medical/red item: Result Summary directly; if not: Self-managed waste → Result Summary.</p>
+        <p class="govuk-body">Small producer: Part 1 → Part 2 (reference + activity) → Part 3 → Part 5 → Result Summary. Large producer: Part 1 → Part 2 (reference + activity) → Part 3 → Part 4 → Part 5 → Part 6 → if medical/red item: Result Summary directly; if not: Self-managed waste → Result Summary.</p>
         {% endif %}
 
         {# ============================================================
@@ -215,7 +244,8 @@ flowchart TD
           <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
 flowchart TD
     S_START([Start]) --> S_Q1["Producer status - Small"]
-    S_Q1 --> S_Q2{"Which activity describes\nhow you supply this packaging?"}
+    S_Q1 --> S_Q_REF{"Add a reference\nfor this packaging item?"}
+    S_Q_REF --> S_Q2{"Which activity describes\nhow you supply this packaging?"}
     S_Q2 --> S_Q3{"What is the function\nof the packaging?"}
     S_Q3 --> S_Q10{"Is the item a drinks container?"}
     S_Q10 --> S_Q11{"Is the packaging reusable?"}
@@ -223,12 +253,23 @@ flowchart TD
     S_Q12 --> S_Q13[Enter weight]
     S_Q13 --> S_RESULT([Result Summary])
 
+    click S_START href "/3r/pom/report-creator/v3/start" "Start"
+    click S_Q1 href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click S_Q_REF href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click S_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click S_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click S_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click S_Q11 href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
+    click S_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click S_Q13 href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click S_RESULT href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
 
-    class S_Q2,S_Q3,S_Q10,S_Q11,S_Q12 question
+    class S_Q_REF,S_Q2,S_Q3,S_Q10,S_Q11,S_Q12 question
     class S_RESULT outcome
     class S_Q1,S_Q13 state
     class S_START start
@@ -237,6 +278,7 @@ flowchart TD
         <h2 class="govuk-heading-l govuk-!-margin-top-6">Small producer flow summary</h2>
         <ol class="govuk-list govuk-list--number">
           <li><strong>Producer status</strong> – Small producer</li>
+          <li><strong>Reference</strong> – Add a packaging item reference (or use the default reference)</li>
           <li><strong>Packaging activity</strong> – How you supply this packaging (brand, pack/fill, import, and so on)</li>
           <li><strong>Packaging class</strong> – Primary, secondary, shipment, or tertiary</li>
           <li><strong>Special categories</strong> – Drinks container, reusability, material type, weight</li>
@@ -253,7 +295,8 @@ flowchart TD
           <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
 flowchart TD
     STARTA([Start]) --> Q1A["Producer status - Large"]
-    Q1A --> Q2A{"Which activity describes\nhow you supply this packaging?"}
+    Q1A --> Q_REFA{"Add a reference\nfor this packaging item?"}
+    Q_REFA --> Q2A{"Which activity describes\nhow you supply this packaging?"}
     Q2A --> Q3A{"What is the function\nof the packaging?"}
     Q3A -->|Primary or Shipment| Q4A{"Is the packaging supplied\ndirectly to consumers?"}
     Q3A -->|Secondary or Tertiary| NH1A[Non-household]
@@ -339,16 +382,44 @@ flowchart TD
     LA_SM_OM --> RESULTA
     RESULTA([Result Summary])
 
+    click STARTA href "/3r/pom/report-creator/v3/start" "Start"
+    click Q1A href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click Q_REFA href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click Q2A href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click Q3A href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click Q4A href "/3r/pom/report-creator/v3/supplied-to-business" "Supplied directly to consumers"
+    click Q5A href "/3r/pom/report-creator/v3/end-user" "Discarded by business or public institution"
+    click Q6A href "/3r/pom/report-creator/v3/evidence-end-user" "Evidence they do not supply onwards"
+    click Q7A href "/3r/pom/report-creator/v3/designed-for-business" "Designed only for business use"
+    click Q8A href "/3r/pom/report-creator/v3/disposed-household" "Likely to end up in household waste"
+    click Q9A href "/3r/pom/report-creator/v3/public-bins" "Public bins list check"
+    click Q10A href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click Q11A href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
+    click Q12A href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click Q13A href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click Q14A href "/3r/pom/report-creator/v3/medical-products" "Medical products"
+    click Q15A href "/3r/pom/report-creator/v3/medical-required-red" "Medical required red"
+    click Q16A href "/3r/pom/report-creator/v3/automatic-red" "Automatic red"
+    click Q17A href "/3r/pom/report-creator/v3/collection-route" "Collection route"
+    click Q18A href "/3r/pom/report-creator/v3/sorted-reprocessed" "Sorted and reprocessed"
+    click Q19A href "/3r/pom/report-creator/v3/collection-route" "Take-back or neither"
+    click LA_SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click LA_SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click LA_SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click LA_SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click LA_SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+    click RESULTA href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
     classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
     classDef skip fill:#d4351c,color:#fff,stroke:#942514
 
-    class Q1A,Q2A,Q3A,Q4A,Q5A,Q6A,Q7A,Q8A,Q9A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
+    class Q_REFA,Q2A,Q3A,Q4A,Q5A,Q6A,Q7A,Q8A,Q9A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
     class LA_SM_Q2,LA_SM_TYPE,LA_SM_Q3,LA_SM_NATION_C,LA_SM_NATION_R question
     class RESULTA,GREENA,AMBERA,REDA,RED2A,RED3A,AMBER_MEDA,LA_SM_CM,LA_SM_OM outcome
-    class HH1A,HH2A,HH3A,HH4A,NH1A,NH2A,NH3A,PBA,TYPEA,Q13A,LA_SM_CONSUMER,LA_SM_ONSITE,LA_SM_ORG state
+    class Q1A,HH1A,HH2A,HH3A,HH4A,NH1A,NH2A,NH3A,PBA,TYPEA,Q13A,LA_SM_CONSUMER,LA_SM_ONSITE,LA_SM_ORG state
     class STARTA start
     class LA_SM_SKIP2,LA_SM_NOREPORT skip
           </pre>
@@ -356,6 +427,7 @@ flowchart TD
         <h2 class="govuk-heading-l govuk-!-margin-top-6">Large producer flow summary</h2>
         <ol class="govuk-list govuk-list--number">
           <li><strong>Producer status</strong> – Large producer</li>
+          <li><strong>Reference</strong> – Add a packaging item reference (or use the default reference)</li>
           <li><strong>Packaging activity</strong> – Which activity describes how you supply this packaging</li>
           <li><strong>Packaging class</strong> – Primary/shipment leads to packaging type; secondary/tertiary → non-household</li>
           <li><strong>Packaging type</strong> – Household, non-household, or public bins</li>
@@ -417,6 +489,12 @@ flowchart TD
     SM_NATION_R --> SM_CM([Self-managed consumer waste\nCM])
     SM_NATION_R --> SM_OM([Self-managed organisation waste\nOM])
 
+    click SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+
     classDef question fill:#1d70b8,color:#fff,stroke:#003078
     classDef outcome fill:#00703c,color:#fff,stroke:#005a30
     classDef state fill:#505a5f,color:#fff,stroke:#383f43
@@ -474,8 +552,8 @@ flowchart TD
     <h3 class="govuk-heading-m">Part 1: Producer status</h3>
     <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
 
-    <h3 class="govuk-heading-m">Part 2: Packaging activity</h3>
-    <p class="govuk-body">Identifies how you supply this packaging — for example supply under your brand, pack or fill, import, supply as empty, hire or loan, or supply through an online marketplace.</p>
+    <h3 class="govuk-heading-m">Part 2: Reference and packaging activity</h3>
+    <p class="govuk-body">First asks whether you want to add a custom reference for the packaging item; if not, a default reference is created. Then identifies how you supply this packaging — for example supply under your brand, pack or fill, import, supply as empty, hire or loan, or supply through an online marketplace.</p>
 
     <h3 class="govuk-heading-m">Part 3: Packaging class</h3>
     <p class="govuk-body">Classifies packaging as primary, secondary, shipment, or tertiary.</p>
@@ -588,6 +666,7 @@ flowchart TD
 <script>
   mermaid.initialize({
     startOnLoad: true,
+    securityLevel: 'loose',
     theme: 'base',
     themeVariables: {
       primaryColor: '#1d70b8',
