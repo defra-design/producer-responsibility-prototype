@@ -1355,9 +1355,9 @@ v3Post('packaging-class-answer', function (req, res) {
   if (producerStatus === 'large') {
     if (packagingClass === 'secondary' || packagingClass === 'tertiary') {
       req.session.data['packaging-type-result'] = 'non-household'
-      return res.redirect(`/${reportCreatorV3Base}/public-bins`)
+      return res.redirect(`/${reportCreatorV3Base}/drinks-container`)
     }
-    return res.redirect(`/${reportCreatorV3Base}/supplied-to-business`)
+    return res.redirect(`/${reportCreatorV3Base}/packaging-type`)
   }
   return res.redirect(`/${reportCreatorV3Base}/drinks-container`)
 })
@@ -1399,7 +1399,9 @@ v3Post('public-bins-answer', function (req, res) {
 })
 v3Post('drinks-container-answer', function (req, res) {
   if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
-  return res.redirect(`/${reportCreatorV3Base}/reusable`)
+  var producerStatus = req.session.data['producer-status']
+  if (producerStatus === 'large') return res.redirect(`/${reportCreatorV3Base}/reusable`)
+  return res.redirect(`/${reportCreatorV3Base}/material-type`)
 })
 v3Post('reusable-answer', function (req, res) {
   if (v3ReturnToSummary(req)) return v3RedirectToV3ResultSummary(req, res)
