@@ -635,6 +635,181 @@ router.post('/check-registration/v3/group-threshold-answer', function(request, r
 })
 
 // ========================================
+// Check Registration Flow Routes (v4)
+// ========================================
+
+// UK Established question (v4 - first question after start)
+router.post('/check-registration/v4/uk-established-answer', function(request, response) {
+    var ukNation = request.session.data['uk-nation']
+
+    if (isValidationEnabled(request) && !ukNation) {
+        request.session.data['error-uk-nation'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/uk-established`)
+    }
+
+    request.session.data['error-uk-nation'] = false
+
+    if (ukNation === "outside-uk") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-not-uk`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/packaging-activities`)
+})
+
+// Packaging Activities question (v4)
+router.post('/check-registration/v4/packaging-activities-answer', function(request, response) {
+    var packagingActivities = request.session.data['packaging-activities']
+
+    if (isValidationEnabled(request) && (!packagingActivities || packagingActivities.length === 0)) {
+        request.session.data['error-packaging-activities'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/packaging-activities`)
+    }
+
+    request.session.data['error-packaging-activities'] = false
+    request.session.data['is-omp'] = (packagingActivities && packagingActivities.includes('online-marketplace'))
+
+    if (packagingActivities && packagingActivities.includes('none')) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-no-activities`)
+    }
+
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/charity-status`)
+})
+
+// Charity Status question (v4)
+router.post('/check-registration/v4/charity-status-answer', function(request, response) {
+    var charityStatus = request.session.data['charity-status']
+
+    if (isValidationEnabled(request) && !charityStatus) {
+        request.session.data['error-charity-status'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/charity-status`)
+    }
+
+    request.session.data['error-charity-status'] = false
+
+    if (charityStatus === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-charity`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/insolvency`)
+})
+
+// Insolvency question (v4)
+router.post('/check-registration/v4/insolvency-answer', function(request, response) {
+    var insolvency = request.session.data['insolvency']
+
+    if (isValidationEnabled(request) && !insolvency) {
+        request.session.data['error-insolvency'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/insolvency`)
+    }
+
+    request.session.data['error-insolvency'] = false
+
+    if (insolvency === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-insolvent`)
+    }
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/annual-turnover`)
+})
+
+// Annual Turnover question (v4)
+router.post('/check-registration/v4/annual-turnover-answer', function(request, response) {
+    var annualTurnover = request.session.data['annual-turnover']
+
+    if (isValidationEnabled(request) && !annualTurnover) {
+        request.session.data['error-annual-turnover'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/annual-turnover`)
+    }
+
+    request.session.data['error-annual-turnover'] = false
+    request.session.data['turnover-category'] = annualTurnover
+
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/packaging-tonnage`)
+})
+
+// Packaging Tonnage question (v4)
+router.post('/check-registration/v4/packaging-tonnage-answer', function(request, response) {
+    var packagingTonnage = request.session.data['packaging-tonnage']
+
+    if (isValidationEnabled(request) && !packagingTonnage) {
+        request.session.data['error-packaging-tonnage'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/packaging-tonnage`)
+    }
+
+    request.session.data['error-packaging-tonnage'] = false
+
+    var annualTurnover = request.session.data['annual-turnover']
+    var isOmp = request.session.data['is-omp']
+
+    if (annualTurnover === "2m-plus" && packagingTonnage === "50t-plus") {
+        if (isOmp) {
+            return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-online-marketplace`)
+        }
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-large-producer`)
+    }
+
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/corporate-group`)
+})
+
+// Corporate Group question (v4)
+router.post('/check-registration/v4/corporate-group-answer', function(request, response) {
+    var corporateGroup = request.session.data['corporate-group']
+
+    if (isValidationEnabled(request) && !corporateGroup) {
+        request.session.data['error-corporate-group'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/corporate-group`)
+    }
+
+    request.session.data['error-corporate-group'] = false
+
+    if (corporateGroup === "yes") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/group-threshold`)
+    }
+
+    var annualTurnover = request.session.data['annual-turnover']
+    var packagingTonnage = request.session.data['packaging-tonnage']
+    var isOmp = request.session.data['is-omp']
+
+    if (isOmp) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-online-marketplace`)
+    }
+
+    if (annualTurnover === "under-1m" || packagingTonnage === "under-25t") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-below-threshold`)
+    }
+
+    if (annualTurnover === "2m-plus" && packagingTonnage === "50t-plus") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-large-producer`)
+    }
+
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-small-producer`)
+})
+
+// Group Threshold question (v4)
+router.post('/check-registration/v4/group-threshold-answer', function(request, response) {
+    var groupThreshold = request.session.data['group-threshold']
+
+    if (isValidationEnabled(request) && !groupThreshold) {
+        request.session.data['error-group-threshold'] = true
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/group-threshold`)
+    }
+
+    request.session.data['error-group-threshold'] = false
+
+    var isOmp = request.session.data['is-omp']
+
+    if (groupThreshold === "does-not-meet") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-below-threshold`)
+    }
+
+    if (isOmp) {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-online-marketplace`)
+    }
+
+    if (groupThreshold === "meets-large") {
+        return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-large-producer`)
+    }
+
+    return response.redirect(`/${version}/check-if-my-business-needs-to-register-for-epr/v4/result-small-producer`)
+})
+
+// ========================================
 // Re-registration Flow Routes
 // ========================================
 

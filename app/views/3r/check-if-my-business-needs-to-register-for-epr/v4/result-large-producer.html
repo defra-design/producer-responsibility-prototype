@@ -1,0 +1,136 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You need to register as a large producer – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "You need to register as a large producer",
+      html: "You have full reporting and recycling obligations under EPR"
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Why you need to register</h2>
+
+    <p class="govuk-body">Based on your answers, your organisation meets the large producer threshold for extended producer responsibility for packaging. Your organisation:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>performs at least one packaging activity regulated by EPR</li>
+      <li>handles packaging of 50 tonnes or more</li>
+      <li>has an annual turnover of £2 million or more</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">What you must do as a large producer</h2>
+
+    <p class="govuk-body">As a large producer, you must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>create an account on the <a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data" rel="noreferrer noopener" target="_blank">Report packaging data</a> (RPD) service</li>
+      <li>report your organisation details</li>
+      <li>report your packaging data twice a year (January to June, July to December)</li>
+      <li>pay an annual registration fee</li>
+      <li>meet recycling obligations by buying recycling 'notes' (commonly called <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">PRNs or PERNs</a>)</li>
+      <li>pay the waste management fee when invoiced</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Your regulator</h2>
+
+    {% if data['uk-nation'] == 'england' %}
+    <h3 class="govuk-heading-s">Environment Agency</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 03708 506 506</li>
+      <li>Monday to Friday, 8am to 6pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:enquiries@environment-agency.gov.uk">enquiries@environment-agency.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/government/organisations/environment-agency" rel="noreferrer noopener" target="_blank">www.gov.uk/environment-agency (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'scotland' %}
+    <h3 class="govuk-heading-s">Scottish Environment Protection Agency (SEPA)</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 03000 99 66 99</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:registry@sepa.org.uk">registry@sepa.org.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.sepa.org.uk" rel="noreferrer noopener" target="_blank">www.sepa.org.uk (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'wales' %}
+    <h3 class="govuk-heading-s">Natural Resources Wales</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 0300 065 3000</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:enquiries@naturalresourceswales.gov.uk">enquiries@naturalresourceswales.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://naturalresources.wales" rel="noreferrer noopener" target="_blank">naturalresources.wales (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'northern-ireland' %}
+    <h3 class="govuk-heading-s">Northern Ireland Environment Agency (NIEA)</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 0300 200 7856</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:nieainfo@daera-ni.gov.uk">nieainfo@daera-ni.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.daera-ni.gov.uk/northern-ireland-environment-agency" rel="noreferrer noopener" target="_blank">www.daera-ni.gov.uk/niea (opens in new tab)</a>
+    </p>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Using a compliance scheme</h2>
+
+    <p class="govuk-body">You can use <a class="govuk-link" href="https://npwd.environment-agency.gov.uk/publicRegisterSchemes.aspx" rel="noreferrer noopener" target="_blank">a compliance scheme</a> to help you meet some of your EPR obligations. A compliance scheme can:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>pay your registration fee</li>
+      <li>report your packaging data</li>
+      <li>buy PRNs and PERNs on your behalf</li>
+    </ul>
+
+    <p class="govuk-body">However, you must still create an RPD account yourself.</p>
+
+    <h2 class="govuk-heading-m">What to do next</h2>
+    <p class="govuk-body">If you create an account and register now we can reuse your answers and save you time.</p>
+    {{ govukButton({
+      text: "Create an account and register",
+      href: "/3r/govuk/defra-account"
+    }) }}
+    <p class="govuk-body">Read the full guidance on <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">who is affected by EPR</a>.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v4/start">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

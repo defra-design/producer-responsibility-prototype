@@ -1,0 +1,718 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Journey Flow - Check if your business needs to register for EPR (v3)" %}
+
+{% block pageTitle %}
+  {{ pageName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back to contents",
+    href: "/3r/contents"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+  /* Ensure Transport font is used throughout */
+  .govuk-grid-row code {
+    font-family: ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Oxygen Mono", "Ubuntu Monospace", "Source Code Pro", "Fira Mono", "Droid Sans Mono", "Courier New", monospace;
+    font-size: 0.9em;
+    background-color: #f3f2f1;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0;
+  }
+</style>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-xl">Version 3</span>
+    <h1 class="govuk-heading-xl">Check if your business needs to register for EPR</h1>
+
+    <p class="govuk-body-l">This document describes the journey flow, showing all possible paths through the checker service.</p>
+
+    {{ govukInsetText({
+      html: 'This flow map is for internal reference. Each question page links to its HTML file for easy access. <a href="flow-visual" class="govuk-link">View the visual flowchart version</a>.'
+    }) }}
+
+    <nav class="govuk-contents-list" aria-label="Contents" role="navigation">
+      <h2 class="govuk-contents-list__title">Contents</h2>
+      <ol class="govuk-contents-list__list">
+        <li class="govuk-contents-list__list-item">
+          <a class="govuk-contents-list__link" href="#journey-overview">Journey overview</a>
+        </li>
+        <li class="govuk-contents-list__list-item">
+          <a class="govuk-contents-list__link" href="#question-pages">Question pages</a>
+        </li>
+        <li class="govuk-contents-list__list-item">
+          <a class="govuk-contents-list__link" href="#result-pages">Result pages</a>
+        </li>
+        <li class="govuk-contents-list__list-item">
+          <a class="govuk-contents-list__link" href="#session-data">Session data</a>
+        </li>
+        <li class="govuk-contents-list__list-item">
+          <a class="govuk-contents-list__link" href="#threshold-logic">Threshold logic</a>
+        </li>
+      </ol>
+    </nav>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <!-- JOURNEY OVERVIEW -->
+    <h2 class="govuk-heading-l" id="journey-overview">Journey overview</h2>
+
+    <p class="govuk-body">The checker asks up to 8 questions to determine if an organisation needs to register for Extended Producer Responsibility (EPR) for packaging.</p>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Total questions" },
+          value: { text: "8 (maximum)" }
+        },
+        {
+          key: { text: "Possible results" },
+          value: { text: "8 different outcomes" }
+        },
+        {
+          key: { text: "Early exits" },
+          value: { text: "4 (Not UK, No activities, Charity, Insolvent)" }
+        }
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Quick flow summary</h3>
+
+    <ol class="govuk-list govuk-list--number">
+      <li><strong>Start</strong> → User begins the checker</li>
+      <li><strong>UK Established</strong> → If outside UK, exit to "Not UK" result</li>
+      <li><strong>Packaging Activities</strong> → If none, exit to "No activities" result</li>
+      <li><strong>Charity Status</strong> → If charity, exit to "Charity exempt" result</li>
+      <li><strong>Insolvency</strong> → If insolvent, exit to "Insolvent" result</li>
+      <li><strong>Annual Turnover</strong> → Captures turnover band</li>
+      <li><strong>Packaging Tonnage</strong> → If large producer thresholds met, skip to result</li>
+      <li><strong>Corporate Group</strong> → If part of group, check group thresholds</li>
+      <li><strong>Group Threshold</strong> → Determines final classification</li>
+    </ol>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <!-- QUESTION PAGES -->
+    <h2 class="govuk-heading-l" id="question-pages">Question pages</h2>
+
+    <!-- Start Page -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Start", classes: "govuk-tag--blue" }) }}
+        Start page
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="start" class="govuk-link">start.html</a>' }
+          },
+          {
+            key: { text: "Purpose" },
+            value: { text: "Introduces the checker and explains what users will need" }
+          },
+          {
+            key: { text: "Next page" },
+            value: { text: "uk-established.html" }
+          }
+        ]
+      }) }}
+    </div>
+
+    <!-- Q1: UK Established -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q1" }) }}
+        Where is your organisation registered?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="uk-established" class="govuk-link">uk-established.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "England, Scotland, Wales, Northern Ireland, Outside UK" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>uk-nation</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Outside UK</strong> → result-not-uk.html</li>
+          <li><strong>Any UK nation</strong> → packaging-activities.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q2: Packaging Activities -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q2" }) }}
+        Which packaging activities does your organisation perform?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="packaging-activities" class="govuk-link">packaging-activities.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Checkboxes (multiple selection)" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Brand owner, Packer/filler, Importer, Seller, Distributor, Online marketplace operator, None of these" }
+          },
+          {
+            key: { text: "Session variables" },
+            value: { html: '<code>packaging-activities</code>, <code>is-omp</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukInsetText({
+        html: 'If <strong>Online marketplace operator</strong> is selected, <code>is-omp = true</code> is stored for later routing to the OMP-specific result page.'
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>None of these</strong> → result-no-activities.html</li>
+          <li><strong>Any activities selected</strong> → charity-status.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q3: Charity Status -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q3" }) }}
+        Is your organisation a registered charity?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="charity-status" class="govuk-link">charity-status.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Yes, No" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>charity-status</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Yes</strong> → result-charity.html</li>
+          <li><strong>No</strong> → insolvency.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q4: Insolvency -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q4" }) }}
+        Has your organisation ceased trading due to insolvency or incapacity?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="insolvency" class="govuk-link">insolvency.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Yes, No" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>insolvency</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Yes</strong> → result-insolvent.html</li>
+          <li><strong>No</strong> → annual-turnover.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q5: Annual Turnover -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q5" }) }}
+        What is your organisation's annual turnover?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="annual-turnover" class="govuk-link">annual-turnover.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Under £1 million, £1 million – £2 million, £2 million or more" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>annual-turnover</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>All options</strong> → packaging-tonnage.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q6: Packaging Tonnage -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q6" }) }}
+        How much packaging did you handle in the last calendar year?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="packaging-tonnage" class="govuk-link">packaging-tonnage.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Under 25 tonnes, 25 – 50 tonnes, 50 tonnes or more" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>packaging-tonnage</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukWarningText({
+        text: "This is a key decision point. Large producers (£2m+ AND 50t+) skip straight to results.",
+        iconFallbackText: "Important"
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>£2m+ turnover AND 50t+ packaging AND is OMP</strong> → result-online-marketplace.html (large)</li>
+          <li><strong>£2m+ turnover AND 50t+ packaging (not OMP)</strong> → result-large-producer.html</li>
+          <li><strong>Otherwise</strong> → corporate-group.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q7: Corporate Group -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q7" }) }}
+        Is your organisation part of a corporate group?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="corporate-group" class="govuk-link">corporate-group.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Yes, No, Not sure" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>corporate-group</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Yes</strong> → group-threshold.html</li>
+          <li><strong>No / Not sure</strong> → Determines result based on individual thresholds:
+            <ul class="govuk-list govuk-list--bullet">
+              <li>If OMP → result-online-marketplace.html</li>
+              <li>If under £1m OR under 25t → result-below-threshold.html</li>
+              <li>If £2m+ AND 50t+ → result-large-producer.html</li>
+              <li>Otherwise → result-small-producer.html</li>
+            </ul>
+          </li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <!-- Q8: Group Threshold -->
+    <div class="govuk-!-margin-bottom-8">
+      <h3 class="govuk-heading-m">
+        {{ govukTag({ text: "Q8" }) }}
+        Does your corporate group meet the aggregate thresholds?
+      </h3>
+      
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "File" },
+            value: { html: '<a href="group-threshold" class="govuk-link">group-threshold.html</a>' }
+          },
+          {
+            key: { text: "Input type" },
+            value: { text: "Radio buttons" }
+          },
+          {
+            key: { text: "Options" },
+            value: { text: "Meets large threshold, Meets small threshold, Does not meet, Not checked yet" }
+          },
+          {
+            key: { text: "Session variable" },
+            value: { html: '<code>group-threshold</code>' }
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Routing logic",
+        html: '
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Does not meet</strong> → result-below-threshold.html</li>
+          <li><strong>If OMP</strong> → result-online-marketplace.html</li>
+          <li><strong>Meets large</strong> → result-large-producer.html</li>
+          <li><strong>Meets small / Not checked</strong> → result-small-producer.html</li>
+        </ul>
+        '
+      }) }}
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <!-- RESULT PAGES -->
+    <h2 class="govuk-heading-l" id="result-pages">Result pages</h2>
+
+    <p class="govuk-body">There are 8 possible result pages, divided into two categories.</p>
+
+    <h3 class="govuk-heading-m">Must register</h3>
+
+    <p class="govuk-body">These organisations have EPR obligations and must register.</p>
+
+    {{ govukTable({
+      head: [
+        { text: "Result" },
+        { text: "File" },
+        { text: "Condition" }
+      ],
+      rows: [
+        [
+          { html: '<strong class="govuk-tag govuk-tag--green">Large producer</strong>' },
+          { html: '<a href="result-large-producer" class="govuk-link">result-large-producer.html</a>' },
+          { text: "£2m+ turnover AND 50t+ packaging" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--blue">Small producer</strong>' },
+          { html: '<a href="result-small-producer" class="govuk-link">result-small-producer.html</a>' },
+          { text: "£1m+ turnover AND 25t+ packaging (but below large thresholds)" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--purple">Online marketplace</strong>' },
+          { html: '<a href="result-online-marketplace" class="govuk-link">result-online-marketplace.html</a>' },
+          { text: "Selected OMP activity + meets threshold (displays as large or small)" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Does not need to register or exempt</h3>
+
+    <p class="govuk-body">These organisations do not need to register for EPR.</p>
+
+    {{ govukTable({
+      head: [
+        { text: "Result" },
+        { text: "File" },
+        { text: "Condition" }
+      ],
+      rows: [
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">Below threshold</strong>' },
+          { html: '<a href="result-below-threshold" class="govuk-link">result-below-threshold.html</a>' },
+          { text: "Under £1m turnover OR under 25t packaging" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">Not UK</strong>' },
+          { html: '<a href="result-not-uk" class="govuk-link">result-not-uk.html</a>' },
+          { text: "Organisation registered outside UK" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">No activities</strong>' },
+          { html: '<a href="result-no-activities" class="govuk-link">result-no-activities.html</a>' },
+          { text: "No obligated packaging activities" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">Charity</strong>' },
+          { html: '<a href="result-charity" class="govuk-link">result-charity.html</a>' },
+          { text: "Registered charity (exempt)" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">Insolvent</strong>' },
+          { html: '<a href="result-insolvent" class="govuk-link">result-insolvent.html</a>' },
+          { text: "Ceased trading due to insolvency/incapacity" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <!-- SESSION DATA -->
+    <h2 class="govuk-heading-l" id="session-data">Session data</h2>
+
+    <p class="govuk-body">These variables are stored in the user's session and used for routing decisions.</p>
+
+    {{ govukTable({
+      head: [
+        { text: "Variable" },
+        { text: "Set at" },
+        { text: "Values" },
+        { text: "Purpose" }
+      ],
+      rows: [
+        [
+          { html: '<code>uk-nation</code>' },
+          { text: "Q1" },
+          { text: "england, scotland, wales, northern-ireland, outside-uk" },
+          { text: "Determines regulator contact info" }
+        ],
+        [
+          { html: '<code>packaging-activities</code>' },
+          { text: "Q2" },
+          { text: "Array of activity values" },
+          { text: "Determines obligated activities" }
+        ],
+        [
+          { html: '<code>is-omp</code>' },
+          { text: "Q2" },
+          { text: "true / false" },
+          { text: "Routes to OMP result page" }
+        ],
+        [
+          { html: '<code>charity-status</code>' },
+          { text: "Q3" },
+          { text: "yes / no" },
+          { text: "Early exit for charities" }
+        ],
+        [
+          { html: '<code>insolvency</code>' },
+          { text: "Q4" },
+          { text: "yes / no" },
+          { text: "Early exit for insolvent orgs" }
+        ],
+        [
+          { html: '<code>annual-turnover</code>' },
+          { text: "Q5" },
+          { text: "under-1m, 1m-to-2m, 2m-plus" },
+          { text: "Threshold calculation" }
+        ],
+        [
+          { html: '<code>packaging-tonnage</code>' },
+          { text: "Q6" },
+          { text: "under-25t, 25t-to-50t, 50t-plus" },
+          { text: "Threshold calculation" }
+        ],
+        [
+          { html: '<code>corporate-group</code>' },
+          { text: "Q7" },
+          { text: "yes, no, not-sure" },
+          { text: "Whether to check group thresholds" }
+        ],
+        [
+          { html: '<code>group-threshold</code>' },
+          { text: "Q8" },
+          { text: "meets-large, meets-small, does-not-meet, not-checked" },
+          { text: "Override individual thresholds" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <!-- THRESHOLD LOGIC -->
+    <h2 class="govuk-heading-l" id="threshold-logic">Threshold logic</h2>
+
+    <p class="govuk-body">Producer classification is based on two thresholds: annual turnover and packaging handled.</p>
+
+    {{ govukTable({
+      caption: "Classification thresholds",
+      captionClasses: "govuk-table__caption--m",
+      head: [
+        { text: "Classification" },
+        { text: "Turnover" },
+        { text: "Packaging" },
+        { text: "Key obligations" }
+      ],
+      rows: [
+        [
+          { html: '<strong class="govuk-tag govuk-tag--green">Large producer</strong>' },
+          { text: "£2 million or more" },
+          { text: "50 tonnes or more" },
+          { text: "Report twice yearly, buy PRNs/PERNs, pay waste management fee" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--blue">Small producer</strong>' },
+          { text: "£1m – £2m" },
+          { text: "25t – 50t" },
+          { text: "Report once yearly, pay registration fee" }
+        ],
+        [
+          { html: '<strong class="govuk-tag govuk-tag--grey">Below threshold</strong>' },
+          { text: "Under £1 million" },
+          { text: "Under 25 tonnes" },
+          { text: "No registration required" }
+        ]
+      ]
+    }) }}
+
+    {{ govukWarningText({
+      text: "Both turnover AND packaging thresholds must be met. If either is below the minimum, the organisation does not need to register (unless part of a group that meets thresholds).",
+      iconFallbackText: "Important"
+    }) }}
+
+    <h3 class="govuk-heading-m">Group thresholds</h3>
+
+    <p class="govuk-body">If an organisation is part of a corporate group, the aggregate thresholds of the entire group are used instead of individual thresholds.</p>
+
+    {{ govukInsetText({
+      text: "This means a small subsidiary of a large group may still have large producer obligations if the group as a whole meets the large producer thresholds."
+    }) }}
+
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+    <aside class="govuk-!-margin-top-6">
+      <h2 class="govuk-heading-s">Related pages</h2>
+      <ul class="govuk-list">
+        <li>
+          <a href="start" class="govuk-link">Start the checker</a>
+        </li>
+        <li>
+          <a href="/3r/contents" class="govuk-link">Back to contents</a>
+        </li>
+      </ul>
+
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+      <h2 class="govuk-heading-s">All v3 files</h2>
+      <ul class="govuk-list govuk-list--spaced govuk-body-s">
+        <li><a href="start" class="govuk-link">start.html</a></li>
+        <li><a href="uk-established" class="govuk-link">uk-established.html</a></li>
+        <li><a href="packaging-activities" class="govuk-link">packaging-activities.html</a></li>
+        <li><a href="charity-status" class="govuk-link">charity-status.html</a></li>
+        <li><a href="insolvency" class="govuk-link">insolvency.html</a></li>
+        <li><a href="annual-turnover" class="govuk-link">annual-turnover.html</a></li>
+        <li><a href="packaging-tonnage" class="govuk-link">packaging-tonnage.html</a></li>
+        <li><a href="corporate-group" class="govuk-link">corporate-group.html</a></li>
+        <li><a href="group-threshold" class="govuk-link">group-threshold.html</a></li>
+      </ul>
+
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+      <h2 class="govuk-heading-s">Result pages</h2>
+      <ul class="govuk-list govuk-list--spaced govuk-body-s">
+        <li><a href="result-large-producer" class="govuk-link">result-large-producer.html</a></li>
+        <li><a href="result-small-producer" class="govuk-link">result-small-producer.html</a></li>
+        <li><a href="result-online-marketplace" class="govuk-link">result-online-marketplace.html</a></li>
+        <li><a href="result-below-threshold" class="govuk-link">result-below-threshold.html</a></li>
+        <li><a href="result-not-uk" class="govuk-link">result-not-uk.html</a></li>
+        <li><a href="result-no-activities" class="govuk-link">result-no-activities.html</a></li>
+        <li><a href="result-charity" class="govuk-link">result-charity.html</a></li>
+        <li><a href="result-insolvent" class="govuk-link">result-insolvent.html</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+{% endblock %}

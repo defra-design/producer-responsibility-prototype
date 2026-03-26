@@ -1,0 +1,54 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You may not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Based on your answers, you do not need to register for EPR",
+      classes: "govuk-panel--interruption"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">Your organisation is not registered in the United Kingdom.</p>
+
+    <p class="govuk-body">Extended producer responsibility for packaging applies to organisations registered in England, Scotland, Wales, or Northern Ireland.</p>
+
+    {{ govukWarningText({
+      text: "If you sell goods into the UK through an online marketplace, the marketplace operator may need to take action under EPR.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">Read the full guidance on who is affected by <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">EPR for packaging</a> regulations.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v4/start">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
