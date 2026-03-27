@@ -1,0 +1,66 @@
+{% extends "/layouts/testing.html" %}
+
+{% block pageTitle %}
+  Registration fee due – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <h1 class="govuk-heading-l">
+      Registration fee due
+    </h1>
+    <p class="govuk-body">A registration fee of <strong>£5,300.00</strong> is due.</p>
+    <p class="govuk-body">Registration fees are calculated from the information you have supplied.</p>
+    <p class="govuk-body"><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" class="govuk-link" rel="noreferrer noopener" target="_blank">More about extended producer responsibility (EPR) fees and charges</a>.</p>
+    <div class="govuk-width-container govuk-!-margin-top-7 govuk-!-margin-bottom-7">
+      <table class="govuk-table govuk-table--small-text-until-tablet govuk-!-margin-top-6">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Items</th>
+            <th scope="col" class="govuk-table__header govuk-!-padding-left-2">Description</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">
+              Scheme members
+            </th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1 large producer</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,842.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">
+              Self managed waste
+            </th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1 closed loop registration fee</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,458.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Sub-total</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">
+            </td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£5,300.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Total outstanding</th>
+            <td class="govuk-table__cell"></td>
+            <td class="govuk-table__header govuk-table__header--numeric">£5,300.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <form method="POST" action="how-to-pay">
+      <button class="govuk-button">Continue</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
