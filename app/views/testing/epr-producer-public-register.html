@@ -1,0 +1,566 @@
+{% extends "layouts/minimal.html" %}
+
+{% block pageTitle %}
+  EPR producer public register (live CSV)
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+    .pr-page * { box-sizing: border-box; }
+    body { margin: 0; }
+    .pr-page { margin: 0; font-family: Arial, sans-serif; background: #f3f2f1; color: #0b0c0c; min-height: 100vh; }
+    .pr-page .hdr { background: #0b0c0c; padding: 15px 30px; }
+    .pr-page .hdr h1 { color: #fff; font-size: 22px; font-weight: 700; margin: 0; }
+    .pr-page .hdr p { color: #b1b4b6; font-size: 13px; margin-top: 8px; margin-bottom: 0; }
+    .pr-page .bar { background: #1d70b8; padding: 14px 30px; display: flex; gap: 40px; flex-wrap: wrap; }
+    .pr-page .stat .num { color: #fff; font-size: 30px; font-weight: 700; line-height: 1; }
+    .pr-page .stat .lbl { color: rgba(255,255,255,.8); font-size: 12px; margin-top: 3px; }
+    .pr-page .wrap { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .pr-page .row2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .pr-page .roweq { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .pr-page .card { background: #fff; border-top: 4px solid #1d70b8; padding: 18px; display: flex; flex-direction: column; }
+    .pr-page .card h2 { font-size: 16px; font-weight: 700; margin: 0 0 3px; }
+    .pr-page .sub { font-size: 12px; color: #505a5f; margin: 0 0 14px; }
+    .pr-page #pr-map { flex: 1; min-height: 400px; width: 100%; }
+    .pr-page .ch { position: relative; height: 240px; margin-top: 4px; }
+    .pr-page .ch-nation { height: 300px; }
+    .pr-page .ch-lg { position: relative; height: 500px; margin-top: 4px; }
+    .pr-page .divider { margin-top: 18px; padding-top: 16px; border-top: 1px solid #f3f2f1; }
+    .pr-page footer { background: #0b0c0c; color: #b1b4b6; padding: 16px 30px; font-size: 12px; margin-top: 30px; }
+    .pr-page footer a { color: #5694ca; }
+    .pr-page .pr-status { background: #ffdd00; color: #0b0c0c; padding: 12px 30px; font-size: 14px; display: none; }
+    .pr-page .pr-status.is-visible { display: block; }
+    .pr-page .pr-status.is-error { background: #f3f2f1; border-bottom: 4px solid #d4351c; }
+    @media (max-width: 48rem) {
+      .pr-page .row2, .pr-page .roweq { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="pr-page">
+  <div id="pr-status" class="pr-status" role="status" aria-live="polite"></div>
+
+  <div class="hdr">
+    <h1>Producer public register</h1>
+    <p id="pr-subtitle">Loading register from Defra…</p>
+  </div>
+  <div class="bar">
+    <div class="stat"><div class="num" id="pr-stat-orgs">—</div><div class="lbl">Unique organisations</div></div>
+    <div class="stat"><div class="num" id="pr-stat-large">—</div><div class="lbl">Large producers</div></div>
+    <div class="stat"><div class="num" id="pr-stat-small">—</div><div class="lbl">Small producers</div></div>
+    <div class="stat"><div class="num" id="pr-stat-schemes">—</div><div class="lbl">Compliance schemes</div></div>
+    <div class="stat"><div class="num" id="pr-stat-fee">—</div><div class="lbl">Subject to disposal fee</div></div>
+    <div class="stat"><div class="num" id="pr-stat-recycle">—</div><div class="lbl">Recycling obligations</div></div>
+  </div>
+  <div class="wrap">
+    <div class="row2">
+      <div class="card">
+        <h2>Geographic distribution</h2>
+        <p class="sub">Register rows by postcode (geocoded via postcodes.io)</p>
+        <div id="pr-map"></div>
+      </div>
+      <div class="card">
+        <h2>Nations breakdown</h2>
+        <p class="sub">Where <strong>Country</strong> is one of the four nations, that value is used. Where it is UK-wide (United Kingdom, UK, GB, Great Britain, etc.), or other non-UK values, or blank, the <strong>postcode</strong> (postcodes.io) assigns England, Scotland, Wales or Northern Ireland when possible.</p>
+        <div class="ch ch-nation"><canvas id="pr-countryChart" aria-label="Nations chart"></canvas></div>
+        <div class="divider">
+          <h2>Registration type</h2>
+          <p class="sub">Organisations with any directly-registered row vs scheme-only</p>
+          <div class="ch"><canvas id="pr-schemeTypeChart" aria-label="Registration type chart"></canvas></div>
+        </div>
+        <div class="divider">
+          <h2>Producer size</h2>
+          <p class="sub">Unique organisations (large if any row is large)</p>
+          <div class="ch"><canvas id="pr-sizeChart" aria-label="Producer size chart"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="roweq">
+      <div class="card">
+        <h2>Nation / country (register rows)</h2>
+        <p class="sub">Same nation rules as the doughnut chart (including postcode fallback). The public register CSV does not include SIC codes.</p>
+        <div class="ch-lg"><canvas id="pr-sectorChart" aria-label="Country rows chart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Top 10 compliance schemes</h2>
+        <p class="sub">Unique organisations per scheme (rows with a scheme name)</p>
+        <div class="ch-lg"><canvas id="pr-schemeChart" aria-label="Top schemes chart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    Data source:
+    <a href="https://report-packaging-data.defra.gov.uk/public-register/report?fileName=2026/Public_Register_Producers_08_April_2026.csv&amp;type=public-register-producers" target="_blank" rel="noopener noreferrer">Public Register of Producers (Defra)</a>
+    · Loaded in this prototype via <code>/testing/producer-register-csv-proxy</code>
+    · Geocoding: <a href="https://postcodes.io" target="_blank" rel="noopener noreferrer">postcodes.io</a>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  var CSV_PROXY = '/testing/producer-register-csv-proxy'
+  var DEFRA_REGISTER_URL = 'https://report-packaging-data.defra.gov.uk/public-register/report?fileName=2026/Public_Register_Producers_08_April_2026.csv&type=public-register-producers'
+
+  var statusEl = document.getElementById('pr-status')
+  var subtitleEl = document.getElementById('pr-subtitle')
+
+  function setStatus (msg, isError) {
+    if (!statusEl) return
+    statusEl.textContent = msg || ''
+    statusEl.classList.add('is-visible')
+    if (isError) statusEl.classList.add('is-error')
+    else statusEl.classList.remove('is-error')
+  }
+
+  /** True when the register Country value means UK-wide (not one of the four nations). Postcode then resolves to England / Scotland / Wales / NI. */
+  function isUkStated (countryRaw) {
+    var t = String(countryRaw || '').trim().toLowerCase().replace(/\s+/g, ' ')
+    if (!t) return false
+    var noDots = t.replace(/\./g, '')
+    var compact = noDots.replace(/[\s-]/g, '')
+    if (compact === 'uk' || compact === 'gb' || compact === 'unitedkingdom' || compact === 'greatbritain') return true
+    var exact = ['uk', 'u.k', 'u.k.', 'gb', 'g.b', 'g.b.', 'britain', 'great britain', 'united kingdom', 'the united kingdom']
+    if (exact.indexOf(t) >= 0 || exact.indexOf(noDots) >= 0) return true
+    if (t.indexOf('united kingdom') === 0) return true
+    return false
+  }
+
+  function normaliseNation (countryRaw) {
+    var c = String(countryRaw || '').trim().toLowerCase()
+    if (c === 'england' || c === 'en') return 'England'
+    if (c === 'scotland' || c === 'sc') return 'Scotland'
+    if (c === 'wales') return 'Wales'
+    if (c === 'northern ireland' || c === 'ni') return 'Northern Ireland'
+    if (isUkStated(countryRaw)) return 'United Kingdom (nation not stated)'
+    if (!c) return 'Not stated'
+    return 'Other'
+  }
+
+  /** postcodes.io returns country: England | Scotland | Wales | Northern Ireland */
+  function nationFromPostcodesIo (countryField) {
+    var c = String(countryField || '').trim()
+    if (c === 'England') return 'England'
+    if (c === 'Scotland') return 'Scotland'
+    if (c === 'Wales') return 'Wales'
+    if (c === 'Northern Ireland') return 'Northern Ireland'
+    return null
+  }
+
+  function needsPostcodeNationFallback (natLabel) {
+    return natLabel === 'United Kingdom (nation not stated)' || natLabel === 'Other' || natLabel === 'Not stated'
+  }
+
+  function resolveRowNation (r, pcNationMap) {
+    var nat = normaliseNation(r['Country'])
+    if (!needsPostcodeNationFallback(nat)) return nat
+    var pc = normalisePostcode(r['Postcode'])
+    if (!pc || !pcNationMap) return nat
+    var fromPc = pcNationMap.get(pc)
+    return fromPc || nat
+  }
+
+  function normalisePostcode (pc) {
+    if (!pc) return null
+    var s = String(pc).trim().toUpperCase().replace(/\s+/g, ' ')
+    return s || null
+  }
+
+  function fmt (n) {
+    return Number(n).toLocaleString('en-GB')
+  }
+
+  function stripCsvPreamble (text) {
+    var lines = text.split(/\r?\n/)
+    var i = lines.findIndex(function (l) { return l.indexOf('Organisation name,') === 0 })
+    if (i === -1) throw new Error('Could not find CSV header row')
+    var meta = lines.slice(0, i).join('\n')
+    var body = lines.slice(i).join('\n')
+    return { metaLines: lines.slice(0, i), body: body, headerLine: i }
+  }
+
+  function extractPostcodeCounts (rows) {
+    var postcodeCounts = new Map()
+    rows.forEach(function (r) {
+      var oid = String(r['Organisation ID'] || '').trim()
+      if (!oid) return
+      var pc = normalisePostcode(r['Postcode'])
+      if (pc) postcodeCounts.set(pc, (postcodeCounts.get(pc) || 0) + 1)
+    })
+    return postcodeCounts
+  }
+
+  function aggregateRows (rows, pcNationMap, postcodeCounts) {
+    var orgIds = new Set()
+    var orgHasLarge = {}
+    var orgHasSmall = {}
+    var orgHasSchemeRow = {}
+    var orgHasDirectRow = {}
+    var orgDisposalFee = {}
+    var orgRecycle = {}
+    var nationRowCounts = {}
+    var schemeOrgSets = {}
+
+    rows.forEach(function (r) {
+      var oid = String(r['Organisation ID'] || '').trim()
+      if (!oid) return
+      orgIds.add(oid)
+
+      var ls = String(r['Large/Small'] || '').trim().toUpperCase()
+      if (ls === 'L') orgHasLarge[oid] = true
+      if (ls === 'S') orgHasSmall[oid] = true
+
+      var sch = String(r['Name of compliance scheme'] || '').trim()
+      if (sch) {
+        orgHasSchemeRow[oid] = true
+        if (!schemeOrgSets[sch]) schemeOrgSets[sch] = new Set()
+        schemeOrgSets[sch].add(oid)
+      } else {
+        orgHasDirectRow[oid] = true
+      }
+
+      if (String(r['Required to pay disposal fee'] || '').trim().toLowerCase() === 'yes') {
+        orgDisposalFee[oid] = true
+      }
+      if (String(r['Subject to recycling and certification obligations'] || '').trim().toLowerCase() === 'yes') {
+        orgRecycle[oid] = true
+      }
+
+      var nat = resolveRowNation(r, pcNationMap || new Map())
+      nationRowCounts[nat] = (nationRowCounts[nat] || 0) + 1
+    })
+
+    var largeOrgs = 0
+    var smallOrgs = 0
+    orgIds.forEach(function (oid) {
+      if (orgHasLarge[oid]) largeOrgs++
+      else if (orgHasSmall[oid]) smallOrgs++
+    })
+
+    var viaScheme = 0
+    var directReg = 0
+    orgIds.forEach(function (oid) {
+      if (orgHasDirectRow[oid]) directReg++
+      else if (orgHasSchemeRow[oid]) viaScheme++
+    })
+    /* direct = organisation has at least one row with no scheme name; via scheme = only scheme-named rows */
+
+    var schemeList = Object.keys(schemeOrgSets).map(function (name) {
+      return { name: name, count: schemeOrgSets[name].size }
+    })
+    schemeList.sort(function (a, b) { return b.count - a.count })
+
+    return {
+      uniqueOrgs: orgIds.size,
+      largeOrgs: largeOrgs,
+      smallOrgs: smallOrgs,
+      schemeCount: schemeList.length,
+      disposalFeeOrgs: Object.keys(orgDisposalFee).length,
+      recycleOrgs: Object.keys(orgRecycle).length,
+      nationRowCounts: nationRowCounts,
+      schemeTop10: schemeList.slice(0, 10),
+      viaSchemeOrgs: viaScheme,
+      directRegOrgs: directReg,
+      postcodeCounts: postcodeCounts
+    }
+  }
+
+  function doughnut (canvasId, labels, data, colors, totalForPct) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var total = totalForPct || data.reduce(function (a, b) { return a + b }, 0)
+    return new Chart(el, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right', labels: { font: { size: 12 } } },
+          tooltip: {
+            callbacks: {
+              label: function (c) {
+                var raw = c.raw
+                var pct = total ? (raw / total * 100).toFixed(1) : '0'
+                return ' ' + fmt(raw) + ' (' + pct + '%)'
+              }
+            }
+          }
+        }
+      }
+    })
+  }
+
+  /** Consistent slice colours and a descriptive legend (counts + %) for nations breakdown */
+  function nationColorForLabel (label) {
+    var map = {
+      'England': '#1d70b8',
+      'Scotland': '#00703c',
+      'Wales': '#d4351c',
+      'Northern Ireland': '#912b88',
+      'United Kingdom (nation not stated)': '#505a5f',
+      'Other': '#f47738',
+      'Not stated': '#85994b'
+    }
+    if (map[label]) return map[label]
+    var extras = ['#003078', '#5694ca', '#28a197', '#6f72af', '#4c2c92']
+    var h = 0
+    for (var i = 0; i < label.length; i++) h += label.charCodeAt(i)
+    return extras[h % extras.length]
+  }
+
+  function nationDoughnut (canvasId, labels, data, total) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var nationTotal = total || data.reduce(function (a, b) { return a + b }, 0)
+    var colors = labels.map(function (l) { return nationColorForLabel(l) })
+    return new Chart(el, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { bottom: 4 } },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            align: 'start',
+            labels: {
+              boxWidth: 14,
+              boxHeight: 14,
+              padding: 10,
+              font: { size: 11 },
+              generateLabels: function (chart) {
+                var ds = chart.data.datasets[0]
+                var lbls = chart.data.labels || []
+                return lbls.map(function (label, i) {
+                  var raw = ds.data[i]
+                  var pct = nationTotal ? (Number(raw) / nationTotal * 100).toFixed(1) : '0'
+                  var short = label
+                  if (label === 'United Kingdom (nation not stated)') short = 'UK (nation not stated)'
+                  return {
+                    text: short + ': ' + fmt(raw) + ' (' + pct + '%)',
+                    fillStyle: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor,
+                    hidden: chart.getDataVisibility(i) === false,
+                    index: i,
+                    datasetIndex: 0
+                  }
+                })
+              }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              title: function (items) {
+                if (!items.length) return ''
+                var chart = items[0].chart
+                var i = items[0].dataIndex
+                return chart.data.labels[i] || ''
+              },
+              label: function (c) {
+                var raw = c.raw
+                var pct = nationTotal ? (Number(raw) / nationTotal * 100).toFixed(1) : '0'
+                return ' ' + fmt(raw) + ' rows (' + pct + '%)'
+              }
+            }
+          }
+        }
+      }
+    })
+  }
+
+  function barH (canvasId, labels, data, label) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var palette = ['#1d70b8', '#003078', '#00703c', '#5694ca', '#d4351c', '#f47738', '#912b88', '#4c2c92', '#505a5f', '#85994b', '#28a197', '#6f72af']
+    var bg = labels.map(function (_, i) { return palette[i % palette.length] })
+    return new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: label, data: data, backgroundColor: bg, borderWidth: 0 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (c) {
+                return ' ' + fmt(c.raw) + ' ' + label.toLowerCase()
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: '#f3f2f1' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        }
+      }
+    })
+  }
+
+  async function geocodePostcodes (postcodeCounts) {
+    var keys = Array.from(postcodeCounts.keys())
+    var coordMap = new Map()
+    var pcNationMap = new Map()
+    for (var i = 0; i < keys.length; i += 100) {
+      var chunk = keys.slice(i, i + 100)
+      setStatus('Geocoding postcodes ' + fmt(i + 1) + '–' + fmt(Math.min(i + chunk.length, keys.length)) + ' of ' + fmt(keys.length) + '…')
+      var res = await fetch('https://api.postcodes.io/postcodes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ postcodes: chunk })
+      })
+      if (!res.ok) throw new Error('postcodes.io error ' + res.status)
+      var json = await res.json()
+      ;(json.result || []).forEach(function (item) {
+        if (item && item.result && item.query) {
+          var key = String(item.query).toUpperCase().replace(/\s+/g, ' ')
+          coordMap.set(key, {
+            lat: item.result.latitude,
+            lng: item.result.longitude
+          })
+          var ukNation = nationFromPostcodesIo(item.result.country)
+          if (ukNation) pcNationMap.set(key, ukNation)
+        }
+      })
+      await new Promise(function (r) { setTimeout(r, 120) })
+    }
+    return { coordMap: coordMap, pcNationMap: pcNationMap }
+  }
+
+  function renderMap (postcodeCounts, coordMap) {
+    var mapEl = document.getElementById('pr-map')
+    if (!mapEl) return
+    mapEl.innerHTML = ''
+    var map = L.map('pr-map', { center: [54.2, -2.5], zoom: 6 })
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map)
+
+    var grid = []
+    var maxVal = 1
+    postcodeCounts.forEach(function (count, pc) {
+      var c = coordMap.get(pc)
+      if (c && typeof c.lat === 'number' && typeof c.lng === 'number') {
+        grid.push([c.lat, c.lng, count])
+        if (count > maxVal) maxVal = count
+      }
+    })
+
+    function heatColour (ratio) {
+      if (ratio > 0.75) return '#d4351c'
+      if (ratio > 0.45) return '#f47738'
+      if (ratio > 0.2) return '#ffdd00'
+      return '#5694ca'
+    }
+
+    grid.sort(function (a, b) { return a[2] - b[2] })
+    grid.forEach(function (p) {
+      var ratio = Math.pow(p[2] / maxVal, 0.4)
+      L.circleMarker([p[0], p[1]], {
+        radius: 3 + ratio * 28,
+        color: 'none',
+        fillColor: heatColour(ratio),
+        fillOpacity: 0.55 + ratio * 0.35,
+        interactive: false
+      }).addTo(map)
+    })
+
+    var legend = L.control({ position: 'bottomright' })
+    legend.onAdd = function () {
+      var d = L.DomUtil.create('div')
+      d.style.cssText = 'background:#fff;padding:10px 14px;border-radius:2px;font-size:12px;line-height:2;box-shadow:0 1px 4px rgba(0,0,0,.2)'
+      d.innerHTML = '<strong>Row density</strong><br>' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d4351c;margin-right:6px;vertical-align:middle"></span>Very high<br>' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f47738;margin-right:6px;vertical-align:middle"></span>High<br>' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffdd00;margin-right:6px;vertical-align:middle"></span>Medium<br>' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#5694ca;margin-right:6px;vertical-align:middle"></span>Low'
+      return d
+    }
+    legend.addTo(map)
+    setTimeout(function () { map.invalidateSize() }, 300)
+  }
+
+  async function main () {
+    setStatus('Downloading register CSV via prototype proxy…')
+    subtitleEl.textContent = 'Loading register…'
+
+    var res = await fetch(CSV_PROXY)
+    if (!res.ok) throw new Error('Proxy returned ' + res.status)
+
+    var text = await res.text()
+    var prep = stripCsvPreamble(text)
+    var meta = prep.metaLines.join(' · ')
+    if (meta.length > 220) meta = meta.slice(0, 217) + '…'
+    subtitleEl.textContent = meta || 'Public register of producers'
+
+    var parsed = Papa.parse(prep.body, { header: true, skipEmptyLines: 'greedy' })
+    if (parsed.errors && parsed.errors.length) {
+      console.warn(parsed.errors)
+    }
+    var rows = parsed.data
+    setStatus('Extracting postcodes…')
+    var postcodeCounts = extractPostcodeCounts(rows)
+
+    setStatus('Geocoding ' + fmt(postcodeCounts.size) + ' distinct postcodes (nation fallback + map)…')
+    var geo = await geocodePostcodes(postcodeCounts)
+
+    setStatus('Aggregating ' + fmt(rows.length) + ' rows…')
+    var agg = aggregateRows(rows, geo.pcNationMap, postcodeCounts)
+
+    document.getElementById('pr-stat-orgs').textContent = fmt(agg.uniqueOrgs)
+    document.getElementById('pr-stat-large').textContent = fmt(agg.largeOrgs)
+    document.getElementById('pr-stat-small').textContent = fmt(agg.smallOrgs)
+    document.getElementById('pr-stat-schemes').textContent = fmt(agg.schemeCount)
+    document.getElementById('pr-stat-fee').textContent = fmt(agg.disposalFeeOrgs)
+    document.getElementById('pr-stat-recycle').textContent = fmt(agg.recycleOrgs)
+
+    var nationLabels = Object.keys(agg.nationRowCounts)
+    nationLabels.sort(function (a, b) { return agg.nationRowCounts[b] - agg.nationRowCounts[a] })
+    var nationData = nationLabels.map(function (k) { return agg.nationRowCounts[k] })
+    var nationTotal = nationData.reduce(function (a, b) { return a + b }, 0)
+    nationDoughnut('pr-countryChart', nationLabels, nationData, nationTotal)
+
+    var regTotal = agg.viaSchemeOrgs + agg.directRegOrgs
+    doughnut('pr-schemeTypeChart', ['Via compliance scheme', 'Direct registration'], [agg.viaSchemeOrgs, agg.directRegOrgs], ['#1d70b8', '#00703c'], regTotal)
+
+    var sizeTotal = agg.largeOrgs + agg.smallOrgs
+    doughnut('pr-sizeChart', ['Large', 'Small'], [agg.largeOrgs, agg.smallOrgs], ['#1d70b8', '#5694ca'], sizeTotal)
+
+    var topNations = nationLabels.slice(0, 20)
+    barH('pr-sectorChart', topNations, topNations.map(function (k) { return agg.nationRowCounts[k] }), 'Rows')
+
+    var schLabels = agg.schemeTop10.map(function (s) { return s.name })
+    var schData = agg.schemeTop10.map(function (s) { return s.count })
+    barH('pr-schemeChart', schLabels, schData, 'Organisations')
+
+    setStatus('Drawing map…')
+    renderMap(postcodeCounts, geo.coordMap)
+
+    setStatus('')
+    statusEl.classList.remove('is-visible')
+  }
+
+  main().catch(function (err) {
+    console.error(err)
+    setStatus('Error: ' + (err && err.message ? err.message : String(err)) + '. Check the console.', true)
+    subtitleEl.textContent = 'Data source: ' + DEFRA_REGISTER_URL
+  })
+})()
+</script>
+
+{% endblock %}
