@@ -4,15 +4,21 @@ const version = 'testing'
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-/** Live public register CSV (same file as report-packaging-data.defra.gov.uk “download this report”). */
+/**
+ * Live public register CSV (Defra “download this report” URL).
+ * Override with env PUBLIC_REGISTER_PRODUCERS_URL when a newer snapshot is published.
+ */
 var producerRegisterCsvUrl =
+  process.env.PUBLIC_REGISTER_PRODUCERS_URL ||
   'https://report-packaging-data.defra.gov.uk/public-register/report' +
-  '?fileName=2026/Public_Register_Producers_08_April_2026.csv&type=public-register-producers'
+  '?fileName=2026/Public_Register_Producers_10_April_2026.csv&type=public-register-producers'
 
 // Add your routes here
 
 router.get('/epr-producer-public-register', function (request, response) {
-  return response.render('testing/epr-producer-public-register')
+  return response.render('testing/epr-producer-public-register', {
+    publicRegisterCsvUrl: producerRegisterCsvUrl
+  })
 })
 
 /** Proxy CSV so the testing dashboard can load it same-origin (avoids browser CORS). */
@@ -25,6 +31,8 @@ router.get('/producer-register-csv-proxy', function (request, response) {
         return
       }
       response.setHeader('Content-Type', 'text/csv; charset=utf-8')
+      response.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')
+      response.setHeader('Pragma', 'no-cache')
       upstream.pipe(response)
     })
     .on('error', function () {

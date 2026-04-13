@@ -91,7 +91,7 @@
   </div>
   <footer>
     Data source:
-    <a href="https://report-packaging-data.defra.gov.uk/public-register/report?fileName=2026/Public_Register_Producers_08_April_2026.csv&amp;type=public-register-producers" target="_blank" rel="noopener noreferrer">Public Register of Producers (Defra)</a>
+    <a href="{{ publicRegisterCsvUrl }}" target="_blank" rel="noopener noreferrer">Public Register of Producers (Defra)</a>
     · Loaded in this prototype via <code>/testing/producer-register-csv-proxy</code>
     · Geocoding: <a href="https://postcodes.io" target="_blank" rel="noopener noreferrer">postcodes.io</a>
   </footer>
@@ -103,7 +103,7 @@
 <script>
 (function () {
   var CSV_PROXY = '/testing/producer-register-csv-proxy'
-  var DEFRA_REGISTER_URL = 'https://report-packaging-data.defra.gov.uk/public-register/report?fileName=2026/Public_Register_Producers_08_April_2026.csv&type=public-register-producers'
+  var DEFRA_REGISTER_URL = {{ publicRegisterCsvUrl | dump | safe }}
 
   var statusEl = document.getElementById('pr-status')
   var subtitleEl = document.getElementById('pr-subtitle')
@@ -499,7 +499,7 @@
     setStatus('Downloading register CSV via prototype proxy…')
     subtitleEl.textContent = 'Loading register…'
 
-    var res = await fetch(CSV_PROXY)
+    var res = await fetch(CSV_PROXY + '?_=' + Date.now(), { cache: 'no-store' })
     if (!res.ok) throw new Error('Proxy returned ' + res.status)
 
     var text = await res.text()
