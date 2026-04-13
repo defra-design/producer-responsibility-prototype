@@ -163,11 +163,16 @@ body.regulator-layout .govuk-header {
 
 // HMRC Timeline pattern
 // https://design.tax.service.gov.uk/hmrc-design-patterns/timeline/
+// Visual: blue vertical rail + horizontal ticks (matches current HMRC examples)
+$hmrc-timeline-rail-width: 4px;
+$hmrc-timeline-tick-width: 16px;
+$hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
+
 .hmrc-timeline {
-  border-left: 4px solid #b1b4b6;
+  border-left: $hmrc-timeline-rail-width solid $hmrc-timeline-tick-colour;
   list-style: none;
   margin: 0 0 30px;
-  padding: 0;
+  padding: 4px 0 0;
 }
 
 .hmrc-timeline__event {
@@ -179,31 +184,25 @@ body.regulator-layout .govuk-header {
   padding-bottom: 0;
 }
 
+// Horizontal tick from the rail, vertically centred on the event title line
 .hmrc-timeline__event::before {
-  background-color: #b1b4b6;
-  border-radius: 50%;
+  background-color: $hmrc-timeline-tick-colour;
+  border-radius: 0;
   content: "";
-  height: 16px;
-  left: -10px;
+  height: $hmrc-timeline-rail-width;
+  left: -$hmrc-timeline-rail-width;
   position: absolute;
-  top: 3px;
-  width: 16px;
+  // Centre tick on first line of .hmrc-timeline__event-title (19px / line-height 1.31579)
+  top: calc(0.5 * 1.31579 * 1.1875rem - #{$hmrc-timeline-rail-width * 0.5});
+  width: $hmrc-timeline-tick-width;
 }
 
-.hmrc-timeline__event--completed::before {
-  background-color: #00703c;
-}
-
-.hmrc-timeline__event--in-progress::before {
-  background-color: #1d70b8;
-}
-
-.hmrc-timeline__event--action-needed::before {
-  background-color: #ffdd00;
-}
-
+.hmrc-timeline__event--completed::before,
+.hmrc-timeline__event--in-progress::before,
+.hmrc-timeline__event--action-needed::before,
 .hmrc-timeline__event--not-started::before {
-  background-color: #b1b4b6;
+  // Status is shown in content (tags); rail stays uniformly blue like HMRC reference
+  background-color: $hmrc-timeline-tick-colour;
 }
 
 .hmrc-timeline__event-title {
@@ -224,18 +223,19 @@ body.regulator-layout .govuk-header {
 }
 
 .hmrc-timeline__event-meta {
-  color: #505a5f;
+  color: #0b0c0c;
   display: block;
   font-family: "GDS Transport", arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.25;
   margin-bottom: 10px;
 }
 
 .hmrc-timeline__event-content {
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .hmrc-timeline__event-content p:last-child {
@@ -251,7 +251,7 @@ body.regulator-layout .govuk-header {
   margin-bottom: 0;
 }
 .app-accordion-timeline-wrapper {
-  padding-left: 4px; /* room for timeline border and event markers (::before at -10px) */
+  padding-left: 2px; /* slight offset so rail + ticks are not clipped in accordions */
 }
 
 // HMRC Notification badge pattern
