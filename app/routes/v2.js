@@ -5,6 +5,14 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+router.get('/sign-in', function (request, response) {
+  return response.render('v2/sign-in')
+})
+
+router.post('/sign-in-answer', function (request, response) {
+  return response.redirect('/v2')
+})
+
 // Helper function to check if validation is enabled
 function isValidationEnabled(request) {
     return request.session.data['errorValidation'] === 'on'

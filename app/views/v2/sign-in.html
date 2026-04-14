@@ -1,0 +1,120 @@
+{% extends "/layouts/v2.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Sign in – Report packaging data – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "https://www.gov.uk/",
+    serviceName: "Report packaging data",
+    serviceUrl: "/v2",
+    containerClasses: "govuk-width-container"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% set noJsMessageHtml %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">You need to enable JavaScript</h1>
+      <p class="govuk-body">This service needs JavaScript to work properly. Your browser does not allow it at the moment.</p>
+      <p class="govuk-body">If you're unable to do this, you can contact the helpdesk:</p>
+      <p class="govuk-body">Phone: <a class="govuk-link" href="tel:03000600002">0300 060 0002</a></p>
+      <p class="govuk-body">Email: <a class="govuk-link" href="mailto:eprcustomerservice@defra.gov.uk">EPRCustomerService@defra.gov.uk</a></p>
+    </div>
+  </div>
+{% endset %}
+
+{% block content %}
+<noscript>
+  {{ noJsMessageHtml | safe }}
+</noscript>
+
+<div id="pr-no-js-panel" hidden aria-hidden="true">
+  {{ noJsMessageHtml | safe }}
+</div>
+
+<div id="sign-in-app" hidden>
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Sign in</h1>
+
+      <form method="post" action="/v2/sign-in-answer" novalidate>
+        {{ govukInput({
+          label: {
+            text: "Email address"
+          },
+          id: "email-address",
+          name: "email-address",
+          type: "email",
+          autocomplete: "email",
+          spellcheck: false,
+          classes: "govuk-!-width-full"
+        }) }}
+
+        {{ govukInput({
+          label: {
+            text: "Password"
+          },
+          id: "password",
+          name: "password",
+          type: "password",
+          autocomplete: "current-password",
+          classes: "govuk-!-width-full"
+        }) }}
+
+        {{ govukButton({
+          text: "Sign in"
+        }) }}
+
+        <p class="govuk-body">
+          <a class="govuk-link" href="#">I've forgotten my password</a>
+        </p>
+      </form>
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-7">Create a new account</h2>
+      <p class="govuk-body">
+        If you don't already have one, <a class="govuk-link" href="#">create a new account</a>.
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var app = document.getElementById('sign-in-app')
+    var panel = document.getElementById('pr-no-js-panel')
+    var homeLink = document.querySelector('.govuk-header__link--homepage')
+    if (!app || !panel) return
+    panel.removeAttribute('hidden')
+    panel.setAttribute('aria-hidden', 'false')
+
+    if (!homeLink) return
+    homeLink.addEventListener('click', function (e) {
+      e.preventDefault()
+      var panelHidden = panel.hasAttribute('hidden')
+      if (panelHidden) {
+        panel.removeAttribute('hidden')
+        panel.setAttribute('aria-hidden', 'false')
+        app.setAttribute('hidden', '')
+      } else {
+        panel.setAttribute('hidden', '')
+        panel.setAttribute('aria-hidden', 'true')
+        app.removeAttribute('hidden')
+      }
+    })
+  })()
+</script>
+{% endblock %}
+
+{% block footer %}
+  {% set openingHours = "Monday to Friday, 8:30am to 4:30pm" %}
+  {% include version ~ "/includes/footer.njk" %}
+{% endblock %}
