@@ -18,38 +18,31 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
-  /* Leaflet: tall container so fitBounds can show the UK at a closer zoom (more map pixels). */
+  /* Leaflet: portrait golden ratio (height = φ × width); min height ≈ 2× prior caps. */
   .pr-register-dashboard .pr-map-section #pr-map {
     width: 100%;
-    min-height: min(88vh, 58rem);
+    aspect-ratio: 1 / 1.618;
+    min-height: min(96vh, 116rem);
+    height: auto;
   }
   @media (min-width: 40.0625em) {
-    /* Map row: equal column heights; map fills space below heading + hint (matches sidebar height). */
-    .pr-register-dashboard .pr-register-map-row.govuk-grid-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      align-items: stretch;
-    }
-    .pr-register-dashboard .pr-register-map-row .govuk-grid-column-two-thirds,
-    .pr-register-dashboard .pr-register-map-row .govuk-grid-column-one-third {
-      float: none;
-      width: auto;
-      min-width: 0;
-    }
     .pr-register-dashboard .pr-register-map-lead {
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
-    .pr-register-dashboard .pr-register-map-row .pr-map-section {
+    .pr-register-dashboard .pr-register-map-lead .pr-map-section {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
-    .pr-register-dashboard .pr-register-map-row .pr-map-section #pr-map {
-      flex: 1 1 auto;
-      min-height: min(82vh, 52rem);
+    .pr-register-dashboard .pr-register-map-lead .pr-map-section #pr-map {
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 1 / 1.618;
+      min-height: min(96vh, 116rem);
+      height: auto;
     }
   }
   .pr-register-dashboard .pr-ch { position: relative; height: 15rem; }
@@ -146,23 +139,18 @@
       </section>
     </div>
     <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
-      <section aria-labelledby="pr-heading-size">
-        <h3 class="govuk-heading-s" id="pr-heading-size">Producer size</h3>
-        <div class="pr-doughnut-stack">
-          <div class="pr-doughnut-canvas-wrap">
-            <canvas id="pr-sizeChart" aria-label="Chart: large versus small producers"></canvas>
-          </div>
-          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-sizeChart-legend"></div>
-        </div>
-        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Size is based on the <strong>Large/Small</strong> field in the public register CSV.</p>
+      <section aria-labelledby="pr-heading-schemes">
+        <h3 class="govuk-heading-s" id="pr-heading-schemes">Top 10 compliance schemes</h3>
+        <div class="pr-ch-bar-side"><canvas id="pr-schemeChart" aria-label="Chart: top ten compliance schemes by organisation count"></canvas></div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Unique organisations per scheme (rows that include a scheme name).</p>
       </section>
     </div>
   </div>
 
   <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
 
-  <div class="govuk-grid-row pr-register-map-row govuk-!-margin-bottom-8">
-    <div class="govuk-grid-column-two-thirds pr-register-map-lead">
+  <div class="govuk-grid-row govuk-!-margin-bottom-8">
+    <div class="govuk-grid-column-full pr-register-map-lead">
       <section class="pr-map-section" aria-labelledby="pr-heading-map">
         <h2 class="govuk-heading-m" id="pr-heading-map">Geographic distribution</h2>
         <p class="govuk-hint govuk-!-margin-bottom-4">
@@ -170,13 +158,6 @@
         </p>
         <div id="pr-map" class="govuk-!-margin-bottom-0" aria-label="Map of England, Scotland, Wales and Northern Ireland by local authority district"></div>
         <div id="pr-map-legend" class="govuk-!-margin-top-3 govuk-!-margin-bottom-0" role="region" aria-label="Map key" hidden></div>
-      </section>
-    </div>
-    <div class="govuk-grid-column-one-third">
-      <section class="govuk-!-margin-bottom-6" aria-labelledby="pr-heading-schemes">
-        <h3 class="govuk-heading-m" id="pr-heading-schemes">Top 10 compliance schemes</h3>
-        <p class="govuk-hint govuk-!-margin-bottom-4">Unique organisations per scheme (rows that include a scheme name).</p>
-        <div class="pr-ch-bar-side"><canvas id="pr-schemeChart" aria-label="Chart: top ten compliance schemes by organisation count"></canvas></div>
       </section>
     </div>
   </div>
@@ -703,7 +684,7 @@
     }).addTo(map)
 
     try {
-      map.fitBounds(layer.getBounds(), { padding: [18, 18], maxZoom: 10, animate: false })
+      map.fitBounds(layer.getBounds(), { padding: [8, 8], maxZoom: 12, animate: false })
     } catch (e) {
       console.warn(e)
     }
@@ -775,9 +756,6 @@
 
     var regTotal = agg.viaSchemeOrgs + agg.directRegOrgs
     doughnut('pr-schemeTypeChart', ['Via compliance scheme', 'Direct registration'], [agg.viaSchemeOrgs, agg.directRegOrgs], ['#1d70b8', '#00703c'], regTotal)
-
-    var sizeTotal = agg.largeOrgs + agg.smallOrgs
-    doughnut('pr-sizeChart', ['Large', 'Small'], [agg.largeOrgs, agg.smallOrgs], ['#1d70b8', '#5694ca'], sizeTotal)
 
     var schLabels = agg.schemeTop10.map(function (s) { return s.name })
     var schData = agg.schemeTop10.map(function (s) { return s.count })
