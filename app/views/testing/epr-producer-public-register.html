@@ -10,7 +10,7 @@
 {% block beforeContent %}
   {{ govukPhaseBanner({
     tag: { text: "Prototype" },
-    html: "This page is for research and testing. It is not the live public register."
+    html: "This page is for research and testing."
   }) }}
 {% endblock %}
 
@@ -18,12 +18,13 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>
-  /* Leaflet + chart heights. Map row: grid from tablet so map height tracks the charts column (no extra page length). */
+  /* Leaflet: tall container so fitBounds can show the UK at a closer zoom (more map pixels). */
   .pr-register-dashboard .pr-map-section #pr-map {
     width: 100%;
-    min-height: 15rem;
+    min-height: min(88vh, 58rem);
   }
   @media (min-width: 40.0625em) {
+    /* Map row: equal column heights; map fills space below heading + hint (matches sidebar height). */
     .pr-register-dashboard .pr-register-map-row.govuk-grid-row {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -35,25 +36,46 @@
       width: auto;
       min-width: 0;
     }
-    .pr-register-dashboard .pr-register-map-column {
+    .pr-register-dashboard .pr-register-map-lead {
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
-    .pr-register-dashboard .pr-map-section {
+    .pr-register-dashboard .pr-register-map-row .pr-map-section {
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       min-height: 0;
     }
-    .pr-register-dashboard .pr-map-section #pr-map {
+    .pr-register-dashboard .pr-register-map-row .pr-map-section #pr-map {
       flex: 1 1 auto;
-      min-height: 0;
+      min-height: min(82vh, 52rem);
     }
   }
   .pr-register-dashboard .pr-ch { position: relative; height: 15rem; }
-  .pr-register-dashboard .pr-ch-nation { height: 18.75rem; }
-  .pr-register-dashboard .pr-ch-lg { position: relative; height: 31.25rem; }
+  .pr-register-dashboard .pr-doughnut-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pr-register-dashboard .pr-doughnut-canvas-wrap {
+    width: 13rem;
+    height: 13rem;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+  .pr-register-dashboard .pr-doughnut-legend { width: 100%; max-width: 100%; }
+  .pr-register-dashboard .pr-ch-bar-side {
+    position: relative;
+    height: 16.5rem;
+  }
+  @media (min-width: 40.0625em) {
+    .pr-register-dashboard .pr-ch-bar-side {
+      height: 17.5rem;
+    }
+  }
   .pr-register-dashboard .pr-register-status--error { border-left-color: #d4351c; }
 </style>
 
@@ -61,11 +83,7 @@
   <div id="pr-status" class="govuk-inset-text govuk-!-margin-bottom-4" role="status" aria-live="polite" hidden></div>
 
   <span class="govuk-caption-l">Packaging EPR prototype</span>
-  <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">Producer register snapshot</h1>
-  <p class="govuk-body-l">
-    Counts and charts from the latest Defra public register CSV, loaded through this prototype. Figures update when the server refreshes its copy of the file (at most once every 24 hours).
-  </p>
-  <p class="govuk-body govuk-!-margin-bottom-6" id="pr-subtitle">Loading register…</p>
+  <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Producer register snapshot</h1>
 
   <h2 class="govuk-heading-m govuk-!-margin-bottom-4">At a glance</h2>
   <div class="govuk-grid-row govuk-!-margin-bottom-4">
@@ -99,60 +117,78 @@
 
   <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Breakdown</h2>
+  <div class="govuk-grid-row govuk-!-margin-bottom-8">
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-nations">
+        <h3 class="govuk-heading-s" id="pr-heading-nations">Nations breakdown</h3>
+        <div class="pr-doughnut-stack">
+          <div class="pr-doughnut-canvas-wrap">
+            <canvas id="pr-countryChart" aria-label="Chart: register rows by nation"></canvas>
+          </div>
+          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-countryChart-legend"></div>
+        </div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+          If <strong>Country</strong> is England, Scotland, Wales or Northern Ireland, that value is used. UK-wide values, blanks, and anything else are grouped as <strong>Other</strong> until the <strong>postcode</strong> (postcodes.io) assigns one of the four nations where possible.
+        </p>
+      </section>
+    </div>
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-regtype">
+        <h3 class="govuk-heading-s" id="pr-heading-regtype">Registration type</h3>
+        <div class="pr-doughnut-stack">
+          <div class="pr-doughnut-canvas-wrap">
+            <canvas id="pr-schemeTypeChart" aria-label="Chart: direct registration versus compliance scheme"></canvas>
+          </div>
+          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-schemeTypeChart-legend"></div>
+        </div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Organisations with any direct registration row compared with scheme-only rows.</p>
+      </section>
+    </div>
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-size">
+        <h3 class="govuk-heading-s" id="pr-heading-size">Producer size</h3>
+        <div class="pr-doughnut-stack">
+          <div class="pr-doughnut-canvas-wrap">
+            <canvas id="pr-sizeChart" aria-label="Chart: large versus small producers"></canvas>
+          </div>
+          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-sizeChart-legend"></div>
+        </div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Size is based on the <strong>Large/Small</strong> field in the public register CSV.</p>
+      </section>
+    </div>
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
   <div class="govuk-grid-row pr-register-map-row govuk-!-margin-bottom-8">
-    <div class="govuk-grid-column-two-thirds pr-register-map-column">
+    <div class="govuk-grid-column-two-thirds pr-register-map-lead">
       <section class="pr-map-section" aria-labelledby="pr-heading-map">
         <h2 class="govuk-heading-m" id="pr-heading-map">Geographic distribution</h2>
         <p class="govuk-hint govuk-!-margin-bottom-4">
           Unique organisations per local authority district (ONS December 2022 UK BGC boundaries). Labels use postcodes.io (admin district first, then county, then region), matched to ONS <code class="govuk-body-s">LAD22NM</code> where possible. Hover a district for counts. Districts with no matched data stay neutral.
         </p>
         <div id="pr-map" class="govuk-!-margin-bottom-0" aria-label="Map of England, Scotland, Wales and Northern Ireland by local authority district"></div>
+        <div id="pr-map-legend" class="govuk-!-margin-top-3 govuk-!-margin-bottom-0" role="region" aria-label="Map key" hidden></div>
       </section>
     </div>
     <div class="govuk-grid-column-one-third">
-      <section class="govuk-!-margin-bottom-8" aria-labelledby="pr-heading-nations">
-        <h2 class="govuk-heading-m" id="pr-heading-nations">Nations breakdown</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-4">
-          If <strong>Country</strong> is England, Scotland, Wales or Northern Ireland, that value is used. UK-wide values, blanks, and anything else are grouped as <strong>Other</strong> until the <strong>postcode</strong> (postcodes.io) assigns one of the four nations where possible.
-        </p>
-        <div class="pr-ch pr-ch-nation govuk-!-margin-bottom-6"><canvas id="pr-countryChart" aria-label="Chart: register rows by nation"></canvas></div>
-      </section>
-      <section class="govuk-!-margin-bottom-8" aria-labelledby="pr-heading-regtype">
-        <h2 class="govuk-heading-m" id="pr-heading-regtype">Registration type</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-4">Organisations with any direct registration row compared with scheme-only rows.</p>
-        <div class="pr-ch govuk-!-margin-bottom-6"><canvas id="pr-schemeTypeChart" aria-label="Chart: direct registration versus compliance scheme"></canvas></div>
-      </section>
-      <section class="govuk-!-margin-bottom-8" aria-labelledby="pr-heading-size">
-        <h2 class="govuk-heading-m" id="pr-heading-size">Producer size</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-4">Unique organisations: large if any row for that organisation is large.</p>
-        <div class="pr-ch"><canvas id="pr-sizeChart" aria-label="Chart: large versus small producers"></canvas></div>
+      <section class="govuk-!-margin-bottom-6" aria-labelledby="pr-heading-schemes">
+        <h3 class="govuk-heading-m" id="pr-heading-schemes">Top 10 compliance schemes</h3>
+        <p class="govuk-hint govuk-!-margin-bottom-4">Unique organisations per scheme (rows that include a scheme name).</p>
+        <div class="pr-ch-bar-side"><canvas id="pr-schemeChart" aria-label="Chart: top ten compliance schemes by organisation count"></canvas></div>
       </section>
     </div>
   </div>
 
   <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-8">
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-one-half">
-      <section class="govuk-!-margin-bottom-8" aria-labelledby="pr-heading-rows">
-        <h2 class="govuk-heading-m" id="pr-heading-rows">Nation or country (register rows)</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-4">
-          Same nation rules as the doughnut chart, including postcode fallback. The public register CSV does not include SIC codes.
-        </p>
-        <div class="pr-ch-lg"><canvas id="pr-sectorChart" aria-label="Chart: register rows by nation or country"></canvas></div>
-      </section>
-    </div>
-    <div class="govuk-grid-column-one-half">
-      <section class="govuk-!-margin-bottom-8" aria-labelledby="pr-heading-schemes">
-        <h2 class="govuk-heading-m" id="pr-heading-schemes">Top 10 compliance schemes</h2>
-        <p class="govuk-hint govuk-!-margin-bottom-4">Unique organisations per scheme (rows that include a scheme name).</p>
-        <div class="pr-ch-lg"><canvas id="pr-schemeChart" aria-label="Chart: top ten compliance schemes by organisation count"></canvas></div>
-      </section>
-    </div>
-  </div>
-
   {% set aboutRegisterDataHtml %}
-    <p class="govuk-body">Figures are worked out in the browser from a JSON snapshot served by this prototype. The underlying file is Defra’s public register of producers.</p>
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      Counts and charts from the latest Defra public register CSV, loaded through this prototype. Figures update when the server refreshes its copy of the file (at most once every 24 hours).
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-4" id="pr-about-register-meta">Loading register…</p>
+    <p class="govuk-body govuk-!-margin-bottom-4">Figures are worked out in the browser from a JSON snapshot served by this prototype. The underlying file is Defra’s public register of producers.</p>
     <ul class="govuk-list govuk-list--bullet">
       <li><a class="govuk-link" href="{{ publicRegisterCsvUrl }}" target="_blank" rel="noopener noreferrer">Public register of producers (Defra)</a></li>
       <li>Snapshot endpoint: <code class="govuk-body-s">/testing/producer-register-json</code> (parsed on the server; the Defra CSV is downloaded at most every 24 hours)</li>
@@ -178,7 +214,7 @@
   var LAD_GEOJSON_URL = 'https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2022_UK_BGC_V2/FeatureServer/0/query?where=1%3D1&outFields=LAD22NM,LAD22CD&returnGeometry=true&outSR=4326&f=geojson'
 
   var statusEl = document.getElementById('pr-status')
-  var subtitleEl = document.getElementById('pr-subtitle')
+  var aboutMetaEl = document.getElementById('pr-about-register-meta')
 
   function setStatus (msg, isError) {
     if (!statusEl) return
@@ -340,21 +376,59 @@
     }
   }
 
+  /** Same ring geometry for all doughnuts (fixed square canvas; legend is HTML below). */
+  var DOUGHNUT_CUTOUT = '58%'
+  var DOUGHNUT_RADIUS = '88%'
+
+  function escapeHtml (s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+  }
+
+  function renderDoughnutHtmlLegend (containerId, labels, data, colors, total) {
+    var mount = document.getElementById(containerId)
+    if (!mount) return
+    var html = ['<ul class="govuk-list govuk-!-margin-bottom-0" role="list">']
+    labels.forEach(function (label, i) {
+      var raw = data[i]
+      var pct = total ? (Number(raw) / total * 100).toFixed(1) : '0'
+      var color = Array.isArray(colors) ? colors[i] : colors
+      html.push(
+        '<li class="govuk-body-s govuk-!-margin-bottom-1">' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + color + ';margin-right:8px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)" aria-hidden="true"></span>' +
+        '<strong class="govuk-!-font-weight-regular">' + escapeHtml(label) + '</strong>: ' +
+        fmt(raw) + ' (' + pct + '%)</li>'
+      )
+    })
+    html.push('</ul>')
+    mount.innerHTML = html.join('')
+  }
+
   function doughnut (canvasId, labels, data, colors, totalForPct) {
     var el = document.getElementById(canvasId)
     if (!el) return null
     var total = totalForPct || data.reduce(function (a, b) { return a + b }, 0)
-    return new Chart(el, {
+    var chart = new Chart(el, {
       type: 'doughnut',
       data: {
         labels: labels,
-        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2 }]
+        datasets: [{
+          data: data,
+          backgroundColor: colors,
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        cutout: DOUGHNUT_CUTOUT,
+        radius: DOUGHNUT_RADIUS,
         plugins: {
-          legend: { position: 'right', labels: { font: { size: 12 } } },
+          legend: { display: false },
           tooltip: {
             callbacks: {
               label: function (c) {
@@ -367,6 +441,8 @@
         }
       }
     })
+    renderDoughnutHtmlLegend(canvasId + '-legend', labels, data, colors, total)
+    return chart
   }
 
   /** Consistent slice colours and a descriptive legend (counts + %) for nations breakdown */
@@ -390,42 +466,19 @@
     if (!el) return null
     var nationTotal = total || data.reduce(function (a, b) { return a + b }, 0)
     var colors = labels.map(function (l) { return nationColorForLabel(l) })
-    return new Chart(el, {
+    var chart = new Chart(el, {
       type: 'doughnut',
       data: {
         labels: labels,
-        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }]
+        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { bottom: 4 } },
+        cutout: DOUGHNUT_CUTOUT,
+        radius: DOUGHNUT_RADIUS,
         plugins: {
-          legend: {
-            position: 'bottom',
-            align: 'start',
-            labels: {
-              boxWidth: 14,
-              boxHeight: 14,
-              padding: 10,
-              font: { size: 11 },
-              generateLabels: function (chart) {
-                var ds = chart.data.datasets[0]
-                var lbls = chart.data.labels || []
-                return lbls.map(function (label, i) {
-                  var raw = ds.data[i]
-                  var pct = nationTotal ? (Number(raw) / nationTotal * 100).toFixed(1) : '0'
-                  return {
-                    text: label + ': ' + fmt(raw) + ' (' + pct + '%)',
-                    fillStyle: Array.isArray(ds.backgroundColor) ? ds.backgroundColor[i] : ds.backgroundColor,
-                    hidden: chart.getDataVisibility(i) === false,
-                    index: i,
-                    datasetIndex: 0
-                  }
-                })
-              }
-            }
-          },
+          legend: { display: false },
           tooltip: {
             callbacks: {
               title: function (items) {
@@ -444,6 +497,8 @@
         }
       }
     })
+    renderDoughnutHtmlLegend(canvasId + '-legend', labels, data, colors, nationTotal)
+    return chart
   }
 
   function barH (canvasId, labels, data, label) {
@@ -648,26 +703,26 @@
     }).addTo(map)
 
     try {
-      map.fitBounds(layer.getBounds(), { padding: [18, 18], maxZoom: 9, animate: false })
+      map.fitBounds(layer.getBounds(), { padding: [18, 18], maxZoom: 10, animate: false })
     } catch (e) {
       console.warn(e)
     }
 
-    var legend = L.control({ position: 'bottomright' })
-    legend.onAdd = function () {
-      var d = L.DomUtil.create('div')
-      d.style.cssText = 'background:#fff;padding:10px 14px;border-radius:2px;font-size:12px;line-height:2;box-shadow:0 1px 4px rgba(0,0,0,.2)'
-      d.innerHTML = '<strong>Local authority districts</strong><br>' +
-        '<span style="display:block;margin-bottom:6px;font-size:12px;line-height:1.4;color:#505a5f">ONS December 2022 boundaries. One fifth of districts with data per band. Colour runs from light (lower) to dark (higher density) using a sequential scale.</span>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bd0026;border:1px solid #505a5f;margin-right:6px;vertical-align:middle"></span>Highest: more than ' + fmt(q4) + ' organisations<br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f03b20;border:1px solid #505a5f;margin-right:6px;vertical-align:middle"></span>Very high: more than ' + fmt(q3) + ', at most ' + fmt(q4) + ' organisations<br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd8d3c;border:1px solid #505a5f;margin-right:6px;vertical-align:middle"></span>High: more than ' + fmt(q2) + ', at most ' + fmt(q3) + ' organisations<br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fed976;border:1px solid #505a5f;margin-right:6px;vertical-align:middle"></span>Medium: more than ' + fmt(q1) + ', at most ' + fmt(q2) + ' organisations<br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#ffffcc;border:1px solid #505a5f;margin-right:6px;vertical-align:middle"></span>Low: ' + fmt(q1) + ' organisations or fewer<br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f3f2f1;border:1px solid #b1b4b6;margin-right:6px;vertical-align:middle"></span>No matched data'
-      return d
+    var legendEl = document.getElementById('pr-map-legend')
+    if (legendEl) {
+      legendEl.hidden = false
+      legendEl.innerHTML =
+        '<p class="govuk-body-s govuk-!-margin-bottom-2"><strong>Local authority districts</strong></p>' +
+        '<p class="govuk-body-s govuk-hint govuk-!-margin-bottom-3">ONS December 2022 boundaries. One fifth of districts with data per band. Colour runs from light (lower) to dark (higher density) using a sequential scale.</p>' +
+        '<ul class="govuk-list govuk-!-margin-bottom-0 govuk-!-padding-left-0" style="list-style: none">' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bd0026;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Highest: more than ' + fmt(q4) + ' organisations</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f03b20;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Very high: more than ' + fmt(q3) + ', at most ' + fmt(q4) + ' organisations</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd8d3c;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>High: more than ' + fmt(q2) + ', at most ' + fmt(q3) + ' organisations</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fed976;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Medium: more than ' + fmt(q1) + ', at most ' + fmt(q2) + ' organisations</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#ffffcc;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Low: ' + fmt(q1) + ' organisations or fewer</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-0"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f3f2f1;border:1px solid #b1b4b6;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>No matched data</li>' +
+        '</ul>'
     }
-    legend.addTo(map)
     setTimeout(function () { map.invalidateSize() }, 300)
     if (typeof ResizeObserver !== 'undefined') {
       var ro = new ResizeObserver(function () {
@@ -679,7 +734,7 @@
 
   async function main () {
     setStatus('Loading pre-parsed register (server cache up to 24 hours)…')
-    subtitleEl.textContent = 'Loading register…'
+    if (aboutMetaEl) aboutMetaEl.textContent = 'Loading register…'
 
     var res = await fetch(REGISTER_JSON, { cache: 'default' })
     if (!res.ok) throw new Error('Register JSON returned ' + res.status)
@@ -690,7 +745,7 @@
     var meta = (payload.metaLines || []).join(' · ')
     if (meta.length > 220) meta = meta.slice(0, 217) + '…'
     var cacheHint = payload.cachedAt ? ' · Server cache from ' + payload.cachedAt : ''
-    subtitleEl.textContent = (meta || 'Public register of producers') + cacheHint
+    if (aboutMetaEl) aboutMetaEl.textContent = (meta || 'Public register of producers') + cacheHint
 
     var rows = payload.rows
     setStatus('Counting unique organisations per postcode…')
@@ -724,9 +779,6 @@
     var sizeTotal = agg.largeOrgs + agg.smallOrgs
     doughnut('pr-sizeChart', ['Large', 'Small'], [agg.largeOrgs, agg.smallOrgs], ['#1d70b8', '#5694ca'], sizeTotal)
 
-    var topNations = nationLabels.slice(0, 20)
-    barH('pr-sectorChart', topNations, topNations.map(function (k) { return agg.nationRowCounts[k] }), 'Rows')
-
     var schLabels = agg.schemeTop10.map(function (s) { return s.name })
     var schData = agg.schemeTop10.map(function (s) { return s.count })
     barH('pr-schemeChart', schLabels, schData, 'Organisations')
@@ -740,7 +792,7 @@
   main().catch(function (err) {
     console.error(err)
     setStatus('Error: ' + (err && err.message ? err.message : String(err)) + '. Check the console.', true)
-    subtitleEl.textContent = 'Data source: ' + DEFRA_REGISTER_URL
+    if (aboutMetaEl) aboutMetaEl.textContent = 'Data source: ' + DEFRA_REGISTER_URL
   })
 })()
 </script>
