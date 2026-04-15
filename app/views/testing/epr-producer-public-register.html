@@ -64,8 +64,14 @@
     position: relative;
     height: 16.5rem;
   }
+  .pr-register-dashboard .pr-ch-bar-schemes {
+    height: auto;
+    min-height: 16.5rem;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
   @media (min-width: 40.0625em) {
-    .pr-register-dashboard .pr-ch-bar-side {
+    .pr-register-dashboard .pr-ch-bar-side:not(.pr-ch-bar-schemes) {
       height: 17.5rem;
     }
   }
@@ -140,9 +146,9 @@
     </div>
     <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
       <section aria-labelledby="pr-heading-schemes">
-        <h3 class="govuk-heading-s" id="pr-heading-schemes">Top 10 compliance schemes</h3>
-        <div class="pr-ch-bar-side"><canvas id="pr-schemeChart" aria-label="Chart: top ten compliance schemes by organisation count"></canvas></div>
-        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Unique organisations per scheme (rows that include a scheme name).</p>
+        <h3 class="govuk-heading-s" id="pr-heading-schemes">Compliance schemes</h3>
+        <div class="pr-ch-bar-side pr-ch-bar-schemes" id="pr-schemeChart-wrap"><canvas id="pr-schemeChart" aria-label="Chart: compliance schemes by unique organisation count"></canvas></div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Unique organisations per scheme (rows that include a scheme name). All schemes with at least one organisation are shown.</p>
       </section>
     </div>
   </div>
@@ -350,7 +356,7 @@
       disposalFeeOrgs: Object.keys(orgDisposalFee).length,
       recycleOrgs: Object.keys(orgRecycle).length,
       nationRowCounts: nationRowCounts,
-      schemeTop10: schemeList.slice(0, 10),
+      schemesAll: schemeList,
       viaSchemeOrgs: viaScheme,
       directRegOrgs: directReg,
       postcodeCounts: postcodeCounts
@@ -509,7 +515,21 @@
         },
         scales: {
           x: { grid: { color: '#f3f2f1' } },
-          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          y: {
+            grid: { display: false },
+            ticks: {
+              font: { size: 10 },
+              autoSkip: false,
+              maxRotation: 0,
+              callback: function (tickValue, index) {
+                var t = labels[index]
+                if (t == null || t === undefined) return tickValue
+                var s = String(t)
+                if (s.length > 42) return s.slice(0, 39) + '…'
+                return s
+              }
+            }
+          }
         }
       }
     })
@@ -757,8 +777,14 @@
     var regTotal = agg.viaSchemeOrgs + agg.directRegOrgs
     doughnut('pr-schemeTypeChart', ['Via compliance scheme', 'Direct registration'], [agg.viaSchemeOrgs, agg.directRegOrgs], ['#1d70b8', '#00703c'], regTotal)
 
-    var schLabels = agg.schemeTop10.map(function (s) { return s.name })
-    var schData = agg.schemeTop10.map(function (s) { return s.count })
+    var schemesAll = agg.schemesAll || []
+    var schLabels = schemesAll.map(function (s) { return s.name })
+    var schData = schemesAll.map(function (s) { return s.count })
+    var schemeWrap = document.getElementById('pr-schemeChart-wrap')
+    if (schemeWrap && schLabels.length) {
+      var px = Math.min(Math.max(schLabels.length * 26 + 72, 200), Math.floor(window.innerHeight * 0.75))
+      schemeWrap.style.height = px + 'px'
+    }
     barH('pr-schemeChart', schLabels, schData, 'Organisations')
 
     setStatus('Loading ONS district boundaries and drawing map…')
