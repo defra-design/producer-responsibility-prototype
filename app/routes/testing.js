@@ -11,7 +11,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 var producerRegisterCsvUrl =
   process.env.PUBLIC_REGISTER_PRODUCERS_URL ||
   'https://report-packaging-data.defra.gov.uk/public-register/report' +
-  '?fileName=2026/Public_Register_Producers_10_April_2026.csv&type=public-register-producers'
+  '?fileName=2026/Public_Register_Producers_14_April_2026.csv&type=public-register-producers'
 
 // Add your routes here
 
@@ -23,8 +23,17 @@ router.get('/epr-producer-public-register', function (request, response) {
 
 /** Proxy CSV so the testing dashboard can load it same-origin (avoids browser CORS). */
 router.get('/producer-register-csv-proxy', function (request, response) {
+  var upstreamUrl = new URL(producerRegisterCsvUrl)
+  const upstreamOptions = {
+    hostname: upstreamUrl.hostname,
+    path: upstreamUrl.pathname + upstreamUrl.search,
+    headers: {
+      'Cache-Control': 'no-cache',
+      Pragma: 'no-cache'
+    }
+  }
   https
-    .get(producerRegisterCsvUrl, function (upstream) {
+    .get(upstreamOptions, function (upstream) {
       if (upstream.statusCode !== 200) {
         response.status(502).send('Could not fetch public register from upstream')
         upstream.resume()
