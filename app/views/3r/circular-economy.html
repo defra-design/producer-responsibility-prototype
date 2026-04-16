@@ -40,6 +40,8 @@
 {% endblock %}
 
 {% block content %}
+{# Defra account journey sets govuk-sign-in-entry (see /3r/govuk/defra-account-start in 3r.js) #}
+{% set packagingEprDashboardHref = "/3r/dashboard-producer-new" if data['govuk-sign-in-entry'] == "defra-account" else "/3r/dashboard-producer-1" %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <!--{{ govukNotificationBanner({
@@ -76,7 +78,7 @@
               {% if data['service-packaging-epr-added'] == false %}
                 Packaging EPR
               {% else %}
-                <a class="govuk-link" href="/3r/dashboard-producer-new">Packaging EPR</a>
+                <a class="govuk-link" href="{{ packagingEprDashboardHref }}">Packaging EPR</a>
               {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">

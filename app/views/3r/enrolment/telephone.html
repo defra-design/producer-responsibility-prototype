@@ -26,6 +26,8 @@
 
 {% block content %}
 
+{% set signInEmail = data['email'] or "jim.wilson@gmail.com" %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -50,7 +52,7 @@
       }) }}
 
       {{ govukInsetText({
-        html: 'We may also contact you by email. We\'ll do this using the address you registered with for your GOV.UK account: <strong>adele@blondmail.com</strong>'
+        html: 'We may also contact you by email. We\'ll do this using the address you registered with for your GOV.UK account: <strong>' + (signInEmail | e) + '</strong>'
       }) }}
 
       {{ govukButton({
