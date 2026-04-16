@@ -5,12 +5,22 @@
 {% endblock %}
 
 {% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Your Defra account",
+    serviceUrl: "/3r/govuk/sign-in"
+  }) }}
+{% endblock %}
 
-    {{ govukHeader() }}
-    {{ govukServiceNavigation({
-        serviceName: "Your Defra account"
-    })}}
-
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -18,7 +28,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <form method="post" action="sign-in-answer">
+    <form method="post" action="sign-in-answer{% if data['govuk-sign-in-entry'] == 'defra-account' %}?entry=defra-account{% endif %}">
       {{ govukRadios({
         name: "sign-in-method",
         fieldset: {

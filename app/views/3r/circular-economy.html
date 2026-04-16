@@ -11,7 +11,7 @@
         serviceName: "Waste and Circular Economy",
         navigation: [
             {
-              href: "#",
+              href: "/3r/organisation-details",
               text: "Organisation details"
             },
             {
@@ -73,7 +73,11 @@
         <dl class="govuk-summary-list govuk-summary-list--no-border">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Packaging EPR
+              {% if data['service-packaging-epr-added'] == false %}
+                Packaging EPR
+              {% else %}
+                <a class="govuk-link" href="/3r/dashboard-producer-1">Packaging EPR</a>
+              {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">
               {% if data['service-packaging-epr-added'] == false %}
@@ -86,20 +90,17 @@
               {% if data['service-packaging-epr-added'] == false %}
                 <a class="govuk-link" href="circular-economy/add-service?service=packaging-epr">Add<span class="govuk-visually-hidden"> packaging EPR</span></a>
               {% else %}
-                <ul class="govuk-summary-list__actions-list">
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="/3r/dashboard-producer-1">Manage<span class="govuk-visually-hidden"> packaging EPR</span></a>
-                  </li>
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="circular-economy/remove-service?service=packaging-epr">Remove<span class="govuk-visually-hidden"> packaging EPR</span></a>
-                  </li>
-                </ul>
+                <a class="govuk-link" href="circular-economy/remove-service?service=packaging-epr">Remove<span class="govuk-visually-hidden"> packaging EPR</span></a>
               {% endif %}
             </dd>
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Batteries EPR
+              {% if data['service-batteries-epr-added'] %}
+                <a class="govuk-link" href="#">Batteries EPR</a>
+              {% else %}
+                Batteries EPR
+              {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">
               {% if data['service-batteries-epr-added'] %}
@@ -110,14 +111,7 @@
             </dd>
             <dd class="govuk-summary-list__actions">
               {% if data['service-batteries-epr-added'] %}
-                <ul class="govuk-summary-list__actions-list">
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="#">Manage<span class="govuk-visually-hidden"> batteries EPR</span></a>
-                  </li>
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="circular-economy/remove-service?service=batteries-epr">Remove<span class="govuk-visually-hidden"> batteries EPR</span></a>
-                  </li>
-                </ul>
+                <a class="govuk-link" href="circular-economy/remove-service?service=batteries-epr">Remove<span class="govuk-visually-hidden"> batteries EPR</span></a>
               {% else %}
                 <a class="govuk-link" href="circular-economy/add-service?service=batteries-epr">Add<span class="govuk-visually-hidden"> batteries EPR</span></a>
               {% endif %}
@@ -125,7 +119,11 @@
           </div>
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Tobacco EPR
+              {% if data['service-tobacco-epr-added'] %}
+                <a class="govuk-link" href="#">Tobacco EPR</a>
+              {% else %}
+                Tobacco EPR
+              {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">
               {% if data['service-tobacco-epr-added'] %}
@@ -136,14 +134,7 @@
             </dd>
             <dd class="govuk-summary-list__actions">
               {% if data['service-tobacco-epr-added'] %}
-                <ul class="govuk-summary-list__actions-list">
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="#">Manage<span class="govuk-visually-hidden"> tobacco EPR</span></a>
-                  </li>
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="circular-economy/remove-service?service=tobacco-epr">Remove<span class="govuk-visually-hidden"> tobacco EPR</span></a>
-                  </li>
-                </ul>
+                <a class="govuk-link" href="circular-economy/remove-service?service=tobacco-epr">Remove<span class="govuk-visually-hidden"> tobacco EPR</span></a>
               {% else %}
                 <a class="govuk-link" href="circular-economy/add-service?service=tobacco-epr">Add<span class="govuk-visually-hidden"> tobacco EPR</span></a>
               {% endif %}
@@ -164,7 +155,11 @@
         <dl class="govuk-summary-list govuk-summary-list--no-border">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Reprocessors and exporters
+              {% if data['service-reprocessors-added'] %}
+                <a class="govuk-link" href="#">Reprocessors and exporters</a>
+              {% else %}
+                Reprocessors and exporters
+              {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">
               {% if data['service-reprocessors-added'] %}
@@ -175,14 +170,7 @@
             </dd>
             <dd class="govuk-summary-list__actions">
               {% if data['service-reprocessors-added'] %}
-                <ul class="govuk-summary-list__actions-list">
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="#">Manage<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
-                  </li>
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="circular-economy/remove-service?service=reprocessors">Remove<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
-                  </li>
-                </ul>
+                <a class="govuk-link" href="circular-economy/remove-service?service=reprocessors">Remove<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
               {% else %}
                 <a class="govuk-link" href="circular-economy/add-service?service=reprocessors">Add<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
               {% endif %}
@@ -203,7 +191,11 @@
         <dl class="govuk-summary-list govuk-summary-list--no-border">
           <div class="govuk-summary-list__row">
             <dt class="govuk-summary-list__key">
-              Digital waste tracking
+              {% if data['service-dwt-added'] %}
+                <a class="govuk-link" href="#">Digital waste tracking</a>
+              {% else %}
+                Digital waste tracking
+              {% endif %}
             </dt>
             <dd class="govuk-summary-list__value">
               {% if data['service-dwt-added'] %}
@@ -214,14 +206,7 @@
             </dd>
             <dd class="govuk-summary-list__actions">
               {% if data['service-dwt-added'] %}
-                <ul class="govuk-summary-list__actions-list">
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="#">Manage<span class="govuk-visually-hidden"> digital waste tracking</span></a>
-                  </li>
-                  <li class="govuk-summary-list__actions-list-item">
-                    <a class="govuk-link" href="circular-economy/remove-service?service=dwt">Remove<span class="govuk-visually-hidden"> digital waste tracking</span></a>
-                  </li>
-                </ul>
+                <a class="govuk-link" href="circular-economy/remove-service?service=dwt">Remove<span class="govuk-visually-hidden"> digital waste tracking</span></a>
               {% else %}
                 <a class="govuk-link" href="circular-economy/add-service?service=dwt">Add<span class="govuk-visually-hidden"> digital waste tracking</span></a>
               {% endif %}

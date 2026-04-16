@@ -1,0 +1,174 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your registration answers – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Waste and Circular Economy",
+    navigation: [
+      {
+        href: "/3r/",
+        text: "Sign out"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Labels aligned with check-if-my-business-needs-to-register-for-epr (v3) #}
+{% set ukNationText = {
+  "england": "England",
+  "scotland": "Scotland",
+  "wales": "Wales",
+  "northern-ireland": "Northern Ireland",
+  "outside-uk": "Registered outside of UK"
+} %}
+
+{% set activityText = {
+  "brand-owner": "Brand Owner",
+  "packer-filler": "Packer, Filler",
+  "importer": "Importer",
+  "distributor": "Distributor",
+  "service-provider": "Service Provider",
+  "seller": "Seller",
+  "online-marketplace": "Online Marketplace Operator",
+  "none": "None of these"
+} %}
+
+{% set turnoverText = {
+  "under-1m": "Less than £1 million",
+  "1m-to-2m": "£1 million to less than £2 million",
+  "2m-plus": "£2 million or more"
+} %}
+
+{% set tonnageText = {
+  "under-25t": "Less than 25 tonnes",
+  "25t-to-50t": "25 tonnes to less than 50 tonnes",
+  "50t-plus": "50 tonnes or more"
+} %}
+
+{% set groupThresholdText = {
+  "meets-large": "Yes – the group meets the large producer threshold",
+  "meets-small": "Yes – the group meets the small producer threshold",
+  "does-not-meet": "Yes – the group does not meet either threshold",
+  "not-checked": "No – we have not checked the group totals yet"
+} %}
+
+{% set checkerBase = "/3r/check-if-my-business-needs-to-register-for-epr/v3" %}
+
+{% set hasCheckerData = data['uk-nation'] or data['packaging-activities'] or data['charity-status'] %}
+
+{% set rows = [] %}
+{% if data['uk-nation'] %}
+  {% set rows = (rows.push({
+    key: { text: "Where your organisation is registered" },
+    value: { text: ukNationText[data['uk-nation']] | default(data['uk-nation']) },
+    actions: { items: [{ href: checkerBase + "/uk-established", text: "Change", visuallyHiddenText: "where your organisation is registered" }] }
+  }), rows) %}
+{% endif %}
+{% if data['packaging-activities'] and data['packaging-activities'] | length %}
+  {% set paLines = [] %}
+  {% for code in data['packaging-activities'] %}
+    {% if code != "none" and activityText[code] %}
+      {% set paLines = (paLines.push(activityText[code]), paLines) %}
+    {% endif %}
+  {% endfor %}
+  {% if "none" in data['packaging-activities'] %}
+    {% set paLines = (paLines.push(activityText["none"]), paLines) %}
+  {% endif %}
+  {% set paHtml %}<ul class="govuk-list govuk-!-margin-bottom-0">{% for line in paLines %}<li>{{ line }}</li>{% endfor %}</ul>{% if data['is-omp'] %}<p class="govuk-body-s govuk-!-margin-top-2 govuk-!-margin-bottom-0">You indicated you operate an online marketplace.</p>{% endif %}{% endset %}
+  {% set rows = (rows.push({
+    key: { text: "Packaging activities" },
+    value: { html: paHtml },
+    actions: { items: [{ href: checkerBase + "/packaging-activities", text: "Change", visuallyHiddenText: "packaging activities" }] }
+  }), rows) %}
+{% endif %}
+{% if data['charity-status'] %}
+  {% set rows = (rows.push({
+    key: { text: "Registered charity" },
+    value: { text: "Yes" if data['charity-status'] == "yes" else "No" },
+    actions: { items: [{ href: checkerBase + "/charity-status", text: "Change", visuallyHiddenText: "whether you are a registered charity" }] }
+  }), rows) %}
+{% endif %}
+{% if data['insolvency'] %}
+  {% set rows = (rows.push({
+    key: { text: "Ceased trading due to insolvency or incapacity" },
+    value: { text: "Yes" if data['insolvency'] == "yes" else "No" },
+    actions: { items: [{ href: checkerBase + "/insolvency", text: "Change", visuallyHiddenText: "insolvency answer" }] }
+  }), rows) %}
+{% endif %}
+{% if data['annual-turnover'] %}
+  {% set rows = (rows.push({
+    key: { text: "Annual turnover" },
+    value: { text: turnoverText[data['annual-turnover']] | default(data['annual-turnover']) },
+    actions: { items: [{ href: checkerBase + "/annual-turnover", text: "Change", visuallyHiddenText: "annual turnover" }] }
+  }), rows) %}
+{% endif %}
+{% if data['packaging-tonnage'] %}
+  {% set rows = (rows.push({
+    key: { text: "Packaging handled last year" },
+    value: { text: tonnageText[data['packaging-tonnage']] | default(data['packaging-tonnage']) },
+    actions: { items: [{ href: checkerBase + "/packaging-tonnage", text: "Change", visuallyHiddenText: "packaging tonnage" }] }
+  }), rows) %}
+{% endif %}
+{% if data['corporate-group'] %}
+  {% set rows = (rows.push({
+    key: { text: "Part of a corporate group" },
+    value: { text: "Yes" if data['corporate-group'] == "yes" else "No" },
+    actions: { items: [{ href: checkerBase + "/corporate-group", text: "Change", visuallyHiddenText: "corporate group membership" }] }
+  }), rows) %}
+{% endif %}
+{% if data['corporate-group'] == "yes" and data['group-threshold'] %}
+  {% set rows = (rows.push({
+    key: { text: "Corporate group thresholds" },
+    value: { text: groupThresholdText[data['group-threshold']] | default(data['group-threshold']) },
+    actions: { items: [{ href: checkerBase + "/group-threshold", text: "Change", visuallyHiddenText: "corporate group thresholds" }] }
+  }), rows) %}
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Check your registration answers</h1>
+
+    <p class="govuk-body">These answers come from the <a class="govuk-link" href="{{ checkerBase }}/start">check if you need to register journey</a>. You can change any answer before you continue.</p>
+
+    {% if not hasCheckerData %}
+      {{ govukInsetText({
+        text: "We could not find any answers from the checker in this session. Complete the checker first, then return here to confirm your answers and continue enrolment."
+      }) }}
+      {{ govukButton({
+        text: "Start the checker",
+        href: checkerBase + "/start"
+      }) }}
+    {% else %}
+      {{ govukSummaryList({
+        rows: rows
+      }) }}
+
+      <form method="post" action="/3r/enrolment/fast/check-registration-answers-answer" class="govuk-!-margin-top-6">
+        {{ govukButton({
+          text: "Confirm and continue"
+        }) }}
+      </form>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
