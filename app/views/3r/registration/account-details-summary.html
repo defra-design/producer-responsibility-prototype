@@ -18,170 +18,87 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">Review your registration details</h1>
-    
-    <p class="govuk-body">You must confirm these are correct before continuing.</p>
+    <h1 class="govuk-heading-l">Check your registration details</h1>
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Companies House information</h2>
+<!---<div>
+          <strong class="govuk-tag govuk-tag--green">
+          Verified
+          </strong>
+        </div>-->
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body govuk-!-margin-bottom-4">To update the information in this section, go to your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a>.</p>
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation name</dt>
+            <dd class="govuk-summary-list__value">Direct Producer Ltd</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Companies House number</dt>
+            <dd class="govuk-summary-list__value">12345678</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Trading name</dt>
+            <dd class="govuk-summary-list__value">
+                Not provided
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation type</dt>
+            <dd class="govuk-summary-list__value">Private limited company</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Main activity SIC code</dt>
+            <dd class="govuk-summary-list__value">Non-specialised wholesale trade (46900)</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Home nation</dt>
+            <dd class="govuk-summary-list__value">England</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Registered address</dt>
+            <dd class="govuk-summary-list__value">
+              123 Business Park<br>
+              Unit 4A<br>
+              Reading<br>
+              Berkshire<br>
+              RG1 1AA<br>
+            </dd>
+          </div>
+        </dl>
+        <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-2">Refresh details</button>
+      </div>
+    </div>
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Organisation details</h2>
-
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: {
-            text: "Organisation name"
-          },
-          value: {
-            text: "Direct Producer Ltd"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "organisation name"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Trading name"
-          },
-          value: {
-            text: "Direct Producer"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "trading name"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Companies House number"
-          },
-          value: {
-            text: "12345678"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "Companies House number"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Organisation type"
-          },
-          value: {
-            text: "Limited company (LTD)"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "organisation type"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Home nation"
-          },
-          value: {
-            text: "England"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "home nation"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Main activity SIC code"
-          },
-          value: {
-            text: "82990 - Other business support service activities"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "main activity SIC code"
-              }
-            ]
-          }
-        }
-      ]
-    }) }}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Registered address</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Your organisation's addresses</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Address"
+            text: "Principal place of business"
           },
           value: {
-            html: "123 Business Park<br>Innovation Way<br>Manchester<br>M1 2AB"
+            html: "Same as registered address" if (data['principal-same-as-registered'] == "yes" or not data['principal-same-as-registered']) else ((data['principal-addr-line-1'] or "") + "<br>" + ((data['principal-addr-line-2'] + "<br>") if data['principal-addr-line-2'] else "") + (data['principal-addr-city'] or "") + "<br>" + ((data['principal-addr-county'] + "<br>") if data['principal-addr-county'] else "") + (data['principal-addr-postcode'] or ""))
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "registered address"
+                visuallyHiddenText: "principal place of business"
               }
             ]
           }
         },
         {
           key: {
-            text: "Phone number"
+            text: "Audit address"
           },
           value: {
-            text: "0161 123 4567"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "registered address phone number"
-              }
-            ]
-          }
-        }
-      ]
-    }) }}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Audit address</h2>
-
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: {
-            text: "Address"
-          },
-          value: {
-            html: "Unit 5, Warehouse District<br>Industrial Estate<br>Birmingham<br>B12 3CD"
+            text: "Same as registered address" if (data['audit-same-as-registered'] == "yes" or not data['audit-same-as-registered']) else (data['audit-addr-line-1'] + ", " + data['audit-addr-city'] + ", " + data['audit-addr-postcode'])
           },
           actions: {
             items: [
@@ -192,153 +109,220 @@
               }
             ]
           }
+        },
+        {
+          key: {
+            text: "Service of notice address"
+          },
+          value: {
+            text: "Same as registered address" if (data['notice-same-as-registered'] == "yes" or not data['notice-same-as-registered']) else (data['service-of-notice-addr-line-1'] + ", " + data['service-of-notice-addr-city'] + ", " + data['service-of-notice-addr-postcode'])
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "service of notice address"
+              }
+            ]
+          }
         }
       ]
     }) }}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Primary contact</h2>
+  
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">People in your organisation</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Name"
+            text: "Approved person"
           },
           value: {
-            text: "Jane Smith"
+            html: (data['approved-person-first-name'] or "James") + " " + (data['approved-person-last-name'] or "Wilson") + "<br>" + (data['approved-person-email'] or "jim@directproducer.co.uk") + "<br>" + (data['approved-person-phone'] or "01234 567890")
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "primary contact name"
+                visuallyHiddenText: "approved person"
               }
             ]
           }
         },
         {
           key: {
-            text: "Job title"
+            text: "Primary contact"
           },
           value: {
-            text: "Compliance Manager"
+            html: "Same as approved person"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "primary contact job title"
+                visuallyHiddenText: "primary contact"
               }
             ]
           }
         },
         {
           key: {
-            text: "Email address"
+            text: "Delegated person"
           },
           value: {
-            text: "jane.smith@directproducer.co.uk"
+            html: "Not provided"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "primary contact email address"
+                visuallyHiddenText: "delegated person"
               }
             ]
           }
         },
         {
           key: {
-            text: "Phone number"
+            text: "Secondary contact"
           },
           value: {
-            text: "0161 123 4568"
+            html: "Not provided"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "primary contact phone number"
+                visuallyHiddenText: "secondary contact"
               }
             ]
           }
         }
       ]
-    }) }}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Approved person</h2>
+    }) }}    
+    
+    {% set turnoverRaw = data['turnover'] or "1.50" %}
+    {% set tonnageRaw = data['total-tonnage'] or "45" %}
+    {% set turnoverNum = turnoverRaw | replace(",", "") | float %}
+    {% set turnoverPounds = turnoverNum * 1000000 if turnoverNum < 10000 else turnoverNum %}
+    {% set tonnageNum = tonnageRaw | replace(",", "") | float %}
+    {% set isLarge = (turnoverPounds >= 2000000 and tonnageNum >= 50) %}
+    {% set isSmall = (turnoverPounds >= 1000000 and tonnageNum >= 25 and not isLarge) %}
+    {% set producerStatusFromThreshold = "large" if isLarge else ("small" if isSmall else "large") %}
+    {# Same band labels as check-if-my-business-needs-to-register-for-epr v4 annual-turnover #}
+    {% set checkerAnnualTurnoverText = {
+      "under-1m": "Less than £1 million",
+      "1m-to-2m": "£1 million to less than £2 million",
+      "2m-plus": "£2 million or more"
+    } %}
+    {% if data['annual-turnover'] and checkerAnnualTurnoverText[data['annual-turnover']] %}
+      {% set annualTurnoverAnswer = checkerAnnualTurnoverText[data['annual-turnover']] %}
+    {% else %}
+      {% set annualTurnoverAnswer = "£" + (data['turnover'] or "1.50") %}
+    {% endif %}
+    {# Same band labels as check-if-my-business-needs-to-register-for-epr v4 packaging-tonnage #}
+    {% set checkerPackagingTonnageText = {
+      "under-25t": "Less than 25 tonnes",
+      "25t-to-50t": "25 tonnes to less than 50 tonnes",
+      "50t-plus": "50 tonnes or more"
+    } %}
+    {% if data['packaging-tonnage'] and checkerPackagingTonnageText[data['packaging-tonnage']] %}
+      {% set packagingTonnageAnswer = checkerPackagingTonnageText[data['packaging-tonnage']] %}
+    {% else %}
+      {% set packagingTonnageAnswer = (data['total-tonnage'] or "45.00") + " tonnes" %}
+    {% endif %}
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Status thresholds</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Name"
+            text: "Annual turnover"
           },
           value: {
-            text: "John Davies"
+            text: annualTurnoverAnswer
           },
           actions: {
             items: [
               {
-                href: "#",
+                href: "turnover",
                 text: "Change",
-                visuallyHiddenText: "approved person name"
+                visuallyHiddenText: "annual turnover"
               }
             ]
           }
         },
         {
           key: {
-            text: "Job title"
+            text: "Total packaging tonnage"
           },
           value: {
-            text: "Director"
+            text: packagingTonnageAnswer
           },
           actions: {
             items: [
               {
-                href: "#",
+                href: "tonnage",
                 text: "Change",
-                visuallyHiddenText: "approved person job title"
+                visuallyHiddenText: "total tonnage"
               }
             ]
           }
         },
         {
           key: {
-            text: "Email address"
+            text: "Producer status"
           },
           value: {
-            text: "john.davies@directproducer.co.uk"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "approved person email address"
-              }
-            ]
+            text: "Large (calculated)" if producerStatusFromThreshold == "large (calculated)" else "Small (calculated)"
           }
-        },
-        {
+        }
+      ]
+    }) }}
+
+{% set packagingActivityLabels = {
+  "brand-owner": "Brand owner",
+  "packer-filler": "Packer/filler",
+  "importer": "Importer",
+  "distributor": "Distributor",
+  "service-provider": "Service provider",
+  "seller": "Seller",
+  "online-marketplace": "Online marketplace operator",
+  "none": "None of these"
+} %}
+{% set packagingActivitiesText %}
+{% if data['packaging-activities'] %}
+{% set sep = joiner(", ") %}
+{% for act in data['packaging-activities'] -%}
+{% set label = packagingActivityLabels[act] if packagingActivityLabels[act] else (act | capitalize) %}
+{{ sep() }}{{ label }}
+{%- endfor %}
+{% else %}
+Not selected
+{% endif %}
+{% endset %}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Packaging activities</h2>
+
+    {{ govukSummaryList({
+      rows: [
+      {
           key: {
-            text: "Phone number"
+            text: "Packaging activities"
           },
           value: {
-            text: "0161 123 4569"
+            text: packagingActivitiesText | trim
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "approved person phone number"
+                visuallyHiddenText: "packaging activities"
               }
             ]
           }
@@ -346,147 +330,64 @@
       ]
     }) }}
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Delegated person</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Group structure</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Name"
+            text: "Registration type"
           },
           value: {
-            text: "Sarah Williams"
+            text: "Individual"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "delegated person name"
+                visuallyHiddenText: "registration type"
               }
             ]
           }
-        },
-        {
-          key: {
-            text: "Job title"
-          },
-          value: {
-            text: "Operations Manager"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "delegated person job title"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Email address"
-          },
-          value: {
-            text: "sarah.williams@directproducer.co.uk"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "delegated person email address"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Phone number"
-          },
-          value: {
-            text: "0161 123 4570"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "delegated person phone number"
-              }
-            ]
-          }
-        }
+         }
       ]
     }) }}
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Subsidiaries</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Packaging produced</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Subsidiary 1"
+            text: "Blank packaging"
           },
           value: {
-            html: "<strong>Direct Products Ltd</strong><br>Companies House: 87654321<br>England"
+            text: "Yes" if data['produce-blank-packaging-flag'] == "yes" else "No"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "subsidiary 1"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "subsidiary 1"
+                visuallyHiddenText: "blank packaging"
               }
             ]
           }
         },
         {
           key: {
-            text: "Subsidiary 2"
+            text: "Household packaging"
           },
           value: {
-            html: "<strong>Direct Distribution Ltd</strong><br>Companies House: 11223344<br>Scotland"
+            text: "Yes" if data['liable-for-disposal-costs-flag'] == "yes" else "No"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "subsidiary 2"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "subsidiary 2"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Subsidiary 3"
-          },
-          value: {
-            html: "<strong>Direct Packaging Wales Ltd</strong><br>Companies House: 55667788<br>Wales"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "subsidiary 3"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "subsidiary 3"
+                visuallyHiddenText: "household packaging"
               }
             ]
           }
@@ -494,74 +395,23 @@
       ]
     }) }}
 
-    <p class="govuk-body"><a class="govuk-link" href="#">Add another subsidiary</a></p>
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-9">Brands</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Brands</h2>
 
     {{ govukSummaryList({
       rows: [
         {
           key: {
-            text: "Brand 1"
+            text: "Brands owned"
           },
           value: {
-            html: "<strong>DirectPack</strong><br>Brand name (BN)"
+            text: "None"
           },
           actions: {
             items: [
               {
                 href: "#",
                 text: "Change",
-                visuallyHiddenText: "brand 1"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "brand 1"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Brand 2"
-          },
-          value: {
-            html: "<strong>EcoPack Pro</strong><br>Brand name (BN)"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "brand 2"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "brand 2"
-              }
-            ]
-          }
-        },
-        {
-          key: {
-            text: "Brand 3"
-          },
-          value: {
-            html: "<strong>GreenWrap™</strong><br>Trademark (TM)"
-          },
-          actions: {
-            items: [
-              {
-                href: "#",
-                text: "Change",
-                visuallyHiddenText: "brand 3"
-              },
-              {
-                href: "#",
-                text: "Remove",
-                visuallyHiddenText: "brand 3"
+                visuallyHiddenText: "whether you own brands"
               }
             ]
           }
@@ -569,9 +419,8 @@
       ]
     }) }}
 
-    <p class="govuk-body"><a class="govuk-link" href="#">Add another brand</a></p>
-
-    <div class="govuk-form-group govuk-!-margin-top-9">
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Now confirm your registration details</h2>
+    <div class="govuk-form-group govuk-!-margin-top-4">
       <form action="scheme-reg-details" method="post">
         {{ govukCheckboxes({
           name: "confirm-details",
