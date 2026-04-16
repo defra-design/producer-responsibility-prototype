@@ -53,6 +53,9 @@ router.get('/govuk/enter-email', function (request, response) {
 
 router.get('/govuk/enter-password', function (request, response) {
   setGovukEntryFromQuery(request)
+  if (request.query.email) {
+    request.session.data.email = String(request.query.email).trim()
+  }
   return response.render('3r/govuk/enter-password')
 })
 
@@ -955,6 +958,10 @@ router.post('/enrolment/compliance-scheme-answer', function(request, response) {
     }
     // If no, go directly to dashboard (user submits own data)
     return response.redirect(`/${version}/dashboard`)
+})
+
+router.post('/enrolment/declaration-answer', function (request, response) {
+  return response.redirect(`/${version}/dashboard-producer-new`)
 })
 
 // ========================================
