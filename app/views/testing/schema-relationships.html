@@ -988,8 +988,8 @@
                 <h3>Total schemas</h3>
                 <div class="number" id="stat-schemas">-</div>
             </div>
-            <div class="stat-card">
-                <h3>Total fields</h3>
+            <div class="stat-card" title="Unique field names across the selected schemas (shared columns are counted once)">
+                <h3>Distinct fields</h3>
                 <div class="number" id="stat-total">-</div>
             </div>
             <div class="stat-card">
@@ -1873,7 +1873,8 @@
         function updateStats() {
             const visibleKeys = Array.from(visibleSchemaKeys);
             const schemaCount = visibleKeys.length;
-            const totalFields = visibleKeys.reduce((sum, key) => sum + (schemas[key] ? schemas[key].fields.length : 0), 0);
+            // Sum of per-schema column counts double-counts names that appear in more than one CSV; use the union size instead
+            const totalFieldsDistinct = allFields.size;
             const universalFields = commonFields.length;
             
             // Count fields with API availability
@@ -1883,7 +1884,7 @@
             const assumedKnownCount = Array.from(allFields).filter(f => getAssumedKnownData(f) !== null).length;
 
             document.getElementById('stat-schemas').textContent = schemaCount;
-            document.getElementById('stat-total').textContent = totalFields;
+            document.getElementById('stat-total').textContent = totalFieldsDistinct;
             document.getElementById('stat-common').textContent = universalFields;
             document.getElementById('stat-assumed').textContent = assumedKnownCount;
             document.getElementById('stat-api').textContent = apiFieldCount;
