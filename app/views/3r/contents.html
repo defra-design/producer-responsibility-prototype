@@ -173,6 +173,23 @@
 
     <h2 class="govuk-heading-l">Enrolment journey</h2>
 
+    <h3 class="govuk-heading-m">Fast enrolment (after checker)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/fast/check-registration-answers">Check registration answers</a>' },
+          { text: "Summary of check-if-you-need-to-register answers; confirm then skip charity step" },
+          { html: 'Charity yes → <a class="govuk-link" href="/3r/enrolment/charity-not-required">Blocker</a><br>Charity no → <a class="govuk-link" href="/3r/enrolment/companies-house">Companies House</a><br>Missing charity → <a class="govuk-link" href="/3r/enrolment/registered-charity">Registered charity</a>' }
+        ]
+      ]
+    }) }}
+
     <h3 class="govuk-heading-m">Initial questions</h3>
 
     {{ govukTable({

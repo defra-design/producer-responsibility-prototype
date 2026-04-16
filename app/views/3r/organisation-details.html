@@ -1,0 +1,102 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Organisation details – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/organisation-details",
+              text: "Organisation details"
+            },
+            {
+              href: "/3r/",
+              text: "Sign out"
+            },
+            {
+              html: "English &nbsp; | &nbsp; <a href='#'>Cymraeg</a>"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Organisation details",
+        href: "/3r/organisation-details"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Organisation details</h1>
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Organisation ID: 103508</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body govuk-!-margin-bottom-4">To update the information in this section, go to your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a>.</p>
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation name</dt>
+            <dd class="govuk-summary-list__value">Direct Producer Ltd</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Companies House number</dt>
+            <dd class="govuk-summary-list__value">12345678</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Trading name</dt>
+            <dd class="govuk-summary-list__value">Not provided</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation type</dt>
+            <dd class="govuk-summary-list__value">Private limited company</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Main activity SIC code</dt>
+            <dd class="govuk-summary-list__value">Non-specialised wholesale trade (46900)</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Home nation</dt>
+            <dd class="govuk-summary-list__value">England</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Registered address</dt>
+            <dd class="govuk-summary-list__value">
+              123 Business Park<br>
+              Unit 4A<br>
+              Reading<br>
+              Berkshire<br>
+              RG1 1AA
+            </dd>
+          </div>
+        </dl>
+        {{ govukButton({
+          text: "Refresh details",
+          classes: "govuk-button--secondary govuk-!-margin-bottom-2"
+        }) }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

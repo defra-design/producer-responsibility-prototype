@@ -5,14 +5,21 @@
 {% endblock %}
 
 {% block header %}
-  {{ govukHeader() }}
-  {{ govukServiceNavigation({
-    serviceName: "Your Defra account"
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Your Defra account",
+    serviceUrl: "/3r/govuk/sign-in"
   }) }}
 {% endblock %}
 
 {% block beforeContent %}
-  {% set showBackLink = true %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -35,10 +42,10 @@
     <p class="govuk-body">You can also use GOV.UK One Login in Welsh (Cymraeg).</p>
 
     <div class="govuk-button-group govuk-!-margin-top-6">
-      <a href="enter-email" role="button" draggable="false" class="govuk-button">
+      <a href="enter-email{% if data['govuk-sign-in-entry'] == 'defra-account' %}?entry=defra-account{% endif %}" role="button" draggable="false" class="govuk-button">
         Create your GOV.UK One Login
       </a>
-      <a href="enter-email" class="govuk-button govuk-button--secondary">
+      <a href="enter-email{% if data['govuk-sign-in-entry'] == 'defra-account' %}?entry=defra-account{% endif %}" class="govuk-button govuk-button--secondary">
         Sign in
       </a>
     </div>

@@ -23,16 +23,77 @@ router.get('/obligations/v2', function (request, response) {
 // GOV.UK sign-in flow (Defra account → One Login → Enter password → circular-economy)
 // ========================================
 
+function setGovukEntryFromQuery(request) {
+  if (request.query.entry === 'defra-account') {
+    request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  }
+}
+
+router.post('/govuk/defra-account-start', function (request, response) {
+  request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  return response.redirect(`/${version}/govuk/sign-in?entry=defra-account`)
+})
+
+router.get('/govuk/sign-in', function (request, response) {
+  if (request.query.entry === 'defra-account') {
+    request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  }
+  return response.render('3r/govuk/sign-in')
+})
+
+router.get('/govuk/one-login', function (request, response) {
+  setGovukEntryFromQuery(request)
+  return response.render('3r/govuk/one-login')
+})
+
+router.get('/govuk/enter-email', function (request, response) {
+  setGovukEntryFromQuery(request)
+  return response.render('3r/govuk/enter-email')
+})
+
+router.get('/govuk/enter-password', function (request, response) {
+  setGovukEntryFromQuery(request)
+  return response.render('3r/govuk/enter-password')
+})
+
 router.post('/govuk/sign-in-answer', function (request, response) {
+  if (request.query.entry === 'defra-account') {
+    request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  }
+  var referer = request.get('referer') || ''
+  if (referer.includes('/govuk/sign-in?entry=defra-account')) {
+    request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  }
   var signInMethod = request.body['sign-in-method']
   if (signInMethod === 'one-login') {
+    if (request.session.data['govuk-sign-in-entry'] === 'defra-account') {
+      return response.redirect(`/${version}/govuk/one-login?entry=defra-account`)
+    }
     return response.redirect(`/${version}/govuk/one-login`)
   }
   if (signInMethod === 'government-gateway' || signInMethod === 'local-authority') {
     // Prototype: send other methods to One Login page for demo
+    if (request.session.data['govuk-sign-in-entry'] === 'defra-account') {
+      return response.redirect(`/${version}/govuk/one-login?entry=defra-account`)
+    }
     return response.redirect(`/${version}/govuk/one-login`)
   }
+  if (request.session.data['govuk-sign-in-entry'] === 'defra-account') {
+    return response.redirect(`/${version}/govuk/sign-in?entry=defra-account`)
+  }
   return response.redirect(`/${version}/govuk/sign-in`)
+})
+
+router.post('/govuk/enter-password-answer', function (request, response) {
+  var referer = request.get('referer') || ''
+  var entry = request.body['entry'] || request.query.entry
+  if (entry === 'defra-account' || referer.includes('entry=defra-account')) {
+    request.session.data['govuk-sign-in-entry'] = 'defra-account'
+  }
+  if (request.session.data['govuk-sign-in-entry'] === 'defra-account') {
+    return response.redirect(`/${version}/enrolment/fast/check-registration-answers`)
+  }
+  return response.redirect(`/${version}/circular-economy`)
 })
 
 // ========================================
@@ -832,6 +893,22 @@ router.post('/registration/re-registration/people-details', function(request, re
 // ========================================
 // Enrolment Flow Routes
 // ========================================
+
+// Fast enrolment: confirm answers from "check if you need to register" (v3 session keys), then skip duplicate questions
+router.post('/enrolment/fast/check-registration-answers-answer', function (request, response) {
+  var charityStatus = request.session.data['charity-status']
+  request.session.data['enrolment-check-registration-answers-confirmed'] = true
+  if (charityStatus === 'yes' || charityStatus === 'no') {
+    request.session.data['registered-charity'] = charityStatus
+  }
+  if (charityStatus === 'yes') {
+    return response.redirect(`/${version}/enrolment/charity-not-required`)
+  }
+  if (charityStatus === 'no') {
+    return response.redirect(`/${version}/enrolment/companies-house`)
+  }
+  return response.redirect(`/${version}/enrolment/registered-charity`)
+})
 
 // Handle registered charity branching
 router.post('/enrolment/registered-charity-answer', function(request, response) {
