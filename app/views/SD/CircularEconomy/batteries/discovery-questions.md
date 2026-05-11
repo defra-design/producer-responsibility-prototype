@@ -16,7 +16,7 @@ Carry these into every relevant conversation. The top 5 are pivotal — surface 
 | 2 | What outcomes is the service accountable for — compliance, recycling rates, fire risk reduction, market intelligence, traceability, or some combination? | Pivotal | Sponsor |
 | 3 | Is this one service, or a set of capabilities other services compose? | Pivotal | Sponsor + Architect |
 | 4 | Will large portable producers continue to be required to use BCSs? ★ | Pivotal | Policy |
-| 5 | How many producers are there — large vs small, BCS-routed vs direct? ★ | Data ask outstanding | Sponsor / Policy |
+| 5 | How many producers are there — large vs small, BCS-routed vs direct? ★ | Partially answered — NI: 6 large, ~30 small (NIEA, May 2026); GB counts outstanding | Sponsor / Policy |
 
 ---
 
@@ -66,7 +66,7 @@ Carry these into every relevant conversation. The top 5 are pivotal — surface 
 
 | # | Question | Status | Role responsible |
 |---|---|---|---|
-| 16 | How many producers — large vs small, BCS-routed vs direct? ★ | Data ask outstanding | Sponsor / Policy |
+| 16 | How many producers — large vs small, BCS-routed vs direct? ★ | Partially answered — NI: 6 large, ~30 small (NIEA, May 2026); GB counts outstanding | Sponsor / Policy |
 | 17 | Should the service consume Defra ID and a shared cross-EPR producer identity? | Open | Architect |
 
 ### Data
@@ -74,7 +74,7 @@ Carry these into every relevant conversation. The top 5 are pivotal — surface 
 | # | Question | Status | Role responsible |
 |---|---|---|---|
 | 18 | What reporting cadence does the service support — annual, in-year, configurable, event-driven? | Open | Service designer + Data architect + Policy |
-| 19 | What level of granularity — category, chemistry, product, batch, passport-level? ★ | Open — NI passport obligation arrives Feb 2027 | Data architect + Policy |
+| 19 | What level of granularity — category, chemistry, product, batch, passport-level? ★ | Chemistry-first confirmed as architecturally binding — NIEA + EA primary evidence (May 2026); NI passport obligation Feb 2027 | Data architect + Policy |
 | 20 | Where does the line sit between data captured for compliance and data exposed for transparency, research and policy insight? | Open | Sponsor + Service designer |
 
 ### Regulator operating model
@@ -97,6 +97,6 @@ Carry these into every relevant conversation. The top 5 are pivotal — surface 
 
 | # | Question | Status | Role responsible |
 |---|---|---|---|
-| 25 | Will GB align with the EU battery passport requirement, diverge, or defer — and does discovery surface evidence that should inform that choice? | Open — GB policy decision | Policy + Sponsor |
+| 25 | Will GB align with the EU battery passport requirement, diverge, or defer — and does discovery surface evidence that should inform that choice? | Evidence emerging — economic alignment argument (pride vs profit) from NIEA May 2026; GB policy decision still open | Policy + Sponsor |
 | 26 | Should the NPWD replacement be designed to accommodate passport infrastructure (API-accessible register, product-level identifiers) even if the passport service itself sits elsewhere? | Pivotal — architectural constraint | Architect + Service designer |
 | 27 | NI battery passport obligation arrives February 2027 — inside the decommission window. What does a replacement service need to support for NI users from day one, and does that create a phased delivery obligation? | Pivotal — timeline constraint | Architect + Policy |
