@@ -265,6 +265,78 @@
       border-top: 1px solid #b1b4b6;
       padding-top: 16px;
     }
+
+    .val-banner {
+      background: #fff7e6;
+      border-left: 5px solid #d97706;
+      border-radius: 3px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.65;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .val-banner strong { color: #451a03; }
+
+    /* ── Confidence toggle bar ── */
+    .conf-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: #f3f2f1; border-bottom: 1px solid #b1b4b6;
+      padding: 8px 0 8px; margin-bottom: 20px;
+    }
+    .conf-btn {
+      font-size: 12px; font-weight: 700; font-family: inherit;
+      background: #1d70b8; color: #fff; border: none;
+      border-radius: 3px; padding: 5px 12px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .conf-btn:hover { background: #003078; }
+    .conf-legend {
+      display: none; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .conf-legend.visible { display: flex; }
+    .conf-legend-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: #0b0c0c;
+    }
+    .conf-swatch {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .cs-demo  { background: #00703c; }
+    .cs-reg   { background: #1d70b8; }
+    .cs-inf   { background: #b1b4b6; }
+    .cs-flag  { background: #d4351c; }
+
+    /* ── Per-field confidence dots (shown in conf mode) ── */
+    body.conf-on .field-row { align-items: center; }
+    body.conf-on .field-row::before {
+      content: ''; display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; flex-shrink: 0; margin-right: 5px;
+    }
+    body.conf-on .field-row[data-conf="demo"]::before { background: #00703c; }
+    body.conf-on .field-row[data-conf="reg"]::before  { background: #1d70b8; }
+    body.conf-on .field-row[data-conf="inf"]::before  { background: #b1b4b6; }
+    body.conf-on .field-row[data-conf="flag"]::before { background: #d4351c; }
+
+    /* ── Entity-level flags (structural notes, shown in conf mode) ── */
+    .entity-note {
+      display: none; margin-top: 8px; font-size: 11px; line-height: 1.55;
+      border-radius: 2px; padding: 6px 9px;
+    }
+    body.conf-on .entity-note { display: block; }
+    .entity-note.warn {
+      background: #fff5f5; border-left: 3px solid #d4351c; color: #2c0000;
+    }
+    .entity-note.caution {
+      background: #fffbf0; border-left: 3px solid #d97706; color: #451a03;
+    }
+    .entity-note.gap {
+      background: #f3f2f1; border-left: 3px solid #6f777b; color: #0b0c0c;
+    }
+    .entity-note strong { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -275,6 +347,24 @@
     <p class="subtitle">Entity-relationship model of producer data submitted via NPWD under the Waste Batteries and Accumulators Regulations 2009</p>
     <p class="intro">This model describes how battery producers, compliance schemes, and regulators record registration, place-on-market submissions, embedded battery declarations, and exports. It provides a shared structure for compliance reporting and clearer traceability across the full Batteries EPR data lifecycle.</p>
   </header>
+
+  <!-- Confidence toggle -->
+  <div class="conf-bar">
+    <button class="conf-btn" id="conf-btn" onclick="toggleConf()">Show confidence annotations</button>
+    <div class="conf-legend" id="conf-legend">
+      <div class="conf-legend-item"><span class="conf-swatch cs-demo"></span>Demo-evidenced — visible in NPWD walkthroughs</div>
+      <div class="conf-legend-item"><span class="conf-swatch cs-reg"></span>Regulation-derived — required by 2009 Regs, not directly observed</div>
+      <div class="conf-legend-item"><span class="conf-swatch cs-inf"></span>Inferred / reconstructed — team's best guess; not evidenced</div>
+      <div class="conf-legend-item"><span class="conf-swatch cs-flag"></span>Contested / contradicted — treat with caution</div>
+    </div>
+  </div>
+
+  <!-- Validation banner -->
+  <div class="val-banner">
+    <span style="font-size:16px;flex-shrink:0;margin-top:1px">⚠</span>
+    <span><strong>Derived model — not a schema export.</strong>
+    This is labelled AS-IS but it is a discovery-team reconstruction, not a literal export of NPWD database tables. The entities, field names and relationships are inferred from system demos, regulatory requirements and team knowledge — no source material shows the actual NPWD schema. Treat field names and cardinalities as working hypotheses to be validated against the live system or confirmed with the NPWD system team before use in technical planning.</span>
+  </div>
 
   <!-- Legend -->
   <div class="legend">
@@ -296,37 +386,39 @@
         <div class="entity">
           <div class="entity-name">PRODUCER</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">producer_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name">producer_name</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">registered_address</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">service_address</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">contact_name</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">contact_email</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">contact_phone</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">producer_type</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">regulator_jurisdiction</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">bprn</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">producer_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">producer_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">registered_address</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">service_address</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">contact_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">contact_email</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">contact_phone</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">producer_type</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">regulator_jurisdiction</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">bprn</span><span class="field-type">string</span></div>
           </div>
+          <div class="entity-note gap"><strong>Missing from model.</strong> Registration step 1.2 shows three additional fields visible in demos: <code>type_of_organisation</code> (Sole Trader / Partnership / Individual Company), a Companies House document upload, and a SIC code. These are not modelled.</div>
         </div>
 
         <div class="entity">
           <div class="entity-name">APPROVED_PERSON</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">approved_person_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">name</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">role</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">delegated_flag</span><span class="field-type">boolean</span></div>
-            <div class="field-row"><span class="field-name">delegation_status</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">approved_person_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">role</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name">delegated_flag</span><span class="field-type">boolean</span></div>
+            <div class="field-row" data-conf="flag"><span class="field-name">delegation_status</span><span class="field-type">string</span></div>
           </div>
+          <div class="entity-note warn"><strong>Contradicted by discovery evidence.</strong> <code>delegation_status</code> implies the system tracks the delegation lifecycle. The discovery summary directly contradicts this: delegated authority is managed via paper form and Excel — not in-service. This entity as modelled is more aspirational than AS-IS.</div>
         </div>
 
         <div class="entity">
           <div class="entity-name">BRAND</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">brand_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">brand_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">brand_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">brand_name</span><span class="field-type">string</span></div>
           </div>
         </div>
 
@@ -341,23 +433,23 @@
         <div class="entity">
           <div class="entity-name">BCS</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">scheme_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name">scheme_name</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">regulator_jurisdiction</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name pk">scheme_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">scheme_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name">regulator_jurisdiction</span><span class="field-type">string</span></div>
           </div>
         </div>
 
         <div class="entity">
           <div class="entity-name">PRODUCER_REGISTRATION</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">registration_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name fk">scheme_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">compliance_route</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">registration_status</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">registration_effective_date</span><span class="field-type">date</span></div>
-            <div class="field-row"><span class="field-name">submission_date</span><span class="field-type">date</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">registration_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">scheme_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name">compliance_route</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">registration_status</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">registration_effective_date</span><span class="field-type">date</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">submission_date</span><span class="field-type">date</span></div>
           </div>
         </div>
 
@@ -372,39 +464,43 @@
         <div class="entity">
           <div class="entity-name">POM_SUBMISSION</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">pom_submission_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name fk">scheme_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">submission_date</span><span class="field-type">date</span></div>
-            <div class="field-row"><span class="field-name">submission_status</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">last_updated_date</span><span class="field-type">date</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name pk">pom_submission_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">scheme_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">submission_date</span><span class="field-type">date</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">submission_status</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name">last_updated_date</span><span class="field-type">date</span></div>
           </div>
+          <div class="entity-note caution"><strong>Cadence collapsed.</strong> This entity models a single annual submission. The demos show two distinct cadences: quarterly Portable returns and annual Industrial/Automotive returns. NPWD preserves that distinction; this model does not.</div>
         </div>
 
         <div class="entity">
           <div class="entity-name">POM_LINE_ITEM</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">pom_line_item_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name fk">category_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">tonnage</span><span class="field-type">float</span></div>
-            <div class="field-row"><span class="field-name fk">brand_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">pom_line_item_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name fk">category_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">tonnage</span><span class="field-type">float</span></div>
+            <div class="field-row" data-conf="flag"><span class="field-name fk">brand_id</span><span class="field-type">FK</span></div>
           </div>
+          <div class="entity-note warn"><strong>brand_id FK contested.</strong> Brand exists at producer level but there is no demo evidence it is broken out per line item in NPWD. This link may reflect how the team wished the data was structured rather than how it is.</div>
+          <div class="entity-note caution"><strong>Wide vs long format.</strong> The demo Excel column structure is wide (chemistry as columns, tonnage as value). This model implies a long-format row per chemistry. Either NPWD transposes on ingest or this is a logical view, not a physical one.</div>
         </div>
 
         <div class="entity">
           <div class="entity-name">EMBEDDED_BATTERY_DECLARATION</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">embedded_decl_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">eee_category</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">eee_weight_excluding_batteries</span><span class="field-type">float</span></div>
-            <div class="field-row"><span class="field-name">battery_weight_within_eee</span><span class="field-type">float</span></div>
-            <div class="field-row"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name fk">category_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">embedded_decl_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name">eee_category</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name">eee_weight_excluding_batteries</span><span class="field-type">float</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name">battery_weight_within_eee</span><span class="field-type">float</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="reg"><span class="field-name fk">category_id</span><span class="field-type">FK</span></div>
           </div>
+          <div class="entity-note caution"><strong>No demo evidence of a dedicated EEE screen.</strong> The obligation exists in the 2009 Regs and was surfaced in the walkthrough narrative, but no discrete EEE declaration panel was shown. This entity may be captured as an Excel upload or a narrative field rather than structured data. Confirm with the NPWD system team before using in technical planning.</div>
         </div>
 
       </div>
@@ -418,17 +514,17 @@
         <div class="entity">
           <div class="entity-name">BATTERY_CATEGORY</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">category_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name">category_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">category_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">category_name</span><span class="field-type">string</span></div>
           </div>
         </div>
 
         <div class="entity">
           <div class="entity-name">BATTERY_CHEMISTRY</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">chemistry_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name">chemistry_name</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name">other_description</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">chemistry_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">chemistry_name</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name">other_description</span><span class="field-type">string</span></div>
           </div>
         </div>
 
@@ -443,12 +539,13 @@
         <div class="entity">
           <div class="entity-name">EXPORT_TRACKING</div>
           <div class="entity-fields">
-            <div class="field-row"><span class="field-name pk">export_tracking_id</span><span class="field-type">PK · string</span></div>
-            <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
-            <div class="field-row"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
-            <div class="field-row"><span class="field-name">exported_battery_weight</span><span class="field-type">float</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name pk">export_tracking_id</span><span class="field-type">PK · string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">producer_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+            <div class="field-row" data-conf="inf"><span class="field-name fk">chemistry_id</span><span class="field-type">FK</span></div>
+            <div class="field-row" data-conf="demo"><span class="field-name">exported_battery_weight</span><span class="field-type">float</span></div>
           </div>
+          <div class="entity-note warn"><strong>Data provenance: ABE operator flow, not producer.</strong> Export weight data originates from Approved Battery Exporters, not producers. Placement under the Producer domain here reflects modelling convenience. The producer_id FK may be indirect (via scheme or submission) rather than a direct link. Confirm the actual data provenance and flow before treating this as a producer-submitted entity.</div>
         </div>
 
       </div>
@@ -693,6 +790,15 @@ erDiagram
 
   <script>
     mermaid.initialize({ startOnLoad: true, theme: 'base' });
+
+    function toggleConf() {
+      document.body.classList.toggle('conf-on');
+      const btn = document.getElementById('conf-btn');
+      const legend = document.getElementById('conf-legend');
+      const on = document.body.classList.contains('conf-on');
+      btn.textContent = on ? 'Hide confidence annotations' : 'Show confidence annotations';
+      legend.classList.toggle('visible', on);
+    }
   </script>
 
 </body>
