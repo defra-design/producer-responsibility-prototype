@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPWD Batteries — Key User Journeys v3</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;font-size:13px;line-height:1.5}
+
+/* ── Header ── */
+.hdr{background:#1a2332;color:#fff;padding:14px 20px 12px;border-bottom:2px solid #2e86c1}
+.hdr h1{font-size:15px;font-weight:700}
+.hdr p{font-size:10px;color:#94a3b8;margin-top:2px}
+
+/* ── Stage rail ── */
+.stages{background:#fff;border-bottom:1px solid #cbd5e1;padding:12px 20px;overflow-x:auto}
+.stage-row{display:flex;align-items:flex-start;gap:0;min-width:860px}
+.stage{flex:1;position:relative;text-align:center;cursor:pointer}
+.stage-inner{padding:0 4px 0 16px;position:relative}
+.stage:first-child .stage-inner{padding-left:4px}
+.stage-bubble{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;margin:0 auto 4px;transition:transform .12s}
+.stage.on .stage-bubble{transform:scale(1.15)}
+.stage-label{font-size:9.5px;font-weight:600;color:#64748b;line-height:1.3;transition:color .12s}
+.stage.on .stage-label{color:#1a252f;font-weight:700}
+.stage-arrow{position:absolute;right:-7px;top:5px;width:14px;height:20px;z-index:1}
+.stage-arrow::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:11px solid #e2e8f0}
+.stage:last-child .stage-arrow{display:none}
+
+/* ── Actor tabs ── */
+.actor-tabs{background:#f8fafc;border-bottom:1px solid #cbd5e1;display:flex;flex-wrap:wrap;gap:0;padding:0 16px}
+.at{font-size:11px;font-weight:600;padding:8px 12px;cursor:pointer;color:#64748b;border:none;background:transparent;border-bottom:2px solid transparent;white-space:nowrap;transition:all .12s;font-family:'Segoe UI',Arial,sans-serif}
+.at:hover{color:#1a252f}
+.at.on{color:#1a252f;border-bottom-color:#1a252f;font-weight:700}
+
+/* ── Content ── */
+.content{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* ── Stage header ── */
+.s-hdr{border-radius:6px;padding:14px 16px;margin-bottom:14px;border:0.5px solid #cbd5e1;background:#fff}
+.s-hdr h2{font-size:14px;font-weight:700;margin-bottom:4px}
+.s-hdr p{font-size:11px;color:#64748b;line-height:1.55}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pill{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:600;border:0.5px solid transparent}
+
+/* ── Context note ── */
+.ctx{background:#dbeafe;border-left:4px solid #1d70b8;border-radius:0 4px 4px 0;padding:9px 12px;margin-bottom:14px;font-size:11px;color:#0c3a6b;line-height:1.6}
+.ctx strong{font-weight:700}
+.ctx-sp{color:#0F6E56;font-weight:700}
+.ctx-lp{color:#1d4ed8;font-weight:700}
+.ctx-ai{color:#92400e;font-weight:700}
+
+/* ── Route box ── */
+.rbox{background:#fff;border:0.5px solid #cbd5e1;border-radius:6px;padding:12px 14px;margin-bottom:14px}
+.rbox h3{font-size:12px;font-weight:700;margin-bottom:9px;color:#1a252f}
+.route{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:0.5px solid #f1f5f9}
+.route:last-child{border-bottom:none;padding-bottom:0}
+.rwho{font-size:10px;font-weight:700;width:130px;flex-shrink:0;color:#475569;line-height:1.4}
+.rwhat{font-size:11px;color:#334155;line-height:1.55;flex:1}
+.rgap{font-size:10px;color:#7f1d1d;background:#fee2e2;border-radius:3px;padding:1px 6px;display:inline-block;margin-top:3px}
+.rna{font-size:10px;color:#64748b;background:#f1f5f9;border-radius:3px;padding:1px 6px;display:inline-block;margin-top:3px;font-style:italic}
+.ropss{font-size:10px;color:#78350f;background:#fef3c7;border-radius:3px;padding:1px 6px;display:inline-block;margin-top:3px;border:0.5px dashed #f59e0b}
+
+/* ── Steps ── */
+.steps{position:relative}
+.step{display:flex;gap:11px;margin-bottom:9px}
+.snum{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;color:#fff;margin-top:2px}
+.sbody{flex:1;background:#fff;border:0.5px solid #cbd5e1;border-radius:6px;overflow:hidden}
+.stitle{font-size:12px;font-weight:700;color:#1a252f;padding:9px 12px 7px;display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer;gap:8px;transition:background .1s}
+.stitle:hover{background:#f8fafc}
+.ssub{font-size:11px;color:#64748b;padding:0 12px 9px;line-height:1.5}
+.sdetail{display:none;padding:9px 12px 11px;border-top:0.5px solid #e2e8f0;background:#f8fafc}
+.sdetail.open{display:block}
+.sdetail p{font-size:11px;color:#334155;line-height:1.65;margin-bottom:5px}
+.sdetail p:last-child{margin-bottom:0}
+.sdetail strong{color:#1a252f;font-weight:700}
+.gap{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;margin-top:4px;margin-right:4px;font-weight:600;vertical-align:middle}
+.gap-r{background:#fee2e2;color:#7f1d1d;border:0.5px solid #fca5a5}
+.gap-a{background:#fef3c7;color:#78350f;border:0.5px solid #fcd34d}
+.gap-na{background:#f1f5f9;color:#64748b;border:0.5px solid #cbd5e1;font-style:italic;font-weight:400}
+.files{margin-top:7px;display:flex;flex-wrap:wrap;gap:3px}
+.ftag{font-size:9px;padding:2px 6px;background:#e2e8f0;border-radius:3px;color:#475569;font-family:monospace}
+.chev{transition:transform .18s;flex-shrink:0;opacity:.4;width:14px;height:14px}
+.stitle.open .chev{transform:rotate(90deg)}
+
+/* ── Legend ── */
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:0.5px solid #cbd5e1}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:#64748b}
+.ldot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>NPWD Batteries — Key User Journeys v3</h1>
+  <p>Six stages · Multiple actor routes · Click steps to expand · Updated with discovery summary — producer type distinction, combined registration+POM, quarterly waste data stage, OPSS boundary · DEFRA Discovery 2026</p>
+</div>
+
+<!-- ── Stage rail ── -->
+<div class="stages">
+  <div class="stage-row">
+
+    <div class="stage on" data-s="0" onclick="pickStage(0,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#1a2332">0</div>
+        <div class="stage-label">Overview &amp;<br>all stages</div>
+      </div>
+      <div class="stage-arrow"></div>
+    </div>
+
+    <div class="stage" data-s="1" onclick="pickStage(1,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#0F6E56">1</div>
+        <div class="stage-label">Registration<br>&amp; POM</div>
+      </div>
+      <div class="stage-arrow"></div>
+    </div>
+
+    <div class="stage" data-s="2" onclick="pickStage(2,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#1a5276">2</div>
+        <div class="stage-label">Quarterly<br>waste data</div>
+      </div>
+      <div class="stage-arrow"></div>
+    </div>
+
+    <div class="stage" data-s="3" onclick="pickStage(3,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#185FA5">3</div>
+        <div class="stage-label">Evidence &amp;<br>obligation</div>
+      </div>
+      <div class="stage-arrow"></div>
+    </div>
+
+    <div class="stage" data-s="4" onclick="pickStage(4,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#5B2C6F">4</div>
+        <div class="stage-label">OE approval<br>&amp; returns</div>
+      </div>
+      <div class="stage-arrow"></div>
+    </div>
+
+    <div class="stage" data-s="5" onclick="pickStage(5,this)">
+      <div class="stage-inner">
+        <div class="stage-bubble" style="background:#A32D2D">5</div>
+        <div class="stage-label">Regulator<br>oversight</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Actor tabs (hidden on overview) ── -->
+<div class="actor-tabs" id="actor-tabs" style="display:none">
+  <button class="at on" data-a="all" onclick="pickActor('all',this)">All actors</button>
+  <button class="at" data-a="sp"  onclick="pickActor('sp',this)">Small portable producer</button>
+  <button class="at" data-a="lp"  onclick="pickActor('lp',this)">Large portable producer</button>
+  <button class="at" data-a="ai"  onclick="pickActor('ai',this)">Industrial / automotive</button>
+  <button class="at" data-a="bcs" onclick="pickActor('bcs',this)">Battery Compliance Scheme</button>
+  <button class="at" data-a="oe"  onclick="pickActor('oe',this)">ABTO / ABE</button>
+  <button class="at" data-a="ea"  onclick="pickActor('ea',this)">EA regulator</button>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 0 — OVERVIEW
+══════════════════════════════════════════════════════════ -->
+<div class="view on" id="v0">
+
+<div class="s-hdr">
+  <h2>NPWD batteries — six stages, three producer routes</h2>
+  <p>Producer type determines the entire service experience. For portable producers, registration and annual POM are one combined annual process. For industrial and automotive producers they are genuinely separate steps. Quarterly waste data is BCS-only — small portable producers have no waste data obligation and are absent from that stage entirely.</p>
+  <div class="pills">
+    <span class="pill" style="background:#e1f5ee;color:#085041;border-color:#5dcaa5">6 stages</span>
+    <span class="pill" style="background:#faeeda;color:#412402;border-color:#fac775">3 producer routes</span>
+    <span class="pill" style="background:#e6f1fb;color:#0c447c;border-color:#85b7eb">60 screenshots</span>
+    <span class="pill" style="background:#fee2e2;color:#7f1d1d;border-color:#fca5a5">25+ gaps</span>
+  </div>
+</div>
+
+<div class="ctx">
+  <strong>Producer type shapes the entire service.</strong><br>
+  <span class="ctx-sp">Small portable</span> — registration and annual POM are one combined process. Submission auto-approves on PIN entry — no regulator review needed. <em>No waste data obligation whatsoever.</em><br>
+  <span class="ctx-lp">Large portable</span> — BCS acts throughout: registers them, submits POM, submits quarterly waste data. Producer never directly touches NPWD.<br>
+  <span class="ctx-ai">Industrial / automotive</span> — registration is a discrete step separate from annual POM. Waste data flows via ABTO annual returns to OPSS — outside EA batteries team scope.
+</div>
+
+<div class="rbox">
+  <h3>Stage map — who does what at each stage</h3>
+
+  <div class="route">
+    <div class="rwho">Stage 1<br>Registration &amp; POM</div>
+    <div class="rwhat">
+      <span class="ctx-sp">Small portable</span>: register + submit annual POM in one combined process. Auto-approves — no regulator step. Pay £30 via WorldPay. Journey ends here.<br>
+      <span class="ctx-lp">Large portable</span>: join a BCS. BCS registers them via the MDS Excel and submits quarterly POM market data on their behalf. Producer never accesses NPWD.<br>
+      <span class="ctx-ai">Industrial / automotive</span>: register directly (4-step wizard) then submit annual POM separately each year.
+      <div class="rgap">Large producers cannot see or verify registration or POM data submitted by BCS</div>
+    </div>
+  </div>
+
+  <div class="route">
+    <div class="rwho">Stage 2<br>Quarterly waste data</div>
+    <div class="rwhat">
+      <span class="ctx-sp">Small portable</span>: <strong>no waste data obligation</strong> — completely absent from this stage.<br>
+      <span class="ctx-lp">Large portable</span>: BCS submits quarterly waste battery data to NPWD on producer behalf (same Excel as POM).<br>
+      <span class="ctx-ai">Industrial / automotive</span>: ABTO annual return to NPWD — sits with OPSS, outside EA batteries team scope.
+      <div class="rna">Small portable producers do not appear in this stage at all</div>
+      <div class="ropss">Industrial/automotive: OPSS boundary — "we don't actually see anything in that and don't use it"</div>
+    </div>
+  </div>
+
+  <div class="route">
+    <div class="rwho">Stage 3<br>Evidence &amp; obligation</div>
+    <div class="rwhat">ABTOs/ABEs issue BENs to compliance schemes certifying waste treated or exported. BCS reconciles BENs against indicative obligation (3-yr rolling POM × 45%). Obligation met when Waste Collected ≥ Indicative Obligation.</div>
+  </div>
+
+  <div class="route">
+    <div class="rwho">Stage 4<br>OE approval</div>
+    <div class="rwhat">ABTOs/ABEs apply annually for BT/BS/BE approval codes per site per category. Portable and Ind/Auto approved independently. 46 currently approved. 10-state pipeline — 4 queried, 2 due for determination.</div>
+  </div>
+
+  <div class="route">
+    <div class="rwho">Stage 5<br>Regulator oversight</div>
+    <div class="rwhat">EA approves and rejects all submissions, monitors obligation vs evidence, generates reports (PDF only), maintains public register, manages user accounts. Devolved regulators (SEPA/NRW/NIEA) receive data bilaterally by email — no direct NPWD access.</div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="leg"><span class="ldot" style="background:#E24B4A"></span>Critical gap</div>
+  <div class="leg"><span class="ldot" style="background:#EF9F27"></span>Significant gap</div>
+  <div class="leg"><span class="ldot" style="background:#94a3b8"></span>Not applicable / no obligation</div>
+  <div class="leg">Click a stage to drill in · actor filter isolates one user type</div>
+</div>
+
+</div><!-- /v0 -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 1 — REGISTRATION & POM
+══════════════════════════════════════════════════════════ -->
+<div class="view" id="v1">
+
+<div class="s-hdr" style="border-left:3px solid #0F6E56">
+  <h2>Stage 1 — Registration &amp; annual POM</h2>
+  <p>For portable producers, registration and annual POM reporting are one combined annual process — not two separate steps. For industrial and automotive producers they are genuinely separate: register once (or annually), then submit POM each year as a distinct transaction. Three parallel routes run simultaneously.</p>
+  <div class="pills">
+    <span class="pill" style="background:#e1f5ee;color:#085041;border-color:#5dcaa5">Small portable — combined, auto-approves</span>
+    <span class="pill" style="background:#dbeafe;color:#1e3a5f;border-color:#93c5fd">Large portable — via BCS throughout</span>
+    <span class="pill" style="background:#fef9c3;color:#713f12;border-color:#fcd34d">Industrial / automotive — separate steps</span>
+  </div>
+</div>
+
+<div class="ctx">
+  <strong>Key discovery finding:</strong> Small portable producers register and submit annual POM in one combined process. The submission <strong>auto-approves on PIN entry — no regulator review step is required.</strong> Large portable producers never directly interact with NPWD for registration or POM — BCS does everything on their behalf. Industrial and automotive producers have a genuinely separate registration and POM cycle. <strong>Small portable producers have no waste data obligation — their journey ends at this stage.</strong>
+</div>
+
+<div class="rbox">
+  <h3>Three routes — same legal outcome, fundamentally different experiences</h3>
+  <div class="route">
+    <div class="rwho"><span class="ctx-sp">Small portable</span></div>
+    <div class="rwhat">Registers directly in NPWD via 4-step wizard. Submits annual POM tonnage by chemistry in the same process. Pays £30 via WorldPay. <strong>Auto-approves on PIN submission — no regulator queue.</strong> BPRN assigned. Deadline: 31 January. <strong>Journey ends here</strong> — no waste data obligation.
+      <div class="rna">No waste data obligation — journey complete after this stage</div>
+    </div>
+  </div>
+  <div class="route">
+    <div class="rwho"><span class="ctx-lp">Large portable</span></div>
+    <div class="rwhat">Joins a BCS and provides company and brand data. BCS registers them via MDS Excel and submits quarterly POM market data on their behalf. Producer never directly accesses NPWD at any point.
+      <div class="rgap">Producer cannot see or verify registration or POM data BCS submitted on their behalf</div>
+    </div>
+  </div>
+  <div class="route">
+    <div class="rwho"><span class="ctx-ai">Industrial / automotive</span></div>
+    <div class="rwhat">Registers directly via 4-step wizard — a discrete step. Annual POM submitted separately as a distinct transaction each year. No auto-approve — EA reviews registration.</div>
+  </div>
+</div>
+
+<div class="steps">
+
+<div class="step" data-actors="sp lp ai bcs ea">
+  <div class="snum" style="background:#0F6E56">1</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Login to NPWD — role context determined by organisation account <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Username + static 6-digit PIN → role home page. Three producer contexts: Compliance Scheme / Direct Registrant / Treatment Operator/Exporter. Agency staff reach a fourth, agency-facing home.</div>
+    <div class="sdetail">
+      <p>Role context is tied to the organisation account, not a personal identity. After login, NPWD branches into one of three home pages depending on which organisation the user is acting for. EA staff (e.g. caroline.stanley, sophie.ayres) reach /Secure/Batteries/Agency/Default.aspx with full oversight access.</p>
+      <span class="gap gap-r">No GOV.UK One Login · static PIN · no MFA · one superuser per org = single point of failure</span>
+      <span class="gap gap-r">No cross-EPR identity — same producer has separate accounts for batteries, packaging, WEEE</span>
+      <div class="files"><span class="ftag">frame_001.jpg</span><span class="ftag">frame_0001.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="sp ai">
+  <div class="snum" style="background:#0F6E56">2a</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Small portable / industrial / automotive: 4-step registration wizard <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Step 1: company details, brand names (free text), SIC code, CH doc upload. Step 2: contact details. Step 3: registered address + country radio (determines regulator jurisdiction). Step 4: service of notice address.</div>
+    <div class="sdetail">
+      <p><strong>Step 1 — Battery Brand Names:</strong> free text (e.g. "Trixie, Pakko, NL, Warriors"). No normalisation or cross-producer deduplication. SIC Code 2007 typed manually — no API lookup. CH Registration Certificate uploaded as PDF/DOC.</p>
+      <p><strong>Step 2 — Contact:</strong> Frequently a third-party consultant (e.g. Catherine Horne, Beyondly) acting as appropriate person for many legal entities. No verification of relationship to the company being registered.</p>
+      <p><strong>Step 3.2 — Country radio:</strong> England / Northern Ireland / Scotland / Wales. Determines regulator jurisdiction (EA / NIEA / SEPA / NRW) but does <em>not</em> trigger a different workflow. A NI producer subject to EU 2023/1542 sees an identical journey to an England producer.</p>
+      <span class="gap gap-r">No CH API — CH certificate uploaded manually, not verified against live Companies House data</span>
+      <span class="gap gap-r">NI country selection triggers no EU 2023/1542 obligation pathway — country is a data field, not routing</span>
+      <span class="gap gap-a">Brand names free text · SIC typed manually · consultant often holds signatory authority for many legal entities</span>
+      <div class="files"><span class="ftag">frame_0008.jpg</span><span class="ftag">frame_0010.jpg</span><span class="ftag">frame_0011.jpg</span><span class="ftag">frame_0012.jpg</span><span class="ftag">frame_0014.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="sp">
+  <div class="snum" style="background:#0F6E56">2b</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Small portable: annual POM submission — combined with registration <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Total portable tonnes by chemistry type. Deadline 31 January. PIN entry confirms. Submission auto-approves — no regulator review step. £30 fee via WorldPay (external system).</div>
+    <div class="sdetail">
+      <p><strong>Chemistry types:</strong> Pb/acid · Ni-Cd · NiMH · Li-ion · Li-poly · Other · Total. Aggregate chemistry level only — no product, brand, batch, or SKU granularity.</p>
+      <p><strong>Auto-approval:</strong> Discovery summary confirms "Submission auto-flips to Approved — no regulator approval step required." BPRN is assigned and producer appears on public register immediately after PIN submission. No regulator queue.</p>
+      <p><strong>Payment:</strong> £30 fee via WorldPay (separate external system). Payment reference visible in NPWD. No integrated invoice or payment confirmation email — producer must log in to check status.</p>
+      <p><strong>End of journey:</strong> Small portable producers have no legal obligation to finance the collection and treatment of waste batteries. Their journey is complete after this step. They do not appear in waste data, evidence, or obligation flows at any point.</p>
+      <span class="gap gap-a">Chemistry aggregate only · no product or brand level · annual cadence only · WorldPay in separate system · no email confirmation</span>
+      <div class="files"><span class="ftag">frame_0016.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="lp bcs">
+  <div class="snum" style="background:#0F6E56">2c</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Large portable: BCS registers and submits POM on producer behalf <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">BCS downloads MDS Excel template, completes Members tab for registration and Quarterly Market Data tab for POM. Uploads to NPWD. Producer never directly interacts with NPWD for registration or POM data.</div>
+    <div class="sdetail">
+      <p><strong>Members tab columns:</strong> Change to Member (RM- prefix) · Scheme Ref · NPWD Code · BPRN · Member Organisation Name · Brand Name(s) · Org Type · CH Reference · Registered Address 1–4 · Town · County · Postcode. Example: Valpak, 176 producers.</p>
+      <p><strong>Quarterly Market Data tab:</strong> Per member, per quarter, per chemistry. Three column groups: Out of Equipment / In Equipment / Secondary rechargeable. Chemistries: Li / Ag / ZnAir / ZnC / Pb / NiCd / NiMH / LiPoly / Li-ion / Other.</p>
+      <p><strong>Template:</strong> Batteries_Registration_YYYY.xlsx · version v4.10.20130116 — 11 years old. No EV/LMT/SLI chemistry columns exist in the template.</p>
+      <p><strong>On validation failure:</strong> ValidationReport.xlsx generated with per-member errors (e.g. "SIC Code invalid", "CH ref invalid"). BCS must fix the entire file and re-upload — no per-member correction available. MDS changes applied <strong>overnight</strong> after EA acceptance, not immediately.</p>
+      <span class="gap gap-r">Large producers cannot see or verify what BCS submitted on their behalf in NPWD — no producer portal</span>
+      <span class="gap gap-r">Template v2013 — no EV/LMT/SLI columns · 5 currently submitted = 5 failing validation simultaneously</span>
+      <span class="gap gap-a">One member error fails entire 176-member file · rejection reasons off-system by email · member data applied overnight not immediately</span>
+      <div class="files"><span class="ftag">frame_0036.jpg</span><span class="ftag">frame_0038.jpg</span><span class="ftag">frame_0041.jpg</span><span class="ftag">frame_0074.jpg</span><span class="ftag">frame_0076.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ai">
+  <div class="snum" style="background:#0F6E56">2d</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Industrial / automotive: annual POM as a separate step from registration <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Annual POM return submitted directly to NPWD — a distinct transaction from registration. Tonnage by chemistry. Annual cadence. Ind/auto annual returns sit primarily with OPSS.</div>
+    <div class="sdetail">
+      <p>Industrial and automotive producers register once (or annually) and then submit annual POM data as a separate step each year. Unlike small portable producers, registration and POM are not combined — they are genuinely discrete processes.</p>
+      <p><strong>OPSS boundary:</strong> Discovery summary notes industrial and automotive annual returns "sit with OPSS — EA batteries team: we don't actually see anything in that and don't use it." This is a structural blind spot for the EA batteries team.</p>
+      <span class="gap gap-a">Annual cadence only · automotive maps approximately to SLI but no SLI category exists in NPWD · ind/auto POM sits with OPSS, outside EA scope</span>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="sp ai bcs ea">
+  <div class="snum" style="background:#0F6E56">3</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Appropriate person signatory + PIN confirmation <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Director / company secretary / delegated authority confirms. Two random characters from static 6-digit PIN requested. Delegation managed off-system via email form to EA.</div>
+    <div class="sdetail">
+      <p>Appropriate person signatory block with full legal text. Signatory often a third-party consultant (e.g. Catherine Horne, Beyondly). PIN entry: two random characters from the user's static 6-digit PIN.</p>
+      <p><strong>Delegation:</strong> "Complete the form found here and send to batteries@environment-agency.gov.uk." No digital delegation workflow in NPWD — entirely off-system, tracked via EA Excel. Discovery identifies this as a key improvement: bring delegation in-service as a time-bound, digitally tracked process.</p>
+      <span class="gap gap-r">Delegation off-system — email form + EA Excel tracker, no digital audit trail or time-bound expiry</span>
+      <span class="gap gap-a">Static PIN — not MFA · consultant acts as signatory for many legal entities with no system constraint</span>
+      <div class="files"><span class="ftag">frame_0014.jpg</span><span class="ftag">frame_0015.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#0F6E56">4</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Regulator reviews and approves — industrial/auto and BCS MDS only <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Agency home → Registration Submissions → select → producer overview → add agency notes/files → approve or reject. Small portable auto-approves — no EA action needed.</div>
+    <div class="sdetail">
+      <p><strong>Small portable producers:</strong> Auto-approve — EA takes no action. Records appear in NPWD but require no regulator review.</p>
+      <p><strong>Industrial/automotive and BCS MDS:</strong> EA reviews submission, compares BCS MDS vs last accepted, accepts or rejects. Rejection reasons communicated by email only — not recorded in NPWD.</p>
+      <p><strong>Agency Notes warning:</strong> "Notes in red are visible outside of the Agency." Printable output: PDF via Adobe Acrobat only. No automated CH verification during approval.</p>
+      <span class="gap gap-a">Rejection reason off-system by email · notes visible outside agency · PDF-only printable output</span>
+      <div class="files"><span class="ftag">frame_0008.jpg</span><span class="ftag">frame_0031.jpg</span><span class="ftag">frame_0036.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="sp ai lp bcs ea">
+  <div class="snum" style="background:#0F6E56">5</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">BPRN assigned — producer appears on public register <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">BPRN displayed on producer welcome page. Public register: three PDF generators — Battery Treatment Operator/Exporter · Compliance Schemes · Producers. Field selector → generate PDF. No API. No machine-readable format.</div>
+    <div class="sdetail">
+      <p><strong>Producer welcome:</strong> "Your Batteries Producer Registration Number (BPRN) is: BPRN00310" (Apple Retail UK Ltd). Public register: /BatteriesPublicRegisterLinks.aspx. Three PDF generators. Field selector → Generate Report → PDF download. No structured data download, no API. England-centric — devolved nations receive data bilaterally from EA by email.</p>
+      <span class="gap gap-r">Public register: PDF only · no API · England-centric · devolved nation data shared bilaterally by email</span>
+      <span class="gap gap-r">EU Art. 77 battery passport (from Feb 2027) requires net-new register capability on top of current system</span>
+      <div class="files"><span class="ftag">frame_0053.jpg</span><span class="ftag">frame_062.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /steps -->
+</div><!-- /v1 -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 2 — QUARTERLY WASTE DATA
+══════════════════════════════════════════════════════════ -->
+<div class="view" id="v2">
+
+<div class="s-hdr" style="border-left:3px solid #1a5276">
+  <h2>Stage 2 — Quarterly waste data</h2>
+  <p>Annual POM data (Stage 1) sets the size of the recycling obligation. Quarterly waste data provides the evidence that the obligation is being met — but who submits it, and whether there is any obligation at all, differs fundamentally by producer type. This is not a universal stage.</p>
+  <div class="pills">
+    <span class="pill" style="background:#f1f5f9;color:#64748b;border-color:#cbd5e1">Small portable — absent</span>
+    <span class="pill" style="background:#dbeafe;color:#1e3a5f;border-color:#93c5fd">Large portable — BCS quarterly</span>
+    <span class="pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d">Industrial/auto — ABTO annual to OPSS</span>
+  </div>
+</div>
+
+<div class="ctx">
+  <strong>Critical distinction:</strong> <span class="ctx-sp">Small portable producers have no legal obligation to finance the collection and treatment of waste batteries.</span> They only ever report annual POM data — waste data does not feature in their journey at all. They are completely absent from this stage. This distinction is foundational for designing a new service — the small producer journey should clearly terminate at Stage 1.
+</div>
+
+<div class="rbox">
+  <h3>Three routes — very different obligations</h3>
+  <div class="route">
+    <div class="rwho"><span class="ctx-sp">Small portable</span></div>
+    <div class="rwhat">
+      <strong>No obligation.</strong> Small portable producers do not submit waste data. They do not appear in waste collection, treatment, or evidence flows at any point in the service.
+      <div class="rna">Journey ended at Stage 1 — no further steps in the service</div>
+    </div>
+  </div>
+  <div class="route">
+    <div class="rwho"><span class="ctx-lp">Large portable</span></div>
+    <div class="rwhat">
+      BCS submits quarterly waste battery data on producer behalf via the Quarterly Waste Batteries tab — same Excel file as POM market data. Quarterly deadlines: Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan. Producer has no direct involvement and cannot see what BCS submitted.
+      <div class="rgap">Producer cannot see or verify quarterly waste data submitted by BCS</div>
+    </div>
+  </div>
+  <div class="route">
+    <div class="rwho"><span class="ctx-ai">Industrial / automotive</span></div>
+    <div class="rwhat">
+      Annual waste/treatment data submitted by ABTOs via the Ind/Auto Annual Data Return in NPWD. Sits with OPSS — EA batteries team: "we don't actually see anything in that and don't use it."
+      <div class="ropss">Outside EA batteries team scope — OPSS boundary, structural blind spot</div>
+    </div>
+  </div>
+</div>
+
+<div class="steps">
+
+<div class="step" data-actors="sp">
+  <div class="snum" style="background:#1a5276">—</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Small portable producer — not present in this stage <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Small portable producers have no legal obligation to finance waste battery collection or treatment. Their full journey completed at Stage 1. They do not appear in waste data, evidence, or obligation reconciliation flows.</div>
+    <div class="sdetail">
+      <p>Discovery summary: "Because you do not have a legal obligation to finance the collection and treatment of waste batteries, you only ever report your annual POM data." This is a deliberate policy design — small producers contribute POM data to the obligation calculation but bear none of the collection cost.</p>
+      <p>This has significant implications for a new service design: the small producer journey should have a clear, intentional end state after POM submission, rather than leaving open the possibility of further steps that don't apply.</p>
+      <span class="gap gap-na">Small portable producers are absent from this stage — no waste obligation exists</span>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="bcs lp">
+  <div class="snum" style="background:#1a5276">1</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">BCS submits quarterly waste data for large portable producers <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Quarterly Waste Batteries tab in same Excel as POM market data. Market tonnage and waste data submitted together. Q1–Q4 quarterly. Producer has no direct involvement — cannot see what BCS submitted.</div>
+    <div class="sdetail">
+      <p><strong>Same Excel file as Stage 1 POM:</strong> The 11-tab quarterly workbook contains both Quarterly Market Data (POM) and Quarterly Waste Batteries (waste data) tabs. A single file rejection affects both submissions simultaneously.</p>
+      <p><strong>Quarterly deadlines:</strong> Q1 30 April · Q2 31 July · Q3 31 October · Q4 31 January.</p>
+      <p><strong>If rejected:</strong> Discovery confirms "No send-back-to-amend — scheme must create a new submission." No amendment pathway. BCS must create an entirely new submission from scratch.</p>
+      <p><strong>Sequential lock:</strong> Q2/Q3/Q4 cannot be submitted until Q1 is accepted — a bottleneck if Q1 is delayed or failing.</p>
+      <span class="gap gap-r">Large producers cannot see or verify quarterly waste data submitted by BCS on their behalf</span>
+      <span class="gap gap-r">Market tonnage and waste data in same file — one error or rejection fails both submissions</span>
+      <span class="gap gap-r">No element-level data (Li/Co/Ni/Pb) — required by EU Delegated Regulation 2025/606 from July 2025</span>
+      <span class="gap gap-a">No send-back-to-amend — full new submission required on rejection · Q2–Q4 locked until Q1 accepted</span>
+      <div class="files"><span class="ftag">frame_0074.jpg</span><span class="ftag">frame_0076.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="oe ea">
+  <div class="snum" style="background:#1a5276">2</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">ABTO submits portable quarterly data return to NPWD <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">ABTOs submit Q1–Q4 portable quarterly waste data via NPWD. Select approval code, enter data, PIN confirm. Regulator accepts or returns. Feeds obligation reconciliation.</div>
+    <div class="sdetail">
+      <p><strong>ABTO quarterly submission list (Q1 2024, Accepted):</strong> Wai Sang (Europe) Recycle Ltd 16/04 · SE Recycling 16/04 · Clarity Environmental 08/04 · European Metal Recycling 08/04 · Li-Cycle UK 07/04 · ERP UK 05/04 · City Batteries 03/04 · Lincoln Storm 03/04 · F&R Cawley 03/04.</p>
+      <p>Regulator reviews each quarterly return and can accept or return. Rejection requires a new submission — no amendment. Accepted data feeds obligation reports and evidence reconciliation.</p>
+      <span class="gap gap-r">Aggregate tonnage totals only — no element-level (Li/Co/Ni/Pb) data required by EU 2025/606 from July 2025</span>
+      <div class="files"><span class="ftag">frame_0126.jpg</span><span class="ftag">frame_059.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ai oe">
+  <div class="snum" style="background:#1a5276">3</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Industrial / automotive: annual ABTO return — OPSS boundary <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Annual Ind/Auto Data Return submitted by ABTOs to NPWD. Steps: Waste Accepted · Industrial Exported · Automotive Exported · Supporting Files. 33 accepted currently. EA batteries team does not use this data.</div>
+    <div class="sdetail">
+      <p>Industrial and automotive waste data flows via ABTO annual returns into NPWD, but sits with OPSS — the EA batteries team "don't actually see anything in that and don't use it." This is a complete structural blind spot for EA batteries.</p>
+      <p>Discovery identifies the OPSS/EA boundary as unclear and requiring a policy decision before it can be addressed in a new service design. A future service must decide whether to unify portable and ind/auto data flows or maintain the OPSS/EA split.</p>
+      <span class="gap gap-r">Complete OPSS/EA blind spot — EA batteries team has no visibility of industrial/automotive waste data</span>
+      <span class="gap gap-a">OPSS/EA boundary unclear — policy decision required before addressing in a new service</span>
+      <div class="files"><span class="ftag">frame_0113.jpg</span><span class="ftag">frame_0118.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#1a5276">4</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Regulator accepts or rejects quarterly waste submissions <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">EA reviews BCS quarterly waste returns and ABTO quarterly portable returns. Accept → data feeds obligation reports. Reject → scheme or operator must create a new submission. No send-back-to-amend.</div>
+    <div class="sdetail">
+      <p>Accepted quarterly waste data feeds the obligation reconciliation engine and compliance reports. EA can also review ABTO quarterly portable returns. Industrial/automotive annual returns are reviewed by OPSS — not visible to EA batteries team.</p>
+      <span class="gap gap-a">No send-back-to-amend for any quarterly return — new submission required on rejection · all communication off-system by email</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /steps -->
+</div><!-- /v2 -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 3 — EVIDENCE & OBLIGATION
+══════════════════════════════════════════════════════════ -->
+<div class="view" id="v3">
+
+<div class="s-hdr" style="border-left:3px solid #185FA5">
+  <h2>Stage 3 — Evidence &amp; obligation cycle</h2>
+  <p>ABTOs and ABEs issue Batteries Evidence Notes (BENs) certifying waste treated or exported. Compliance schemes reconcile BENs against their indicative obligation. Obligation = 3-year rolling average POM × collection rate target (45%). Met when Waste Collected ≥ Indicative Obligation. SELL/NA status determines whether surplus notes can be transferred.</p>
+  <div class="pills">
+    <span class="pill" style="background:#dbeafe;color:#1e3a5f;border-color:#93c5fd">ABTO / ABE</span>
+    <span class="pill" style="background:#dbeafe;color:#1e3a5f;border-color:#93c5fd">Compliance scheme</span>
+    <span class="pill" style="background:#dbeafe;color:#1e3a5f;border-color:#93c5fd">Environment Agency</span>
+  </div>
+</div>
+
+<div class="steps">
+
+<div class="step" data-actors="bcs ea">
+  <div class="snum" style="background:#185FA5">1</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">CS views indicative obligation and current evidence position <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">CS Welcome Page: Evidence &amp; Obligation Summary — Issued / Transfers / Total / Indicative Obligation / Waste Collected. Status: SELL / NA / BUY. Obligation breakdown via Details link.</div>
+    <div class="sdetail">
+      <p><strong>BatteryBack 2023 (obligation met):</strong> Issued 7,218.196t / 47 notes · Obligation 7,215.163t · Waste Collected 7,218.196t · Status SELL · Surplus 3.033t.</p>
+      <p><strong>BatteryBack early 2024:</strong> Issued 1,697.539t / 9 notes · Obligation 7,510.914t · 22.6% complete · 1 BEN requiring attention (1.560t).</p>
+      <p><strong>Second scheme early 2024:</strong> Issued 570.905t / 15 notes · Obligation 3,883.240t · Status NA · 3 BENs requiring attention (152.567t). 14.7% complete.</p>
+      <p><strong>Obligation breakdown:</strong> BatteryBack: POM 2021 17,374.387t · 2022 16,219.365t · 2023 14,507.333t → Obligation 7,215.163t. Declining POM trend has no automated investigation trigger.</p>
+      <span class="gap gap-r">Evidence list not exportable — missing acceptance date field (critical for compliance audit, key discovery improvement)</span>
+      <span class="gap gap-a">Obligation is scheme aggregate only — no producer-level breakdown · no automated alert when BENs require attention</span>
+      <div class="files"><span class="ftag">frame_002.jpg</span><span class="ftag">frame_003.jpg</span><span class="ftag">frame_006.jpg</span><span class="ftag">frame_010.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="oe">
+  <div class="snum" style="background:#185FA5">2</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">ABTO/ABE creates a Batteries Evidence Note (BEN) <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">From BTO/BE welcome: tonnage · issue date · waste accepted period · source approval code (BT/BS/BE prefix) · recipient compliance scheme. PIN entry to confirm.</div>
+    <div class="sdetail">
+      <p><strong>BEN fields:</strong> Tonnage (e.g. 8.000t) · Issue Date · Waste Accepted Period (from/to) · Evidence Issued From (approval code, e.g. BS24...) · Evidence Issued To (compliance scheme or orphaned producer). Acknowledge + PIN entry.</p>
+      <p><strong>BEN references seen:</strong> B2404448X · B2404449U · B2404450U. Recipients Jan–Apr 2024: BatteryBack · Ecosurety Batteries · ERP UK · Valpak · REPIC. Fractional amounts (66.667t, 279.167t) occur when BENs are split across schemes. 1 BEN awaiting cancellation (0.000t data entry error — no self-service cancellation available).</p>
+      <span class="gap gap-a">No element-level data in BEN · fractional tonnages from split notes · no self-service BEN cancellation</span>
+      <div class="files"><span class="ftag">frame_044.jpg</span><span class="ftag">frame_0120.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="bcs">
+  <div class="snum" style="background:#185FA5">3</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Scheme accepts, rejects, or transfers BENs <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Evidence Summary: Full List (109) · Awaiting Authorisation (3) · Awaiting Acceptance (7) · Accepted (96) · Awaiting Cancellation (6) · Cancelled (3). Evidence transfers between schemes exist but rarely used.</div>
+    <div class="sdetail">
+      <p>Evidence list shows: Date · BEN Ref · Status · Recipient scheme · Amount. Recipients Jan–Apr 2024: BatteryBack · Ecosurety Batteries · ERP UK · Valpak · REPIC. Evidence transfers between schemes technically available but team does not encourage them — used at very low volume.</p>
+      <span class="gap gap-a">Schemes see only their own BENs · evidence list not exportable · no real-time obligation view</span>
+      <div class="files"><span class="ftag">frame_031.jpg</span><span class="ftag">frame_044.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="bcs ea">
+  <div class="snum" style="background:#185FA5">4</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Obligation met — Evidence Availability status becomes SELL <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Waste Collected ≥ Indicative Obligation → Status SELL. Regulator sets lockdown date — obligation frozen. BCS submits compliance evidence pack to EA after lockdown.</div>
+    <div class="sdetail">
+      <p>BatteryBack 2023: Collected 7,218.196t vs Obligation 7,215.163t → 3.033t surplus → Status SELL. Evidence available for sale to other schemes. Obligation lockdown date set by regulator in NPWD General section. After lockdown, obligation is frozen and BCS submits compliance pack to EA.</p>
+      <span class="gap gap-a">SELL/NA/BUY status self-maintained · no market mechanism or price transparency · no automated notification when obligation met</span>
+      <div class="files"><span class="ftag">frame_002.jpg</span><span class="ftag">frame_010.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /steps -->
+</div><!-- /v3 -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 4 — OE APPROVAL
+══════════════════════════════════════════════════════════ -->
+<div class="view" id="v4">
+
+<div class="s-hdr" style="border-left:3px solid #5B2C6F">
+  <h2>Stage 4 — OE approval &amp; ongoing returns</h2>
+  <p>Treatment operators and exporters must hold approval before issuing BENs. Approval is per-site and per-battery-category — Portable and Ind/Auto are determined independently. Annual renewal required. 46 currently approved. 10-state application pipeline.</p>
+  <div class="pills">
+    <span class="pill" style="background:#eeedfe;color:#3c3489;border-color:#afa9ec">46 approved</span>
+    <span class="pill" style="background:#fee2e2;color:#7f1d1d;border-color:#fca5a5">4 queried · 2 due for determination</span>
+  </div>
+</div>
+
+<div class="steps">
+
+<div class="step" data-actors="oe ea">
+  <div class="snum" style="background:#5B2C6F">1</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Start application — 10-state pipeline <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Started(7) · Submitted(8) · Returned(1) · Rejected(1) · Accepted(0) · Queried(4) · Updated(0) · Approved(46) · Refused(2) · Due for Determination(2). 21 active in-flight.</div>
+    <div class="sdetail">
+      <p>21 applications in-flight. 2 Due for Determination — statutory deadline reached, no automated NPWD alert. Regulator must manually monitor this status.</p>
+      <span class="gap gap-r">2 Due for Determination — no automated statutory deadline alert in NPWD · manually monitored only</span>
+      <div class="files"><span class="ftag">frame_0096.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="oe">
+  <div class="snum" style="background:#5B2C6F">2</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Complete 8-step application: company · permits · convictions · documents <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">A/2 company details + CH doc · A/6 waste carrier and broker numbers (free text, unverified) · A/7 convictions (self-declared) · A/8 three document uploads: sampling plan, documentation systems, treatment ops.</div>
+    <div class="sdetail">
+      <p>Example: Recycling Lives Compliance Services Ltd. A/6: carrier CBDU240457 · broker CBDU240457 — free text, not verified against EA carrier register. A/7: convictions self-declared, not checked against EA enforcement records. A/8: three PDFs uploaded, not machine-readable. <strong>On renewal: documents auto-carry-forward — risk of stale documentation.</strong> Discovery improvement: force re-upload on renewal.</p>
+      <span class="gap gap-a">Carrier/broker reg numbers free text — unverified · convictions self-declared · docs auto-carry-forward on renewal</span>
+      <div class="files"><span class="ftag">frame_050.jpg</span><span class="ftag">frame_052.jpg</span><span class="ftag">frame_054.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#5B2C6F">3</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Regulator queries — off-system communication only <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Status → Queried. Response communicated by email outside NPWD. Queried list shows: organisation · type · first queried · last queried. No in-system response mechanism.</div>
+    <div class="sdetail">
+      <p>Queried (4): Redwood Materials UK Ltd (Exporter, 15/04/2024) · Ascend Elements UK LTD (Exporter, 13/03/2024) · Veolia ES (UK) Ltd Exporter (first queried <strong>10/11/2023</strong> last 03/04/2024 — <strong>5+ months stalled</strong>) · Veolia ES (UK) Ltd Operator (same). No automated chaser, no escalation trigger in NPWD.</p>
+      <span class="gap gap-r">No in-system query response — Veolia stalled 5+ months with no automated escalation in NPWD</span>
+      <div class="files"><span class="ftag">frame_0100.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#5B2C6F">4</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Site determination — Portable and Ind/Auto determined independently <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">B/1 Site Address · B/2 Battery Categories · B/3 Additional Files. Regulator selects Undetermined / Accepted / Rejected per category. Free text reason → visible outside agency.</div>
+    <div class="sdetail">
+      <p>Portable and Ind/Auto determined independently via separate radio buttons. Site can be approved for one category but not the other. Reason field is free text — no structured rejection coding. Notes in red visible outside the Agency.</p>
+      <span class="gap gap-a">Reason free text — no structured rejection coding · notes visible outside agency</span>
+      <div class="files"><span class="ftag">frame_0102.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="oe ea">
+  <div class="snum" style="background:#5B2C6F">5</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Approval granted — BT/BS/BE codes issued per site per category <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">BT = treatment facility · BS = treatment site · BE = exporter. Per site, per category. Enables BEN issuance. Annual renewal = manual new record each compliance year.</div>
+    <div class="sdetail">
+      <p>Example: Recycling Lives — 6 approvals: BT2410711BT + BS2410712BS (Treatment Portable) · BS2410710BT + BS2410713BS (Treatment Ind/Auto) · BE2410709BE + BE2410708BE (Exporter Portable + Ind/Auto). Annual renewal requires a manual new record — no automated expiry notification or renewal workflow. Historical approvals accumulate each year.</p>
+      <span class="gap gap-a">Annual renewal manual — no automated expiry or renewal notification · historical approvals accumulate</span>
+      <div class="files"><span class="ftag">frame_0104.jpg</span><span class="ftag">frame_0107.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="oe ea">
+  <div class="snum" style="background:#5B2C6F">6</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Ongoing: quarterly portable returns + annual Ind/Auto return <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Q1–Q4 portable quarterly. Annual Ind/Auto: Step 1 Waste Accepted · Step 2 Industrial Exported · Step 3 Automotive Exported · Step 4 Supporting Files. PIN required. 33 annual returns accepted.</div>
+    <div class="sdetail">
+      <p>Q1 Available 01/04/24 Due 30/04/2024. Q2/Q3/Q4 on same rolling deadlines. Portable quarterly data return fed back into obligation reports. Industrial/automotive annual returns sit with OPSS.</p>
+      <span class="gap gap-a">Aggregate totals only · no element-level (Li/Co/Ni/Pb) data · quarterly and annual on different cadences</span>
+      <div class="files"><span class="ftag">frame_0113.jpg</span><span class="ftag">frame_0120.jpg</span><span class="ftag">frame_0126.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /steps -->
+</div><!-- /v4 -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     VIEW 5 — REGULATOR OVERSIGHT
+══════════════════════════════════════════════════════════ -->
+<div class="view" id="v5">
+
+<div class="s-hdr" style="border-left:3px solid #A32D2D">
+  <h2>Stage 5 — Regulator oversight &amp; reporting</h2>
+  <p>EA staff use NPWD as their primary oversight interface. Agency home is the hub — all submissions, approvals, reports, and user management. Devolved regulators (NIEA, SEPA, NRW) receive data bilaterally from EA by email — no direct NPWD access. Industrial/automotive oversight sits primarily with OPSS.</p>
+  <div class="pills">
+    <span class="pill" style="background:#fcebeb;color:#501313;border-color:#fca5a5">Environment Agency</span>
+    <span class="pill" style="background:#fcebeb;color:#501313;border-color:#fca5a5">NIEA · SEPA · NRW</span>
+    <span class="pill" style="background:#fef3c7;color:#92400e;border-color:#fcd34d">OPSS (industrial/automotive)</span>
+  </div>
+</div>
+
+<div class="steps">
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#A32D2D">1</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Agency home — central oversight dashboard <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">My NPWD · Reports · Organisations · Submissions panel (DR/CS/OE columns, year selector) · General (Evidence, Lockdown Dates, Battery Chemistries, NCCC Search) · NPWD Code Requests.</div>
+    <div class="sdetail">
+      <p><strong>Submissions 2024:</strong> DR Registration Submissions (35) · CS MDS (34) · CS Portable Qtr (1) · OE Applications (61) · OE Further (3) · OE Extensions (11) · OE Portable Qtr (11) · OE Ind/Auto Annual (0). General section contains regulator-only admin configuration.</p>
+      <p><strong>Discovery finding:</strong> UK data summaries compiled outside NPWD and manually published to the public reports section — manual step, error risk, automation was on backlog with no resource allocated.</p>
+      <span class="gap gap-r">No cross-regime view — Batteries/WEEE/Packaging/Annex VII are entirely separate navigation contexts</span>
+      <span class="gap gap-a">No automated alerts for overdue submissions, approaching deadlines, or declining POM trends</span>
+      <div class="files"><span class="ftag">frame_001.jpg</span><span class="ftag">frame_0080.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#A32D2D">2</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Monitor scheme compliance — obligation vs evidence per scheme <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">CS Welcome Page per scheme: Evidence &amp; Obligation Summary, Q1–Q4 submission status, obligation breakdown (3-yr rolling POM). WEEE cross-regime via quick links — separate module.</div>
+    <div class="sdetail">
+      <p>BatteryBack 2023: obligation met. BatteryBack 2024: 22.6% complete, 1 BEN requiring attention. Second scheme 2024: 14.7% complete, 3 BENs requiring attention. No automated alert for schemes behind their obligation. No cross-regime view — WEEE in separate module.</p>
+      <span class="gap gap-r">Obligation is scheme aggregate — no producer-level breakdown accessible to regulator</span>
+      <span class="gap gap-r">No cross-regime compliance dashboard — must navigate separately to WEEE Home, Packaging Home</span>
+      <div class="files"><span class="ftag">frame_002.jpg</span><span class="ftag">frame_003.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#A32D2D">3</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Generate agency reports — PDF only, 13 reports total <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Portable Battery (8) · General (2) · Industrial/Automotive (3). Key output: Batteries Evidence Report — national collection rate, obligation, and POM. All PDF, no API. Chemistry columns exclude LMT/EV/SLI.</div>
+    <div class="sdetail">
+      <p><strong>Batteries Evidence Report (Q4 2023):</strong> Target 45% · 627 members · POM 39,966t · Obligation 18,734t · Waste Collected 19,085t · Rate 45.57%. Chemistry columns: Pb/acid · Ni-Cd · Other · Total — no LMT/EV/SLI. UK data summary compiled outside NPWD and manually published.</p>
+      <span class="gap gap-r">PDF output only — no API, no structured data download, no machine-readable format</span>
+      <span class="gap gap-r">Chemistry columns exclude LMT/EV/SLI — cannot report on EU 2023/1542 categories</span>
+      <span class="gap gap-a">UK data summary compiled outside NPWD and manually published — error risk, automation on backlog</span>
+      <div class="files"><span class="ftag">frame_040.jpg</span><span class="ftag">frame_046.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#A32D2D">4</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Manage user accounts — roles and access per organisation <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Primary Role: Read Only / Standard User / Super User. Additional Roles: Authorised Signatory / Delegated Authority. All three roles held by one person at BatteryBack — single point of failure.</div>
+    <div class="sdetail">
+      <p><strong>BatteryBack (5 users):</strong> a.druey (Senior Compliance) · clement1 (Divisional Director) · hkellett (Director QHSE) · m.wadsworth1 (Compliance Officer — Standard User, correct) · mark.kidney (Finance Director — <strong>Super User + Authorised Signatory + Delegated Authority — all three roles combined</strong>). If mark.kidney leaves, BatteryBack loses admin access, signing authority, and delegation simultaneously. Discovery: bring delegated authority in-service as a time-bound, digitally tracked process.</p>
+      <span class="gap gap-r">All 3 roles in one person at BatteryBack — single point of failure</span>
+      <span class="gap gap-a">No MFA · delegation off-system via email form + EA Excel tracker · no time-bound tracking</span>
+      <div class="files"><span class="ftag">frame_065.jpg</span><span class="ftag">frame_0092.jpg</span><span class="ftag">frame_0094.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="step" data-actors="ea">
+  <div class="snum" style="background:#A32D2D">5</div>
+  <div class="sbody">
+    <div class="stitle" onclick="tog(this)">Maintain public register — three PDF generators <svg class="chev" viewBox="0 0 14 14" fill="none"><path d="M4 3l5 4-5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <div class="ssub">Battery Treatment Operator/Exporter · Compliance Schemes · Producers. Field selector → generate PDF. Updated as registrations processed. England-centric. No API. No structured data format.</div>
+    <div class="sdetail">
+      <p>Three PDF register generators. Field selector → Generate Report → PDF download. No API, no machine-readable format. England-centric — devolved nations receive data bilaterally from EA by email. EU Art. 77 (battery passport, from Feb 2027) will require net-new capability on top of the current register structure.</p>
+      <span class="gap gap-r">PDF only · no API · England-centric · devolved nations by bilateral email · EU Art. 77 requires net-new capability</span>
+      <div class="files"><span class="ftag">frame_062.jpg</span></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /steps -->
+
+<div class="legend">
+  <div class="leg"><span class="ldot" style="background:#E24B4A"></span>Critical gap</div>
+  <div class="leg"><span class="ldot" style="background:#EF9F27"></span>Significant gap</div>
+  <div class="leg"><span class="ldot" style="background:#94a3b8"></span>Not applicable / no obligation</div>
+  <div class="leg">Click stages above · actor filter to isolate · steps expand on click</div>
+</div>
+
+</div><!-- /v5 -->
+</div><!-- /content -->
+
+<script>
+let currentStage = 0;
+let currentActor = 'all';
+
+function pickStage(n, btn) {
+  currentStage = n;
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('v'+n).classList.add('on');
+  document.getElementById('actor-tabs').style.display = n === 0 ? 'none' : 'flex';
+  if (n > 0) applyActor(currentActor);
+  window.scrollTo(0, 0);
+}
+
+function pickActor(a, btn) {
+  currentActor = a;
+  document.querySelectorAll('.at').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  applyActor(a);
+}
+
+function applyActor(a) {
+  const view = document.getElementById('v'+currentStage);
+  if (!view) return;
+  view.querySelectorAll('.step').forEach(step => {
+    const actors = (step.dataset.actors || '').split(' ');
+    step.style.display = (a === 'all' || actors.includes(a)) ? 'flex' : 'none';
+  });
+}
+
+function tog(titleEl) {
+  const detail = titleEl.parentElement.querySelector('.sdetail');
+  const open = detail.classList.contains('open');
+  detail.classList.toggle('open', !open);
+  titleEl.classList.toggle('open', !open);
+}
+</script>
+</body>
+</html>

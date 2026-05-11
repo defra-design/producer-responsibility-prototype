@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPR for Batteries — AS-IS Service Blueprint v7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+
+/* ─── RESET ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { 
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--ctrl-h) + var(--stage-hdr-h) + 16px);
+}
+
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  /* GOV.UK core */
+  --g-black:       #0b0c0c;
+  --g-white:       #ffffff;
+  --g-blue:        #1d70b8;
+  --g-green:       #00703c;
+  --g-red:         #d4351c;
+  --g-yellow:      #ffdd00;
+  --g-grey-1:      #f3f2f1;
+  --g-grey-2:      #b1b4b6;
+  --g-grey-3:      #505a5f;
+  --g-grey-4:      #383f43;
+
+  /* Stage accent colours — purposeful, not decorative */
+  --s1: #2c5282;
+  --s2: #2d6a4f;
+  --s3: #0F6E56;
+  --s4: #854F0B;
+  --s5: #1a5276;
+  --s6: #185FA5;
+  --s7: #8B2500;
+  --s8: #374151;   /* near-black — authority */
+
+  /* Swimlane tints — very subtle */
+  --r-producer:  #f0f6ff;
+  --r-bcs:       #f5f2ff;
+  --r-abto:      #fdf4ff;
+  --r-npwd:      #f8f9fa;
+  --r-ea:        #fffbf0;
+  --r-tech:      #f9fafb;
+  --r-data:      #faf7ff;
+  --r-pain:      #fff5f5;
+  --r-opp:       #f3fdf6;
+  --r-needs:      #f0fdf4;
+  --r-capabilities: #f5f3ff;
+  --r-lov:       #fee2e2;
+  --r-ur:        #fffbeb;
+
+  /* Layout */
+  --col-min:     300px;
+  --label-w:     148px;
+  --hdr-h:       0px;
+  --ctrl-h:      54px;
+  --stage-hdr-h: 100px;
+
+  /* Type */
+  --font:       'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono:  'DM Mono', 'Courier New', monospace;
+
+  /* Motion */
+  --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── BASE ───────────────────────────────────────────── */
+body {
+  font-family: var(--font);
+  background: #eceef0;
+  color: var(--g-black);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  scroll-padding-top: calc(var(--ctrl-h) + var(--stage-hdr-h) + 16px);
+}
+
+/* GOV.UK header bar removed */
+
+/* ─── CONTROL STRIP ──────────────────────────────────── */
+.ctrl-strip {
+  height: auto;
+  min-height: var(--ctrl-h);
+  background: white;
+  border-bottom: 2px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px 0 0;
+  margin-right: 10px;
+  border-right: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+.ctrl-group:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+
+.ctrl-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--g-grey-3);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border: 1.5px solid #9ca3af;
+  background: white;
+  color: var(--g-grey-3);
+  cursor: pointer;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition: background 0.1s var(--ease), border-color 0.1s, color 0.1s;
+  line-height: 1;
+}
+.btn:hover { background: var(--g-grey-1); border-color: var(--g-grey-3); color: var(--g-black); }
+.btn.on    { background: var(--g-black); border-color: var(--g-black); color: white; }
+
+/* Stage focus buttons */
+.sfbtn {
+  font-size: 12px;
+  font-weight: 700;
+  width: 30px;
+  height: 28px;
+  border-radius: 3px;
+  border: 2px solid;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s var(--ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: var(--font);
+}
+.sfbtn:hover { color: white; }
+.sfbtn[data-s="1"] { border-color: var(--s1); color: var(--s1); }
+.sfbtn[data-s="1"]:hover, .sfbtn[data-s="1"].focused { background: var(--s1); color: white; }
+.sfbtn[data-s="2"] { border-color: var(--s2); color: var(--s2); }
+.sfbtn[data-s="2"]:hover, .sfbtn[data-s="2"].focused { background: var(--s2); color: white; }
+.sfbtn[data-s="3"] { border-color: var(--s3); color: var(--s3); }
+.sfbtn[data-s="3"]:hover, .sfbtn[data-s="3"].focused { background: var(--s3); color: white; }
+.sfbtn[data-s="4"] { border-color: var(--s4); color: var(--s4); }
+.sfbtn[data-s="4"]:hover, .sfbtn[data-s="4"].focused { background: var(--s4); color: white; }
+.sfbtn[data-s="5"] { border-color: var(--s5); color: var(--s5); }
+.sfbtn[data-s="5"]:hover, .sfbtn[data-s="5"].focused { background: var(--s5); color: white; }
+.sfbtn[data-s="6"] { border-color: var(--s6); color: var(--s6); }
+.sfbtn[data-s="6"]:hover, .sfbtn[data-s="6"].focused { background: var(--s6); color: white; }
+.sfbtn[data-s="7"] { border-color: var(--s7); color: var(--s7); }
+.sfbtn[data-s="7"]:hover, .sfbtn[data-s="7"].focused { background: var(--s7); color: white; }
+.sfbtn[data-s="8"] { border-color: var(--s8); color: var(--s8); }
+.sfbtn[data-s="8"]:hover, .sfbtn[data-s="8"].focused { background: var(--s8); color: white; }
+
+/* ─── CANVAS ─────────────────────────────────────────── */
+.bp-canvas {
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--ctrl-h) + var(--stage-hdr-h) + 16px);
+}
+
+/* ─── CONTEXT + KEY BARS ────────────────────────────── */
+.ctx-bar {
+  background: #dbeafe;
+  border-left: 5px solid var(--g-blue);
+  padding: 9px 20px;
+  font-size: 12px;
+  color: #1e3a5f;
+  line-height: 1.6;
+  min-width: calc(var(--label-w) + 8 * var(--col-min));
+}
+.ctx-bar strong { font-weight: 700; }
+.ctx-sp { color: #15803d; font-weight: 700; }
+.ctx-lp { color: #1d4e89; font-weight: 700; }
+.ctx-ai { color: #92400e; font-weight: 700; }
+
+.key-bar {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  min-width: calc(var(--label-w) + 8 * var(--col-min));
+}
+.key-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--g-grey-3); }
+.ki { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--g-black); }
+.ks { width: 28px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+.kdiv { width: 1px; height: 16px; background: #e5e7eb; margin: 0 2px; }
+
+/* ─── STAGE HEADER ROW ───────────────────────────────── */
+.stage-hdr-row {
+  display: flex;
+  position: relative;
+  z-index: 10;
+  min-width: calc(var(--label-w) + 8 * var(--col-min));
+}
+
+.stage-hdr-label {
+  width: var(--label-w);
+  min-width: var(--label-w);
+  background: #1c2b3a;
+  flex-shrink: 0;
+}
+
+.shc { /* stage header cell */
+  flex: 1;
+  min-width: var(--col-min);
+  padding: 14px 16px 12px;
+  border-right: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: filter 0.2s var(--ease), flex 0.3s var(--ease);
+  position: relative;
+  user-select: none;
+}
+.shc:last-child { border-right: none; }
+.shc:hover { filter: brightness(1.12); }
+
+/* Focus mode — expanded stage */
+.shc.focused { flex: 1.6; outline: 3px solid var(--g-yellow); outline-offset: -3px; }
+.shc.dimmed  { flex: 0.65; filter: brightness(0.55) saturate(0.4); }
+
+.s-num  { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 3px; }
+.s-name { font-size: 13px; font-weight: 700; color: white; line-height: 1.25; margin-bottom: 5px; }
+.s-desc { font-size: 10px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+/* ─── SWIMLANE ROWS ──────────────────────────────────── */
+.sw {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  min-width: calc(var(--label-w) + 8 * var(--col-min));
+  transition: opacity 0.2s var(--ease);
+}
+/* Ensure all rows have padding that won't be obscured by sticky stage header */
+.sw-producer .sw-cell,
+.sw-consumer .sw-cell {
+  padding-top: 14px;
+}
+.sw.hidden { display: none; }
+
+.sw-lbl {
+  width: var(--label-w);
+  min-width: var(--label-w);
+  padding: 12px 14px 12px 16px;
+  border-right: 3px solid #d1d5db;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  background: white;
+  position: sticky;
+  left: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+.sw-lbl-inner { text-align: right; }
+.sw-lbl-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--g-grey-3);
+  line-height: 1.3;
+}
+.sw-lbl-sub {
+  font-size: 10px;
+  color: var(--g-grey-2);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.sw-cell {
+  flex: 1;
+  min-width: var(--col-min);
+  padding: 12px 14px;
+  border-right: 1px solid #e9ecef;
+  transition: flex 0.3s var(--ease), opacity 0.2s var(--ease), background 0.2s;
+  vertical-align: top;
+  scroll-margin-top: calc(var(--ctrl-h) + 120px + 12px);
+  cursor: default;
+  user-select: text;
+}
+.sw-cell:last-child { border-right: none; }
+
+/* Focus mode cell sizing mirrors header */
+.sw-cell.focused { flex: 1.6; }
+.sw-cell.dimmed  { flex: 0.65; opacity: 0.22; pointer-events: none; }
+
+/* Row colours */
+.sw-producer .sw-cell { background: var(--r-producer); }
+.sw-producer .sw-lbl  { border-right-color: #93c5fd; }
+.sw-bcs .sw-cell      { background: var(--r-bcs); }
+.sw-bcs .sw-lbl       { border-right-color: #c4b5fd; }
+.sw-abto .sw-cell     { background: var(--r-abto); }
+.sw-abto .sw-lbl      { border-right-color: #e9d5ff; }
+.sw-npwd .sw-cell     { background: var(--r-npwd); }
+.sw-npwd .sw-lbl      { border-right-color: #9ca3af; }
+.sw-ea .sw-cell       { background: var(--r-ea); }
+.sw-ea .sw-lbl        { border-right-color: #fcd34d; }
+.sw-tech .sw-cell     { background: var(--r-tech); }
+.sw-tech .sw-lbl      { border-right-color: #9ca3af; }
+.sw-data .sw-cell     { background: var(--r-data); }
+.sw-data .sw-lbl      { border-right-color: #c4b5fd; }
+.sw-pain .sw-cell     { background: var(--r-pain); }
+.sw-pain .sw-lbl      { border-right-color: #fca5a5; }
+.sw-opp .sw-cell      { background: var(--r-opp); }
+.sw-opp .sw-lbl       { border-right-color: #6ee7b7; }
+.sw-ur .sw-cell       { background: var(--r-ur); }
+.sw-ur .sw-lbl        { border-right-color: #fbbf24; background: #fef9c3; }
+
+/* Line of visibility */
+.sw-lov {
+  border-top: 3px solid var(--g-red);
+  border-bottom: 3px solid var(--g-red);
+}
+.sw-lov .sw-lbl { background: #fff0f0; border-right-color: var(--g-red); }
+.sw-lov .sw-lbl-title { color: var(--g-red); }
+.sw-lov .sw-cell { background: #fff5f5; }
+.lov-txt { font-size: 11px; font-style: italic; color: #7f1d1d; line-height: 1.55; }
+
+/* ─── CHIPS ──────────────────────────────────────────── */
+.chips { display: flex; flex-direction: column; gap: 4px; }
+
+.chip {
+  font-size: 11.5px;
+  padding: 5px 8px;
+  border-radius: 3px;
+  line-height: 1.45;
+  display: block;
+  user-select: text;
+  cursor: text;
+}
+
+/* Pathway chips */
+.c-all   { background: #dbeafe; color: #1e3a5f; }
+.c-sp    { background: #dcfce7; color: #14532d; border-left: 3px solid var(--g-green); padding-left: 6px; }
+.c-lp    { background: #dbeafe; color: #1e3a5f; border-left: 3px solid var(--g-blue); padding-left: 6px; }
+.c-ai    { background: #fef9c3; color: #713f12; border-left: 3px solid #d97706; padding-left: 6px; }
+.c-bcs   { background: #ede9fe; color: #3b0764; }
+.c-oe    { background: #fce7f3; color: #500724; }
+.c-ea    { background: #fee2e2; color: #7f1d1d; }
+.c-sys   { background: #f1f5f9; color: #334155; border: 0.5px solid #cbd5e1; font-family: var(--font-mono); font-size: 10.5px; }
+.c-gap   { background: #fee2e2; color: #7f1d1d; font-weight: 700; font-size: 11px; }
+.c-na    { background: #f9fafb; color: #9ca3af; border: 1px dashed #d1d5db; font-style: italic; }
+.c-opss  { background: #fef3c7; color: #78350f; border: 1px dashed #f59e0b; font-style: italic; }
+.c-data  { background: #f5f3ff; color: #4c1d95; font-family: var(--font-mono); font-size: 10.5px; border: 0.5px solid #c4b5fd; }
+.c-dgap  { background: #fdf2f8; color: #831843; font-weight: 700; font-size: 10.5px; }
+.c-pain  { background: #fee2e2; color: #7f1d1d; border-left: 3px solid var(--g-red); padding-left: 6px; }
+.c-opp   { background: #dcfce7; color: #14532d; border-left: 3px solid var(--g-green); padding-left: 6px; }
+
+/* UR chips */
+.c-ur {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1.5px solid #fbbf24;
+  font-size: 11px;
+  border-radius: 3px;
+  padding: 5px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  transition: border-color 0.1s, box-shadow 0.1s;
+}
+.c-ur:hover { border-color: #d97706; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.c-ur-icon { font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+.c-ur-type {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.add-ur {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-family: var(--font);
+  color: #9ca3af;
+  border: 1px dashed #d1d5db;
+  background: transparent;
+  padding: 4px 9px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.1s;
+  margin-top: 2px;
+}
+.add-ur:hover { color: #6b7280; border-color: #9ca3af; background: white; }
+.add-ur.hidden { display: none; }
+
+/* ─── UR SLIDE PANEL ─────────────────────────────────── */
+.ur-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease);
+}
+.ur-overlay.open { opacity: 1; pointer-events: all; }
+
+.ur-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  background: white;
+  z-index: 700;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s var(--ease);
+  box-shadow: -8px 0 32px rgba(0,0,0,0.18);
+}
+.ur-panel.open { transform: translateX(0); }
+
+.ur-hdr {
+  background: var(--g-blue);
+  padding: 16px 18px;
+  flex-shrink: 0;
+}
+.ur-hdr-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+.ur-hdr h3 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 2px; }
+.ur-hdr p  { font-size: 12px; color: rgba(255,255,255,0.78); }
+.ur-close {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  font-size: 14px;
+  font-family: var(--font);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  transition: background 0.1s;
+}
+.ur-close:hover { background: rgba(255,255,255,0.25); }
+
+.ur-stage-ctx {
+  background: #e8f4fd;
+  border-left: 4px solid var(--g-blue);
+  margin: 14px 18px 0;
+  padding: 8px 10px;
+  font-size: 11px;
+  color: #1e3a5f;
+  line-height: 1.55;
+  border-radius: 0 2px 2px 0;
+}
+.ur-stage-ctx strong { font-weight: 700; }
+
+.ur-body { flex: 1; overflow-y: auto; padding: 16px 18px; }
+
+.ur-field-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--g-black);
+  display: block;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+.ur-field-lbl:first-child { margin-top: 0; }
+
+.ur-types { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+.ur-type-btn {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 3px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.ur-type-btn:hover { filter: brightness(0.92); }
+.t-hyp { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+.t-hyp.sel { background: #0369a1; color: white; border-color: #0369a1; }
+.t-obs { background: #dcfce7; color: #14532d; border-color: #86efac; }
+.t-obs.sel { background: #15803d; color: white; border-color: #15803d; }
+.t-cnf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.t-cnf.sel { background: #d97706; color: white; border-color: #d97706; }
+.t-gap { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+.t-gap.sel { background: #dc2626; color: white; border-color: #dc2626; }
+
+.ur-textarea {
+  width: 100%;
+  border: 2px solid #d1d5db;
+  border-radius: 3px;
+  padding: 9px 11px;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 90px;
+  color: var(--g-black);
+  transition: border-color 0.1s;
+}
+.ur-textarea:focus {
+  outline: 3px solid var(--g-yellow);
+  outline-offset: 0;
+  border-color: var(--g-black);
+}
+.ur-textarea::placeholder { color: #9ca3af; }
+
+.ur-actor-select {
+  width: 100%;
+  border: 2px solid #d1d5db;
+  border-radius: 3px;
+  padding: 7px 11px;
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--g-black);
+  background: white;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23505a5f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.ur-actor-select:focus {
+  outline: 3px solid var(--g-yellow);
+  border-color: var(--g-black);
+}
+
+.ur-save-btn {
+  width: 100%;
+  background: var(--g-green);
+  color: white;
+  border: none;
+  padding: 10px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-top: 14px;
+  transition: background 0.1s;
+}
+.ur-save-btn:hover { background: #005a30; }
+
+.ur-discard-btn {
+  width: 100%;
+  background: none;
+  color: var(--g-grey-3);
+  border: 1.5px solid #d1d5db;
+  padding: 7px;
+  font-family: var(--font);
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 3px;
+  margin-top: 6px;
+  transition: all 0.1s;
+}
+.ur-discard-btn:hover { border-color: var(--g-red); color: var(--g-red); }
+
+.ur-saved-section { margin-top: 20px; border-top: 1px solid #e5e7eb; padding-top: 14px; }
+.ur-saved-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--g-grey-3); margin-bottom: 10px; }
+.ur-saved-empty { font-size: 12px; color: #9ca3af; font-style: italic; text-align: center; padding: 12px 0; }
+.ur-saved-card {
+  background: #f9fafb;
+  border-radius: 3px;
+  padding: 9px 11px;
+  margin-bottom: 7px;
+  font-size: 12px;
+  line-height: 1.5;
+  position: relative;
+  border: 1px solid #e5e7eb;
+}
+.ur-saved-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+.ur-saved-actor { font-size: 10px; color: var(--g-grey-3); background: #e5e7eb; padding: 1px 6px; border-radius: 2px; }
+.ur-saved-ts { font-size: 10px; color: var(--g-grey-2); }
+.ur-del {
+  position: absolute;
+  top: 7px; right: 8px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  color: #d1d5db;
+  padding: 2px 4px;
+  transition: color 0.1s;
+}
+.ur-del:hover { color: var(--g-red); }
+
+/* ─── ACTOR FILTER ───────────────────────────────────────── */
+.sw.actor-dimmed {
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.chip.actor-chip-dim {
+  opacity: 0.12;
+  transition: opacity 0.2s var(--ease);
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.bp-footer {
+  background: var(--g-black);
+  color: #6b7280;
+  padding: 11px 20px;
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: calc(var(--label-w) + 8 * var(--col-min));
+}
+.bp-footer strong { color: #9ca3af; }
+
+</style>
+</head>
+<body>
+
+<!-- ══ CONTROL STRIP ═══════════════════════════════════════════════════ -->
+<div class="ctrl-strip">
+
+  <!-- Title block — replaces GOV.UK header bar -->
+  <div class="ctrl-group" style="border-right:2px solid #e5e7eb;padding-right:16px;margin-right:12px">
+    <div>
+      <div style="font-size:13px;font-weight:700;color:var(--g-black);letter-spacing:-0.2px;white-space:nowrap">EPR for Batteries — AS-IS Service Blueprint</div>
+      <div style="font-size:10px;color:var(--g-grey-3);margin-top:1px;white-space:nowrap">DEFRA Discovery &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; <span style="background:#1d70b8;color:white;padding:1px 6px;border-radius:2px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;font-size:9px">Discovery</span> &nbsp;·&nbsp; Draft — not for public release</div>
+    </div>
+  </div>
+
+  <div class="ctrl-group">
+    <span class="ctrl-label">Stage focus</span>
+    <button class="sfbtn" data-s="1" onclick="focusStage(1,this)" title="Stage 1: Awareness — Discover obligation">1</button>
+    <button class="sfbtn" data-s="2" onclick="focusStage(2,this)" title="Stage 2: Account creation — Access service &amp; setup">2</button>
+    <button class="sfbtn" data-s="3" onclick="focusStage(3,this)" title="Stage 3: Registration — Register as producer or operator">3</button>
+    <button class="sfbtn" data-s="4" onclick="focusStage(4,this)" title="Stage 4: POM reporting — Track, prepare &amp; submit data">4</button>
+    <button class="sfbtn" data-s="5" onclick="focusStage(5,this)" title="Stage 5: Waste reporting — Downstream collection &amp; logistics">5</button>
+    <button class="sfbtn" data-s="6" onclick="focusStage(6,this)" title="Stage 6: Evidence &amp; compliance">6</button>
+    <button class="sfbtn" data-s="7" onclick="focusStage(7,this)" title="Stage 7: Oversight, take-back &amp; records">7</button>
+    <button class="sfbtn" data-s="8" onclick="focusStage(8,this)" title="Stage 8: Cross-cutting — Devolved regulators, payments &amp; shared gaps">8</button>
+    <button class="btn" id="btn-clear" onclick="clearFocus()" style="margin-left:2px">All</button>
+    <span id="focus-indicator" style="font-size:11px;font-weight:600;color:var(--g-blue);margin-left:6px;display:none;white-space:nowrap"></span>
+  </div>
+
+  <div class="ctrl-group">
+    <span class="ctrl-label">Rows</span>
+    <button class="btn on"  id="tog-needs" onclick="togRow('sw-needs','tog-needs')">Needs</button>
+    <button class="btn on"  id="tog-front" onclick="togRow('sw-tech','tog-front')">Touchpoints</button>
+    <button class="btn on"  id="tog-cap"   onclick="togRow('sw-capabilities','tog-cap')">Capabilities</button>
+    <button class="btn on"  id="tog-npwd"  onclick="togRow('sw-npwd','tog-npwd')">NPWD</button>
+    <button class="btn on"  id="tog-data"  onclick="togRow('sw-data','tog-data')">Data</button>
+    <button class="btn on"  id="tog-opp"   onclick="togRow('sw-opp','tog-opp')">Opportunities</button>
+    <button class="btn"     id="tog-pain"  onclick="togRow('sw-pain','tog-pain')">Pain points</button>
+    <button class="btn"     id="tog-cons"  onclick="togRow('sw-cons','tog-cons')">Consumer</button>
+    <button class="btn on"  id="tog-ur"    onclick="togRow('sw-ur','tog-ur')">UR insights</button>
+  </div>
+
+  <div class="ctrl-group">
+    <span class="ctrl-label">Actors</span>
+    <button class="btn on" id="act-all" onclick="setActor('all',this)">All</button>
+    <button class="btn" id="act-sp"  onclick="setActor('sp',this)">Small portable</button>
+    <button class="btn" id="act-lp"  onclick="setActor('lp',this)">Large portable</button>
+    <button class="btn" id="act-ai"  onclick="setActor('ai',this)">Industrial / auto</button>
+    <button class="btn" id="act-bcs" onclick="setActor('bcs',this)">BCS</button>
+    <button class="btn" id="act-oe"  onclick="setActor('oe',this)">ABTO / ABE</button>
+    <button class="btn" id="act-ea"  onclick="setActor('ea',this)">Regulator</button>
+  </div>
+
+  <div class="ctrl-group">
+    <span class="ctrl-label">UR tools</span>
+    <button class="btn on"  id="btn-addbtn" onclick="togAddBtns(this)">Add buttons</button>
+    <button class="btn"     onclick="exportUR()">Export ↓</button>
+  </div>
+
+</div>
+<!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
+<div class="bp-canvas" id="canvas">
+
+<div class="ctx-bar">
+  <strong>Producer type shapes every stage.</strong>
+  &nbsp;<span class="ctx-sp">Small portable</span> — registration + annual POM combined, auto-approves, <em>no waste data obligation</em>.
+  &nbsp;<span class="ctx-lp">Large portable</span> — BCS acts throughout; producer never accesses NPWD directly.
+  &nbsp;<span class="ctx-ai">Industrial / automotive</span> — registration separate from annual POM; waste data via ABTO returns sits with OPSS.
+  &nbsp;<strong>Stages 1–2</strong> (Awareness + Account creation) occur before NPWD interaction begins. Stage 1 = Discover obligation. Stage 2 = Access service &amp; setup.
+  &nbsp;<strong>Stage 8</strong> (Cross-cutting) covers devolved regulators, payments, NI/GB divergence, and shared structural gaps across the whole service.
+</div>
+
+<div class="key-bar">
+  <span class="key-label">Key</span>
+  <div class="ki"><div class="ks" style="background:#dcfce7;border-left:3px solid var(--g-green)"></div>Small portable</div>
+  <div class="ki"><div class="ks" style="background:#dbeafe;border-left:3px solid var(--g-blue)"></div>Large portable</div>
+  <div class="ki"><div class="ks" style="background:#fef9c3;border-left:3px solid #d97706"></div>Industrial / automotive</div>
+  <div class="ki"><div class="ks" style="background:#ede9fe"></div>BCS</div>
+  <div class="ki"><div class="ks" style="background:#fce7f3"></div>ABTO / ABE</div>
+  <div class="ki"><div class="ks" style="background:#fee2e2"></div>EA regulator</div>
+  <div class="kdiv"></div>
+  <div class="ki"><div class="ks" style="background:#f9fafb;border:1px dashed #9ca3af"></div>No obligation</div>
+  <div class="ki"><div class="ks" style="background:#fef3c7;border:1px dashed #f59e0b"></div>OPSS boundary</div>
+  <div class="ki"><div class="ks" style="background:#f5f3ff;border:0.5px solid #c4b5fd"></div>NPWD data entity</div>
+  <div class="ki"><div class="ks" style="background:#fffbeb;border:1.5px solid #fbbf24"></div>UR insight</div>
+  <div class="kdiv"></div>
+  <div class="ki" style="font-size:10px;color:var(--g-grey-3)">Click stage numbers or headers to focus · ESC clears · Scroll right →</div>
+</div>
+
+<div class="stage-hdr-row" id="stage-hdr-row">
+  <div class="stage-hdr-label"></div>
+<div class="shc" id="shc-1" data-s="1" style="background:#2c5282" onclick="focusStage(1,null)">
+    <div class="s-num">Stage 1</div>
+    <div class="s-name">Awareness</div>
+    <div class="s-desc">Discover obligation</div>
+  </div>
+  <div class="shc" id="shc-2" data-s="2" style="background:#2d6a4f" onclick="focusStage(2,null)">
+    <div class="s-num">Stage 2</div>
+    <div class="s-name">Account creation</div>
+    <div class="s-desc">Access service &amp; setup</div>
+  </div>
+  <div class="shc" id="shc-3" data-s="3" style="background:#0F6E56" onclick="focusStage(3,null)">
+    <div class="s-num">Stage 3</div>
+    <div class="s-name">Registration</div>
+    <div class="s-desc">Register as producer or operator</div>
+  </div>
+  <div class="shc" id="shc-4" data-s="4" style="background:#854F0B" onclick="focusStage(4,null)">
+    <div class="s-num">Stage 4</div>
+    <div class="s-name">POM reporting</div>
+    <div class="s-desc">Track, prepare &amp; submit data</div>
+  </div>
+  <div class="shc" id="shc-5" data-s="5" style="background:#1a5276" onclick="focusStage(5,null)">
+    <div class="s-num">Stage 5</div>
+    <div class="s-name">Waste reporting</div>
+    <div class="s-desc">Downstream collection &amp; logistics</div>
+  </div>
+  <div class="shc" id="shc-6" data-s="6" style="background:#185FA5" onclick="focusStage(6,null)">
+    <div class="s-num">Stage 6</div>
+    <div class="s-name">Evidence &amp; compliance</div>
+    <div class="s-desc">Reconcile, declare &amp; meet obligation</div>
+  </div>
+  <div class="shc" id="shc-7" data-s="7" style="background:#8B2500" onclick="focusStage(7,null)">
+    <div class="s-num">Stage 7</div>
+    <div class="s-name">Oversight, take-back &amp; records</div>
+    <div class="s-desc">Approve, monitor &amp; maintain records</div>
+  </div>
+  <div class="shc" id="shc-8" data-s="8" style="background:#374151" onclick="focusStage(8,null)">
+    <div class="s-num">Stage 8</div>
+    <div class="s-name">Cross-cutting</div>
+    <div class="s-desc">Devolved regulators, payments &amp; shared gaps</div>
+  </div>
+</div>
+
+
+<!-- ══ CONSUMER ══ -->
+<div class="sw sw-consumer hidden" id="sw-cons">
+  <div class="sw-lbl" style="background:#fefce8;border-right-color:#d97706"><div class="sw-lbl-inner"><div class="sw-lbl-title">Consumer</div><div class="sw-lbl-sub">context layer</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No direct consumer touchpoint</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-na">No direct consumer touchpoint</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-na">No direct consumer touchpoint</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-na">No direct consumer touchpoint</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-na">No direct consumer touchpoint</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-all">Deposit waste batteries at retailer, HWRC, or in-store collection point</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-all">Access public register to verify producer or operator credentials</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-na">Cross-cutting — affects all stages</div></div></div>
+</div>
+
+<!-- ══ PRODUCER ══ -->
+<div class="sw sw-producer">
+  <div class="sw-lbl" style="background:var(--r-producer)"><div class="sw-lbl-inner"><div class="sw-lbl-title">Activities</div><div class="sw-lbl-sub">producer actions</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-all">Discover potential obligation via GOV.UK guidance</div><div class="chip c-all">Classify battery category and check 1-tonne threshold — no interactive tool</div><div class="chip c-lp">Large portable: select and join a BCS off-system — the analogue-digital handoff</div><div class="chip c-gap">⚠ No classification tool · NI EU 2023/1542 obligations invisible at this stage</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sp">Create NPWD account — username and static 6-digit PIN</div><div class="chip c-lp">No NPWD account — BCS holds large portable producer identity entirely</div><div class="chip c-ai">Create NPWD account — same static PIN mechanism</div><div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · no personal identity layer</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-all">Discover legal obligation via GOV.UK guidance</div>
+    <div class="chip c-all">Determine producer type and battery category</div>
+    <div class="chip c-all">Check tonnage threshold — above or below 1 tonne per year portable</div>
+    <div class="chip c-sp">Register directly in NPWD — 4-step wizard (company, contact, address, signatory)</div>
+    <div class="chip c-sp">Submit annual POM in same process — registration and POM combined</div>
+    <div class="chip c-sp">Pay £30 fee via WorldPay (external payment system)</div>
+    <div class="chip c-sp">Auto-approves on submission — no regulator action or queue</div>
+    <div class="chip c-lp">Join a Battery Compliance Scheme — provide company and brand data to BCS</div>
+    <div class="chip c-lp">BCS registers on producer behalf — producer never accesses NPWD directly</div>
+    <div class="chip c-ai">Register directly in NPWD — 4-step wizard</div>
+    <div class="chip c-ai">Registration is a discrete step, separate from annual POM reporting</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sp">Annual POM submission — total portable tonnes by chemistry type (Pb, Ni-Cd, NiMH, Li-ion, Li-poly, Other)</div>
+    <div class="chip c-sp">Deadline: 31 January for prior compliance year. Submit via NPWD — PIN entry.</div>
+    <div class="chip c-lp">POM submitted quarterly by BCS on producer behalf — producer cannot see or verify in NPWD</div>
+    <div class="chip c-ai">Annual POM return submitted directly to NPWD — separate submission from registration</div>
+    <div class="chip c-opss">Ind/auto annual POM: OPSS boundary — EA batteries team has no visibility</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-na">Small portable: NO waste data obligation. Completely absent from this stage.</div>
+    <div class="chip c-lp">BCS submits quarterly waste data on large portable producer behalf — producer has no direct involvement</div>
+    <div class="chip c-opss">Industrial / automotive: waste data via ABTO annual returns — OPSS boundary, outside EA scope</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-na">Producers are not directly involved in treatment or evidence issuance — this is ABTO/ABE territory</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-sp">POM data contributes to scheme obligation via BCS aggregation</div>
+    <div class="chip c-na">Small portable: no direct involvement in evidence reconciliation — no waste obligation</div>
+    <div class="chip c-lp">Obligation reconciled at scheme level — large producer has no visibility of compliance position</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-all">Receive approval or rejection notifications — some via NPWD, some by email</div>
+    <div class="chip c-all">Respond to queries off-system</div>
+    <div class="chip c-all">Maintain internal compliance records and evidence</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-all">Appear on public register — auto-generated from NPWD data</div>
+    <div class="chip c-all">Access published compliance reports via NPWD public reports area</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-all">Affected by identity fragmentation at every touchpoint</div><div class="chip c-lp">Large portable producers invisible in NPWD throughout — mediated entirely via BCS</div><div class="chip c-sp">Small portable: journey ends at Stage 3 — no waste obligation at any later stage</div><div class="chip c-gap">⚠ NI producers have additional EU 2023/1542 obligations invisible throughout</div></div></div>
+</div>
+
+<!-- ══ USER NEEDS ══ -->
+<div class="sw sw-needs" id="sw-needs">
+  <div class="sw-lbl" style="background:#f0fdf4;border-right-color:#4ade80"><div class="sw-lbl-inner"><div class="sw-lbl-title">User needs</div><div class="sw-lbl-sub">research to populate</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+</div>
+
+<!-- ══ TECHNOLOGY ══ -->
+<div class="sw sw-tech" id="sw-tech">
+  <div class="sw-lbl" style="background:var(--r-tech)"><div class="sw-lbl-inner"><div class="sw-lbl-title">Front stage touchpoints</div><div class="sw-lbl-sub">systems &amp; channels</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-sys">GOV.UK — static guidance pages only</div><div class="chip c-gap">⚠ No classification tool · no threshold calculator · NI divergence invisible</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">NPWD — username/PIN login</div><div class="chip c-sys">Email — delegation form to batteries@environment-agency.gov.uk</div><div class="chip c-sys">EA Excel tracker — manual delegation record</div><div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · delegation entirely off-system</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">NPWD — 4-step registration form + PIN authentication</div>
+    <div class="chip c-sys">NPWD — MDS status screen (Accepted / Failed / Rejected counters)</div>
+    <div class="chip c-sys">Excel — Batteries_Registration_YYYY.xlsx (template v4.10.20130116 — 2013)</div>
+    <div class="chip c-sys">WorldPay — £30 fee payment (external, small producers only)</div>
+    <div class="chip c-sys">Email — delegation forms, rejection communications</div>
+    <div class="chip c-sys">EA Excel tracker — manual delegation record</div>
+    <div class="chip c-gap">⚠ No GOV.UK One Login — static 6-digit PIN, no MFA</div>
+    <div class="chip c-gap">⚠ No Companies House API — CH certificate uploaded manually</div>
+    <div class="chip c-gap">⚠ Template v2013 — 11 years old, no EV/LMT/SLI chemistry columns</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">NPWD — small producer annual POM form + PIN submission</div>
+    <div class="chip c-sys">NPWD — quarterly submission upload (Excel + .docx two-file upload)</div>
+    <div class="chip c-sys">Excel — 11-tab quarterly workbook (Quarterly Market Data tab)</div>
+    <div class="chip c-sys">WorldPay — £30 fee (external, small producers only)</div>
+    <div class="chip c-gap">⚠ No EV/LMT/SLI chemistry columns in quarterly template</div>
+    <div class="chip c-gap">⚠ No send-back-to-amend — full new submission required on rejection</div>
+    <div class="chip c-gap">⚠ Q2/Q3/Q4 locked until Q1 accepted — sequential constraint</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">NPWD — quarterly submission upload (same file as Stage 2)</div>
+    <div class="chip c-sys">Excel — Quarterly Waste Batteries tab (same 11-tab workbook)</div>
+    <div class="chip c-gap">⚠ Element-level data (Li/Co/Ni/Pb) not captured — required by EU 2025/606 from July 2025</div>
+    <div class="chip c-gap">⚠ No pre-upload validation tool — errors only found after submission</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">NPWD — 10-state OE approval pipeline</div>
+    <div class="chip c-sys">NPWD — BEN creation form (tonnage, approval code, recipient scheme)</div>
+    <div class="chip c-sys">NPWD — portable quarterly data return (per ABTO)</div>
+    <div class="chip c-sys">NPWD — annual Ind/Auto data return (OPSS boundary)</div>
+    <div class="chip c-sys">Email — query communication (no in-NPWD mechanism)</div>
+    <div class="chip c-gap">⚠ No in-NPWD query response — all query communication off-system</div>
+    <div class="chip c-gap">⚠ No automated alert for Due for Determination applications</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-sys">NPWD — CS welcome obligation and evidence summary dashboard</div>
+    <div class="chip c-sys">NPWD — evidence summary status counts (Full / Accepted / Awaiting)</div>
+    <div class="chip c-sys">NPWD — General section lockdown date configuration</div>
+    <div class="chip c-gap">⚠ Evidence list not exportable — no acceptance date field (critical for compliance audit)</div>
+    <div class="chip c-gap">⚠ No producer-level obligation breakdown — scheme aggregate only</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">NPWD — agency home dashboard (DR/CS/OE counters)</div>
+    <div class="chip c-sys">NPWD — user management (per-organisation role list)</div>
+    <div class="chip c-sys">SmartView — separate enforcement analytics plugin (not native to NPWD)</div>
+    <div class="chip c-sys">Email — queries, delegation, devolved data sharing</div>
+    <div class="chip c-sys">EA Excel tracker — delegation management off-system</div>
+    <div class="chip c-gap">⚠ No cross-regime dashboard — Batteries/WEEE/Packaging are separate contexts</div>
+    <div class="chip c-gap">⚠ Delegation entirely off-system — no digital audit trail or time-bound tracking</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-sys">NPWD — 13 PDF report generators</div>
+    <div class="chip c-sys">NPWD — 3 public register PDF generators (field selector → generate)</div>
+    <div class="chip c-sys">Manual process — UK data summary compiled outside NPWD then published</div>
+    <div class="chip c-gap">⚠ PDF only — no API, no structured export, no machine-readable format</div>
+    <div class="chip c-gap">⚠ UK data summary compiled outside system — manual step, error risk</div>
+    <div class="chip c-gap">⚠ Report chemistry columns exclude LMT/EV/SLI categories</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">NPWD — legacy system adapted from packaging waste</div><div class="chip c-sys">Excel v2013 — all complex submissions, offline-then-upload</div><div class="chip c-sys">Email — all coordination throughout</div><div class="chip c-sys">SmartView — separate enforcement analytics plugin</div><div class="chip c-gap">⚠ No GOV.UK One Login · no cross-EPR identity · no API · NI/GB divergence structurally invisible</div></div></div>
+</div>
+
+<!-- ══ BCS ══ -->
+<div class="sw sw-bcs">
+  <div class="sw-lbl" style="background:var(--r-bcs);border-right-color:#c4b5fd"><div class="sw-lbl-inner"><div class="sw-lbl-title">Shared services</div><div class="sw-lbl-sub">BCS · compliance schemes</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-bcs">Markets to potential large portable members off-system</div><div class="chip c-na">BCS joining entirely commercial and off-system — NPWD plays no role</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-bcs">Logs into NPWD as Compliance Scheme. Large portable producer identity is a member record in BCS data — no separate NPWD account</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-bcs">Download annual Member Detail Submission Excel template (version 2013, 9 tabs)</div>
+    <div class="chip c-bcs">Complete Members, Joiners, Leavers tabs — one row per producer (e.g. 176 at Valpak)</div>
+    <div class="chip c-bcs">Upload to NPWD — server-side validation runs automatically</div>
+    <div class="chip c-bcs">If validation fails — download error XLSX, fix offline, re-upload entire file</div>
+    <div class="chip c-bcs">Member data applied to NPWD overnight after EA acceptance (not immediate)</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-bcs">Complete Quarterly Market Data tab — per member, per quarter, per chemistry</div>
+    <div class="chip c-bcs">Column groups: Out of Equipment / In Equipment / Secondary rechargeable</div>
+    <div class="chip c-bcs">Upload Excel + narrative .docx to NPWD quarterly</div>
+    <div class="chip c-bcs">Q1: 30 Apr · Q2: 31 Jul · Q3: 31 Oct · Q4: 31 Jan</div>
+    <div class="chip c-bcs">If rejected — create entirely new submission (no send-back-to-amend pathway)</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-bcs">Complete Quarterly Waste Batteries tab — in same Excel file as POM market data</div>
+    <div class="chip c-bcs">Market tonnage and waste data in same quarterly file — single failure affects both</div>
+    <div class="chip c-bcs">Same quarterly deadlines as Stage 2</div>
+    <div class="chip c-bcs">If rejected — new submission required, no amendment pathway</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-na">BCS does not operate treatment or export facilities directly</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-bcs">View Evidence and Obligation Summary on CS welcome page</div>
+    <div class="chip c-bcs">Accept, reject, or transfer BENs received from ABTOs and ABEs</div>
+    <div class="chip c-bcs">Monitor percentage of obligation met (e.g. 22.6% for BatteryBack at start of 2024)</div>
+    <div class="chip c-bcs">Track evidence availability status — SELL / NA / BUY</div>
+    <div class="chip c-bcs">Submit compliance evidence pack to EA after obligation lockdown date</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-bcs">Respond to EA queries off-system by email</div>
+    <div class="chip c-bcs">Maintain internal member compliance records</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-bcs">Appear on public register as compliance scheme</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-bcs">Excel-as-interface for all complex submissions throughout — offline workflow</div><div class="chip c-bcs">Template v2013 — 11 years old, no EV/LMT/SLI columns anywhere in the system</div></div></div>
+</div>
+
+<!-- ══ SHARED CAPABILITIES ══ -->
+<div class="sw sw-capabilities" id="sw-capabilities">
+  <div class="sw-lbl" style="background:#f5f3ff;border-right-color:#a78bfa"><div class="sw-lbl-inner"><div class="sw-lbl-title">Shared capabilities</div><div class="sw-lbl-sub">cross-cutting platform needs</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-na" style="font-style:italic;color:#94a3b8;font-size:11px">To be defined in UR</div></div></div>
+</div>
+
+<!-- ══ LINE OF VISIBILITY ══ -->
+<div class="sw sw-lov">
+  <div class="sw-lbl" style="background:#fff0f0;border-right-color:var(--g-red)"><div class="sw-lbl-inner"><div class="sw-lbl-title">Line of visibility</div><div class="sw-lbl-sub">front stage ↑ backstage ↓</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="lov-txt">Pre-service research moment. No NPWD interaction. Producer classification and BCS joining happen entirely outside the digital service.</div></div>
+  <div class="sw-cell" data-s="2"><div class="lov-txt">Login and account creation. Large portable producers have no NPWD account — invisible from the outset. Delegation managed off-system below this line.</div></div>
+  <div class="sw-cell" data-s="3"><div class="lov-txt">Producer-facing form and BCS Excel above. NPWD processing and EA review below. Small portable auto-approves — no backstage at all for small producers.</div></div>
+  <div class="sw-cell" data-s="4"><div class="lov-txt">POM data enters NPWD backstage. Large producer has zero visibility of obligation calculation. Small producer sees submission confirmation only.</div></div>
+  <div class="sw-cell" data-s="5"><div class="lov-txt">BCS quarterly waste enters NPWD backstage. Small producers absent entirely. Large producers cannot see what BCS submitted on their behalf.</div></div>
+  <div class="sw-cell" data-s="6"><div class="lov-txt">ABTO approval pipeline and BEN issuance are backstage to all producers. Obligation calculation is hidden — schemes see summary figures only, not methodology.</div></div>
+  <div class="sw-cell" data-s="7"><div class="lov-txt">EA processing, devolved data sharing, and report compilation invisible to producers, schemes, and operators. UK data summary compiled partly outside NPWD.</div></div>
+  <div class="sw-cell" data-s="8"><div class="lov-txt">Cross-cutting structural characteristics visible across every stage — identity fragmentation, Excel-as-interface, NI/GB invisibility, off-system coordination, PDF-only outputs.</div></div>
+</div>
+
+<!-- ══ ABTO / ABE ══ -->
+<div class="sw sw-abto">
+  <div class="sw-lbl" style="background:var(--r-abto);border-right-color:#e9d5ff"><div class="sw-lbl-inner"><div class="sw-lbl-title">ABTO / ABE</div><div class="sw-lbl-sub">treatment operators &amp; exporters</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">Not involved at awareness stage</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-oe">Creates NPWD account as Treatment Operator / Exporter</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-na">Not involved in producer registration</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-na">Not involved in POM reporting</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-oe">Submit portable quarterly data return to NPWD (Q1–Q4)</div>
+    <div class="chip c-oe">Submit annual industrial/automotive data return to NPWD</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-oe">Apply annually for approval — 8-step form (company, permits, convictions, documents)</div>
+    <div class="chip c-oe">Receive BT / BS / BE approval codes — per site, per battery category</div>
+    <div class="chip c-oe">Portable and industrial/automotive approved independently</div>
+    <div class="chip c-oe">Issue BENs to compliance schemes — per batch treated or exported</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-oe">BENs feed scheme evidence reconciliation against indicative obligation</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-oe">Respond to EA approval queries off-system by email</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-oe">Appear on public register as treatment operator or exporter</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-oe">Query communication off-system throughout — no in-NPWD mechanism at any stage</div><div class="chip c-oe">Annual renewal manual throughout — no automated expiry or notification</div></div></div>
+</div>
+
+
+<!-- ══ EA REGULATOR ══ -->
+<div class="sw sw-ea">
+  <div class="sw-lbl" style="background:var(--r-ea);border-right-color:#fcd34d"><div class="sw-lbl-inner"><div class="sw-lbl-title">Backstage</div><div class="sw-lbl-sub">offline activity · regulator</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No EA interaction at awareness stage</div><div class="chip c-gap">⚠ No classification or eligibility tool maintained by EA</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-ea">Process delegation requests off-system — email form received, NPWD and EA Excel updated manually</div><div class="chip c-gap">⚠ Delegation off-system — no audit trail, no time-bound expiry</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-ea">Review industrial/automotive registrations — approve or reject (no auto-approve)</div>
+    <div class="chip c-ea">Review BCS MDS — compare vs last accepted submission, accept or reject</div>
+    <div class="chip c-ea">Communicate rejection reason off-system by email — not recorded in NPWD</div>
+    <div class="chip c-sp">Small portable: auto-approves — no EA action required</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-ea">Review and accept or reject BCS quarterly market data submissions</div>
+    <div class="chip c-ea">Cross-check obligation accuracy via reports — system relies on submitted data quality</div>
+    <div class="chip c-ea">Chase non-submitters — limited resourcing for this</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-ea">Review and accept or reject quarterly waste data returns from BCS and ABTOs</div>
+    <div class="chip c-opss">Industrial/automotive annual returns: OPSS boundary — EA batteries team does not review these</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-ea">Review 8-step OE approval application documents</div>
+    <div class="chip c-ea">Query applicant off-system by email — no in-NPWD response mechanism</div>
+    <div class="chip c-ea">Conduct site determination — Portable and Ind/Auto determined independently</div>
+    <div class="chip c-ea">Issue BT/BS/BE approval codes per site per battery category</div>
+    <div class="chip c-ea">Monitor Due for Determination applications — 2 current, no automated alert</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-ea">Set obligation calculation lockdown date in NPWD General section</div>
+    <div class="chip c-ea">Monitor per-scheme obligation vs evidence position</div>
+    <div class="chip c-ea">Review compliance evidence packs from schemes after lockdown</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-ea">Administer user accounts and role assignments per organisation</div>
+    <div class="chip c-ea">Process delegation requests off-system — email form + EA Excel tracker</div>
+    <div class="chip c-ea">Share data with SEPA/NRW/NIEA bilaterally by email — no direct NPWD access</div>
+    <div class="chip c-ea">Chase non-compliant producers via off-system communications</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-ea">Generate 13 PDF compliance reports on demand</div>
+    <div class="chip c-ea">Compile UK data summary outside NPWD — manually publish to public reports</div>
+    <div class="chip c-ea">Maintain 3 public registers — auto-generated PDFs from NPWD data</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-ea">Significant coordination off-system throughout: delegation, queries, rejection reasons, devolved sharing — all by email</div><div class="chip c-ea">Devolved regulators receive NPWD data bilaterally by email — no direct access</div><div class="chip c-gap">⚠ No cross-regime dashboard — Batteries/WEEE/Packaging/Annex VII entirely separate</div></div></div>
+</div>
+
+<!-- ══ NPWD ══ -->
+<div class="sw sw-npwd" id="sw-npwd">
+  <div class="sw-lbl" style="background:var(--r-npwd)"><div class="sw-lbl-inner"><div class="sw-lbl-title">NPWD</div><div class="sw-lbl-sub">system &amp; platform actions</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD interaction — pre-service research moment</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">Run MDS server-side validation → generate per-member error XLSX if failed</div>
+    <div class="chip c-sys">Auto-approve small producer registration on PIN submission — no queue</div>
+    <div class="chip c-sys">Assign BPRN on registration approval</div>
+    <div class="chip c-sys">Apply MDS member data overnight after EA acceptance</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">Accept quarterly Excel upload (data file + narrative .docx)</div>
+    <div class="chip c-sys">Run quarterly submission validation</div>
+    <div class="chip c-sys">Lock Q2/Q3/Q4 until Q1 is accepted in same compliance year</div>
+    <div class="chip c-sys">Calculate indicative obligation: 3-year rolling POM average × 45%</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">Accept quarterly waste data upload (same file as Stage 2 POM)</div>
+    <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">Manage 10-state OE approval pipeline (Started → Approved / Refused)</div>
+    <div class="chip c-sys">Issue BT/BS/BE approval codes on approval</div>
+    <div class="chip c-sys">Accept BEN creation with PIN confirmation — route to nominated scheme</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-sys">Display Evidence and Obligation Summary on CS welcome (per scheme, per year)</div>
+    <div class="chip c-sys">Apply lockdown date — freeze obligation calculation after regulator sets date</div>
+    <div class="chip c-sys">Track SELL/NA evidence availability status per scheme</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">Agency home dashboard — DR/CS/OE submission counters by compliance year</div>
+    <div class="chip c-sys">User management — role assignment per organisation account</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-sys">Generate 13 PDF compliance reports on demand</div>
+    <div class="chip c-sys">Auto-generate 3 public register PDFs from live NPWD entity data</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">Excel-driven server-side validation throughout — no in-browser data entry for complex submissions</div><div class="chip c-sys">PIN authentication across all submissions — static shared secret</div><div class="chip c-gap">⚠ No API anywhere in the system · PDF-only outputs throughout · zero machine-readable output</div></div></div>
+</div>
+
+<!-- ══ DATA MODEL ══ -->
+<div class="sw sw-data" id="sw-data">
+  <div class="sw-lbl" style="background:var(--r-data);border-right-color:#c4b5fd"><div class="sw-lbl-inner"><div class="sw-lbl-title">Data model</div><div class="sw-lbl-sub">NPWD entities &amp; gaps</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD data captured — pre-service</div><div class="chip c-datagap">Gap: no record of classification decision or BCS joining</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag</div><div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div><div class="chip c-datagap">Gap: delegation not in NPWD model · no cross-EPR user identity · large portable producers have no NPWD account entity</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-data">PRODUCER — producer_id, bprn, name, address, producer_type, waste_obligation_flag</div>
+    <div class="chip c-data">APPROVED_PERSON — name, role, delegated_flag, delegation_status</div>
+    <div class="chip c-data">BRAND — brand_name (single delimited text — not structured lookup)</div>
+    <div class="chip c-data">PRODUCER_REGISTRATION — compliance_route, registration_status, reporting_year</div>
+    <div class="chip c-data">BCS — scheme_id, scheme_name, regulator_jurisdiction</div>
+    <div class="chip c-dgap">Gap: no CH API — CH ref manually entered, unverified</div>
+    <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel tracker only</div>
+    <div class="chip c-dgap">Gap: no cross-EPR producer identity — batteries ≠ packaging ≠ WEEE BPRN</div>
+    <div class="chip c-dgap">Gap: waste_obligation_flag absent from current model — small portables not structurally distinguished</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-data">POM_SUBMISSION — pom_submission_id, producer_id, scheme_id, reporting_year, cadence</div>
+    <div class="chip c-data">POM_LINE_ITEM — category_id, chemistry_id, placement_type, tonnage, brand_id</div>
+    <div class="chip c-data">BATTERY_CATEGORY — portable / automotive / industrial (3 values — EU 2023/1542 requires 5)</div>
+    <div class="chip c-data">BATTERY_CHEMISTRY — Li / Ag / ZnAir / ZnC / Pb / NiCd / NiMH / LiPoly / Li-ion / Other</div>
+    <div class="chip c-data">EMBEDDED_BATTERY_DECLARATION — eee_weight, battery_weight, chemistry_id</div>
+    <div class="chip c-dgap">Gap: no EV / LMT / SLI categories — EU 2023/1542 requires 5</div>
+    <div class="chip c-dgap">Gap: POM data aggregated — no product, brand, or batch-level granularity</div>
+    <div class="chip c-dgap">Gap: large producer POM is on record but producer cannot verify it in NPWD</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-data">Waste data uses same POM_SUBMISSION / POM_LINE_ITEM structure as Stage 2</div>
+    <div class="chip c-data">Quarterly Waste Batteries tab maps to same entity model</div>
+    <div class="chip c-na">Small portable: no waste data entity — no obligation, not in model</div>
+    <div class="chip c-dgap">Gap: no element-level (Li/Co/Ni/Pb) tracking — required by EU Delegated Reg 2025/606</div>
+    <div class="chip c-dgap">Gap: industrial/automotive waste data exists in NPWD but outside EA access</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-data">OE_APPROVAL — approval_no (BT/BS/BE prefix), site, battery_types, compliance_year, status</div>
+    <div class="chip c-data">EVIDENCE_NOTE (BEN) — ref, from_approval, to_scheme, tonnage, waste_period, issue_date</div>
+    <div class="chip c-data">ABTO_QUARTERLY_RETURN — Q1–Q4 portable waste tonnage per operator</div>
+    <div class="chip c-data">ABTO_ANNUAL_RETURN — Ind/Auto waste accepted and exported (OPSS boundary)</div>
+    <div class="chip c-dgap">Gap: no element-level recycling data in BEN — EU 2025/606 requires from July 2025</div>
+    <div class="chip c-dgap">Gap: approval renewal is a manual record — no automated expiry entity or workflow</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-data">OBLIGATION — calculated field: 3-yr rolling POM average × 45% collection rate target</div>
+    <div class="chip c-data">EVIDENCE_SUMMARY — issued_t, transfers_t, total_t, indicative_obligation, waste_collected, status</div>
+    <div class="chip c-data">LOCKDOWN_DATE — regulator-set cutoff date per compliance period</div>
+    <div class="chip c-dgap">Gap: no producer-level obligation entity — scheme aggregate only</div>
+    <div class="chip c-dgap">Gap: evidence list has no accepted_date field — critical for compliance audit</div>
+    <div class="chip c-dgap">Gap: SELL/NA/BUY status is a manual flag — not linked to a market mechanism</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag, linked_orgs</div>
+    <div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div>
+    <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel only</div>
+    <div class="chip c-dgap">Gap: no cross-regime user identity — separate accounts for Batteries/WEEE/Packaging</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-data">PUBLIC_REGISTER — auto-generated PDFs from PRODUCER, BCS, OE_APPROVAL entities</div>
+    <div class="chip c-data">COMPLIANCE_REPORT — PDF outputs from obligation, evidence, POM aggregations</div>
+    <div class="chip c-dgap">Gap: no API or machine-readable register format — PDF only</div>
+    <div class="chip c-dgap">Gap: UK data summary partially compiled outside NPWD — no single source of truth</div>
+    <div class="chip c-dgap">Gap: no BATTERY_PASSPORT entity — required by EU Art. 77 from February 2027</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-data">No cross-EPR producer identity — batteries ≠ packaging ≠ WEEE</div><div class="chip c-datagap">Gap: NI producers not distinguished in any workflow-driving data field</div><div class="chip c-datagap">Gap: EU 2023/1542 categories (SLI, LMT, EV) absent from all data structures</div><div class="chip c-datagap">Gap: no API — EU Art. 77 battery passport (Feb 2027) requires net-new capability</div></div></div>
+</div>
+
+<!-- ══ PAIN POINTS ══ -->
+<div class="sw sw-pain" id="sw-pain">
+  <div class="sw-lbl" style="background:var(--r-pain);border-right-color:#fca5a5"><div class="sw-lbl-inner"><div class="sw-lbl-title">Pain points</div><div class="sw-lbl-sub">from discovery</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-pain">No interactive classification tool — self-classify from static guidance only</div><div class="chip c-pain">NI producers see identical GOV.UK guidance to England — EU 2023/1542 obligations invisible</div><div class="chip c-pain">Large portable producers must select a BCS with no tool, comparison, or guidance</div><div class="chip c-pain">BCS joining entirely off-system — no NPWD visibility of this critical handoff</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-pain">Large portable producers have no NPWD account — compliance identity held entirely in BCS systems</div><div class="chip c-pain">No GOV.UK One Login — static PIN, no MFA across entire service</div><div class="chip c-pain">Delegation off-system — no audit trail, no time-bound expiry</div><div class="chip c-pain">All 3 roles at BatteryBack in one person — Super User + Signatory + Delegation = single point of failure</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-pain">Large producers cannot see or verify their own registration data submitted by BCS in NPWD</div>
+    <div class="chip c-pain">No Companies House API — CH certificate uploaded manually, no live verification</div>
+    <div class="chip c-pain">NI country selection triggers no EU 2023/1542 obligations workflow — country is a data field not routing</div>
+    <div class="chip c-pain">One MDS error fails the entire 176-member file — no per-member selective correction</div>
+    <div class="chip c-pain">Member data changes applied overnight after acceptance — not immediate</div>
+    <div class="chip c-pain">Delegation off-system — email form, EA Excel tracker, no digital audit trail</div>
+    <div class="chip c-pain">Duplicate registration risk when MDS files submitted at wrong timing</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-pain">Large portable producers cannot see or verify their own POM data in NPWD — BCS is sole data entry point</div>
+    <div class="chip c-pain">If quarterly return rejected — BCS must create an entirely new submission, no amendment pathway</div>
+    <div class="chip c-pain">Q2/Q3/Q4 locked until Q1 accepted — sequential bottleneck if Q1 fails or is delayed</div>
+    <div class="chip c-pain">Chemistry template excludes EV/LMT/SLI — cannot capture EU 2023/1542 category data</div>
+    <div class="chip c-pain">Industrial/automotive annual POM sits with OPSS — EA batteries team has no visibility</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-pain">Market tonnage and waste data in same quarterly file — single rejection affects both submissions</div>
+    <div class="chip c-pain">Element-level (Li/Co/Ni/Pb) data required by EU 2025/606 from July 2025 — not currently captured in NPWD</div>
+    <div class="chip c-pain">Industrial/automotive waste data is a complete blind spot for EA — structural OPSS boundary</div>
+    <div class="chip c-pain">No pre-upload validation tool — errors only discovered after submission</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-pain">Query mechanism entirely off-system by email — Veolia ES stalled in Queried status since November 2023, 5+ months</div>
+    <div class="chip c-pain">2 applications Due for Determination — statutory deadline reached, no automated alert in NPWD</div>
+    <div class="chip c-pain">Documents auto-carry-forward on annual renewal — stale documentation risk</div>
+    <div class="chip c-pain">Annual renewal requires manual new approval record — no automated expiry or renewal workflow</div>
+    <div class="chip c-pain">Industrial/automotive not split — does not align with EV industrial batteries emerging need</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-pain">Evidence list not exportable — missing acceptance date field, critical for compliance audit</div>
+    <div class="chip c-pain">Obligation is scheme aggregate only — no producer-level breakdown visible to anyone</div>
+    <div class="chip c-pain">Declining POM trend (17,374t → 14,507t over 3 years at BatteryBack) has no automated investigation trigger</div>
+    <div class="chip c-pain">BENs requiring attention have no automated alert — scheme must manually check dashboard</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-pain">No cross-regime dashboard — Batteries, WEEE, Packaging, Annex VII are entirely separate navigation contexts</div>
+    <div class="chip c-pain">No automated alerts for overdue submissions, approaching deadlines, or queried applications</div>
+    <div class="chip c-pain">Devolved data sharing with SEPA/NRW/NIEA entirely bilateral by email — no direct NPWD access</div>
+    <div class="chip c-pain">BatteryBack: Super User + Authorised Signatory + Delegated Authority all held by one person — single point of failure</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-pain">UK data summary compiled outside NPWD and manually published — error risk, was on backlog with no resource</div>
+    <div class="chip c-pain">All 13 reports are PDF only — no API, no structured export for analysis</div>
+    <div class="chip c-pain">Public register has no API — EU Art. 77 battery passport (from February 2027) requires net-new capability</div>
+    <div class="chip c-pain">Report chemistry columns exclude LMT/EV/SLI — cannot report on EU 2023/1542 categories</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-pain">No GOV.UK One Login — static PIN, no MFA across entire service</div><div class="chip c-pain">No cross-EPR identity — separate accounts for batteries, packaging, WEEE</div><div class="chip c-pain">Excel-as-interface — 11-year-old template, validation only post-upload</div><div class="chip c-pain">NI/GB divergence invisible — NI country selection triggers no EU 2023/1542 workflow</div><div class="chip c-pain">All coordination off-system: delegation, queries, rejection reasons, devolved sharing</div><div class="chip c-pain">PDF-only throughout — no API, no structured export anywhere in the service</div><div class="chip c-pain">EU Art. 77 battery passport (Feb 2027) requires API-accessible register — no current path</div></div></div>
+</div>
+
+<!-- ══ OPPORTUNITIES ══ -->
+<div class="sw sw-opp" id="sw-opp">
+  <div class="sw-lbl" style="background:var(--r-opp);border-right-color:#6ee7b7"><div class="sw-lbl-inner"><div class="sw-lbl-title">Opportunities</div><div class="sw-lbl-sub">from discovery</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-opp">Interactive battery category classification tool on GOV.UK</div><div class="chip c-opp">NI-specific guidance pathway surfacing EU 2023/1542 at point of discovery</div><div class="chip c-opp">BCS comparison or referral mechanism</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-opp">GOV.UK One Login — modern identity across all EPR regimes</div><div class="chip c-opp">Bring delegation in-service — time-bound, digitally tracked</div><div class="chip c-opp">Producer portal for large portable producers — visibility of BCS-submitted data</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-opp">GOV.UK One Login — replace static PIN with modern identity</div>
+    <div class="chip c-opp">Companies House API — verify company at registration, remove manual doc upload</div>
+    <div class="chip c-opp">Bring delegation in-service — time-bound, digitally tracked within NPWD</div>
+    <div class="chip c-opp">Stronger field validation — SIC, CH ref, email, large-to-small timing controls</div>
+    <div class="chip c-opp">Producer portal — let large producers see and verify BCS-submitted data</div>
+    <div class="chip c-opp">Resolve duplicate registration — better handling of MDS timing edge cases</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-opp">Add EV/LMT/SLI chemistry columns ahead of EU 2023/1542 mandate</div>
+    <div class="chip c-opp">Send-back-to-amend for quarterly returns — avoid full resubmission on rejection</div>
+    <div class="chip c-opp">Pre-upload validation tool for BCS — catch errors before submission</div>
+    <div class="chip c-opp">Producer visibility of own POM data — currently zero for large portable producers</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-opp">Capture element-level recycling data (Li/Co/Ni/Pb) ahead of EU Reg 2025/606</div>
+    <div class="chip c-opp">Clarify OPSS/EA boundary for industrial/automotive — policy decision required</div>
+    <div class="chip c-opp">Explore unifying portable and ind/auto data flows in a single future service</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-opp">In-NPWD query response mechanism — end off-system email chase for OE approvals</div>
+    <div class="chip c-opp">Automated statutory deadline alerts for Due for Determination applications</div>
+    <div class="chip c-opp">Force document re-upload on annual renewal — prevent stale carry-forward</div>
+    <div class="chip c-opp">Split industrial vs automotive — align with EU category definitions and EV reality</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-opp">Make evidence list exportable with acceptance date field</div>
+    <div class="chip c-opp">Automated alert when BENs require scheme attention</div>
+    <div class="chip c-opp">Producer-level obligation breakdown — not just scheme aggregate</div>
+    <div class="chip c-opp">Automated declining POM trend alert to enable proactive regulatory intervention</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-opp">Cross-regime compliance dashboard — Batteries + WEEE + Packaging in one view</div>
+    <div class="chip c-opp">Automated chaser for overdue submissions — reduce manual regulatory effort</div>
+    <div class="chip c-opp">Direct NPWD access for SEPA/NRW/NIEA — remove bilateral email sharing</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-opp">Auto-generate UK data summary within NPWD — remove manual compilation step</div>
+    <div class="chip c-opp">Structured data API for public register — enable reuse and remove PDF constraint</div>
+    <div class="chip c-opp">Battery passport entity — build foundation for EU Art. 77 from February 2027</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-opp">GOV.UK One Login — single identity across all EPR regimes</div><div class="chip c-opp">Cross-EPR producer identity — single identifier spanning all regimes</div><div class="chip c-opp">NI workflow routing — surface EU 2023/1542 obligations throughout for NI producers</div><div class="chip c-opp">Pre-upload validation for all Excel submissions — catch errors before submission</div><div class="chip c-opp">API-first data layer — structured export, devolved access, battery passport foundation</div></div></div>
+</div>
+
+<!-- ══ UR INSIGHTS ══ -->
+<div class="sw sw-ur" id="sw-ur">
+  <div class="sw-lbl" style="background:var(--r-ur);border-right-color:#fbbf24"><div class="sw-lbl-inner"><div class="sw-lbl-title">UR Insights</div><div class="sw-lbl-sub">research notes</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips" id="ur-1"><button class="add-ur" onclick="openUR(1)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips" id="ur-2"><button class="add-ur" onclick="openUR(2)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips" id="ur-3"><button class="add-ur" onclick="openUR(3)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips" id="ur-4"><button class="add-ur" onclick="openUR(4)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips" id="ur-5"><button class="add-ur" onclick="openUR(5)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips" id="ur-6"><button class="add-ur" onclick="openUR(6)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips" id="ur-7"><button class="add-ur" onclick="openUR(7)">+ Add insight</button></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips" id="ur-8"><button class="add-ur" onclick="openUR(8)">+ Add insight</button></div></div>
+
+</div><!-- /canvas -->
+
+<div class="bp-footer">
+  <strong>EPR for Batteries — AS-IS Service Blueprint v7</strong> · DEFRA Discovery Phase · April 2026 · Draft — not for public release · Regulators: EA · OPSS · SEPA · NRW · DAERA/NIEA
+  <span style="color:#4b5563">Keys: <kbd style="background:#374151;color:#d1d5db;padding:1px 5px;border-radius:2px;font-size:10px">1–8</kbd> focus stage &nbsp; <kbd style="background:#374151;color:#d1d5db;padding:1px 5px;border-radius:2px;font-size:10px">ESC</kbd> clear &nbsp; Scroll → for full canvas &nbsp;·&nbsp; Add UR insights → export for synthesis</span>
+</div>
+
+
+</div><!-- /canvas -->
+
+<div class="bp-footer">
+  <strong>EPR for Batteries — AS-IS Service Blueprint v7</strong> · DEFRA Discovery Phase · April 2026 · Draft — not for public release · Regulators: EA · OPSS · SEPA · NRW · DAERA/NIEA
+  <span style="color:#4b5563">Keys: <kbd style="background:#374151;color:#d1d5db;padding:1px 5px;border-radius:2px;font-size:10px">1–8</kbd> focus stage &nbsp; <kbd style="background:#374151;color:#d1d5db;padding:1px 5px;border-radius:2px;font-size:10px">ESC</kbd> clear &nbsp; Scroll → for full canvas &nbsp;·&nbsp; Add UR insights → export for synthesis</span>
+</div>
+
+<!-- ══ UR OVERLAY + PANEL ══════════════════════════════════════════════ -->
+<div class="ur-overlay" id="ur-overlay" onclick="closeUR()"></div>
+
+<div class="ur-panel" id="ur-panel">
+  <div class="ur-hdr">
+    <div class="ur-hdr-top">
+      <div>
+        <h3>Add UR insight</h3>
+        <p id="ur-stage-label">Select a stage</p>
+      </div>
+      <button class="ur-close" onclick="closeUR()">✕ Close</button>
+    </div>
+  </div>
+  <div class="ur-stage-ctx" id="ur-stage-ctx"></div>
+  <div class="ur-body">
+
+    <label class="ur-field-lbl">Type of insight</label>
+    <div class="ur-types">
+      <button class="ur-type-btn t-hyp" onclick="selType(this,'hypothesis')">Hypothesis to test</button>
+      <button class="ur-type-btn t-obs" onclick="selType(this,'observation')">Observation from session</button>
+      <button class="ur-type-btn t-cnf" onclick="selType(this,'confirmed')">Confirmed finding</button>
+      <button class="ur-type-btn t-gap" onclick="selType(this,'ur-gap')">Needs more research</button>
+    </div>
+
+    <label class="ur-field-lbl">Actor this relates to</label>
+    <select class="ur-actor-select" id="ur-actor">
+      <option value="any">Any / all actors</option>
+      <option value="producer-small">Small portable producer</option>
+      <option value="producer-large">Large portable producer</option>
+      <option value="producer-ai">Industrial / automotive producer</option>
+      <option value="bcs">Battery Compliance Scheme (BCS)</option>
+      <option value="abto">ABTO / ABE</option>
+      <option value="ea">EA Regulator</option>
+    </select>
+
+    <label class="ur-field-lbl">Insight note</label>
+    <textarea class="ur-textarea" id="ur-note" placeholder="e.g. Producers in sessions 3 and 4 were unaware that BCS submits their POM data on their behalf. None had ever seen the quarterly Excel template. Worth probing further — is this a registration gap or an ongoing relationship gap?"></textarea>
+
+    <button class="ur-save-btn" onclick="saveInsight()">Save insight to blueprint</button>
+    <button class="ur-discard-btn" onclick="clearForm()">Clear form</button>
+
+    <div class="ur-saved-section">
+      <div class="ur-saved-title">Saved insights for this stage</div>
+      <div id="ur-saved-list"><div class="ur-saved-empty">No insights saved yet for this stage</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* ─── STATE ──────────────────────────────────────── */
+let focused   = null;   // currently focused stage number
+let urStage   = null;   // stage panel is open on
+let urType    = null;   // selected insight type
+let showAddBtns = true; // add-insight buttons visible
+const insights = {};    // { stageNum: [{type, actor, note, ts}] }
+
+const STAGE_NAMES = {
+  1:'Stage 1 — Awareness',
+  2:'Stage 2 — Account creation',
+  3:'Stage 3 — Registration',
+  4:'Stage 4 — POM reporting',
+  5:'Stage 5 — Waste reporting',
+  6:'Stage 6 — Evidence & compliance',
+  7:'Stage 7 — Oversight, take-back & records',
+  8:'Stage 8 — Cross-cutting',
+};
+
+const STAGE_CTX = {
+  1:'Pre-service. Producer discovers obligation via GOV.UK. No interactive classification tool. Large portable joins BCS off-system — the analogue-digital handoff before NPWD begins.',
+  2:'First NPWD login. Small/ind-auto create account with static PIN. Large portable producers have no NPWD account. Delegation managed off-system via email form + EA Excel tracker.',
+  3:'Three parallel registration routes. Small portable: 4-step wizard + POM combined, auto-approves, journey ends here. Large portable: BCS registers via MDS Excel. Ind/auto: discrete step separate from POM.',
+  4:'Annual POM drives the 3-year rolling obligation (POM × 45%). Small: annual direct. Large: quarterly via BCS — producer invisible. Ind/auto: annual direct, OPSS boundary.',
+  5:'BCS only — quarterly waste data for large portable producers. Small portable producers have no waste obligation and are absent entirely. Ind/auto annual returns sit with OPSS.',
+  6:'ABTOs/ABEs apply for BT/BS/BE codes, issue BENs. Schemes reconcile against obligation. Lockdown date set. Evidence list not exportable. OE pipeline: 10 states, 4 queried, 2 due for determination.',
+  7:'EA uses NPWD + SmartView. 13 PDF-only reports, 3 public registers. UK data summary compiled partly outside NPWD. No automated alerts. Devolved by email. Ind/auto with OPSS.',
+  8:'Cross-cutting: no GOV.UK One Login, no cross-EPR identity, Excel-as-interface, NI/GB divergence invisible, all coordination off-system, PDF-only outputs, no API anywhere.',
+};
+
+const TYPE_META = {
+  'hypothesis':   { label:'Hypothesis',    bg:'#0369a1', color:'#fff' },
+  'observation':  { label:'Observation',   bg:'#15803d', color:'#fff' },
+  'confirmed':    { label:'Confirmed',     bg:'#d97706', color:'#fff' },
+  'ur-gap':       { label:'Needs research',bg:'#dc2626', color:'#fff' },
+};
+
+const ACTOR_LABELS = {
+  'any':'Any actor','producer-small':'Small portable producer',
+  'producer-large':'Large portable producer','producer-ai':'Industrial / automotive',
+  'bcs':'BCS','abto':'ABTO / ABE','ea':'EA Regulator',
+};
+
+/* ─── STAGE FOCUS ────────────────────────────────── */
+const STAGE_SHORT = {
+  1:'Awareness', 
+  2:'Account creation', 
+  3:'Registration', 
+  4:'POM reporting', 
+  5:'Waste reporting', 
+  6:'Evidence & compliance', 
+  7:'Oversight, take-back & records', 
+  8:'Cross-cutting'
+};
+
+function focusStage(n, btn) {
+  if (focused === n) { clearFocus(); return; }
+  focused = n;
+
+  // Stage header cells
+  document.querySelectorAll('.shc').forEach(el => {
+    const s = +el.dataset.s;
+    el.classList.toggle('focused', s === n);
+    el.classList.toggle('dimmed',  s !== n);
+  });
+
+  // All sw-cells
+  document.querySelectorAll('.sw-cell').forEach(el => {
+    const s = +el.dataset.s;
+    el.classList.toggle('focused', s === n);
+    el.classList.toggle('dimmed',  s !== n);
+  });
+
+  // Stage-focus buttons
+  document.querySelectorAll('.sfbtn').forEach(b => {
+    b.classList.toggle('focused', +b.dataset.s === n);
+  });
+
+  // Focus indicator in ctrl strip
+  const ind = document.getElementById('focus-indicator');
+  if (ind) { ind.textContent = '→ ' + STAGE_SHORT[n]; ind.style.display = 'inline'; }
+
+  document.getElementById('btn-clear').classList.add('on');
+}
+
+function clearFocus() {
+  focused = null;
+  document.querySelectorAll('.shc, .sw-cell').forEach(el => {
+    el.classList.remove('focused','dimmed');
+  });
+  document.querySelectorAll('.sfbtn').forEach(b => b.classList.remove('focused'));
+  document.getElementById('btn-clear').classList.remove('on');
+  const ind = document.getElementById('focus-indicator');
+  if (ind) ind.style.display = 'none';
+}
+
+document.addEventListener('keydown', e => {
+  // ESC clears focus or closes UR panel
+  if (e.key === 'Escape') { clearFocus(); closeUR(); return; }
+  // Number keys 1-7 focus stages (only when not typing in a field)
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  const n = parseInt(e.key);
+  if (n >= 1 && n <= 8) focusStage(n, null);
+});
+
+/* ─── SWIMLANE TOGGLES ───────────────────────────── */
+function togRow(rowId, btnId) {
+  const row = document.getElementById(rowId);
+  const btn = document.getElementById(btnId);
+  if (!row) return;
+  const vis = !row.classList.contains('hidden');
+  row.classList.toggle('hidden', vis);
+  btn.classList.toggle('on', !vis);
+}
+
+/* ─── ADD BUTTON TOGGLE ──────────────────────────── */
+function togAddBtns(btn) {
+  showAddBtns = !showAddBtns;
+  btn.classList.toggle('on', showAddBtns);
+  document.querySelectorAll('.add-ur').forEach(el => {
+    el.classList.toggle('hidden', !showAddBtns);
+  });
+}
+
+/* ─── UR PANEL ───────────────────────────────────── */
+function openUR(stageNum) {
+  urStage = stageNum;
+  urType  = null;
+  document.getElementById('ur-stage-label').textContent = STAGE_NAMES[stageNum] || '';
+  document.getElementById('ur-stage-ctx').innerHTML = `<strong>${STAGE_NAMES[stageNum]}</strong><br>${STAGE_CTX[stageNum] || ''}`;
+  document.getElementById('ur-note').value = '';
+  document.getElementById('ur-actor').value = 'any';
+  document.querySelectorAll('.ur-type-btn').forEach(b => b.classList.remove('sel'));
+  renderSaved(stageNum);
+  document.getElementById('ur-overlay').classList.add('open');
+  document.getElementById('ur-panel').classList.add('open');
+  setTimeout(() => document.getElementById('ur-note').focus(), 320);
+}
+
+function closeUR() {
+  document.getElementById('ur-overlay').classList.remove('open');
+  document.getElementById('ur-panel').classList.remove('open');
+}
+
+function selType(btn, type) {
+  urType = type;
+  document.querySelectorAll('.ur-type-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function clearForm() {
+  urType = null;
+  document.getElementById('ur-note').value = '';
+  document.getElementById('ur-actor').value = 'any';
+  document.querySelectorAll('.ur-type-btn').forEach(b => b.classList.remove('sel'));
+}
+
+function saveInsight() {
+  const note = document.getElementById('ur-note').value.trim();
+  if (!note) { document.getElementById('ur-note').focus(); return; }
+  if (!urType) { alert('Please select a type of insight.'); return; }
+  const actor = document.getElementById('ur-actor').value;
+  if (!insights[urStage]) insights[urStage] = [];
+  insights[urStage].push({
+    type:  urType,
+    actor: actor,
+    note:  note,
+    ts:    new Date().toLocaleString('en-GB', {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),
+  });
+  renderSaved(urStage);
+  renderChips(urStage);
+  clearForm();
+}
+
+function delInsight(stageNum, idx) {
+  if (insights[stageNum]) insights[stageNum].splice(idx, 1);
+  renderSaved(stageNum);
+  renderChips(stageNum);
+}
+
+function renderSaved(stageNum) {
+  const list = document.getElementById('ur-saved-list');
+  const items = insights[stageNum] || [];
+  if (!items.length) { list.innerHTML = '<div class="ur-saved-empty">No insights saved yet for this stage</div>'; return; }
+  list.innerHTML = items.map((it, i) => {
+    const m = TYPE_META[it.type] || { label: it.type, bg:'#6b7280', color:'#fff' };
+    return `<div class="ur-saved-card">
+      <div class="ur-saved-meta">
+        <span class="c-ur-type" style="background:${m.bg};color:${m.color}">${m.label}</span>
+        <span class="ur-saved-actor">${ACTOR_LABELS[it.actor] || it.actor}</span>
+        <span class="ur-saved-ts">${it.ts}</span>
+      </div>
+      <div>${it.note}</div>
+      <button class="ur-del" onclick="delInsight(${stageNum},${i})" title="Delete">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function renderChips(stageNum) {
+  const container = document.getElementById('ur-' + stageNum);
+  if (!container) return;
+  const items = insights[stageNum] || [];
+  const addBtn = `<button class="add-ur${showAddBtns ? '' : ' hidden'}" onclick="openUR(${stageNum})">+ Add insight</button>`;
+  const chips = items.map(it => {
+    const m = TYPE_META[it.type] || { label: it.type, bg:'#6b7280', color:'#fff' };
+    return `<div class="c-ur" onclick="openUR(${stageNum})">
+      <span class="c-ur-icon">💬</span>
+      <span><span class="c-ur-type" style="background:${m.bg};color:${m.color};display:inline-block;padding:1px 5px;border-radius:2px;margin-right:4px;font-size:9px;font-weight:700;text-transform:uppercase">${m.label}</span>${it.note.length > 90 ? it.note.slice(0,90)+'…' : it.note}</span>
+    </div>`;
+  }).join('');
+  container.innerHTML = chips + addBtn;
+}
+
+/* ─── ACTOR FILTER ───────────────────────────────── */
+const ACTOR_ROWS = ['sw-producer', 'sw-bcs', 'sw-abto', 'sw-ea'];
+
+const ACTOR_ROW_MAP = {
+  sp:  ['sw-producer', 'sw-ea'],
+  lp:  ['sw-producer', 'sw-bcs', 'sw-ea'],
+  ai:  ['sw-producer', 'sw-abto', 'sw-ea'],
+  bcs: ['sw-bcs', 'sw-producer'],
+  oe:  ['sw-abto', 'sw-ea'],
+  ea:  ['sw-ea', 'sw-npwd'],
+};
+
+// Chip classes to SHOW per actor (everything else dims)
+// c-all/c-gap/c-na/c-data/c-datagap always visible
+const ALWAYS_SHOW = ['c-all', 'c-gap', 'c-na', 'c-opss', 'c-data', 'c-datagap'];
+const ACTOR_CHIP_MAP = {
+  sp:  ['c-sp'],
+  lp:  ['c-lp'],
+  ai:  ['c-ai'],
+  bcs: ['c-bcs', 'c-lp'],
+  oe:  ['c-oe'],
+  ea:  ['c-ea', 'c-sys'],
+};
+
+let currentActor = 'all';
+
+function setActor(actor, btn) {
+  currentActor = actor;
+
+  // Update button states
+  document.querySelectorAll('[id^="act-"]').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+
+  if (actor === 'all') {
+    // Restore everything
+    ACTOR_ROWS.forEach(cls => {
+      const row = document.querySelector('.' + cls);
+      if (row) row.classList.remove('actor-dimmed');
+    });
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('actor-chip-dim'));
+    return;
+  }
+
+  const activeRows  = ACTOR_ROW_MAP[actor] || [];
+  const activeChips = [...(ACTOR_CHIP_MAP[actor] || []), ...ALWAYS_SHOW];
+
+  // Dim rows not relevant to this actor
+  ACTOR_ROWS.forEach(cls => {
+    const row = document.querySelector('.' + cls);
+    if (row) row.classList.toggle('actor-dimmed', !activeRows.includes(cls));
+  });
+
+  // Within the producer row, dim chips that don't match this actor
+  const producerRow = document.querySelector('.sw-producer');
+  if (producerRow) {
+    producerRow.querySelectorAll('.chip').forEach(chip => {
+      const chipClasses = Array.from(chip.classList);
+      const visible = chipClasses.some(c => activeChips.includes(c));
+      chip.classList.toggle('actor-chip-dim', !visible);
+    });
+  }
+}
+
+/* ─── EXPORT ─────────────────────────────────────── */
+function exportUR() {
+  const lines = [
+    'EPR for Batteries — UR Insights Export',
+    `Generated: ${new Date().toLocaleString('en-GB')}`,
+    '═'.repeat(60), '',
+  ];
+  let any = false;
+  for (let s = 1; s <= 8; s++) {
+    const items = insights[s] || [];
+    if (!items.length) continue;
+    any = true;
+    lines.push(`${STAGE_NAMES[s]}`);
+    lines.push('─'.repeat(50));
+    items.forEach((it, i) => {
+      const m = TYPE_META[it.type] || { label: it.type };
+      lines.push(`${i+1}. [${m.label}] · ${ACTOR_LABELS[it.actor] || it.actor} · ${it.ts}`);
+      lines.push(`   ${it.note}`);
+      lines.push('');
+    });
+    lines.push('');
+  }
+  if (!any) { alert('No UR insights saved yet. Add some insights to the blueprint first.'); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = `epr-batteries-ur-insights-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+}
+</script>
+</body>
+</html>

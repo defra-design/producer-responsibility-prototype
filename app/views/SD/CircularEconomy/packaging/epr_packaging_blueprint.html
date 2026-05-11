@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPR for Packaging — Service Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET ────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky-h) + 16px)}
+
+/* ─── TOKENS ────────────────────────── */
+:root {
+  --font:'DM Sans',system-ui,sans-serif;
+  --s1:#2c5282; --s2:#2d6a4f; --s3:#0F6E56;
+  --s4:#854F0B; --s5:#185FA5; --s6:#166534; --s7:#8B2500;
+  --t1:#0e7490; --t2:#1e40af; --t3:#6d28d9;
+  --t4:#0f766e; --t5:#b45309; --t6:#15803d;
+  --r-producer:#f0f7ff; --r-frontstage:#f9fafb; --r-backstage:#f4f0fa;
+  --r-packuk:#fff8f0; --r-regulator:#fffbf0; --r-systems:#f8f9fa;
+  --r-data:#faf7ff; --r-pain:#fff5f5; --r-opp:#f0fdf4; --r-lov:#fff1f1;
+  --col-min:192px; --lbl-w:160px; --sticky-h:0px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --accent:#c05621;
+}
+
+/* ─── BASE ────────────────────────── */
+body{font-family:var(--font);background:#faf9f7;color:#0f172a;font-size:16px;line-height:1.5;overflow-x:hidden}
+
+/* ─── SHELL ────────────────────────── */
+.shell{position:sticky;top:0;z-index:300;background:rgba(15,20,28,0.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--accent);transition:border-color .2s}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 7px;gap:12px}
+.hdr-title h1{font-size:13px;font-weight:700;color:#fff;letter-spacing:-0.01em}
+.hdr-title p{font-size:10px;color:rgba(255,255,255,0.55);margin-top:1px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+
+/* ─── BUTTONS ────────────────────────── */
+.seg{border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);border-radius:6px;padding:5px 11px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .12s}
+.seg:hover{background:rgba(255,255,255,0.08);color:#fff}
+.seg.on{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.4);color:#fff}
+.seg.tobe-on{background:rgba(14,116,144,0.3);border-color:#0e7490;color:#fff}
+.tsep{width:1px;height:20px;background:rgba(255,255,255,0.15)}
+.btn-f{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .12s}
+.btn-f:hover{background:rgba(255,255,255,0.08);color:#fff}
+.fbadge{background:var(--accent);color:#fff;border-radius:999px;font-size:9px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center;display:none}
+.fbadge:not(:empty){display:inline-block}
+.btn-pdf{border:1.5px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .12s;white-space:nowrap}
+.btn-pdf:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+.btn-pfmt{border:1.5px solid rgba(255,255,255,0.2);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 8px center;color:rgba(255,255,255,0.65);border-radius:6px;padding:5px 26px 5px 10px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;appearance:none;-webkit-appearance:none}
+.btn-pfmt:hover{border-color:rgba(255,255,255,0.4);color:#fff}
+.btn-pfmt option{background:#1a202c;color:#fff}
+
+/* ─── FILTERS ────────────────────────── */
+.fp{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.22s var(--ease)}
+.fp.open{grid-template-rows:1fr}
+.fp-inner{overflow:hidden;min-height:0}
+.mf{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 20px 14px;border-top:1px solid rgba(255,255,255,0.08)}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:rgba(255,255,255,0.45);margin-right:4px}
+.fgh{font-weight:400;text-transform:none;letter-spacing:0;color:rgba(255,255,255,0.3);font-size:9px}
+.pill{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.ap{background:#f0f7ff;border-color:#93c5fd;color:#1e40af}
+.ap.on{background:#1d70b8;border-color:#1d70b8;color:#fff}
+.ap:hover:not(.on){background:#dbeafe;border-color:#60a5fa}
+.lp{background:#fff;border-color:#e2e8f0;color:#64748b}
+.lp.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.lp:hover:not(.on){background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+#ag{background:rgba(255,255,255,0.05);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1)}
+#lg{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08)}
+
+/* ─── OVERVIEW ────────────────────────── */
+.ov{padding:28px 24px 8px}
+.ov-meta{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);margin-bottom:8px}
+.ov-title{font-size:26px;font-weight:700;color:#0f172a;letter-spacing:-0.02em;margin-bottom:6px;line-height:1.2}
+.ov-sub{font-size:13px;color:#475569;max-width:700px;line-height:1.6;margin-bottom:20px}
+
+.tiles{display:grid;gap:10px;padding:0 20px 14px}
+.tiles.v-asis{grid-template-columns:repeat(7,minmax(130px,1fr))}
+.tiles.v-tobe{display:none;grid-template-columns:repeat(6,minmax(130px,1fr))}
+.tile{border-radius:10px;padding:14px 14px 12px;color:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s;border:none;text-align:left;font-family:var(--font)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
+.t-n{font-size:12px;font-weight:700;opacity:0.65;letter-spacing:0.04em;margin-bottom:4px}
+.t-name{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.t-desc{font-size:12px;opacity:0.75;line-height:1.4}
+
+.dcard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin:16px 20px;font-size:13px;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.dcard.v-tobe{display:none}
+.dcard h3{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.dcard ul{list-style:disc;margin-left:18px}
+.dcard li{font-size:13px;line-height:1.45;margin-bottom:4px}
+.dcard .imp{display:inline-block;font-size:9px;font-weight:700;background:#cffafe;color:#155e75;border-radius:3px;padding:1px 5px;margin-right:4px;vertical-align:middle}
+
+/* ─── ZOOM STATES ────────────────────────── */
+body[data-zoom="overview"] .bp-canvas{display:none}
+body[data-zoom="deep"] .ov{display:none}
+body[data-zoom="overview"] .fp{display:none}
+
+/* ─── CANVAS ────────────────────────── */
+.bp-canvas{overflow-x:auto;padding-bottom:40px;max-height:calc(100vh - var(--sticky-h));overflow-y:auto}
+
+/* ─── STAGE HDR ────────────────────────── */
+.shdr{display:grid;position:sticky;top:0;z-index:200}
+.shdr.v-asis{grid-template-columns:var(--lbl-w) repeat(7,minmax(var(--col-min),1fr))}
+.shdr.v-tobe{display:none;grid-template-columns:var(--lbl-w) repeat(6,minmax(var(--col-min),1fr))}
+.shc-lbl{background:#0f172a;border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;padding:10px 12px 8px}
+.shc-lbl-t{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em}
+.shc{padding:10px 12px 8px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:filter .12s;border-right:1px solid rgba(255,255,255,0.12)}
+.shc:last-child{border-right:none}
+.shc.dimmed{filter:brightness(0.55)}
+.shc.focused{outline:2px solid rgba(255,255,255,0.5);outline-offset:-2px}
+.sn{font-size:11px;font-weight:700;opacity:0.6;letter-spacing:0.05em;margin-bottom:3px}
+.sm{font-size:14px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:4px}
+.sd{font-size:11px;color:rgba(255,255,255,0.65);line-height:1.4}
+
+/* ─── SWIMLANE ROWS ────────────────────────── */
+.sw{display:flex;transition:opacity .15s}
+.sw.hidden{display:none}
+.swl{width:var(--lbl-w);min-width:var(--lbl-w);max-width:var(--lbl-w);padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-start;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;position:sticky;left:0;z-index:10;background:inherit}
+.swl-t{font-size:12px;font-weight:700;color:#374151;line-height:1.3}
+.swl-s{font-size:11px;color:#6b7280;margin-top:2px;line-height:1.4}
+.swb{display:grid;flex:1;min-width:0}
+.swb.v-asis{grid-template-columns:repeat(7,minmax(var(--col-min),1fr))}
+.swb.v-tobe{display:none;grid-template-columns:repeat(6,minmax(var(--col-min),1fr))}
+.swc{padding:10px 10px 12px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;transition:opacity .15s;min-width:0}
+.swc:last-child{border-right:none}
+.swc.dimmed{opacity:0.25}
+.swc.focused{opacity:1}
+
+/* ─── CHIPS ────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-block;font-size:12px;padding:5px 9px;border-radius:3px;line-height:1.4;font-weight:500}
+.c-sp {background:#dcfce7;color:#14532d;border-left:3px solid #16a34a}
+.c-lp {background:#dbeafe;color:#1e3a5f;border-left:3px solid #1d70b8}
+.c-cs {background:#ede9fe;color:#3b0764;border-left:3px solid #7c3aed}
+.c-pk {background:#fff7ed;color:#7c2d12;border-left:3px solid #c05621}
+.c-reg{background:#fef9c3;color:#713f12;border-left:3px solid #d97706}
+.c-all{background:#dbeafe;color:#1e3a5f}
+.c-pain{background:#fee2e2;color:#3b0000;border-left:3px solid #dc2626}
+.c-gap {background:#fee2e2;color:#3b0000;font-weight:700;border-left:3px solid #dc2626}
+.c-opp {background:#dcfce7;color:#14532d;border-left:3px solid #16a34a}
+.c-sys {background:#e2e8f0;color:#0f172a;border:0.5px solid #64748b;font-weight:500}
+.c-data{background:#ede9fe;color:#2e1065;border:0.5px solid #7c3aed}
+.c-mot {background:#fef3c7;color:#78350f;border-left:3px solid #d97706;font-style:italic}
+.c-na  {background:#f3f4f6;color:#9ca3af;border:1px dashed #d1d5db;font-style:italic}
+.c-div {background:#e8edf5;color:#374151;font-size:11px;font-weight:700;width:100%;text-align:left;letter-spacing:0.02em}
+.c-auto{background:#cffafe;color:#155e75;border-left:3px solid #0e7490}
+.c-new {background:#f0fdf4;color:#14532d;border-left:3px solid #22c55e;font-weight:600}
+.actor-chip-dim{opacity:0.12;pointer-events:none}
+.act-n{display:inline-block;font-size:10px;font-weight:700;background:rgba(0,0,0,0.07);color:#374151;border-radius:3px;padding:1px 4px;margin-right:3px;vertical-align:middle}
+.lov-txt{font-size:11px;color:#450a0a;line-height:1.5}
+
+/* ─── SWIMLANE TINTS ────────────────────────── */
+.sw-producer  {background:var(--r-producer)}
+.sw-frontstage{background:var(--r-frontstage)}
+.sw-backstage {background:var(--r-backstage)}
+.sw-packuk    {background:var(--r-packuk)}
+.sw-regulator {background:var(--r-regulator)}
+.sw-systems   {background:var(--r-systems)}
+.sw-data      {background:var(--r-data)}
+.sw-pain      {background:var(--r-pain)}
+.sw-opp       {background:var(--r-opp)}
+.sw-lov       {background:var(--r-lov);border-top:2px solid #b91c1c;border-bottom:2px solid #b91c1c}
+
+/* ─── PAIN TOGGLE ────────────────────────── */
+body.pain-hidden .chip.c-pain,
+body.pain-hidden .chip.c-gap{display:none}
+
+/* ─── STAGE BG ────────────────────────── */
+.s1{background:var(--s1)} .s2{background:var(--s2)} .s3{background:var(--s3)}
+.s4{background:var(--s4)} .s5{background:var(--s5)} .s6{background:var(--s6)} .s7{background:var(--s7)}
+.t1{background:var(--t1)} .t2{background:var(--t2)} .t3{background:var(--t3)}
+.t4{background:var(--t4)} .t5{background:var(--t5)} .t6{background:var(--t6)}
+
+/* ─── VIEW TOGGLE ────────────────────────── */
+body.v-tobe{--accent:#0e7490}
+body.v-tobe .shdr.v-asis{display:none}
+body.v-tobe .shdr.v-tobe{display:grid}
+body.v-tobe .swb.v-asis{display:none}
+body.v-tobe .swb.v-tobe{display:grid}
+body.v-tobe .tiles.v-asis{display:none}
+body.v-tobe .tiles.v-tobe{display:grid}
+body.v-tobe .dcard.v-asis{display:none}
+body.v-tobe .dcard.v-tobe{display:block}
+
+@media(max-width:900px){:root{--col-min:140px;--lbl-w:120px}}
+
+/* ─── WHITE SHELL ── */
+.shell{background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--accent);box-shadow:0 1px 8px rgba(15,23,42,0.07)}
+.hdr-title h1{color:#0f172a}
+.hdr-title p{color:#64748b}
+.tsep{background:#e2e8f0}
+.seg{border:1px solid #cbd5e1;background:#f8fafc;color:#334155}
+.seg:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+.seg.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.seg.tobe-on{background:#0e7490;border-color:#0e7490;color:#fff}
+.btn-f{border:1px solid #cbd5e1;background:#f8fafc;color:#475569}
+.btn-f:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+.fbadge{background:#c05621}
+.btn-pdf{border:1.5px solid #cbd5e1;background:#fff;color:#475569}
+.btn-pdf:hover{border-color:#64748b;background:#f8fafc;color:#0f172a}
+.btn-pfmt{border:1.5px solid #cbd5e1;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");color:#475569}
+.btn-pfmt:hover{border-color:#64748b}
+.btn-pfmt option{background:#fff;color:#0f172a}
+.mf{border-top:1px solid #e5e7eb;background:#fff}
+#ag{background:#f0f7ff;border:1px solid #bfdbfe}
+#lg{background:#f8fafc;border:1px solid #e2e8f0}
+.fgl{color:#64748b}
+.fgh{color:#94a3b8}
+
+/* ─── STORYBOARD ── */
+.sw-storyboard{background:#fff}
+.sb-frame{width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#f3f4f6;border:1.5px dashed #d1d5db}
+.sb-frame img{display:none;width:100%;height:100%;object-fit:cover;object-position:center top}
+.sb-frame.loaded{border:none}
+.sb-frame.loaded img{display:block}
+.sb-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.sb-frame.loaded .sb-placeholder{display:none}
+.sb-placeholder-icon{font-size:22px;opacity:.2;line-height:1}
+.sb-placeholder-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#b1b4b6;text-align:center;padding:0 8px;line-height:1.3}
+
+</style>
+</head>
+<body data-zoom="overview" data-actor="all">
+
+<!-- ─── SHELL ─────────────────────────────────────────────────────── -->
+<div class="shell" id="shell">
+  <div class="hdr">
+    <div class="hdr-title">
+      <h1>EPR for Packaging — Service Blueprint</h1>
+      <p id="hdr-sub">AS-IS &nbsp;·&nbsp; 7 service stages &nbsp;·&nbsp; Producer, PackUK, Regulator &nbsp;·&nbsp; DEFRA Discovery 2025</p>
+    </div>
+    <div class="toolbar">
+      <button class="seg on" id="z-ov" onclick="setZoom('overview')">Overview</button>
+      <button class="seg"    id="z-bp" onclick="setZoom('deep')">Blueprint</button>
+      <span class="tsep"></span>
+      <button class="seg on" id="v-asis-btn" onclick="setView('asis')">AS-IS</button>
+      <button class="seg"    id="v-tobe-btn" onclick="setView('tobe')">TO-BE</button>
+      <span class="tsep"></span>
+      <button class="btn-f" id="btn-f" onclick="toggleFP()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+        </svg>
+        Filters
+        <span class="fbadge" id="fbadge"></span>
+      </button>
+      <select class="btn-pfmt" id="pfmt" onchange="setPF(this.value)" title="Print format">
+        <option value="panoramic">Poster (1200×520mm)</option>
+        <option value="a1">A1 landscape</option>
+        <option value="a3">A3 landscape</option>
+        <option value="a4">A4 landscape</option>
+      </select>
+      <button class="btn-pdf" onclick="window.print()">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h10M8 3v7M5 7l3 3 3-3"/>
+        </svg>
+        Save PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="fp" id="fp">
+    <div class="fp-inner">
+      <div class="mf">
+        <div class="fg" id="ag">
+          <span class="fgl">Actors <span class="fgh">journey focus</span></span>
+          <button class="pill ap on" data-actor="all" onclick="setActor('all',this)">All</button>
+          <button class="pill ap" data-actor="sp"  onclick="setActor('sp',this)">Small producer</button>
+          <button class="pill ap" data-actor="lp"  onclick="setActor('lp',this)">Large producer</button>
+          <button class="pill ap" data-actor="cs"  onclick="setActor('cs',this)">Compliance scheme</button>
+        </div>
+        <div class="fg" id="lg">
+          <span class="fgl">Swimlanes <span class="fgh">show / hide rows</span></span>
+          <button class="pill lp on"  data-t=".sw-storyboard" onclick="togLane('.sw-storyboard',this)">Storyboard</button>
+          <button class="pill lp on"  data-t=".sw-producer"   onclick="togLane('.sw-producer',this)">Producer</button>
+          <button class="pill lp on"  data-t=".sw-frontstage" onclick="togLane('.sw-frontstage',this)">Front Stage</button>
+          <button class="pill lp on"  data-t=".sw-backstage"  onclick="togLane('.sw-backstage',this)">Backstage</button>
+          <button class="pill lp on"  data-t=".sw-packuk"     onclick="togLane('.sw-packuk',this)">PackUK</button>
+          <button class="pill lp on"  data-t=".sw-regulator"  onclick="togLane('.sw-regulator',this)">Regulator</button>
+          <button class="pill lp on"  data-t=".sw-systems"    onclick="togLane('.sw-systems',this)">Systems</button>
+          <button class="pill lp on"  data-t=".sw-data"       onclick="togLane('.sw-data',this)">Data</button>
+          <button class="pill lp"     data-t=".sw-pain"       onclick="togLane('.sw-pain',this)">Pain points</button>
+          <button class="pill lp on"  data-t=".sw-opp"        onclick="togLane('.sw-opp',this)">Opportunities</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── OVERVIEW ──────────────────────────────────────────────────── -->
+<div class="ov">
+  <div style="padding:0 20px">
+    <div class="ov-meta" id="ov-meta">AS-IS Service Blueprint &nbsp;·&nbsp; EPR for Packaging</div>
+    <div class="ov-title" id="ov-title">Packaging EPR — how the service works today</div>
+    <div class="ov-sub" id="ov-sub">Seven stages from awareness to compliance. Covers small and large producer routes, compliance scheme (CSO) intermediaries, PackUK as scheme administrator, and the RPD/NPWD data infrastructure.</div>
+  </div>
+
+  <!-- AS-IS tiles -->
+  <div class="tiles v-asis">
+    <button class="tile s1" onclick="goDeep(1)">
+      <div class="t-n">STAGE 01</div>
+      <div class="t-name">Awareness &amp; Assessment</div>
+      <div class="t-desc">Determine if obligated. Check turnover and tonnage thresholds.</div>
+    </button>
+    <button class="tile s2" onclick="goDeep(2)">
+      <div class="t-n">STAGE 02</div>
+      <div class="t-name">Account Creation &amp; Enrolment</div>
+      <div class="t-desc">Create Defra ID. Set up team access and select reporting route.</div>
+    </button>
+    <button class="tile s3" onclick="goDeep(3)">
+      <div class="t-n">STAGE 03</div>
+      <div class="t-name">Registration</div>
+      <div class="t-desc">Formal registration with regulator. Receive registration number.</div>
+    </button>
+    <button class="tile s4" onclick="goDeep(4)">
+      <div class="t-n">STAGE 04</div>
+      <div class="t-name">Data Submission</div>
+      <div class="t-desc">Submit POM packaging data (H1/H2) via RPD by material type.</div>
+    </button>
+    <button class="tile s5" onclick="goDeep(5)">
+      <div class="t-n">STAGE 05</div>
+      <div class="t-name">Financial Obligation</div>
+      <div class="t-desc">Pay disposal fees. PackUK triggers PayCal. GOV.UK Pay.</div>
+    </button>
+    <button class="tile s6" onclick="goDeep(6)">
+      <div class="t-n">STAGE 06</div>
+      <div class="t-name">Recycling Obligation</div>
+      <div class="t-desc">Purchase PRNs from accredited reprocessors. Upload evidence to NPWD.</div>
+    </button>
+    <button class="tile s7" onclick="goDeep(7)">
+      <div class="t-n">STAGE 07</div>
+      <div class="t-name">Audit &amp; Compliance</div>
+      <div class="t-desc">Ongoing oversight. Compliance certificate issued or enforcement.</div>
+    </button>
+  </div>
+
+  <!-- TO-BE tiles (6 stages) -->
+  <div class="tiles v-tobe">
+    <button class="tile t1" onclick="goDeep(1)">
+      <div class="t-n">STAGE 01</div>
+      <div class="t-name">Awareness</div>
+      <div class="t-desc">Structured eligibility tool. Instant clear result. Result pre-fills registration.</div>
+    </button>
+    <button class="tile t2" onclick="goDeep(2)">
+      <div class="t-n">STAGE 02</div>
+      <div class="t-name">Account &amp; Registration</div>
+      <div class="t-desc">Defra ID. Pre-filled org details. Completeness gate. Auto-approval for standard cases.</div>
+    </button>
+    <button class="tile t3" onclick="goDeep(3)">
+      <div class="t-n">STAGE 03</div>
+      <div class="t-name">Account Management</div>
+      <div class="t-desc">Self-serve dashboard. CSO switching online. API token generation.</div>
+    </button>
+    <button class="tile t4" onclick="goDeep(4)">
+      <div class="t-n">STAGE 04</div>
+      <div class="t-name">Data Submission</div>
+      <div class="t-desc">CSV upload or API. Integrated analytics. No PowerBI split.</div>
+    </button>
+    <button class="tile t5" onclick="goDeep(5)">
+      <div class="t-n">STAGE 05</div>
+      <div class="t-name">Obligations &amp; Fees</div>
+      <div class="t-desc">Unified view: disposal fees + PRN obligation. Transparent calculation.</div>
+    </button>
+    <button class="tile t6" onclick="goDeep(6)">
+      <div class="t-n">STAGE 06</div>
+      <div class="t-name">Ongoing Compliance</div>
+      <div class="t-desc">Automated status. Proactive At Risk alert. Certificate on approval.</div>
+    </button>
+  </div>
+
+  <!-- AS-IS reading guide -->
+  <div class="dcard v-asis">
+    <h3>Reading this blueprint</h3>
+    <ul>
+      <li><strong>Small producer</strong> — 25–50t and £1m–£2m turnover. Data submission only; no disposal fee or PRN obligation.</li>
+      <li><strong>Large producer</strong> — 50t+ or £2m+ turnover. Full obligations: registration, data, disposal fees, PRNs.</li>
+      <li><strong>Compliance scheme (CSO)</strong> — large producers may join a compliance scheme which manages reporting and PRN obligations on their behalf.</li>
+      <li><strong>PackUK</strong> — Scheme Administrator. Calculates disposal fees via PayCal, distributes funds to local authorities.</li>
+      <li><strong>RPD</strong> — Report Packaging Data. The submission portal for POM data. Separate from NPWD which holds PRN evidence.</li>
+    </ul>
+  </div>
+
+  <!-- TO-BE reading guide -->
+  <div class="dcard v-tobe">
+    <h3>Reading the TO-BE blueprint</h3>
+    <ul>
+      <li><strong>6 stages</strong> — stages 2+3 merged into Account &amp; Registration; stages 5+6 merged into Obligations &amp; Fees; a new Account Management stage introduced.</li>
+      <li><span class="imp">AUTO</span> <strong>Automated</strong> activities — previously manual steps replaced by system logic (completeness gates, auto-approval, free-rider detection).</li>
+      <li><span class="imp">NEW</span> <strong>New capabilities</strong> — API submission, self-serve CSO switching, fee forecasting, proactive compliance alerts, unified obligations view.</li>
+      <li><strong>PackUK</strong> — still manages fee reconciliation and distribution, but receives automated signals rather than manual notifications.</li>
+      <li><strong>Regulator</strong> — moves to exception-based review: automation pre-screens standard cases; regulators focus on flagged, complex, or enforcement matters.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ─── BLUEPRINT CANVAS ───────────────────────────────────────────── -->
+<div class="bp-canvas" id="bpc">
+
+  <!-- AS-IS Stage header (7 cols) -->
+  <div class="shdr v-asis">
+    <div class="shc-lbl"><span class="shc-lbl-t">Stage</span></div>
+    <div class="shc s1" id="shc-1" onclick="focusS(1,this)">
+      <div class="sn">STAGE 01</div><div class="sm">Awareness &amp; Assessment</div>
+      <div class="sd">Determine if obligated under EPR</div>
+    </div>
+    <div class="shc s2" id="shc-2" onclick="focusS(2,this)">
+      <div class="sn">STAGE 02</div><div class="sm">Account Creation &amp; Enrolment</div>
+      <div class="sd">Establish digital identity and team access</div>
+    </div>
+    <div class="shc s3" id="shc-3" onclick="focusS(3,this)">
+      <div class="sn">STAGE 03</div><div class="sm">Registration</div>
+      <div class="sd">Formal registration with environmental regulator</div>
+    </div>
+    <div class="shc s4" id="shc-4" onclick="focusS(4,this)">
+      <div class="sn">STAGE 04</div><div class="sm">Data Submission</div>
+      <div class="sd">Submit packaging POM data via RPD (H1/H2)</div>
+    </div>
+    <div class="shc s5" id="shc-5" onclick="focusS(5,this)">
+      <div class="sn">STAGE 05</div><div class="sm">Financial Obligation</div>
+      <div class="sd">Calculate and collect disposal fees via PackUK</div>
+    </div>
+    <div class="shc s6" id="shc-6" onclick="focusS(6,this)">
+      <div class="sn">STAGE 06</div><div class="sm">Recycling Obligation</div>
+      <div class="sd">Purchase PRNs to meet recycling targets</div>
+    </div>
+    <div class="shc s7" id="shc-7" onclick="focusS(7,this)">
+      <div class="sn">STAGE 07</div><div class="sm">Audit &amp; Compliance</div>
+      <div class="sd">Ongoing regulatory oversight and enforcement</div>
+    </div>
+  </div>
+
+  <!-- TO-BE Stage header (6 cols) -->
+  <div class="shdr v-tobe">
+    <div class="shc-lbl"><span class="shc-lbl-t">Stage</span></div>
+    <div class="shc t1" id="tobe-shc-1" onclick="focusS(1,this)">
+      <div class="sn">STAGE 01</div><div class="sm">Awareness</div>
+      <div class="sd">Structured eligibility tool — instant clear result</div>
+    </div>
+    <div class="shc t2" id="tobe-shc-2" onclick="focusS(2,this)">
+      <div class="sn">STAGE 02</div><div class="sm">Account &amp; Registration</div>
+      <div class="sd">Pre-fill, completeness gate, auto-registration</div>
+    </div>
+    <div class="shc t3" id="tobe-shc-3" onclick="focusS(3,this)">
+      <div class="sn">STAGE 03</div><div class="sm">Account Management</div>
+      <div class="sd">Self-serve dashboard, CSO switching, API access</div>
+    </div>
+    <div class="shc t4" id="tobe-shc-4" onclick="focusS(4,this)">
+      <div class="sn">STAGE 04</div><div class="sm">Data Submission</div>
+      <div class="sd">CSV or API; integrated analytics; no PowerBI split</div>
+    </div>
+    <div class="shc t5" id="tobe-shc-5" onclick="focusS(5,this)">
+      <div class="sn">STAGE 05</div><div class="sm">Obligations &amp; Fees</div>
+      <div class="sd">Unified: disposal fees + PRN obligation in one view</div>
+    </div>
+    <div class="shc t6" id="tobe-shc-6" onclick="focusS(6,this)">
+      <div class="sn">STAGE 06</div><div class="sm">Ongoing Compliance</div>
+      <div class="sd">Automated status; proactive At Risk alert; certificate</div>
+    </div>
+  </div>
+
+  <!-- ─── STORYBOARD ─── -->
+  <div class="sw sw-storyboard">
+    <div class="swl"><span class="swl-t">Storyboard</span><span class="swl-s">Visual narrative per stage</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 01 · Awareness &amp; Assessment</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 02 · Account Creation &amp; Enrolment</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 03 · Registration</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 04 · Data Submission</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 05 · Financial Obligation</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 06 · Recycling Obligation</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 07 · Audit &amp; Compliance</div></div></div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 01 · Awareness</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 02 · Account &amp; Registration</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 03 · Account Management</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 04 · Data Submission</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 05 · Obligations &amp; Fees</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 06 · Ongoing Compliance</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- ─── LINE OF VISIBILITY ─── -->
+  <div class="sw sw-lov">
+    <div class="swl" style="background:var(--r-lov)">
+      <span class="swl-t">Line of visibility</span>
+      <span class="swl-s">Producer-visible above / backstage below</span>
+    </div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><span class="lov-txt">Producer sees: GOV.UK guidance, eligibility checker result</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: Defra ID, org details form, GOV.UK Pay, dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: registration number, dashboard status</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: RPD upload, validation feedback, submission confirmation</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability, invoice, payment flow</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: NPWD evidence dashboard, PRN marketplace (external)</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: compliance status badge, certificate download</span></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><span class="lov-txt">Producer sees: structured eligibility tool, instant result screen, pre-fill CTA</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: Defra ID, pre-filled org form, reporting route, GOV.UK Pay, account dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: account dashboard, editable org fields, team management, CSO tab, API token</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: RPD upload or API confirmation, row-level validation, submission history</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: unified obligations view (fees + PRN), transparent fee breakdown, payment and evidence upload</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: compliance status badge (Pending / At Risk / Compliant), certificate download</span></div>
+    </div>
+  </div>
+
+  <!-- ─── PRODUCER ACTIVITIES ─── -->
+  <div class="sw sw-producer">
+    <div class="swl"><span class="swl-t">Producer activities</span><span class="swl-s">What producers do at each stage</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-div">Small producer</span>
+        <span class="chip c-sp"><span class="act-n">1.1</span>Find out about EPR via GOV.UK or trade body</span>
+        <span class="chip c-sp"><span class="act-n">1.2</span>Check turnover: £1m–£2m threshold</span>
+        <span class="chip c-sp"><span class="act-n">1.3</span>Check packaging tonnage: 25–50t</span>
+        <span class="chip c-sp"><span class="act-n">1.4</span>Confirm: small producer status</span>
+        <span class="chip c-div">Large producer</span>
+        <span class="chip c-lp"><span class="act-n">1.1</span>Find out about EPR via GOV.UK or trade body</span>
+        <span class="chip c-lp"><span class="act-n">1.2</span>Check tonnage: 50t+ threshold</span>
+        <span class="chip c-lp"><span class="act-n">1.3</span>Check turnover: £2m+ threshold</span>
+        <span class="chip c-lp"><span class="act-n">1.4</span>Decide: register direct or join a compliance scheme (CSO)</span>
+        <span class="chip c-cs"><span class="act-n">1.5</span>Contact CSO; CSO assesses and onboards producer</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">2.1</span>Create Defra ID or sign in with existing account</span>
+        <span class="chip c-all"><span class="act-n">2.2</span>Review Companies House pre-filled organisation details</span>
+        <span class="chip c-all"><span class="act-n">2.3</span>Confirm approved person personal details (name, role, contact)</span>
+        <span class="chip c-all"><span class="act-n">2.4</span>Select reporting route: direct or via CSO</span>
+        <span class="chip c-lp"><span class="act-n">2.5</span>Pay registration fee via GOV.UK Pay</span>
+        <span class="chip c-sp"><span class="act-n">2.5</span>Pay reduced registration fee</span>
+        <span class="chip c-all"><span class="act-n">2.6</span>Add team members; assign admin and finance roles</span>
+        <span class="chip c-all"><span class="act-n">2.7</span>Nominate delegates with appropriate permissions</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">3.1</span>Await regulator review</span>
+        <span class="chip c-all"><span class="act-n">3.2</span>Receive registration number on approval</span>
+        <span class="chip c-all"><span class="act-n">3.3</span>Check dashboard status: Registered / Action Required</span>
+        <span class="chip c-lp"><span class="act-n">3.4</span>PackUK notified — disposal fee liability triggered</span>
+        <span class="chip c-sp">Reduced obligations confirmed — data submission only</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-lp"><span class="act-n">4.1</span>Collate internal packaging data by material type</span>
+        <span class="chip c-lp"><span class="act-n">4.2</span>Upload CSV to RPD (H1 — January; H2 — October)</span>
+        <span class="chip c-lp"><span class="act-n">4.3</span>Review validation feedback; download error report</span>
+        <span class="chip c-lp"><span class="act-n">4.4</span>Fix errors; re-submit corrected file</span>
+        <span class="chip c-lp"><span class="act-n">4.5</span>Confirm: 'Data Submitted' notification received</span>
+        <span class="chip c-cs"><span class="act-n">4.1</span>CSO submits POM data for all members via API or bulk upload</span>
+        <span class="chip c-sp">Submit data only — no PRN obligation applies</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sp">Not liable for disposal fees</span>
+        <span class="chip c-lp"><span class="act-n">5.1</span>Receive Notice of Liability (NoL) from PackUK</span>
+        <span class="chip c-lp"><span class="act-n">5.2</span>Review fee breakdown (disposal + admin fees)</span>
+        <span class="chip c-lp"><span class="act-n">5.3</span>Pay invoice via GOV.UK Pay</span>
+        <span class="chip c-lp"><span class="act-n">5.4</span>Receive payment confirmation</span>
+        <span class="chip c-cs">CSO manages disposal fee obligations on behalf of members</span>
+        <span class="chip c-gap">No forecasting tool — producers cannot project fee liability ahead of NoL</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sp">No PRN obligation</span>
+        <span class="chip c-lp"><span class="act-n">6.1</span>Calculate PRN tonnage obligation from POM data</span>
+        <span class="chip c-lp"><span class="act-n">6.2</span>Purchase PRNs from accredited reprocessors / exporters</span>
+        <span class="chip c-lp"><span class="act-n">6.3</span>Upload PRN evidence certificates to NPWD</span>
+        <span class="chip c-lp"><span class="act-n">6.4</span>Monitor NPWD evidence allocation dashboard</span>
+        <span class="chip c-cs">CSO acquires PRNs on behalf of members; uploads evidence</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">7.1</span>Monitor compliance status: Pending / Compliant / At Risk</span>
+        <span class="chip c-all"><span class="act-n">7.2</span>Receive notification when compliance confirmed</span>
+        <span class="chip c-all"><span class="act-n">7.3</span>Download compliance certificate (PDF)</span>
+        <span class="chip c-all"><span class="act-n">7.4</span>Respond to audit requests or data queries if raised</span>
+        <span class="chip c-lp"><span class="act-n">7.5</span>Respond to enforcement notice if non-compliant</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">1.1</span>Find out about EPR via GOV.UK or trade association</span>
+        <span class="chip c-all"><span class="act-n">1.2</span>Use structured eligibility tool — answer 7 questions (group, tonnage, turnover, location, activities, charity, trading status)</span>
+        <span class="chip c-all"><span class="act-n">1.3</span>Receive instant clear result: Small / Large / Not required</span>
+        <span class="chip c-auto">Result pre-populates into registration journey</span>
+        <span class="chip c-cs">CSO assesses producer eligibility and onboards if applicable</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">2.1</span>Sign in or create Defra ID</span>
+        <span class="chip c-all"><span class="act-n">2.2</span>Review pre-filled org details — Companies House data confirmed in one screen</span>
+        <span class="chip c-all"><span class="act-n">2.3</span>Confirm approved person details and select reporting route</span>
+        <span class="chip c-all"><span class="act-n">2.4</span>Pay registration fee — completeness gate prevents progress until confirmed</span>
+        <span class="chip c-all"><span class="act-n">2.5</span>Add team members and nominate delegates in-service</span>
+        <span class="chip c-auto">Standard applications auto-approved on completeness; flagged cases enter regulator queue</span>
+        <span class="chip c-auto">PackUK notified automatically on registration approval</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">3.1</span>Access unified account dashboard</span>
+        <span class="chip c-all"><span class="act-n">3.2</span>Update org contact details (CRN and Companies House fields locked)</span>
+        <span class="chip c-all"><span class="act-n">3.3</span>Update approved person and delegate contacts in-service</span>
+        <span class="chip c-lp"><span class="act-n">3.4</span>Switch CSO online — select start date; switching window enforced</span>
+        <span class="chip c-new">Generate API token for direct producer system integration</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-lp"><span class="act-n">4.1</span>Collate POM packaging data by material type</span>
+        <span class="chip c-lp"><span class="act-n">4.2</span>Upload CSV to RPD or submit via API (H1 / H2 cadence)</span>
+        <span class="chip c-lp"><span class="act-n">4.3</span>Review row-level validation feedback; fix errors; resubmit</span>
+        <span class="chip c-lp"><span class="act-n">4.4</span>Confirm: 'Data Submitted' with submission history view</span>
+        <span class="chip c-cs">CSO submits for all members via API</span>
+        <span class="chip c-sp">Submit data only — no fee or PRN obligation</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sp">Not liable for disposal fees or PRN obligation</span>
+        <span class="chip c-lp"><span class="act-n">5.1</span>View unified obligations dashboard: disposal fee + PRN requirement side by side</span>
+        <span class="chip c-lp"><span class="act-n">5.2</span>Review transparent fee calculation breakdown</span>
+        <span class="chip c-lp"><span class="act-n">5.3</span>Pay disposal + admin fees via GOV.UK Pay</span>
+        <span class="chip c-lp"><span class="act-n">5.4</span>Purchase PRNs externally; upload PRN evidence from obligations screen</span>
+        <span class="chip c-cs">CSO manages obligations for members; uploads PRN evidence in bulk</span>
+        <span class="chip c-new">Fee forecast available before Notice of Liability issued</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-all"><span class="act-n">6.1</span>Monitor compliance status: Pending → Compliant / At Risk</span>
+        <span class="chip c-auto">Proactive At Risk alert sent before deadline — time to act</span>
+        <span class="chip c-auto">Status auto-updates to Compliant when evidence verified</span>
+        <span class="chip c-all"><span class="act-n">6.2</span>Download compliance certificate on approval</span>
+        <span class="chip c-lp">Respond to enforcement if persistent non-compliance</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── FRONT STAGE ─── -->
+  <div class="sw sw-frontstage">
+    <div class="swl"><span class="swl-t">Front stage / UI</span><span class="swl-s">What producers see and interact with</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">GOV.UK guidance pages</span>
+        <span class="chip c-sys">Eligibility checker (GOV.UK tool)</span>
+        <span class="chip c-sys">Trade association guidance (INCPEN, BRC)</span>
+        <span class="chip c-all">Clear result: small / large producer / exempt</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID sign-in / sign-up</span>
+        <span class="chip c-sys">Organisation details form — pre-filled from Companies House</span>
+        <span class="chip c-sys">Approved person details entry</span>
+        <span class="chip c-sys">Reporting route selection (Direct / CSO)</span>
+        <span class="chip c-sys">GOV.UK Pay widget — registration fee</span>
+        <span class="chip c-sys">User management dashboard (add team, roles)</span>
+        <span class="chip c-sys">Delegation interface</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Registration dashboard with status indicator</span>
+        <span class="chip c-sys">Status: Registered / Action Required / Pending</span>
+        <span class="chip c-sys">Confirmation screen with registration number</span>
+        <span class="chip c-sys">GOV.UK Notify — approval email</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD — Report Packaging Data portal</span>
+        <span class="chip c-sys">CSV drag-and-drop upload interface</span>
+        <span class="chip c-sys">'Check Your Answers' page — error rows highlighted</span>
+        <span class="chip c-sys">Downloadable error diagnostic report</span>
+        <span class="chip c-sys">'Data Submitted' confirmation banner</span>
+        <span class="chip c-sys">Submission history view</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">PackUK producer portal</span>
+        <span class="chip c-sys">Notice of Liability — fee breakdown screen</span>
+        <span class="chip c-sys">GOV.UK Pay — invoice payment flow</span>
+        <span class="chip c-sys">Finance dashboard: fees owed / paid</span>
+        <span class="chip c-sys">Payment confirmation screen</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">NPWD — evidence upload dashboard</span>
+        <span class="chip c-sys">PRN marketplace (external, third-party)</span>
+        <span class="chip c-sys">'Upload PRN Evidence' button within NPWD</span>
+        <span class="chip c-sys">Evidence status: Submitted / Verified / Rejected</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Compliance status badge: Pending / Compliant / At Risk</span>
+        <span class="chip c-sys">Downloadable PDF compliance certificate</span>
+        <span class="chip c-sys">GOV.UK Notify — compliance confirmation email</span>
+        <span class="chip c-sys">Audit document request notifications (if raised)</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">GOV.UK multi-step eligibility tool</span>
+        <span class="chip c-sys">Sequential questions with contextual help links</span>
+        <span class="chip c-sys">Clear result screen: Small / Large / Not required</span>
+        <span class="chip c-auto">'Start registration' CTA on result screen — data pre-carried</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID sign-in / sign-up</span>
+        <span class="chip c-sys">Pre-filled org form (Companies House + eligibility data)</span>
+        <span class="chip c-sys">Reporting route selector — workflow adapts on selection</span>
+        <span class="chip c-sys">GOV.UK Pay — completeness gate (cannot proceed until paid)</span>
+        <span class="chip c-sys">In-service team management and delegation UI</span>
+        <span class="chip c-auto">Account dashboard activates immediately on completion</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Unified account dashboard (status, tasks, notifications)</span>
+        <span class="chip c-sys">Org details page — read-only CRN, editable contact fields</span>
+        <span class="chip c-sys">Manage team — invite, roles, verification</span>
+        <span class="chip c-sys">CSO switching tab — change route, date picker, confirmation</span>
+        <span class="chip c-new">API token generator — authorises producer system access</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD — CSV upload or API submission endpoint</span>
+        <span class="chip c-sys">Row-level validation feedback and error download</span>
+        <span class="chip c-sys">'Data Submitted' confirmation + submission history</span>
+        <span class="chip c-new">Integrated analytics dashboard — no separate PowerBI</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-new">Unified obligations dashboard — fees + PRN side by side</span>
+        <span class="chip c-sys">Transparent fee calculation breakdown (vs PayCal black box)</span>
+        <span class="chip c-new">Fee forecast — projected liability before NoL issued</span>
+        <span class="chip c-sys">GOV.UK Pay — disposal + admin fee payment</span>
+        <span class="chip c-sys">PRN evidence upload within obligations screen</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Compliance status: Pending / At Risk / Compliant</span>
+        <span class="chip c-auto">Proactive At Risk email alert via GOV.UK Notify</span>
+        <span class="chip c-auto">Status auto-updates to Compliant on evidence approval</span>
+        <span class="chip c-sys">Downloadable PDF compliance certificate</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── BACKSTAGE ─── -->
+  <div class="sw sw-backstage">
+    <div class="swl"><span class="swl-t">Behind the scenes</span><span class="swl-s">Processing invisible to producers</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra/EA policy team maintain eligibility thresholds on GOV.UK</span>
+        <span class="chip c-sys">Industry bodies (INCPEN, WRAP) disseminate rules to members</span>
+        <span class="chip c-data">Threshold rules: £1m/£2m turnover; 25t/50t packaging</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID linked to Companies House CRN — golden record assembled</span>
+        <span class="chip c-sys">Companies House API pre-populates org details</span>
+        <span class="chip c-sys">Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography</span>
+        <span class="chip c-sys">Statutory timeframe tracking begins on receipt</span>
+        <span class="chip c-sys">Regulator review queue populated</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Regulator review queue managed with SLA tracking</span>
+        <span class="chip c-sys">Registration number auto-assigned on approval</span>
+        <span class="chip c-sys">Public register updated on approval</span>
+        <span class="chip c-sys">PackUK notified — disposal fee liability triggered</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD parses CSV immediately on upload</span>
+        <span class="chip c-sys">Validation engine runs rules: material totals, weight constraints</span>
+        <span class="chip c-sys">Row-level error reports generated</span>
+        <span class="chip c-sys">Anomaly flags raised for regulator monitoring</span>
+        <span class="chip c-gap">RPD and PowerBI are separate systems — no integrated analytical view</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">PackUK triggers PayCal after data submission deadline</span>
+        <span class="chip c-sys">PayCal calculates disposal fees from POM data per producer</span>
+        <span class="chip c-sys">Notice of Liability generated and issued</span>
+        <span class="chip c-sys">Payment received via GOV.UK Pay; reconciled against invoice</span>
+        <span class="chip c-sys">Funds distributed to local authorities via PackUK</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Accredited reprocessors/exporters (AATF/AE) issue PRNs/PERNs</span>
+        <span class="chip c-sys">PRN issued on NPWD; linked to tonnage and material type</span>
+        <span class="chip c-sys">Producer uploads PRN evidence; NPWD stores and validates</span>
+        <span class="chip c-sys">PackUK checks evidence completeness for scheme members</span>
+        <span class="chip c-sys">Regulator reconciles evidence against producer obligation</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Compliance status calculated from fee payment + PRN evidence</span>
+        <span class="chip c-sys">Status updated to Compliant when all evidence accepted</span>
+        <span class="chip c-sys">Non-compliant producers flagged in regulator dashboard</span>
+        <span class="chip c-sys">Enforcement queue managed by EA case management</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Eligibility logic engine evaluates submitted answers against thresholds</span>
+        <span class="chip c-sys">Classifies: Small / Large / Not required</span>
+        <span class="chip c-sys">Generates personalised result page — thresholds met explained</span>
+        <span class="chip c-auto">Result data carried forward to registration form</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID linked to CRN — golden record assembled</span>
+        <span class="chip c-sys">Companies House API pre-populates org details</span>
+        <span class="chip c-auto">Completeness gate: data + payment required before queue entry</span>
+        <span class="chip c-auto">Automated identity pre-screening; flagged cases enter manual queue</span>
+        <span class="chip c-auto">Standard applications auto-approved on completeness check</span>
+        <span class="chip c-auto">PackUK notified automatically; internal systems auto-updated</span>
+        <span class="chip c-auto">Real-time public register updated on approval</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RBAC enforces field-level permissions (CRN locked; contact editable)</span>
+        <span class="chip c-sys">Audit log records all changes with timestamp and user</span>
+        <span class="chip c-sys">CSO switching window logic enforced by system</span>
+        <span class="chip c-sys">CSO handshake request created on route change</span>
+        <span class="chip c-new">API endpoint: GET /organisation returns Companies House data; PATCH updates operational fields</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD parses CSV or ingests API submission immediately</span>
+        <span class="chip c-sys">Validation engine runs rules; row-level error report generated</span>
+        <span class="chip c-new">Integrated analytics — data trends and anomaly flags in-platform</span>
+        <span class="chip c-sys">Anomaly flags surfaced in regulator monitoring view</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-auto">Obligation engine calculates disposal fees transparently from POM data</span>
+        <span class="chip c-new">Fee forecast generated before submission deadline — producer can preview</span>
+        <span class="chip c-sys">Notice of Liability generated and distributed</span>
+        <span class="chip c-sys">GOV.UK Pay reconciles payments; unified obligation record updated</span>
+        <span class="chip c-sys">PRN evidence stored, tagged, and linked to obligation record</span>
+        <span class="chip c-sys">Funds distributed to local authorities</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-auto">Compliance status auto-calculated from fee payment + PRN evidence</span>
+        <span class="chip c-auto">Proactive At Risk notification triggered before deadline</span>
+        <span class="chip c-auto">Status auto-updates to Compliant when evidence approved</span>
+        <span class="chip c-sys">Non-compliant producers flagged; enforcement queue populated</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── PACKUK ─── -->
+  <div class="sw sw-packuk">
+    <div class="swl"><span class="swl-t">PackUK</span><span class="swl-s">Scheme administrator — financial compliance</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Maintains eligibility guidance and helpdesk</span>
+        <span class="chip c-pk">Clarifies packaging activity definitions for borderline cases</span>
+        <span class="chip c-pk">Provides threshold guidance (borderline turnover/tonnage)</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Assists where Companies House data is outdated</span>
+        <span class="chip c-pk">Helps compliance schemes link to producer clients</span>
+        <span class="chip c-pk">Receives regulator notification on new registration approvals</span>
+        <span class="chip c-pk">Updates internal systems with registration numbers</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Receives regulator notification — disposal fee liability triggered</span>
+        <span class="chip c-pk">Updates internal system with producer registration details</span>
+        <span class="chip c-pk">Initiates fee calculation workflow for new registrant</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Issues deadline reminders to non-compliant producers</span>
+        <span class="chip c-pk">Supports producers with CSV formatting errors</span>
+        <span class="chip c-pk">Flags data anomalies to regulator</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Triggers PayCal calculation engine after deadline</span>
+        <span class="chip c-pk">Issues Notice of Liability to each obligated producer</span>
+        <span class="chip c-pk">Manages invoicing queries and payment failures</span>
+        <span class="chip c-pk">Reconciles payment receipts against obligations</span>
+        <span class="chip c-pk">Distributes funds to local authorities and waste bodies</span>
+        <span class="chip c-gap">PayCal methodology is a 'black box' — producers distrust calculations</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Performs administrative check of PRN evidence completeness</span>
+        <span class="chip c-pk">Verifies PRN tonnage matches obligation for scheme members</span>
+        <span class="chip c-pk">Triggers release of compliance certificate on regulator approval</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Issues compliance certificates to compliant producers</span>
+        <span class="chip c-pk">Flags non-responders and non-payers to regulator</span>
+        <span class="chip c-pk">Provides enforcement data to regulators</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Maintains eligibility guidance and activity definition helpdesk</span>
+        <span class="chip c-pk">Advises on borderline corporate group and tonnage cases</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-auto">Receives automatic notification on registration approval</span>
+        <span class="chip c-auto">Internal systems updated automatically with registration and fee liability</span>
+        <span class="chip c-pk">Assists CSOs in linking to producer clients (manual where needed)</span>
+        <span class="chip c-pk">Manual identity help where Companies House data is incorrect</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Access recovery for locked accounts (admin user left company)</span>
+        <span class="chip c-pk">CSO switching dispute resolution (debt, refusal, competing claims)</span>
+        <span class="chip c-pk">Monitors name changes for potential debt avoidance</span>
+        <span class="chip c-pk">Validates CSO acceptance of inbound producer</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Issues deadline reminders to non-submitters</span>
+        <span class="chip c-pk">Supports CSV formatting and API integration queries</span>
+        <span class="chip c-pk">Flags data anomalies to regulator</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Issues Notice of Liability based on system calculation</span>
+        <span class="chip c-pk">Manages invoicing queries and payment failures</span>
+        <span class="chip c-pk">Reconciles payment receipts; distributes funds to local authorities</span>
+        <span class="chip c-pk">Admin check: PRN evidence completeness for scheme members</span>
+        <span class="chip c-pk">Triggers release of compliance certificate on regulator approval</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pk">Issues compliance certificates automatically on regulator approval</span>
+        <span class="chip c-pk">Flags non-responders and persistent non-payers to regulator</span>
+        <span class="chip c-pk">Provides enforcement data to regulators on request</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── REGULATOR ─── -->
+  <div class="sw sw-regulator">
+    <div class="swl"><span class="swl-t">Regulator</span><span class="swl-s">EA / SEPA / NRW / NIEA</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Maintain eligibility criteria and guidance on GOV.UK</span>
+        <span class="chip c-reg">Review feedback on eligibility tool accuracy</span>
+        <span class="chip c-reg">Defra sets policy thresholds; regulators implement</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Verify identity of approved person (fit and proper)</span>
+        <span class="chip c-reg">Assess application eligibility and completeness</span>
+        <span class="chip c-reg">Issue approval or rejection within statutory timeframe</span>
+        <span class="chip c-reg">Assign registration number on approval</span>
+        <span class="chip c-reg">Notify PackUK of new registration</span>
+        <span class="chip c-reg">Update public register</span>
+        <span class="chip c-gap">No automated free-rider detection — monitoring is manual</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Publish registration to public register</span>
+        <span class="chip c-reg">Signal to PackUK when disposal fee liability triggered</span>
+        <span class="chip c-reg">Monitor for drop-offs (producers who cease trading) — manual</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Monitor data streams for anomalies and macro-trends</span>
+        <span class="chip c-reg">Flag suspicious tonnage or material patterns for audit</span>
+        <span class="chip c-reg">Validate data and methods via manual cross-checking</span>
+        <span class="chip c-gap">No integrated analytical view — RPD and PowerBI separate</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Monitor fee collection totals against expected revenue</span>
+        <span class="chip c-reg">Spot-check producer obligations against submitted POM data</span>
+        <span class="chip c-na">Fee calculation handled by PackUK / PayCal</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Accredit reprocessors and exporters (AATF/AE)</span>
+        <span class="chip c-reg">Oversee PRN/PERN issuance integrity via NPWD</span>
+        <span class="chip c-reg">Reconcile PRN evidence against producer obligation</span>
+        <span class="chip c-reg">Audit reprocessors and exporters periodically</span>
+        <span class="chip c-gap">PRN market unregulated — price volatility not managed by regulator</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Review PRN evidence; approve or reject</span>
+        <span class="chip c-reg">Monitor for free-riders and non-payers</span>
+        <span class="chip c-reg">Initiate enforcement for late payment or data gaps</span>
+        <span class="chip c-reg">Issue enforcement notices / civil sanctions</span>
+        <span class="chip c-gap">No automated enforcement triggers — action is reactive</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Define and maintain eligibility thresholds and GOV.UK guidance</span>
+        <span class="chip c-reg">Review and calibrate eligibility tool accuracy periodically</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-auto">Exception-based review — standard cases auto-approved; flagged cases to manual queue</span>
+        <span class="chip c-auto">Automated identity pre-screening against offence/insolvency datasets</span>
+        <span class="chip c-auto">Registration number auto-assigned on approval</span>
+        <span class="chip c-auto">PackUK notified automatically; public register updated in real time</span>
+        <span class="chip c-auto">Algorithmic free-rider and drop-off detection (Companies House cross-reference)</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Audit trail access — who changed what and when</span>
+        <span class="chip c-reg">Monitor CSO switching — ensure total obligation coverage maintained</span>
+        <span class="chip c-na">Standard account changes — no regulator involvement needed</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Monitor integrated data analytics — anomalies surfaced in-platform</span>
+        <span class="chip c-reg">Flag suspicious tonnage or material patterns for targeted audit</span>
+        <span class="chip c-auto">Automated anomaly detection with confidence scoring — reduces manual review</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Monitor fee collection totals against expected revenue</span>
+        <span class="chip c-reg">Spot-check producer obligations via unified obligations view</span>
+        <span class="chip c-reg">Accredit and audit reprocessors/exporters (AATF/AE)</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Exception-based PRN evidence review — approved automatically for standard cases</span>
+        <span class="chip c-auto">Status auto-updates to Compliant on approval</span>
+        <span class="chip c-auto">Automated enforcement triggers for persistent non-compliance flags</span>
+        <span class="chip c-reg">Issue enforcement notices / civil sanctions (complex cases remain manual)</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── SYSTEMS ─── -->
+  <div class="sw sw-systems">
+    <div class="swl"><span class="swl-t">Systems &amp; tools</span><span class="swl-s">Technology at each stage</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">GOV.UK guidance and eligibility pages</span>
+        <span class="chip c-sys">Eligibility checker (GOV.UK service)</span>
+        <span class="chip c-sys">INCPEN / WRAP industry guidance portals</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID — identity provider</span>
+        <span class="chip c-sys">Companies House API — organisation pre-fill</span>
+        <span class="chip c-sys">GOV.UK Pay — registration fee</span>
+        <span class="chip c-sys">GOV.UK Notify — confirmation emails</span>
+        <span class="chip c-sys">EPR digital service — registration module</span>
+        <span class="chip c-sys">IDM — identity and access management</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">EPR registration module</span>
+        <span class="chip c-sys">Public register (GOV.UK)</span>
+        <span class="chip c-sys">Regulator workflow / admin tool</span>
+        <span class="chip c-sys">GOV.UK Notify — decision emails</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD — Report Packaging Data (submission portal)</span>
+        <span class="chip c-sys">Validation engine (CSV rules checker)</span>
+        <span class="chip c-sys">Data repository (POM records)</span>
+        <span class="chip c-sys">PowerBI — regulator analytics (separate from RPD)</span>
+        <span class="chip c-sys">GOV.UK Notify — deadline reminders</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">PackUK producer portal</span>
+        <span class="chip c-sys">PayCal — disposal fee calculation engine</span>
+        <span class="chip c-sys">GOV.UK Pay — invoice payment</span>
+        <span class="chip c-sys">PackUK reconciliation and distribution system</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">NPWD — National Packaging Waste Database</span>
+        <span class="chip c-sys">PRN marketplaces (external / third-party)</span>
+        <span class="chip c-sys">AATF/AE accreditation registry</span>
+        <span class="chip c-sys">PRN issuance module within NPWD</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Regulator case management (SmartView)</span>
+        <span class="chip c-sys">Compliance monitoring dashboard</span>
+        <span class="chip c-sys">NPWD — evidence verification</span>
+        <span class="chip c-sys">Public register — enforcement decisions</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">GOV.UK multi-step eligibility tool</span>
+        <span class="chip c-sys">Eligibility rules engine (threshold logic)</span>
+        <span class="chip c-sys">Result generator — personalised determination page</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Defra ID — identity provider</span>
+        <span class="chip c-sys">Companies House API — org pre-fill + data carry-forward</span>
+        <span class="chip c-sys">GOV.UK Pay — registration fee with completeness gate</span>
+        <span class="chip c-sys">GOV.UK Notify — confirmation and decision emails</span>
+        <span class="chip c-new">EPR registration platform — auto-approval engine + exception queue</span>
+        <span class="chip c-sys">User management and delegation service</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Account management dashboard (EPR platform)</span>
+        <span class="chip c-sys">Organisation service (RBAC, audit log)</span>
+        <span class="chip c-sys">CSO relationship registry</span>
+        <span class="chip c-new">EPR Organisation API — GET/PATCH /organisation endpoint</span>
+        <span class="chip c-sys">API token service</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">RPD — CSV upload + submission API endpoint</span>
+        <span class="chip c-sys">Validation engine (rules checker)</span>
+        <span class="chip c-new">Integrated analytics — replaces PowerBI split</span>
+        <span class="chip c-sys">POM data repository</span>
+        <span class="chip c-sys">GOV.UK Notify — deadline reminders</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-new">Unified obligations platform (fees + PRN evidence in one place)</span>
+        <span class="chip c-new">Obligation calculation engine (transparent, auditable)</span>
+        <span class="chip c-new">Fee forecast service</span>
+        <span class="chip c-sys">GOV.UK Pay — fee payment</span>
+        <span class="chip c-sys">PRN evidence repository (linked to obligation record)</span>
+        <span class="chip c-sys">PackUK distribution and reconciliation system</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-new">Certification service — auto-triggers on evidence approval</span>
+        <span class="chip c-sys">Compliance monitoring dashboard (integrated)</span>
+        <span class="chip c-sys">Regulator admin tool (exception-based queue)</span>
+        <span class="chip c-auto">Public register — real-time update from source system</span>
+        <span class="chip c-sys">Enforcement case management</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── DATA ─── -->
+  <div class="sw sw-data">
+    <div class="swl"><span class="swl-t">Data</span><span class="swl-s">Key data entities at each stage</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Turnover band (£1m / £2m thresholds)</span>
+        <span class="chip c-data">Packaging tonnage handled (25t / 50t)</span>
+        <span class="chip c-data">Packaging activities performed (8 categories)</span>
+        <span class="chip c-data">Corporate group membership (Y/N)</span>
+        <span class="chip c-data">Eligibility determination result</span>
+        <span class="chip c-data">Registration location / jurisdiction</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Defra ID credentials and account details</span>
+        <span class="chip c-data">Company Registration Number (CRN)</span>
+        <span class="chip c-data">Organisation address and directors (pre-filled)</span>
+        <span class="chip c-data">Approved person: name, role, contact, authority</span>
+        <span class="chip c-data">Reporting route selection (Direct / CSO)</span>
+        <span class="chip c-data">Registration fee payment confirmation</span>
+        <span class="chip c-data">Team member details: name, email, role, permissions</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Registration number</span>
+        <span class="chip c-data">Registration status (Pending / Approved / Rejected)</span>
+        <span class="chip c-data">Regulator jurisdiction</span>
+        <span class="chip c-data">Public register entry</span>
+        <span class="chip c-data">PackUK notification record</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Packaging POM weight by material type (H1 / H2)</span>
+        <span class="chip c-data">Submission date and status</span>
+        <span class="chip c-data">Validation error log (row-level)</span>
+        <span class="chip c-data">Submission confirmation reference</span>
+        <span class="chip c-data">Anomaly flags (regulator-facing)</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Disposal fee amount (per producer)</span>
+        <span class="chip c-data">Admin fee amount</span>
+        <span class="chip c-data">Notice of Liability reference</span>
+        <span class="chip c-data">Payment status and confirmation</span>
+        <span class="chip c-data">Fund distribution records</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">PRN tonnage obligation (by material type)</span>
+        <span class="chip c-data">PRN / PERN certificate numbers</span>
+        <span class="chip c-data">Reprocessor / exporter identity (AATF/AE number)</span>
+        <span class="chip c-data">Evidence submission date and status</span>
+        <span class="chip c-gap">PRN evidence (NPWD) and fee data (PackUK) in separate systems</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Compliance status (Pending / Compliant / At Risk)</span>
+        <span class="chip c-data">Compliance certificate ID and issue date</span>
+        <span class="chip c-data">Enforcement case reference (if applicable)</span>
+        <span class="chip c-data">Audit trail — who changed what and when</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Corporate group membership, charity status, trading status</span>
+        <span class="chip c-data">Packaging tonnage band (25t / 50t)</span>
+        <span class="chip c-data">Annual turnover band (£1m / £2m)</span>
+        <span class="chip c-data">Packaging activities performed (8 types)</span>
+        <span class="chip c-data">Registration location / jurisdiction</span>
+        <span class="chip c-data">Eligibility determination result (carried to registration)</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Defra ID account details</span>
+        <span class="chip c-data">CRN — locked; carried from Companies House</span>
+        <span class="chip c-data">Organisation address and directors (pre-filled)</span>
+        <span class="chip c-data">Approved person: name, role, contact, authority</span>
+        <span class="chip c-data">Reporting route (Direct / CSO) + CSO relationship</span>
+        <span class="chip c-data">Registration fee payment confirmation</span>
+        <span class="chip c-data">Registration number (auto-assigned on approval)</span>
+        <span class="chip c-data">Team member details: name, email, role, permissions</span>
+        <span class="chip c-new">Identity pre-screening result + fit-and-proper flag</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Business details — CRN (locked) / editable contact fields</span>
+        <span class="chip c-data">Approved person and delegate details + permissions</span>
+        <span class="chip c-data">CSO relationship: route, ID, start/end dates</span>
+        <span class="chip c-data">User access audit trail (who changed what, when)</span>
+        <span class="chip c-new">API token — generated per producer system integration</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Packaging POM weight by material type (H1 / H2)</span>
+        <span class="chip c-data">Submission date, status, method (CSV / API)</span>
+        <span class="chip c-data">Validation error log (row-level)</span>
+        <span class="chip c-data">Anomaly flags with confidence scores</span>
+        <span class="chip c-new">Integrated analytics data — macro trends, comparators</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Disposal fee amount (transparent calculation basis)</span>
+        <span class="chip c-data">Admin fee amount</span>
+        <span class="chip c-data">PRN tonnage obligation (by material type)</span>
+        <span class="chip c-data">Notice of Liability reference and issue date</span>
+        <span class="chip c-data">Payment status and confirmation</span>
+        <span class="chip c-data">PRN / PERN certificate numbers and issuing AATF/AE</span>
+        <span class="chip c-new">Fee forecast — projected liability before NoL</span>
+        <span class="chip c-new">Unified obligation record — fees + PRN in single view</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-data">Compliance status (Pending / At Risk / Compliant)</span>
+        <span class="chip c-data">Compliance certificate ID and issue date</span>
+        <span class="chip c-data">Enforcement case reference (if applicable)</span>
+        <span class="chip c-data">Audit trail — timestamped change log</span>
+        <span class="chip c-new">Free-rider and drop-off detection flags</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── PAIN POINTS ─── -->
+  <div class="sw sw-pain">
+    <div class="swl"><span class="swl-t">Pain points &amp; moments</span><span class="swl-s">Gaps, friction, design constraints</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">Threshold definitions complex — large vs small boundary unclear without specialist help</span>
+        <span class="chip c-pain">Borderline cases require trade body or consultant advice</span>
+        <span class="chip c-pain">No single authoritative self-service eligibility tool</span>
+        <span class="chip c-mot">Am I in scope? — producers need an instant, confident answer</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">Returning users treated as new — no account memory</span>
+        <span class="chip c-pain">Companies House data sometimes outdated — manual correction needed</span>
+        <span class="chip c-pain">Delegation managed by paper form and email, not in-service</span>
+        <span class="chip c-pain">No cross-regime identity — separate registrations for packaging, batteries, WEEE</span>
+        <span class="chip c-mot">Is my organisation set up correctly? — magic moment when details pre-fill</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">Resubmission required for minor data errors — no in-line correction</span>
+        <span class="chip c-pain">Statutory timeframe for regulator review not always met</span>
+        <span class="chip c-mot">Am I officially registered? — relief when registration number arrives</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">Validation error messages unclear — expert interpretation often required</span>
+        <span class="chip c-pain">No API submission for direct reporters — manual CSV only</span>
+        <span class="chip c-pain">RPD and PowerBI are separate — no integrated regulator view</span>
+        <span class="chip c-pain">H1/H2 cadence — no in-year visibility for regulators</span>
+        <span class="chip c-mot">Has my data been accepted? — anxious wait for confirmation</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">No forecasting tools — producers cannot project fee liability</span>
+        <span class="chip c-pain">'Black box' PayCal calculation — distrust; schemes cannot verify</span>
+        <span class="chip c-pain">Fee payments held outside NPWD — no single financial view</span>
+        <span class="chip c-mot">Do I clearly understand what I owe? — confusion at first NoL is common</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">PRN obligation (NPWD) and fee data (PackUK) in separate systems</span>
+        <span class="chip c-pain">PRN market price volatility — no predictability for producers</span>
+        <span class="chip c-pain">PRN fraud risk — duplicate or invalid certificates hard to detect</span>
+        <span class="chip c-pain">Small producers confused about PRN exemption</span>
+        <span class="chip c-mot">Am I compliant with recycling obligation? — hard to confirm without contacting PackUK</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">No automated enforcement triggers — regulator action is reactive</span>
+        <span class="chip c-pain">Fear of inadvertent non-compliance due to complex rules</span>
+        <span class="chip c-pain">Compliance certificate process not fully automated — delayed</span>
+        <span class="chip c-pain">Non-compliance discovered late — producers not warned when At Risk</span>
+        <span class="chip c-mot">Am I officially compliant? — the green tick / certificate is the relief moment</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells — moments of improvement -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Instant clear result — no more reading 50-page guidance PDFs</span>
+        <span class="chip c-opp">Contextual help in-tool reduces borderline confusion</span>
+        <span class="chip c-mot">"I know immediately whether I need to register"</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Pre-fill from Companies House removes data re-entry</span>
+        <span class="chip c-opp">Completeness gate prevents wasted regulator time on incomplete applications</span>
+        <span class="chip c-opp">Delegation managed in-service — no paper forms or email chains</span>
+        <span class="chip c-opp">Standard cases register in one session without chasing</span>
+        <span class="chip c-mot">"I registered in one sitting. Details were already there."</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Self-serve CSO switching online — no paper form or weeks of delay</span>
+        <span class="chip c-opp">API token enables ERP and producer system integration</span>
+        <span class="chip c-opp">Account management no longer requires support calls for routine changes</span>
+        <span class="chip c-mot">"I switched CSO online in 5 minutes."</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">API submission for large producers and CSOs — no manual CSV processing</span>
+        <span class="chip c-opp">Integrated analytics removes PowerBI disconnect for regulators</span>
+        <span class="chip c-mot">"Our ERP submits directly. No spreadsheet prep."</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Transparent fee calculation — restores producer and scheme trust</span>
+        <span class="chip c-opp">Fee forecast lets producers plan before Notice of Liability arrives</span>
+        <span class="chip c-opp">Unified obligations view — fees and PRN evidence in one dashboard</span>
+        <span class="chip c-mot">"I can see what I owe and why before the invoice lands."</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Proactive At Risk alert — time to act before deadline passes</span>
+        <span class="chip c-opp">Status auto-updates — no waiting for manual regulator confirmation</span>
+        <span class="chip c-opp">Automated enforcement triggers reduce reactive-only oversight</span>
+        <span class="chip c-mot">"I got a warning two weeks before the deadline. Had time to upload the PRNs."</span>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ─── OPPORTUNITIES ─── -->
+  <div class="sw sw-opp">
+    <div class="swl"><span class="swl-t">Opportunities</span><span class="swl-s">Design and policy interventions</span></div>
+    <!-- AS-IS: 7 cells -->
+    <div class="swb v-asis">
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Single authoritative eligibility tool — plain-language result</span>
+        <span class="chip c-opp">Pre-populate eligibility result into registration journey</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Shared producer identity across packaging, batteries, WEEE — register once</span>
+        <span class="chip c-opp">Magic moment: pre-fill org details from Companies House</span>
+        <span class="chip c-opp">In-service delegation management — replace paper form</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Auto-assign registration number on approval</span>
+        <span class="chip c-opp">Real-time public register update from source system</span>
+        <span class="chip c-opp">Automated free-rider detection via Companies House cross-reference</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">API submission for large producers and compliance schemes</span>
+        <span class="chip c-opp">Embed analytics into RPD — remove PowerBI split</span>
+        <span class="chip c-opp">In-year data submission for earlier regulator visibility</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Fee forecast tool — let producers see projected liability before NoL</span>
+        <span class="chip c-opp">Publish PayCal methodology — restore producer trust</span>
+        <span class="chip c-opp">Unified view: combine PackUK fee data and NPWD evidence</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Unified compliance dashboard: PRN evidence + fee payment in one view</span>
+        <span class="chip c-opp">PRN fraud detection — cross-reference issued vs claimed certificates</span>
+        <span class="chip c-opp">Clear PRN exemption signposting for small producers</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Automated compliance status update when evidence verified</span>
+        <span class="chip c-opp">Proactive 'At Risk' alert — notify producers before deadline</span>
+        <span class="chip c-opp">Automated enforcement triggers based on data flags</span>
+      </div></div>
+    </div>
+    <!-- TO-BE: 6 cells — open questions and next-horizon opportunities -->
+    <div class="swb v-tobe">
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Cross-regime identity — one Defra ID and registration for packaging, batteries, WEEE</span>
+        <span class="chip c-opp">Eligibility data shared across regimes — no re-entry for multi-regime obligors</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">GOV.UK One Login integration as Defra ID evolves</span>
+        <span class="chip c-opp">Corporate group consolidation — register group once, members auto-enrolled</span>
+        <span class="chip c-opp">Trust framework for Companies House delegated authority</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Producer dashboard aggregates obligations across packaging, batteries, WEEE — single compliance view</span>
+        <span class="chip c-opp">Proactive notifications: upcoming deadlines, legislative changes</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Granular / quarterly submission cadence for earlier regulator visibility</span>
+        <span class="chip c-opp">Benchmarking — producers compare their POM data vs sector peers</span>
+        <span class="chip c-opp">Predictive analytics — project obligations at year-end from partial data</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Government-facilitated PRN marketplace — improve price transparency and reduce fraud</span>
+        <span class="chip c-opp">PRN obligation auto-matched to issued certificates — remove manual upload step</span>
+        <span class="chip c-opp">Modulated fees linked to material recyclability and eco-design outcomes</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp">Compliance confidence score — producers see risk trajectory, not just binary status</span>
+        <span class="chip c-opp">Regulator risk-based targeting — enforcement resources focused on highest-risk actors</span>
+        <span class="chip c-opp">Outcome reporting — scheme performance data published for transparency</span>
+      </div></div>
+    </div>
+  </div>
+
+</div><!-- /bp-canvas -->
+
+<script>
+let zoom='overview', actor='all', focusedS=null, view='asis';
+const lv={'.sw-storyboard':true,'.sw-producer':true,'.sw-frontstage':true,'.sw-backstage':true,'.sw-packuk':true,'.sw-regulator':true,'.sw-systems':true,'.sw-data':true,'.sw-pain':false,'.sw-opp':true};
+const ACTOR_CHIPS={sp:['c-sp','c-all'],lp:['c-lp','c-cs','c-all'],cs:['c-cs','c-lp','c-all']};
+
+const OV_TEXT = {
+  asis: {
+    meta: 'AS-IS Service Blueprint &nbsp;·&nbsp; EPR for Packaging',
+    title: 'Packaging EPR — how the service works today',
+    sub: 'Seven stages from awareness to compliance. Covers small and large producer routes, compliance scheme (CSO) intermediaries, PackUK as scheme administrator, and the RPD/NPWD data infrastructure.',
+    hdr: 'AS-IS &nbsp;·&nbsp; 7 service stages &nbsp;·&nbsp; Producer, PackUK, Regulator &nbsp;·&nbsp; DEFRA Discovery 2025'
+  },
+  tobe: {
+    meta: 'TO-BE Service Blueprint &nbsp;·&nbsp; EPR for Packaging',
+    title: 'Packaging EPR — how the service could work',
+    sub: 'Six stages: aware, account & register, manage account, submit data, obligations & fees, stay compliant. Automation reduces friction; unified views replace fragmented systems; producers self-serve more.',
+    hdr: 'TO-BE &nbsp;·&nbsp; 6 service stages &nbsp;·&nbsp; Future state &nbsp;·&nbsp; DEFRA Discovery 2025'
+  }
+};
+
+function setView(v){
+  view = v;
+  document.body.classList.toggle('v-tobe', v === 'tobe');
+  document.getElementById('v-asis-btn').classList.toggle('on', v === 'asis');
+  document.getElementById('v-tobe-btn').classList.toggle('on', v === 'tobe');
+  const t = OV_TEXT[v];
+  document.getElementById('ov-meta').innerHTML = t.meta;
+  document.getElementById('ov-title').textContent = t.title;
+  document.getElementById('ov-sub').textContent = t.sub;
+  document.getElementById('hdr-sub').innerHTML = t.hdr;
+  focusedS = null;
+  if(zoom === 'deep') syncH();
+}
+
+function setZoom(z){
+  zoom=z; document.body.dataset.zoom=z;
+  document.getElementById('z-ov').classList.toggle('on',z==='overview');
+  document.getElementById('z-bp').classList.toggle('on',z==='deep');
+  if(z==='deep') syncH();
+}
+function goDeep(n){
+  setZoom('deep');
+  const prefix = view === 'tobe' ? 'tobe-' : '';
+  const el = document.getElementById(prefix + 'shc-' + n);
+  if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function toggleFP(){document.getElementById('fp').classList.toggle('open')}
+function setActor(a,btn){
+  actor=a; document.body.dataset.actor=a;
+  document.querySelectorAll('.ap').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.sw-producer .chip').forEach(c=>{
+    if(a==='all'){c.classList.remove('actor-chip-dim');return}
+    const show=(ACTOR_CHIPS[a]||[]).some(cls=>c.classList.contains(cls))||c.classList.contains('c-div');
+    c.classList.toggle('actor-chip-dim',!show);
+  });
+  badge();
+}
+function togLane(sel,btn){
+  lv[sel]=!btn.classList.contains('on');
+  btn.classList.toggle('on',lv[sel]);
+  document.querySelectorAll(sel).forEach(r=>r.classList.toggle('hidden',!lv[sel]));
+  if(sel==='.sw-pain') document.body.classList.toggle('pain-hidden',!lv[sel]);
+  badge();
+}
+function badge(){
+  const h=Object.values(lv).filter(v=>!v).length+(actor!=='all'?1:0);
+  const b=document.getElementById('fbadge');
+  b.textContent=h>0?h:'';
+}
+function focusS(n,el){
+  const selector = view === 'tobe' ? '.shdr.v-tobe .shc' : '.shdr.v-asis .shc';
+  const cellSelector = view === 'tobe' ? '.swb.v-tobe .swc' : '.swb.v-asis .swc';
+  const hs = document.querySelectorAll(selector);
+  if(focusedS===n){
+    focusedS=null;
+    hs.forEach(h=>{h.classList.remove('dimmed','focused')});
+    document.querySelectorAll(cellSelector).forEach(c=>{c.classList.remove('dimmed','focused')});
+  } else {
+    focusedS=n;
+    hs.forEach((h,i)=>{h.classList.toggle('dimmed',i!==n-1);h.classList.toggle('focused',i===n-1)});
+    document.querySelectorAll('.swb.v-asis, .swb.v-tobe').forEach(body=>{
+      if((view==='asis'&&body.classList.contains('v-asis'))||(view==='tobe'&&body.classList.contains('v-tobe'))){
+        body.querySelectorAll('.swc').forEach((c,i)=>{c.classList.toggle('dimmed',i!==n-1);c.classList.toggle('focused',i===n-1)});
+      }
+    });
+  }
+}
+function setPF(fmt){
+  const cfg={panoramic:{size:'1200mm 520mm',col:'192px',fs:'13px'},a1:{size:'841mm 594mm',col:'192px',fs:'13px'},a3:{size:'420mm 297mm',col:'150px',fs:'11px'},a4:{size:'297mm 210mm',col:'100px',fs:'10px'}};
+  const c=cfg[fmt]||cfg.panoramic;
+  let el=document.getElementById('dps');
+  if(!el){el=document.createElement('style');el.id='dps';el.media='print';document.head.appendChild(el)}
+  el.textContent=`@page{size:${c.size}}:root{--col-min:${c.col}}html,body{font-size:${c.fs}!important}`;
+}
+function syncH(){
+  const h=Math.ceil(document.getElementById('shell').getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--sticky-h',h+'px');
+}
+(function init(){
+  Object.entries(lv).forEach(([s,v])=>{
+    document.querySelectorAll(s).forEach(r=>r.classList.toggle('hidden',!v));
+    if(!v&&s==='.sw-pain') document.body.classList.add('pain-hidden');
+  });
+  badge();
+  syncH();
+  window.addEventListener('resize',syncH);
+})();
+</script>
+</body>
+</html>
