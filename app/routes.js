@@ -8,9 +8,6 @@ const express = require('express')
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-// Serve SD artefact static assets (images, etc.) from the views/SD folder
-router.use('/SD', express.static(path.join(__dirname, 'views/SD')))
-
 // Logging session data 
  
  router.use((req, res, next) => { 
