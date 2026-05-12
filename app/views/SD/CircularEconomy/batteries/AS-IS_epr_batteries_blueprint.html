@@ -54,6 +54,7 @@ html {
   --r-needs:      #f0fdf4;
   --r-capabilities: #f5f3ff;
   --r-lov:       #fee2e2;
+  --r-shared:    #fdf4ff;
 
   /* Layout */
   --col-min:     300px;
@@ -331,6 +332,8 @@ body {
 .sw-pain .sw-lbl      { border-right-color: #fca5a5; }
 .sw-opp .sw-cell      { background: var(--r-opp); }
 .sw-opp .sw-lbl       { border-right-color: #6ee7b7; }
+.sw-shared .sw-cell   { background: var(--r-shared); }
+.sw-shared .sw-lbl    { border-right-color: #d8b4fe; }
 
 /* Line of visibility */
 .sw-lov {
@@ -1002,7 +1005,7 @@ body { background: #faf9f7; }
           <button class="pill lane-pill" data-target=".sw-consumer" onclick="toggleLane('.sw-consumer', this)">Consumer</button>
           <button class="pill lane-pill on" data-target=".sw-needs" onclick="toggleLane('.sw-needs', this)">Needs</button>
           <button class="pill lane-pill on" data-target=".sw-tech" onclick="toggleLane('.sw-tech', this)">Touchpoints</button>
-          <button class="pill lane-pill on" data-target=".sw-bcs" onclick="toggleLane('.sw-bcs', this)">BCS</button>
+          <button class="pill lane-pill on" data-target=".sw-bcs" onclick="toggleLane('.sw-bcs', this)">Shared services</button>
           <button class="pill lane-pill on" data-target=".sw-capabilities" onclick="toggleLane('.sw-capabilities', this)">Capabilities</button>
           <button class="pill lane-pill on" data-target=".sw-abto" onclick="toggleLane('.sw-abto', this)">ABTO/ABE</button>
           <button class="pill lane-pill on" data-target=".sw-ea" onclick="toggleLane('.sw-ea', this)">Backstage</button>
@@ -1628,7 +1631,7 @@ body { background: #faf9f7; }
 <div class="sw sw-npwd" id="sw-npwd">
   <div class="sw-lbl" style="background:var(--r-npwd)"><div class="sw-lbl-inner"><div class="sw-lbl-title">NPWD</div><div class="sw-lbl-sub">system &amp; platform actions</div></div></div>
   <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD interaction — pre-service research moment</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ Static 6-digit PIN auth — no MFA, no OIDC/OAuth, no session expiry</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div></div></div>
   <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">Run MDS server-side validation → generate per-member error XLSX if failed</div>
     <div class="chip c-sys">Auto-approve small producer registration on PIN submission — no queue</div>
     <div class="chip c-sys">Assign BPRN on registration approval</div>
@@ -1638,7 +1641,8 @@ body { background: #faf9f7; }
     <div class="chip c-sys">Lock Q2/Q3/Q4 until Q1 is accepted in same compliance year</div>
     <div class="chip c-sys">Calculate indicative obligation: 3-year rolling POM average × 45%</div></div></div>
   <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">Accept quarterly waste data upload (same file as Stage 2 POM)</div>
-    <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div></div></div>
+    <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div>
+    <div class="chip c-gap">⚠ POM and waste data coupled in one file — a single upload failure blocks both data streams</div></div></div>
   <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">Manage 10-state OE approval pipeline (Started → Approved / Refused)</div>
     <div class="chip c-sys">Issue BT/BS/BE approval codes on approval</div>
     <div class="chip c-sys">Accept BEN creation with PIN confirmation — route to nominated scheme</div>
