@@ -85,32 +85,45 @@
   <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Producer register dashboard</h1>
 
   <h2 class="govuk-heading-m govuk-!-margin-bottom-4">At a glance</h2>
-  <div class="govuk-grid-row govuk-!-margin-bottom-4">
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Unique organisations</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-orgs">—</p>
-    </div>
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Large producers</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-large">—</p>
-    </div>
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Small producers</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-small">—</p>
-    </div>
-  </div>
   <div class="govuk-grid-row govuk-!-margin-bottom-8">
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Compliance schemes</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-schemes">—</p>
-    </div>
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Subject to disposal fee</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-fee">—</p>
-    </div>
-    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-4">
-      <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Recycling obligations</h3>
-      <p class="govuk-body-l govuk-!-font-weight-bold govuk-!-margin-bottom-0" id="pr-stat-recycle">—</p>
+    <div class="govuk-grid-column-full">
+      <p class="govuk-body govuk-!-margin-bottom-4" id="pr-at-glance-intro">
+        Based on the public register snapshot, here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).
+      </p>
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Producer registration summary</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Registration type</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Large producers</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Small producers</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Total producers</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Direct (no scheme)</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-total">—</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Indirect (with scheme)</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-total">—</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-bold">Grand total</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-total-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-total-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-grand-total">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="govuk-body-s govuk-hint govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+        <strong>Direct</strong> = no compliance scheme name on the row. <strong>Indirect</strong> = row has a compliance scheme. <strong>Large</strong> = Large/Small value L; any other value is counted as <strong>small</strong>.
+      </p>
     </div>
   </div>
 
@@ -160,7 +173,7 @@
       <section class="pr-map-section" aria-labelledby="pr-heading-map">
         <h2 class="govuk-heading-m" id="pr-heading-map">Geographic distribution</h2>
         <p class="govuk-hint govuk-!-margin-bottom-4">
-          Unique organisations per local authority district (ONS December 2022 UK BGC boundaries). Labels use postcodes.io (admin district first, then county, then region), matched to ONS <code class="govuk-body-s">LAD22NM</code> where possible. Hover a district for counts. Districts with no matched data stay neutral.
+          Unique register entries per local authority district (each row counted once by subsidiary ID if present, otherwise by organisation ID). ONS December 2022 UK BGC boundaries. Labels use postcodes.io (admin district first, then county, then region), matched to ONS <code class="govuk-body-s">LAD22NM</code> where possible. Hover a district for counts. Districts with no matched data stay neutral.
         </p>
         <div id="pr-map" class="govuk-!-margin-bottom-0" aria-label="Map of England, Scotland, Wales and Northern Ireland by local authority district"></div>
         <div id="pr-map-legend" class="govuk-!-margin-top-3 govuk-!-margin-bottom-0" role="region" aria-label="Map key" hidden></div>
@@ -172,10 +185,10 @@
 
   {% set aboutRegisterDataHtml %}
     <p class="govuk-body-l govuk-!-margin-bottom-4">
-      Counts and charts from the latest Defra public register CSV, loaded through this prototype. Figures update when the server refreshes its copy of the file (at most once every 24 hours).
+      Counts and charts from the Defra public register snapshot <strong>23 April 2026</strong> (<code class="govuk-body-s">Public_Register_Producers_23_April_2026.csv</code>), bundled in this prototype. If the bundled file is removed, the server falls back to downloading the same filename from Defra (cached at most once every 24 hours).
     </p>
     <p class="govuk-body govuk-!-margin-bottom-4" id="pr-about-register-meta">Loading register…</p>
-    <p class="govuk-body govuk-!-margin-bottom-4">Figures are worked out in the browser from a JSON snapshot served by this prototype. The underlying file is Defra’s public register of producers.</p>
+    <p class="govuk-body govuk-!-margin-bottom-4">Figures are worked out in the browser from a JSON snapshot served by this prototype. Duplicate CSV rows are removed server-side: one row per subsidiary ID when present, otherwise one row per organisation ID. The underlying file is Defra’s public register of producers.</p>
     <ul class="govuk-list govuk-list--bullet">
       <li><a class="govuk-link" href="{{ publicRegisterCsvUrl }}" target="_blank" rel="noopener noreferrer">Public register of producers (Defra)</a></li>
       <li>Snapshot endpoint: <code class="govuk-body-s">/testing/producer-register-json</code> (parsed on the server; the Defra CSV is downloaded at most every 24 hours)</li>
@@ -266,23 +279,32 @@
     return s || null
   }
 
+  /** Match server dedupe: one row per subsidiary ID when set, else per organisation ID. */
+  function registerEntityKey (r) {
+    var sub = String(r['Subsidiary ID'] == null ? '' : r['Subsidiary ID']).trim()
+    if (sub) return 'S:' + sub
+    var org = String(r['Organisation ID'] == null ? '' : r['Organisation ID']).trim()
+    if (org) return 'O:' + org
+    return null
+  }
+
   function fmt (n) {
     return Number(n).toLocaleString('en-GB')
   }
 
-  /** One marker weight per postcode: count of distinct Organisation IDs at that postcode (not register rows). */
+  /** One marker weight per postcode: count of distinct register entities (subsidiary ID else organisation ID). */
   function extractPostcodeCounts (rows) {
-    var postcodeOrgSets = new Map()
+    var postcodeEntitySets = new Map()
     rows.forEach(function (r) {
-      var oid = String(r['Organisation ID'] || '').trim()
-      if (!oid) return
+      var ek = registerEntityKey(r)
+      if (!ek) return
       var pc = normalisePostcode(r['Postcode'])
       if (!pc) return
-      if (!postcodeOrgSets.has(pc)) postcodeOrgSets.set(pc, new Set())
-      postcodeOrgSets.get(pc).add(oid)
+      if (!postcodeEntitySets.has(pc)) postcodeEntitySets.set(pc, new Set())
+      postcodeEntitySets.get(pc).add(ek)
     })
     var postcodeCounts = new Map()
-    postcodeOrgSets.forEach(function (set, pc) {
+    postcodeEntitySets.forEach(function (set, pc) {
       postcodeCounts.set(pc, set.size)
     })
     return postcodeCounts
@@ -294,34 +316,41 @@
     var orgHasSmall = {}
     var orgHasSchemeRow = {}
     var orgHasDirectRow = {}
-    var orgDisposalFee = {}
-    var orgRecycle = {}
     var nationRowCounts = {}
     var schemeOrgSets = {}
+    var directLarge = 0
+    var directSmall = 0
+    var indirectLarge = 0
+    var indirectSmall = 0
 
     rows.forEach(function (r) {
-      var oid = String(r['Organisation ID'] || '').trim()
-      if (!oid) return
-      orgIds.add(oid)
-
-      var ls = String(r['Large/Small'] || '').trim().toUpperCase()
-      if (ls === 'L') orgHasLarge[oid] = true
-      if (ls === 'S') orgHasSmall[oid] = true
-
+      var ek = registerEntityKey(r)
+      if (!ek) return
       var sch = String(r['Name of compliance scheme'] || '').trim()
+      var ls = String(r['Large/Small'] || '').trim().toUpperCase()
+      var isLarge = ls === 'L'
       if (sch) {
-        orgHasSchemeRow[oid] = true
-        if (!schemeOrgSets[sch]) schemeOrgSets[sch] = new Set()
-        schemeOrgSets[sch].add(oid)
+        if (isLarge) indirectLarge++
+        else indirectSmall++
       } else {
-        orgHasDirectRow[oid] = true
+        if (isLarge) directLarge++
+        else directSmall++
       }
 
-      if (String(r['Required to pay disposal fee'] || '').trim().toLowerCase() === 'yes') {
-        orgDisposalFee[oid] = true
-      }
-      if (String(r['Subject to recycling and certification obligations'] || '').trim().toLowerCase() === 'yes') {
-        orgRecycle[oid] = true
+      var oid = String(r['Organisation ID'] || '').trim()
+      if (oid) orgIds.add(oid)
+
+      if (oid && ls === 'L') orgHasLarge[oid] = true
+      if (oid && ls === 'S') orgHasSmall[oid] = true
+
+      if (oid) {
+        if (sch) {
+          orgHasSchemeRow[oid] = true
+          if (!schemeOrgSets[sch]) schemeOrgSets[sch] = new Set()
+          schemeOrgSets[sch].add(oid)
+        } else {
+          orgHasDirectRow[oid] = true
+        }
       }
 
       var nat = resolveRowNation(r, pcNationMap || new Map())
@@ -348,13 +377,28 @@
     })
     schemeList.sort(function (a, b) { return b.count - a.count })
 
+    var directTotal = directLarge + directSmall
+    var indirectTotal = indirectLarge + indirectSmall
+    var totalLarge = directLarge + indirectLarge
+    var totalSmall = directSmall + indirectSmall
+    var grandTotal = directTotal + indirectTotal
+
     return {
-      uniqueOrgs: orgIds.size,
+      uniqueOrgs: rows.length,
       largeOrgs: largeOrgs,
       smallOrgs: smallOrgs,
       schemeCount: schemeList.length,
-      disposalFeeOrgs: Object.keys(orgDisposalFee).length,
-      recycleOrgs: Object.keys(orgRecycle).length,
+      registrationSummary: {
+        directLarge: directLarge,
+        directSmall: directSmall,
+        directTotal: directTotal,
+        indirectLarge: indirectLarge,
+        indirectSmall: indirectSmall,
+        indirectTotal: indirectTotal,
+        totalLarge: totalLarge,
+        totalSmall: totalSmall,
+        grandTotal: grandTotal
+      },
       nationRowCounts: nationRowCounts,
       schemesAll: schemeList,
       viaSchemeOrgs: viaScheme,
@@ -477,7 +521,7 @@
               label: function (c) {
                 var raw = c.raw
                 var pct = nationTotal ? (Number(raw) / nationTotal * 100).toFixed(1) : '0'
-                return ' ' + fmt(raw) + ' rows (' + pct + '%)'
+                return ' ' + fmt(raw) + ' entries (' + pct + '%)'
               }
             }
           }
@@ -597,21 +641,21 @@
     return { coordMap: coordMap, pcNationMap: pcNationMap, pcCountyMap: pcCountyMap }
   }
 
-  /** Unique Organisation IDs per area label (matched to ONS LAD polygons by name). */
+  /** Unique register entities per area label (matched to ONS LAD polygons by name). */
   function buildCountyDensity (rows, coordMap, pcCountyMap) {
-    var countyOrgSets = new Map()
+    var countyEntitySets = new Map()
     rows.forEach(function (r) {
-      var oid = String(r['Organisation ID'] || '').trim()
-      if (!oid) return
+      var ek = registerEntityKey(r)
+      if (!ek) return
       var pc = normalisePostcode(r['Postcode'])
       if (!pc || !coordMap.has(pc)) return
       var area = pcCountyMap.get(pc)
       if (!area) return
-      if (!countyOrgSets.has(area)) countyOrgSets.set(area, new Set())
-      countyOrgSets.get(area).add(oid)
+      if (!countyEntitySets.has(area)) countyEntitySets.set(area, new Set())
+      countyEntitySets.get(area).add(ek)
     })
     var countyCounts = new Map()
-    countyOrgSets.forEach(function (set, area) {
+    countyEntitySets.forEach(function (set, area) {
       countyCounts.set(area, set.size)
     })
     return { countyCounts: countyCounts }
@@ -698,7 +742,7 @@
         var cnt = orgCountForLad(nm)
         var tip = cnt == null
           ? (nm + ': no matched register data')
-          : (nm + ': ' + fmt(cnt) + ' unique organisations')
+          : (nm + ': ' + fmt(cnt) + ' unique register entries')
         lyr.bindTooltip(tip, { sticky: true, opacity: 0.95 })
       }
     }).addTo(map)
@@ -716,11 +760,11 @@
         '<p class="govuk-body-s govuk-!-margin-bottom-2"><strong>Local authority districts</strong></p>' +
         '<p class="govuk-body-s govuk-hint govuk-!-margin-bottom-3">ONS December 2022 boundaries. One fifth of districts with data per band. Colour runs from light (lower) to dark (higher density) using a sequential scale.</p>' +
         '<ul class="govuk-list govuk-!-margin-bottom-0 govuk-!-padding-left-0" style="list-style: none">' +
-        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bd0026;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Highest: more than ' + fmt(q4) + ' organisations</li>' +
-        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f03b20;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Very high: more than ' + fmt(q3) + ', at most ' + fmt(q4) + ' organisations</li>' +
-        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd8d3c;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>High: more than ' + fmt(q2) + ', at most ' + fmt(q3) + ' organisations</li>' +
-        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fed976;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Medium: more than ' + fmt(q1) + ', at most ' + fmt(q2) + ' organisations</li>' +
-        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#ffffcc;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Low: ' + fmt(q1) + ' organisations or fewer</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bd0026;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Highest: more than ' + fmt(q4) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f03b20;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Very high: more than ' + fmt(q3) + ', at most ' + fmt(q4) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd8d3c;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>High: more than ' + fmt(q2) + ', at most ' + fmt(q3) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fed976;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Medium: more than ' + fmt(q1) + ', at most ' + fmt(q2) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#ffffcc;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Low: ' + fmt(q1) + ' register entries or fewer</li>' +
         '<li class="govuk-body-s govuk-!-margin-bottom-0"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f3f2f1;border:1px solid #b1b4b6;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>No matched data</li>' +
         '</ul>'
     }
@@ -749,7 +793,7 @@
     if (aboutMetaEl) aboutMetaEl.textContent = (meta || 'Public register of producers') + cacheHint
 
     var rows = payload.rows
-    setStatus('Counting unique organisations per postcode…')
+    setStatus('Counting unique register entries per postcode…')
     var postcodeCounts = extractPostcodeCounts(rows)
 
     setStatus('Geocoding ' + fmt(postcodeCounts.size) + ' distinct postcodes (nation fallback + map)…')
@@ -761,12 +805,29 @@
     setStatus('Aggregating ' + fmt(rows.length) + ' rows…')
     var agg = aggregateRows(rows, geo.pcNationMap, postcodeCounts)
 
-    document.getElementById('pr-stat-orgs').textContent = fmt(agg.uniqueOrgs)
-    document.getElementById('pr-stat-large').textContent = fmt(agg.largeOrgs)
-    document.getElementById('pr-stat-small').textContent = fmt(agg.smallOrgs)
-    document.getElementById('pr-stat-schemes').textContent = fmt(agg.schemeCount)
-    document.getElementById('pr-stat-fee').textContent = fmt(agg.disposalFeeOrgs)
-    document.getElementById('pr-stat-recycle').textContent = fmt(agg.recycleOrgs)
+    var sum = agg.registrationSummary
+    if (sum) {
+      document.getElementById('pr-summary-direct-large').textContent = fmt(sum.directLarge)
+      document.getElementById('pr-summary-direct-small').textContent = fmt(sum.directSmall)
+      document.getElementById('pr-summary-direct-total').textContent = fmt(sum.directTotal)
+      document.getElementById('pr-summary-indirect-large').textContent = fmt(sum.indirectLarge)
+      document.getElementById('pr-summary-indirect-small').textContent = fmt(sum.indirectSmall)
+      document.getElementById('pr-summary-indirect-total').textContent = fmt(sum.indirectTotal)
+      document.getElementById('pr-summary-total-large').textContent = fmt(sum.totalLarge)
+      document.getElementById('pr-summary-total-small').textContent = fmt(sum.totalSmall)
+      document.getElementById('pr-summary-grand-total').textContent = fmt(sum.grandTotal)
+    }
+
+    var introEl = document.getElementById('pr-at-glance-intro')
+    if (introEl) {
+      if (meta && String(meta).trim()) {
+        introEl.textContent =
+          'Based on ' + meta + ', here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).'
+      } else {
+        introEl.textContent =
+          'Based on the public register snapshot, here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).'
+      }
+    }
 
     var nationLabels = Object.keys(agg.nationRowCounts)
     nationLabels.sort(function (a, b) { return agg.nationRowCounts[b] - agg.nationRowCounts[a] })
