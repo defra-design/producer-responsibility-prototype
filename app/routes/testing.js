@@ -1,4 +1,6 @@
+const fs = require('fs')
 const https = require('https')
+const path = require('path')
 const Papa = require('papaparse')
 
 const version = 'testing'
@@ -11,11 +13,14 @@ const REGISTER_CACHE_MS = 24 * 60 * 60 * 1000
 /**
  * Live public register CSV (Defra “download this report” URL).
  * Override with env PUBLIC_REGISTER_PRODUCERS_URL when a newer snapshot is published.
+ * Prefer bundled snapshot in app/data (copy from Defra) via PUBLIC_REGISTER_PRODUCERS_PATH or default file below.
  */
 var producerRegisterCsvUrl =
   process.env.PUBLIC_REGISTER_PRODUCERS_URL ||
   'https://report-packaging-data.defra.gov.uk/public-register/report' +
-  '?fileName=2026/Public_Register_Producers_14_April_2026.csv&type=public-register-producers'
+  '?fileName=2026/Public_Register_Producers_23_April_2026.csv&type=public-register-producers'
+
+var bundledRegisterCsvPath = path.join(__dirname, '../data/Public_Register_Producers_23_April_2026.csv')
 
 /** In-memory cache: raw CSV + parsed rows, refreshed at most every REGISTER_CACHE_MS. */
 var registerCache = {
@@ -38,13 +43,56 @@ function stripCsvPreamble (text) {
   return { metaLines: lines.slice(0, i), body: lines.slice(i).join('\n') }
 }
 
+/** One register row per unique subsidiary ID, else per unique organisation ID (no duplicate keys). */
+function registerEntityKey (row) {
+  var sub = String(row['Subsidiary ID'] == null ? '' : row['Subsidiary ID']).trim()
+  if (sub) return 'S:' + sub
+  var org = String(row['Organisation ID'] == null ? '' : row['Organisation ID']).trim()
+  if (org) return 'O:' + org
+  return null
+}
+
+function dedupeRegisterRows (rows) {
+  var seen = new Set()
+  var out = []
+  for (var i = 0; i < rows.length; i++) {
+    var k = registerEntityKey(rows[i])
+    if (!k || seen.has(k)) continue
+    seen.add(k)
+    out.push(rows[i])
+  }
+  return out
+}
+
 function parseRegisterCsv (text) {
   var prep = stripCsvPreamble(text)
   var parsed = Papa.parse(prep.body, { header: true, skipEmptyLines: 'greedy' })
   if (parsed.errors && parsed.errors.length) {
     console.warn('Papa.parse warnings:', parsed.errors.slice(0, 5))
   }
-  return { metaLines: prep.metaLines, rows: parsed.data }
+  return { metaLines: prep.metaLines, rows: dedupeRegisterRows(parsed.data) }
+}
+
+function resolveRegisterSourceKey () {
+  var envPath = process.env.PUBLIC_REGISTER_PRODUCERS_PATH
+  if (envPath && fs.existsSync(envPath)) {
+    return 'file:' + envPath + ':' + fs.statSync(envPath).mtimeMs
+  }
+  if (fs.existsSync(bundledRegisterCsvPath)) {
+    return 'file:' + bundledRegisterCsvPath + ':' + fs.statSync(bundledRegisterCsvPath).mtimeMs
+  }
+  return 'url:' + producerRegisterCsvUrl
+}
+
+function loadRegisterCsvText () {
+  var envPath = process.env.PUBLIC_REGISTER_PRODUCERS_PATH
+  if (envPath && fs.existsSync(envPath)) {
+    return Promise.resolve(fs.readFileSync(envPath, 'utf8'))
+  }
+  if (fs.existsSync(bundledRegisterCsvPath)) {
+    return Promise.resolve(fs.readFileSync(bundledRegisterCsvPath, 'utf8'))
+  }
+  return downloadRegisterCsvFromUpstream()
 }
 
 function downloadRegisterCsvFromUpstream () {
@@ -80,7 +128,7 @@ function downloadRegisterCsvFromUpstream () {
 }
 
 function ensureRegisterCached () {
-  var urlKey = producerRegisterCsvUrl
+  var urlKey = resolveRegisterSourceKey()
   var now = Date.now()
   if (
     registerCache.rows &&
@@ -92,7 +140,7 @@ function ensureRegisterCached () {
   if (registerLoadPromise) {
     return registerLoadPromise
   }
-  registerLoadPromise = downloadRegisterCsvFromUpstream()
+  registerLoadPromise = loadRegisterCsvText()
     .then(function (text) {
       var parsed = parseRegisterCsv(text)
       registerCache = {
