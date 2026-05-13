@@ -248,9 +248,9 @@ body {
 .shc.focused { flex: 1.6; outline: 3px solid var(--g-yellow); outline-offset: -3px; }
 .shc.dimmed  { flex: 0.65; filter: brightness(0.55) saturate(0.4); }
 
-.s-num  { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 3px; }
+.s-num  { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78); margin-bottom: 3px; }
 .s-name { font-size: 15px; font-weight: 700; color: white; line-height: 1.25; margin-bottom: 5px; }
-.s-desc { font-size: 11px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.s-desc { font-size: 11px; color: rgba(255,255,255,0.88); line-height: 1.5; }
 
 /* ─── SWIMLANE ROWS ──────────────────────────────────── */
 .sw {
@@ -291,7 +291,7 @@ body {
 }
 .sw-lbl-sub {
   font-size: 11px;
-  color: var(--g-grey-2);
+  color: #6b7280;
   margin-top: 2px;
   line-height: 1.3;
 }
@@ -326,8 +326,7 @@ body {
 .sw-ea .sw-lbl        { border-right-color: #fcd34d; }
 .sw-tech .sw-cell     { background: var(--r-tech); }
 .sw-tech .sw-lbl      { border-right-color: #9ca3af; }
-.sw-data .sw-cell     { background: var(--r-data); }
-.sw-data .sw-lbl      { border-right-color: #c4b5fd; }
+
 .sw-pain .sw-cell     { background: var(--r-pain); }
 .sw-pain .sw-lbl      { border-right-color: #fca5a5; }
 .sw-opp .sw-cell      { background: var(--r-opp); }
@@ -415,20 +414,35 @@ body {
   cursor: text;
 }
 
+/* ─── ACTOR LABEL BADGE ─────────────────────────────────── */
+.act-who {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.65);
+  background: rgba(0,0,0,0.09);
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-right: 6px;
+  letter-spacing: 0.02em;
+  vertical-align: baseline;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
 /* ─── ACTIVITY NUMBER BADGE ──────────────────────────────── */
 .act-n {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  color: #6b7280;
-  background: rgba(0,0,0,0.05);
+  color: #374151;
+  background: rgba(0,0,0,0.07);
   padding: 0 5px;
   border-radius: 2px;
   margin-right: 6px;
   letter-spacing: 0;
   vertical-align: baseline;
-  user-select: none;
   white-space: nowrap;
 }
 
@@ -440,23 +454,47 @@ body {
 .c-bcs   { background: #ede9fe; color: #3b0764; }
 .c-oe    { background: #fce7f3; color: #500724; }
 .c-ea    { background: #fee2e2; color: #7f1d1d; }
-.c-sys   { background: #f1f5f9; color: #334155; border: 0.5px solid #cbd5e1; font-family: var(--font-mono); font-size: 12px; }
+.c-sys   { background: #e9eef5; color: #1e293b; border: 0.5px solid #94a3b8; font-family: var(--font-mono); font-size: 12px; }
 .c-gap   { background: #fee2e2; color: #7f1d1d; font-weight: 700; font-size: 13px; }
-.c-na    { background: #f9fafb; color: #9ca3af; border: 1px dashed #d1d5db; font-style: italic; }
-.c-opss  { background: #fef3c7; color: #78350f; border: 1px dashed #f59e0b; font-style: italic; }
-.c-data  { background: #f5f3ff; color: #4c1d95; font-family: var(--font-mono); font-size: 12px; border: 0.5px solid #c4b5fd; }
-.c-dgap  { background: #fdf2f8; color: #831843; font-weight: 700; font-size: 12px; }
+.c-na    { background: #f3f4f6; color: #52525b; border: 1px dashed #d1d5db; font-style: italic; }
+.c-opss  { background: #fde68a; color: #78350f; border: 1px dashed #d97706; font-style: italic; }
+.c-data  { background: #ede9fe; color: #3b0764; font-family: var(--font-mono); font-size: 12px; border: 0.5px solid #c4b5fd; }
+.c-dgap    { background: #fdf2f8; color: #831843; font-weight: 700; font-size: 12px; }
+.c-datagap { background: #fdf2f8; color: #831843; font-weight: 700; font-size: 12px; }
 .c-pain  { background: #fee2e2; color: #7f1d1d; border-left: 3px solid var(--g-red); padding-left: 6px; }
 
 /* Pain toggle — hide inline gap/pain chips across all rows when pain lane is off */
 body.pain-hidden .chip.c-pain,
 body.pain-hidden .chip.c-gap { display: none; }
+
+/* Pain validation badge — shown on interview-confirmed chips */
+.chip.c-pain[data-validated="true"]::after {
+  content: "✓ verified";
+  display: inline-block;
+  background: #14532d;
+  color: #dcfce7;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+/* Pain filter mode: dim unvalidated chips */
+body.pain-filter-validated .chip.c-pain:not([data-validated="true"]) {
+  opacity: 0.15;
+  pointer-events: none;
+}
 .c-opp   { background: #dcfce7; color: #14532d; border-left: 3px solid var(--g-green); padding-left: 6px; }
 
 
 /* ─── SHARED CAPABILITIES CHIPS ─────────────────────────── */
 .c-cap    { background: #ede9fe; color: #3b0764; border-left: 3px solid #7c3aed; padding-left: 6px; }
-.c-cap-em { background: #fdf4ff; color: #6b21a8; border: 1px dashed #c084fc; font-style: italic; }
+.c-cap-em { background: #f3e8ff; color: #4a1272; border: 1px dashed #a855f7; font-style: italic; }
 .cap-tag  { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 2px; margin-right: 5px; vertical-align: baseline; white-space: nowrap; }
 .cap-same   { background: #d5f5e3; color: #1e5631; }
 .cap-param  { background: #dbeafe; color: #1e3a5f; }
@@ -1005,12 +1043,11 @@ body { background: #faf9f7; }
           <button class="pill lane-pill" data-target=".sw-consumer" onclick="toggleLane('.sw-consumer', this)">Consumer</button>
           <button class="pill lane-pill on" data-target=".sw-needs" onclick="toggleLane('.sw-needs', this)">Needs</button>
           <button class="pill lane-pill on" data-target=".sw-tech" onclick="toggleLane('.sw-tech', this)">Touchpoints</button>
-          <button class="pill lane-pill on" data-target=".sw-bcs" onclick="toggleLane('.sw-bcs', this)">Shared services</button>
+          <button class="pill lane-pill on" data-target=".sw-bcs" onclick="toggleLane('.sw-bcs', this)">BCS / Schemes</button>
           <button class="pill lane-pill on" data-target=".sw-capabilities" onclick="toggleLane('.sw-capabilities', this)">Capabilities</button>
           <button class="pill lane-pill on" data-target=".sw-abto" onclick="toggleLane('.sw-abto', this)">ABTO/ABE</button>
           <button class="pill lane-pill on" data-target=".sw-ea" onclick="toggleLane('.sw-ea', this)">Backstage</button>
-          <button class="pill lane-pill on" data-target=".sw-npwd" onclick="toggleLane('.sw-npwd', this)">NPWD</button>
-          <button class="pill lane-pill on" data-target=".sw-data" onclick="toggleLane('.sw-data', this)">Data</button>
+          <button class="pill lane-pill on" data-target=".sw-npwd" onclick="toggleLane('.sw-npwd', this)">NPWD + Data</button>
           <button class="pill lane-pill" data-target=".sw-pain" onclick="toggleLane('.sw-pain', this)">Pain points</button>
           <button class="pill lane-pill on" data-target=".sw-opp" onclick="toggleLane('.sw-opp', this)">Opportunities</button>
         </div>
@@ -1113,10 +1150,10 @@ body { background: #faf9f7; }
     <button class="btn on"  id="tog-needs" onclick="togRow('sw-needs','tog-needs')">Needs</button>
     <button class="btn on"  id="tog-front" onclick="togRow('sw-tech','tog-front')">Touchpoints</button>
     <button class="btn on"  id="tog-cap"   onclick="togRow('sw-capabilities','tog-cap')">Capabilities</button>
-    <button class="btn on"  id="tog-npwd"  onclick="togRow('sw-npwd','tog-npwd')">NPWD</button>
-    <button class="btn on"  id="tog-data"  onclick="togRow('sw-data','tog-data')">Data</button>
+    <button class="btn on"  id="tog-npwd"  onclick="togRow('sw-npwd','tog-npwd')">NPWD + Data</button>
     <button class="btn on"  id="tog-opp"   onclick="togRow('sw-opp','tog-opp')">Opportunities</button>
     <button class="btn"     id="tog-pain"  onclick="togRow('sw-pain','tog-pain')">Pain points</button>
+    <button class="btn"     id="tog-pain-val" onclick="togglePainFilter(this)" title="Show only pain points confirmed in interviews">Validated only</button>
     <button class="btn"     id="tog-cons"  onclick="togRow('sw-cons','tog-cons')">Consumer</button>
   </div>
 
@@ -1325,16 +1362,22 @@ body { background: #faf9f7; }
   <div class="sw-lbl" style="background:var(--r-producer)"><div class="sw-lbl-inner"><div class="sw-lbl-title">Activities</div><div class="sw-lbl-sub">producer actions</div></div></div>
 
   <div class="sw-cell" data-s="1"><div class="chips">
-    <div class="chip c-all"><span class="act-n">1.1</span>Discover potential obligation via GOV.UK guidance</div>
-    <div class="chip c-all"><span class="act-n">1.2</span>Classify battery category and check 1-tonne threshold — no interactive tool</div>
-    <div class="chip c-lp"><span class="act-n">1.3</span>Select and join a Battery Compliance Scheme off-system — the analogue-digital handoff</div>
+    <div class="chip c-all"><span class="act-n">1.1</span>Read GOV.UK guidance on battery EPR obligations — static pages only, no interactive tool</div>
+    <div class="chip c-all"><span class="act-n">1.2</span>Assess whether business is a producer — manufacturer, importer or brand owner</div>
+    <div class="chip c-all"><span class="act-n">1.3</span>Classify batteries by category — portable / automotive / industrial / LMT / EV / BESS</div>
+    <div class="chip c-all"><span class="act-n">1.4</span>Classify batteries by chemistry — Li-ion / lead-acid / NiCd / NiMH / alkaline / other</div>
+    <div class="chip c-all"><span class="act-n">1.5</span>Determine weight threshold and producer size — above or below 1 tonne portable per year</div>
+    <div class="chip c-lp"><span class="act-n">1.6</span><span class="act-who">Large portable</span>Identify BCS compliance route — select and join a scheme off-system; the analogue-digital handoff</div>
+    <div class="chip c-sp"><span class="act-n">1.7</span><span class="act-who">Small portable</span>Identify direct NPWD route as small producer</div>
+    <div class="chip c-ai"><span class="act-n">1.8</span><span class="act-who">Ind / auto</span>Identify direct NPWD route — regulated by OPSS, not EA</div>
     <div class="chip c-gap">⚠ No classification tool · NI EU 2023/1542 obligations invisible at this stage</div>
   </div></div>
 
   <div class="sw-cell" data-s="2"><div class="chips">
-    <div class="chip c-sp"><span class="act-n">2.1</span>Create NPWD account — username and static 6-digit PIN</div>
-    <div class="chip c-lp"><span class="act-n">2.2</span>No NPWD account created — BCS holds large portable producer identity entirely</div>
-    <div class="chip c-ai"><span class="act-n">2.3</span>Create NPWD account — same static PIN mechanism as small portable</div>
+    <div class="chip c-all"><span class="act-n">2.1</span>Complete approved/appropriate person declaration (Form LIT 10397) — designate signatory outside NPWD, email to EA before account access is granted</div>
+    <div class="chip c-sp"><span class="act-n">2.2</span><span class="act-who">Small portable</span>Create NPWD account — username and static 6-digit PIN (self-service; signatory details captured in registration wizard)</div>
+    <div class="chip c-lp"><span class="act-n">2.3</span><span class="act-who">Large portable</span>No NPWD account created — BCS holds large portable producer identity entirely; BCS sets up scheme portal access on producer behalf</div>
+    <div class="chip c-ai"><span class="act-n">2.4</span><span class="act-who">Ind / auto</span>Create NPWD account — EA creates superuser account after approved person form received; same static PIN mechanism</div>
     <div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · no personal identity layer</div>
   </div></div>
 
@@ -1342,56 +1385,65 @@ body { background: #faf9f7; }
     <div class="chip c-all"><span class="act-n">3.1</span>Discover legal obligation via GOV.UK guidance</div>
     <div class="chip c-all"><span class="act-n">3.2</span>Determine producer type and battery category</div>
     <div class="chip c-all"><span class="act-n">3.3</span>Check tonnage threshold — above or below 1 tonne per year portable</div>
-    <div class="chip c-sp"><span class="act-n">3.4.1</span>Register directly in NPWD — 4-step wizard (company, contact, address, signatory)</div>
-    <div class="chip c-sp"><span class="act-n">3.4.2</span>Submit annual POM in same process — registration and POM combined</div>
-    <div class="chip c-sp"><span class="act-n">3.4.3</span>Pay £30 fee via WorldPay (external payment system)</div>
-    <div class="chip c-sp"><span class="act-n">3.4.4</span>Auto-approves on submission — no regulator action or queue</div>
-    <div class="chip c-lp"><span class="act-n">3.5.1</span>Join a Battery Compliance Scheme — provide company and brand data to BCS</div>
-    <div class="chip c-lp"><span class="act-n">3.5.2</span>BCS registers on producer behalf — producer never accesses NPWD directly</div>
-    <div class="chip c-ai"><span class="act-n">3.6.1</span>Register directly in NPWD — 4-step wizard</div>
-    <div class="chip c-ai"><span class="act-n">3.6.2</span>Registration is a discrete step, separate from annual POM reporting</div>
+    <div class="chip c-sp"><span class="act-n">3.4.1</span><span class="act-who">Small portable</span>Register directly in NPWD — 4-step wizard (company, contact, address, signatory). Rolling basis throughout the year — no fixed window.</div>
+    <div class="chip c-sp"><span class="act-n">3.4.2</span><span class="act-who">Small portable</span>Submit annual POM in same process — registration and POM combined</div>
+    <div class="chip c-sp"><span class="act-n">3.4.3</span><span class="act-who">Small portable</span>Pay £30 fee via WorldPay (external payment system)</div>
+    <div class="chip c-sp"><span class="act-n">3.4.4</span><span class="act-who">Small portable</span>Auto-approves on submission — no regulator action or queue</div>
+    <div class="chip c-lp"><span class="act-n">3.5.1</span><span class="act-who">Large portable</span>Join a Battery Compliance Scheme — provide company and brand data to BCS</div>
+    <div class="chip c-lp"><span class="act-n">3.5.2</span><span class="act-who">Large portable</span>BCS registers on producer behalf annually — producer never accesses NPWD directly</div>
+    <div class="chip c-lp"><span class="act-n">3.5.3</span><span class="act-who">Large portable</span>Pays BCS membership fee — this is a commercial charge to the scheme, not a direct regulatory fee to the EA</div>
+    <div class="chip c-ai"><span class="act-n">3.6.1</span><span class="act-who">Ind / auto</span>Register directly in NPWD — 4-step wizard</div>
+    <div class="chip c-ai"><span class="act-n">3.6.2</span><span class="act-who">Ind / auto</span>Registration is a discrete step, separate from annual POM reporting</div>
+    <div class="chip c-ai"><span class="act-n">3.6.3</span><span class="act-who">Ind / auto</span>No registration or compliance fee — industrial and automotive producers pay no fee to EA; regulated by OPSS</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Registration changes (ongoing)</div>
-    <div class="chip c-lp"><span class="act-n">3.7.1</span>If registration details change — or no longer classified as large portable — must notify BCS within 14 days. BCS updates NPWD on producer's behalf.</div>
-    <div class="chip c-sp"><span class="act-n">3.7.2</span>If no longer classified as small portable battery producer — must notify environmental regulator directly within 1 month of the change.</div>
+    <div class="chip c-lp"><span class="act-n">3.7.1</span><span class="act-who">Large portable</span>If registration details change — or no longer classified as large portable — must notify BCS within 14 days. BCS updates NPWD on producer's behalf.</div>
+    <div class="chip c-sp"><span class="act-n">3.7.2</span><span class="act-who">Small portable</span>If no longer classified as small portable battery producer — must notify environmental regulator directly within 1 month of the change.</div>
     <div class="chip c-all"><span class="act-n">3.7.3</span>To change or delegate the approved/appropriate person — complete Form LIT 10397 (PDF), sign it, and send to environmental regulator. No in-service mechanism.</div>
     <div class="chip c-gap">⚠ Registration change notifications are producer-initiated only — no system prompt, no deadline tracking, no confirmation back to producer</div>
   </div></div>
 
   <div class="sw-cell" data-s="4"><div class="chips">
-    <div class="chip c-sp"><span class="act-n">4.1.1</span>Annual POM submission — total portable tonnes by chemistry type (Pb, Ni-Cd, NiMH, Li-ion, Li-poly, Other)</div>
-    <div class="chip c-sp"><span class="act-n">4.1.2</span>Deadline: 31 January for prior compliance year. Submit via NPWD — PIN entry.</div>
-    <div class="chip c-lp"><span class="act-n">4.1.3</span>POM submitted quarterly by BCS on producer behalf — producer cannot see or verify in NPWD</div>
-    <div class="chip c-ai"><span class="act-n">4.1.4</span>Annual POM return submitted directly to NPWD — separate submission from registration</div>
-    <div class="chip c-opss"><span class="act-n">4.2</span>Ind/auto annual POM: OPSS boundary — EA batteries team has no visibility</div>
+    <div class="chip c-sp"><span class="act-n">4.1.1</span><span class="act-who">Small portable</span>Annual POM submission — total portable tonnes by chemistry type (Pb, Ni-Cd, NiMH, Li-ion, Li-poly, Other)</div>
+    <div class="chip c-sp"><span class="act-n">4.1.2</span><span class="act-who">Small portable</span>Deadline: 31 January for prior compliance year. Submit via NPWD — PIN entry.</div>
+    <div class="chip c-lp"><span class="act-n">4.1.3</span><span class="act-who">Large portable</span>POM submitted quarterly by BCS on producer behalf — producer cannot see or verify in NPWD</div>
+    <div class="chip c-ai"><span class="act-n">4.1.4</span><span class="act-who">Ind / auto</span>Annual POM return submitted directly to NPWD — separate submission from registration</div>
+    <div class="chip c-opss"><span class="act-n">4.2</span><span class="act-who">OPSS boundary</span>Ind/auto annual POM: OPSS boundary — EA batteries team has no visibility</div>
   </div></div>
 
   <div class="sw-cell" data-s="5"><div class="chips">
     <div class="chip c-na"><span class="act-n">5.1</span>Small portable: NO waste data obligation. Completely absent from this stage.</div>
-    <div class="chip c-lp"><span class="act-n">5.2</span>BCS submits quarterly waste data on large portable producer behalf — producer has no direct involvement</div>
-    <div class="chip c-opss"><span class="act-n">5.3</span>Industrial / automotive: waste data via ABTO annual returns — OPSS boundary, outside EA scope</div>
+    <div class="chip c-lp"><span class="act-n">5.2</span><span class="act-who">Large portable</span>BCS submits quarterly waste data on large portable producer behalf — producer has no direct involvement</div>
+    <div class="chip c-opss"><span class="act-n">5.3</span><span class="act-who">OPSS boundary</span>Industrial / automotive: waste data via ABTO annual returns — OPSS boundary, outside EA scope</div>
   </div></div>
 
   <div class="sw-cell" data-s="6"><div class="chips">
-    <div class="chip c-na"><span class="act-n">6.1</span>Producers are not directly involved in treatment or evidence issuance — this is ABTO/ABE territory</div>
+    <div class="chip c-all"><span class="act-n">6.1</span>Meets key compliance deadlines — 31 Jan (data submission) / 31 Mar (evidence pack to EA)</div>
+    <div class="chip c-na"><span class="act-n">6.2</span>Producers are not directly involved in treatment or evidence issuance — this is ABTO/ABE territory</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
-    <div class="chip c-sp"><span class="act-n">6.2.1</span>POM data contributes to scheme obligation via BCS aggregation</div>
-    <div class="chip c-na"><span class="act-n">6.2.2</span>Small portable: no direct involvement in evidence reconciliation — no waste obligation</div>
-    <div class="chip c-lp"><span class="act-n">6.2.3</span>Obligation reconciled at scheme level — large producer has no visibility of compliance position</div>
+    <div class="chip c-sp"><span class="act-n">6.3.1</span><span class="act-who">Small portable</span>POM data contributes to scheme obligation via BCS aggregation</div>
+    <div class="chip c-na"><span class="act-n">6.3.2</span>Small portable: no direct involvement in evidence reconciliation — no waste obligation</div>
+    <div class="chip c-lp"><span class="act-n">6.3.3</span><span class="act-who">Large portable</span>Relies on BCS to manage BCE evidence and compliance on their behalf — no direct visibility of obligation position</div>
+    <div class="chip c-ai"><span class="act-n">6.3.4</span><span class="act-who">Ind / auto</span>Manages own compliance obligations directly — OPSS oversight, not EA; no BCS intermediary</div>
   </div></div>
 
   <div class="sw-cell" data-s="7"><div class="chips">
-    <div class="chip c-all"><span class="act-n">7.1</span>Receive approval or rejection notifications — some via NPWD, some by email</div>
-    <div class="chip c-all"><span class="act-n">7.2</span>Respond to queries off-system</div>
-    <div class="chip c-all"><span class="act-n">7.3</span>Maintain internal compliance records and evidence</div>
+    <div class="chip c-all"><span class="act-n">7.1</span>Inform customers and distributors about battery take-back obligations and collection points — a continuing duty under Reg 44</div>
+    <div class="chip c-all"><span class="act-n">7.2</span>Maintain records of POM data, registration and compliance activities — internal document management and email records</div>
+    <div class="chip c-all"><span class="act-n">7.3</span>Receive approval or rejection notifications — some via NPWD, some by email</div>
+    <div class="chip c-all"><span class="act-n">7.4</span>Respond to queries off-system</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
-    <div class="chip c-all"><span class="act-n">7.4</span>Appear on public register — auto-generated from NPWD data</div>
-    <div class="chip c-all"><span class="act-n">7.5</span>Access published compliance reports via NPWD public reports area</div>
+    <div class="chip c-all"><span class="act-n">7.5</span>Appear on public register — auto-generated from NPWD data</div>
+    <div class="chip c-all"><span class="act-n">7.6</span>Access published compliance reports via NPWD public reports area</div>
   </div></div>
 
   <div class="sw-cell" data-s="8"><div class="chips">
-    <div class="chip c-all"><span class="act-n">8.1</span>Affected by identity fragmentation at every touchpoint</div>
-    <div class="chip c-lp"><span class="act-n">8.2</span>Large portable producers invisible in NPWD throughout — mediated entirely via BCS</div>
-    <div class="chip c-sp"><span class="act-n">8.3</span>Small portable: journey ends at Stage 3 — no waste obligation at any later stage</div>
+    <div class="chip c-all"><span class="act-n">8.1</span>Manages obligations across devolved nations where batteries are placed on market — obligation applies in each nation independently</div>
+    <div class="chip c-lp"><span class="act-n">8.2</span><span class="act-who">Large portable</span>Pays BCS membership fee — no direct regulatory fee payment to the regulator; fee is a commercial charge to the scheme</div>
+    <div class="chip c-sp"><span class="act-n">8.3</span><span class="act-who">Small portable</span>Pays regulatory fee via WorldPay — payment integrated within NPWD registration journey</div>
+    <div class="chip c-ai"><span class="act-n">8.4</span><span class="act-who">Ind / auto</span>No regulatory fee — industrial and automotive producers pay no registration or compliance fee; OPSS-regulated</div>
+    <div class="chip c-lp"><span class="act-n">8.5</span><span class="act-who">Large portable</span>Large portable producers invisible in NPWD throughout — mediated entirely via BCS</div>
+    <div class="chip c-sp"><span class="act-n">8.6</span><span class="act-who">Small portable</span>Small portable: journey ends at Stage 3 — no waste obligation at any later stage</div>
+    <div class="chip c-all"><span class="act-n">8.7</span>Affected by identity fragmentation at every touchpoint</div>
     <div class="chip c-gap">⚠ NI producers have additional EU 2023/1542 obligations invisible throughout</div>
   </div></div>
 </div>
@@ -1412,21 +1464,31 @@ body { background: #faf9f7; }
 <!-- ══ TECHNOLOGY ══ -->
 <div class="sw sw-tech" id="sw-tech">
   <div class="sw-lbl" style="background:var(--r-tech)"><div class="sw-lbl-inner"><div class="sw-lbl-title">Front stage touchpoints</div><div class="sw-lbl-sub">systems &amp; channels</div></div></div>
-  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-sys">GOV.UK — static guidance pages only</div><div class="chip c-gap">⚠ No classification tool · no threshold calculator · NI divergence invisible</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">NPWD — username/PIN login</div><div class="chip c-sys">Email — delegation form to batteries@environment-agency.gov.uk</div><div class="chip c-sys">EA Excel tracker — manual delegation record</div><div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · delegation entirely off-system</div></div></div>
-  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">NPWD — 4-step registration form + PIN authentication</div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-sys">GOV.UK — static guidance pages only</div><div class="chip c-sys">EA website / OPSS website — supplementary guidance and contact details</div><div class="chip c-sys">BCS scheme websites — commercial marketing to potential large portable members</div><div class="chip c-sys">Trade association comms — industry bodies signpost obligations to members</div><div class="chip c-sys">Phone / email to EA or OPSS — direct enquiry for classification or scope questions</div><div class="chip c-gap">⚠ No classification tool · no threshold calculator · NI divergence invisible</div><div class="chip c-gap">⚠ OPSS not co-signposted with EA — automotive/industrial producers directed to EA; OPSS jurisdiction invisible at this stage</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">NPWD — account application portal and username/PIN login</div><div class="chip c-sys">BCS onboarding portal — large portable producers onboard via scheme-specific portal; varies by scheme</div><div class="chip c-sys">Approved/appropriate person form — paper or email to batteries@environment-agency.gov.uk</div><div class="chip c-sys">EA Excel tracker — manual delegation record</div><div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · delegation entirely off-system</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">NPWD — small producer 4-step registration form (rolling, self-service)</div>
+    <div class="chip c-sys">NPWD — auto/industrial 4-step registration form (annual, EA-approved)</div>
+    <div class="chip c-sys">NPWD — BCS-submitted large producer registration via MDS Excel upload</div>
     <div class="chip c-sys">NPWD — MDS status screen (Accepted / Failed / Rejected counters)</div>
+    <div class="chip c-sys">NPWD — ABTO/ABE approval workflow (8-step form) · Further Applications · Extensions → see Stage 6</div>
+    <div class="chip c-sys">NPWD — UK-wide public register entry created on registration approval</div>
     <div class="chip c-sys">Excel — Batteries_Registration_YYYY.xlsx (template v4.10.20130116 — 2013)</div>
-    <div class="chip c-sys">WorldPay — £30 fee payment (external, small producers only)</div>
+    <div class="chip c-sys">WorldPay — £30 fee payment (external, small producers only; all other payments by manual invoice)</div>
     <div class="chip c-sys">Email — delegation forms, rejection communications</div>
     <div class="chip c-sys">EA Excel tracker — manual delegation record</div>
     <div class="chip c-gap">⚠ No GOV.UK One Login — static 6-digit PIN, no MFA</div>
     <div class="chip c-gap">⚠ No Companies House API — CH certificate uploaded manually</div>
     <div class="chip c-gap">⚠ Template v2013 — 11 years old, no EV/LMT/SLI chemistry columns</div></div></div>
   <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">NPWD — small producer annual POM form + PIN submission</div>
-    <div class="chip c-sys">NPWD — quarterly submission upload (Excel + .docx two-file upload)</div>
+    <div class="chip c-sys">NPWD — quarterly Excel + .docx upload (BCS POM submission to NPWD)</div>
+    <div class="chip c-sys">BCS member portal — scheme-specific portal where large producers provide POM data to their BCS (varies by scheme; not standardised)</div>
     <div class="chip c-sys">Excel — 11-tab quarterly workbook (Quarterly Market Data tab)</div>
     <div class="chip c-sys">WorldPay — £30 fee (external, small producers only)</div>
+    <div class="chip c-sys">Producer internal: ERP / sales systems — source of POM tonnage data</div>
+    <div class="chip c-sys">Producer internal: spreadsheets / manual tracking tools — common among smaller and mid-size producers</div>
+    <div class="chip c-sys">Producer internal: product data systems — used for EEE weight vs battery weight split</div>
+    <div class="chip c-sys">Producer internal: finance / inventory systems — used for export tracking data</div>
+    <div class="chip c-gap">⚠ Producer internal: WEEE reporting systems entirely separate — battery and WEEE obligations reported to different systems with no integration</div>
     <div class="chip c-gap">⚠ No EV/LMT/SLI chemistry columns in quarterly template</div>
     <div class="chip c-gap">⚠ No send-back-to-amend — full new submission required on rejection</div>
     <div class="chip c-gap">⚠ Q2/Q3/Q4 locked until Q1 accepted — sequential constraint</div></div></div>
@@ -1435,9 +1497,13 @@ body { background: #faf9f7; }
     <div class="chip c-gap">⚠ Element-level data (Li/Co/Ni/Pb) not captured — required by EU 2025/606 from July 2025</div>
     <div class="chip c-gap">⚠ No pre-upload validation tool — errors only found after submission</div></div></div>
   <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">NPWD — 10-state OE approval pipeline</div>
-    <div class="chip c-sys">NPWD — BEN creation form (tonnage, approval code, recipient scheme)</div>
+    <div class="chip c-sys">NPWD — BEN creation form (tonnage, approval code, recipient scheme) — ABTO/ABE side</div>
+    <div class="chip c-sys">NPWD — BEN accept / reject / transfer workflow — BCS side</div>
+    <div class="chip c-sys">NPWD — quarterly ABTO/ABE return approval (EA reviews and accepts/rejects)</div>
     <div class="chip c-sys">NPWD — portable quarterly data return (per ABTO)</div>
     <div class="chip c-sys">NPWD — annual Ind/Auto data return (OPSS boundary)</div>
+    <div class="chip c-sys">BCS compliance evidence pack — submitted to EA by email after lockdown date (no in-system submission workflow)</div>
+    <div class="chip c-sys">EA correspondence — statement of compliance or enforcement notice issued off-system by email / letter</div>
     <div class="chip c-sys">Email — query communication (no in-NPWD mechanism)</div>
     <div class="chip c-gap">⚠ No in-NPWD query response — all query communication off-system</div>
     <div class="chip c-gap">⚠ No automated alert for Due for Determination applications</div>
@@ -1447,26 +1513,32 @@ body { background: #faf9f7; }
     <div class="chip c-sys">NPWD — General section lockdown date configuration</div>
     <div class="chip c-gap">⚠ Evidence list not exportable — no acceptance date field (critical for compliance audit)</div>
     <div class="chip c-gap">⚠ No producer-level obligation breakdown — scheme aggregate only</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">NPWD — agency home dashboard (DR/CS/OE counters)</div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">NPWD — agency home dashboard (DR/CS/OE counters) and compliance monitoring view</div>
+    <div class="chip c-sys">NPWD — org record management and approval tools</div>
     <div class="chip c-sys">NPWD — user management (per-organisation role list)</div>
-    <div class="chip c-sys">SmartView — separate enforcement analytics plugin (not native to NPWD)</div>
+    <div class="chip c-sys">NPWD — orphaned producer tool (identifies producers with no active scheme or direct submission)</div>
+    <div class="chip c-sys">SmartView — risk profiling and enforcement analytics plugin (separate from NPWD)</div>
     <div class="chip c-sys">Email — queries, delegation, devolved data sharing</div>
     <div class="chip c-sys">EA Excel tracker — delegation management off-system</div>
+    <div class="chip c-sys">Producer internal: company website — take-back communication to customers and distributors</div>
+    <div class="chip c-sys">Producer internal: document management systems — Reg 67 record-keeping (unverified, unstructured)</div>
+    <div class="chip c-gap">⚠ Producer internal: spreadsheets / email records — informal compliance record-keeping with no standard or verification</div>
     <div class="chip c-gap">⚠ No cross-regime dashboard — Batteries/WEEE/Packaging are separate contexts</div>
     <div class="chip c-gap">⚠ Delegation entirely off-system — no digital audit trail or time-bound tracking</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-sys">NPWD — 13 PDF report generators</div>
     <div class="chip c-sys">NPWD — 3 public register PDF generators (field selector → generate)</div>
     <div class="chip c-sys">Manual process — UK data summary compiled outside NPWD then published</div>
+    <div class="chip c-sys">Quarterly PDF compliance summaries (EA-produced, OPSS-produced) — emailed to Defra Batteries Policy team; primary and often only data view available to the team with policy ownership of the regime</div>
     <div class="chip c-gap">⚠ PDF only — no API, no structured export, no machine-readable format</div>
     <div class="chip c-gap">⚠ UK data summary compiled outside system — manual step, error risk</div>
     <div class="chip c-gap">⚠ Report chemistry columns exclude LMT/EV/SLI categories</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">NPWD — legacy system adapted from packaging waste</div><div class="chip c-sys">Excel v2013 — all complex submissions, offline-then-upload</div><div class="chip c-sys">Email — all coordination throughout</div><div class="chip c-sys">SmartView — separate enforcement analytics plugin</div><div class="chip c-gap">⚠ No GOV.UK One Login · no cross-EPR identity · no API · NI/GB divergence structurally invisible</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">NPWD — legacy system adapted from packaging waste</div><div class="chip c-sys">Excel v2013 — all complex submissions, offline-then-upload</div><div class="chip c-sys">Email — all coordination throughout: queries, delegation, rejection reasons, devolved data sharing</div><div class="chip c-sys">EA–SEPA / NRW / NIEA bilateral data shares (email) — primary devolved data sharing channel; no direct system access for devolved regulators</div><div class="chip c-sys">Regulatory spreadsheets alongside NPWD — grey IT used by EA and devolved regulators for analysis not possible in NPWD; EA Excel trackers, manual cross-checks, local reporting tools</div><div class="chip c-sys">SmartView — separate enforcement analytics plugin (not native to NPWD)</div><div class="chip c-sys">NPWD padded-cell read-only access — Defra Batteries Policy team access modality; used occasionally for ad-hoc lookups (BCS list, one-off report); not a working data environment for the policy team</div><div class="chip c-gap">⚠ No GOV.UK One Login · no cross-EPR identity · no API · NI/GB divergence structurally invisible</div></div></div>
 </div>
 
 <!-- ══ BCS ══ -->
 <div class="sw sw-bcs">
-  <div class="sw-lbl" style="background:var(--r-bcs);border-right-color:#c4b5fd"><div class="sw-lbl-inner"><div class="sw-lbl-title">Shared services</div><div class="sw-lbl-sub">BCS · compliance schemes</div></div></div>
+  <div class="sw-lbl" style="background:var(--r-bcs);border-right-color:#c4b5fd"><div class="sw-lbl-inner"><div class="sw-lbl-title">BCS / Compliance Schemes</div><div class="sw-lbl-sub">compliance intermediaries</div></div></div>
   <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-bcs">Markets to potential large portable members off-system</div><div class="chip c-na">BCS joining entirely commercial and off-system — NPWD plays no role</div></div></div>
   <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-bcs">Logs into NPWD as Compliance Scheme. Large portable producer identity is a member record in BCS data — no separate NPWD account</div></div></div>
   <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-bcs">Download annual Member Detail Submission Excel template (version 2013, 9 tabs)</div>
@@ -1489,9 +1561,10 @@ body { background: #faf9f7; }
     <div class="chip c-bcs">Accept, reject, or transfer BENs received from ABTOs and ABEs</div>
     <div class="chip c-bcs">Monitor percentage of obligation met (e.g. 22.6% for BatteryBack at start of 2024)</div>
     <div class="chip c-bcs">Track evidence availability status — SELL / NA / BUY</div>
-    <div class="chip c-bcs">Submit compliance evidence pack to EA after obligation lockdown date</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-bcs">Respond to EA queries off-system by email</div>
-    <div class="chip c-bcs">Maintain internal member compliance records</div>
+    <div class="chip c-bcs">Submit annual compliance evidence pack to EA by 31 Mar — after obligation lockdown date</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-bcs">Communicate take-back information to member producers and distributors</div>
+    <div class="chip c-bcs">Respond to EA queries off-system by email</div>
+    <div class="chip c-bcs">Maintain internal member compliance records and evidence submissions</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-bcs">Appear on public register as compliance scheme</div></div></div>
   <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-bcs">Excel-as-interface for all complex submissions throughout — offline workflow</div><div class="chip c-bcs">Template v2013 — 11 years old, no EV/LMT/SLI columns anywhere in the system</div></div></div>
@@ -1583,6 +1656,7 @@ body { background: #faf9f7; }
     <div class="chip c-oe">Issue BENs to compliance schemes — issued per tonne (kg precision); not required to match the quarter batteries were accepted</div>
     <div class="chip c-oe">BEN issuance window: any time up to 30 April in the following calendar year — frequency at operator's discretion (weekly / monthly / quarterly)</div>
     <div class="chip c-oe">Reg 16(b) treatment deadline — portable batteries with evidence issued in year N must be physically recycled by 31 December year N+1</div>
+    <div class="chip c-oe">Collects, sorts and treats batteries to EN 50625 standard — standard governs sorting and treatment processes at approved facilities</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
     <div class="chip c-oe">BENs feed scheme evidence reconciliation against indicative obligation</div></div></div>
   <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-oe">Respond to EA approval queries off-system by email</div>
@@ -1596,7 +1670,7 @@ body { background: #faf9f7; }
 <div class="sw sw-ea">
   <div class="sw-lbl" style="background:var(--r-ea);border-right-color:#fcd34d"><div class="sw-lbl-inner"><div class="sw-lbl-title">Backstage</div><div class="sw-lbl-sub">offline activity · regulator</div></div></div>
   <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No EA interaction at awareness stage</div><div class="chip c-gap">⚠ No classification or eligibility tool maintained by EA</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-ea">Process delegation requests off-system — email form received, NPWD and EA Excel updated manually</div><div class="chip c-gap">⚠ Delegation off-system — no audit trail, no time-bound expiry</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-ea">Create org records in NPWD for schemes, ABTOs, ABEs — manual setup by EA before those organisations can log in</div><div class="chip c-ea">Create superuser account for each approved organisation (excl. small producers, who self-register)</div><div class="chip c-ea">Process delegation requests off-system — email form received, NPWD and EA Excel updated manually</div><div class="chip c-gap">⚠ Delegation off-system — no audit trail, no time-bound expiry</div><div class="chip c-gap">⚠ EA manually creates org records and superuser accounts — no automated provisioning</div></div></div>
   <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-ea">Review industrial/automotive registrations — approve or reject (no auto-approve)</div>
     <div class="chip c-ea">Review BCS MDS — compare vs last accepted submission, accept or reject</div>
     <div class="chip c-ea">Communicate rejection reason off-system by email — not recorded in NPWD</div>
@@ -1614,56 +1688,44 @@ body { background: #faf9f7; }
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
     <div class="chip c-ea">Set obligation calculation lockdown date in NPWD General section</div>
     <div class="chip c-ea">Monitor per-scheme obligation vs evidence position</div>
-    <div class="chip c-ea">Review compliance evidence packs from schemes after lockdown</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-ea">Administer user accounts and role assignments per organisation</div>
+    <div class="chip c-ea">Review compliance evidence packs from schemes after lockdown</div>
+    <div class="chip c-ea">Manually assess annual compliance against calculated obligation — no automated reconciliation</div>
+    <div class="chip c-ea">Issue Statement of Compliance or initiate enforcement action — outcome of annual compliance assessment</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-ea">Monitor collection targets against reported data — manual cross-check of Reg 66 returns</div>
+    <div class="chip c-ea">Manage ABTO/ABE approval conditions through year — ongoing condition monitoring, not just at approval point</div>
+    <div class="chip c-ea">Identify orphaned producers in NPWD — producers with no active BCS membership and no direct submission</div>
+    <div class="chip c-ea">Use SmartView for risk profiling and enforcement analytics — separate plugin, not native to NPWD</div>
+    <div class="chip c-ea">Administer user accounts and role assignments per organisation</div>
     <div class="chip c-ea">Process delegation requests off-system — email form + EA Excel tracker</div>
     <div class="chip c-ea">Share data with SEPA/NRW/NIEA bilaterally by email — no direct NPWD access</div>
+    <div class="chip c-ea">Produce quarterly PDF compliance summary reports — circulated to Defra Batteries Policy team and OPSS; primary data channel for policy team who have read-only padded-cell NPWD access but rarely use it</div>
     <div class="chip c-ea">Chase non-compliant producers via off-system communications</div>
     <div class="chip c-gap">⚠ No formal pre-prosecution notice stage — non-compliance goes directly to regulatory enforcement and potential prosecution. No Notice of Liability equivalent exists in batteries EPR.</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-ea">Generate 13 PDF compliance reports on demand</div>
     <div class="chip c-ea">Compile UK data summary outside NPWD — manually publish to public reports</div>
     <div class="chip c-ea">Maintain 3 public registers — auto-generated PDFs from NPWD data</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-ea">Significant coordination off-system throughout: delegation, queries, rejection reasons, devolved sharing — all by email</div><div class="chip c-ea">Devolved regulators receive NPWD data bilaterally by email — no direct access</div><div class="chip c-gap">⚠ No cross-regime dashboard — Batteries/WEEE/Packaging/Annex VII entirely separate</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-ea">Significant coordination off-system throughout: delegation, queries, rejection reasons, devolved sharing — all by email</div><div class="chip c-ea">Devolved regulators (SEPA, NRW, NIEA) receive NPWD data bilaterally via EA — no direct system access</div><div class="chip c-ea">Defra Batteries Policy team — read-only padded-cell NPWD access; in practice rely on EA/OPSS quarterly PDF reports; team with policy ownership of the regime cannot interrogate live data or view trends</div><div class="chip c-opss">OPSS coordinates with EA on auto/industrial enforcement — boundary between the two regulators managed off-system</div><div class="chip c-gap">⚠ No cross-regime dashboard — Batteries/WEEE/Packaging/Annex VII entirely separate</div></div></div>
 </div>
 
 <!-- ══ NPWD ══ -->
 <div class="sw sw-npwd" id="sw-npwd">
-  <div class="sw-lbl" style="background:var(--r-npwd)"><div class="sw-lbl-inner"><div class="sw-lbl-title">NPWD</div><div class="sw-lbl-sub">system &amp; platform actions</div></div></div>
-  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD interaction — pre-service research moment</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ Static 6-digit PIN auth — no MFA, no OIDC/OAuth, no session expiry</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div></div></div>
+  <div class="sw-lbl" style="background:var(--r-npwd)"><div class="sw-lbl-inner"><div class="sw-lbl-title">NPWD — system &amp; data</div><div class="sw-lbl-sub">platform actions · data model</div></div></div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD interaction — pre-service research moment</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-na">No NPWD data captured — pre-service</div>
+    <div class="chip c-datagap">Gap: no record of classification decision or BCS joining</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ Static 6-digit PIN auth — no MFA, no OIDC/OAuth, no session expiry</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag</div>
+    <div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div>
+    <div class="chip c-datagap">Gap: delegation not in NPWD model · no cross-EPR user identity · large portable producers have no NPWD account entity</div></div></div>
   <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">Run MDS server-side validation → generate per-member error XLSX if failed</div>
     <div class="chip c-sys">Auto-approve small producer registration on PIN submission — no queue</div>
     <div class="chip c-sys">Assign BPRN on registration approval</div>
-    <div class="chip c-sys">Apply MDS member data overnight after EA acceptance</div></div></div>
-  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">Accept quarterly Excel upload (data file + narrative .docx)</div>
-    <div class="chip c-sys">Run quarterly submission validation</div>
-    <div class="chip c-sys">Lock Q2/Q3/Q4 until Q1 is accepted in same compliance year</div>
-    <div class="chip c-sys">Calculate indicative obligation: 3-year rolling POM average × 45%</div></div></div>
-  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">Accept quarterly waste data upload (same file as Stage 2 POM)</div>
-    <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div>
-    <div class="chip c-gap">⚠ POM and waste data coupled in one file — a single upload failure blocks both data streams</div></div></div>
-  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">Manage 10-state OE approval pipeline (Started → Approved / Refused)</div>
-    <div class="chip c-sys">Issue BT/BS/BE approval codes on approval</div>
-    <div class="chip c-sys">Accept BEN creation with PIN confirmation — route to nominated scheme</div>
-    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
-    <div class="chip c-sys">Display Evidence and Obligation Summary on CS welcome (per scheme, per year)</div>
-    <div class="chip c-sys">Apply lockdown date — freeze obligation calculation after regulator sets date</div>
-    <div class="chip c-sys">Track SELL/NA evidence availability status per scheme</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">Agency home dashboard — DR/CS/OE submission counters by compliance year</div>
-    <div class="chip c-sys">User management — role assignment per organisation account</div>
-    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
-    <div class="chip c-sys">Generate 13 PDF compliance reports on demand</div>
-    <div class="chip c-sys">Auto-generate 3 public register PDFs from live NPWD entity data</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">Excel-driven server-side validation throughout — no in-browser data entry for complex submissions</div><div class="chip c-sys">PIN authentication across all submissions — static shared secret</div><div class="chip c-gap">⚠ No API anywhere in the system · PDF-only outputs throughout · zero machine-readable output</div></div></div>
-</div>
-
-<!-- ══ DATA MODEL ══ -->
-<div class="sw sw-data" id="sw-data">
-  <div class="sw-lbl" style="background:var(--r-data);border-right-color:#c4b5fd"><div class="sw-lbl-inner"><div class="sw-lbl-title">Data model</div><div class="sw-lbl-sub">NPWD entities &amp; gaps</div></div></div>
-  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-na">No NPWD data captured — pre-service</div><div class="chip c-datagap">Gap: no record of classification decision or BCS joining</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag</div><div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div><div class="chip c-datagap">Gap: delegation not in NPWD model · no cross-EPR user identity · large portable producers have no NPWD account entity</div></div></div>
-  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-data">PRODUCER — producer_id, bprn, name, address, producer_type, waste_obligation_flag</div>
+    <div class="chip c-sys">Apply MDS member data overnight after EA acceptance</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">PRODUCER — producer_id, bprn, name, address, producer_type, waste_obligation_flag</div>
     <div class="chip c-data">APPROVED_PERSON — name, role, delegated_flag, delegation_status</div>
     <div class="chip c-data">BRAND — brand_name (single delimited text — not structured lookup)</div>
     <div class="chip c-data">PRODUCER_REGISTRATION — compliance_route, registration_status, reporting_year</div>
@@ -1672,7 +1734,12 @@ body { background: #faf9f7; }
     <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel tracker only</div>
     <div class="chip c-dgap">Gap: no cross-EPR producer identity — batteries ≠ packaging ≠ WEEE BPRN</div>
     <div class="chip c-dgap">Gap: waste_obligation_flag absent from current model — small portables not structurally distinguished</div></div></div>
-  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-data">POM_SUBMISSION — pom_submission_id, producer_id, scheme_id, reporting_year, cadence</div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">Accept quarterly Excel upload (data file + narrative .docx)</div>
+    <div class="chip c-sys">Run quarterly submission validation</div>
+    <div class="chip c-sys">Lock Q2/Q3/Q4 until Q1 is accepted in same compliance year</div>
+    <div class="chip c-sys">Calculate indicative obligation: 3-year rolling POM average × 45%</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">POM_SUBMISSION — pom_submission_id, producer_id, scheme_id, reporting_year, cadence</div>
     <div class="chip c-data">POM_LINE_ITEM — category_id, chemistry_id, placement_type, tonnage, brand_id</div>
     <div class="chip c-data">BATTERY_CATEGORY — portable / automotive / industrial (3 values — EU 2023/1542 requires 5)</div>
     <div class="chip c-data">BATTERY_CHEMISTRY — Li / Ag / ZnAir / ZnC / Pb / NiCd / NiMH / LiPoly / Li-ion / Other</div>
@@ -1680,85 +1747,131 @@ body { background: #faf9f7; }
     <div class="chip c-dgap">Gap: no EV / LMT / SLI categories — EU 2023/1542 requires 5</div>
     <div class="chip c-dgap">Gap: POM data aggregated — no product, brand, or batch-level granularity</div>
     <div class="chip c-dgap">Gap: large producer POM is on record but producer cannot verify it in NPWD</div></div></div>
-  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-data">Waste data uses same POM_SUBMISSION / POM_LINE_ITEM structure as Stage 2</div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">Accept quarterly waste data upload (same file as Stage 2 POM)</div>
+    <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div>
+    <div class="chip c-gap">⚠ POM and waste data coupled in one file — a single upload failure blocks both data streams</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">Waste data uses same POM_SUBMISSION / POM_LINE_ITEM structure as Stage 4</div>
     <div class="chip c-data">Quarterly Waste Batteries tab maps to same entity model</div>
     <div class="chip c-na">Small portable: no waste data entity — no obligation, not in model</div>
     <div class="chip c-dgap">Gap: no element-level (Li/Co/Ni/Pb) tracking — required by EU Delegated Reg 2025/606</div>
     <div class="chip c-dgap">Gap: industrial/automotive waste data exists in NPWD but outside EA access</div></div></div>
-  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-data">OE_APPROVAL — approval_no (BT/BS/BE prefix), site, battery_types, compliance_year, status</div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-sys">Manage 10-state OE approval pipeline (Started → Approved / Refused)</div>
+    <div class="chip c-sys">Issue BT/BS/BE approval codes on approval</div>
+    <div class="chip c-sys">Accept BEN creation with PIN confirmation — route to nominated scheme</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
+    <div class="chip c-sys">Display Evidence and Obligation Summary on CS welcome (per scheme, per year)</div>
+    <div class="chip c-sys">Apply lockdown date — freeze obligation calculation after regulator sets date</div>
+    <div class="chip c-sys">Track SELL/NA evidence availability status per scheme</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">OE_APPROVAL — approval_no (BT/BS/BE prefix), site, battery_types, compliance_year, status</div>
     <div class="chip c-data">EVIDENCE_NOTE (BEN) — ref, from_approval, to_scheme, tonnage, waste_period, issue_date</div>
     <div class="chip c-data">ABTO_QUARTERLY_RETURN — Q1–Q4 portable waste tonnage per operator</div>
     <div class="chip c-data">ABTO_ANNUAL_RETURN — Ind/Auto waste accepted and exported (OPSS boundary)</div>
     <div class="chip c-dgap">Gap: no element-level recycling data in BEN — EU 2025/606 requires from July 2025</div>
     <div class="chip c-dgap">Gap: approval renewal is a manual record — no automated expiry entity or workflow</div>
-    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
     <div class="chip c-data">OBLIGATION — calculated field: 3-yr rolling POM average × 45% collection rate target</div>
     <div class="chip c-data">EVIDENCE_SUMMARY — issued_t, transfers_t, total_t, indicative_obligation, waste_collected, status</div>
     <div class="chip c-data">LOCKDOWN_DATE — regulator-set cutoff date per compliance period</div>
     <div class="chip c-dgap">Gap: no producer-level obligation entity — scheme aggregate only</div>
     <div class="chip c-dgap">Gap: evidence list has no accepted_date field — critical for compliance audit</div>
     <div class="chip c-dgap">Gap: SELL/NA/BUY status is a manual flag — not linked to a market mechanism</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag, linked_orgs</div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">Agency home dashboard — DR/CS/OE submission counters by compliance year</div>
+    <div class="chip c-sys">User management — role assignment per organisation account</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
+    <div class="chip c-sys">Generate 13 PDF compliance reports on demand</div>
+    <div class="chip c-sys">Auto-generate 3 public register PDFs from live NPWD entity data</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag, linked_orgs</div>
     <div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div>
     <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel only</div>
     <div class="chip c-dgap">Gap: no cross-regime user identity — separate accounts for Batteries/WEEE/Packaging</div>
-    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-data">PUBLIC_REGISTER — auto-generated PDFs from PRODUCER, BCS, OE_APPROVAL entities</div>
     <div class="chip c-data">COMPLIANCE_REPORT — PDF outputs from obligation, evidence, POM aggregations</div>
     <div class="chip c-dgap">Gap: no API or machine-readable register format — PDF only</div>
     <div class="chip c-dgap">Gap: UK data summary partially compiled outside NPWD — no single source of truth</div>
     <div class="chip c-dgap">Gap: no BATTERY_PASSPORT entity — required by EU Art. 77 from February 2027</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-data">No cross-EPR producer identity — batteries ≠ packaging ≠ WEEE</div><div class="chip c-datagap">Gap: NI producers not distinguished in any workflow-driving data field</div><div class="chip c-datagap">Gap: EU 2023/1542 categories (SLI, LMT, EV) absent from all data structures</div><div class="chip c-datagap">Gap: no API — EU Art. 77 battery passport (Feb 2027) requires net-new capability</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">Excel-driven server-side validation throughout — no in-browser data entry for complex submissions</div><div class="chip c-sys">PIN authentication across all submissions — static shared secret</div><div class="chip c-gap">⚠ No API anywhere in the system · PDF-only outputs throughout · zero machine-readable output</div>
+    <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
+    <div class="chip c-data">No cross-EPR producer identity — batteries ≠ packaging ≠ WEEE</div>
+    <div class="chip c-datagap">Gap: NI producers not distinguished in any workflow-driving data field</div>
+    <div class="chip c-datagap">Gap: EU 2023/1542 categories (SLI, LMT, EV) absent from all data structures</div>
+    <div class="chip c-datagap">Gap: no API — EU Art. 77 battery passport (Feb 2027) requires net-new capability</div></div></div>
 </div>
 
 <!-- ══ PAIN POINTS ══ -->
 <div class="sw sw-pain" id="sw-pain">
   <div class="sw-lbl" style="background:var(--r-pain);border-right-color:#fca5a5"><div class="sw-lbl-inner"><div class="sw-lbl-title">Pain points</div><div class="sw-lbl-sub">from discovery</div></div></div>
-  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-pain">No interactive classification tool — self-classify from static guidance only</div><div class="chip c-pain">NI producers see identical GOV.UK guidance to England — EU 2023/1542 obligations invisible</div><div class="chip c-pain">Large portable producers must select a BCS with no tool, comparison, or guidance</div><div class="chip c-pain">BCS joining entirely off-system — no NPWD visibility of this critical handoff</div><div class="chip c-pain">VRLA (valve regulated lead-acid) batteries are classified as portable but portable batteries are required to be sealed — regulatory contradiction; producers uncertain of correct category</div></div></div>
-  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-pain">Large portable producers have no NPWD account — compliance identity held entirely in BCS systems</div><div class="chip c-pain">No GOV.UK One Login — static PIN, no MFA across entire service</div><div class="chip c-pain">Delegation off-system — no audit trail, no time-bound expiry</div><div class="chip c-pain">All 3 roles at BatteryBack in one person — Super User + Signatory + Delegation = single point of failure</div></div></div>
-  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-pain">Large producers cannot see or verify their own registration data submitted by BCS in NPWD</div>
-    <div class="chip c-pain">No Companies House API — CH certificate uploaded manually, no live verification</div>
-    <div class="chip c-pain">NI country selection triggers no EU 2023/1542 obligations workflow — country is a data field not routing</div>
-    <div class="chip c-pain">One MDS error fails the entire 176-member file — no per-member selective correction</div>
-    <div class="chip c-pain">Member data changes applied overnight after acceptance — not immediate</div>
-    <div class="chip c-pain">Delegation off-system — email form, EA Excel tracker, no digital audit trail</div>
-    <div class="chip c-pain">Duplicate registration risk when MDS files submitted at wrong timing</div></div></div>
-  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-pain">Large portable producers cannot see or verify their own POM data in NPWD — BCS is sole data entry point</div>
-    <div class="chip c-pain">If quarterly return rejected — BCS must create an entirely new submission, no amendment pathway</div>
-    <div class="chip c-pain">Q2/Q3/Q4 locked until Q1 accepted — sequential bottleneck if Q1 fails or is delayed</div>
-    <div class="chip c-pain">Chemistry template excludes EV/LMT/SLI — cannot capture EU 2023/1542 category data</div>
-    <div class="chip c-pain">Industrial/automotive annual POM sits with OPSS — EA batteries team has no visibility</div></div></div>
-  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-pain">Market tonnage and waste data in same quarterly file — single rejection affects both submissions</div>
-    <div class="chip c-pain">Element-level (Li/Co/Ni/Pb) data required by EU 2025/606 from July 2025 — not currently captured in NPWD</div>
-    <div class="chip c-pain">Industrial/automotive waste data is a complete blind spot for EA — structural OPSS boundary</div>
-    <div class="chip c-pain">No pre-upload validation tool — errors only discovered after submission</div>
-    <div class="chip c-pain">Reg 66 compliance cross-checking is entirely manual — NPWD displays data but EA export to spreadsheet and apply formulas manually; no system-generated validation</div>
-    <div class="chip c-pain">Li-ion battery fires occur weekly in the waste system — NPWD captures no operational fire or incident data; no link between compliance status and fire risk</div></div></div>
-  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-pain">Query mechanism entirely off-system by email — Veolia ES stalled in Queried status since November 2023, 5+ months</div>
-    <div class="chip c-pain">2 applications Due for Determination — statutory deadline reached, no automated alert in NPWD</div>
-    <div class="chip c-pain">Documents auto-carry-forward on annual renewal — stale documentation risk</div>
-    <div class="chip c-pain">Annual renewal requires manual new approval record — no automated expiry or renewal workflow</div>
-    <div class="chip c-pain">Industrial/automotive not split — does not align with EV industrial batteries emerging need</div>
+  <div class="sw-cell" data-s="1"><div class="chips"><div class="chip c-pain">No interactive classification tool — self-classify from static guidance only</div><div class="chip c-pain">Classification rules not clearly signposted — chemistry and category overlap causes confusion (e.g. lead-acid automotive vs portable VRLA)</div><div class="chip c-pain">LMT, EV and BESS obligations not clearly covered on GOV.UK — producers of these battery types may not identify their obligation at this stage</div><div class="chip c-pain" data-validated="true">OPSS not co-signposted with EA for automotive/industrial producers — GOV.UK guidance points to EA; OPSS jurisdiction invisible</div><div class="chip c-pain" data-validated="true">NI producers see identical GOV.UK guidance to England — EU 2023/1542 obligations invisible</div><div class="chip c-pain">Large portable producers must select a BCS with no tool, comparison, or guidance</div><div class="chip c-pain" data-validated="true">BCS joining entirely off-system — no NPWD visibility of this critical handoff</div><div class="chip c-pain" data-validated="true">VRLA (valve regulated lead-acid) batteries are classified as portable but portable batteries are required to be sealed — regulatory contradiction; producers uncertain of correct category</div></div></div>
+  <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-pain" data-validated="true">Large portable producers have no NPWD account — compliance identity held entirely in BCS systems</div><div class="chip c-pain" data-validated="true">No GOV.UK One Login / Defra ID — identity fragmented across BCS portals and NPWD; no cross-EPR identity at point of access</div><div class="chip c-pain" data-validated="true">No Companies House API verification — org identity is not verified against Companies House at account creation; CH certificate uploaded manually at registration</div><div class="chip c-pain" data-validated="true">Delegation off-system — no audit trail, no time-bound expiry</div><div class="chip c-pain" data-validated="true">All 3 roles at BatteryBack in one person — Super User + Signatory + Delegation = single point of failure</div><div class="chip c-pain" data-validated="true">No delegated user administration — every new user account for a scheme or operator requires EA/NIEA to process a paper form; organisations cannot manage their own user lists</div></div></div>
+  <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-pain" data-validated="true">Large producers cannot see or verify their own registration data submitted by BCS in NPWD</div>
+    <div class="chip c-pain" data-validated="true">No Companies House API — CH certificate uploaded manually, no live verification</div>
+    <div class="chip c-pain" data-validated="true">NI country selection triggers no EU 2023/1542 obligations workflow — country is a data field not routing</div>
+    <div class="chip c-pain" data-validated="true">One MDS error fails the entire 176-member file — no per-member selective correction</div>
+    <div class="chip c-pain" data-validated="true">Member data changes applied overnight after acceptance — not immediate</div>
+    <div class="chip c-pain" data-validated="true">Delegation off-system — email form, EA Excel tracker, no digital audit trail</div>
+    <div class="chip c-pain">Switching BCS mid-year creates a compliance gap — neither the old nor new scheme reports during the transition period</div>
+    <div class="chip c-pain">Duplicate registration risk when MDS files submitted at wrong timing</div>
+    <div class="chip c-pain" data-validated="true">No single producer ID across EPR regimes — BPRN is batteries-specific; no shared identifier with packaging or WEEE registration; a producer with obligations in all three has no linked identity across them</div>
+    <div class="chip c-pain" data-validated="true">No digital ABTO/ABE approval portal — the 8-step application is submitted via NPWD but approval assessment, querying, and determination are entirely offline by email and paper; see Stage 6</div></div></div>
+  <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-pain" data-validated="true">Large portable producers cannot see or verify their own POM data in NPWD — BCS is sole data entry point</div>
+    <div class="chip c-pain" data-validated="true">If quarterly return rejected — BCS must create an entirely new submission, no amendment pathway</div>
+    <div class="chip c-pain" data-validated="true">Q2/Q3/Q4 locked until Q1 accepted — sequential bottleneck if Q1 fails or is delayed</div>
+    <div class="chip c-pain" data-validated="true">Chemistry template excludes EV/LMT/SLI — cannot capture EU 2023/1542 category data</div>
+    <div class="chip c-pain" data-validated="true">Industrial/automotive annual POM sits with OPSS — EA batteries team has no visibility</div>
+    <div class="chip c-pain" data-validated="true">No API submission endpoint — CSV / manual Excel upload is the only route into NPWD; no machine-to-machine submission path for BCS or producers</div>
+    <div class="chip c-pain" data-validated="true">WEEE and battery reporting entirely separate — a producer with both obligations uses different systems with no data integration or shared identity</div></div></div>
+  <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-pain" data-validated="true">Market tonnage and waste data in same quarterly file — single rejection affects both submissions</div>
+    <div class="chip c-pain" data-validated="true">Element-level (Li/Co/Ni/Pb) data required by EU 2025/606 from July 2025 — not currently captured in NPWD</div>
+    <div class="chip c-pain" data-validated="true">Industrial/automotive waste data is a complete blind spot for EA — structural OPSS boundary</div>
+    <div class="chip c-pain" data-validated="true">No pre-upload validation tool — errors only discovered after submission</div>
+    <div class="chip c-pain" data-validated="true">Reg 66 compliance cross-checking is entirely manual — NPWD displays data but EA export to spreadsheet and apply formulas manually; no system-generated validation</div>
+    <div class="chip c-pain" data-validated="true">Li-ion battery fires occur weekly in the waste system — NPWD captures no operational fire or incident data; no link between compliance status and fire risk</div></div></div>
+  <div class="sw-cell" data-s="6"><div class="chips"><div class="chip c-pain" data-validated="true">Query mechanism entirely off-system by email — Veolia ES stalled in Queried status since November 2023, 5+ months</div>
+    <div class="chip c-pain" data-validated="true">2 applications Due for Determination — statutory deadline reached, no automated alert in NPWD</div>
+    <div class="chip c-pain" data-validated="true">Documents auto-carry-forward on annual renewal — stale documentation risk</div>
+    <div class="chip c-pain" data-validated="true">Annual renewal requires manual new approval record — no automated expiry or renewal workflow</div>
+    <div class="chip c-pain" data-validated="true">Industrial/automotive not split — does not align with EV industrial batteries emerging need</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Obligation &amp; reconciliation</div>
-    <div class="chip c-pain">Evidence list not exportable — missing acceptance date field, critical for compliance audit</div>
-    <div class="chip c-pain">Obligation is scheme aggregate only — no producer-level breakdown visible to anyone</div>
-    <div class="chip c-pain">Declining POM trend (17,374t → 14,507t over 3 years at BatteryBack) has no automated investigation trigger</div>
-    <div class="chip c-pain">BENs requiring attention have no automated alert — scheme must manually check dashboard</div>
-    <div class="chip c-pain">Reg 67 record-keeping is not a Condition of Approval — limits EA's ability to take compliance action where data is false, misleading or inaccurate</div>
-    <div class="chip c-pain">No fit-and-proper-person test for new ABTO/ABE applicants — operators can establish new entities to sidestep scrutiny of prior compliance failures</div>
-    <div class="chip c-pain">Northern Ireland has zero ABTOs and zero ABEs on the island of Ireland — all evidence is issued by GB-based operators; once EU 2023/1542 closes the export-for-disposal route, NI has no domestic pathway to issue chemistry-separated evidence</div></div></div>
-  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-pain">No cross-regime dashboard — Batteries, WEEE, Packaging, Annex VII are entirely separate navigation contexts</div>
-    <div class="chip c-pain">No formal pre-prosecution notice stage — non-compliance escalates directly to regulatory action; producers who are unaware of obligations have no structured opportunity to remedy before facing prosecution</div>
-    <div class="chip c-pain">No automated alerts for overdue submissions, approaching deadlines, or queried applications</div>
-    <div class="chip c-pain">Devolved data sharing with SEPA/NRW/NIEA entirely bilateral by email — no direct NPWD access</div>
-    <div class="chip c-pain">BatteryBack: Super User + Authorised Signatory + Delegated Authority all held by one person — single point of failure</div>
+    <div class="chip c-pain" data-validated="true">Evidence list not exportable — missing acceptance date field, critical for compliance audit</div>
+    <div class="chip c-pain" data-validated="true">Obligation is scheme aggregate only — no producer-level breakdown visible to anyone</div>
+    <div class="chip c-pain" data-validated="true">Declining POM trend (17,374t → 14,507t over 3 years at BatteryBack) has no automated investigation trigger</div>
+    <div class="chip c-pain" data-validated="true">BENs requiring attention have no automated alert — scheme must manually check dashboard</div>
+    <div class="chip c-pain" data-validated="true">Reg 67 record-keeping is not a Condition of Approval — limits EA's ability to take compliance action where data is false, misleading or inaccurate</div>
+    <div class="chip c-pain" data-validated="true">No fit-and-proper-person test for new ABTO/ABE applicants — operators can establish new entities to sidestep scrutiny of prior compliance failures</div>
+    <div class="chip c-pain" data-validated="true">Northern Ireland has zero ABTOs and zero ABEs on the island of Ireland — all evidence is issued by GB-based operators; once EU 2023/1542 closes the export-for-disposal route, NI has no domestic pathway to issue chemistry-separated evidence</div>
+    <div class="chip c-pain" data-validated="true">No automated evidence reconciliation — EA manually reconciles BEN issuances against calculated scheme obligations using exported spreadsheets; no system-generated reconciliation report</div>
+    <div class="chip c-pain" data-validated="true">No real-time compliance view — producers cannot see their obligation position at any point; regulators cannot see scheme positions without manually exporting and cross-referencing NPWD data</div>
+    <div class="chip c-pain">BCE notes have no machine-readable schema — schemes manually process PDFs, creating error risk and making large-scale audit impractical</div>
+    <div class="chip c-pain" data-validated="true">BCE note fraud risk — no automated cross-reference between notes issued and physical treatment volumes; a compliant evidence position does not confirm genuine recycling activity</div>
+    <div class="chip c-pain" data-validated="true">ABTO/ABE submission templates not mandatory — approval process allows poor-quality submissions; data standards cannot be enforced against operators who do not use the template</div>
+    <div class="chip c-pain" data-validated="true">Certain battery chemistries unprofitable to recycle — CS avoid sourcing evidence for them; evidence cannot be shared across members; creates chemistry-specific coverage gaps that fall outside market incentives</div>
+    <div class="chip c-pain" data-validated="true">Lead-acid imbalance is structural — current target structure makes lead-acid the economically rational compliance route (abundant, physically large, established smelting routes); this actively suppresses investment in lithium recycling capacity; portable collection has plateaued at 45% and is not moving; no requirement on what recycling must produce means no market incentive for CS to diversify beyond lead-acid</div>
+    <div class="chip c-pain" data-validated="true">EWC codes are changing — batteries now classified as hazardous on export to Europe; some overseas ABE sites may lack permits for hazardous battery waste or black mass, requiring permit variations or removal from the approved list</div>
+    <div class="chip c-pain" data-validated="true">Cannot undo actions in NPWD — large-to-small producer conversions and equivalent corrections require supplier intervention at cost; no in-system rollback</div></div></div>
+  <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-pain" data-validated="true">SmartView is a separate plugin — not native to NPWD; represents a migration risk if NPWD is decommissioned without a replacement enforcement analytics capability</div>
+    <div class="chip c-pain">Take-back communication duty (Reg 44) is entirely informal — no standardised format, no digital channel, no verification that producers are meeting it</div>
+    <div class="chip c-pain" data-validated="true">Producer record-keeping not verified or structured — Reg 67 record-keeping is not a Condition of Approval, so internal systems and email records cannot be audited or enforced</div>
+    <div class="chip c-pain" data-validated="true">No cross-regime dashboard — Batteries, WEEE, Packaging, Annex VII are entirely separate navigation contexts</div>
+    <div class="chip c-pain" data-validated="true">No formal pre-prosecution notice stage — non-compliance escalates directly to regulatory action; producers who are unaware of obligations have no structured opportunity to remedy before facing prosecution</div>
+    <div class="chip c-pain" data-validated="true">No automated enforcement triggers — non-compliance detected in NPWD data generates no system alert or case creation; all enforcement action is manually initiated by EA officers</div>
+    <div class="chip c-pain" data-validated="true">No structured record-keeping requirement or system for producers — Reg 67 is not a Condition of Approval; EA cannot mandate the format or verify the content of producer records</div>
+    <div class="chip c-pain" data-validated="true">No automated alerts for overdue submissions, approaching deadlines, or queried applications</div>
+    <div class="chip c-pain" data-validated="true">Devolved data sharing with SEPA/NRW/NIEA entirely bilateral by email — no direct NPWD access</div>
+    <div class="chip c-pain" data-validated="true">BatteryBack: Super User + Authorised Signatory + Delegated Authority all held by one person — single point of failure</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
-    <div class="chip c-pain">Producer register on .gov is a manually published file — not live-synchronised with NPWD; new registrants are absent from the public register until an officer manually updates it</div>
-    <div class="chip c-pain">UK data summary compiled outside NPWD and manually published — error risk, was on backlog with no resource</div>
-    <div class="chip c-pain">All 13 reports are PDF only — no API, no structured export for analysis</div>
-    <div class="chip c-pain">Public register has no API — EU Art. 77 battery passport (from February 2027) requires net-new capability</div>
-    <div class="chip c-pain">Report chemistry columns exclude LMT/EV/SLI — cannot report on EU 2023/1542 categories</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-pain">No GOV.UK One Login — static PIN, no MFA across entire service</div><div class="chip c-pain">No cross-EPR identity — separate accounts for batteries, packaging, WEEE</div><div class="chip c-pain">Excel-as-interface — 11-year-old template, validation only post-upload</div><div class="chip c-pain">NI/GB divergence invisible — NI country selection triggers no EU 2023/1542 workflow</div><div class="chip c-pain">All coordination off-system: delegation, queries, rejection reasons, devolved sharing</div><div class="chip c-pain">PDF-only throughout — no API, no structured export anywhere in the service</div><div class="chip c-pain">EU Art. 77 battery passport (Feb 2027) requires API-accessible register — no current path</div><div class="chip c-pain">NPWD planned for decommission March 2028 — replacement must be in service before this date; no migration or transition design exists</div></div></div>
+    <div class="chip c-pain" data-validated="true">Producer register on .gov is a manually published file — not live-synchronised with NPWD; new registrants are absent from the public register until an officer manually updates it</div>
+    <div class="chip c-pain" data-validated="true">UK data summary compiled outside NPWD and manually published — error risk, was on backlog with no resource</div>
+    <div class="chip c-pain" data-validated="true">All 13 reports are PDF only — no API, no structured export for analysis</div>
+    <div class="chip c-pain" data-validated="true">Public register has no API — EU Art. 77 battery passport (from February 2027) requires net-new capability</div>
+    <div class="chip c-pain" data-validated="true">Report chemistry columns exclude LMT/EV/SLI — cannot report on EU 2023/1542 categories</div>
+    <div class="chip c-pain" data-validated="true">Report titles do not describe what reports contain — devolved regulators and operators cannot identify the right report without prior experience; two-for-two finding across NRW and NIEA interviews</div>
+    <div class="chip c-pain" data-validated="true">Infrequent specialist use: devolved regulators rebuild batteries knowledge each quarter — muscle memory lost between sessions; frictions that are minor for daily users are blockers for monthly or quarterly ones</div>
+    <div class="chip c-pain" data-validated="true">Informal cross-regulator support is the de facto model — devolved regulators go peer-to-peer (Wales↔Scotland) rather than EA-down because EA is too large to navigate without a named contact; the formal support model does not match actual behaviour</div>
+    <div class="chip c-pain" data-validated="true">Analytics bolted on after the fact fails — RPD/PowerBI is the direct cautionary tale: two systems for one task, grey IT workarounds emerging in EA teams, no agreed source of truth; successor system must embed analytics, not add them</div>
+    <div class="chip c-pain" data-validated="true">NPWD is a barrier to policy understanding — the Defra team with policy ownership of the regime cannot access live data, view trends, or see red flags without manual extraction; to assess four-year movement requires running multiple reports and stitching them together manually; real-time-ness of data is opaque; report scope is unclear even to experienced users</div>
+    <div class="chip c-pain" data-validated="true">Policy team structurally dependent on intermediaries for data — quarterly PDF cadence (EA and OPSS) is the primary view available to the team that decides whether the regime is working; no direct interrogation of the underlying data is possible</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-pain" data-validated="true">No devolved nation data segmentation in NPWD — obligation data cannot be filtered or reported by nation without manual extraction</div><div class="chip c-pain" data-validated="true">No multi-regulator access model — SEPA, NRW, NIEA and OPSS all dependent on EA to share data; no direct read access</div><div class="chip c-pain" data-validated="true">Windsor Framework creates EU Battery Reg alignment complexity for NI — NI producers face dual obligations (GB 2009 Regs + EU 2023/1542) with no in-service differentiation</div><div class="chip c-pain" data-validated="true">No GOV.UK One Login — static PIN, no MFA across entire service</div><div class="chip c-pain" data-validated="true">No cross-EPR identity — separate accounts for batteries, packaging, WEEE</div><div class="chip c-pain" data-validated="true">Excel-as-interface — 11-year-old template, validation only post-upload</div><div class="chip c-pain" data-validated="true">NI/GB divergence invisible — NI country selection triggers no EU 2023/1542 workflow</div><div class="chip c-pain" data-validated="true">All coordination off-system: delegation, queries, rejection reasons, devolved sharing</div><div class="chip c-pain" data-validated="true">PDF-only throughout — no API, no structured export anywhere in the service</div><div class="chip c-pain" data-validated="true">EU Art. 77 battery passport (Feb 2027) requires API-accessible register — no current path</div><div class="chip c-pain" data-validated="true">NPWD planned for decommission March 2028 — replacement must be in service before this date; no migration or transition design exists</div><div class="chip c-pain" data-validated="true">Policy and regulatory data needs are not distinguished — the same report outputs serve both "is this good policy?" (trend, benchmark, target tracking) and "are people complying?" (submission status, evidence reconciliation, enforcement triggers); neither is served well; no permissioned separation exists between policy analytics and compliance monitoring</div><div class="chip c-gap">⚠ RQ: What is OPSS's actual access to NPWD data? — direct read, extract only, or none?</div><div class="chip c-gap">⚠ RQ: Do SEPA/NRW/NIEA have read access to NPWD or extract only? — determines scope of any multi-regulator access capability</div></div></div>
 </div>
 
 <!-- ══ OPPORTUNITIES ══ -->
@@ -1794,12 +1907,17 @@ body { background: #faf9f7; }
   <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-opp">Cross-regime compliance dashboard — Batteries + WEEE + Packaging in one view</div>
     <div class="chip c-opp">Automated chaser for overdue submissions — reduce manual regulatory effort</div>
     <div class="chip c-opp">Direct NPWD access for SEPA/NRW/NIEA — remove bilateral email sharing</div>
+    <div class="chip c-opp">Delegated organisation-level user administration — organisations manage their own users; regulator verifies centrally; removes paper-form bottleneck for NIEA and EA</div>
+    <div class="chip c-opp">Embed analytics in the system — not bolted on via PowerBI or grey IT; successor must be the single source of truth for compliance analysis at all scales</div>
+    <div class="chip c-opp">Real-time data support for policy making — embedded trend views, collection rate trajectories, benchmark comparisons against EUBR targets, red-flag surfacing for the policy team; explicitly not a bolted-on dashboard; permissioned policy view distinct from regulator compliance view</div>
+    <div class="chip c-opp">Consistent report naming and single reports section — two-for-two pain point across NRW and NIEA; informal personal indexing should not be the workaround</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-opp">Live-sync producer register with .gov — eliminate manual file-publish step; registrants appear on public register at point of registration</div>
     <div class="chip c-opp">Auto-generate UK data summary within NPWD — remove manual compilation step</div>
     <div class="chip c-opp">Structured data API for public register — enable reuse and remove PDF constraint</div>
     <div class="chip c-opp">Battery passport entity — build foundation for EU Art. 77 from February 2027</div></div></div>
-  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-opp">GOV.UK One Login — single identity across all EPR regimes</div><div class="chip c-opp">Cross-EPR producer identity — single identifier spanning all regimes</div><div class="chip c-opp">NI workflow routing — surface EU 2023/1542 obligations throughout for NI producers</div><div class="chip c-opp">Pre-upload validation for all Excel submissions — catch errors before submission</div><div class="chip c-opp">API-first data layer — structured export, devolved access, battery passport foundation</div><div class="chip c-opp">Plan NPWD transition (March 2028 deadline) — migrate registrations, historic POM data and evidence notes; define parallel running period and cut-over user group sequence</div></div></div>
+  <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-opp">GOV.UK One Login — single identity across all EPR regimes</div><div class="chip c-opp">Cross-EPR producer identity — single identifier spanning all regimes</div><div class="chip c-opp">NI workflow routing — surface EU 2023/1542 obligations throughout for NI producers</div><div class="chip c-opp">Pre-upload validation for all Excel submissions — catch errors before submission</div><div class="chip c-opp">API-first data layer — structured export, devolved access, battery passport foundation</div><div class="chip c-opp">Plan NPWD transition (March 2028 deadline) — migrate registrations, historic POM data and evidence notes; define parallel running period and cut-over user group sequence</div>
+    <div class="chip c-opp">Permissioned policy analytics layer — same underlying data, separate views for policy ("is this good policy?" — trends, benchmarks, targets on track) and regulation ("are people complying?" — submission status, evidence reconciliation, enforcement triggers); designed together, not retrofitted</div></div></div>
 </div>
 
 </div><!-- /canvas -->
@@ -1949,6 +2067,18 @@ function togRow(rowId, btnId) {
   btn.classList.toggle('on', !vis);
   if (rowId === 'sw-pain') {
     document.body.classList.toggle('pain-hidden', vis);
+  }
+}
+
+/* ─── PAIN VALIDATION FILTER ────────────────────── */
+function togglePainFilter(btn) {
+  const active = document.body.classList.toggle('pain-filter-validated');
+  btn.classList.toggle('on', active);
+  if (active) {
+    const painRow = document.getElementById('sw-pain');
+    if (painRow && painRow.classList.contains('hidden')) {
+      togRow('sw-pain', 'tog-pain');
+    }
   }
 }
 
@@ -2133,8 +2263,7 @@ function renderDetail(stage) {
     ['User needs', '.sw-needs'],
     ['Touchpoints', '.sw-tech'],
     ['Capabilities', '.sw-capabilities'],
-    ['NPWD', '.sw-npwd'],
-    ['Data model', '.sw-data'],
+    ['NPWD — system &amp; data', '.sw-npwd'],
     ['Pain points', '.sw-pain'],
     ['Opportunities', '.sw-opp'],
   ];
@@ -2170,7 +2299,7 @@ function openTaskDetail(taskText, meta) {
   `;
 
   const enabling = stageChipTexts('.sw-capabilities', meta.stage, 5);
-  const datasets = stageChipTexts('.sw-data', meta.stage, 6);
+  const datasets = stageChipTexts('.sw-npwd', meta.stage, 6);
   const systems = stageChipTexts('.sw-tech', meta.stage, 5);
   renderList('task-enabling-list', enabling);
   renderList('task-datasets-list', datasets);
