@@ -467,9 +467,8 @@ body {
 body.pain-hidden .chip.c-pain,
 body.pain-hidden .chip.c-gap { display: none; }
 
-/* Pain validation badge — shown on interview-confirmed chips */
-.chip.c-pain[data-validated="true"]::after {
-  content: "✓ verified";
+/* Pain validation badge — injected as real span by JS so it is selectable */
+.val-badge {
   display: inline-block;
   background: #14532d;
   color: #dcfce7;
@@ -482,6 +481,8 @@ body.pain-hidden .chip.c-gap { display: none; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.6;
+  cursor: text;
+  user-select: text;
 }
 
 /* Pain filter mode: dim unvalidated chips */
@@ -2069,6 +2070,16 @@ function togRow(rowId, btnId) {
     document.body.classList.toggle('pain-hidden', vis);
   }
 }
+
+/* ─── PAIN VALIDATION BADGES ────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.chip.c-pain[data-validated="true"]').forEach(chip => {
+    const badge = document.createElement('span');
+    badge.className = 'val-badge';
+    badge.textContent = '✓ verified';
+    chip.appendChild(badge);
+  });
+});
 
 /* ─── PAIN VALIDATION FILTER ────────────────────── */
 function togglePainFilter(btn) {
