@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "title": "Joined-up regulator experience across the circular economy",
+    "subtitle": "A high-level view of how regulators interact with EPR, ReEx and waste tracking through one operational journey.",
+    "description": "This model represents a regulator-centred tube-map / timeline hybrid. The regulator journey is the backbone. Producer/EPR, ReEx and DWT lines intersect it at key regulatory control points."
+  },
+  "visualModel": {
+    "primaryLine": "regulator",
+    "lineStyles": {
+      "regulator": { "label": "Regulator", "color": "#8E3B6F" },
+      "producer": { "label": "Producer / EPR", "color": "#1D70B8" },
+      "reex": { "label": "ReEx", "color": "#F47738" },
+      "dwt": { "label": "DWT", "color": "#00703C" }
+    },
+    "nodeTypes": {
+      "pill": "Main regulator stage",
+      "interchange": "Shared regulatory control point",
+      "station": "Major scheme station",
+      "substation": "Minor step or activity"
+    }
+  },
+  "regulatorLine": {
+    "id": "regulator",
+    "stations": [
+      {
+        "id": "access",
+        "label": "Access",
+        "type": "pill",
+        "userNeed": "I need quick access to my regulatory work.",
+        "subActivities": [
+          "Authenticate regulator",
+          "Access dashboard",
+          "Load work queues",
+          "Access case tools"
+        ],
+        "interchanges": []
+      },
+      {
+        "id": "organisation",
+        "label": "Organisation",
+        "type": "pill",
+        "userNeed": "I need to see a full picture of an organisation.",
+        "subActivities": [
+          "View organisation record",
+          "Verify Companies House details",
+          "Approve approved person",
+          "Approve delegates",
+          "Activate account"
+        ],
+        "interchanges": [
+          { "lineId": "producer", "stationId": "account-request" },
+          { "lineId": "reex", "stationId": "application" },
+          { "lineId": "dwt", "stationId": "waste-record" }
+        ]
+      },
+      {
+        "id": "assess",
+        "label": "Assess",
+        "type": "pill",
+        "userNeed": "I need to review data and applications.",
+        "subActivities": [
+          "Assess registrations",
+          "Validate packaging data",
+          "Review ReEx applications",
+          "Review waste tracking records"
+        ],
+        "interchanges": [
+          { "lineId": "producer", "stationId": "packaging-data" },
+          { "lineId": "reex", "stationId": "application" },
+          { "lineId": "dwt", "stationId": "waste-record" }
+        ]
+      },
+      {
+        "id": "decide",
+        "label": "Decide",
+        "type": "pill",
+        "userNeed": "I need to record and communicate decisions.",
+        "subActivities": [
+          "Approve or reject registrations",
+          "Grant or refuse accreditation",
+          "Approve resubmissions",
+          "Issue compliance outcomes"
+        ],
+        "interchanges": [
+          { "lineId": "producer", "stationId": "registration" },
+          { "lineId": "reex", "stationId": "accreditation" }
+        ]
+      },
+      {
+        "id": "monitor",
+        "label": "Monitor",
+        "type": "pill",
+        "userNeed": "I need to track compliance across schemes.",
+        "subActivities": [
+          "Monitor obligations",
+          "Monitor PRN / PERN activity",
+          "Monitor waste movements",
+          "Identify risks"
+        ],
+        "interchanges": [
+          { "lineId": "producer", "stationId": "obligations" },
+          { "lineId": "reex", "stationId": "issue-prns" },
+          { "lineId": "dwt", "stationId": "transport" },
+          { "lineId": "dwt", "stationId": "treatment" }
+        ]
+      },
+      {
+        "id": "enforce",
+        "label": "Enforce",
+        "type": "pill",
+        "userNeed": "I need to act when rules are broken.",
+        "subActivities": [
+          "Investigate non-compliance",
+          "Issue enforcement notices",
+          "Suspend permissions or accreditation",
+          "Record outcomes"
+        ],
+        "interchanges": [
+          { "lineId": "producer", "stationId": "compliance" },
+          { "lineId": "dwt", "stationId": "serious-irregularities" }
+        ]
+      },
+      {
+        "id": "insight",
+        "label": "Insight",
+        "type": "pill",
+        "userNeed": "I need to see how the system is performing.",
+        "subActivities": [
+          "View scheme performance",
+          "Review compliance trends",
+          "Identify systemic risks",
+          "Support improvement"
+        ],
+        "interchanges": []
+      }
+    ]
+  },
+  "schemeLines": [
+    {
+      "id": "producer",
+      "label": "Producer / EPR",
+      "majorStations": [
+        {
+          "id": "account-request",
+          "label": "Account request",
+          "type": "interchange",
+          "substations": [
+            "Create account",
+            "Add organisation details",
+            "Select reporting route"
+          ]
+        },
+        {
+          "id": "packaging-data",
+          "label": "Packaging data",
+          "type": "interchange",
+          "substations": [
+            "Prepare packaging data",
+            "Submit packaging data",
+            "Respond to feedback"
+          ]
+        },
+        {
+          "id": "registration",
+          "label": "Registration",
+          "type": "interchange",
+          "substations": [
+            "Submit registration",
+            "Pay registration fee",
+            "Await decision"
+          ]
+        },
+        {
+          "id": "obligations",
+          "label": "Obligations",
+          "type": "interchange",
+          "substations": [
+            "Registration confirmed",
+            "Verified data sent to PayCal"
+          ]
+        },
+        {
+          "id": "notice-of-liability",
+          "label": "Notice of Liability",
+          "type": "station",
+          "substations": [
+            "Calculate obligations",
+            "Generate NoL"
+          ]
+        },
+        {
+          "id": "fees-paid",
+          "label": "Fees paid",
+          "type": "station",
+          "substations": [
+            "Review liability",
+            "Pay disposal fees"
+          ]
+        },
+        {
+          "id": "compliance",
+          "label": "Compliance",
+          "type": "interchange",
+          "substations": [
+            "Reconcile funds",
+            "Confirm payment status"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reex",
+      "label": "Reprocessors / Exporters",
+      "majorStations": [
+        {
+          "id": "application",
+          "label": "Application",
+          "type": "interchange",
+          "substations": [
+            "Submit application",
+            "Provide site details",
+            "Respond to queries"
+          ]
+        },
+        {
+          "id": "accreditation",
+          "label": "Accreditation",
+          "type": "interchange",
+          "substations": [
+            "Review application",
+            "Verify site and evidence systems",
+            "Grant or refuse accreditation"
+          ]
+        },
+        {
+          "id": "issue-prns",
+          "label": "Issue PRNs",
+          "type": "interchange",
+          "substations": [
+            "Maintain accreditation",
+            "Report activity",
+            "Issue PRNs / PERNs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dwt",
+      "label": "Waste tracking",
+      "majorStations": [
+        {
+          "id": "waste-record",
+          "label": "Waste record",
+          "type": "interchange",
+          "substations": [
+            "Create record",
+            "Classify waste",
+            "Assign carrier"
+          ]
+        },
+        {
+          "id": "transport",
+          "label": "Transport",
+          "type": "interchange",
+          "substations": [
+            "Track movement",
+            "Confirm receipt",
+            "Record destination"
+          ]
+        },
+        {
+          "id": "treatment",
+          "label": "Treatment",
+          "type": "interchange",
+          "substations": [
+            "Record treatment",
+            "Confirm outcome",
+            "Flag mismatch"
+          ]
+        },
+        {
+          "id": "serious-irregularities",
+          "label": "Serious irregularities",
+          "type": "interchange",
+          "substations": [
+            "Escalate issue",
+            "Investigate breach",
+            "Record outcome"
+          ]
+        }
+      ]
+    }
+  ],
+  "layoutHints": {
+    "notes": [
+      "Use the regulator line as the main horizontal backbone near the top.",
+      "Place Producer/EPR directly beneath the regulator line.",
+      "Place ReEx beneath Producer/EPR.",
+      "Place DWT beneath ReEx.",
+      "Use larger outlined circles for interchange stations.",
+      "Use smaller dots for substations.",
+      "Keep lines mostly straight and avoid unnecessary crossings.",
+      "Organisation, Monitor and Enforce are the most important cross-scheme control points."
+    ]
+  },
+  "legend": [
+    { "label": "Regulator stage", "shape": "pill" },
+    { "label": "Interchange / control point", "shape": "large-outlined-circle" },
+    { "label": "Major scheme station", "shape": "medium-circle" },
+    { "label": "Sub-step", "shape": "small-dot" }
+  ]
+}
