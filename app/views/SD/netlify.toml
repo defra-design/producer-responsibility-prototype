@@ -1,0 +1,36 @@
+[build]
+  command = """
+    mkdir -p dist/epr-blueprint dist/batteries dist/modulation dist/regulator-end-to-end dist/govuk-policy-watcher dist/images &&
+    cp index.html dist/ &&
+    cp -r images/* dist/images/ &&
+    cp -r batteries/* dist/batteries/ &&
+    cp -r modulation/* dist/modulation/ &&
+    cp -r regulator-end-to-end/* dist/regulator-end-to-end/ &&
+    cp -r govuk-policy-watcher/* dist/govuk-policy-watcher/ &&
+    cd epr-blueprint && npm install && npm run build &&
+    cp -r dist/* ../dist/epr-blueprint/
+  """
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[headers]]
+  for = "/epr-blueprint/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/epr-blueprint/dist"
+  to = "/epr-blueprint/"
+  status = 301
+
+[[redirects]]
+  from = "/epr-blueprint/dist/*"
+  to = "/epr-blueprint/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/epr-blueprint/*"
+  to = "/epr-blueprint/index.html"
+  status = 200
