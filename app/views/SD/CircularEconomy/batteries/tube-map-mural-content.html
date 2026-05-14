@@ -24,7 +24,33 @@ h1 {
 .page-meta {
   font-size: 12px;
   color: #6b7280;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
+}
+
+/* ── View toggle ────────────────────────────────── */
+.view-toggle {
+  display: inline-flex;
+  gap: 4px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.vt-btn {
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.15s;
+}
+.vt-btn.active {
+  background: white;
+  color: #111;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
 }
 
 /* ── Stage wrapper ─────────────────────────────── */
@@ -167,6 +193,41 @@ h1 {
   font-style: italic;
 }
 
+/* ── Bird's eye content ─────────────────────────── */
+.birdseye-content {
+  display: none;
+  padding: 4px 0;
+}
+.be-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 18px;
+  border-bottom: 1px solid #f3f4f6;
+  flex-wrap: wrap;
+}
+.be-row:last-child { border-bottom: none; }
+.be-row .actor-label {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  min-width: 110px;
+}
+.be-task {
+  font-size: 13px;
+  color: #374151;
+  flex: 1;
+}
+.be-gap {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b91c1c;
+  background: #fff1f2;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 2px 8px;
+  flex-shrink: 0;
+}
+
 /* ── Touchpoints section ───────────────────────── */
 .touchpoints-section {
   background: #f8f9fa;
@@ -201,6 +262,10 @@ h1 {
   font-weight: 600;
 }
 
+/* ── View mode state ────────────────────────────── */
+body.birdseye .actors { display: none; }
+body.birdseye .birdseye-content { display: block; }
+
 /* ── Copy hint ─────────────────────────────────── */
 .copy-hint {
   font-size: 11px;
@@ -211,11 +276,13 @@ h1 {
   color: #713f12;
   margin-bottom: 24px;
 }
+body.birdseye .copy-hint { display: none; }
 
 /* ── Print ─────────────────────────────────────── */
 @media print {
   body { background: white; padding: 0; }
   .stage { page-break-inside: avoid; }
+  .view-toggle { display: none; }
 }
 </style>
 </head>
@@ -223,6 +290,11 @@ h1 {
 
 <h1>Batteries EPR — Tube Map: Stage Content</h1>
 <p class="page-meta">AS-IS service blueprint · DEFRA Discovery, April–June 2026 · Copy blocks for Mural tube map diagram</p>
+
+<div class="view-toggle">
+  <button class="vt-btn active" id="btn-detail" onclick="setView('detail')">Detailed</button>
+  <button class="vt-btn" id="btn-birdseye" onclick="setView('birdseye')">Bird's eye</button>
+</div>
 
 <div class="copy-hint">
   Each stage below is a self-contained copy block. Select the whole stage card to paste into a Mural sticky or frame.
@@ -243,6 +315,38 @@ h1 {
     <span class="stage-desc">Discover obligation</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">All producers</span>
+      <span class="be-task">Read <em>Waste batteries: producer responsibility</em> on GOV.UK · check if the rules apply to you · classify your batteries by type and chemistry</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task">Choose and join a compliance scheme — entirely off-system</span>
+      <span class="be-gap">⚠ No visibility of this step in the service</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task">Find out how to register directly</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task">Find out how to register directly — OPSS regulated, not EA</span>
+      <span class="be-gap">⚠ OPSS jurisdiction not co-signposted on GOV.UK</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Recruit new members — off-system, no service role at this stage</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA / Regulators</span>
+      <span class="be-task">— no action at this stage</span>
+      <span class="be-gap">⚠ No eligibility tool · NI EU obligations not surfaced</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -322,6 +426,41 @@ h1 {
     <span class="stage-desc">Access service &amp; setup</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">All producers</span>
+      <span class="be-task"><em>Approved or appropriate person</em> — nominate a signatory · paper delegation form emailed to EA before account access is granted</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task">Create an account — self-service username and PIN</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task">Share your details with your compliance scheme — no account created in the service</span>
+      <span class="be-gap">⚠ Producer invisible in the service from the outset</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task">Create an account — EA sets up access after receiving your approved person form</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Set up access to the service · hold member records internally</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-abto">ABTO / ABE</span>
+      <span class="be-task">Create an operator account — EA creates the organisation record first</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Set up organisations and accounts · process approved person forms · manage delegation off-system</span>
+      <span class="be-gap">⚠ Delegation entirely off-system — no audit trail, no expiry</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -406,6 +545,37 @@ h1 {
     <span class="stage-desc">Register as producer or operator</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task"><em>Portable battery producer: register</em> — single combined registration and data return · auto-approved · pay your registration fee</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task">Share your details with your compliance scheme — scheme registers on your behalf · pay your membership fee</span>
+      <span class="be-gap">⚠ You cannot see or verify what was submitted on your behalf</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task"><em>Vehicle and automotive battery producer: register</em> / <em>Industrial battery producer: register</em> — register with OPSS · EA reviews · no fee</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Submit your members' registration details — upload members, joiners and leavers · fix any errors offline and re-upload</span>
+      <span class="be-gap">⚠ One error fails the entire member file · template is 11 years old</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Review and approve registrations · communicate rejections by email</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <span class="be-task">Receive industrial and automotive registration data — EA has no visibility beyond this point</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -496,6 +666,37 @@ h1 {
     <span class="stage-desc">Track, prepare &amp; submit placed-on-market data</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task" style="color:#6b7280;font-style:italic">— not applicable · battery data reported at registration (Stage 3)</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task">Report your battery tonnage data to your scheme · scheme submits on your behalf each quarter</span>
+      <span class="be-gap">⚠ No visibility of what your scheme submitted</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task">Report your annual battery data directly to the service</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Submit quarterly battery market data — per member, per quarter, per chemistry · Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</span>
+      <span class="be-gap">⚠ Later quarters locked until Q1 accepted · no way to amend a rejected submission</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Review and accept quarterly submissions · chase late submitters</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <span class="be-task">Oversee annual data returns for industrial and automotive producers — EA has no visibility beyond this point</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -580,6 +781,37 @@ h1 {
     <span class="stage-desc">Downstream collection &amp; logistics</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task" style="color:#6b7280;font-style:italic">— not applicable · no waste data obligation</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · your scheme submits waste data on your behalf</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · waste data flows through treatment operator returns to OPSS</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Submit quarterly waste battery data — in same file as market data · same deadlines</span>
+      <span class="be-gap">⚠ One file failure blocks both market and waste data streams</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-abto">ABTO / ABE</span>
+      <span class="be-task"><em>Waste batteries: treat, recycle and export</em> — keep records and report · submit quarterly treatment returns · annual industrial return by 31 Jan</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Review and accept waste returns · cross-check treatment compliance manually</span>
+      <span class="be-gap">⚠ Industrial and automotive waste data is a complete blind spot for EA</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -666,6 +898,39 @@ h1 {
     <span class="stage-desc">Reconcile, declare &amp; meet obligation</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">Small portable</span>
+      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · your data contributes to scheme obligation indirectly</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <span class="be-task">Meet your compliance deadlines — 31 Jan data · 31 Mar evidence pack · your scheme manages evidence on your behalf</span>
+      <span class="be-gap">⚠ No visibility of your own compliance position</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ia">Industrial / Auto</span>
+      <span class="be-task">Manage your compliance obligations directly — no scheme intermediary</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Reconcile evidence notes and submit your compliance pack to EA by 31 Mar</span>
+      <span class="be-gap">⚠ Compliance pack submitted by email — no in-service submission workflow</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-abto">ABTO / ABE</span>
+      <span class="be-task"><em>ABTO: apply for approval</em> / <em>ABE: apply for approval</em> · issue evidence notes to compliance schemes · recycle batteries by the treatment deadline</span>
+      <span class="be-gap">⚠ Annual renewal entirely manual — no automated notification or expiry</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Approve operators · set the compliance deadline · assess annual compliance · issue compliance statement or start enforcement</span>
+      <span class="be-gap">⚠ No automated alert for overdue decisions · no formal pre-prosecution stage</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -766,6 +1031,33 @@ h1 {
     <span class="stage-desc">Approve, monitor &amp; maintain records</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">All producers</span>
+      <span class="be-task">Tell your customers about take-back · keep your compliance records · be listed on the public register</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Keep your member compliance records · tell members and distributors about take-back · respond to EA queries</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-abto">ABTO / ABE</span>
+      <span class="be-task">Keep your approval records up to date · respond to regulator queries · be listed on the public register</span>
+      <span class="be-gap">⚠ Annual renewal entirely manual — no automated reminder</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Monitor collection targets · manage operator approvals · produce compliance reports · share data with devolved regulators</span>
+      <span class="be-gap">⚠ No cross-regime view · some data compiled outside the service</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <span class="be-task">Oversee take-back obligations for industrial and automotive producers · coordinate enforcement with EA</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -854,6 +1146,43 @@ h1 {
     <span class="stage-desc">Devolved regulators · payments · identity · policy access</span>
   </div>
 
+  <!-- BIRD'S EYE -->
+  <div class="birdseye-content">
+    <div class="be-row">
+      <span class="actor-label label-sp">All producers</span>
+      <span class="be-task">Meet your obligations in each nation · the service does not join these up</span>
+      <span class="be-gap">⚠ Northern Ireland EU obligations not visible anywhere in the service</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-sp">Payments</span>
+      <span class="be-task">Pay your registration fee — small portable: £30 · large portable: commercial scheme fee · industrial and automotive: no fee</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-bcs">BCS</span>
+      <span class="be-task">Submit all data via spreadsheet throughout — the service has no API and no modern submission format</span>
+      <span class="be-gap">⚠ Template is 11 years old · no columns for newer battery types</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-abto">ABTO / ABE</span>
+      <span class="be-task">Handle all queries by email throughout — no way to communicate with regulators inside the service</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-ea">EA Backstage</span>
+      <span class="be-task">Coordinate compliance across regimes by email · share data with devolved regulators · brief Defra Policy team via quarterly PDF reports</span>
+      <span class="be-gap">⚠ No shared identity · no API · no cross-regime view · policy team cannot access live data</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-tp">Devolved (SEPA / NRW / NIEA)</span>
+      <span class="be-task">Receive data from EA by email — no direct access to the service at any stage</span>
+      <span class="be-gap">⚠ Manual workaround at every stage · Northern Ireland has no local treatment operators</span>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <span class="be-task">Coordinate enforcement with EA — the regulatory boundary between EA and OPSS is unresolved throughout</span>
+    </div>
+  </div>
+
+  <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
@@ -939,6 +1268,14 @@ h1 {
     </div>
   </div>
 </div>
+
+<script>
+function setView(v) {
+  document.body.classList.toggle('birdseye', v === 'birdseye');
+  document.getElementById('btn-detail').classList.toggle('active', v === 'detail');
+  document.getElementById('btn-birdseye').classList.toggle('active', v === 'birdseye');
+}
+</script>
 
 </body>
 </html>

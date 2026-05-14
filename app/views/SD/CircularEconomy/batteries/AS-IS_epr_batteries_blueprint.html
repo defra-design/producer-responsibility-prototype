@@ -179,7 +179,7 @@ body {
 /* ─── CANVAS ─────────────────────────────────────────── */
 .bp-canvas {
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: clip;
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--sticky-h) + 16px);
@@ -222,6 +222,7 @@ body {
   position: relative;
   z-index: 10;
   min-width: calc(var(--label-w) + 8 * var(--col-min));
+  overflow-x: hidden;
 }
 
 .stage-hdr-label {
@@ -864,6 +865,7 @@ body[data-zoom="overview"] .overview-section { display: block; }
 body[data-zoom="deep"] .overview-section { display: none; }
 
 body[data-zoom="overview"] .bp-canvas { display: none; }
+body[data-zoom="overview"] .stage-hdr-row { display: none; }
 body[data-zoom="deep"] .bp-canvas { max-height: none; padding-top: 12px; }
 
 body[data-zoom="deep"] .stage-tiles { display: none; }
@@ -986,8 +988,8 @@ body { background: #faf9f7; }
 
 .stage-hdr-row {
   position: sticky;
-  top: 0;
-  z-index: 100;
+  top: var(--ctrl-h);
+  z-index: 200;
   background: white;
 }
 
@@ -1171,37 +1173,10 @@ body { background: #faf9f7; }
 
 
 </div>
-<!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
-<div class="bp-canvas" id="canvas">
-
-<div class="ctx-bar">
-  <strong>Producer type shapes every stage.</strong>
-  &nbsp;<span class="ctx-sp">Small portable</span> — registration + annual POM combined, auto-approves, <em>no waste data obligation</em>.
-  &nbsp;<span class="ctx-lp">Large portable</span> — BCS acts throughout; producer never accesses NPWD directly.
-  &nbsp;<span class="ctx-ai">Industrial / automotive</span> — registration separate from annual POM; waste data via ABTO returns sits with OPSS.
-  &nbsp;<strong>Stages 1–2</strong> (Awareness + Account creation) occur before NPWD interaction begins. Stage 1 = Discover obligation. Stage 2 = Access service &amp; setup.
-  &nbsp;<strong>Stage 8</strong> (Cross-cutting) covers devolved regulators, payments, NI/GB divergence, and shared structural gaps across the whole service.
-</div>
-
-<div class="key-bar">
-  <span class="key-label">Key</span>
-  <div class="ki"><div class="ks" style="background:#dcfce7;border-left:3px solid var(--g-green)"></div>Small portable</div>
-  <div class="ki"><div class="ks" style="background:#dbeafe;border-left:3px solid var(--g-blue)"></div>Large portable</div>
-  <div class="ki"><div class="ks" style="background:#fef9c3;border-left:3px solid #d97706"></div>Industrial / automotive</div>
-  <div class="ki"><div class="ks" style="background:#ede9fe"></div>BCS</div>
-  <div class="ki"><div class="ks" style="background:#fce7f3"></div>ABTO / ABE</div>
-  <div class="ki"><div class="ks" style="background:#fee2e2"></div>EA regulator</div>
-  <div class="kdiv"></div>
-  <div class="ki"><div class="ks" style="background:#f9fafb;border:1px dashed #9ca3af"></div>No obligation</div>
-  <div class="ki"><div class="ks" style="background:#fef3c7;border:1px dashed #f59e0b"></div>OPSS boundary</div>
-  <div class="ki"><div class="ks" style="background:#f5f3ff;border:0.5px solid #c4b5fd"></div>NPWD data entity</div>
-  <div class="kdiv"></div>
-  <div class="ki" style="font-size:10px;color:var(--g-grey-3)">Click stage numbers or headers to focus · ESC clears · Scroll right →</div>
-</div>
-
+<!-- ══ STAGE HEADERS (sticky — outside canvas so overflow-x:auto doesn't trap it) ══ -->
 <div class="stage-hdr-row" id="stage-hdr-row">
   <div class="stage-hdr-label"></div>
-<div class="shc" id="shc-1" data-s="1" style="background:#2c5282" onclick="focusStage(1,null)">
+  <div class="shc" id="shc-1" data-s="1" style="background:#2c5282" onclick="focusStage(1,null)">
     <div class="s-num">Stage 1</div>
     <div class="s-name">Awareness</div>
     <div class="s-desc">Discover obligation</div>
@@ -1241,6 +1216,33 @@ body { background: #faf9f7; }
     <div class="s-name">Cross-cutting</div>
     <div class="s-desc">Devolved regulators, payments &amp; shared gaps</div>
   </div>
+</div>
+<!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
+<div class="bp-canvas" id="canvas">
+
+<div class="ctx-bar">
+  <strong>Producer type shapes every stage.</strong>
+  &nbsp;<span class="ctx-sp">Small portable</span> — registration + annual POM combined, auto-approves, <em>no waste data obligation</em>.
+  &nbsp;<span class="ctx-lp">Large portable</span> — BCS acts throughout; producer never accesses NPWD directly.
+  &nbsp;<span class="ctx-ai">Industrial / automotive</span> — registration separate from annual POM; waste data via ABTO returns sits with OPSS.
+  &nbsp;<strong>Stages 1–2</strong> (Awareness + Account creation) occur before NPWD interaction begins. Stage 1 = Discover obligation. Stage 2 = Access service &amp; setup.
+  &nbsp;<strong>Stage 8</strong> (Cross-cutting) covers devolved regulators, payments, NI/GB divergence, and shared structural gaps across the whole service.
+</div>
+
+<div class="key-bar">
+  <span class="key-label">Key</span>
+  <div class="ki"><div class="ks" style="background:#dcfce7;border-left:3px solid var(--g-green)"></div>Small portable</div>
+  <div class="ki"><div class="ks" style="background:#dbeafe;border-left:3px solid var(--g-blue)"></div>Large portable</div>
+  <div class="ki"><div class="ks" style="background:#fef9c3;border-left:3px solid #d97706"></div>Industrial / automotive</div>
+  <div class="ki"><div class="ks" style="background:#ede9fe"></div>BCS</div>
+  <div class="ki"><div class="ks" style="background:#fce7f3"></div>ABTO / ABE</div>
+  <div class="ki"><div class="ks" style="background:#fee2e2"></div>EA regulator</div>
+  <div class="kdiv"></div>
+  <div class="ki"><div class="ks" style="background:#f9fafb;border:1px dashed #9ca3af"></div>No obligation</div>
+  <div class="ki"><div class="ks" style="background:#fef3c7;border:1px dashed #f59e0b"></div>OPSS boundary</div>
+  <div class="ki"><div class="ks" style="background:#f5f3ff;border:0.5px solid #c4b5fd"></div>NPWD data entity</div>
+  <div class="kdiv"></div>
+  <div class="ki" style="font-size:10px;color:var(--g-grey-3)">Click stage numbers or headers to focus · ESC clears · Scroll right →</div>
 </div>
 
 
@@ -1718,42 +1720,51 @@ body { background: #faf9f7; }
     <div class="chip c-datagap">Gap: no record of classification decision or BCS joining</div></div></div>
   <div class="sw-cell" data-s="2"><div class="chips"><div class="chip c-sys">Assign organisation account credentials on creation</div><div class="chip c-sys">User roles: Read Only / Standard / Super User per organisation</div><div class="chip c-gap">⚠ Static 6-digit PIN auth — no MFA, no OIDC/OAuth, no session expiry</div><div class="chip c-gap">⚠ No cross-EPR identity · one superuser = single point of failure</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag</div>
-    <div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div>
+    <div class="chip c-data">ProducerLoginRequest — LoginRequestId FK (into shared login model; outside batteries schema scope)</div>
+    <div class="chip c-datagap">Gap: no PRODUCER or ORGANISATION table in batteries schema — org identity is ProducerOrgId FK into a shared model outside batteries scope</div>
     <div class="chip c-datagap">Gap: delegation not in NPWD model · no cross-EPR user identity · large portable producers have no NPWD account entity</div></div></div>
   <div class="sw-cell" data-s="3"><div class="chips"><div class="chip c-sys">Run MDS server-side validation → generate per-member error XLSX if failed</div>
     <div class="chip c-sys">Auto-approve small producer registration on PIN submission — no queue</div>
     <div class="chip c-sys">Assign BPRN on registration approval</div>
     <div class="chip c-sys">Apply MDS member data overnight after EA acceptance</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">PRODUCER — producer_id, bprn, name, address, producer_type, waste_obligation_flag</div>
-    <div class="chip c-data">APPROVED_PERSON — name, role, delegated_flag, delegation_status</div>
-    <div class="chip c-data">BRAND — brand_name (single delimited text — not structured lookup)</div>
-    <div class="chip c-data">PRODUCER_REGISTRATION — compliance_route, registration_status, reporting_year</div>
-    <div class="chip c-data">BCS — scheme_id, scheme_name, regulator_jurisdiction</div>
+    <div class="chip c-datagap">Gap: no PRODUCER table — producer identity is ProducerOrgId FK (on ProducerRegistration) into a shared org model outside batteries schema scope</div>
+    <div class="chip c-datagap">Gap: no APPROVED_PERSON table — individual authorisation / delegation not in physical schema</div>
+    <div class="chip c-datagap">Gap: no BRAND table — brand names are not a structured entity in the physical schema</div>
+    <div class="chip c-data">ProducerRegistration — ProducerOrgId FK, CompliancePeriodId FK, RegistrationNo, IsPortable / IsIndustrial / IsAutomotive flags</div>
+    <div class="chip c-data">ProducerRegistrationSubmission — SubmissionId, CompanyName, SICCode, ReplacedById FK (self-referential version chain)</div>
+    <div class="chip c-data">SchemeApproval — SchemeOrgId FK, AgencyId FK, ApprovalNo, EvidenceAvailableStatusId, StatusId FK</div>
+    <div class="chip c-data">SchemeMembers / SchemeJoiners / SchemeLeavers — MDS import tracking; OrgId FK, ImportId FK, ReasonForLeavingCode</div>
+    <div class="chip c-data">SchemeApprovalSubmission — SubmissionId FK, SchemeName, ReplacedBy (version chain), StatusHistoryId FK</div>
     <div class="chip c-dgap">Gap: no CH API — CH ref manually entered, unverified</div>
     <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel tracker only</div>
-    <div class="chip c-dgap">Gap: no cross-EPR producer identity — batteries ≠ packaging ≠ WEEE BPRN</div>
-    <div class="chip c-dgap">Gap: waste_obligation_flag absent from current model — small portables not structurally distinguished</div></div></div>
+    <div class="chip c-dgap">Gap: no cross-EPR producer identity — batteries ≠ packaging ≠ WEEE BPRN</div></div></div>
   <div class="sw-cell" data-s="4"><div class="chips"><div class="chip c-sys">Accept quarterly Excel upload (data file + narrative .docx)</div>
     <div class="chip c-sys">Run quarterly submission validation</div>
     <div class="chip c-sys">Lock Q2/Q3/Q4 until Q1 is accepted in same compliance year</div>
     <div class="chip c-sys">Calculate indicative obligation: 3-year rolling POM average × 45%</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">POM_SUBMISSION — pom_submission_id, producer_id, scheme_id, reporting_year, cadence</div>
-    <div class="chip c-data">POM_LINE_ITEM — category_id, chemistry_id, placement_type, tonnage, brand_id</div>
-    <div class="chip c-data">BATTERY_CATEGORY — portable / automotive / industrial (3 values — EU 2023/1542 requires 5)</div>
-    <div class="chip c-data">BATTERY_CHEMISTRY — Li / Ag / ZnAir / ZnC / Pb / NiCd / NiMH / LiPoly / Li-ion / Other</div>
-    <div class="chip c-data">EMBEDDED_BATTERY_DECLARATION — eee_weight, battery_weight, chemistry_id</div>
-    <div class="chip c-dgap">Gap: no EV / LMT / SLI categories — EU 2023/1542 requires 5</div>
+    <div class="chip c-data">SmallProducerAnnualSubmission — SubmissionId, StatusHistoryId FK, UseDetailedDataEntry flag</div>
+    <div class="chip c-data">SmallProducerSubmissionTonnage — BatteryChemistryId FK, BatterySubCategoryId FK, Tonnes</div>
+    <div class="chip c-data">IndustrialAutomotiveAnnualSubmission — SubmissionId, ReplacedById FK (version chain), UseDetailedDataEntry flag</div>
+    <div class="chip c-data">IndAutoSubmissionTonnage — BatteryChemistryId FK, BatterySubCategoryId FK, BatteryCategory char, Activity, Tonnes</div>
+    <div class="chip c-data">SchemeQuarterlyMarketData — (large portable via BCS) ImportId FK, CompliancePeriodId FK, OrgId FK</div>
+    <div class="chip c-data">SchemeQtrMarketTonnage — SchemeOrgId FK, MemberOrgId FK, LeadAcidTonnes, NiCdTonnes, OtherTonnes</div>
+    <div class="chip c-data">BatterySubcategory — hierarchical lookup; ActsAsCategory flag, ParentSubCategoryId self-ref</div>
+    <div class="chip c-data">BatteryChemistry + BatteryChemistryMap — chemistry lookup and subcategory join table</div>
+    <div class="chip c-datagap">Gap: no EMBEDDED_BATTERY_DECLARATION table — EEE/battery weight split not in physical schema</div>
+    <div class="chip c-dgap">Gap: no EV / LMT / SLI categories — EU 2023/1542 requires 5 (BatterySubcategory carries legacy 3-value structure)</div>
     <div class="chip c-dgap">Gap: POM data aggregated — no product, brand, or batch-level granularity</div>
     <div class="chip c-dgap">Gap: large producer POM is on record but producer cannot verify it in NPWD</div></div></div>
   <div class="sw-cell" data-s="5"><div class="chips"><div class="chip c-sys">Accept quarterly waste data upload (same file as Stage 2 POM)</div>
     <div class="chip c-sys">Feed accepted data into obligation reports and evidence reconciliation</div>
     <div class="chip c-gap">⚠ POM and waste data coupled in one file — a single upload failure blocks both data streams</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">Waste data uses same POM_SUBMISSION / POM_LINE_ITEM structure as Stage 4</div>
-    <div class="chip c-data">Quarterly Waste Batteries tab maps to same entity model</div>
+    <div class="chip c-data">SchemeQuarterlyWasteBatteries — (legacy) BatteryTypeCode string, CompliancePeriodId FK, ImportId FK</div>
+    <div class="chip c-data">SchemeNewQuarterlyWasteBatteries — (normalised) BatteryTypeCode string, CompliancePeriodId FK, ImportId FK</div>
+    <div class="chip c-data">SchemeQtrWasteTonnage — SchemeOrgId FK, CompliancePeriodId FK</div>
+    <div class="chip c-data">ReprocessorQtrSubmission — quarterly ABTO/ABE waste data; ReprocessorApprovalId FK, ReplacedById FK (version chain)</div>
+    <div class="chip c-data">ReprocessorQtrTonnage (legacy) + ReprocessorNewQtrTonnage (normalised) — EntityTypeId FK, BatteryChemistryId FK, BatterySubCategoryId FK</div>
     <div class="chip c-na">Small portable: no waste data entity — no obligation, not in model</div>
     <div class="chip c-dgap">Gap: no element-level (Li/Co/Ni/Pb) tracking — required by EU Delegated Reg 2025/606</div>
     <div class="chip c-dgap">Gap: industrial/automotive waste data exists in NPWD but outside EA access</div></div></div>
@@ -1765,36 +1776,39 @@ body { background: #faf9f7; }
     <div class="chip c-sys">Apply lockdown date — freeze obligation calculation after regulator sets date</div>
     <div class="chip c-sys">Track SELL/NA evidence availability status per scheme</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">OE_APPROVAL — approval_no (BT/BS/BE prefix), site, battery_types, compliance_year, status</div>
-    <div class="chip c-data">EVIDENCE_NOTE (BEN) — ref, from_approval, to_scheme, tonnage, waste_period, issue_date</div>
-    <div class="chip c-data">ABTO_QUARTERLY_RETURN — Q1–Q4 portable waste tonnage per operator</div>
-    <div class="chip c-data">ABTO_ANNUAL_RETURN — Ind/Auto waste accepted and exported (OPSS boundary)</div>
+    <div class="chip c-data">ReprocessorApproval — ApprovalNo (BT/BS/BE prefix), ApprovalTypeId FK, IsPortable / IsIndustrial / IsAutomotive flags, ParentApprovalId FK (version chain)</div>
+    <div class="chip c-data">ReprocessorApprovalSubmission — SubmissionId, ApprovalTypeId FK, ReplacedById FK (version chain), StatusHistoryId FK</div>
+    <div class="chip c-data">ReprocessorApprovalSite — SiteName, OrgId FK (one row per site per submission)</div>
+    <div class="chip c-data">ReprocessorApprovalAgency — AcceptedDate, DeterminationDueDate (one row per agency per submission)</div>
+    <div class="chip c-data">Evidence (BEN) — EvidenceNo, EvidenceTonnes, IssuedByOrgId FK, IssuedToOrgId FK, IssuedToProducerRegistrationId FK, StatusId FK</div>
+    <div class="chip c-data">ReprocessorAnnualSubmission — ReprocessorApprovalId FK, ReplacedById FK (version chain), StatusHistoryId FK</div>
+    <div class="chip c-data">ReprocessorAnnualTonnage (legacy) — EntityTypeId FK, EntityId (string ref, pre-normalisation)</div>
+    <div class="chip c-data">ReprocessorNewAnnualTonnage (normalised) — BatteryChemistryId FK, BatterySubCategoryId FK, EntityTypeId FK</div>
+    <div class="chip c-data">ObligationTarget — CompliancePeriodId FK, Target decimal</div>
+    <div class="chip c-data">SchemeObligation — OrgId FK, CompliancePeriodId FK, ObligationTonnes decimal</div>
+    <div class="chip c-datagap">Gap: no EVIDENCE_SUMMARY entity — obligation/evidence reconciliation is a calculated view, not a stored table</div>
+    <div class="chip c-datagap">Gap: no LOCKDOWN_DATE entity — compliance period cutoff is not a first-class data entity in the physical schema</div>
     <div class="chip c-dgap">Gap: no element-level recycling data in BEN — EU 2025/606 requires from July 2025</div>
     <div class="chip c-dgap">Gap: approval renewal is a manual record — no automated expiry entity or workflow</div>
-    <div class="chip c-data">OBLIGATION — calculated field: 3-yr rolling POM average × 45% collection rate target</div>
-    <div class="chip c-data">EVIDENCE_SUMMARY — issued_t, transfers_t, total_t, indicative_obligation, waste_collected, status</div>
-    <div class="chip c-data">LOCKDOWN_DATE — regulator-set cutoff date per compliance period</div>
-    <div class="chip c-dgap">Gap: no producer-level obligation entity — scheme aggregate only</div>
-    <div class="chip c-dgap">Gap: evidence list has no accepted_date field — critical for compliance audit</div>
-    <div class="chip c-dgap">Gap: SELL/NA/BUY status is a manual flag — not linked to a market mechanism</div></div></div>
+    <div class="chip c-dgap">Gap: no producer-level obligation entity — SchemeObligation is scheme aggregate only</div>
+    <div class="chip c-dgap">Gap: SELL/NA/BUY evidence availability is a status flag on SchemeApproval — not linked to a market mechanism</div></div></div>
   <div class="sw-cell" data-s="7"><div class="chips"><div class="chip c-sys">Agency home dashboard — DR/CS/OE submission counters by compliance year</div>
     <div class="chip c-sys">User management — role assignment per organisation account</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Register &amp; reporting</div>
     <div class="chip c-sys">Generate 13 PDF compliance reports on demand</div>
     <div class="chip c-sys">Auto-generate 3 public register PDFs from live NPWD entity data</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">USER_ACCOUNT — username, primary_role, auth_signatory_flag, delegated_auth_flag, linked_orgs</div>
-    <div class="chip c-data">ORGANISATION — npwd_code, name, address, linked_users</div>
+    <div class="chip c-datagap">Gap: no USER_ACCOUNT or ORGANISATION table in batteries physical schema — user/org identity held in shared platform model outside batteries scope</div>
     <div class="chip c-dgap">Gap: delegation not in NPWD data model — off-system Excel only</div>
     <div class="chip c-dgap">Gap: no cross-regime user identity — separate accounts for Batteries/WEEE/Packaging</div>
-    <div class="chip c-data">PUBLIC_REGISTER — auto-generated PDFs from PRODUCER, BCS, OE_APPROVAL entities</div>
-    <div class="chip c-data">COMPLIANCE_REPORT — PDF outputs from obligation, evidence, POM aggregations</div>
+    <div class="chip c-datagap">Gap: no PUBLIC_REGISTER entity — public registers are PDF outputs generated from ProducerRegistration, SchemeApproval, ReprocessorApproval data; no machine-readable format</div>
+    <div class="chip c-datagap">Gap: no COMPLIANCE_REPORT entity — compliance reports are PDF exports; not a stored data structure</div>
     <div class="chip c-dgap">Gap: no API or machine-readable register format — PDF only</div>
     <div class="chip c-dgap">Gap: UK data summary partially compiled outside NPWD — no single source of truth</div>
     <div class="chip c-dgap">Gap: no BATTERY_PASSPORT entity — required by EU Art. 77 from February 2027</div></div></div>
   <div class="sw-cell" data-s="8"><div class="chips"><div class="chip c-sys">Excel-driven server-side validation throughout — no in-browser data entry for complex submissions</div><div class="chip c-sys">PIN authentication across all submissions — static shared secret</div><div class="chip c-gap">⚠ No API anywhere in the system · PDF-only outputs throughout · zero machine-readable output</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Data model</div>
-    <div class="chip c-data">No cross-EPR producer identity — batteries ≠ packaging ≠ WEEE</div>
+    <div class="chip c-datagap">Gap: no cross-EPR producer identity — ProducerOrgId values in batteries schema are not shared with packaging or WEEE regimes</div>
     <div class="chip c-datagap">Gap: NI producers not distinguished in any workflow-driving data field</div>
     <div class="chip c-datagap">Gap: EU 2023/1542 categories (SLI, LMT, EV) absent from all data structures</div>
     <div class="chip c-datagap">Gap: no API — EU Art. 77 battery passport (Feb 2027) requires net-new capability</div></div></div>
@@ -2037,6 +2051,7 @@ function focusStage(n, btn) {
   if (ind) { ind.textContent = '→ ' + STAGE_SHORT[n]; ind.style.display = 'inline'; }
 
   document.getElementById('btn-clear').classList.add('on');
+  syncStageHdrWidth();
 }
 
 function clearFocus() {
@@ -2048,6 +2063,7 @@ function clearFocus() {
   document.getElementById('btn-clear').classList.remove('on');
   const ind = document.getElementById('focus-indicator');
   if (ind) ind.style.display = 'none';
+  syncStageHdrWidth();
 }
 
 document.addEventListener('keydown', e => {
@@ -2070,6 +2086,25 @@ function togRow(rowId, btnId) {
     document.body.classList.toggle('pain-hidden', vis);
   }
 }
+
+/* ─── STAGE HEADER SCROLL SYNC ──────────────────── */
+/* stage-hdr-row lives outside bp-canvas so position:sticky works relative to window.
+   Width and scrollLeft are kept in sync with the canvas via JS. */
+function syncStageHdrWidth() {
+  var canvas = document.getElementById('canvas');
+  var hdr    = document.getElementById('stage-hdr-row');
+  if (canvas && hdr) hdr.style.minWidth = canvas.scrollWidth + 'px';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var canvas = document.getElementById('canvas');
+  var hdr    = document.getElementById('stage-hdr-row');
+  if (!canvas || !hdr) return;
+  canvas.addEventListener('scroll', function () { hdr.scrollLeft = canvas.scrollLeft; });
+  new ResizeObserver(syncStageHdrWidth).observe(canvas);
+  window.addEventListener('resize', syncStageHdrWidth);
+  syncStageHdrWidth();
+});
 
 /* ─── PAIN VALIDATION BADGES ────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {

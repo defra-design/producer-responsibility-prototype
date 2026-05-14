@@ -59,6 +59,7 @@ Help structure and accelerate discovery by:
 - `../shared/epr-service-patterns.html` — 13 cross-EPR service patterns mapped across batteries, packaging, ReEx, DWT
 - `npwd_key_journeys.html` — NPWD key user journeys (producer, BCS, operator, regulator)
 - `npwd_key_screen_flow.html` — NPWD key screen flows and UI walkthroughs
+- `AS-IS_npwd-physical-data-model.md` — physical NPWD schema (37 entities, 23 edges, extracted from BATTERIES-MASTER-ERD.svg). Actual table names, FK chains, self-referential submission versioning, mid-migration `…New…` table variants. Complements the conceptual model.
 - `AS-IS_architecture-diagram-prompt.md` — prompts and context for generating the AS-IS technical architecture diagram
 - `../shared/regulator-service-patterns.html` — 12 composite regulator patterns across EPR, permitting, waste carriers and DWT. Built from 7 universal patterns (authenticate, assess, determine, communicate, monitor, investigate, insight). Filterable by reuse category. Click rows for consolidation argument.
 - `discovery-questions.md` — 27 discovery questions across 9 themes (service purpose, shape, users, GDS, BCS model, identity, data, transition, battery passport), with status and role owner for each
