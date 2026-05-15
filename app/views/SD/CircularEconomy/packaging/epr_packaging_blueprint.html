@@ -1300,6 +1300,7 @@ function setZoom(z){
   zoom=z; document.body.dataset.zoom=z;
   document.getElementById('z-ov').classList.toggle('on',z==='overview');
   document.getElementById('z-bp').classList.toggle('on',z==='deep');
+  history.replaceState(null,'','#'+(z==='deep'?'blueprint':'overview'));
   if(z==='deep') syncH();
 }
 function goDeep(n){
@@ -1369,6 +1370,17 @@ function syncH(){
   badge();
   syncH();
   window.addEventListener('resize',syncH);
+
+  // Hash-based deep linking — #blueprint or #deep loads blueprint view; #stage-N goes to that stage
+  const hash = window.location.hash.toLowerCase().replace('#','');
+  if(hash==='blueprint'||hash==='deep'){
+    setZoom('deep');
+  } else if(hash==='overview'||hash==='summary'){
+    history.replaceState(null,'','#overview');
+  } else {
+    const m=hash.match(/^stage-?(\d)$/);
+    if(m) goDeep(parseInt(m[1],10));
+  }
 })();
 </script>
 </body>

@@ -158,7 +158,17 @@ h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #0b0c0c; }
 <div class="legend">
   <div class="leg-item">
     <svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="#2d6a4f"/><circle cx="13" cy="13" r="3.5" fill="white"/></svg>
-    Active task — in service
+    Station — stage milestone
+  </div>
+  <div class="leg-item">
+    <svg width="60" height="26">
+      <circle cx="12" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="24" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="36" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="52" cy="13" r="9" fill="#2d6a4f"/>
+      <circle cx="52" cy="13" r="3.5" fill="white"/>
+    </svg>
+    Sub-steps leading to station
   </div>
   <div class="leg-item">
     <svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="white" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/><text x="10" y="17" font-size="10" fill="#6b7280">↗</text></svg>
@@ -263,7 +273,7 @@ const gaps = new Set([
 
 const taskDesc = {
   sp: [
-    'Read "Waste batteries: producer responsibility" on GOV.UK · check if the rules apply to you · classify your batteries by type and chemistry',
+    'Read "Waste batteries: producer responsibility" on GOV.UK · check if the rules apply to you · classify your batteries by type and chemistry · note: small producers may also choose to join a BCS rather than register directly',
     'Approved or appropriate person — nominate a signatory · paper form emailed to EA before account access granted',
     'Portable battery producer: register — combined registration and data return · auto-approved · £30 via WorldPay',
     '— not applicable · battery data reported at registration (Stage 3)',
@@ -274,8 +284,8 @@ const taskDesc = {
   ],
   lp: [
     'Choose and join a compliance scheme — entirely off-system ⚠ NPWD has no visibility of this critical step',
-    'Share your details with your compliance scheme — no account created in the service ⚠ Producer invisible in service from the outset',
-    'Scheme registers on your behalf via MDS upload — you never access the service directly ⚠ You cannot see or verify what was submitted',
+    'Share your details with your compliance scheme — no NPWD account created by default · large producers can access NPWD directly but BCS holds identity in service ⚠ Producer effectively invisible in service from the outset',
+    'Scheme registers on your behalf via MDS upload — you can access NPWD directly as a large producer · note: if tonnage drops below 1 tonne threshold you can downsize to small portable route ⚠ You cannot verify what your scheme submitted',
     'Report your battery tonnage data to your scheme · scheme submits on your behalf each quarter ⚠ No visibility of what your scheme submitted',
     '— no direct task · your scheme submits waste data on your behalf',
     'Meet your compliance deadlines — 31 Jan data · 31 Mar evidence pack ⚠ No visibility of your own compliance position',
@@ -283,12 +293,12 @@ const taskDesc = {
     'Meet your obligations in each nation · the service does not join these up',
   ],
   ia: [
-    'Read "Waste batteries: producer responsibility" on GOV.UK · check if the rules apply · OPSS-regulated, not EA ⚠ OPSS jurisdiction not co-signposted',
-    'Approved or appropriate person — nominate a signatory · EA creates your NPWD account after receiving the form',
-    'Vehicle and automotive / Industrial battery producer: register — register via NPWD · EA reviews · no fee',
-    'Report your annual battery data directly to the service',
+    'Read "Waste batteries: producer responsibility" on GOV.UK · check if rules apply · OPSS-regulated, not EA · register directly with OPSS on NPWD within 28 days ⚠ OPSS jurisdiction not co-signposted | ⚠ CONFLICT TO VALIDATE: prior design hypothesis had I/A going via BCS like large portable — regulatory source says direct registration',
+    'Approved or appropriate person — nominate signatory · Form LIT 10397 emailed to EA · account access via NPWD thereafter ⚠ Specific account creation mechanics (account type / credentials) unverified — require independent verification',
+    'Industrial / automotive: register directly with OPSS on NPWD within 28 days of first placing batteries on market · EA administers; OPSS holds compliance · no EA regulatory fee',
+    'Report annual battery data directly to NPWD — OPSS oversight · EA has no direct visibility beyond this point',
     '— no direct task · waste data flows through treatment operator returns to OPSS',
-    'Manage your compliance obligations directly — OPSS oversight, no scheme intermediary',
+    'Manage compliance obligations directly — OPSS oversight throughout · no BCS intermediary',
     'Keep your compliance records · be listed on the public register',
     'Meet your obligations in each nation',
   ],
@@ -344,6 +354,20 @@ const channels = [
   ['NPWD PDF reports', 'SmartView plugin', 'Email – devolved sharing'],
   ['Email throughout ⚠', 'Excel 2013 ⚠', 'No API anywhere ⚠'],
 ];
+
+// ── Substation step counts ────────────────────────
+// Number of numbered steps per actor per stage (from mural content).
+// Substations rendered = stepCounts - 1 (station itself is the final step).
+const stepCounts = {
+  //        s0  s1  s2  s3  s4  s5  s6  s7
+  sp:   [  5,  2,  5,  0,  0,  0,  6,  4],
+  lp:   [  6,  3,  5,  2,  0,  2,  6,  4],
+  ia:   [  5,  2,  5,  2,  0,  1,  6,  4],
+  bcs:  [  1,  2,  5,  4,  2,  4,  4,  2],
+  abto: [  0,  2,  0,  0,  5,  4,  2,  2],
+  ea:   [  1,  3,  5,  3,  2,  7, 10,  3],
+  opss: [  0,  0,  2,  1,  0,  1,  2,  1],
+};
 
 // ── SVG helpers ───────────────────────────────────
 const NS = 'http://www.w3.org/2000/svg';
@@ -446,6 +470,29 @@ actors.forEach((a, ai) => {
     const hasGap  = gaps.has(`${a.id}-${si}`);
     const desc    = taskDesc[a.id][si];
     const isPrimary = (primaryActor[si] === ai) && type === 'A';
+
+    // Substation dots — sub-steps leading up to this station (type A only)
+    if (type === 'A') {
+      const n       = (stepCounts[a.id] ?? [])[si] ?? 0;
+      const numSubs = Math.max(0, n - 1);
+      if (numSubs > 0) {
+        const fromX = si === 0 ? LABEL_W + 10 : sx(si - 1) + 15;
+        const toX   = isPrimary ? x - 65 : x - 17;
+        const avail = toX - fromX;
+        if (avail > 10) {
+          const cap  = Math.min(numSubs, Math.floor(avail / 7));
+          if (cap > 0) {
+            const step = avail / (cap + 1);
+            for (let k = 1; k <= cap; k++) {
+              append(mk('circle', {
+                cx: fromX + k * step, cy: y,
+                r: 3.5, fill: a.color, opacity: 0.42,
+              }));
+            }
+          }
+        }
+      }
+    }
 
     // Pass-through: tiny dot only
     if (type === 'P') {

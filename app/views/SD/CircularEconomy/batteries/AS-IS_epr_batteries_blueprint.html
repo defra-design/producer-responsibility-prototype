@@ -219,10 +219,7 @@ body {
 /* ─── STAGE HEADER ROW ───────────────────────────────── */
 .stage-hdr-row {
   display: flex;
-  position: relative;
-  z-index: 10;
   min-width: calc(var(--label-w) + 8 * var(--col-min));
-  overflow-x: hidden;
 }
 
 .stage-hdr-label {
@@ -986,12 +983,6 @@ body { background: #faf9f7; }
 
 .detail-panel { border-radius: 8px; }
 
-.stage-hdr-row {
-  position: sticky;
-  top: var(--ctrl-h);
-  z-index: 200;
-  background: white;
-}
 
 </style>
 </head>
@@ -1065,7 +1056,7 @@ body { background: #faf9f7; }
     <div style="padding:0 20px">
       <div class="ov-meta">AS-IS Service Blueprint &nbsp;·&nbsp; EPR for Batteries &nbsp;·&nbsp; DEFRA Discovery 2026</div>
       <div class="ov-title">Batteries EPR — how the service works today</div>
-      <div class="ov-sub">Eight stages from obligation discovery to oversight and records. Built on NPWD — a system adapted from packaging waste, planned for decommission March 2028. Covers small portable, large portable via Battery Compliance Schemes, and industrial/automotive routes.</div>
+      <div class="ov-sub">Eight stages from obligation discovery to oversight and records. Built on NPWD — a system adapted from packaging waste, planned for decommission March 2028. Covers small portable (direct or optionally via BCS), large portable via BCS, and industrial/automotive registering directly with OPSS on NPWD.</div>
     </div>
     <div class="ov-tiles">
       <button class="ov-tile" style="background:#2c5282" onclick="goDeep(1)">
@@ -1112,9 +1103,9 @@ body { background: #faf9f7; }
     <div class="ov-dcard">
       <h3>Reading this blueprint</h3>
       <ul>
-        <li><strong>Small portable</strong> — registers directly via NPWD; annual POM and auto-approval; no waste data obligation. Journey ends at Stage 3.</li>
-        <li><strong>Large portable</strong> — joins a Battery Compliance Scheme (BCS). BCS registers and submits on their behalf; the producer never directly accesses NPWD.</li>
-        <li><strong>Industrial / automotive</strong> — registers directly via NPWD; annual POM; waste data and compliance oversight sits with OPSS, not EA.</li>
+        <li><strong>Small portable</strong> — can register directly via NPWD, or optionally join a BCS; annual POM and auto-approval; no waste data obligation. Journey ends at Stage 3.</li>
+        <li><strong>Large portable</strong> — must join a Battery Compliance Scheme (BCS). BCS registers and submits on their behalf; producer can access NPWD directly. If tonnage drops below 1 tonne threshold, producer can downsize to the small portable route.</li>
+        <li><strong>Industrial / automotive</strong> — registers directly with OPSS on NPWD within 28 days of first placing batteries on market; annual POM; compliance oversight sits with OPSS, not EA. <em>⚠ CONFLICT TO VALIDATE: prior design hypothesis had I/A going via BCS like large portable — regulatory source says direct NPWD registration.</em></li>
         <li><strong>Stage 8 (Cross-cutting)</strong> — not a sequential stage; covers structural gaps visible at every stage: no GOV.UK One Login, Excel-as-interface, NI/GB divergence, all coordination off-system.</li>
         <li><strong>NPWD decommission planned March 2028</strong> — hard constraint on replacement scope and timeline.</li>
       </ul>
@@ -1173,7 +1164,10 @@ body { background: #faf9f7; }
 
 
 </div>
-<!-- ══ STAGE HEADERS (sticky — outside canvas so overflow-x:auto doesn't trap it) ══ -->
+<!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
+<div class="bp-canvas" id="canvas">
+
+<!-- ══ STAGE HEADERS (inside canvas — scrolls with content) ══ -->
 <div class="stage-hdr-row" id="stage-hdr-row">
   <div class="stage-hdr-label"></div>
   <div class="shc" id="shc-1" data-s="1" style="background:#2c5282" onclick="focusStage(1,null)">
@@ -1217,14 +1211,12 @@ body { background: #faf9f7; }
     <div class="s-desc">Devolved regulators, payments &amp; shared gaps</div>
   </div>
 </div>
-<!-- ══ CANVAS ══════════════════════════════════════════════════════════ -->
-<div class="bp-canvas" id="canvas">
 
 <div class="ctx-bar">
   <strong>Producer type shapes every stage.</strong>
-  &nbsp;<span class="ctx-sp">Small portable</span> — registration + annual POM combined, auto-approves, <em>no waste data obligation</em>.
-  &nbsp;<span class="ctx-lp">Large portable</span> — BCS acts throughout; producer never accesses NPWD directly.
-  &nbsp;<span class="ctx-ai">Industrial / automotive</span> — registration separate from annual POM; waste data via ABTO returns sits with OPSS.
+  &nbsp;<span class="ctx-sp">Small portable</span> — can register directly via NPWD or optionally join a BCS; annual POM combined with registration, auto-approves, <em>no waste data obligation</em>.
+  &nbsp;<span class="ctx-lp">Large portable</span> — must use BCS; producer can access NPWD directly. Can downsize to small portable route if tonnage drops below 1 tonne.
+  &nbsp;<span class="ctx-ai">Industrial / automotive</span> — registers directly with OPSS on NPWD; annual POM; waste data via ABTO returns sits with OPSS. <em>⚠ CONFLICT TO VALIDATE: prior hypothesis had I/A via BCS like LP — see reading guide.</em>
   &nbsp;<strong>Stages 1–2</strong> (Awareness + Account creation) occur before NPWD interaction begins. Stage 1 = Discover obligation. Stage 2 = Access service &amp; setup.
   &nbsp;<strong>Stage 8</strong> (Cross-cutting) covers devolved regulators, payments, NI/GB divergence, and shared structural gaps across the whole service.
 </div>
@@ -1371,16 +1363,17 @@ body { background: #faf9f7; }
     <div class="chip c-all"><span class="act-n">1.4</span>Classify batteries by chemistry — Li-ion / lead-acid / NiCd / NiMH / alkaline / other</div>
     <div class="chip c-all"><span class="act-n">1.5</span>Determine weight threshold and producer size — above or below 1 tonne portable per year</div>
     <div class="chip c-lp"><span class="act-n">1.6</span><span class="act-who">Large portable</span>Identify BCS compliance route — select and join a scheme off-system; the analogue-digital handoff</div>
-    <div class="chip c-sp"><span class="act-n">1.7</span><span class="act-who">Small portable</span>Identify direct NPWD route as small producer</div>
-    <div class="chip c-ai"><span class="act-n">1.8</span><span class="act-who">Ind / auto</span>Identify direct NPWD route — regulated by OPSS, not EA</div>
+    <div class="chip c-sp"><span class="act-n">1.7</span><span class="act-who">Small portable</span>Identify route — direct NPWD registration, or optionally join a BCS</div>
+    <div class="chip c-ai"><span class="act-n">1.8</span><span class="act-who">Ind / auto</span>Identify direct NPWD route — register with OPSS on NPWD; OPSS-regulated, not EA</div>
+    <div class="chip c-gap">⚠ CONFLICT TO VALIDATE: prior hypothesis had I/A going via BCS like large portable — regulatory source says direct NPWD registration with OPSS</div>
     <div class="chip c-gap">⚠ No classification tool · NI EU 2023/1542 obligations invisible at this stage</div>
   </div></div>
 
   <div class="sw-cell" data-s="2"><div class="chips">
     <div class="chip c-all"><span class="act-n">2.1</span>Complete approved/appropriate person declaration (Form LIT 10397) — designate signatory outside NPWD, email to EA before account access is granted</div>
     <div class="chip c-sp"><span class="act-n">2.2</span><span class="act-who">Small portable</span>Create NPWD account — username and static 6-digit PIN (self-service; signatory details captured in registration wizard)</div>
-    <div class="chip c-lp"><span class="act-n">2.3</span><span class="act-who">Large portable</span>No NPWD account created — BCS holds large portable producer identity entirely; BCS sets up scheme portal access on producer behalf</div>
-    <div class="chip c-ai"><span class="act-n">2.4</span><span class="act-who">Ind / auto</span>Create NPWD account — EA creates superuser account after approved person form received; same static PIN mechanism</div>
+    <div class="chip c-lp"><span class="act-n">2.3</span><span class="act-who">Large portable</span>No NPWD account created by default — BCS holds producer identity; producer can access NPWD directly if needed; BCS sets up scheme portal access</div>
+    <div class="chip c-ai"><span class="act-n">2.4</span><span class="act-who">Ind / auto</span>Account access via NPWD after approved person form received — exact account creation mechanics (account type, credentials) unverified and require independent verification</div>
     <div class="chip c-gap">⚠ No GOV.UK One Login · static PIN · no MFA · no personal identity layer</div>
   </div></div>
 
@@ -1393,13 +1386,13 @@ body { background: #faf9f7; }
     <div class="chip c-sp"><span class="act-n">3.4.3</span><span class="act-who">Small portable</span>Pay £30 fee via WorldPay (external payment system)</div>
     <div class="chip c-sp"><span class="act-n">3.4.4</span><span class="act-who">Small portable</span>Auto-approves on submission — no regulator action or queue</div>
     <div class="chip c-lp"><span class="act-n">3.5.1</span><span class="act-who">Large portable</span>Join a Battery Compliance Scheme — provide company and brand data to BCS</div>
-    <div class="chip c-lp"><span class="act-n">3.5.2</span><span class="act-who">Large portable</span>BCS registers on producer behalf annually — producer never accesses NPWD directly</div>
+    <div class="chip c-lp"><span class="act-n">3.5.2</span><span class="act-who">Large portable</span>BCS registers on producer behalf annually — producer can access NPWD directly but scheme manages the registration</div>
     <div class="chip c-lp"><span class="act-n">3.5.3</span><span class="act-who">Large portable</span>Pays BCS membership fee — this is a commercial charge to the scheme, not a direct regulatory fee to the EA</div>
-    <div class="chip c-ai"><span class="act-n">3.6.1</span><span class="act-who">Ind / auto</span>Register directly in NPWD — 4-step wizard</div>
-    <div class="chip c-ai"><span class="act-n">3.6.2</span><span class="act-who">Ind / auto</span>Registration is a discrete step, separate from annual POM reporting</div>
-    <div class="chip c-ai"><span class="act-n">3.6.3</span><span class="act-who">Ind / auto</span>No registration or compliance fee — industrial and automotive producers pay no fee to EA; regulated by OPSS</div>
+    <div class="chip c-ai"><span class="act-n">3.6.1</span><span class="act-who">Ind / auto</span>Register directly in NPWD within 28 days of first placing batteries on market — OPSS holds compliance; EA administers</div>
+    <div class="chip c-ai"><span class="act-n">3.6.2</span><span class="act-who">Ind / auto</span>Registration is a discrete step, separate from the annual POM return</div>
+    <div class="chip c-ai"><span class="act-n">3.6.3</span><span class="act-who">Ind / auto</span>No registration or compliance fee to EA — regulated by OPSS, not EA</div>
     <div class="chip" style="background:#e8edf5;color:#64748b;font-size:9px;text-align:center;border-top:1px dashed #cbd5e1;margin-top:2px;padding:3px">↓ also: Registration changes (ongoing)</div>
-    <div class="chip c-lp"><span class="act-n">3.7.1</span><span class="act-who">Large portable</span>If registration details change — or no longer classified as large portable — must notify BCS within 14 days. BCS updates NPWD on producer's behalf.</div>
+    <div class="chip c-lp"><span class="act-n">3.7.1</span><span class="act-who">Large portable</span>If registration details change — or no longer classified as large portable (e.g. drops below 1 tonne threshold) — must notify BCS within 14 days. Downsize to small portable route is possible. BCS updates NPWD on producer's behalf.</div>
     <div class="chip c-sp"><span class="act-n">3.7.2</span><span class="act-who">Small portable</span>If no longer classified as small portable battery producer — must notify environmental regulator directly within 1 month of the change.</div>
     <div class="chip c-all"><span class="act-n">3.7.3</span>To change or delegate the approved/appropriate person — complete Form LIT 10397 (PDF), sign it, and send to environmental regulator. No in-service mechanism.</div>
     <div class="chip c-gap">⚠ Registration change notifications are producer-initiated only — no system prompt, no deadline tracking, no confirmation back to producer</div>
@@ -1409,7 +1402,7 @@ body { background: #faf9f7; }
     <div class="chip c-sp"><span class="act-n">4.1.1</span><span class="act-who">Small portable</span>Annual POM submission — total portable tonnes by chemistry type (Pb, Ni-Cd, NiMH, Li-ion, Li-poly, Other)</div>
     <div class="chip c-sp"><span class="act-n">4.1.2</span><span class="act-who">Small portable</span>Deadline: 31 January for prior compliance year. Submit via NPWD — PIN entry.</div>
     <div class="chip c-lp"><span class="act-n">4.1.3</span><span class="act-who">Large portable</span>POM submitted quarterly by BCS on producer behalf — producer cannot see or verify in NPWD</div>
-    <div class="chip c-ai"><span class="act-n">4.1.4</span><span class="act-who">Ind / auto</span>Annual POM return submitted directly to NPWD — separate submission from registration</div>
+    <div class="chip c-ai"><span class="act-n">4.1.4</span><span class="act-who">Ind / auto</span>Annual POM return submitted directly to NPWD — separate submission from registration; OPSS oversight</div>
     <div class="chip c-opss"><span class="act-n">4.2</span><span class="act-who">OPSS boundary</span>Ind/auto annual POM: OPSS boundary — EA batteries team has no visibility</div>
   </div></div>
 
@@ -2087,24 +2080,6 @@ function togRow(rowId, btnId) {
   }
 }
 
-/* ─── STAGE HEADER SCROLL SYNC ──────────────────── */
-/* stage-hdr-row lives outside bp-canvas so position:sticky works relative to window.
-   Width and scrollLeft are kept in sync with the canvas via JS. */
-function syncStageHdrWidth() {
-  var canvas = document.getElementById('canvas');
-  var hdr    = document.getElementById('stage-hdr-row');
-  if (canvas && hdr) hdr.style.minWidth = canvas.scrollWidth + 'px';
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-  var canvas = document.getElementById('canvas');
-  var hdr    = document.getElementById('stage-hdr-row');
-  if (!canvas || !hdr) return;
-  canvas.addEventListener('scroll', function () { hdr.scrollLeft = canvas.scrollLeft; });
-  new ResizeObserver(syncStageHdrWidth).observe(canvas);
-  window.addEventListener('resize', syncStageHdrWidth);
-  syncStageHdrWidth();
-});
 
 /* ─── PAIN VALIDATION BADGES ────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
@@ -2214,6 +2189,7 @@ function setZoom(level) {
   document.body.dataset.zoom = level;
   document.getElementById('zoom-overview').classList.toggle('on', level === 'overview');
   document.getElementById('zoom-deep').classList.toggle('on', level === 'deep');
+  history.replaceState(null, '', '#' + (level === 'deep' ? 'blueprint' : 'overview'));
 
   if (level === 'overview') {
     clearFocus();
@@ -2400,6 +2376,20 @@ function initModernView() {
 }
 
 initModernView();
+
+// Hash-based deep linking — #blueprint or #deep loads blueprint view; #stage-N goes to that stage
+(function() {
+  const hash = window.location.hash.toLowerCase().replace('#', '');
+  if (hash === 'blueprint' || hash === 'deep') {
+    setZoom('deep');
+  } else if (hash === 'overview' || hash === 'summary') {
+    // already default, but normalise the hash
+    history.replaceState(null, '', '#overview');
+  } else {
+    const m = hash.match(/^stage-?(\d)$/);
+    if (m) goDeep(parseInt(m[1], 10));
+  }
+})();
 
 function syncStickyHeight() {
   const shell = document.querySelector('.modern-shell');

@@ -227,6 +227,76 @@ h1 {
   padding: 2px 8px;
   flex-shrink: 0;
 }
+.be-steps { list-style: none; padding: 0; margin: 0; flex: 1; }
+.be-steps li { font-size: 12px; color: #374151; line-height: 1.65; padding: 1px 0; }
+.be-steps .sn { font-weight: 700; color: #94a3b8; margin-right: 5px; font-size: 11px; }
+.be-steps li.gap { color: #b91c1c; font-weight: 600; }
+.be-steps li.note { color: #9ca3af; font-style: italic; }
+
+/* ── Stops list ─────────────────────────────────── */
+.stops-content {
+  display: none;
+  padding: 10px 20px 16px;
+}
+.stops-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 32px;
+}
+.stops-list li {
+  font-size: 12.5px;
+  color: #374151;
+  line-height: 1.6;
+  padding: 2px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  break-inside: avoid;
+}
+.stops-list .sn {
+  font-weight: 700;
+  color: #94a3b8;
+  font-size: 11px;
+  min-width: 30px;
+  flex-shrink: 0;
+}
+.stops-list li.gap { color: #b91c1c; font-weight: 600; }
+.stops-list li.gap .sn { color: #ef4444; }
+.stops-list li.note { color: #9ca3af; font-style: italic; }
+.stops-list .ap {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ap-sp   { background: #dcfce7; color: #14532d; }
+.ap-lp   { background: #dbeafe; color: #1e3a5f; }
+.ap-ia   { background: #fef9c3; color: #713f12; }
+.ap-bcs  { background: #ede9fe; color: #4c1d95; }
+.ap-ea   { background: #fff7ed; color: #7c2d12; border: 1px solid #fed7aa; }
+.ap-opss { background: #fef3c7; color: #78350f; border: 1px dashed #d97706; }
+.ap-abto { background: #fdf4ff; color: #701a75; border: 1px solid #e9d5ff; }
+.ap-tp   { background: #f0f9ff; color: #0c4a6e; border: 1px solid #bae6fd; }
+.stops-sep {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  padding: 8px 0 2px;
+  column-span: all;
+  border-bottom: 1px solid #e5e7eb !important;
+  margin-bottom: 4px;
+}
+body.stops .actors { display: none; }
+body.stops .birdseye-content { display: none; }
+body.stops .stops-content { display: block; }
 
 /* ── Touchpoints section ───────────────────────── */
 .touchpoints-section {
@@ -294,6 +364,7 @@ body.birdseye .copy-hint { display: none; }
 <div class="view-toggle">
   <button class="vt-btn active" id="btn-detail" onclick="setView('detail')">Detailed</button>
   <button class="vt-btn" id="btn-birdseye" onclick="setView('birdseye')">Bird's eye</button>
+  <button class="vt-btn" id="btn-stops" onclick="setView('stops')">Stops</button>
 </div>
 
 <div class="copy-hint">
@@ -319,81 +390,120 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">All producers</span>
-      <span class="be-task">Read <em>Waste batteries: producer responsibility</em> on GOV.UK · check if the rules apply to you · classify your batteries by type and chemistry</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.1</span> Reads GOV.UK guidance</li>
+        <li><span class="sn">1.2</span> Checks if rules apply</li>
+        <li><span class="sn">1.3</span> Classifies batteries by type and chemistry</li>
+        <li><span class="sn">1.4</span> Checks annual weight threshold</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task">Choose and join a compliance scheme — entirely off-system</span>
-      <span class="be-gap">⚠ No visibility of this step in the service</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.5</span> Identifies and joins a Battery Compliance Scheme — off-system</li>
+        <li class="gap">⚠ No visibility of this step in the service</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task">Find out how to register directly</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.5</span> Identifies route — direct NPWD registration, or optionally via BCS</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task">Find out how to register directly — OPSS regulated, not EA</span>
-      <span class="be-gap">⚠ OPSS jurisdiction not co-signposted on GOV.UK</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.5</span> Notes OPSS regulation applies — registers directly with OPSS on NPWD (not via BCS)</li>
+        <li class="gap">⚠ OPSS jurisdiction not co-signposted on GOV.UK</li>
+        <li class="note">⚠ CONFLICT TO VALIDATE: prior design hypothesis had I/A going via BCS like large portable — regulatory source says direct NPWD registration</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Recruit new members — off-system, no service role at this stage</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.1</span> Markets to potential members — no service role</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA / Regulators</span>
-      <span class="be-task">— no action at this stage</span>
-      <span class="be-gap">⚠ No eligibility tool · NI EU obligations not surfaced</span>
+      <ul class="be-steps">
+        <li><span class="sn">1.1</span> No action at this stage</li>
+        <li class="gap">⚠ No eligibility tool · NI EU obligations not surfaced</li>
+      </ul>
     </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li><span class="sn">1.1</span> Reads GOV.UK guidance</li>
+      <li><span class="sn">1.2</span> Checks if rules apply</li>
+      <li><span class="sn">1.3</span> Classifies batteries by type and chemistry</li>
+      <li><span class="sn">1.4</span> Checks annual weight threshold</li>
+      <li><span class="sn">1.5</span><span class="ap ap-lp">LP</span> Identifies and joins a Battery Compliance Scheme — off-system</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-lp">LP</span> No visibility of this step in the service</li>
+      <li><span class="sn">1.5</span><span class="ap ap-sp">SP</span> Identifies route — direct NPWD or optionally via BCS</li>
+      <li><span class="sn">1.5</span><span class="ap ap-ia">Ind/Auto</span> Notes OPSS regulation applies — registers directly with OPSS on NPWD (not via BCS)</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ia">Ind/Auto</span> OPSS jurisdiction not co-signposted on GOV.UK</li>
+      <li class="note"><span class="sn">⚠</span><span class="ap ap-ia">Ind/Auto</span> CONFLICT TO VALIDATE: prior hypothesis had I/A via BCS like LP — regulatory source says direct</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">1.1</span><span class="ap ap-bcs">BCS</span> Markets to potential members — no service role</li>
+      <li><span class="sn">1.1</span><span class="ap ap-ea">EA</span> No action at this stage</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> No eligibility tool · NI EU obligations not surfaced</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
-      <div class="actor-label label-sp">All producers</div>
+      <div class="actor-label label-sp">Small portable</div>
       <ul class="steps">
-        <li data-n="1.1">Read GOV.UK guidance on battery EPR obligations — static pages only</li>
-        <li data-n="1.2">Assess whether business qualifies as a producer (manufacturer, importer or brand owner)</li>
-        <li data-n="1.3">Classify batteries by category — portable / automotive / industrial / LMT / EV / BESS</li>
+        <li data-n="1.1">Read "Waste batteries: producer responsibility" on GOV.UK — static guidance pages only</li>
+        <li data-n="1.2">Assess whether your business qualifies as a producer (manufacturer, importer or brand owner)</li>
+        <li data-n="1.3">Classify batteries by category — portable</li>
         <li data-n="1.4">Classify batteries by chemistry — Li-ion / lead-acid / NiCd / NiMH / alkaline / other</li>
-        <li data-n="1.5">Determine weight threshold — above or below 1 tonne portable per year</li>
+        <li data-n="1.5">Determine weight threshold — below 1 tonne portable per year: small producer route applies; can also choose to join a BCS</li>
       </ul>
     </div>
 
     <div class="actor">
-      <div class="actor-label label-lp">Large portable only</div>
+      <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="1.6">Identify BCS compliance route — select and join a scheme entirely off-system</li>
-        <li class="gap" data-n="⚠">BCS joining is the analogue–digital handoff; no NPWD visibility of this critical step</li>
+        <li data-n="1.1">Read "Waste batteries: producer responsibility" on GOV.UK — static guidance pages only</li>
+        <li data-n="1.2">Assess whether your business qualifies as a producer (manufacturer, importer or brand owner)</li>
+        <li data-n="1.3">Classify batteries by category — portable</li>
+        <li data-n="1.4">Classify batteries by chemistry — Li-ion / lead-acid / NiCd / NiMH / alkaline / other</li>
+        <li data-n="1.5">Determine weight threshold — above 1 tonne portable per year: large producer route applies</li>
+        <li data-n="1.6">Identify and join a Battery Compliance Scheme — entirely off-system; NPWD has no visibility of this step</li>
+        <li class="gap" data-n="⚠">BCS joining is the analogue–digital handoff; NPWD has no visibility of this critical step</li>
       </ul>
     </div>
 
     <div class="actor">
-      <div class="actor-label label-sp">Small portable only</div>
+      <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="1.7">Identify direct NPWD route as small producer</li>
-      </ul>
-    </div>
-
-    <div class="actor">
-      <div class="actor-label label-ia">Industrial / Auto only</div>
-      <ul class="steps">
-        <li data-n="1.8">Identify direct NPWD route — regulated by OPSS, not EA</li>
-        <li class="gap" data-n="⚠">OPSS jurisdiction invisible on GOV.UK — producers often misdirected to EA</li>
+        <li data-n="1.1">Read "Waste batteries: producer responsibility" on GOV.UK — static guidance pages only</li>
+        <li data-n="1.2">Assess whether your business qualifies as a producer (manufacturer, importer or brand owner)</li>
+        <li data-n="1.3">Classify batteries by category — industrial / automotive</li>
+        <li data-n="1.4">Classify batteries by chemistry — Li-ion / lead-acid / NiCd / NiMH / other</li>
+        <li data-n="1.5">Note: regulated by OPSS, not EA — register directly with OPSS on NPWD within 28 days of first placing on market</li>
+        <li class="gap" data-n="⚠">OPSS jurisdiction not co-signposted on GOV.UK — producers often misdirected to EA</li>
+        <li class="note" data-n="⚠">CONFLICT TO VALIDATE: prior design hypothesis had I/A going via BCS like large portable — regulatory source says direct NPWD registration with OPSS. Requires validation.</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Markets to potential large portable members off-system — no NPWD role at this stage</li>
+        <li data-n="1.1">Market to potential large portable members off-system — no NPWD role at this stage</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA / Regulators</div>
       <ul class="steps">
-        <li data-n="">No EA interaction at awareness stage</li>
+        <li data-n="1.1">No EA interaction at this stage</li>
         <li class="gap" data-n="⚠">No classification or eligibility tool maintained by EA</li>
         <li class="gap" data-n="⚠">NI producers see identical GOV.UK guidance — EU 2023/1542 obligations invisible</li>
       </ul>
@@ -429,91 +539,125 @@ body.birdseye .copy-hint { display: none; }
   <!-- BIRD'S EYE -->
   <div class="birdseye-content">
     <div class="be-row">
-      <span class="actor-label label-sp">All producers</span>
-      <span class="be-task"><em>Approved or appropriate person</em> — nominate a signatory · paper delegation form emailed to EA before account access is granted</span>
-    </div>
-    <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task">Create an account — self-service username and PIN</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> Nominates approved / appropriate person</li>
+        <li><span class="sn">2.2</span> Creates NPWD account (username + PIN)</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task">Share your details with your compliance scheme — no account created in the service</span>
-      <span class="be-gap">⚠ Producer invisible in the service from the outset</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> Nominates approved person — shares with BCS</li>
+        <li><span class="sn">2.2</span> No NPWD account created by default · can access NPWD directly</li>
+        <li class="gap">⚠ Producer effectively invisible in the service from the outset</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task">Create an account — EA sets up access after receiving your approved person form</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> Nominates approved / appropriate person (Form LIT 10397)</li>
+        <li><span class="sn">2.2</span> Account access via NPWD after form received</li>
+        <li class="note">⚠ Account creation mechanics (type / credentials) unverified</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Set up access to the service · hold member records internally</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> Logs into NPWD as Compliance Scheme</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-abto">ABTO / ABE</span>
-      <span class="be-task">Create an operator account — EA creates the organisation record first</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> EA creates organisation record</li>
+        <li><span class="sn">2.2</span> Creates NPWD account</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Verify accounts and access</em> — set up organisations and accounts · process approved person forms · manage delegation off-system</span>
-      <span class="be-gap">⚠ Delegation entirely off-system — no audit trail, no expiry</span>
+      <ul class="be-steps">
+        <li><span class="sn">2.1</span> Creates org records (BCS, ABTO, ABE)</li>
+        <li><span class="sn">2.2</span> Creates superuser accounts</li>
+        <li><span class="sn">2.3</span> Processes delegation forms off-system</li>
+        <li class="gap">⚠ Delegation off-system — no audit trail, no expiry</li>
+      </ul>
     </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li><span class="sn">2.1</span> Nominates approved person</li>
+      <li><span class="sn">2.2</span><span class="ap ap-sp">SP</span> Creates NPWD account (username + PIN)</li>
+      <li><span class="sn">2.2</span><span class="ap ap-lp">LP</span> No NPWD account by default · can access NPWD directly</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-lp">LP</span> Producer effectively invisible in service from the outset</li>
+      <li><span class="sn">2.2</span><span class="ap ap-ia">Ind/Auto</span> Account access via NPWD after approved person form received</li>
+      <li class="note"><span class="sn">⚠</span><span class="ap ap-ia">Ind/Auto</span> Account creation mechanics (type / credentials) unverified</li>
+      <li><span class="sn">2.3</span><span class="ap ap-lp">LP</span> BCS sets up scheme portal access</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">2.1</span><span class="ap ap-bcs">BCS</span> Logs into NPWD as Compliance Scheme</li>
+      <li><span class="sn">2.1</span><span class="ap ap-abto">ABTO/ABE</span> EA creates organisation record</li>
+      <li><span class="sn">2.2</span><span class="ap ap-abto">ABTO/ABE</span> Creates NPWD account</li>
+      <li><span class="sn">2.1</span><span class="ap ap-ea">EA</span> Creates org records (BCS, ABTO, ABE)</li>
+      <li><span class="sn">2.2</span><span class="ap ap-ea">EA</span> Creates superuser accounts</li>
+      <li><span class="sn">2.3</span><span class="ap ap-ea">EA</span> Processes delegation forms off-system</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> Delegation off-system — no audit trail, no expiry</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
   <div class="actors">
 
     <div class="actor">
-      <div class="actor-label label-sp">All producers</div>
-      <ul class="steps">
-        <li data-n="2.1">Complete approved/appropriate person declaration (Form LIT 10397) — designate signatory outside NPWD, email to EA before account access granted</li>
-      </ul>
-    </div>
-
-    <div class="actor">
       <div class="actor-label label-sp">Small portable</div>
       <ul class="steps">
-        <li data-n="2.2">Create NPWD account — username and static 6-digit PIN (self-service)</li>
+        <li data-n="2.1">Complete approved/appropriate person declaration (Form LIT 10397) — designate signatory outside NPWD, email to EA before account access granted</li>
+        <li data-n="2.2">Create NPWD account — self-service username and static 6-digit PIN</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="2.3">No NPWD account created — BCS holds large portable producer identity entirely</li>
-        <li data-n="">BCS sets up scheme portal access on producer behalf</li>
-        <li class="gap" data-n="⚠">Large portable producers are invisible in NPWD from the outset</li>
+        <li data-n="2.1">Complete approved/appropriate person declaration — designate signatory and share with BCS</li>
+        <li data-n="2.2">No NPWD account created by default — large portable identity held within BCS · large producers can access NPWD directly</li>
+        <li data-n="2.3">BCS sets up scheme portal access on producer behalf</li>
+        <li class="gap" data-n="⚠">Large portable producers are effectively invisible in NPWD from the outset</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="2.4">Create NPWD account — EA creates superuser account after approved person form received; same static PIN mechanism</li>
+        <li data-n="2.1">Complete approved/appropriate person declaration (Form LIT 10397) — designate signatory, email to EA</li>
+        <li data-n="2.2">Account access via NPWD after form received — OPSS oversight applies from this point</li>
+        <li class="note" data-n="⚠">Account creation mechanics (account type, credentials) are unverified — independent verification needed</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Logs into NPWD as Compliance Scheme</li>
-        <li data-n="">Large portable producer identity held as a member record in BCS data — no separate NPWD account for producer</li>
+        <li data-n="2.1">Log into NPWD as a Compliance Scheme</li>
+        <li data-n="2.2">Large portable producer identity held as a member record in BCS data — no separate NPWD account for producers</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-abto">ABTO / ABE</div>
       <ul class="steps">
-        <li data-n="">Creates NPWD account as Treatment Operator / Exporter (EA creates org record first)</li>
+        <li data-n="2.1">EA creates organisation record in NPWD first — operator cannot self-register</li>
+        <li data-n="2.2">Create NPWD account as Treatment Operator or Exporter</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Creates org records in NPWD for schemes, ABTOs, ABEs — manual setup</li>
-        <li data-n="">Creates superuser account for each approved organisation (excl. small producers)</li>
-        <li data-n="">Processes delegation requests off-system — email form received, NPWD + EA Excel updated manually</li>
+        <li data-n="2.1">Create organisation records in NPWD for schemes, ABTOs and ABEs — manual setup</li>
+        <li data-n="2.2">Create superuser accounts for each approved organisation (excluding small producers)</li>
+        <li data-n="2.3">Process delegation requests off-system — email form received, NPWD and EA Excel updated manually</li>
         <li class="gap" data-n="⚠">Delegation entirely off-system — no audit trail, no time-bound expiry</li>
       </ul>
     </div>
@@ -549,30 +693,98 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task"><em>Portable battery producer: register</em> — single combined registration and data return · auto-approved · pay your registration fee</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> Gathers registration info</li>
+        <li><span class="sn">3.2</span> Registers in NPWD (4-step wizard)</li>
+        <li><span class="sn">3.3</span> Submits POM data (combined step)</li>
+        <li><span class="sn">3.4</span> Pays £30 via WorldPay</li>
+        <li><span class="sn">3.5</span> Auto-approved — appears on public register</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task">Share your details with your compliance scheme — scheme registers on your behalf · pay your membership fee</span>
-      <span class="be-gap">⚠ You cannot see or verify what was submitted on your behalf</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> Shares company + battery data with BCS</li>
+        <li><span class="sn">3.2</span> BCS prepares MDS on their behalf</li>
+        <li><span class="sn">3.3</span> Pays BCS membership fee</li>
+        <li><span class="sn">3.4</span> Waits for EA acceptance (overnight)</li>
+        <li><span class="sn">3.5</span> Appears on register as BCS member</li>
+        <li class="gap">⚠ Cannot see or verify what was submitted on their behalf</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task"><em>Vehicle and automotive battery producer: register</em> / <em>Industrial battery producer: register</em> — register with OPSS · EA reviews · no fee</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> Gathers registration info</li>
+        <li><span class="sn">3.2</span> Registers directly in NPWD with OPSS oversight</li>
+        <li><span class="sn">3.3</span> No fee — OPSS-regulated</li>
+        <li><span class="sn">3.4</span> Waits for EA review and approval</li>
+        <li><span class="sn">3.5</span> Appears on public register</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Submit your members' registration details — upload members, joiners and leavers · fix any errors offline and re-upload</span>
-      <span class="be-gap">⚠ One error fails the entire member file · template is 11 years old</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> Downloads MDS Excel template</li>
+        <li><span class="sn">3.2</span> Completes Members, Joiners, Leavers tabs</li>
+        <li><span class="sn">3.3</span> Uploads MDS to NPWD</li>
+        <li><span class="sn">3.4</span> Fixes errors offline and re-uploads</li>
+        <li><span class="sn">3.5</span> Member data applied overnight</li>
+        <li class="gap">⚠ One error fails the entire member file</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Assess and approve registrations</em> — review and approve registrations · communicate rejections by email</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> SP auto-approves — no action</li>
+        <li><span class="sn">3.2</span> Reviews I/A registrations</li>
+        <li><span class="sn">3.3</span> Reviews BCS MDS</li>
+        <li><span class="sn">3.4</span> Communicates rejections by email</li>
+        <li><span class="sn">3.5</span> Updates public register</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-opss">OPSS</span>
-      <span class="be-task"><em>Register industrial and automotive producers</em> — receive registration data · EA has no visibility beyond this point</span>
+      <ul class="be-steps">
+        <li><span class="sn">3.1</span> Receives I/A registration data</li>
+      </ul>
     </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li><span class="sn">3.1</span><span class="ap ap-sp">SP</span> <span class="ap ap-ia">Ind/Auto</span> Gathers registration info</li>
+      <li><span class="sn">3.1</span><span class="ap ap-lp">LP</span> Shares company + battery data with BCS</li>
+      <li><span class="sn">3.2</span><span class="ap ap-sp">SP</span> Registers in NPWD (4-step wizard)</li>
+      <li><span class="sn">3.2</span><span class="ap ap-ia">Ind/Auto</span> Registers directly in NPWD (OPSS oversight)</li>
+      <li><span class="sn">3.2</span><span class="ap ap-lp">LP</span> BCS prepares MDS on their behalf</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-lp">LP</span> Cannot see or verify what was submitted on their behalf</li>
+      <li><span class="sn">3.3</span><span class="ap ap-sp">SP</span> Submits POM data (combined step)</li>
+      <li><span class="sn">3.3</span><span class="ap ap-lp">LP</span> Pays BCS membership fee</li>
+      <li><span class="sn">3.3</span><span class="ap ap-ia">Ind/Auto</span> No fee — OPSS-regulated</li>
+      <li><span class="sn">3.4</span><span class="ap ap-sp">SP</span> Pays £30 via WorldPay</li>
+      <li><span class="sn">3.4</span><span class="ap ap-lp">LP</span> Waits for EA acceptance (overnight)</li>
+      <li><span class="sn">3.4</span><span class="ap ap-ia">Ind/Auto</span> Waits for EA review and approval</li>
+      <li><span class="sn">3.5</span><span class="ap ap-sp">SP</span> Auto-approved — appears on public register</li>
+      <li><span class="sn">3.5</span><span class="ap ap-lp">LP</span> Appears on register as BCS member</li>
+      <li><span class="sn">3.5</span><span class="ap ap-ia">Ind/Auto</span> Appears on public register on approval</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">3.1</span><span class="ap ap-bcs">BCS</span> Downloads MDS Excel template</li>
+      <li><span class="sn">3.2</span><span class="ap ap-bcs">BCS</span> Completes Members, Joiners, Leavers tabs</li>
+      <li><span class="sn">3.3</span><span class="ap ap-bcs">BCS</span> Uploads MDS to NPWD</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-bcs">BCS</span> One error fails the entire member file</li>
+      <li><span class="sn">3.4</span><span class="ap ap-bcs">BCS</span> Fixes errors offline and re-uploads</li>
+      <li><span class="sn">3.5</span><span class="ap ap-bcs">BCS</span> Member data applied overnight</li>
+      <li><span class="sn">3.1</span><span class="ap ap-ea">EA</span> SP auto-approves — no action</li>
+      <li><span class="sn">3.2</span><span class="ap ap-ea">EA</span> Reviews I/A registrations (direct NPWD)</li>
+      <li><span class="sn">3.3</span><span class="ap ap-ea">EA</span> Reviews BCS MDS</li>
+      <li><span class="sn">3.4</span><span class="ap ap-ea">EA</span> Communicates rejections by email</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> Rejection reason not recorded in NPWD</li>
+      <li><span class="sn">3.5</span><span class="ap ap-ea">EA</span> Updates public register</li>
+      <li><span class="sn">3.1</span><span class="ap ap-opss">OPSS</span> Receives I/A registration data (direct NPWD)</li>
+      <li><span class="sn">3.2</span><span class="ap ap-opss">OPSS</span> Holds compliance record — EA has no visibility beyond this point</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -581,59 +793,66 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">Small portable</div>
       <ul class="steps">
-        <li data-n="3.4.1">Register directly in NPWD — 4-step wizard (company, contact, address, signatory). Rolling basis throughout the year.</li>
-        <li data-n="3.4.2">Submit annual POM in same process — registration and POM combined</li>
-        <li data-n="3.4.3">Pay £30 fee via WorldPay (external payment system)</li>
-        <li data-n="3.4.4">Auto-approves on submission — no regulator action or queue</li>
+        <li data-n="3.1">Gather your registration information — company name, address, battery categories, chemistry types, brand names, estimated annual tonnage</li>
+        <li data-n="3.2">Register in NPWD — 4-step wizard (company details, contact, address, signatory). Rolling basis throughout the year.</li>
+        <li data-n="3.3">Submit your POM data — registration and data return are combined in a single step</li>
+        <li data-n="3.4">Pay your £30 registration fee via WorldPay</li>
+        <li data-n="3.5">Registration auto-approves on submission — appear on the UK-wide public register immediately</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="3.5.1">Join a Battery Compliance Scheme — provide company and brand data to BCS off-system</li>
-        <li data-n="3.5.2">BCS registers on producer behalf annually — producer never accesses NPWD directly</li>
-        <li data-n="3.5.3">Pays BCS membership fee — commercial charge to scheme, not a regulatory fee to EA</li>
-        <li class="gap" data-n="⚠">Large producers cannot see or verify their own registration data submitted by BCS</li>
+        <li data-n="3.1">Share your company and battery data with your BCS — off-system, no NPWD access for producers</li>
+        <li data-n="3.2">BCS prepares your annual registration (MDS) on your behalf — you can access NPWD directly but BCS manages the registration</li>
+        <li data-n="3.3">Pay your BCS membership fee — commercial charge to scheme, not a regulatory fee to EA</li>
+        <li data-n="3.4">Wait for EA to accept the MDS file — member data applied overnight, not immediately</li>
+        <li data-n="3.5">Appear on the public register as a BCS member on acceptance</li>
+        <li class="gap" data-n="⚠">You cannot see or verify the registration data submitted on your behalf</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="3.6.1">Register directly in NPWD — 4-step wizard</li>
-        <li data-n="3.6.2">Registration is a discrete step, separate from annual POM reporting</li>
-        <li data-n="3.6.3">No registration or compliance fee — regulated by OPSS</li>
+        <li data-n="3.1">Gather your registration information — company details, battery categories, chemistry types, brand names</li>
+        <li data-n="3.2">Register directly in NPWD within 28 days of first placing batteries on market — OPSS holds compliance; EA administers</li>
+        <li data-n="3.3">No EA registration fee — regulated by OPSS, not EA</li>
+        <li data-n="3.4">Wait for EA review and approval — no auto-approve</li>
+        <li data-n="3.5">Appear on the public register on approval</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Download annual Member Detail Submission Excel template (version 2013, 9 tabs)</li>
-        <li data-n="">Complete Members, Joiners, Leavers tabs — one row per producer</li>
-        <li data-n="">Upload to NPWD — server-side validation runs automatically</li>
-        <li data-n="">If validation fails — download error XLSX, fix offline, re-upload entire file</li>
-        <li data-n="">Member data applied overnight after EA acceptance (not immediate)</li>
-        <li class="gap" data-n="⚠">One MDS error fails the entire member file — no selective correction</li>
+        <li data-n="3.1">Download the annual Member Detail Submission (MDS) Excel template — version 2013 format, 9 tabs</li>
+        <li data-n="3.2">Complete the Members, Joiners and Leavers tabs — one row per producer</li>
+        <li data-n="3.3">Upload the MDS file to NPWD — server-side validation runs automatically</li>
+        <li data-n="3.4">If validation fails: download the error XLSX, fix offline, re-upload the entire file</li>
+        <li data-n="3.5">Member data applied overnight after EA acceptance — no immediate confirmation to producers</li>
+        <li class="gap" data-n="⚠">One error fails the entire member file — no selective correction</li>
+        <li class="gap" data-n="⚠">MDS template is 11 years old — no EV, LMT or SLI columns</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Reviews industrial/auto registrations — approve or reject (no auto-approve)</li>
-        <li data-n="">Reviews BCS MDS — compares against last accepted submission, accepts or rejects</li>
-        <li data-n="">Communicates rejection reason off-system by email — not recorded in NPWD</li>
-        <li class="note">Small portable: auto-approves — no EA action required</li>
+        <li data-n="3.1">Small portable: registration auto-approves on submission — no EA action required</li>
+        <li data-n="3.2">Industrial / Auto: review direct registration — approve or reject (no auto-approve, no SLA)</li>
+        <li data-n="3.3">BCS MDS: compare file against last accepted submission — accept or reject whole file</li>
+        <li data-n="3.4">Communicate rejection reason by email — off-system, not recorded in NPWD</li>
+        <li data-n="3.5">Apply approved member data overnight — public register updated the following day</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Receives industrial/auto registration data from NPWD</li>
-        <li data-n="">OPSS boundary — EA batteries team has no visibility of industrial/auto registration status</li>
+        <li data-n="3.1">Receive industrial and automotive registration data from NPWD</li>
+        <li data-n="3.2">Hold registration record — EA batteries team has no visibility beyond this point</li>
       </ul>
     </div>
 
@@ -670,30 +889,67 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task" style="color:#6b7280;font-style:italic">— not applicable · battery data reported at registration (Stage 3)</span>
+      <ul class="be-steps">
+        <li class="note">— POM submitted at Stage 3</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task">Report your battery tonnage data to your scheme · scheme submits on your behalf each quarter</span>
-      <span class="be-gap">⚠ No visibility of what your scheme submitted</span>
+      <ul class="be-steps">
+        <li><span class="sn">4.1</span> Provides quarterly tonnage data to BCS</li>
+        <li><span class="sn">4.2</span> BCS submits on their behalf — no NPWD access</li>
+        <li class="gap">⚠ No visibility of what BCS submitted</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task">Report your annual battery data directly to the service</span>
+      <ul class="be-steps">
+        <li><span class="sn">4.1</span> Submits annual POM return direct to NPWD</li>
+        <li><span class="sn">4.2</span> Deadline: 31 January</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Submit quarterly battery market data — per member, per quarter, per chemistry · Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</span>
-      <span class="be-gap">⚠ Later quarters locked until Q1 accepted · no way to amend a rejected submission</span>
+      <ul class="be-steps">
+        <li><span class="sn">4.1</span> Completes Quarterly Market Data tab (per member / per chemistry)</li>
+        <li><span class="sn">4.2</span> Uploads Excel + narrative to NPWD</li>
+        <li><span class="sn">4.3</span> Deadlines: Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</li>
+        <li class="gap">⚠ Later quarters locked until Q1 accepted</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Accept battery data returns</em> — review and accept quarterly submissions · chase late submitters</span>
+      <ul class="be-steps">
+        <li><span class="sn">4.1</span> Reviews and accepts BCS quarterly submissions</li>
+        <li><span class="sn">4.2</span> Chases late submitters</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-opss">OPSS</span>
-      <span class="be-task"><em>Oversee industrial and automotive data returns</em> — oversee annual data returns for industrial and automotive producers · EA has no visibility beyond this point</span>
+      <ul class="be-steps">
+        <li><span class="sn">4.1</span> Oversees I/A annual data returns</li>
+      </ul>
     </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li class="note"><span class="sn">—</span><span class="ap ap-sp">SP</span> POM submitted at Stage 3 — no separate Stage 4 submission</li>
+      <li><span class="sn">4.1</span><span class="ap ap-lp">LP</span> Provides quarterly tonnage data to BCS</li>
+      <li><span class="sn">4.2</span><span class="ap ap-lp">LP</span> BCS submits on their behalf — no NPWD access</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-lp">LP</span> No visibility of what BCS submitted</li>
+      <li><span class="sn">4.1</span><span class="ap ap-ia">Ind/Auto</span> Submits annual POM return direct to NPWD</li>
+      <li><span class="sn">4.2</span><span class="ap ap-ia">Ind/Auto</span> Deadline: 31 January</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">4.1</span><span class="ap ap-bcs">BCS</span> Completes Quarterly Market Data tab (per member / per chemistry)</li>
+      <li><span class="sn">4.2</span><span class="ap ap-bcs">BCS</span> Uploads Excel + narrative .docx to NPWD</li>
+      <li><span class="sn">4.3</span><span class="ap ap-bcs">BCS</span> Deadlines: Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-bcs">BCS</span> Later quarters locked until Q1 accepted</li>
+      <li><span class="sn">4.1</span><span class="ap ap-ea">EA</span> Reviews and accepts BCS quarterly submissions</li>
+      <li><span class="sn">4.2</span><span class="ap ap-ea">EA</span> Chases late submitters</li>
+      <li><span class="sn">4.1</span><span class="ap ap-opss">OPSS</span> Oversees I/A annual data returns</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -702,53 +958,53 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">Small portable</div>
       <ul class="steps">
-        <li data-n="4.1.1">Annual POM submission — total portable tonnes by chemistry type (Pb, Ni-Cd, NiMH, Li-ion, Li-poly, Other)</li>
-        <li data-n="4.1.2">Deadline: 31 January for prior compliance year. Submit via NPWD — PIN entry.</li>
+        <li class="note" data-n="">POM data submitted at Stage 3 registration (combined step) — no separate Stage 4 submission</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="4.1.3">POM submitted quarterly by BCS on producer behalf — producer cannot see or verify in NPWD</li>
-        <li data-n="">Provides POM tonnage data to BCS via scheme-specific member portal</li>
-        <li class="gap" data-n="⚠">No visibility of what BCS submitted — reliant on BCS responsiveness</li>
+        <li data-n="4.1">Provide quarterly POM tonnage data to your BCS — via scheme-specific member portal</li>
+        <li data-n="4.2">BCS submits your data on your behalf each quarter — you have no NPWD access at any point</li>
+        <li class="gap" data-n="⚠">No visibility of what BCS submitted on your behalf — reliant on BCS responsiveness</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="4.1.4">Annual POM return submitted directly to NPWD — separate from registration</li>
-        <li class="note">OPSS boundary — EA batteries team has no visibility</li>
+        <li data-n="4.1">Submit annual POM return directly to NPWD — separate step from registration</li>
+        <li data-n="4.2">Deadline: 31 January for prior compliance year — PIN entry via NPWD</li>
+        <li class="note" data-n="">OPSS boundary — EA batteries team has no visibility of this return</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Completes Quarterly Market Data tab — per member, per quarter, per chemistry</li>
-        <li data-n="">Column groups: Out of Equipment / In Equipment / Secondary rechargeable</li>
-        <li data-n="">Uploads Excel + narrative .docx to NPWD quarterly</li>
-        <li data-n="">Deadlines: Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</li>
-        <li class="gap" data-n="⚠">If rejected — must create entirely new submission; no amendment pathway</li>
-        <li class="gap" data-n="⚠">Q2/Q3/Q4 locked until Q1 accepted in same year</li>
+        <li data-n="4.1">Complete the Quarterly Market Data tab — one row per member, per quarter, per chemistry</li>
+        <li data-n="4.2">Include column groups: Out of Equipment / In Equipment / Secondary rechargeable</li>
+        <li data-n="4.3">Upload the Excel workbook plus a narrative .docx to NPWD quarterly</li>
+        <li data-n="4.4">Quarterly deadlines: Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan</li>
+        <li class="gap" data-n="⚠">If rejected: must create an entirely new submission — no amendment pathway</li>
+        <li class="gap" data-n="⚠">Q2/Q3/Q4 locked until Q1 is accepted in the same year</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Reviews and accepts / rejects BCS quarterly market data submissions</li>
-        <li data-n="">Cross-checks obligation accuracy via reports — relies on submitted data quality</li>
-        <li data-n="">Chases non-submitters — limited resourcing</li>
+        <li data-n="4.1">Review and accept or reject BCS quarterly market data submissions</li>
+        <li data-n="4.2">Cross-check obligation accuracy via reports — relies entirely on submitted data quality</li>
+        <li data-n="4.3">Chase non-submitters — limited resourcing, manual process</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Oversees industrial/auto annual POM returns — EA batteries team has no visibility of this boundary</li>
+        <li data-n="4.1">Oversee industrial and automotive annual POM returns — EA batteries team has no visibility</li>
       </ul>
     </div>
 
@@ -785,30 +1041,72 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task" style="color:#6b7280;font-style:italic">— not applicable · no waste data obligation</span>
+      <ul class="be-steps">
+        <li class="note">— no obligation at this stage</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · your scheme submits waste data on your behalf</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> BCS submits waste data on their behalf</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · waste data flows through treatment operator returns to OPSS</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> Waste data flows via ABTO returns (OPSS)</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Submit quarterly waste battery data — in same file as market data · same deadlines</span>
-      <span class="be-gap">⚠ One file failure blocks both market and waste data streams</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> Completes Quarterly Waste Batteries tab (same file as Stage 4)</li>
+        <li><span class="sn">5.2</span> Same quarterly deadlines</li>
+        <li class="gap">⚠ One file failure blocks both market and waste data streams</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-abto">ABTO / ABE</span>
-      <span class="be-task"><em>Waste batteries: treat, recycle and export</em> — keep records and report · submit quarterly treatment returns · annual industrial return by 31 Jan</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> Submits Reg 66 quarterly data</li>
+        <li><span class="sn">5.2</span> Reports batteries accepted, treated, recycled, exported</li>
+        <li><span class="sn">5.3</span> Submits annual I/A return — 31 Jan deadline</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Review waste and treatment returns</em> — review and accept waste returns · cross-check treatment compliance manually</span>
-      <span class="be-gap">⚠ Industrial and automotive waste data is a complete blind spot for EA</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> Reviews and accepts waste returns (BCS + ABTOs)</li>
+        <li><span class="sn">5.2</span> Cross-checks Reg 66 compliance manually</li>
+        <li class="gap">⚠ I/A waste data is a complete blind spot for EA</li>
+      </ul>
     </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <ul class="be-steps">
+        <li><span class="sn">5.1</span> Receives I/A annual waste returns</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li class="note"><span class="sn">—</span><span class="ap ap-sp">SP</span> No waste data obligation at this stage</li>
+      <li><span class="sn">5.1</span><span class="ap ap-lp">LP</span> BCS submits waste data on their behalf</li>
+      <li><span class="sn">5.1</span><span class="ap ap-ia">Ind/Auto</span> Waste data flows via ABTO returns (OPSS)</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">5.1</span><span class="ap ap-bcs">BCS</span> Completes Quarterly Waste Batteries tab (same file as Stage 4)</li>
+      <li><span class="sn">5.2</span><span class="ap ap-bcs">BCS</span> Same quarterly deadlines</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-bcs">BCS</span> One file failure blocks both market and waste data streams</li>
+      <li><span class="sn">5.1</span><span class="ap ap-abto">ABTO/ABE</span> Submits Reg 66 quarterly data</li>
+      <li><span class="sn">5.2</span><span class="ap ap-abto">ABTO/ABE</span> Reports batteries accepted, treated, recycled, exported</li>
+      <li><span class="sn">5.3</span><span class="ap ap-abto">ABTO/ABE</span> Annual I/A return — 31 Jan deadline</li>
+      <li><span class="sn">5.1</span><span class="ap ap-ea">EA</span> Reviews and accepts waste returns (BCS + ABTOs)</li>
+      <li><span class="sn">5.2</span><span class="ap ap-ea">EA</span> Cross-checks Reg 66 compliance manually</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> I/A waste data is a complete blind spot for EA</li>
+      <li><span class="sn">5.1</span><span class="ap ap-opss">OPSS</span> Receives I/A annual waste returns</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -824,52 +1122,54 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="5.2">BCS submits quarterly waste data on large portable producer behalf — producer has no direct involvement</li>
+        <li data-n="5.1">BCS submits quarterly waste data on your behalf — no direct producer involvement</li>
+        <li data-n="5.2">Provide collection data to your scheme if requested</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="5.3">Waste data via ABTO annual returns — OPSS boundary, outside EA scope</li>
+        <li data-n="5.1">Waste data flows through treatment operator (ABTO) returns — no direct producer submission</li>
+        <li class="note" data-n="">OPSS boundary — outside EA scope</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Completes Quarterly Waste Batteries tab — in same Excel file as POM market data</li>
-        <li data-n="">Same quarterly deadlines as Stage 4</li>
+        <li data-n="5.1">Complete the Quarterly Waste Batteries tab — in the same Excel file as POM market data</li>
+        <li data-n="5.2">Submit at the same quarterly deadlines as Stage 4</li>
         <li class="gap" data-n="⚠">Market tonnage and waste data in one file — one failure blocks both data streams</li>
-        <li class="gap" data-n="⚠">If rejected — new submission required, no amendment pathway</li>
+        <li class="gap" data-n="⚠">If rejected: new submission required — no amendment pathway</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-abto">ABTO / ABE</div>
       <ul class="steps">
-        <li data-n="">Submits Reg 66 quarterly portable data return (Q1–Q4)</li>
-        <li data-n="">Reports batteries accepted at site — by compliance scheme and chemistry</li>
-        <li data-n="">Reports batteries treated and recycled — by chemistry</li>
-        <li data-n="">Reports batteries exported — by chemistry</li>
-        <li data-n="">Submits annual industrial/auto data return — deadline 31 January</li>
+        <li data-n="5.1">Submit Reg 66 quarterly portable data return (Q1–Q4)</li>
+        <li data-n="5.2">Report batteries accepted at site — by compliance scheme and chemistry</li>
+        <li data-n="5.3">Report batteries treated and recycled — by chemistry</li>
+        <li data-n="5.4">Report batteries exported — by chemistry</li>
+        <li data-n="5.5">Submit annual industrial and automotive data return — deadline 31 January</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Reviews and accepts / rejects quarterly waste data returns from BCS and ABTOs</li>
-        <li data-n="">Reg 66 compliance cross-checking is entirely manual — exports to spreadsheet and applies formulas; no system-generated validation</li>
-        <li class="note">Industrial/auto annual returns: OPSS boundary — EA batteries team does not review these</li>
+        <li data-n="5.1">Review and accept or reject quarterly waste data returns from BCS and ABTOs</li>
+        <li data-n="5.2">Cross-check Reg 66 compliance manually — exports to spreadsheet and applies formulas</li>
+        <li class="note" data-n="">Industrial/auto annual returns: OPSS boundary — EA batteries team does not review these</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Receives industrial/auto annual waste returns — completely separate from EA processing</li>
-        <li class="gap" data-n="⚠">Industrial/auto waste data is a complete blind spot for EA</li>
+        <li data-n="5.1">Receive industrial and automotive annual waste returns — separate from EA processing</li>
+        <li class="gap" data-n="⚠">Industrial and automotive waste data is a complete blind spot for EA</li>
       </ul>
     </div>
 
@@ -902,32 +1202,88 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">Small portable</span>
-      <span class="be-task" style="color:#6b7280;font-style:italic">— no direct task · your data contributes to scheme obligation indirectly</span>
+      <ul class="be-steps">
+        <li class="note">— no direct task</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-lp">Large portable</span>
-      <span class="be-task">Meet your compliance deadlines — 31 Jan data · 31 Mar evidence pack · your scheme manages evidence on your behalf</span>
-      <span class="be-gap">⚠ No visibility of your own compliance position</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Meets 31 Jan data deadline</li>
+        <li><span class="sn">6.2</span> Meets 31 Mar evidence pack deadline</li>
+        <li class="gap">⚠ No visibility of own compliance position</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ia">Industrial / Auto</span>
-      <span class="be-task">Manage your compliance obligations directly — no scheme intermediary</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Manages compliance directly (OPSS oversight)</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Reconcile evidence notes and submit your compliance pack to EA by 31 Mar</span>
-      <span class="be-gap">⚠ Compliance pack submitted by email — no in-service submission workflow</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Accepts / rejects / transfers BENs</li>
+        <li><span class="sn">6.2</span> Monitors obligation progress</li>
+        <li><span class="sn">6.3</span> Submits compliance evidence pack by 31 Mar</li>
+        <li class="gap">⚠ Evidence pack submitted by email — no in-service workflow</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-abto">ABTO / ABE</span>
-      <span class="be-task"><em>ABTO: apply for approval</em> / <em>ABE: apply for approval</em> · issue evidence notes to compliance schemes · recycle batteries by the treatment deadline</span>
-      <span class="be-gap">⚠ Annual renewal entirely manual — no automated notification or expiry</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Applies for annual approval</li>
+        <li><span class="sn">6.2</span> Receives approval codes (BT / BS / BE)</li>
+        <li><span class="sn">6.3</span> Issues BENs to schemes</li>
+        <li><span class="sn">6.4</span> Recycles batteries by 31 Dec deadline</li>
+        <li class="gap">⚠ Annual renewal entirely manual</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Assess compliance and determine action</em> — approve operators · set the compliance deadline · assess annual compliance · issue compliance statement or start enforcement</span>
-      <span class="be-gap">⚠ No automated alert for overdue decisions · no formal pre-prosecution stage</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Reviews operator approval applications</li>
+        <li><span class="sn">6.2</span> Issues approval codes (BT / BS / BE)</li>
+        <li><span class="sn">6.3</span> Sets obligation lockdown date</li>
+        <li><span class="sn">6.4</span> Reviews compliance evidence packs</li>
+        <li><span class="sn">6.5</span> Issues Statement of Compliance or starts enforcement</li>
+        <li class="gap">⚠ No automated alert for overdue decisions</li>
+      </ul>
     </div>
+    <div class="be-row">
+      <span class="actor-label label-opss">OPSS</span>
+      <ul class="be-steps">
+        <li><span class="sn">6.1</span> Oversees I/A operator approvals</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li class="note"><span class="sn">—</span><span class="ap ap-sp">SP</span> No direct evidence obligation</li>
+      <li><span class="sn">6.1</span><span class="ap ap-lp">LP</span> Meets 31 Jan data deadline</li>
+      <li><span class="sn">6.2</span><span class="ap ap-lp">LP</span> Meets 31 Mar evidence pack deadline</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-lp">LP</span> No visibility of own compliance position</li>
+      <li><span class="sn">6.1</span><span class="ap ap-ia">Ind/Auto</span> Manages compliance directly (OPSS oversight)</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">6.1</span><span class="ap ap-bcs">BCS</span> Accepts / rejects / transfers BENs</li>
+      <li><span class="sn">6.2</span><span class="ap ap-bcs">BCS</span> Monitors obligation progress</li>
+      <li><span class="sn">6.3</span><span class="ap ap-bcs">BCS</span> Submits compliance evidence pack by 31 Mar</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-bcs">BCS</span> Evidence pack submitted by email — no in-service workflow</li>
+      <li><span class="sn">6.1</span><span class="ap ap-abto">ABTO/ABE</span> Applies for annual approval</li>
+      <li><span class="sn">6.2</span><span class="ap ap-abto">ABTO/ABE</span> Receives approval codes (BT / BS / BE)</li>
+      <li><span class="sn">6.3</span><span class="ap ap-abto">ABTO/ABE</span> Issues BENs to schemes</li>
+      <li><span class="sn">6.4</span><span class="ap ap-abto">ABTO/ABE</span> Recycles batteries by 31 Dec deadline</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-abto">ABTO/ABE</span> Annual renewal entirely manual</li>
+      <li><span class="sn">6.1</span><span class="ap ap-ea">EA</span> Reviews operator approval applications</li>
+      <li><span class="sn">6.2</span><span class="ap ap-ea">EA</span> Issues approval codes (BT / BS / BE)</li>
+      <li><span class="sn">6.3</span><span class="ap ap-ea">EA</span> Sets obligation lockdown date</li>
+      <li><span class="sn">6.4</span><span class="ap ap-ea">EA</span> Reviews compliance evidence packs</li>
+      <li><span class="sn">6.5</span><span class="ap ap-ea">EA</span> Issues Statement of Compliance or starts enforcement</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> No automated alert for overdue decisions</li>
+      <li><span class="sn">6.1</span><span class="ap ap-opss">OPSS</span> Oversees I/A operator approvals</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -936,7 +1292,7 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">Small portable</div>
       <ul class="steps">
-        <li data-n="6.3.1">POM data contributes to scheme obligation via BCS aggregation</li>
+        <li data-n="6.1">POM data contributes to scheme obligation via BCS aggregation — no direct action required</li>
         <li class="note" data-n="">No direct involvement in evidence reconciliation — no waste obligation</li>
       </ul>
     </div>
@@ -944,38 +1300,37 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-lp">Large portable</div>
       <ul class="steps">
-        <li data-n="6.3.3">Meets key deadlines — 31 Jan (data submission) / 31 Mar (evidence pack)</li>
-        <li data-n="">Relies on BCS to manage BCE evidence and compliance on their behalf</li>
-        <li class="gap" data-n="⚠">No direct visibility of own obligation position</li>
+        <li data-n="6.1">Meet key deadlines — 31 Jan (data submission) / 31 Mar (evidence pack)</li>
+        <li data-n="6.2">Rely on your BCS to manage evidence and compliance on your behalf</li>
+        <li class="gap" data-n="⚠">No direct visibility of your own compliance position</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ia">Industrial / Auto</div>
       <ul class="steps">
-        <li data-n="6.3.4">Manages own compliance obligations directly — OPSS oversight, no BCS intermediary</li>
+        <li data-n="6.1">Manage your compliance obligations directly — OPSS oversight, no BCS intermediary</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Views Evidence and Obligation Summary on CS welcome page</li>
-        <li data-n="">Accepts, rejects, or transfers BENs received from ABTOs and ABEs</li>
-        <li data-n="">Monitors percentage of obligation met</li>
-        <li data-n="">Tracks evidence availability status — SELL / NA / BUY</li>
-        <li data-n="">Submits annual compliance evidence pack to EA by 31 Mar — after lockdown date</li>
-        <li class="gap" data-n="⚠">Evidence pack submitted by email — no in-system submission workflow</li>
+        <li data-n="6.1">View evidence and obligation summary on CS welcome page in NPWD</li>
+        <li data-n="6.2">Accept, reject or transfer BENs received from ABTOs and ABEs</li>
+        <li data-n="6.3">Monitor percentage of obligation met — track evidence availability status (SELL / NA / BUY)</li>
+        <li data-n="6.4">Submit annual compliance evidence pack to EA by 31 Mar — after lockdown date</li>
+        <li class="gap" data-n="⚠">Evidence pack submitted by email — no in-service submission workflow</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-abto">ABTO / ABE</div>
       <ul class="steps">
-        <li data-n="">Applies annually for approval — 8-step form (company, permits, convictions, documents)</li>
-        <li data-n="">Receives BT / BS / BE approval codes — per site, per battery category</li>
-        <li data-n="">Issues BENs to compliance schemes — per tonne, any time up to 30 April following year</li>
-        <li data-n="">Reg 16(b) treatment deadline — batteries must be physically recycled by 31 Dec year N+1</li>
+        <li data-n="6.1">Apply annually for approval — 8-step form (company, permits, convictions, documents)</li>
+        <li data-n="6.2">Receive BT / BS / BE approval codes — per site, per battery category</li>
+        <li data-n="6.3">Issue BENs to compliance schemes — per tonne, any time up to 30 April following year</li>
+        <li data-n="6.4">Reg 16(b) treatment deadline — batteries must be physically recycled by 31 December year N+1</li>
         <li class="gap" data-n="⚠">Annual renewal is a manual record — no automated expiry or notification</li>
       </ul>
     </div>
@@ -983,22 +1338,22 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Reviews 8-step OE approval application documents</li>
-        <li data-n="">Queries applicant off-system by email — no in-NPWD response mechanism</li>
-        <li data-n="">Issues BT/BS/BE approval codes per site per battery category</li>
-        <li data-n="">Sets obligation calculation lockdown date in NPWD General section</li>
-        <li data-n="">Reviews compliance evidence packs from schemes after lockdown</li>
-        <li data-n="">Manually assesses annual compliance — no automated reconciliation</li>
-        <li data-n="">Issues Statement of Compliance or initiates enforcement action</li>
-        <li class="gap" data-n="⚠">2 applications Due for Determination — statutory deadline reached, no automated alert</li>
-        <li class="gap" data-n="⚠">No formal pre-prosecution notice stage — non-compliance goes directly to enforcement/prosecution</li>
+        <li data-n="6.1">Review 8-step operator approval application documents</li>
+        <li data-n="6.2">Query applicant off-system by email — no in-NPWD response mechanism</li>
+        <li data-n="6.3">Issue BT / BS / BE approval codes per site per battery category</li>
+        <li data-n="6.4">Set obligation calculation lockdown date in NPWD</li>
+        <li data-n="6.5">Review compliance evidence packs from schemes after lockdown date</li>
+        <li data-n="6.6">Manually assess annual compliance — no automated reconciliation</li>
+        <li data-n="6.7">Issue Statement of Compliance or initiate enforcement action</li>
+        <li class="gap" data-n="⚠">No automated alert when Due for Determination statutory deadline is reached</li>
+        <li class="gap" data-n="⚠">No formal pre-prosecution notice stage — non-compliance goes directly to enforcement</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Oversees industrial/auto operator approvals — separate from EA ABTO/ABE process</li>
+        <li data-n="6.1">Oversee industrial and automotive operator approvals — separate from EA ABTO/ABE process</li>
       </ul>
     </div>
 
@@ -1035,26 +1390,66 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">All producers</span>
-      <span class="be-task">Tell your customers about take-back · keep your compliance records · be listed on the public register</span>
+      <ul class="be-steps">
+        <li><span class="sn">7.1</span> Informs customers about take-back</li>
+        <li><span class="sn">7.2</span> Keeps compliance records</li>
+        <li><span class="sn">7.3</span> Appears on public register</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Keep your member compliance records · tell members and distributors about take-back · respond to EA queries</span>
+      <ul class="be-steps">
+        <li><span class="sn">7.1</span> Communicates take-back to members</li>
+        <li><span class="sn">7.2</span> Maintains member compliance records</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-abto">ABTO / ABE</span>
-      <span class="be-task">Keep your approval records up to date · respond to regulator queries · be listed on the public register</span>
-      <span class="be-gap">⚠ Annual renewal entirely manual — no automated reminder</span>
+      <ul class="be-steps">
+        <li><span class="sn">7.1</span> Responds to regulator queries</li>
+        <li><span class="sn">7.2</span> Appears on public register</li>
+        <li class="gap">⚠ Annual renewal entirely manual</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Monitor compliance and report outcomes</em> — monitor collection targets · manage operator approvals · produce compliance reports · share data with devolved regulators</span>
-      <span class="be-gap">⚠ No cross-regime view · some data compiled outside the service</span>
+      <ul class="be-steps">
+        <li><span class="sn">7.1</span> Monitors collection targets</li>
+        <li><span class="sn">7.2</span> Manages ABTO/ABE approvals year-round</li>
+        <li><span class="sn">7.3</span> Generates 13 PDF compliance reports</li>
+        <li><span class="sn">7.4</span> Shares data with devolved regulators by email</li>
+        <li class="gap">⚠ No cross-regime view</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-opss">OPSS</span>
-      <span class="be-task"><em>Oversee take-back and coordinate enforcement</em> — oversee take-back obligations for industrial and automotive producers · coordinate enforcement with EA</span>
+      <ul class="be-steps">
+        <li><span class="sn">7.1</span> Oversees I/A take-back obligations</li>
+        <li><span class="sn">7.2</span> Coordinates enforcement with EA</li>
+      </ul>
     </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li><span class="sn">7.1</span> Informs customers about take-back obligations</li>
+      <li><span class="sn">7.2</span> Keeps compliance records</li>
+      <li><span class="sn">7.3</span> Appears on public register</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">7.1</span><span class="ap ap-bcs">BCS</span> Communicates take-back to member producers</li>
+      <li><span class="sn">7.2</span><span class="ap ap-bcs">BCS</span> Maintains member compliance records</li>
+      <li><span class="sn">7.1</span><span class="ap ap-abto">ABTO/ABE</span> Responds to EA approval queries off-system</li>
+      <li><span class="sn">7.2</span><span class="ap ap-abto">ABTO/ABE</span> Appears on public register</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-abto">ABTO/ABE</span> Annual renewal entirely manual</li>
+      <li><span class="sn">7.1</span><span class="ap ap-ea">EA</span> Monitors collection targets</li>
+      <li><span class="sn">7.2</span><span class="ap ap-ea">EA</span> Manages ABTO/ABE approvals year-round</li>
+      <li><span class="sn">7.3</span><span class="ap ap-ea">EA</span> Generates 13 PDF compliance reports</li>
+      <li><span class="sn">7.4</span><span class="ap ap-ea">EA</span> Shares data with devolved regulators by email</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> No cross-regime view — Batteries / WEEE / Packaging separate</li>
+      <li><span class="sn">7.1</span><span class="ap ap-opss">OPSS</span> Oversees I/A take-back obligations</li>
+      <li><span class="sn">7.2</span><span class="ap ap-opss">OPSS</span> Coordinates enforcement with EA</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -1063,30 +1458,30 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">All producers</div>
       <ul class="steps">
-        <li data-n="7.1">Informs customers and distributors about take-back obligations and collection points — continuing duty under Reg 44</li>
-        <li data-n="7.2">Maintains records of POM data, registration and compliance activities</li>
-        <li data-n="7.3">Receives approval / rejection notifications — some via NPWD, some by email</li>
-        <li data-n="7.4">Responds to queries off-system</li>
-        <li data-n="7.5">Appears on public register — auto-generated from NPWD data</li>
-        <li data-n="7.6">Accesses published compliance reports via NPWD public reports area</li>
+        <li data-n="7.1">Inform customers and distributors about take-back obligations and collection points — continuing duty under Reg 44</li>
+        <li data-n="7.2">Maintain records of POM data, registration and compliance activities</li>
+        <li data-n="7.3">Receive approval and rejection notifications — some via NPWD, some by email</li>
+        <li data-n="7.4">Respond to regulator queries off-system</li>
+        <li data-n="7.5">Appear on the public register — auto-generated from NPWD data</li>
+        <li data-n="7.6">Access published compliance reports via NPWD public reports area</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Communicates take-back information to member producers and distributors</li>
-        <li data-n="">Responds to EA queries off-system by email</li>
-        <li data-n="">Maintains internal member compliance records and evidence submissions</li>
-        <li data-n="">Appears on public register as compliance scheme</li>
+        <li data-n="7.1">Communicate take-back information to member producers and distributors</li>
+        <li data-n="7.2">Respond to EA queries off-system by email</li>
+        <li data-n="7.3">Maintain internal member compliance records and evidence submissions</li>
+        <li data-n="7.4">Appear on public register as compliance scheme</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-abto">ABTO / ABE</div>
       <ul class="steps">
-        <li data-n="">Responds to EA approval queries off-system by email</li>
-        <li data-n="">Appears on public register as treatment operator or exporter</li>
+        <li data-n="7.1">Respond to EA approval queries off-system by email</li>
+        <li data-n="7.2">Appear on public register as treatment operator or exporter</li>
         <li class="gap" data-n="⚠">Annual renewal entirely manual — no automated expiry or notification</li>
       </ul>
     </div>
@@ -1094,26 +1489,26 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Monitors collection targets against reported data — manual cross-check of Reg 66 returns</li>
-        <li data-n="">Manages ABTO/ABE approval conditions through year</li>
-        <li data-n="">Identifies orphaned producers in NPWD (no active BCS + no direct submission)</li>
-        <li data-n="">Uses SmartView for risk profiling and enforcement analytics — separate plugin</li>
-        <li data-n="">Administers user accounts and role assignments per organisation</li>
-        <li data-n="">Processes delegation requests off-system — email form + EA Excel tracker</li>
-        <li data-n="">Shares data with SEPA / NRW / NIEA bilaterally by email</li>
-        <li data-n="">Produces quarterly PDF compliance summary reports — circulated to Defra Batteries Policy team (primary data channel for the team with policy ownership of the regime)</li>
-        <li data-n="">Generates 13 PDF compliance reports on demand</li>
-        <li data-n="">Compiles UK data summary outside NPWD — manually publishes to public reports</li>
+        <li data-n="7.1">Monitor collection targets against reported data — manual cross-check of Reg 66 returns</li>
+        <li data-n="7.2">Manage ABTO/ABE approval conditions through the year</li>
+        <li data-n="7.3">Identify orphaned producers in NPWD — no active BCS and no direct submission</li>
+        <li data-n="7.4">Use SmartView for risk profiling and enforcement analytics — separate plugin from NPWD</li>
+        <li data-n="7.5">Administer user accounts and role assignments per organisation</li>
+        <li data-n="7.6">Process delegation requests off-system — email form and EA Excel tracker</li>
+        <li data-n="7.7">Share data with SEPA / NRW / NIEA bilaterally by email</li>
+        <li data-n="7.8">Produce quarterly PDF compliance summary reports — circulated to Defra Batteries Policy team</li>
+        <li data-n="7.9">Generate 13 PDF compliance reports on demand from NPWD</li>
+        <li data-n="7.10">Compile UK data summary outside NPWD — manually publish to public reports</li>
         <li class="gap" data-n="⚠">No formal pre-prosecution notice stage — non-compliance goes directly to prosecution</li>
-        <li class="gap" data-n="⚠">No cross-regime dashboard — Batteries/WEEE/Packaging entirely separate</li>
+        <li class="gap" data-n="⚠">No cross-regime dashboard — Batteries / WEEE / Packaging entirely separate</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Oversees industrial/auto take-back obligations and retailer obligations</li>
-        <li data-n="">Coordinates with EA on enforcement — boundary managed off-system</li>
+        <li data-n="7.1">Oversee industrial and automotive take-back obligations and retailer obligations</li>
+        <li data-n="7.2">Coordinate with EA on enforcement — boundary managed off-system</li>
       </ul>
     </div>
 
@@ -1150,36 +1545,75 @@ body.birdseye .copy-hint { display: none; }
   <div class="birdseye-content">
     <div class="be-row">
       <span class="actor-label label-sp">All producers</span>
-      <span class="be-task">Meet your obligations in each nation · the service does not join these up</span>
-      <span class="be-gap">⚠ Northern Ireland EU obligations not visible anywhere in the service</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> Manages obligations per devolved nation</li>
+        <li class="gap">⚠ NI EU obligations not visible in the service</li>
+      </ul>
+    </div>
+    <div class="be-row">
+      <span class="actor-label label-lp">Large portable</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.2</span> Remains invisible in NPWD throughout</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-sp">Payments</span>
-      <span class="be-task">Pay your registration fee — small portable: £30 · large portable: commercial scheme fee · industrial and automotive: no fee</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> SP: £30 fee · LP: commercial scheme fee · I/A: no fee</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-bcs">BCS</span>
-      <span class="be-task">Submit all data via spreadsheet throughout — the service has no API and no modern submission format</span>
-      <span class="be-gap">⚠ Template is 11 years old · no columns for newer battery types</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> All data via Excel — no API</li>
+        <li class="gap">⚠ Template 11 years old · no newer battery type columns</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-abto">ABTO / ABE</span>
-      <span class="be-task">Handle all queries by email throughout — no way to communicate with regulators inside the service</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> All queries by email — no in-service channel</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-ea">EA Backstage</span>
-      <span class="be-task"><em>Coordinate cross-regime compliance</em> — coordinate compliance across regimes by email · share data with devolved regulators · brief Defra Policy team via quarterly PDF reports</span>
-      <span class="be-gap">⚠ No shared identity · no API · no cross-regime view · policy team cannot access live data</span>
-    </div>
-    <div class="be-row">
-      <span class="actor-label label-tp">Devolved (SEPA / NRW / NIEA)</span>
-      <span class="be-task">Receive data from EA by email — no direct access to the service at any stage</span>
-      <span class="be-gap">⚠ Manual workaround at every stage · Northern Ireland has no local treatment operators</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> Shares data with devolved regulators by email</li>
+        <li><span class="sn">8.2</span> Briefs Defra Policy team via quarterly PDFs</li>
+        <li class="gap">⚠ No shared identity · no API · no cross-regime view</li>
+      </ul>
     </div>
     <div class="be-row">
       <span class="actor-label label-opss">OPSS</span>
-      <span class="be-task"><em>Coordinate enforcement with EA</em> — the regulatory boundary between EA and OPSS is unresolved throughout</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> Coordinates enforcement with EA — boundary unresolved</li>
+      </ul>
     </div>
+    <div class="be-row">
+      <span class="actor-label label-tp">Devolved regulators</span>
+      <ul class="be-steps">
+        <li><span class="sn">8.1</span> Receives NPWD data from EA — no direct access</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STOPS -->
+  <div class="stops-content">
+    <ul class="stops-list">
+      <li><span class="sn">8.1</span> Manages obligations per devolved nation</li>
+      <li class="gap"><span class="sn">⚠</span> NI EU 2023/1542 obligations not visible in the service</li>
+      <li><span class="sn">8.2</span><span class="ap ap-lp">LP</span> Remains invisible in NPWD throughout</li>
+      <li><span class="sn">8.1</span> Payments: SP £30 fee · LP commercial scheme fee · I/A no fee</li>
+      <li class="stops-sep">Backstage</li>
+      <li><span class="sn">8.1</span><span class="ap ap-bcs">BCS</span> All data via Excel throughout — no API</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-bcs">BCS</span> Template 11 years old · no EV / LMT / SLI columns</li>
+      <li><span class="sn">8.1</span><span class="ap ap-abto">ABTO/ABE</span> All queries by email — no in-service channel</li>
+      <li><span class="sn">8.1</span><span class="ap ap-ea">EA</span> Shares data with devolved regulators by email</li>
+      <li><span class="sn">8.2</span><span class="ap ap-ea">EA</span> Briefs Defra Policy team via quarterly PDFs</li>
+      <li class="gap"><span class="sn">⚠</span><span class="ap ap-ea">EA</span> No shared identity · no API · no cross-regime view</li>
+      <li><span class="sn">8.1</span><span class="ap ap-opss">OPSS</span> Coordinates enforcement with EA — boundary unresolved</li>
+      <li><span class="sn">8.1</span><span class="ap ap-tp">Devolved</span> Receives NPWD data from EA — no direct access</li>
+    </ul>
   </div>
 
   <!-- DETAILED -->
@@ -1188,10 +1622,10 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">All producers</div>
       <ul class="steps">
-        <li data-n="8.1">Manages obligations across devolved nations — obligation applies in each nation independently</li>
-        <li data-n="8.5">Large portable producers invisible in NPWD throughout — mediated entirely via BCS</li>
-        <li data-n="8.6">Small portable: journey effectively ends at Stage 3 — no waste obligation at any later stage</li>
-        <li data-n="8.7">Affected by identity fragmentation at every touchpoint</li>
+        <li data-n="8.1">Manage obligations across devolved nations — obligation applies in each nation independently</li>
+        <li data-n="8.2">Large portable producers remain invisible in NPWD throughout — mediated entirely via BCS</li>
+        <li data-n="8.3">Small portable: journey effectively ends at Stage 3 — no waste obligation at any later stage</li>
+        <li data-n="8.4">Affected by identity fragmentation at every touchpoint throughout the service</li>
         <li class="gap" data-n="⚠">NI producers have additional EU 2023/1542 obligations invisible throughout the service</li>
       </ul>
     </div>
@@ -1199,34 +1633,34 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-sp">Payments</div>
       <ul class="steps">
-        <li data-n="8.3">Small portable: pays £30 regulatory fee via WorldPay — integrated within NPWD registration journey</li>
-        <li data-n="8.2">Large portable: pays BCS membership fee — commercial charge to scheme, no direct regulatory fee to EA</li>
-        <li data-n="8.4">Industrial / auto: no regulatory fee — OPSS-regulated</li>
+        <li data-n="8.1">Small portable: pay £30 regulatory fee via WorldPay — integrated within NPWD registration journey</li>
+        <li data-n="8.2">Large portable: pay BCS membership fee — commercial charge to scheme, not a regulatory fee to EA</li>
+        <li data-n="8.3">Industrial / auto: no regulatory fee — OPSS-regulated</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-bcs">BCS</div>
       <ul class="steps">
-        <li data-n="">Excel-as-interface for all complex submissions throughout — offline workflow</li>
-        <li data-n="">MDS template v2013 — 11 years old, no EV / LMT / SLI columns anywhere in the system</li>
+        <li data-n="8.1">Excel as interface for all complex submissions throughout — offline workflow at every stage</li>
+        <li data-n="8.2">MDS template v2013 — 11 years old, no EV / LMT / SLI columns anywhere in the system</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-abto">ABTO / ABE</div>
       <ul class="steps">
-        <li data-n="">Query communication off-system throughout — no in-NPWD mechanism at any stage</li>
-        <li data-n="">Annual renewal manual throughout — no automated expiry or notification</li>
+        <li data-n="8.1">Query communication off-system throughout — no in-NPWD mechanism at any stage</li>
+        <li data-n="8.2">Annual renewal manual throughout — no automated expiry or notification</li>
       </ul>
     </div>
 
     <div class="actor">
       <div class="actor-label label-ea">EA Backstage</div>
       <ul class="steps">
-        <li data-n="">Significant coordination off-system throughout: delegation, queries, rejection reasons, devolved sharing — all by email</li>
-        <li data-n="">Devolved regulators (SEPA, NRW, NIEA) receive NPWD data bilaterally via EA — no direct system access</li>
-        <li data-n="">Defra Batteries Policy team — padded-cell read-only NPWD access; in practice relies on EA/OPSS quarterly PDF reports; policy team with ownership of the regime cannot interrogate live data or view trends</li>
+        <li data-n="8.1">Significant coordination off-system throughout — delegation, queries, rejection reasons, devolved sharing all by email</li>
+        <li data-n="8.2">Devolved regulators (SEPA, NRW, NIEA) receive NPWD data bilaterally via EA — no direct system access</li>
+        <li data-n="8.3">Defra Batteries Policy team — padded-cell read-only NPWD access; relies on EA quarterly PDF reports in practice</li>
         <li class="gap" data-n="⚠">No cross-regime dashboard — Batteries / WEEE / Packaging / Annex VII entirely separate</li>
         <li class="gap" data-n="⚠">No GOV.UK One Login · no cross-EPR identity · no API · NI/GB divergence structurally invisible</li>
       </ul>
@@ -1235,7 +1669,7 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-opss">OPSS</div>
       <ul class="steps">
-        <li data-n="">Coordinates with EA on auto/industrial enforcement — boundary managed off-system</li>
+        <li data-n="8.1">Coordinate with EA on industrial and automotive enforcement — boundary managed off-system</li>
         <li class="gap" data-n="⚠">OPSS/EA boundary is an unresolved structural split — data does not flow between the two in-system</li>
       </ul>
     </div>
@@ -1243,10 +1677,10 @@ body.birdseye .copy-hint { display: none; }
     <div class="actor">
       <div class="actor-label label-tp">Devolved regulators (SEPA / NRW / NIEA)</div>
       <ul class="steps">
-        <li data-n="">Receive NPWD data bilaterally from EA — no direct system access</li>
-        <li data-n="">NIEA: bound to EU 2023/1542 via Windsor Framework — obligations already in force from ~August 2026</li>
-        <li data-n="">NIEA: zero ABTOs and zero ABEs on the island of Ireland — no domestic waste pathway</li>
-        <li data-n="">NRW / SEPA: batteries is a small part of workload against packaging and WEEE</li>
+        <li data-n="8.1">Receive NPWD data bilaterally from EA — no direct system access at any stage</li>
+        <li data-n="8.2">NIEA: bound to EU 2023/1542 via Windsor Framework — obligations already in force from ~August 2026</li>
+        <li data-n="8.3">NIEA: zero ABTOs and zero ABEs on the island of Ireland — no domestic waste pathway</li>
+        <li data-n="8.4">NRW / SEPA: batteries is a small part of workload against packaging and WEEE</li>
         <li class="gap" data-n="⚠">No direct NPWD access for any devolved regulator — manual bilateral workaround at every stage</li>
       </ul>
     </div>
@@ -1272,8 +1706,10 @@ body.birdseye .copy-hint { display: none; }
 <script>
 function setView(v) {
   document.body.classList.toggle('birdseye', v === 'birdseye');
+  document.body.classList.toggle('stops', v === 'stops');
   document.getElementById('btn-detail').classList.toggle('active', v === 'detail');
   document.getElementById('btn-birdseye').classList.toggle('active', v === 'birdseye');
+  document.getElementById('btn-stops').classList.toggle('active', v === 'stops');
 }
 </script>
 
