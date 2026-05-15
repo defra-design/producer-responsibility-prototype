@@ -102,6 +102,7 @@ BESS (private/domestic) = industrial battery. BESS is currently the **only categ
 
 ## Reference docs read on demand
 
+- `insights/REG-eu-regulation-2023-1542.md` — EU Reg 2023/1542 obligations: 5-category structure, carbon footprint (Art. 7), recycled content (Art. 8), removability (Art. 11), BESS safety (Art. 12), battery passport (Arts. 13/77-78), SoH data access (Art. 14), supply chain due diligence (Arts. 48-52), element-level recycling (Art. 71), re-use vs repurposing (Recitals 16-17).
 - `NPWD_EU_gap_matrix.html` — 29 EU 2023/1542 obligations mapped against NPWD coverage (handles / partial / net new). Filterable by timing, regime, gap status.
 - `STORYBOARD_STYLE.md` — locked illustration style and 8 stage prompts for the AS-IS service blueprint storyboard
 - `AS-IS_epr_batteries_blueprint.html` — primary AS-IS service blueprint: 8 stages, all swim lanes (producer activities, BCS, ABTO/ABE, NPWD, EA backstage, data, pain points, opportunities, shared capabilities). Collapsible filters, print/PDF view, numbered activities.
