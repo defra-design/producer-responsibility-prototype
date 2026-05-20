@@ -44,6 +44,57 @@ Help structure and accelerate discovery by:
 - Lithium-ion fire risk in the waste system — fires occurring weekly; regulatory and service design implications
 - Weak collection pathways for new battery types
 
+## EU Regulation 2023/1542 — key product obligations (extracted from recitals)
+
+Source: OJ L 191, 28.7.2023. Consolidated version in force 31/07/2025. Applies in NI via Windsor Framework; potential GB alignment under active policy consideration.
+
+### Battery category definitions (Recital 15)
+
+| Category | Definition | Notes |
+|---|---|---|
+| **Portable** | <5kg, not SLI/LMT/EV/industrial | Includes toy-vehicle traction batteries (not LMT) |
+| **SLI** | Starter, lighting, ignition — road vehicles | Replaces "automotive" under Directive 2006/66/EC |
+| **LMT** | Light means of transport traction (e-bikes, e-scooters) | New category — not in 2006/66/EC |
+| **EV** | Traction in road vehicles | New category — was "industrial" under 2006/66/EC |
+| **Industrial** | Everything else >5kg not in above categories; includes BESS, rail/aviation/waterborne/off-road traction | Private/domestic energy storage (BESS) explicitly = industrial |
+
+**Edge cases to design for:** toy-vehicle traction batteries = portable; batteries imported after preparation for re-use / repurposing / remanufacturing are treated as newly placed on market (compliance triggered again); DIY kit batteries = batteries for all purposes.
+
+### Key product obligations by article area
+
+| Obligation | Applies to | Timing (NI) | Service design implication |
+|---|---|---|---|
+| **Carbon footprint declaration** (Art. 7) | Rechargeable industrial >2 kWh, LMT, EV | EV: Feb 2025 · industrial: Feb 2026 · LMT: TBC | Net-new data field at registration / annual POM; no equivalent in current NPWD |
+| **Carbon footprint performance class** (Art. 7) | As above | After declaration phase | Requires comparison infrastructure; not in NPWD |
+| **Maximum carbon footprint threshold** (Art. 7) | As above | TBC via delegated act | Hard gate on market access — significant for producers |
+| **Recycled content declaration** (Art. 8) | Industrial >2 kWh, SLI, LMT, EV — Co, Pb, Li, Ni | From 2025 onward | Disclosure obligation before mandatory targets kick in |
+| **Recycled content mandatory targets — first** (Art. 8) | Co, Pb, Li, Ni in active materials | **2031** | Mandatory minimum share; battery manufacturing waste counts toward target |
+| **Recycled content mandatory targets — increased** (Art. 8) | As above | **2036** | Higher minimums |
+| **Performance and durability parameters** (Art. 10) | Portable (general use), rechargeable industrial, LMT | Aug 2024 (NI) | New data fields; NPWD has no equivalent |
+| **EV battery durability** (Art. 10) | EV batteries | Information requirements only | Full durability via future Euro 7 Regulation, not this Reg |
+| **Removability / replaceability** (Art. 11) | Portable in appliances: end-user removable · SLI/EV: independent professional removable | Jan 2025 (NI) | Implication for product design obligations; service needs to capture derogation status |
+| **BESS safety** (Art. 12) | Stationary battery energy storage systems | Aug 2024 (NI) | **Currently not covered by any other Union law** — net-new regulatory area; safety test parameters required |
+| **CE marking / declaration of conformity** (Arts. 19–20) | All batteries | Aug 2024 (NI) | Conformity assessment infrastructure; not in current NPWD model |
+| **Labelling + QR code** (Art. 13) | All batteries | Feb 2027 (NI) | QR code must link to battery passport; capacity and hazardous substances on label |
+| **Battery passport** (Art. 77–78) | Rechargeable industrial >2 kWh, LMT, EV | Feb 2027 (NI) | Digital product passport accessible via QR; read-only access for end-users and third parties |
+| **State of health data access** (Art. 14) | BESS, LMT, EV batteries with BMS | Aug 2024 (NI) | Read-only SoH + expected lifetime for: residual value, re-use/repurposing prep, independent aggregators. Updated ≥ daily. |
+| **Supply chain due diligence** (Arts. 48–52) | EV, industrial, LMT batteries | Aug 2025 (NI) | Requires documented sourcing policy for Co, Li, Ni, Pb, natural graphite |
+| **Online marketplace obligations** (Art. 56) | Marketplace operators | Feb 2024 (NI) | Marketplaces liable for compliance; requires identification of non-compliant producers |
+| **Element-level recycling targets** (Art. 71) | All waste batteries | Dec 2027 (NI) | Li, Co, Ni, Pb, Cu — extends beyond current NPWD evidence note model |
+
+### Re-use, repurposing and second life (Recitals 16–17)
+
+- **Re-use**: battery used again for same purpose by same or different user — NOT re-placed on market; original compliance stands.
+- **Preparation for re-use / preparation for repurposing / repurposing / remanufacturing**: IS re-placed on market — full compliance with this Regulation required anew.
+- **Remanufacturing**: restoration to ≥90% of original rated battery capacity — distinct from simple re-use; treated as placing on market.
+- **Imported used batteries**: re-placed on market on entry to the Union regardless of prior compliance.
+
+**Discovery implication:** the re-use vs repurposing distinction creates a new compliance trigger not in the current GB Regulations. Any NPWD replacement needs to capture second-life status and re-entry dates.
+
+### BESS — specific design considerations
+
+BESS (private/domestic) = industrial battery. BESS is currently the **only category not covered by any other Union law** for safety purposes (Recital 43). This Regulation is the sole safety framework. Safety test parameters required. State of health data access required daily. Implication: BESS producers need both product safety compliance AND ongoing data obligations — a dual-track obligation not currently modelled in NPWD.
+
 ## Reference docs loaded every session
 
 @AS-IS_producer-data-npwd.md
@@ -51,16 +102,17 @@ Help structure and accelerate discovery by:
 
 ## Reference docs read on demand
 
-- `NPWD_EU_gap_matrix.html` — 29 EU 2023/1542 obligations mapped against NPWD coverage (handles / partial / net new). Filterable by timing, regime, gap status.
+- `insights/REG-eu-regulation-2023-1542.md` — EU Reg 2023/1542 obligations: 5-category structure, carbon footprint (Art. 7), recycled content (Art. 8), removability (Art. 11), BESS safety (Art. 12), battery passport (Arts. 13/77-78), SoH data access (Art. 14), supply chain due diligence (Arts. 48-52), element-level recycling (Art. 71), re-use vs repurposing (Recitals 16-17).
+- `../shared/capabilities.html` — 37 regulator capabilities mapped across batteries (NPWD), packaging, ReEx and DWT, in 6 groups (guidance & rules, registration & onboarding, data submission & validation, evidence & obligation, registers & publication, oversight & enforcement). Shows what each system supports today, where gaps and manual workarounds sit. Filterable by regime and gap status.
 - `STORYBOARD_STYLE.md` — locked illustration style and 8 stage prompts for the AS-IS service blueprint storyboard
 - `AS-IS_epr_batteries_blueprint.html` — primary AS-IS service blueprint: 8 stages, all swim lanes (producer activities, BCS, ABTO/ABE, NPWD, EA backstage, data, pain points, opportunities, shared capabilities). Collapsible filters, print/PDF view, numbered activities.
 - `AS-IS_epr_batteries_blueprint.html` — original full-detail version of the AS-IS service blueprint
 - `AS-IS_service_stages.html` — service stages breakdown with numbered activities and sub-activities
-- `../shared/epr-service-patterns.html` — 13 cross-EPR service patterns mapped across batteries, packaging, ReEx, DWT
+- `../shared/service-patterns.html` — merged service patterns artefact, two tabs: (1) 13 EPR service composites across batteries/packaging/WEEE/future EPRs; (2) 12 regulator patterns across EPR, permitting, waste carriers and DWT built from 7 universal patterns (authenticate, assess, determine, communicate, monitor, investigate, insight). Filterable by reuse category; click rows for consolidation argument.
 - `npwd_key_journeys.html` — NPWD key user journeys (producer, BCS, operator, regulator)
 - `npwd_key_screen_flow.html` — NPWD key screen flows and UI walkthroughs
+- `AS-IS_npwd-physical-data-model.md` — physical NPWD schema (37 entities, 23 edges, extracted from BATTERIES-MASTER-ERD.svg). Actual table names, FK chains, self-referential submission versioning, mid-migration `…New…` table variants. Complements the conceptual model.
 - `AS-IS_architecture-diagram-prompt.md` — prompts and context for generating the AS-IS technical architecture diagram
-- `../shared/regulator-service-patterns.html` — 12 composite regulator patterns across EPR, permitting, waste carriers and DWT. Built from 7 universal patterns (authenticate, assess, determine, communicate, monitor, investigate, insight). Filterable by reuse category. Click rows for consolidation argument.
 - `discovery-questions.md` — 27 discovery questions across 9 themes (service purpose, shape, users, GDS, BCS model, identity, data, transition, battery passport), with status and role owner for each
 - `insights/SUMMARY.md` — cross-cutting themes index and pointer to all interview files
 - `insights/REG-ea-producers-cs.md` — EA interview: producer types, CS model, counts (~1,000 small / ~600–625 large), risks

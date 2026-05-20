@@ -23,6 +23,9 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Serve static files (images etc.) from the SD views directory
+router.use('/SD', express.static(path.join(__dirname, 'views/SD')));
+
 // Mount version-specific routers with path prefixes
 router.use('/v2', require("./routes/v2.js"));
 router.use('/testing', require("./routes/testing.js"));
