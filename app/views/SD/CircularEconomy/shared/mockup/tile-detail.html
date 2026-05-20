@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service tile — TO-BE regulator platform mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'DM Sans','Helvetica Neue',sans-serif; background:#f3f2f1; color:#0b0c0c; font-size:15px; line-height:1.5; min-height:100vh; }
+
+/* Top bar — mirrors dashboard page */
+.topbar { background:#0b0c0c; color:#e2e8f0; padding:12px 24px; display:flex; align-items:center; gap:16px; border-bottom:3px solid #2e86c1; }
+.topbar .crumb { font-size:12px; color:#94a3b8; }
+.topbar .crumb a { color:#7dd3fc; text-decoration:none; }
+.topbar .crumb a:hover { text-decoration:underline; }
+.topbar .badge { font-size:9.5px; font-weight:700; background:#92400e; color:#fff; padding:2px 7px; border-radius:2px; letter-spacing:0.5px; text-transform:uppercase; }
+
+/* Tile header banner */
+.banner { padding:36px 24px 24px; color:#fff; }
+.banner .eyebrow { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; opacity:0.85; margin-bottom:6px; }
+.banner h1 { font-size:30px; font-weight:700; line-height:1.2; margin-bottom:10px; max-width:1100px; }
+.banner .desc { font-size:14px; opacity:0.9; max-width:900px; line-height:1.65; }
+
+.banner-bat   { background:linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%); }
+.banner-pkg   { background:linear-gradient(135deg, #14532d 0%, #166534 100%); }
+.banner-reex  { background:linear-gradient(135deg, #92400e 0%, #b45309 100%); }
+.banner-dwt   { background:linear-gradient(135deg, #374151 0%, #475569 100%); }
+.banner-cross { background:linear-gradient(135deg, #1a2332 0%, #2e86c1 100%); }
+
+.wrap { max-width:1200px; margin:0 auto; padding:24px; }
+
+/* Mockup placeholder banner */
+.mockup-note { background:#fef3c7; border-left:4px solid #d97706; padding:12px 16px; font-size:13px; color:#7a3000; border-radius:3px; margin-bottom:24px; line-height:1.6; }
+.mockup-note strong { color:#0b0c0c; }
+
+/* Sub-action panels */
+.section { background:#fff; border-radius:4px; padding:20px 24px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.section h2 { font-size:18px; font-weight:700; color:#0b0c0c; margin-bottom:4px; }
+.section .section-sub { font-size:12.5px; color:#505a5f; margin-bottom:14px; }
+.section ul { list-style:none; padding:0; }
+.section li { padding:10px 0; border-bottom:1px solid #f3f2f1; display:flex; justify-content:space-between; align-items:center; }
+.section li:last-child { border-bottom:none; }
+.section li .action-name { font-size:14px; font-weight:500; color:#0b0c0c; }
+.section li .action-desc { font-size:12px; color:#505a5f; margin-top:2px; }
+.section li .action-go { font-size:11px; color:#1d70b8; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; }
+.section li.has-link { cursor:pointer; transition:background 0.12s; padding:10px 12px; margin:0 -12px; border-radius:3px; }
+.section li.has-link:hover { background:#f3f2f1; }
+.section li a { color:inherit; text-decoration:none; display:flex; justify-content:space-between; align-items:center; width:100%; }
+
+/* Capabilities reference */
+.cap-refs { background:#f5f3ff; border-left:4px solid #7c3aed; padding:14px 18px; border-radius:3px; margin-bottom:14px; font-size:13px; color:#3b0764; line-height:1.65; }
+.cap-refs strong { color:#0b0c0c; }
+.cap-refs .cap-tag { display:inline-block; font-family:'DM Sans', monospace; font-size:11px; font-weight:700; background:#ede9fe; color:#3b0764; padding:2px 7px; border-radius:2px; margin-right:5px; }
+.cap-refs a { color:#5b21b6; text-decoration:none; }
+.cap-refs a:hover { text-decoration:underline; }
+
+/* Stages reference */
+.stage-refs { background:#dbeafe; border-left:4px solid #1d70b8; padding:14px 18px; border-radius:3px; margin-bottom:14px; font-size:13px; color:#1e3a5f; line-height:1.65; }
+.stage-refs strong { color:#0b0c0c; }
+.stage-refs .stage-tag { display:inline-block; font-size:11px; font-weight:700; background:#1d70b8; color:#fff; padding:2px 7px; border-radius:2px; margin-right:5px; }
+.stage-refs a { color:#1d70b8; text-decoration:none; }
+.stage-refs a:hover { text-decoration:underline; }
+
+/* UR evidence reference */
+.ur-refs { background:#faf5ff; border-left:4px solid #5b21b6; padding:14px 18px; border-radius:3px; margin-bottom:14px; font-size:13px; color:#3b0764; line-height:1.65; }
+.ur-refs strong { color:#0b0c0c; }
+.ur-refs em { color:#64748b; font-style:italic; }
+.ur-refs .ur-tag { display:inline-block; font-family:'DM Sans', monospace; font-size:11px; font-weight:700; background:#5b21b6; color:#fff; padding:2px 7px; border-radius:2px; margin-right:8px; vertical-align:1px; }
+.ur-refs ul { margin:10px 0 0; padding:0; list-style:none; }
+.ur-refs li { padding:5px 0; font-size:12.5px; color:#3b0764; line-height:1.55; }
+.ur-refs .ur-meta { font-size:11.5px; color:#64748b; margin-top:6px; }
+
+footer { padding:24px; font-size:12px; color:#505a5f; max-width:1200px; margin:0 auto; }
+footer a { color:#1d70b8; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="badge">Mockup</span>
+  <span class="crumb"><a href="../../../index.html">DEFRA EPR Discovery</a> &nbsp;›&nbsp; <a href="../TO-BE_cross-epr-blueprint.html">Future regulator platform</a> &nbsp;›&nbsp; <a href="../TO-BE_cross-epr-dashboard.html">Dashboard</a> &nbsp;›&nbsp; <span id="crumb-tile">Service tile</span></span>
+</div>
+
+<div class="banner" id="banner">
+  <div class="eyebrow" id="banner-eyebrow">TO-BE service tile · regulator platform mockup</div>
+  <h1 id="banner-title">Service tile</h1>
+  <div class="desc" id="banner-desc"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="mockup-note">
+    <strong>This is a placeholder mockup</strong> showing what a regulator would see after clicking a service tile from the dashboard. The detailed workflow inside each sub-action lives in the relevant stage of the <a href="../TO-BE_cross-epr-blueprint.html#blueprint">blueprint</a>. Not all sub-actions are wired through to deeper mockup pages yet.
+  </div>
+
+  <div class="stage-refs" id="stage-refs"></div>
+  <div class="cap-refs" id="cap-refs"></div>
+  <div class="ur-refs" id="ur-refs"></div>
+
+  <div id="sections"></div>
+
+</div>
+
+<footer>
+  <strong>Service tile mockup · DEFRA TO-BE regulator platform.</strong>
+  <a href="../TO-BE_cross-epr-dashboard.html">← Back to dashboard</a>
+</footer>
+
+<script>
+const TILES = {
+
+  'epr-packaging': {
+    name:'EPR Packaging',
+    bannerClass:'banner-pkg',
+    desc:'Producer responsibility for packaging materials placed on the UK market — registration, POM data submission, recyclability declarations, fee modulation, evidence reconciliation against PRN/PERN, and Notices of Liability for non-compliance.',
+    stages:['2','3','4','7'],
+    caps:['03','04','09','11','12','13','14','15','16','17','18','19','22'],
+    sections:[
+      { heading:'Packaging producers', sub:'Maintain the producer estate, drill into any producer\'s record',
+        actions:[
+          { name:'View producer list', desc:'Filter by nation, size, scheme, registration status', link:null },
+          { name:'Open producer detail', desc:'CoC history · POM submissions · Payment history · Cross-regime intelligence', link:'producer-detail.html' },
+          { name:'Add a new producer manually', desc:'Edge case — most producers self-register', link:null },
+          { name:'Mass-action: send compliance prompt', desc:'Bulk communication to producers in a defined cohort', link:null },
+        ]},
+      { heading:'Compliance & evidence', sub:'CoC issuance, evidence reconciliation, obligation tracking',
+        actions:[
+          { name:'Issue CoC', desc:'Generate Certificate of Compliance — producer or scheme', link:null },
+          { name:'CoC history', desc:'Search and retrieve any CoC issued, cancelled or amended', link:null },
+          { name:'Review submissions', desc:'POM and recyclability submission queue', link:null },
+          { name:'Reconcile evidence', desc:'PRN/PERN vs producer obligation; auto-flag deficits', link:null },
+        ]},
+      { heading:'Compliance schemes', sub:'Approve schemes, manage member relationships',
+        actions:[
+          { name:'View scheme register', desc:'All approved packaging compliance schemes (live, not manually maintained)', link:null },
+          { name:'Add a compliance scheme', desc:'Onboarding workflow for new schemes', link:null },
+          { name:'Scheme member submissions', desc:'View MDS uploads, validation results, joiners/leavers', link:null },
+        ]},
+      { heading:'Notices of Liability', sub:'PackUK-issued NoL — formal pre-prosecution mechanism',
+        actions:[
+          { name:'Open NoL queue', desc:'Draft → review → sign → serve → publish workflow', link:null },
+          { name:'NoL history per producer', desc:'Chronological list of formal notices', link:null },
+          { name:'Track NoL outcomes', desc:'Response, prosecution referral, withdrawal', link:null },
+        ]},
+    ]
+  },
+
+  'epr-batteries': {
+    name:'EPR Batteries',
+    bannerClass:'banner-bat',
+    desc:'Producer responsibility for batteries placed on the UK market — registration, POM data submission, ABTO/ABE approvals, BCS membership management, BEN evidence reconciliation, and chemistry-aware compliance tracking.',
+    stages:['2','3','4','6','7'],
+    caps:['03','04','05','07','09','10','11','12','13','14','15','18','19','20'],
+    sections:[
+      { heading:'Battery producers', sub:'Producer estate across portable, SLI, industrial, LMT and EV',
+        actions:[
+          { name:'View producer list', desc:'Filter by category, scheme, nation, size', link:null },
+          { name:'Open producer detail', desc:'BPRN · POM submissions · BENs · Cross-regime intelligence', link:'producer-detail.html' },
+          { name:'Producer-type changes', desc:'Track small ↔ large transitions; category shifts year-to-year', link:null },
+        ]},
+      { heading:'Compliance schemes (BCS)', sub:'Approve schemes, manage member files',
+        actions:[
+          { name:'View BCS register', desc:'Approved Battery Compliance Schemes (live, not manually maintained)', link:null },
+          { name:'Add a compliance scheme', desc:'Annual approval workflow', link:null },
+          { name:'BCS member submissions', desc:'MDS — Members / Joiners / Leavers · validation · 31 Oct deadline', link:null },
+          { name:'Review POM submissions', desc:'Quarterly POM data — chemistry × member × quarter', link:null },
+        ]},
+      { heading:'ABTO / ABE approvals', sub:'Treatment operator and exporter approvals',
+        actions:[
+          { name:'Open ABTO/ABE applications', desc:'Annual 8-step application workflow', link:null },
+          { name:'Annual renewals', desc:'Fit-and-proper-person test (new) · capability verification', link:null },
+          { name:'BT / BS / BE code issuance', desc:'Per site, per battery category', link:null },
+          { name:'Reg 66 reconciliation', desc:'ABTO accepted ↔ scheme delivered tonnage cross-check', link:null },
+        ]},
+      { heading:'Take-back & collection', sub:'Take-back point registration and audit',
+        actions:[
+          { name:'Take-back point register', desc:'Producer- and scheme-registered collection points', link:null },
+          { name:'Take-back audit queue', desc:'New capability — verify points are operational', link:null },
+        ]},
+    ]
+  },
+
+  'reex': {
+    name:'ReEx',
+    bannerClass:'banner-reex',
+    desc:'Reprocessor and exporter accreditation system — operator applications and approvals, monthly tonnage returns, PRN/PERN evidence issuance, site inspections, and methodology / sampling oversight.',
+    stages:['2','3','4','5','6','7'],
+    caps:['05','09','10','11','14','15','22','35','36'],
+    sections:[
+      { heading:'Operator accreditation', sub:'Apply, approve, condition, renew',
+        actions:[
+          { name:'Application queue', desc:'New and renewal applications across all material types', link:null },
+          { name:'Operator register', desc:'Accredited reprocessors and exporters (auto-generated)', link:null },
+          { name:'Methodology &amp; sampling review', desc:'Initial submission and in-year updates', link:null },
+          { name:'Accreditation conditions', desc:'Per-operator conditions and condition monitoring', link:null },
+        ]},
+      { heading:'Returns & data', sub:'Monthly tonnage in/out and material processing returns',
+        actions:[
+          { name:'Monthly tonnage returns', desc:'Submitted inputs and outputs by material', link:null },
+          { name:'Annual operator return', desc:'Full annual compliance return', link:null },
+          { name:'Cross-submission reconciliation', desc:'Match against EPR producer obligations', link:null },
+        ]},
+      { heading:'Evidence (PRN/PERN)', sub:'Issuance, transfer, cancellation, market activity',
+        actions:[
+          { name:'PRN/PERN issuance', desc:'Issue against verified material, auto-capped against tonnage', link:null },
+          { name:'Transfer / cancel / amend', desc:'Lifecycle workflow with audit trail', link:null },
+          { name:'Market activity monitoring', desc:'Price patterns, scheme trading, unusual issuance', link:null },
+        ]},
+      { heading:'Site inspections', sub:'Field visits with physical verification',
+        actions:[
+          { name:'Schedule inspection', desc:'Site, date, officer, sampling plan', link:null },
+          { name:'Mobile inspection app', desc:'Offline capable · photos · sampling · auto-attach to record', link:null },
+          { name:'Findings &amp; conditions update', desc:'Link inspection outcomes to accreditation record', link:null },
+        ]},
+    ]
+  },
+
+  'dwt': {
+    name:'DWT',
+    bannerClass:'banner-dwt',
+    desc:'Digital Waste Tracking — waste-movement notifications, carrier / broker / dealer register, chain-of-custody records, and investigation of suspicious movements. Feeds evidence reconciliation in EPR and treatment outcomes in ReEx / ABTO.',
+    stages:['2','3','5','6','7'],
+    caps:['08','10','11','21','22','23'],
+    sections:[
+      { heading:'Waste movements', sub:'Real-time movement notifications and chain of custody',
+        actions:[
+          { name:'Movement notifications', desc:'Live feed of waste transfers; filter by EWC, region, operator', link:null },
+          { name:'Chain-of-custody records', desc:'End-to-end transfer history per consignment', link:null },
+          { name:'Treatment-outcome reports', desc:'Accept ↔ treated reconciliation; feeds ReEx / ABTO', link:null },
+          { name:'Rejected loads', desc:'Failed or non-conforming transfers', link:null },
+        ]},
+      { heading:'Carriers, brokers, dealers', sub:'Operator and intermediary register',
+        actions:[
+          { name:'Carrier / broker / dealer register', desc:'Authorised entities across all four nations', link:null },
+          { name:'Operator approvals', desc:'Application, validation, permit linkage', link:null },
+          { name:'Cross-border operator view', desc:'Operators active in multiple devolved jurisdictions', link:null },
+        ]},
+      { heading:'Investigations', sub:'Suspicious movement detection and case management',
+        actions:[
+          { name:'Investigation queue', desc:'System-flagged suspicious movements + analyst-opened cases', link:null },
+          { name:'Cross-regime intelligence', desc:'Same operator appearing in EPR / ReEx investigations', link:null },
+          { name:'Devolved coordination', desc:'Joint cases with SEPA / NRW / NIEA', link:null },
+        ]},
+    ]
+  },
+
+  'search-organisation': {
+    name:'Search for organisation',
+    bannerClass:'banner-cross',
+    desc:'Cross-regime, WasteCE-agnostic view of any registered organisation. One identity per business, with their footprint across EPR packaging, EPR batteries, ReEx, DWT, ABTO and permitting visible in one place — gated by RBAC.',
+    stages:['2','5','7'],
+    caps:['03','19','20','21','23','37'],
+    sections:[
+      { heading:'Find an organisation', sub:'Search by name, Companies House number, registration ID, or trading address',
+        actions:[
+          { name:'Quick search', desc:'Name / CHN / BPRN / registration ID', link:null },
+          { name:'Advanced search', desc:'Filter by regime, status, devolved nation, scheme', link:null },
+          { name:'Saved searches', desc:'Re-run common queries (e.g. "all my open cases")', link:null },
+        ]},
+      { heading:'Organisation 360° view', sub:'Single record with all regime footprints',
+        actions:[
+          { name:'Open organisation detail', desc:'Cross-regime aggregated view — all obligations and evidence in one place', link:'producer-detail.html' },
+          { name:'Compliance history', desc:'All regimes · warnings · enforcement actions · CoC / NoL · BENs', link:null },
+          { name:'Cross-regime intelligence flags', desc:'Auto-surfaced anomalies, related-entity links, market signals', link:null },
+          { name:'Related entities', desc:'Parent / subsidiary / common-director links across regimes', link:null },
+        ]},
+      { heading:'Behaviour-change framing', sub:'This is the DPS-style cross-service search — read about the hypothesis on the dashboard page',
+        actions:[
+          { name:'Open dashboard hypothesis', desc:'Why this cross-regime search exists and how to test it', link:'../TO-BE_cross-epr-dashboard.html#hyp' },
+        ]},
+    ]
+  },
+
+  'reporting': {
+    name:'Reporting',
+    bannerClass:'banner-cross',
+    desc:'Statistical and compliance reporting across the WasteCE estate. Pre-built reports for routine work, custom queries for ad-hoc analysis, and live dashboards differentiated by lens (regulator / policy / devolved) — replacing today\'s 13 PDF reports and the manually compiled UK summary.',
+    stages:['7'],
+    caps:['22','27','28'],
+    sections:[
+      { heading:'Pre-built reports', sub:'Routine reports — submission status, evidence balance, compliance summary',
+        actions:[
+          { name:'Quarterly compliance summary', desc:'Per regime, per nation; replaces 13 PDF reports', link:null },
+          { name:'Annual statutory return', desc:'UK-wide totals + devolved splits', link:null },
+          { name:'Producer / scheme performance', desc:'Trend over time; benchmark vs targets', link:null },
+        ]},
+      { heading:'Custom queries', sub:'Ad-hoc data analysis with saved-query support',
+        actions:[
+          { name:'Query builder', desc:'Filter by regime, period, status, geography', link:null },
+          { name:'Saved queries', desc:'Share with team or keep private', link:null },
+          { name:'Export to CSV / Excel / API', desc:'No more "ask EA for an extract"', link:null },
+        ]},
+      { heading:'Dashboards by lens', sub:'Same data, different views, different permissions',
+        actions:[
+          { name:'Regulator compliance dashboard', desc:'Submission status, evidence reconciliation, enforcement triggers', link:null },
+          { name:'Policy analytics dashboard', desc:'Trend, benchmark, red-flag, target progress', link:null },
+          { name:'Devolved regulator dashboard', desc:'Jurisdiction-scoped data with direct read access', link:null },
+        ]},
+    ]
+  },
+
+  'add-service': {
+    name:'Add / request a service',
+    bannerClass:'banner-cross',
+    desc:'Request access to a service or scheme you don\'t currently have. Cross-regime access requests routed through RBAC; multi-regulator coordination for cross-border or cross-body work.',
+    stages:['8'],
+    caps:['25'],
+    sections:[
+      { heading:'Request service access', sub:'For regulators who need access to a regime not in their current role',
+        actions:[
+          { name:'Browse available services', desc:'See all WasteCE services available on the platform', link:null },
+          { name:'Submit access request', desc:'Justification · scope · time-bound · approver workflow', link:null },
+          { name:'Approval queue', desc:'For service owners and access approvers', link:null },
+        ]},
+      { heading:'Cross-regime access', sub:'For officers spanning multiple regimes',
+        actions:[
+          { name:'Request cross-regime view', desc:'Read access to other regimes for a specific case or programme of work', link:null },
+          { name:'Time-bound access', desc:'Expires automatically; renewable', link:null },
+        ]},
+      { heading:'Multi-regulator coordination', sub:'For joint work with OPSS, SEPA, NRW, NIEA, fire authorities',
+        actions:[
+          { name:'Cross-body case linkage', desc:'Link a case in one body to a case in another', link:null },
+          { name:'Intelligence sharing request', desc:'Request data share for a defined case', link:null },
+        ]},
+    ]
+  },
+
+};
+
+const STAGE_NAMES = {
+  '1':'Rules &amp; guidance', '2':'Registration &amp; approvals', '3':'Data submission oversight',
+  '4':'Evidence &amp; obligation', '5':'Risk &amp; intelligence', '6':'Compliance &amp; enforcement',
+  '7':'Records &amp; insight', '8':'Cross-cutting platform'
+};
+
+const CAP_NAMES = {
+  '01':'Publish guidance', '02':'Define rules', '03':'Register producers', '04':'Register schemes',
+  '05':'Accredit operators', '06':'Take-back registration', '07':'Delegation of authority',
+  '08':'Carrier / broker register', '09':'Validate POM', '10':'Validate waste data',
+  '11':'Approve returns', '12':'Annual compliance declaration', '13':'Calculate obligation',
+  '14':'Issue evidence', '15':'Reconcile evidence', '16':'Notices of Liability',
+  '17':'Fee management', '18':'Annual compliance assessment', '19':'Producer register',
+  '20':'Operator register', '21':'Devolved data share', '22':'Statistical reports',
+  '23':'Risk profiling', '24':'Enforcement', '25':'User accounts', '26':'Cross-regulator coordination',
+  '27':'NI compliance data', '28':'Collection rate', '29':'Take-back audit', '30':'Material declarations',
+  '31':'Battery passport', '32':'Carbon footprint', '33':'Supply chain due diligence',
+  '34':'Safety incidents', '35':'Site inspections', '36':'Market monitoring', '37':'Audit trail'
+};
+
+/* ── UR evidence per tile (from regulatorURinsights.md) ── */
+const UR_REFS = {
+
+  'epr-packaging': [
+    { id:'E-002', text:'Organisation information fragmented across submissions, payments, obligations and compliance records' },
+    { id:'E-006', text:'Fee and payment status pieced together from external finance records' },
+    { id:'E-008', text:'Core regulatory data not trusted as a single, live source of truth' },
+    { id:'E-099', text:'Registration data cannot be exported directly — regulators rely on manual copy or separately supplied reports' },
+    { id:'E-102', text:'Service allows conflicting or duplicate scheme submissions for one producer — data-quality and compliance risk' },
+    { id:'E-103', text:'Approved-person rules unclear and inflexible; legal responsibility not surfaced' },
+    { id:'E-105', text:'PowerBI compliance reporting not fit for purpose — oversimplifies status, uses data structures that don\'t support real analysis' },
+  ],
+
+  'epr-batteries': [
+    { id:'E-001', text:'Case progress, issues and decisions tracked across spreadsheets and ad hoc records' },
+    { id:'E-002', text:'Need a complete view of an organisation across the regime' },
+    { id:'E-008', text:'Core regulatory data not trusted as a single, live source of truth' },
+    { id:'E-013', text:'Accreditation casework (ABTO/ABE) tracked through fragmented notes and spreadsheets' },
+    { id:'E-018', text:'Inspection and audit records not maintained in a single structured system' },
+    { id:'E-103', text:'Approved-person rules unclear — applies to BCS, ABTO, ABE and large producers' },
+  ],
+
+  'reex': [
+    { id:'E-013', text:'Accreditation casework tracked through fragmented notes and spreadsheets' },
+    { id:'E-015', text:'Accreditation status and renewal deadlines monitored through manual trackers' },
+    { id:'E-016', text:'Evidence review depends on exported data and manual analysis' },
+    { id:'E-017', text:'Evidence issuance and recycling activity reconciled manually across separate records' },
+    { id:'E-018', text:'Inspection and audit records not maintained in a single structured system' },
+    { id:'E-022', text:'Historic accreditation and evidence data archived outside the core service' },
+    { id:'E-023', text:'Risk analysis for evidence activity depends on external BI tools' },
+  ],
+
+  'dwt': [
+    { id:'E-025', text:'Waste-movement monitoring relies on exported data rather than integrated tracking' },
+    { id:'E-026', text:'Suspicious waste records identified through manual exported-data review' },
+    { id:'E-028', text:'Waste-chain records not linked end-to-end in one service' },
+    { id:'E-029', text:'Missing reporting monitored through spreadsheets rather than embedded controls' },
+    { id:'E-033', text:'High-risk operators identified through manual pattern analysis and reporting review' },
+    { id:'E-034', text:'Facility capacity checks require manual cross-checking against permit records' },
+    { id:'E-086', text:'Frontline regulators need reliable, timely movement data they can act on with confidence' },
+  ],
+
+  'search-organisation': [
+    { id:'E-002', text:'Organisation information fragmented across pages and sources (RPD)' },
+    { id:'E-014', text:'Reprocessor and exporter information spread across sources and manually compiled (ReEx)' },
+    { id:'E-027', text:'Operator information fragmented across multiple systems and spreadsheets (DWT)' },
+    { id:'E-101', text:'Regulators lack access to the producer-facing view needed to investigate user-reported problems efficiently' },
+  ],
+
+  'reporting': [
+    { id:'E-012', text:'Performance reporting requires manual compilation from multiple datasets' },
+    { id:'E-024', text:'Oversight metrics compiled manually from multiple data sources (ReEx)' },
+    { id:'E-036', text:'Operational and policy reporting depends on manually compiled multi-source data (DWT)' },
+    { id:'E-087', text:'Data analysts need reliable national-level statistics from tracking data' },
+    { id:'E-088', text:'Policy makers need consistent, trustworthy tracking data to defend evidence-based decisions' },
+    { id:'E-105', text:'PowerBI reporting not fit for purpose — oversimplifies, unfit data structures' },
+  ],
+
+  'add-service': null,
+};
+
+function render() {
+  const tile = new URLSearchParams(window.location.search).get('tile') || 'epr-packaging';
+  const data = TILES[tile];
+  if (!data) {
+    document.getElementById('sections').innerHTML = `<div class="section"><h2>Tile not found</h2><p>No mockup for tile <code>${tile}</code> — try ?tile=epr-packaging.</p></div>`;
+    return;
+  }
+
+  document.title = data.name + ' — TO-BE regulator platform mockup';
+  document.getElementById('crumb-tile').textContent = data.name;
+  document.getElementById('banner').className = 'banner ' + data.bannerClass;
+  document.getElementById('banner-title').textContent = data.name;
+  document.getElementById('banner-desc').textContent = data.desc;
+
+  const stageRefs = document.getElementById('stage-refs');
+  stageRefs.innerHTML = '<strong>Stages this tile spans:</strong> ' +
+    data.stages.map(s => `<a href="../TO-BE_cross-epr-blueprint.html#blueprint"><span class="stage-tag">Stage ${s}</span>${STAGE_NAMES[s]}</a>`).join(' &nbsp; ');
+
+  const capRefs = document.getElementById('cap-refs');
+  capRefs.innerHTML = '<strong>Capabilities this tile uses:</strong> ' +
+    data.caps.map(c => `<a href="../capabilities.html"><span class="cap-tag">#${c}</span>${CAP_NAMES[c]||c}</a>`).join(' &nbsp; ');
+
+  const urEl = document.getElementById('ur-refs');
+  const refs = UR_REFS[tile];
+  if (refs && refs.length) {
+    urEl.innerHTML = '<strong>UR evidence validating this tile</strong><div class="ur-meta">From <code style="font-family:DM Sans,monospace;background:#fff;padding:1px 6px;border-radius:2px;border:1px solid #c4b5fd">regulatorURinsights.md</code> · primary research with regulators, frontline officers, analysts and policy makers.</div><ul>' +
+      refs.map(u => `<li><span class="ur-tag">${u.id}</span>${u.text}</li>`).join('') + '</ul>';
+  } else {
+    urEl.style.borderLeftColor = '#94a3b8';
+    urEl.style.background = '#f8fafc';
+    urEl.style.color = '#64748b';
+    urEl.innerHTML = '<strong style="color:#0b0c0c">UR evidence:</strong> <em>No direct UR — this tile is design judgment (RBAC / access pattern). Validate in follow-up research before build.</em>';
+  }
+
+  const sections = document.getElementById('sections');
+  sections.innerHTML = data.sections.map(s => `
+    <div class="section">
+      <h2>${s.heading}</h2>
+      <div class="section-sub">${s.sub}</div>
+      <ul>
+        ${s.actions.map(a => a.link
+          ? `<li class="has-link"><a href="${a.link}"><div><div class="action-name">${a.name}</div><div class="action-desc">${a.desc}</div></div><div class="action-go">Open →</div></a></li>`
+          : `<li><div><div class="action-name">${a.name}</div><div class="action-desc">${a.desc}</div></div><div class="action-go" style="color:#94a3b8">Placeholder</div></li>`
+        ).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
