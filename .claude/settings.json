@@ -39,7 +39,10 @@
       "Bash(curl -s -o /dev/null -w \"Blueprint: %{http_code}\\\\n\" http://localhost:3000/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html)",
       "Bash(curl -s -o /dev/null -w 'stage__TRACKED_VAR__.jpeg: %{http_code}\\\\n' http://localhost:3000/SD/CircularEconomy/packaging/images/storyboard/stage__TRACKED_VAR__.jpeg)",
       "Bash(curl -s -o /dev/null -w \"Default \\(overview\\): %{http_code}\\\\n\" http://localhost:3000/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html)",
-      "Bash(curl -s -o /dev/null -w \"Blueprint \\(#blueprint\\): %{http_code}\\\\n\" \"http://localhost:3000/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html#blueprint\")"
+      "Bash(curl -s -o /dev/null -w \"Blueprint \\(#blueprint\\): %{http_code}\\\\n\" \"http://localhost:3000/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html#blueprint\")",
+      "Bash(awk '/<!-- TO-BE: 6 cells/{p=1; n=NR} /^    <\\\\/div>/ && p && NR>n {p=0; print \"---END---\"} p' /Users/takt/Documents/GitHub/producer-responsibility-prototype/app/views/SD/CircularEconomy/packaging/epr_packaging_blueprint.html)",
+      "Bash(perl -i -pe 's|<div class=\"chip\\([^\"]*\\)\"><span class=\"act-n\">\\([0-9.a-z]+\\)</span>|<div class=\"chip$1\" data-act=\"$2\" onclick=\"openActDrawer\\(this\\)\"><span class=\"act-n\">$2</span>|g' /Users/takt/Documents/GitHub/producer-responsibility-prototype/app/views/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html)",
+      "Bash(awk '/<script>/{p=1; next} /<\\\\/script>/{p=0} p' /Users/takt/Documents/GitHub/producer-responsibility-prototype/app/views/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html)"
     ]
   }
 }
