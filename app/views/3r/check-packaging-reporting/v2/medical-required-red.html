@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is it required to be non-recyclable by law or regulation? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/medical-products"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 6 of 6: Recyclability assessment</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/medical-required-red-answer">
+
+      {{ govukRadios({
+        name: "medical-required-red",
+        idPrefix: "medical-required-red",
+        fieldset: {
+          legend: {
+            text: "Is the medical packaging required to be non-recyclable by law or regulation?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Some medical packaging must be non-recyclable due to safety or regulatory requirements."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, it must be non-recyclable"
+          },
+          {
+            value: "no",
+            text: "No, there is no such requirement"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

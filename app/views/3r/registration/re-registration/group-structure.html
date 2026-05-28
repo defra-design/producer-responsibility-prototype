@@ -1,0 +1,211 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Group structure – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "brands"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="check-answers">
+
+      <h1 class="govuk-heading-l">Group structure</h1>
+
+      <h2 class="govuk-heading-m">Parent/subsidiary relationship</h2>
+
+      {{ govukRadios({
+        name: "registration-type-code",
+        fieldset: {
+          legend: {
+            text: "Are you registering as part of a corporate group?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "IN",
+            text: "No, registering as an individual organisation",
+            checked: data['registration-type-code'] == "IN" or not data['registration-type-code']
+          },
+          {
+            value: "GR",
+            text: "Yes, registering as part of a group",
+            checked: data['registration-type-code'] == "GR",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <fieldset class="govuk-fieldset">
+                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                      What is your organisation\'s role in the group?
+                    </legend>
+                    <div class="govuk-radios govuk-radios--small">
+                      <div class="govuk-radios__item">
+                        <input class="govuk-radios__input" id="parent-child-parent" name="parent-child" type="radio" value="parent" ' + ('checked' if data['parent-child'] == 'parent' else '') + '>
+                        <label class="govuk-label govuk-radios__label" for="parent-child-parent">
+                          Parent company
+                        </label>
+                      </div>
+                      <div class="govuk-radios__item">
+                        <input class="govuk-radios__input" id="parent-child-child" name="parent-child" type="radio" value="child" ' + ('checked' if data['parent-child'] == 'child' else '') + '>
+                        <label class="govuk-label govuk-radios__label" for="parent-child-child">
+                          Subsidiary (child company)
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+              '
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        name: "franchisee-licensee-tenant",
+        fieldset: {
+          legend: {
+            text: "Does your organisation act as a franchisee, licensee, or tenant?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['franchisee-licensee-tenant'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['franchisee-licensee-tenant'] == "no" or not data['franchisee-licensee-tenant']
+          }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Joining or leaving a group</h2>
+
+      {{ govukRadios({
+        name: "group-change",
+        fieldset: {
+          legend: {
+            text: "Has your organisation joined or left a corporate group since your last registration?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "none",
+            text: "No changes",
+            checked: data['group-change'] == "none" or not data['group-change']
+          },
+          {
+            value: "joined",
+            text: "Joined a group",
+            checked: data['group-change'] == "joined",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="joiner-date">Date joined</label>
+                  <div id="joiner-date-hint" class="govuk-hint">For example, 27 3 2025</div>
+                  <div class="govuk-date-input" id="joiner-date">
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="joiner-date-day">Day</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="joiner-date-day" name="joiner-date-day" type="text" inputmode="numeric" value="' + (data['joiner-date-day'] or '') + '">
+                      </div>
+                    </div>
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="joiner-date-month">Month</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="joiner-date-month" name="joiner-date-month" type="text" inputmode="numeric" value="' + (data['joiner-date-month'] or '') + '">
+                      </div>
+                    </div>
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="joiner-date-year">Year</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="joiner-date-year" name="joiner-date-year" type="text" inputmode="numeric" value="' + (data['joiner-date-year'] or '') + '">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              '
+            }
+          },
+          {
+            value: "left",
+            text: "Left a group",
+            checked: data['group-change'] == "left",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="leaver-date">Date left</label>
+                  <div id="leaver-date-hint" class="govuk-hint">For example, 27 3 2025</div>
+                  <div class="govuk-date-input" id="leaver-date">
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="leaver-date-day">Day</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="leaver-date-day" name="leaver-date-day" type="text" inputmode="numeric" value="' + (data['leaver-date-day'] or '') + '">
+                      </div>
+                    </div>
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="leaver-date-month">Month</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="leaver-date-month" name="leaver-date-month" type="text" inputmode="numeric" value="' + (data['leaver-date-month'] or '') + '">
+                      </div>
+                    </div>
+                    <div class="govuk-date-input__item">
+                      <div class="govuk-form-group">
+                        <label class="govuk-label govuk-date-input__label" for="leaver-date-year">Year</label>
+                        <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="leaver-date-year" name="leaver-date-year" type="text" inputmode="numeric" value="' + (data['leaver-date-year'] or '') + '">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="leaver-code">Reason for leaving</label>
+                  <select class="govuk-select" id="leaver-code" name="leaver-code">
+                    <option value="">Select reason</option>
+                    <option value="SOLD" ' + ('selected' if data['leaver-code'] == 'SOLD' else '') + '>Organisation was sold</option>
+                    <option value="CLOSED" ' + ('selected' if data['leaver-code'] == 'CLOSED' else '') + '>Organisation closed</option>
+                    <option value="RESTRUCTURE" ' + ('selected' if data['leaver-code'] == 'RESTRUCTURE' else '') + '>Corporate restructure</option>
+                    <option value="OTHER" ' + ('selected' if data['leaver-code'] == 'OTHER' else '') + '>Other</option>
+                  </select>
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="organisation-change-reason">Provide more details (optional)</label>
+                  <div id="organisation-change-reason-hint" class="govuk-hint">Maximum 250 characters</div>
+                  <textarea class="govuk-textarea" id="organisation-change-reason" name="organisation-change-reason" rows="3">' + (data['organisation-change-reason'] or '') + '</textarea>
+                </div>
+              '
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

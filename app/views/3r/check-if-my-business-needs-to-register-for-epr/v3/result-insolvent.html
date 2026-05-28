@@ -1,0 +1,108 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your obligations may be affected – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Your EPR obligations may be affected by insolvency or incapacity</h1>
+
+    <p class="govuk-body">You told us your organisation has ceased trading due to insolvency or incapacity.</p>
+
+    <p class="govuk-body">This may affect your legal obligations under extended producer responsibility for packaging.</p>
+
+    {{ govukWarningText({
+      text: "You should seek legal advice about your specific circumstances.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <h2 class="govuk-heading-m">What you should do</h2>
+
+    <p class="govuk-body">You should also:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>contact the environmental regulator for your nation</li>
+      <li>review any existing EPR registrations or obligations</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Contact your regulator</h2>
+
+    {% if data['uk-nation'] == 'england' %}
+    <h3 class="govuk-heading-s">Environment Agency</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 03708 506 506</li>
+      <li>Monday to Friday, 8am to 6pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:enquiries@environment-agency.gov.uk">enquiries@environment-agency.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/government/organisations/environment-agency" rel="noreferrer noopener" target="_blank">www.gov.uk/environment-agency (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'scotland' %}
+    <h3 class="govuk-heading-s">Scottish Environment Protection Agency (SEPA)</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 03000 99 66 99</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:registry@sepa.org.uk">registry@sepa.org.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.sepa.org.uk" rel="noreferrer noopener" target="_blank">www.sepa.org.uk (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'wales' %}
+    <h3 class="govuk-heading-s">Natural Resources Wales</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 0300 065 3000</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:enquiries@naturalresourceswales.gov.uk">enquiries@naturalresourceswales.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://naturalresources.wales" rel="noreferrer noopener" target="_blank">naturalresources.wales (opens in new tab)</a>
+    </p>
+    {% elseif data['uk-nation'] == 'northern-ireland' %}
+    <h3 class="govuk-heading-s">Northern Ireland Environment Agency (NIEA)</h3>
+    <ul class="govuk-list">
+      <li>Telephone: 0300 200 7856</li>
+      <li>Monday to Friday, 9am to 5pm</li>
+    </ul>
+    <ul class="govuk-list">
+      <li>Email: <a class="govuk-link" href="mailto:nieainfo@daera-ni.gov.uk">nieainfo@daera-ni.gov.uk</a></li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.daera-ni.gov.uk/northern-ireland-environment-agency" rel="noreferrer noopener" target="_blank">www.daera-ni.gov.uk/niea (opens in new tab)</a>
+    </p>
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-top-6">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery Insights — Batteries EPR</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:160px}
+body{font-family:"GDS Transport",Arial,sans-serif;background:#f3f2f1;color:#0b0c0c;line-height:1.5;font-size:14px}
+
+/* ── Header ── */
+header.top{background:#0b0c0c;color:#fff;border-bottom:10px solid #1d70b8;padding:20px 32px 18px;position:sticky;top:0;z-index:200}
+header.top .tag{display:inline-block;background:#1d70b8;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin-bottom:8px}
+header.top h1{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}
+header.top .sub{font-size:13px;color:#b1b4b6;margin-bottom:12px}
+header.top .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:10px}
+header.top .stat{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#b1b4b6;letter-spacing:.04em;text-transform:uppercase}
+header.top .stat .n{font-size:22px;font-weight:700;color:#fff;letter-spacing:0;text-transform:none}
+
+/* ── Nav ── */
+nav.themes{background:#fff;border-bottom:1px solid #b1b4b6;padding:10px 32px;position:sticky;top:142px;z-index:150;overflow-x:auto;white-space:nowrap}
+nav.themes a{display:inline-block;font-size:11px;font-weight:700;color:#1d70b8;text-decoration:none;padding:5px 10px;border:1px solid #b1c9e8;border-radius:14px;margin-right:6px;background:#e8f1fa;letter-spacing:.02em}
+nav.themes a:hover{background:#1d70b8;color:#fff;border-color:#1d70b8}
+nav.themes a.cross{background:#fef9e7;border-color:#f0d060;color:#7a5c00}
+nav.themes a.cross:hover{background:#c49a00;color:#fff;border-color:#c49a00}
+
+/* ── Layout ── */
+.wrap{max-width:1500px;margin:0 auto;padding:24px 32px 80px}
+
+/* ── Section: cross-cutting threads ── */
+section.cross{background:#fef9e7;border-left:6px solid #c49a00;border-radius:3px;padding:20px 24px;margin-bottom:32px}
+section.cross h2{font-size:18px;font-weight:700;color:#7a5c00;margin-bottom:4px}
+section.cross .sub{font-size:12px;color:#7a5c00;margin-bottom:14px}
+section.cross ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;list-style:none;counter-reset:cross-c}
+section.cross li{background:#fff;border:1px solid #f0d060;border-radius:3px;padding:10px 12px 10px 38px;position:relative;counter-increment:cross-c;font-size:13px;line-height:1.45}
+section.cross li::before{content:counter(cross-c);position:absolute;left:10px;top:10px;width:20px;height:20px;background:#c49a00;color:#fff;font-weight:700;font-size:11px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+section.cross li strong{color:#0b0c0c}
+
+/* ── Theme section ── */
+section.theme{background:#fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:20px;overflow:hidden;scroll-margin-top:170px}
+section.theme .theme-head{padding:18px 24px 12px;border-bottom:1px solid #e0e0e0;display:flex;gap:14px;align-items:flex-start}
+section.theme .theme-num{flex-shrink:0;width:36px;height:36px;background:#1d70b8;color:#fff;font-weight:700;font-size:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+section.theme h2{font-size:18px;font-weight:700;line-height:1.25;color:#0b0c0c;margin-bottom:4px}
+section.theme .synthesis{font-size:13px;color:#505a5f;line-height:1.5}
+
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.col{padding:16px 20px 20px;border-right:1px solid #e8e8e8;min-width:0}
+.col:last-child{border-right:none}
+.col h3{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid;display:flex;align-items:center;gap:6px}
+.col.insights h3{color:#1d4f73;border-color:#1d70b8}
+.col.pains h3{color:#641e16;border-color:#d4351c}
+.col.needs h3{color:#1e5631;border-color:#00703c}
+.col .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.col.insights .dot{background:#1d70b8}
+.col.pains .dot{background:#d4351c}
+.col.needs .dot{background:#00703c}
+.col ul{list-style:none}
+.col li{font-size:12.5px;line-height:1.5;padding:7px 0 7px 16px;border-bottom:1px dashed #ececec;position:relative}
+.col li:last-child{border-bottom:none}
+.col li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%}
+.col.insights li::before{background:#1d70b8}
+.col.pains li::before{background:#d4351c}
+.col.needs li::before{background:#00703c}
+.col li em.quote{font-style:italic;color:#505a5f}
+
+/* ── Source pills — per-source colour, with tooltip ── */
+.src{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;background:#f3f2f1;color:#505a5f;padding:2px 8px;border-radius:3px;text-decoration:none;margin-left:5px;border:1px solid #d0d3d4;vertical-align:1px;white-space:nowrap;font-family:"SF Mono",Consolas,monospace;line-height:1.7;cursor:help;transition:transform 0.08s ease, filter 0.08s ease}
+.src:hover{filter:brightness(0.94);transform:translateY(-1px)}
+.src[href*="POL-defra"]{background:#dcfce7;color:#14532d;border-color:#86efac}
+.src[href*="REG-ea-producers"]{background:#dbeafe;color:#1e3a5f;border-color:#93c5fd}
+.src[href*="REG-ea-abto-abe"]{background:#cffafe;color:#155e75;border-color:#67e8f9}
+.src[href*="REG-ea-fire"]{background:#fee2e2;color:#7f1d1d;border-color:#fca5a5}
+.src[href*="REG-npwd-system"]{background:#f3f4f6;color:#1f2937;border-color:#9ca3af}
+.src[href*="REG-nrw"]{background:#fce7f3;color:#831843;border-color:#f9a8d4}
+.src[href*="DATA-battery"]{background:#ede9fe;color:#3b0764;border-color:#c4b5fd}
+.src[href*="SUMMARY"]{background:#fef9e7;color:#7a5c00;border-color:#f0d060}
+
+/* ── Source key footer ── */
+.src-key{background:#fff;border:1px solid #e0e0e0;border-radius:3px;padding:20px 24px;margin-top:24px}
+.src-key h3{font-size:13px;font-weight:700;margin-bottom:12px;color:#0b0c0c}
+.src-key dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px 24px;font-size:12px}
+.src-key dt{font-family:"SF Mono",Consolas,monospace;font-size:10.5px;font-weight:700;background:#f3f2f1;color:#1d70b8;padding:2px 8px;border-radius:10px;display:inline-block;margin-right:6px}
+.src-key dd{display:inline}
+
+.missing{background:#fef0e7;border-left:4px solid #f47738;padding:14px 18px;margin-top:18px;font-size:12.5px;color:#7a3000;border-radius:3px;line-height:1.55}
+.missing strong{color:#0b0c0c}
+.missing ul{margin-top:6px;padding-left:18px}
+.missing li{padding:2px 0}
+
+footer{font-size:12px;color:#6f777b;padding:24px 0 0;border-top:1px solid #b1b4b6;margin-top:24px;text-align:center}
+
+/* ── Responsive ── */
+@media(max-width:1100px){.cols{grid-template-columns:1fr}.col{border-right:none;border-bottom:1px solid #e8e8e8}.col:last-child{border-bottom:none}}
+@media(max-width:700px){header.top{padding:14px 16px}.wrap{padding:16px}nav.themes{padding:8px 16px;top:148px}section.theme .theme-head{padding:14px 16px 10px}.col{padding:12px 14px 16px}}
+
+/* ── Print ── */
+@media print{
+  body{background:#fff;font-size:11px}
+  header.top{position:static;background:#fff;color:#0b0c0c;border-bottom:4px solid #0b0c0c;padding:0 0 12px;margin-bottom:16px}
+  header.top h1{color:#0b0c0c}
+  header.top .sub,header.top .stat{color:#0b0c0c}
+  header.top .stat .n{color:#0b0c0c}
+  header.top .tag{background:#0b0c0c}
+  nav.themes{display:none}
+  .wrap{padding:0;max-width:100%}
+  section.theme{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #b1b4b6;margin-bottom:14px}
+  section.cross li{break-inside:avoid}
+  .cols{grid-template-columns:1fr 1fr 1fr}
+  .col{border-right:1px solid #ccc !important;border-bottom:none !important}
+  .col:last-child{border-right:none !important}
+  .src{background:#fff;border:1px solid #999;color:#333}
+  a{color:#0b0c0c;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <span class="tag">Discovery · UR insights</span>
+    <h1>Discovery Insights — Batteries EPR</h1>
+    <div class="sub">DEFRA Batteries EPR Discovery · April–June 2026 · synthesised across 8 interview streams, ready for HMW framing</div>
+    <div class="stats">
+      <div class="stat"><span class="n">12</span> themes</div>
+      <!-- <div class="stat"><span class="n">8</span> cross-cutting threads</div> -->
+      <div class="stat"><span class="n">8</span> source streams</div>
+      <div class="stat"><span class="n">~140</span> items</div>
+    </div>
+  </div>
+</header>
+
+<nav class="themes">
+  <!-- <a class="cross" href="#cross">★ Cross-cutting threads</a> -->
+  <a href="#t1">1. Data lenses</a>
+  <a href="#t2">2. Chemistry-first</a>
+  <a href="#t3">3. Compliance schemes</a>
+  <a href="#t4">4. Calculation &amp; evidence</a>
+  <a href="#t5">5. Producer integrity</a>
+  <a href="#t6">6. Enforcement trail</a>
+  <a href="#t7">7. Infrequent specialists</a>
+  <a href="#t8">8. Fires &amp; harm</a>
+  <a href="#t9">9. Identity &amp; access</a>
+  <a href="#t10">10. Adaptability</a>
+  <a href="#t11">11. Traceability &amp; EV wave</a>
+  <a href="#t12">12. Target architecture</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ══ Cross-cutting threads — COMMENTED OUT 2026-05-21 ══ -->
+  <!--
+  <section class="cross" id="cross">
+    <h2>★ Cross-cutting threads — candidate "north-star" HMWs</h2>
+    <div class="sub">Themes that recur across multiple interview streams — likely starting points for HMW framing.</div>
+    <ol>
+      <li><strong>One source of truth, three lenses.</strong> Policy / regulator / producer + scheme, with permissioned views over the same underlying data.</li>
+      <li><strong>Chemistry as first-class.</strong> Not a field on a row — a primary axis of the data model that carries fire risk, recovery targets and EUBR alignment.</li>
+      <li><strong>Calculate, don't just store.</strong> Obligations, reconciliation and red-flag detection should be system functions, not spreadsheet work.</li>
+      <li><strong>Surface the invisible.</strong> Exempt sites, freeriders, evidence-chain opacity, lead-acid mismatches, fire incidents.</li>
+      <li><strong>Designed for infrequent specialists.</strong> Muscle-memory-friendly, contextual guidance, support model that matches actual cross-agency behaviour.</li>
+      <li><strong>API-first relationships with CS.</strong> Not forms — and producer-facing transparency into what their scheme submitted on their behalf.</li>
+      <li><strong>Built to flex.</strong> EUBR implementing acts, devolved divergence, category-schema changes without rebuilds.</li>
+      <li><strong>Reduce harm, not just track compliance.</strong> Fire risk, mis-categorisation, freerider gap — treat the service as part of the safety system.</li>
+    </ol>
+  </section>
+  -->
+
+  <!-- ══ THEME 1 — Data lenses ══ -->
+  <section class="theme" id="t1">
+    <div class="theme-head">
+      <div class="theme-num">1</div>
+      <div>
+        <h2>Different lenses on the same data</h2>
+        <div class="synthesis">Policy, regulators and producers need the same underlying data through fundamentally different views. NPWD serves none of them well.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Policy team has read-only "padded-cell" access; uses NPWD occasionally to check current BCSs; relies on quarterly EA/OPSS PDF reports <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li><em class="quote">"The system itself is a barrier to policy understanding of what's going on in the regime we have policy ownership of"</em> — PW <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Policy wants "is this good policy?" — trends, benchmarks, red flags. Regulators want "are people complying?" — submission status, evidence reconciliation, enforcement triggers <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Devolved regulators see only their own jurisdiction's data — PCS oversight sits entirely with EA <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>NPWD provides raw data only — no insights, issue-flagging or regulatory intelligence <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Report-based not dashboard-based — must know which report to request <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a> <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Reports opaque on scope, point-in-time only, no trend view <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Real-time-ness is opaque — can't tell if a number is yesterday or older <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Report titles do not describe what the report does <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li><em class="quote">"It feels old-fashioned and clunky to have to go in and ask a system to run a report. I hate that"</em> — PW <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Structural dependency on analysts, IT and agencies to extract sensible insights <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Real-time data support for policy making (sidesteps "dashboard" + "PowerBI" baggage)</li>
+          <li>Trend, benchmark and red-flag views layered on top of compliance data</li>
+          <li>Permissioning model that respects the policy / regulator / producer lens distinction</li>
+          <li>"Help me find the right report" capability — distinct from running reports themselves</li>
+          <li>Live data and reporting — visibility across the full chain in one place <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 2 — Chemistry-first ══ -->
+  <section class="theme" id="t2">
+    <div class="theme-head">
+      <div class="theme-num">2</div>
+      <div>
+        <h2>Chemistry-first data model</h2>
+        <div class="synthesis">Current category-led model can't carry waste-side reporting under EU 2023/1542, can't surface fire risk by chemistry, and can't target lithium specifically.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Obligations not chemistry-specific — creates loopholes and enforcement gaps <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>BENs don't capture battery chemistry — anticipated to matter</li>
+          <li>Lithium sits inside "other" alongside alkalines — can't be targeted despite being most expensive to recycle, most valuable to recover, highest fire risk <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>NI is the operational pathfinder; chemistry-first is a <strong>structural</strong> requirement, not a mapping exercise <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>EUBR breaks lithium out and allows lithium-specific outcomes to be set <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>ABTOs/ABEs must classify by category (Auto/Ind/Portable) AND chemistry (lead-acid/Ni-Cd/other) — failure is an offence <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Move from 2 evidence categories to 7 under EU 2023/1542 may overwhelm small teams who already find current calculation opaque <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Recycling efficiency, evidence notes, recovered-content targets, EU alignment and fire risk all depend on chemistry-level data NPWD doesn't capture reliably <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>Once export-for-disposal closes under EU rules, NI has no domestic route to issue chemistry-segregated evidence <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Data model with chemistry as a first-class entity (Li, Co, Ni, Pb, Cu) — not bolted on</li>
+          <li>Schema that flexes when implementing acts add new categories/chemistries</li>
+          <li>Chemistry-segregated evidence flow from ABTO/ABE → CS → producer → regulator</li>
+          <li>Chemistry-linked fire-risk and recovery-target tracking in the same record</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 3 — Compliance schemes ══ -->
+  <section class="theme" id="t3">
+    <div class="theme-head">
+      <div class="theme-num">3</div>
+      <div>
+        <h2>Compliance schemes as structural intermediary</h2>
+        <div class="synthesis">CS are the submission route for large portable producers — a structural dependency, not just users. The system design must decide what role they play.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>4 CS currently operating (was 5): Battery Pack, Valpak, ERP UK, Recycling Lives <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>CS hold a de facto monopoly; evidence note prices market-driven, no legal floor/ceiling <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>EA enforces against CS, not directly against individual producers <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>BCS-routed producers depend entirely on their scheme to update NPWD — by design <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>The ABTO → CS → producer relationship is opaque to the regulator <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>EA generates ~£500k/year from CS fees (£100k existence fee + £650 per registered producer) <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Large producers cannot verify what their BCS submitted on their behalf</li>
+          <li>Template errors in NPWD propagated at scale by CS <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>CS avoid unprofitable chemistries — evidence can't be shared across members, creating coverage gaps <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>CS ignoring regs that cost them money (e.g. Reg 33) <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Once I&amp;A target is met, demand for evidence collapses for rest of year — local ABTO had nothing to sell for 9 months <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Regs thin on enforcement action against CS <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Should CS be integration partners with API access rather than form-fillers? <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Direct visibility for producers into what their CS has submitted on their behalf</li>
+          <li>Cross-CS evidence reconciliation to surface fraud signals (double-counting)</li>
+          <li>A scheme-aware data model — not one that pretends CS are just users</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 4 — Calculation & evidence ══ -->
+  <section class="theme" id="t4">
+    <div class="theme-head">
+      <div class="theme-num">4</div>
+      <div>
+        <h2>Manual calculation &amp; evidence reconciliation</h2>
+        <div class="synthesis">NPWD displays data; it doesn't calculate, reconcile or flag. Work that should be system function lives in spreadsheets.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li><em class="quote">"NPWD does not calculate — it displays data back. EA staff export to spreadsheet and use formulas manually"</em> <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>Detailed reporting is voluntary — inconsistent or low-value data <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Evidence calculation remains opaque even to experienced devolved regulators <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Specialist knowledge concentrated in EA, accessed elsewhere only on demand <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Cross-checking done manually with a work instruction <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Tools in use: Nexus (compliance letters), Memex (intelligence), client action log (manual spreadsheet) <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>ABTO/ABE submission templates not mandatory — data standards can't be enforced <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Data formats inconsistent across systems — integration/comparison difficult <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>EA has limited ability to verify waste actually treated as claimed (recycling efficiency) <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Automated obligation calculations for regime operators <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>System-generated reporting with pre-publication checks <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>In-system surfacing of calculation logic and evidence mechanics for infrequent users</li>
+          <li>Mandatory submission templates with enforceable data standards</li>
+          <li>Cross-actor evidence reconciliation built in (POM ↔ accepted ↔ treated ↔ BEN issued)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 5 — Producer integrity ══ -->
+  <section class="theme" id="t5">
+    <div class="theme-head">
+      <div class="theme-num">5</div>
+      <div>
+        <h2>Producer compliance integrity</h2>
+        <div class="synthesis">Freeriders, misclassification, fraud signals and weak validation undermine the regime's credibility.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>~1,000 active small producers, ~600–625 large producers <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Lead-acid batteries recycled in volumes exceeding those placed on market — fraud risk via mis-categorisation <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>Low level of lead-acid batteries reported as placed on market <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>VRLA batteries currently deemed portable but should be sealed — contradiction in the regulations <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>SLI/Automotive: 152–255kt treated in UK vs 177kt waste generated — upper bound exceeds waste, consistent with lead-acid anomaly <a class="src" title="2024 UK Battery Flow Quantities — market data" href="insights/DATA-battery-flow-2024.md">DATA</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Freeriders — businesses that hide or don't register <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Producers register in wrong category deliberately to reduce obligation <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Underreporting of POM data <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>Lack of understanding of obligations, particularly among smaller producers <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>No effective ability to prosecute — <em class="quote">"going nowhere"</em>; not enough detailed regs, not enough resource <a class="src" title="EA — Producers &amp; Compliance Schemes interview" href="insights/REG-ea-producers-cs.md">EA-CS</a></li>
+          <li>No company validation — no Companies House API integration at registration</li>
+          <li><em class="quote">"The system does not catch operators who want to game it"</em> — PW <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Companies House integration at registration</li>
+          <li>Cross-category reconciliation that auto-flags lead-acid POM/recycled mismatch</li>
+          <li>Clearer classification flows that reduce category-gaming opportunities</li>
+          <li>Single producer identifier across batteries, packaging and WEEE</li>
+          <li>Freerider detection signals fed back to regulators</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 6 — Enforcement trail ══ -->
+  <section class="theme" id="t6">
+    <div class="theme-head">
+      <div class="theme-num">6</div>
+      <div>
+        <h2>Enforcement &amp; investigation evidence trail</h2>
+        <div class="synthesis">The work that lands cases lives entirely outside NPWD — and there's no warning stage in batteries to extend from.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Three-step escalation: advice/guidance → warning letters → suspension/cancellation <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>Investigation work (evidence packs supporting legal action) relies on retained operator records, field notes, site-visit observations <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Batteries enforcement goes directly to prosecution — no Notice of Liability equivalent <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>Site visits matter even when rare — data anomalies confirmed on the ground <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Permitting is the foundation — ABTO/ABE accreditations are addenda to existing waste permits <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Reg 67 record-keeping is not a Condition of Approval — limits action where info is false/misleading <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>No fit-and-proper-person test for ABTO/ABE — new entities can sidestep scrutiny</li>
+          <li>Submission of the report itself is not within current regs <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>EA legal-resource constraint limits enforcement actually pursued <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>No automated enforcement triggers; regulator action is reactive</li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Submission and evidence upload workflows for compliance and monitoring <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>System support for evidence assembly and audit trails — reduce legal-resource burden</li>
+          <li>A "pre-prosecution nudge" mechanism designed in from scratch</li>
+          <li>Bridge between paper-and-people enforcement trail and the system record</li>
+          <li>Permitting ↔ producer-responsibility linkage in one view</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 7 — Infrequent specialists ══ -->
+  <section class="theme" id="t7">
+    <div class="theme-head">
+      <div class="theme-num">7</div>
+      <div>
+        <h2>Infrequent specialist users &amp; devolved regulators</h2>
+        <div class="synthesis">Outside England, batteries is a specialism touched sporadically against dominant packaging/WEEE workload. Muscle memory is lost between sessions.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>NRW ProRes is a 4-person team — batteries well below a third of workload <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Welsh estate: 3 ABTOs, 1 ABE, ~4 large producers, ~30 small <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>De facto support model is informal cross-regulator calls — H goes to SEPA more often than EA <em class="quote">"because EA is large enough that finding the right named person is friction"</em> <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Solution 7 are the architects — contactable only if the system is down <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Knowledge moves between agencies; artefacts don't — "great idea, I'll make my own" pattern <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Adding a new overseas export site to an ABE accreditation mid-year is non-obvious — took real effort across multiple agencies to figure out <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Infrequent use compounds all frictions — muscle memory built last quarter is gone by the next <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Difficult to add guidance, announcements or alerts directly to the system <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Navigation poor — no back buttons, unclear pathways <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>"Don't make me re-learn this every quarter" capability for infrequent specialist users</li>
+          <li>Cross-regulator support model that mirrors actual behaviour (Wales↔Scotland axis, not EA-down)</li>
+          <li>In-system guidance, announcements and alerts</li>
+          <li>Accreditation workflows that can be picked up and put down without losing context</li>
+          <li>Communications hub / chatbot for guidance <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 8 — Fires & harm ══ -->
+  <section class="theme" id="t8">
+    <div class="theme-head">
+      <div class="theme-num">8</div>
+      <div>
+        <h2>Battery fires &amp; operational risk</h2>
+        <div class="synthesis">Battery fires are a weekly waste-system reality. The current service tracks compliance, not harm.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Li-ion fires happen <strong>weekly</strong>; main cause is smaller Li-ion batteries <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Difficult to extinguish; batteries will re-ignite <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Vapes are the canonical fire case — bin them, residual waste, crushed, ignite <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Causes: mixed waste containing batteries, battery waste collection, mishandling (e.g. crushing) <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Limited UK capacity to handle POPs in battery plastics <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a> <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Sites with storage exemptions (up to 10t / 6 months) — limited visibility <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Sites without permits — unknown scale and practices <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Definition of "portable battery" has grey areas — regulators need certainty <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Operators report obligations are not obvious; what to do or how to do it not obvious <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Insurance issues for operators dealing with battery fires <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Need for a single regulator for all batteries — EA/OPSS split creates gaps <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Wishcycling and weak public awareness compound problems upstream <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Waste Battery Fire Register <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>Guidance for storage and treatment of batteries</li>
+          <li>Make it easy for consumers to return batteries; battery-specific kerbside</li>
+          <li>Visibility into exempt-storage sites and unpermitted sites (current blind spots)</li>
+          <li>Service that reduces operational harm, not just tracks compliance <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 9 — Identity & access ══ -->
+  <section class="theme" id="t9">
+    <div class="theme-head">
+      <div class="theme-num">9</div>
+      <div>
+        <h2>Identity, delegation &amp; access</h2>
+        <div class="synthesis">Producer identity, delegation and account access are paper-and-spreadsheet processes wrapped around a system that pretends they don't exist.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Delegation handled by signed PDF (Form LIT 10397) posted or emailed — no in-system flow, no audit trail <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>Superuser model creates single point of failure for organisational access</li>
+          <li>14-day BCS notification for large portable changes; 1-month for small direct <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>Public producer register on .gov is a manually maintained file — not a live view of NPWD <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li><em class="quote">"Sign-in process is difficult to manage and may be misused by schemes acting on behalf of producers"</em> <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Annual small-producer registration check — common failure mode is bounced emails to dead addresses <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Not possible to undo actions (e.g. large-to-small conversions) — supplier intervention required at cost <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Delegation and access management are paper-only <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>First-class delegation flow with audit trail</li>
+          <li>User management tools for regulators to control the user list <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Live, automated sync between NPWD record and public register</li>
+          <li>Producer-facing visibility and confirmation of changes</li>
+          <li>Reversible administrative actions (no supplier-intervention pricing)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 10 — Adaptability ══ -->
+  <section class="theme" id="t10">
+    <div class="theme-head">
+      <div class="theme-num">10</div>
+      <div>
+        <h2>System adaptability, change cost &amp; decommission</h2>
+        <div class="synthesis">The current system can't keep up with regulatory change, and the clock to replace it is running.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>NPWD planned for decommission <strong>March 2028</strong> — hard constraint on any replacement <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li><em class="quote">"The current system cannot be fixed — and is being decommissioned anyway"</em> <a class="src" title="EA — Fire Prevention &amp; Waste Storage (3 combined interviews)" href="insights/REG-ea-fire-prevention.md">EA-FP</a></li>
+          <li>NPWD built for packaging and adapted — that inheritance explains many limitations <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+          <li>Implementing-acts watch is an ongoing operational requirement <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>RPD/PowerBI is a cautionary tale: analytics bolted on after the fact fails at scale <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Backend changes cannot be made easily — delays and significant costs <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Any changes require a request to Solution 7 via Accenture <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Charges cannot be updated easily due to system inflexibility <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Only small producers integrated with WorldPay; other payments are manual invoice/phone <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>System not compatible with other waste systems (hazardous waste returns) <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Modular backend and flexible architecture <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>Architected to accommodate category/target schema changes without rebuilds</li>
+          <li>Designed for durability against future political/policy change <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Interoperability with packaging EPR, DWT, WEEE <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li><strong>Embed analytics, don't bolt on</strong> — RPD as anti-pattern <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 11 — Traceability & EV wave ══ -->
+  <section class="theme" id="t11">
+    <div class="theme-head">
+      <div class="theme-num">11</div>
+      <div>
+        <h2>End-to-end traceability &amp; the EV wave</h2>
+        <div class="synthesis">Today's system tracks inputs (POM) and outputs (evidence) separately. Lifecycle visibility is missing — and the EV wave is incoming.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>No capability to track the full battery journey through the waste/reprocessing lifecycle <a class="src" title="NPWD System Team interview" href="insights/REG-npwd-system-team.md">NPWD</a></li>
+          <li>EV is the coming wave — 132–180kt POM but only 16kt waste in 2024; waste grows substantially late 2020s/2030s <a class="src" title="2024 UK Battery Flow Quantities — market data" href="insights/DATA-battery-flow-2024.md">DATA</a></li>
+          <li>Up to 45% of EV batteries entering UK are exported for sale — complicates obligation calculations <a class="src" title="2024 UK Battery Flow Quantities — market data" href="insights/DATA-battery-flow-2024.md">DATA</a></li>
+          <li>UK EV/LMT treatment capacity is a structural gap — only 5–8kt of 16kt EV waste treated in UK <a class="src" title="2024 UK Battery Flow Quantities — market data" href="insights/DATA-battery-flow-2024.md">DATA</a></li>
+          <li>Re-use, repurposing and remanufacturing create new compliance triggers under EUBR not in current GB regs</li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Producer obligation scoping for imported-then-exported batteries unclear <a class="src" title="2024 UK Battery Flow Quantities — market data" href="insights/DATA-battery-flow-2024.md">DATA</a></li>
+          <li>Battery passport (EUBR Art. 77–78) — net new digital product passport requirement, no NPWD equivalent</li>
+          <li>Batteries are increasingly integral to consumer items — Nokia 3310 swap-out model is gone; dismantling labour-intensive <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+          <li>Operator quality varies enormously — systematic cell-testing through to crush-and-dispose <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>End-to-end traceability across POM → collection → treatment → recovered material</li>
+          <li>Second-life / re-entry capture (re-use vs repurposing distinction)</li>
+          <li>Treatment-capacity tracking against the incoming waste wave — not just compliance-on-paper</li>
+          <li>Battery passport integration as first-class capability</li>
+          <li>Cross-jurisdiction flow tracking (Welsh waste east into England; vapes to Scotland) <a class="src" title="NRW — Producer Responsibility Team interview" href="insights/REG-nrw-prores.md">NRW</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ THEME 12 — Target architecture ══ -->
+  <section class="theme" id="t12">
+    <div class="theme-head">
+      <div class="theme-num">12</div>
+      <div>
+        <h2>Target architecture &amp; market design</h2>
+        <div class="synthesis">The lead-acid imbalance is structural — not behavioural. Target reform is a precondition for service reform.</div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col insights">
+        <h3><span class="dot"></span>Insights</h3>
+        <ul>
+          <li>Portable battery collection plateaued at <strong>45%</strong> — not moving <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>CS meet obligations through lead-acid (abundant, economically attractive, existing smelting capacity) at the direct cost of scaling lithium recycling <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li><em class="quote">"The 45% plateau is not attributed solely to citizen friction — the lead-acid imbalance and absence of demand-side requirements are at least equal causes"</em> <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>EUBR couples supply-push (material recovery: Co, Li, Ni, Pb, Cu) with demand-pull (minimum recycled content) — recovery without demand has no value <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+        </ul>
+      </div>
+      <div class="col pains">
+        <h3><span class="dot"></span>Pain points</h3>
+        <ul>
+          <li>Current regs target only that batteries enter a recycling process — no requirement on what comes out <a class="src" title="Defra Batteries Policy Team (PW &amp; PM) — joint team-leader interview" href="insights/POL-defra-batteries-policy.md">POL</a></li>
+          <li>Recycling efficiency: EA has limited ability to verify waste actually treated as claimed <a class="src" title="EA — ABTOs, ABEs &amp; Treatment interview" href="insights/REG-ea-abto-abe-treatment.md">EA-AT</a></li>
+          <li>Lead-acid imbalance is structural, not behavioural <a class="src" title="Cross-cutting themes synthesis" href="insights/SUMMARY.md">SUMMARY</a></li>
+        </ul>
+      </div>
+      <div class="col needs">
+        <h3><span class="dot"></span>Unmet needs</h3>
+        <ul>
+          <li>Service that can carry chemistry-specific recovery targets and recycled-content disclosures together</li>
+          <li>Visibility into recovered-material flows, not just batteries-entered-process</li>
+          <li>Coupled supply-push / demand-pull data view at policy level</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ Source key ══ -->
+  <div class="src-key">
+    <h3>Source key</h3>
+    <dl>
+      <div><dt>POL</dt><dd><a href="insights/POL-defra-batteries-policy.md">Defra Policy Team (PW &amp; PM)</a> — policy ownership, NPWD as policy barrier, EUBR reform, lead-acid imbalance</dd></div>
+      <div><dt>EA-CS</dt><dd><a href="insights/REG-ea-producers-cs.md">EA — Producers &amp; Compliance Schemes</a> — producer types, CS model, counts, risks</dd></div>
+      <div><dt>EA-AT</dt><dd><a href="insights/REG-ea-abto-abe-treatment.md">EA — ABTOs, ABEs &amp; Treatment</a> — Reg 58/66, BEN issuance, enforcement</dd></div>
+      <div><dt>EA-FP</dt><dd><a href="insights/REG-ea-fire-prevention.md">EA — Fire Prevention &amp; Waste Storage</a> — Li-ion fires, VRLA contradiction, decommission</dd></div>
+      <div><dt>NPWD</dt><dd><a href="insights/REG-npwd-system-team.md">NPWD System Team</a> — system difficulties, capabilities, wishlist</dd></div>
+      <div><dt>NRW</dt><dd><a href="insights/REG-nrw-prores.md">NRW — Producer Responsibility Team</a> — devolved/infrequent users, RPD cautionary tale</dd></div>
+      <div><dt>DATA</dt><dd><a href="insights/DATA-battery-flow-2024.md">2024 UK Battery Flow Quantities</a> — POM/waste/treatment by category</dd></div>
+      <div><dt>SUMMARY</dt><dd><a href="insights/SUMMARY.md">Discovery Insights — Summary</a> — cross-cutting themes index</dd></div>
+    </dl>
+    <div class="missing">
+      <strong>Three referenced files are not yet on disk:</strong>
+      <ul>
+        <li><code>REG-niea-batteries.md</code> — NIEA interview (NI as EUBR pathfinder; missing ABTO/ABE infrastructure)</li>
+        <li><code>POL-registration-changes.md</code> — registration change mechanics (Form LIT 10397, 14-day / 1-month windows)</li>
+        <li><code>POL-notice-of-liability.md</code> — no Notice of Liability in batteries regime; goes directly to prosecution</li>
+      </ul>
+      SUMMARY headlines from these are folded into the themes above — but the raw notes would sharpen Themes 6, 9 and NI-specific items in Themes 2 and 11.
+    </div>
+  </div>
+
+  <footer>DEFRA · Batteries EPR Discovery · April–June 2026 · synthesised for ideation</footer>
+
+</div>
+</body>
+</html>

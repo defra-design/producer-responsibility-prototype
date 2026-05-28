@@ -1,0 +1,373 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  3Rs Prototype - Table of Contents
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'Table of contents'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/#three-rs"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Contents</h1>
+    <p class="govuk-body-l">Sign in and enrolment journey</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Entry points</h2>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r">Sign in</a>' },
+          { text: "Sign in page - start of journey" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/dashboard">Dashboard</a>' },
+          { text: "Account home (after enrolment)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/dashboard-cso">Dashboard (CSO)</a>' },
+          { text: "Account home for compliance scheme operators" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/govuk">GOV.UK guidance page</a>' },
+          { text: "Step-by-step guidance for EPR" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Check if you need to register (v3)</a>' },
+          { text: "Eligibility checker for direct producers" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Check if you need to register (v3)</h2>
+
+    <p class="govuk-body">This flow helps direct producers understand if they need to register under EPR for packaging.</p>
+
+    {{ govukInsetText({
+      html: 'View the journey flow: <a href="/3r/check-if-my-business-needs-to-register-for-epr/v3/flow" class="govuk-link">Detailed documentation</a> | <a href="/3r/check-if-my-business-needs-to-register-for-epr/v3/flow-visual" class="govuk-link">Visual flowchart</a>'
+    }) }}
+
+    <h3 class="govuk-heading-m">Questions</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Start page</a>' },
+          { text: "Introduction and what you'll need" },
+          { text: "→ UK established" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established">UK established?</a>' },
+          { text: "Where is your organisation registered?" },
+          { html: 'UK nation → Packaging activities<br>Outside UK → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-not-uk">Not UK result</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-activities">Packaging activities</a>' },
+          { text: "What packaging activities do you perform?" },
+          { html: 'Has activities → Charity status<br>None → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-no-activities">No activities result</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/charity-status">Charity status</a>' },
+          { text: "Is your organisation a registered charity?" },
+          { html: 'No → Insolvency<br>Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-charity">Charity exempt</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/insolvency">Insolvency</a>' },
+          { text: "Ceased trading due to insolvency or incapacity?" },
+          { html: 'No → Annual turnover<br>Yes → <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-insolvent">Insolvent result</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover">Annual turnover</a>' },
+          { text: "What was your annual turnover?" },
+          { text: "→ Packaging tonnage" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-tonnage">Packaging tonnage</a>' },
+          { text: "How much packaging did you handle?" },
+          { html: '£2m+ AND 50t+ → Result (Large/OMP)<br>Otherwise → Corporate group' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/corporate-group">Corporate group</a>' },
+          { text: "Are you part of a corporate group?" },
+          { html: 'Yes → Group threshold<br>No/Not sure → Calculate result' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/group-threshold">Group threshold</a>' },
+          { text: "Does your group meet the aggregate thresholds?" },
+          { text: "→ Result page" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Result pages</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-large-producer">Large producer</a>' },
+          { text: "Needs to register as a large producer (full obligations)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-small-producer">Small producer</a>' },
+          { text: "Needs to register as a small producer" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-online-marketplace">Online marketplace operator</a>' },
+          { text: "Needs to register as an OMP (large or small classification)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-below-threshold">Below threshold</a>' },
+          { text: "Does not meet turnover/tonnage thresholds" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-not-uk">Not UK established</a>' },
+          { text: "Organisation not in UK - EPR does not apply" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-no-activities">No activities</a>' },
+          { text: "Does not perform any obligated packaging activities" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-charity">Charity exempt</a>' },
+          { text: "Charities are not affected by EPR" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/result-insolvent">Insolvent</a>' },
+          { text: "Obligations may be affected by insolvency" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Enrolment journey</h2>
+
+    <h3 class="govuk-heading-m">Fast enrolment (after checker)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/fast/check-registration-answers">Check registration answers</a>' },
+          { text: "Summary of check-if-you-need-to-register answers; confirm then skip charity step" },
+          { html: 'Charity yes → <a class="govuk-link" href="/3r/enrolment/charity-not-required">Blocker</a><br>Charity no → <a class="govuk-link" href="/3r/enrolment/companies-house">Companies House</a><br>Missing charity → <a class="govuk-link" href="/3r/enrolment/registered-charity">Registered charity</a>' }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Initial questions</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/registered-charity">Registered charity?</a>' },
+          { text: "Is your organisation a registered charity?" },
+          { html: 'Yes → <a class="govuk-link" href="/3r/enrolment/charity-not-required">Blocker</a><br>No → Companies House' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/charity-not-required">Charity not required</a>' },
+          { text: "Blocker page - charities don't need to register" },
+          { text: "End of journey" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/companies-house">Companies House?</a>' },
+          { text: "Is your organisation registered with Companies House?" },
+          { html: 'Yes → CH number<br>No → Organisation type' }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Companies House flow (Yes)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/companies-house-number">CH number</a>' },
+          { text: "Enter Companies House number" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/confirm-details">Confirm details</a>' },
+          { text: "Confirm organisation details from Companies House" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/uk-location">UK location</a>' },
+          { text: "Where in the UK is your organisation based?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/role">Role</a>' },
+          { text: "What is your role? (radio buttons)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/cannot-create-account">Cannot create account</a>' },
+          { text: "Blocker - must be director/secretary/partner/member" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Non-Companies House flow (No)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/organisation-type">Organisation type</a>' },
+          { text: "What is your organisation registered as?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/trading-name">Trading name</a>' },
+          { text: "What is your trading name?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/business-address">Business address</a>' },
+          { text: "Postcode lookup for business address" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/select-address">Select address</a>' },
+          { text: "Select address from lookup results" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/manual-address">Manual address</a>' },
+          { text: "Enter address manually" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/uk-nation">UK nation</a>' },
+          { text: "Where in the UK is your business based? (detailed)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/role-text">Role (text)</a>' },
+          { text: "What is your role? (free text input)" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Common pages (both flows)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/your-name">Your name</a>' },
+          { text: "What is your name?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/telephone">Telephone</a>' },
+          { text: "What is your telephone number?" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/check-details">Check details</a>' },
+          { text: "Check your details before submitting" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/declaration">Declaration</a>' },
+          { text: "Declaration page" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/account-created">Account created</a>' },
+          { text: "Success - account has been created" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Compliance scheme</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/compliance-scheme">Using compliance scheme?</a>' },
+          { text: "Are you using a compliance scheme?" },
+          { html: 'Yes → Select scheme<br>No → Dashboard' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/compliance-scheme-name">Scheme name</a>' },
+          { text: "Select your compliance scheme" },
+          { text: "" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/enrolment/confirm-compliance-scheme">Confirm scheme</a>' },
+          { text: "Confirm your compliance scheme choice" },
+          { text: "" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Previous versions</h2>
+
+    <p class="govuk-body">Earlier versions of the eligibility checker for reference.</p>
+
+    {{ govukDetails({
+      summaryText: "Version 1 and 2 links",
+      html: '
+      <h3 class="govuk-heading-s">Version 1</h3>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v1">Start page</a></li>
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v1/uk-established">UK established</a></li>
+      </ul>
+      <h3 class="govuk-heading-s">Version 2</h3>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v2">Start page</a></li>
+        <li><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v2/uk-established">UK established</a></li>
+      </ul>
+      '
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

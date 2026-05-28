@@ -1,0 +1,100 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-uk-nation'] %}Error: {% endif %}Where is your organisation registered? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v2"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-uk-nation'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select where your organisation is registered",
+            href: "#uk-nation"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/check-registration/v2/uk-established-answer">
+
+      {{ govukRadios({
+        name: "uk-nation",
+        idPrefix: "uk-nation",
+        fieldset: {
+          legend: {
+            text: "Where is your organisation registered?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select the UK nation where your organisation has its registered office or principal place of business. This determines which environmental regulator you will deal with."
+        },
+        errorMessage: { text: "Select where your organisation is registered" } if data['error-uk-nation'],
+        items: [
+          {
+            value: "england",
+            text: "England",
+            checked: data['uk-nation'] == "england"
+          },
+          {
+            value: "scotland",
+            text: "Scotland",
+            checked: data['uk-nation'] == "scotland"
+          },
+          {
+            value: "wales",
+            text: "Wales",
+            checked: data['uk-nation'] == "wales"
+          },
+          {
+            value: "northern-ireland",
+            text: "Northern Ireland",
+            checked: data['uk-nation'] == "northern-ireland"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "outside-uk",
+            text: "Registered outside of UK",
+            checked: data['uk-nation'] == "outside-uk"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

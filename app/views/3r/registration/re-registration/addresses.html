@@ -1,0 +1,219 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your addresses – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "people-details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="packaging-activities">
+      <h1 class="govuk-heading-l">Your organisation's addresses</h1>
+      <h2 class="govuk-heading-m">Registered address</h2>
+      <p class="govuk-body-l">
+        123 Business Park<br>
+        Unit 4A<br>
+        Reading<br>
+        Berkshire<br>
+        RG1 1AA<br>
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-0">You must use your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a> to update this address.</p>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Principal place of business</h2>
+      <p class="govuk-body">Your main business operating address (if different from registered address).</p>
+
+      {{ govukRadios({
+        name: "principal-same-as-registered",
+        fieldset: {
+          legend: {
+            text: "Is your principal place of business the same as your registered address?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['principal-same-as-registered'] == "yes" or not data['principal-same-as-registered']
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['principal-same-as-registered'] == "no",
+            conditional: {
+              html: '
+                <h3 class="govuk-heading-s">Find the address</h3>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="principal-addr-postcode-lookup">Postcode</label>
+                  <input class="govuk-input govuk-input--width-10" id="principal-addr-postcode-lookup" name="principal-addr-postcode-lookup" type="text" autocomplete="postal-code" value="' + (data['principal-addr-postcode-lookup'] or '') + '">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="principal-addr-property">Property name or number (optional)</label>
+                  <div id="principal-addr-property-hint" class="govuk-hint">For example, The Mill, 116 or Flat 37a</div>
+                  <input class="govuk-input govuk-input--width-20" id="principal-addr-property" name="principal-addr-property" type="text" aria-describedby="principal-addr-property-hint" value="' + (data['principal-addr-property'] or '') + '">
+                </div>
+                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button">Find address</button>
+                <p class="govuk-body"><a class="govuk-link" href="#principal-manual-entry" data-toggle="principal-manual-fields">Enter the address manually</a></p>
+                <div id="principal-manual-fields" class="govuk-!-margin-top-4">
+              '
+            }
+          }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Audit address</h2>
+      <p class="govuk-body">The address where your records are kept and can be audited.</p>
+
+      {{ govukRadios({
+        name: "audit-same-as-registered",
+        fieldset: {
+          legend: {
+            text: "Is your audit address the same as your registered address?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['audit-same-as-registered'] == "yes" or not data['audit-same-as-registered']
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['audit-same-as-registered'] == "no",
+            conditional: {
+              html: '
+                <h3 class="govuk-heading-s">Find the address</h3>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="audit-addr-postcode-lookup">Postcode</label>
+                  <input class="govuk-input govuk-input--width-10" id="audit-addr-postcode-lookup" name="audit-addr-postcode-lookup" type="text" autocomplete="postal-code" value="' + (data['audit-addr-postcode-lookup'] or '') + '">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="audit-addr-property">Property name or number (optional)</label>
+                  <div id="audit-addr-property-hint" class="govuk-hint">For example, The Mill, 116 or Flat 37a</div>
+                  <input class="govuk-input govuk-input--width-20" id="audit-addr-property" name="audit-addr-property" type="text" aria-describedby="audit-addr-property-hint" value="' + (data['audit-addr-property'] or '') + '">
+                </div>
+                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button">Find address</button>
+                <p class="govuk-body"><a class="govuk-link" href="#audit-manual-entry" data-toggle="audit-manual-fields">Enter the address manually</a></p>
+                <div id="audit-manual-fields" class="govuk-!-margin-top-4">
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="audit-addr-line-1">Address line 1</label>
+                    <input class="govuk-input" id="audit-addr-line-1" name="audit-addr-line-1" type="text" autocomplete="address-line1" value="' + (data['audit-addr-line-1'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="audit-addr-line-2">Address line 2 (optional)</label>
+                    <input class="govuk-input" id="audit-addr-line-2" name="audit-addr-line-2" type="text" autocomplete="address-line2" value="' + (data['audit-addr-line-2'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="audit-addr-city">Town or city</label>
+                    <input class="govuk-input govuk-input--width-20" id="audit-addr-city" name="audit-addr-city" type="text" autocomplete="address-level2" value="' + (data['audit-addr-city'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="audit-addr-county">County (optional)</label>
+                    <input class="govuk-input govuk-input--width-20" id="audit-addr-county" name="audit-addr-county" type="text" value="' + (data['audit-addr-county'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="audit-addr-postcode">Postcode</label>
+                    <input class="govuk-input govuk-input--width-10" id="audit-addr-postcode" name="audit-addr-postcode" type="text" autocomplete="postal-code" value="' + (data['audit-addr-postcode'] or '') + '">
+                  </div>
+                </div>
+              '
+            }
+          }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Service of notice address</h2>
+      <p class="govuk-body">The address where legal notices should be sent.</p>
+
+      {{ govukRadios({
+        name: "notice-same-as-registered",
+        fieldset: {
+          legend: {
+            text: "Is your service of notice address the same as your registered address?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['notice-same-as-registered'] == "yes" or not data['notice-same-as-registered']
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['notice-same-as-registered'] == "no",
+            conditional: {
+              html: '
+                <h3 class="govuk-heading-s">Find the address</h3>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="notice-addr-postcode-lookup">Postcode</label>
+                  <input class="govuk-input govuk-input--width-10" id="notice-addr-postcode-lookup" name="notice-addr-postcode-lookup" type="text" autocomplete="postal-code" value="' + (data['notice-addr-postcode-lookup'] or '') + '">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="notice-addr-property">Property name or number (optional)</label>
+                  <div id="notice-addr-property-hint" class="govuk-hint">For example, The Mill, 116 or Flat 37a</div>
+                  <input class="govuk-input govuk-input--width-20" id="notice-addr-property" name="notice-addr-property" type="text" aria-describedby="notice-addr-property-hint" value="' + (data['notice-addr-property'] or '') + '">
+                </div>
+                <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button">Find address</button>
+                <p class="govuk-body"><a class="govuk-link" href="#notice-manual-entry" data-toggle="notice-manual-fields">Enter the address manually</a></p>
+                <div id="notice-manual-fields" class="govuk-!-margin-top-4">
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="service-of-notice-addr-line-1">Address line 1</label>
+                    <input class="govuk-input" id="service-of-notice-addr-line-1" name="service-of-notice-addr-line-1" type="text" autocomplete="address-line1" value="' + (data['service-of-notice-addr-line-1'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="service-of-notice-addr-line-2">Address line 2 (optional)</label>
+                    <input class="govuk-input" id="service-of-notice-addr-line-2" name="service-of-notice-addr-line-2" type="text" autocomplete="address-line2" value="' + (data['service-of-notice-addr-line-2'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="service-of-notice-addr-city">Town or city</label>
+                    <input class="govuk-input govuk-input--width-20" id="service-of-notice-addr-city" name="service-of-notice-addr-city" type="text" autocomplete="address-level2" value="' + (data['service-of-notice-addr-city'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="service-of-notice-addr-county">County (optional)</label>
+                    <input class="govuk-input govuk-input--width-20" id="service-of-notice-addr-county" name="service-of-notice-addr-county" type="text" value="' + (data['service-of-notice-addr-county'] or '') + '">
+                  </div>
+                  <div class="govuk-form-group">
+                    <label class="govuk-label" for="service-of-notice-addr-postcode">Postcode</label>
+                    <input class="govuk-input govuk-input--width-10" id="service-of-notice-addr-postcode" name="service-of-notice-addr-postcode" type="text" autocomplete="postal-code" value="' + (data['service-of-notice-addr-postcode'] or '') + '">
+                  </div>
+                </div>
+              '
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

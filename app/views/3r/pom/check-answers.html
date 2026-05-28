@@ -1,0 +1,99 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Check your packaging data</h1>
+    <p class="govuk-body">Review the rows you have entered. You can change or remove any row, or add another.</p>
+
+    {% set rows = data['pom-rows'] or [] %}
+    {% if (rows | length) === 0 %}
+      {{ govukInsetText({
+        text: "You have not added any packaging data yet."
+      }) }}
+      <p class="govuk-body">
+        <a class="govuk-button" href="add">Add your first row</a>
+      </p>
+    {% else %}
+      <div class="govuk-grid-row app-card-row">
+        {% for row in rows %}
+          {% set idx = loop.index0 %}
+          <div class="govuk-grid-column-full govuk-!-margin-bottom-4">
+            <div class="govuk-summary-card">
+              <div class="govuk-summary-card__title-wrapper">
+                <h2 class="govuk-summary-card__title">Row {{ loop.index }}</h2>
+                <ul class="govuk-summary-card__actions">
+                  <li class="govuk-summary-card__action">
+                    <a class="govuk-link" href="edit/{{ idx }}">Change<span class="govuk-visually-hidden"> row {{ loop.index }}</span></a>
+                  </li>
+                  <li class="govuk-summary-card__action">
+                    <a class="govuk-link govuk-link--destructive" href="remove-row?index={{ idx }}">Remove<span class="govuk-visually-hidden"> row {{ loop.index }}</span></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="govuk-summary-card__content">
+                <dl class="govuk-summary-list govuk-summary-list--no-border">
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Organisation size</dt>
+                    <dd class="govuk-summary-list__value">{{ row.organisation_size or "—" }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Period</dt>
+                    <dd class="govuk-summary-list__value">{{ row.submission_period or "—" }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Activity</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_activity or "—" }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Packaging type</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_type or "—" }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Packaging class</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_class or "—" }}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Material</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_material or "—" }}{% if row.packaging_material_subtype %} ({{ row.packaging_material_subtype }}){% endif %}</dd>
+                  </div>
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Weight (kg)</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_material_weight or "—" }}</dd>
+                  </div>
+                  {% if row.packaging_material_units %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Units</dt>
+                    <dd class="govuk-summary-list__value">{{ row.packaging_material_units }}</dd>
+                  </div>
+                  {% endif %}
+                </dl>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <form method="POST" action="confirm" class="govuk-!-margin-top-8">
+        <p class="govuk-body">
+          <a class="govuk-link" href="add">Add another row</a>
+        </p>
+        {{ govukButton({
+          text: "Confirm packaging data"
+        }) }}
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

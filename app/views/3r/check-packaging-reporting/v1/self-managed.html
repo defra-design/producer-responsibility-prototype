@@ -1,0 +1,76 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the waste self-managed? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/v1/reusable"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/v1/self-managed-answer">
+
+      {{ govukRadios({
+        name: "is-self-managed",
+        idPrefix: "is-self-managed",
+        fieldset: {
+          legend: {
+            text: "Is the packaging waste self-managed?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Self-managed waste is packaging waste that you, as the producer, collect and manage directly rather than it being collected through local authority or commercial waste services.</p><p class="govuk-hint">This includes:</p><ul class="govuk-list govuk-list--bullet govuk-hint"><li>take-back schemes where you collect packaging from consumers</li><li>packaging returned to you from businesses you supply</li></ul>'
+        },
+        items: [
+          {
+            value: "consumer",
+            text: "Yes, self-managed consumer waste (collected from households)",
+            checked: data['is-self-managed'] == "consumer"
+          },
+          {
+            value: "organisation",
+            text: "Yes, self-managed organisation waste (collected from businesses)",
+            checked: data['is-self-managed'] == "organisation"
+          },
+          {
+            value: "no",
+            text: "No, it is not self-managed",
+            checked: data['is-self-managed'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

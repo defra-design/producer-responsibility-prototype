@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Submissions – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Submissions", href: "/3r/regulator/submissions" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Submissions</h1>
+    <p class="govuk-body">Track submission versions, resubmissions, and regulator decisions. Review previous submissions and compliance history.</p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% set submissions = data['regulator-submissions'] or [] %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Packaging data submissions: producer, year, version, status, decision, tonnage</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Producer</th>
+          <th scope="col" class="govuk-table__header">Year</th>
+          <th scope="col" class="govuk-table__header">Version</th>
+          <th scope="col" class="govuk-table__header">Resubmission</th>
+          <th scope="col" class="govuk-table__header">Submitted</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Regulator decision</th>
+          <th scope="col" class="govuk-table__header">Tonnage</th>
+          <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for s in submissions %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ s.producerName }}</td>
+          <td class="govuk-table__cell">{{ s.year }}</td>
+          <td class="govuk-table__cell">{{ s.version }}</td>
+          <td class="govuk-table__cell">{{ 'Yes' if s.isResubmission else 'No' }}</td>
+          <td class="govuk-table__cell">{{ s.submittedAt }}</td>
+          <td class="govuk-table__cell">{{ s.status }}</td>
+          <td class="govuk-table__cell">{{ s.regulatorDecision or '–' }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ s.totalTonnage }}</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/3r/regulator/submissions/{{ s.id }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if submissions.length === 0 %}
+    <p class="govuk-body">No submissions found.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

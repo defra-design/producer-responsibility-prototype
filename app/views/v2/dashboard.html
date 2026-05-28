@@ -1,0 +1,88 @@
+{% extends "/layouts/v2.html" %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Check if user is using a compliance scheme #}
+{% set hasComplianceScheme = data['using-compliance-scheme'] == "yes" %}
+
+{% set schemeName = schemeDisplayNames[data['compliance-scheme-name']] if data['compliance-scheme-name'] else "Not selected" %}
+{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Account home</span>
+      <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+
+      <div class="govuk-inset-text">
+        <p class="govuk-body"><strong>Organisation ID: 100 220</strong></p>
+        <p class="govuk-body">Your account is set up so you can submit your own data</p>
+        <p class="govuk-body"><a class="govuk-link" href="#">Add a compliance scheme to your account</a></p>
+      </div>
+
+      <div class="govuk-grid-row app-card-row govuk-!-margin-bottom-6">
+        <div class="govuk-grid-column-one-half">
+          <div class="card">
+            <h2 class="govuk-heading-m govuk-link-"> <a href="#" class="govuk-link--no-visited-state">Registration for {YYYY}</a>
+            </h2>
+            <p class="govuk-body">Large producers must register by 11:59pm on 1 October {YYYY-1}.</p>
+            <p class="govuk-body">Small producers can register from 1 January {YYYY}. The deadline is 11:59pm on 1 April {YYYY}.</p>
+            <p class="govuk-body">You can register after these deadlines, but may incur a late fee.</p>
+          </div>
+          <p class="govuk-caption-s"> #1</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="card">
+            <h2 class="govuk-heading-m govuk-link-"> <a href="#" class="govuk-link--no-visited-state">Registration for {YYYY}</a>
+            </h2>
+            <p class="govuk-body">The deadline for large producer registration was 11:59pm on 1 October {YYYY-1}. You can still register, but may incur a late fee.</p>
+            <p class="govuk-body">Small producers can register from 1 January {YYYY}. The deadline is 11:59pm on 1 April {YYYY}.</p>
+          </div>
+          <p class="govuk-caption-s">#2</p>
+        </div>
+      </div>
+      <div class="govuk-grid-row app-card-row govuk-!-margin-bottom-6">
+        <div class="govuk-grid-column-one-half">
+          <div class="card">
+            <h2 class="govuk-heading-m govuk-link-"> <a href="#" class="govuk-link--no-visited-state">Registration for {YYYY}</a>
+            </h2>
+            <p class="govuk-body">Small producers must register by 11:59pm on 1 April {YYYY}.</p>
+            <p class="govuk-body">The deadline for large producer registration was 11:59pm on 1 October {YYYY-1}.</p>
+            <p class="govuk-body">Large producers can still register, but may incur a late fee.</p>
+          </div>
+          <p class="govuk-caption-s">#3</p>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="card">
+            <h2 class="govuk-heading-m govuk-link-"> <a href="#" class="govuk-link--no-visited-state">Registration for {YYYY}</a>
+            </h2>
+            <p class="govuk-body">The deadline for small producer registration was 11:59pm on 1 April {YYYY}.</p>
+            <p class="govuk-body">The deadline for large producer registration was 11:59pm on 1 October {YYYY-1}.</p>
+            <p class="govuk-body">You can register after these deadlines, but may incur a late fee.</p>
+          </div>
+          <p class="govuk-caption-s">#4</p>
+        </div>
+      </div>
+      <div class="govuk-grid-row app-card-row govuk-!-margin-bottom-6">      
+        <div class="govuk-grid-column-one-half">
+          <div class="card">
+            <h2 class="govuk-heading-m govuk-link-"> <a href="#" class="govuk-link--no-visited-state">Registration for 2025</a>
+            </h2>
+            <p class="govuk-body">The deadline for 2025 registration has passed.</p>
+            <p class="govuk-body">You can still register, but may incur a late fee.</p>
+          </div>
+          <p class="govuk-caption-s">Direct / CSO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

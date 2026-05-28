@@ -1,0 +1,61 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Payment successful
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Your registration fee has been paid
+        </h3>
+      </div>
+    </div>
+    <span class="govuk-caption-l">2026 EPR compliance: payment</span>
+    <h1 class="govuk-heading-l">
+      Direct Producer Ltd
+    </h1>   
+
+
+    <form class="form" action="task-list-4" method="post">
+      <p class="govuk-body">We have sent an email confirmation to <a href="email@address.com"> email@address.com</a></p>
+      <br>
+      <h2 class="govuk-heading-m">Now submit your registration application</h2>
+      <p class="govuk-body">By continuing you are agreeing that, to the best of your knowledge, the information you are providing is correct.</p>
+      <button class="govuk-button" data-module="govuk-button" id="submitButton" onclick="handleSubmit(event)">
+        Submit registration application
+      </button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

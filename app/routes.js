@@ -3,6 +3,8 @@
 // https://prototype-kit.service.gov.uk/docs/create-routes
 //
 
+const path = require('path')
+const express = require('express')
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
@@ -21,7 +23,13 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
- require("./routes/v2.js");
+// Serve static files (images etc.) from the SD views directory
+router.use('/SD', express.static(path.join(__dirname, 'views/SD')));
+
+// Mount version-specific routers with path prefixes
+router.use('/v2', require("./routes/v2.js"));
+router.use('/testing', require("./routes/testing.js"));
+router.use('/3r', require("./routes/3r.js"));
 
 
 require("./routes/csoc.js");

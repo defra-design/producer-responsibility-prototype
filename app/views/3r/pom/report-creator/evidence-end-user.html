@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+
+    <form method="POST" action="/3r/pom/report-creator/evidence-end-user-answer">
+
+      {{ govukRadios({
+        name: "has-end-user-evidence",
+        idPrefix: "has-end-user-evidence",
+        fieldset: {
+          legend: {
+            text: "Do you have evidence that they do not supply the packaging to anyone else?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Evidence could include contracts, terms of supply, or documentation showing how the packaging is disposed of."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, I have evidence"
+          },
+          {
+            value: "no",
+            text: "No, I do not have evidence"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

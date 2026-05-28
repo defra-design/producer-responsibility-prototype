@@ -4,13 +4,36 @@
   Members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
 {% block content %}
+
 <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
 <h1 class="govuk-heading-l">
   Members' organisation details
 </h1>
-<form method="POST" action="application-confirmation">
-  <button class="govuk-button">Submit registration application</button>
-</form>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="application-confirmation">
+      {% include version ~ "/includes/company-regulator-text.njk" %}
+      
+      {% include version ~ "/includes/packaging-data-advisory.njk" %}
+
+      <p class="govuk-body">You must be an approved or delegated person to submit your data and complete the application.</p>
+      <h2 class="app-task-list__section">Additional information</h2>
+      <p class="govuk-body">Use the comment box to enter additional information which may assist the regulator. For example, an agreement over a part-payment.</p>
+      <fieldset id="textarea-fieldset" class="govuk-fieldset">
+        <div class="govuk-form-group">
+          <textarea class="govuk-textarea" id="more-detail" name="moreDetail" rows="5" aria-describedby="more-detail-hint" style="margin-bottom: 0px !important;"></textarea>
+        </div>
+      </fieldset>
+
+      <button class="govuk-button">Submit registration application</button>
+    </form>
+  </div>
+</div>
 
 {% endblock %}

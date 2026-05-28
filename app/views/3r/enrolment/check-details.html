@@ -1,0 +1,378 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Map role values to display names (for Companies House users) #}
+{% set roleDisplayName = {
+  "director": "James Wilson",
+  "company-secretary": "Sarah Thompson",
+  "partner": "Partner",
+  "member": "Member"
+} %}
+
+{# Map role values to display role titles #}
+{% set roleDisplayText = {
+  "director": "Director",
+  "company-secretary": "Company secretary",
+  "partner": "Partner",
+  "member": "Member",
+  "none": "None of the above"
+} %}
+
+{# Map UK location values to display text #}
+{% set locationDisplayText = {
+  "england": "England",
+  "scotland": "Scotland",
+  "wales": "Wales",
+  "northern-ireland": "Northern Ireland"
+} %}
+
+{# Map organisation type values to display text #}
+{% set orgTypeDisplayText = {
+  "non-uk-organisation": "Non-UK organisation",
+  "partnership": "Partnership",
+  "sole-trader": "Sole trader",
+  "unincorporated-body": "Unincorporated body",
+  "other": "Other"
+} %}
+
+{# Check if user is registered with Companies House #}
+{% set isCompaniesHouse = data['companies-house'] == "yes" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create an account</span>
+    <h1 class="govuk-heading-l">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Your organisation</h2>
+
+    {% if isCompaniesHouse %}
+      {# Companies House registered flow #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "A registered charity?"
+            },
+            value: {
+              text: "Yes" if data['registered-charity'] == "yes" else "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/registered-charity",
+                  text: "Change",
+                  visuallyHiddenText: "whether you are a registered charity"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Registered with Companies House?"
+            },
+            value: {
+              text: "Yes"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/companies-house",
+                  text: "Change",
+                  visuallyHiddenText: "whether you are registered with Companies House"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Companies House number"
+            },
+            value: {
+              text: data['companies-house-number'] | default("12345678")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/companies-house",
+                  text: "Change",
+                  visuallyHiddenText: "Companies House number"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Organisation details"
+            },
+            value: {
+              html: "
+                Direct Producer Ltd<br>
+                Crowthorne House<br>
+                Wokingham<br>
+                RG40 3GZ"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/companies-house",
+                  text: "Change",
+                  visuallyHiddenText: "UK nation"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+      <p class="govuk-body">
+        If the address is wrong, you'll need to <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" rel="noreferrer noopener" target="_blank">change it on Companies House (opens in a new tab)</a>.
+      </p>
+
+    {% else %}
+      {# Not registered with Companies House flow #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "A registered charity?"
+            },
+            value: {
+              text: "Yes" if data['registered-charity'] == "yes" else "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/registered-charity",
+                  text: "Change",
+                  visuallyHiddenText: "whether you are a registered charity"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Registered with Companies House?"
+            },
+            value: {
+              text: "No"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/companies-house",
+                  text: "Change",
+                  visuallyHiddenText: "whether you are registered with Companies House"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Type of organisation"
+            },
+            value: {
+              text: orgTypeDisplayText[data['organisation-type']] if data['organisation-type'] else "Not provided"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/organisation-type",
+                  text: "Change",
+                  visuallyHiddenText: "type of organisation"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Trading name"
+            },
+            value: {
+              text: data['trading-name'] if data['trading-name'] else "Not provided"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/trading-name",
+                  text: "Change",
+                  visuallyHiddenText: "trading name"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Address"
+            },
+            value: {
+              html: (data['address-line-1'] ~ "<br>" ~ (data['address-line-2'] ~ "<br>" if data['address-line-2']) ~ data['address-town'] ~ "<br>" ~ (data['address-county'] ~ "<br>" if data['address-county']) ~ data['address-postcode']) if data['address-line-1'] else "THE ROMANS GROUP<br>NINE MILE RIDE<br>WOKINGHAM<br>BRACKNELL FOREST<br>RG40 3GZ"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/business-address",
+                  text: "Change",
+                  visuallyHiddenText: "address"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "UK nation"
+            },
+            value: {
+              text: locationDisplayText[data['uk-nation']] if data['uk-nation'] else "Not provided"
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/uk-nation",
+                  text: "Change",
+                  visuallyHiddenText: "UK nation"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Approved person</h2>
+
+    {% if isCompaniesHouse %}
+      {# Companies House users - show name from role selection #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: roleDisplayName[data['role']] | default("James Wilson")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Role"
+            },
+            value: {
+              text: roleDisplayText[data['role']] | default("Director")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role",
+                  text: "Change",
+                  visuallyHiddenText: "role"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Telephone"
+            },
+            value: {
+              text: data['telephone'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/telephone",
+                  text: "Change",
+                  visuallyHiddenText: "telephone number"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+    {% else %}
+      {# Non-Companies House users #}
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: {
+              text: "Name"
+            },
+            value: {
+              text: data['role-text'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/role-text",
+                  text: "Change",
+                  visuallyHiddenText: "name"
+                }
+              ]
+            }
+          },
+          {
+            key: {
+              text: "Telephone"
+            },
+            value: {
+              text: data['telephone'] | default("Not provided")
+            },
+            actions: {
+              items: [
+                {
+                  href: "/3r/enrolment/telephone",
+                  text: "Change",
+                  visuallyHiddenText: "telephone number"
+                }
+              ]
+            }
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/enrolment/declaration">
+      {{ govukButton({
+        text: "Confirm and continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

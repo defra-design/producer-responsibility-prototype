@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batteries EPR — Service Tube Map</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: #f1f5f9;
+  padding: 24px;
+  color: #111;
+}
+h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #0b0c0c; }
+.meta { font-size: 12px; color: #6b7280; margin-bottom: 20px; }
+
+.map-wrap {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+  padding: 16px 16px 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+}
+
+/* ── Task descriptions ─────────────────────────── */
+.task-grid-wrap {
+  overflow-x: auto;
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+}
+.task-grid {
+  display: flex;
+  min-width: max-content;
+}
+.tg-col {
+  width: 185px;
+  flex-shrink: 0;
+  border-right: 1px solid #f1f5f9;
+}
+.tg-col:last-child { border-right: none; }
+
+.tg-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+.tg-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.tg-stage-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.tg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #374151;
+}
+.tg-row:last-of-type { border-bottom: none; }
+.tg-row.gap { background: #fff5f5; }
+.tg-row.skip { color: #9ca3af; font-style: italic; }
+
+.actor-chip {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.chip-sp   { background: #dcfce7; color: #14532d; }
+.chip-lp   { background: #dbeafe; color: #1e3a5f; }
+.chip-ia   { background: #fef9c3; color: #713f12; }
+.chip-bcs  { background: #ede9fe; color: #4c1d95; }
+.chip-abto { background: #fdf4ff; color: #701a75; }
+.chip-ea   { background: #fff7ed; color: #7c2d12; }
+.chip-opss { background: #fef3c7; color: #78350f; }
+
+.tg-gap-flag {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.tg-channels {
+  background: #f8fafc;
+  border-top: 1px dashed #e2e8f0;
+  padding: 6px 10px;
+  font-size: 10px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ── Legend ────────────────────────────────────── */
+.legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #374151;
+}
+
+/* ── Tooltip ───────────────────────────────────── */
+.tooltip {
+  position: fixed;
+  background: #1e293b;
+  color: white;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border-radius: 8px;
+  pointer-events: none;
+  display: none;
+  max-width: 320px;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.tooltip strong { display: block; margin-bottom: 4px; font-size: 12px; color: #93c5fd; }
+.tooltip .gap-note { color: #fca5a5; margin-top: 6px; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<h1>Batteries EPR — Service Tube Map</h1>
+<p class="meta">AS-IS · DEFRA Discovery, April–June 2026 · Hover over stations for task detail</p>
+
+<div class="map-wrap">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+
+<div class="legend">
+  <div class="leg-item">
+    <svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="#2d6a4f"/><circle cx="13" cy="13" r="3.5" fill="white"/></svg>
+    Station — stage milestone
+  </div>
+  <div class="leg-item">
+    <svg width="60" height="26">
+      <circle cx="12" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="24" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="36" cy="13" r="3.5" fill="#2d6a4f" opacity="0.42"/>
+      <circle cx="52" cy="13" r="9" fill="#2d6a4f"/>
+      <circle cx="52" cy="13" r="3.5" fill="white"/>
+    </svg>
+    Sub-steps leading to station
+  </div>
+  <div class="leg-item">
+    <svg width="26" height="26"><circle cx="13" cy="13" r="9" fill="white" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 3"/><text x="10" y="17" font-size="10" fill="#6b7280">↗</text></svg>
+    Off-system task
+  </div>
+  <div class="leg-item">
+    <svg width="26" height="26"><circle cx="13" cy="13" r="4" fill="#cbd5e1"/></svg>
+    Passes through — no task
+  </div>
+  <div class="leg-item">
+    <svg width="26" height="26"><circle cx="19" cy="7" r="6" fill="#dc2626"/><text x="16" y="11" font-size="9" font-weight="700" fill="white">!</text></svg>
+    Known gap or pain point
+  </div>
+  <div class="leg-item">
+    <svg width="26" height="26"><rect x="5" y="9" width="60" height="9" rx="4" fill="#1e40af"/><text x="13" y="17" font-size="7" font-weight="700" fill="white">Stage</text></svg>
+    Primary stage actor
+  </div>
+  <div class="leg-item">
+    <svg width="26" height="26"><line x1="13" y1="3" x2="13" y2="23" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/></svg>
+    NPWD interchange
+  </div>
+</div>
+
+<div class="task-grid-wrap">
+  <div class="task-grid" id="task-grid"></div>
+</div>
+
+<div class="tooltip" id="tt"></div>
+
+<script>
+const svgEl = document.getElementById('map');
+const tt    = document.getElementById('tt');
+const tgEl  = document.getElementById('task-grid');
+
+// ── Layout ────────────────────────────────────────
+const LABEL_W  = 175;   // actor label column
+const STAGE_W  = 160;   // per stage column width
+const HDR_H    = 46;    // stage header band height at top
+const ACTOR_TOP = HDR_H + 28; // y of first actor line
+const ACTOR_H  = 68;    // vertical spacing between actors
+const N_ACTORS = 7;
+const N_STAGES = 8;
+
+const SVG_W = LABEL_W + N_STAGES * STAGE_W + 20;
+const SVG_H = ACTOR_TOP + (N_ACTORS - 1) * ACTOR_H + 36;
+
+svgEl.setAttribute('width',   SVG_W);
+svgEl.setAttribute('height',  SVG_H);
+svgEl.setAttribute('viewBox', `0 0 ${SVG_W} ${SVG_H}`);
+
+const sx = i => LABEL_W + i * STAGE_W + STAGE_W / 2;  // stage centre x
+const ay = i => ACTOR_TOP + i * ACTOR_H;               // actor centre y
+
+// ── Data ──────────────────────────────────────────
+const stages = [
+  { name: 'Awareness',       short: 'Awareness',     sub: 'Discover obligation',             color: '#2c5282' },
+  { name: 'Account setup',   short: 'Account setup', sub: 'Access the service',              color: '#2d6a4f' },
+  { name: 'Registration',    short: 'Registration',  sub: 'Register as producer / operator', color: '#0F6E56' },
+  { name: 'POM reporting',   short: 'POM reporting', sub: 'Submit battery data',             color: '#854F0B' },
+  { name: 'Waste reporting', short: 'Waste data',    sub: 'Collection & treatment data',     color: '#185FA5' },
+  { name: 'Evidence',        short: 'Evidence',      sub: 'Reconcile & declare',             color: '#166534' },
+  { name: 'Oversight',       short: 'Oversight',     sub: 'Monitor & maintain',              color: '#8B2500' },
+  { name: 'Cross-cutting',   short: 'Cross-cutting', sub: 'Identity · payments · devolved',  color: '#374151' },
+];
+
+const actors = [
+  { id: 'sp',   label: 'Small portable',    color: '#2d6a4f', chip: 'chip-sp'   },
+  { id: 'lp',   label: 'Large portable',    color: '#1e40af', chip: 'chip-lp'   },
+  { id: 'ia',   label: 'Industrial / Auto', color: '#854F0B', chip: 'chip-ia'   },
+  { id: 'bcs',  label: 'BCS',               color: '#6d28d9', chip: 'chip-bcs'  },
+  { id: 'abto', label: 'ABTO / ABE',        color: '#701a75', chip: 'chip-abto' },
+  { id: 'ea',   label: 'EA Backstage',      color: '#9a3412', chip: 'chip-ea'   },
+  { id: 'opss', label: 'OPSS',              color: '#78350f', chip: 'chip-opss' },
+];
+
+// A = active in service  O = off-system  P = pass-through (no stop)
+const types = {
+  sp:   ['A','A','A','P','P','P','A','A'],
+  lp:   ['A','O','O','A','P','A','A','A'],
+  ia:   ['A','A','A','A','P','A','A','A'],
+  bcs:  ['O','A','A','A','A','A','A','A'],
+  abto: ['P','A','P','P','A','A','A','A'],
+  ea:   ['P','A','A','A','A','A','A','A'],
+  opss: ['P','P','A','A','P','A','A','A'],
+};
+
+// Which actor line carries the pill label for each stage
+// Stage:          0   1   2   3   4   5   6   7
+// Actor:         SP  I/A BCS  LP ABTO BCS  EA OPSS
+const primaryActor = [0, 2, 3, 1, 4, 3, 5, 6];
+
+const gaps = new Set([
+  'lp-0','ia-0',
+  'lp-1','ea-1',
+  'lp-2','bcs-2',
+  'lp-3','bcs-3',
+  'bcs-4','ea-4',
+  'lp-5','bcs-5','abto-5','ea-5',
+  'abto-6','ea-6',
+  'ea-7','opss-7',
+]);
+
+const taskDesc = {
+  sp: [
+    'Read "Waste batteries: producer responsibility" on GOV.UK · check if the rules apply to you · classify your batteries by type and chemistry · note: small producers may also choose to join a BCS rather than register directly',
+    'Approved or appropriate person — nominate a signatory · paper form emailed to EA before account access granted',
+    'Portable battery producer: register — combined registration and data return · auto-approved · £30 via WorldPay',
+    '— not applicable · battery data reported at registration (Stage 3)',
+    '— not applicable · no waste data obligation for small producers',
+    '— no direct task · data contributes to scheme obligation indirectly',
+    'Tell your customers about take-back · keep compliance records · be listed on the public register',
+    'Meet your obligations in each nation · the service does not join these up',
+  ],
+  lp: [
+    'Choose and join a compliance scheme — entirely off-system ⚠ NPWD has no visibility of this critical step',
+    'Share your details with your compliance scheme — no NPWD account created by default · large producers can access NPWD directly but BCS holds identity in service ⚠ Producer effectively invisible in service from the outset',
+    'Scheme registers on your behalf via MDS upload — you can access NPWD directly as a large producer · note: if tonnage drops below 1 tonne threshold you can downsize to small portable route ⚠ You cannot verify what your scheme submitted',
+    'Report your battery tonnage data to your scheme · scheme submits on your behalf each quarter ⚠ No visibility of what your scheme submitted',
+    '— no direct task · your scheme submits waste data on your behalf',
+    'Meet your compliance deadlines — 31 Jan data · 31 Mar evidence pack ⚠ No visibility of your own compliance position',
+    'Keep your compliance records · be listed on the public register',
+    'Meet your obligations in each nation · the service does not join these up',
+  ],
+  ia: [
+    'Read "Waste batteries: producer responsibility" on GOV.UK · check if rules apply · OPSS-regulated, not EA · no compliance scheme required — register directly with OPSS on NPWD within 28 days ⚠ OPSS jurisdiction not co-signposted on GOV.UK · note: category structure will expand under new regulations (SLI, LMT, EV replacing automotive)',
+    'Approved or appropriate person — nominate signatory · Form LIT 10397 emailed to EA · account access via NPWD thereafter ⚠ Specific NPWD account mechanism (type / credentials) to be confirmed',
+    'Industrial / automotive: register directly with OPSS on NPWD within 28 days of first placing batteries on market · EA administers; OPSS holds compliance · no EA regulatory fee',
+    'Report annual battery data directly to NPWD — OPSS oversight · EA has no direct visibility beyond this point',
+    '— no direct task · waste data flows through treatment operator returns to OPSS',
+    'Manage compliance obligations directly — OPSS oversight throughout · no BCS intermediary',
+    'Keep your compliance records · be listed on the public register',
+    'Meet your obligations in each nation',
+  ],
+  bcs: [
+    'Recruit new members — off-system, no service role at this stage',
+    'Set up access to the service · hold member records internally',
+    'Submit your members\' registration details (MDS) — complete Members / Joiners / Leavers · fix errors offline and re-upload ⚠ One error fails the entire member file',
+    'Submit quarterly battery market data — per member, per quarter, per chemistry · Q1 30 Apr · Q2 31 Jul · Q3 31 Oct · Q4 31 Jan ⚠ Later quarters locked until Q1 accepted',
+    'Submit quarterly waste battery data — in same file as market data ⚠ One file failure blocks both market and waste streams',
+    'Reconcile evidence notes and submit your compliance pack to EA by 31 Mar ⚠ Compliance pack submitted by email — no in-service workflow',
+    'Keep your member compliance records · communicate take-back information',
+    'Submit all data via Excel throughout — no API, no modern submission format',
+  ],
+  abto: [
+    '— no role at this stage',
+    'Create an operator account — EA creates the organisation record first',
+    '— no role at this stage',
+    '— no role at this stage',
+    'Waste batteries: treat, recycle and export — keep records and report · submit quarterly treatment returns · annual industrial return by 31 Jan',
+    'ABTO: apply for approval / ABE: apply for approval · issue evidence notes to compliance schemes · recycle batteries by the treatment deadline ⚠ Annual renewal entirely manual',
+    'Keep your approval records up to date · respond to regulator queries · be listed on the public register',
+    'Handle all queries by email throughout — no way to communicate with regulators inside the service',
+  ],
+  ea: [
+    '— no action at this stage ⚠ No eligibility tool · NI EU obligations not surfaced',
+    'Set up organisations and accounts · process approved person forms · manage delegation off-system ⚠ Delegation entirely off-system — no audit trail, no expiry',
+    'Review and approve registrations · communicate rejections by email (not recorded in service)',
+    'Review and accept quarterly battery market submissions · chase late submitters',
+    'Review and accept waste returns · cross-check treatment compliance manually ⚠ Industrial/automotive waste data is a complete blind spot',
+    'Approve operators · set the compliance deadline · assess annual compliance · issue compliance statement or start enforcement ⚠ No automated alert for overdue decisions',
+    'Monitor collection targets · manage operator approvals · produce 13 PDF compliance reports · share data with devolved regulators ⚠ No cross-regime view',
+    'Coordinate compliance across regimes by email · brief Defra Policy team via quarterly PDF reports ⚠ No shared identity · no API · no cross-regime view',
+  ],
+  opss: [
+    '— no role at this stage',
+    '— no role at this stage',
+    'Receive industrial and automotive registration data — EA has no visibility beyond this point',
+    'Oversee annual data returns for industrial and automotive producers — EA has no visibility',
+    '— no role visible to EA at this stage',
+    'Oversee industrial and automotive compliance — separate from EA process',
+    'Oversee take-back obligations for industrial and automotive producers · coordinate enforcement with EA',
+    'Coordinate enforcement with EA — the boundary between EA and OPSS is unresolved throughout ⚠',
+  ],
+};
+
+const channels = [
+  ['GOV.UK guidance', 'EA / OPSS websites', 'BCS scheme sites'],
+  ['Paper form → EA', 'NPWD login / PIN', 'EA Excel tracker'],
+  ['NPWD registration', 'WorldPay (£30)', 'Email – rejections'],
+  ['NPWD POM form', 'NPWD BCS Excel upload', 'BCS member portal'],
+  ['NPWD Excel upload', 'ABTO Reg 66 returns'],
+  ['NPWD evidence notes', 'NPWD obligation view', 'Email – evidence pack ⚠'],
+  ['NPWD PDF reports', 'SmartView plugin', 'Email – devolved sharing'],
+  ['Email throughout ⚠', 'Excel 2013 ⚠', 'No API anywhere ⚠'],
+];
+
+// ── Substation step counts ────────────────────────
+// Number of numbered steps per actor per stage (from mural content).
+// Substations rendered = stepCounts - 1 (station itself is the final step).
+const stepCounts = {
+  //        s0  s1  s2  s3  s4  s5  s6  s7
+  sp:   [  5,  2,  5,  0,  0,  0,  6,  4],
+  lp:   [  6,  3,  5,  2,  0,  2,  6,  4],
+  ia:   [  5,  2,  5,  2,  0,  1,  6,  4],
+  bcs:  [  1,  2,  5,  4,  2,  4,  4,  2],
+  abto: [  0,  2,  0,  0,  5,  4,  2,  2],
+  ea:   [  1,  3,  5,  3,  2,  7, 10,  3],
+  opss: [  0,  0,  2,  1,  0,  1,  2,  1],
+};
+
+// ── SVG helpers ───────────────────────────────────
+const NS = 'http://www.w3.org/2000/svg';
+
+function mk(tag, attrs = {}) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+
+function svgText(parent, x, y, str, attrs = {}) {
+  const t = mk('text', { x, y, 'text-anchor': 'middle', ...attrs });
+  t.textContent = str;
+  parent.appendChild(t);
+  return t;
+}
+
+function append(...els) { els.forEach(e => svgEl.appendChild(e)); }
+
+// ── Draw SVG ─────────────────────────────────────
+
+// White background
+append(mk('rect', { width: SVG_W, height: SVG_H, fill: '#ffffff' }));
+
+// Stage column alternating tint
+stages.forEach((_, i) => {
+  if (i % 2 === 0) {
+    append(mk('rect', {
+      x: LABEL_W + i * STAGE_W, y: 0,
+      width: STAGE_W, height: SVG_H,
+      fill: '#f8fafc', opacity: 0.7,
+    }));
+  }
+});
+
+// Stage header band
+append(mk('rect', { x: LABEL_W, y: 0, width: N_STAGES * STAGE_W, height: HDR_H, fill: '#f1f5f9' }));
+
+// Stage labels in header
+stages.forEach((s, i) => {
+  const x = sx(i);
+  // Coloured left border tab
+  append(mk('rect', { x: LABEL_W + i * STAGE_W, y: 0, width: 3, height: HDR_H, fill: s.color }));
+
+  svgText(svgEl, x, 16, `STAGE ${String(i + 1).padStart(2, '0')}`, {
+    'font-size': '8', 'font-weight': '700', 'letter-spacing': '0.1em',
+    fill: s.color, opacity: '0.7',
+  });
+  svgText(svgEl, x, 32, s.name, {
+    'font-size': '12', 'font-weight': '700', fill: s.color,
+  });
+  svgText(svgEl, x, 44, s.sub, {
+    'font-size': '9', fill: '#6b7280',
+  });
+});
+
+// Hairline below header
+append(mk('line', { x1: LABEL_W, y1: HDR_H, x2: SVG_W, y2: HDR_H, stroke: '#e2e8f0', 'stroke-width': 1 }));
+
+// Actor label panels
+actors.forEach((a, ai) => {
+  const y = ay(ai);
+  append(mk('rect', { x: 2, y: y - 18, width: LABEL_W - 14, height: 36, rx: 5, fill: a.color, opacity: 0.07 }));
+  append(mk('rect', { x: 2, y: y - 18, width: 5, height: 36, rx: 3, fill: a.color }));
+  const t = mk('text', {
+    x: LABEL_W - 16, y: y + 5,
+    'text-anchor': 'end', 'font-size': '12', 'font-weight': '600', fill: '#1e293b',
+  });
+  t.textContent = a.label;
+  svgEl.appendChild(t);
+});
+
+// Horizontal actor lines
+actors.forEach((a, ai) => {
+  const y = ay(ai);
+  append(mk('line', {
+    x1: LABEL_W, y1: y, x2: LABEL_W + N_STAGES * STAGE_W, y2: y,
+    stroke: a.color, 'stroke-width': 3.5, 'stroke-opacity': 0.22,
+  }));
+});
+
+// NPWD vertical interchange lines (stages 1–6)
+[1, 2, 3, 4, 5, 6].forEach(si => {
+  const x = sx(si);
+  const y1 = ay(0) - 16;
+  const y2 = ay(4) + 16;
+  append(mk('line', { x1: x, y1, x2: x, y2, stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '5 3' }));
+  svgText(svgEl, x, y1 - 5, 'NPWD', {
+    'font-size': '7', 'font-weight': '700', 'letter-spacing': '0.06em', fill: '#94a3b8',
+  });
+});
+
+// ── Stations ──────────────────────────────────────
+actors.forEach((a, ai) => {
+  const y = ay(ai);
+
+  stages.forEach((s, si) => {
+    const x       = sx(si);
+    const type    = types[a.id][si];
+    const hasGap  = gaps.has(`${a.id}-${si}`);
+    const desc    = taskDesc[a.id][si];
+    const isPrimary = (primaryActor[si] === ai) && type === 'A';
+
+    // Substation dots — sub-steps leading up to this station (type A only)
+    if (type === 'A') {
+      const n       = (stepCounts[a.id] ?? [])[si] ?? 0;
+      const numSubs = Math.max(0, n - 1);
+      if (numSubs > 0) {
+        const fromX = si === 0 ? LABEL_W + 10 : sx(si - 1) + 15;
+        const toX   = isPrimary ? x - 65 : x - 17;
+        const avail = toX - fromX;
+        if (avail > 10) {
+          const cap  = Math.min(numSubs, Math.floor(avail / 7));
+          if (cap > 0) {
+            const step = avail / (cap + 1);
+            for (let k = 1; k <= cap; k++) {
+              append(mk('circle', {
+                cx: fromX + k * step, cy: y,
+                r: 3.5, fill: a.color, opacity: 0.42,
+              }));
+            }
+          }
+        }
+      }
+    }
+
+    // Pass-through: tiny dot only
+    if (type === 'P') {
+      append(mk('circle', {
+        cx: x, cy: y, r: 4,
+        fill: '#e2e8f0', stroke: a.color, 'stroke-width': 1.5, 'stroke-opacity': 0.4,
+      }));
+      return;
+    }
+
+    const g = mk('g', { style: 'cursor:pointer' });
+
+    if (isPrimary) {
+      // Pill station — stage name on actor line
+      const PILL_W = 118, PILL_H = 28;
+      g.appendChild(mk('rect', {
+        x: x - PILL_W / 2, y: y - PILL_H / 2,
+        width: PILL_W, height: PILL_H, rx: 14,
+        fill: a.color,
+      }));
+      const pt = mk('text', {
+        x, y: y + 4.5,
+        'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700',
+        fill: 'white', 'pointer-events': 'none',
+      });
+      pt.textContent = s.short;
+      g.appendChild(pt);
+
+    } else if (type === 'O') {
+      // Off-system: hollow dashed circle
+      g.appendChild(mk('circle', {
+        cx: x, cy: y, r: 11,
+        fill: '#f8fafc', stroke: a.color,
+        'stroke-width': 2, 'stroke-dasharray': '4 3',
+      }));
+      const arrow = mk('text', { x, y: y + 4, 'text-anchor': 'middle', 'font-size': '10', fill: a.color });
+      arrow.textContent = '↗';
+      g.appendChild(arrow);
+
+    } else {
+      // Active: solid filled circle
+      g.appendChild(mk('circle', { cx: x, cy: y, r: 11, fill: a.color }));
+      g.appendChild(mk('circle', { cx: x, cy: y, r: 4, fill: 'white', opacity: 0.9 }));
+    }
+
+    // Gap badge
+    if (hasGap) {
+      const bx = isPrimary ? x + 62 : x + 10;
+      const by = isPrimary ? y - 14 : y - 9;
+      g.appendChild(mk('circle', { cx: bx, cy: by, r: 7, fill: '#dc2626' }));
+      const bang = mk('text', {
+        x: bx, y: by + 3.5,
+        'text-anchor': 'middle', 'font-size': '9', 'font-weight': '700', fill: 'white',
+      });
+      bang.textContent = '!';
+      g.appendChild(bang);
+    }
+
+    // Invisible hit area for tooltip
+    if (isPrimary) {
+      g.appendChild(mk('rect', { x: x - 62, y: y - 20, width: 124, height: 40, fill: 'transparent' }));
+    } else {
+      g.appendChild(mk('circle', { cx: x, cy: y, r: 20, fill: 'transparent' }));
+    }
+
+    // Tooltip
+    g.addEventListener('mouseenter', () => {
+      tt.style.display = 'block';
+      const gapNote = hasGap ? `<div class="gap-note">⚠ Known gap or pain point</div>` : '';
+      tt.innerHTML = `<strong>${a.label} · Stage ${si + 1}: ${s.name}</strong>${desc}${gapNote}`;
+    });
+    g.addEventListener('mousemove', e => {
+      const offX = e.clientX > window.innerWidth - 340 ? -340 : 18;
+      tt.style.left = (e.clientX + offX) + 'px';
+      tt.style.top  = (e.clientY - 8) + 'px';
+    });
+    g.addEventListener('mouseleave', () => { tt.style.display = 'none'; });
+
+    svgEl.appendChild(g);
+  });
+});
+
+// ── Task grid (HTML below SVG) ────────────────────
+stages.forEach((s, si) => {
+  const col = document.createElement('div');
+  col.className = 'tg-col';
+
+  // Header
+  col.innerHTML = `
+    <div class="tg-header">
+      <span class="tg-dot" style="background:${s.color}">${String(si + 1).padStart(2, '0')}</span>
+      <span class="tg-stage-name">${s.name}</span>
+    </div>
+  `;
+
+  // Actor rows
+  actors.forEach(a => {
+    const type   = types[a.id][si];
+    const desc   = taskDesc[a.id][si];
+    const hasGap = gaps.has(`${a.id}-${si}`);
+    const isSkip = type === 'P' || desc.startsWith('—');
+
+    const row = document.createElement('div');
+    row.className = 'tg-row' + (hasGap ? ' gap' : '') + (isSkip ? ' skip' : '');
+
+    const shortLabel = a.id === 'ia' ? 'I/A' : a.id.toUpperCase();
+    const gapPrefix  = hasGap ? '<span class="tg-gap-flag">⚠ </span>' : '';
+
+    row.innerHTML = `
+      <span class="actor-chip ${a.chip}">${shortLabel}</span>
+      <span>${gapPrefix}${desc}</span>
+    `;
+    col.appendChild(row);
+  });
+
+  // Channel chips
+  const chDiv = document.createElement('div');
+  chDiv.className = 'tg-channels';
+  chDiv.innerHTML = '<strong style="color:#475569">Channels:</strong> ' +
+    channels[si].map(c => {
+      const isGap = c.includes('⚠');
+      const label = c.replace(' ⚠', '');
+      return isGap
+        ? `<span style="color:#b91c1c;font-weight:600">⚠ ${label}</span>`
+        : label;
+    }).join(' · ');
+  col.appendChild(chDiv);
+
+  tgEl.appendChild(col);
+});
+</script>
+</body>
+</html>

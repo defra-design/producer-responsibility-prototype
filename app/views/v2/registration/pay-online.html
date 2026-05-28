@@ -1,17 +1,33 @@
-{% extends "/layouts/v2.html" %}
+{% extends "/layouts/testing.html" %}
 
 {% block pageTitle %}
   Pay online – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block content %}
-<span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
-<h1 class="govuk-heading-l">
-  Pay online through GOV.UK
-</h1>
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
 
-<form method="POST" action="payment-card-details">
-  <button class="govuk-button">Pay online now</button>
-</form>
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">[Size] producer [YYYY] registration</span>
+    <h1 class="govuk-heading-l">
+      Pay online through GOV.UK
+    </h1>
+    <p class="govuk-body">Pay the registration fee of <strong>£8,290.00 </strong> direct using the GOV.UK secure payments service.</p>
+    <p class="govuk-body">Your application payment reference:
+    <strong>222019EFGF</strong>
+    </p>
+    <form method="POST" action="payment-card-details">
+      <button class="govuk-button">Pay online now</button>
+    </form>
+
+    <p class="govuk-body">
+        <a href="task-list-4" class="govuk-link">View registration steps</a>
+      </p>
+  </div>
+</div>
 
 {% endblock %}

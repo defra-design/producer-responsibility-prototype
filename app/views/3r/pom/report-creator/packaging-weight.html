@@ -1,0 +1,79 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+
+    <form method="POST" action="/3r/pom/report-creator/packaging-weight-answer">
+
+      <h1 class="govuk-heading-l">What is the weight of the packaging?</h1>
+
+      {{ govukInput({
+        id: "packaging-weight",
+        name: "packaging-weight",
+        label: {
+          text: "Weight in kilograms (kg)"
+        },
+        hint: {
+          text: "Enter the total weight of this packaging type that you supply."
+        },
+        classes: "govuk-input--width-10",
+        suffix: {
+          text: "kg"
+        },
+        inputmode: "decimal",
+        spellcheck: false
+      }) }}
+
+      {% if data['drinks-container'] == 'yes' %}
+      {{ govukInput({
+        id: "drinks-container-units",
+        name: "drinks-container-units",
+        label: {
+          text: "Number of drinks container units"
+        },
+        hint: {
+          text: "Enter the total number of drinks container units."
+        },
+        classes: "govuk-input--width-10",
+        inputmode: "numeric",
+        spellcheck: false
+      }) }}
+      {% endif %}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

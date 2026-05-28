@@ -1,0 +1,339 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+  R17 Prototype - Table of Contents
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'Table of contents'
+  }) }}
+
+  {{ govukBackLink({
+    text: "Back",
+    href: "/#r17"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Contents</h1>
+    <p class="govuk-body-l">CSO small producer registration journey</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Entry points</h2>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2">Start (DEV)</a>' },
+          { text: "Development version - stable for delivery" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/testing">Start (R&D)</a>' },
+          { text: "Research & design version - experimental" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration">Register your members (DEV)</a>' },
+          { text: "Registration landing page" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/subsidiaries">Subsidiaries</a>' },
+          { text: "Manage subsidiary IDs and subsidiary list" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/testing/registration">Register your members (R&D)</a>' },
+          { text: "Registration landing page - experimental" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Registration journey (DEV)</h2>
+
+    <h3 class="govuk-heading-m">File upload</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/org-details">Organisation details</a>' },
+          { text: "Upload organisation details CSV file" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/org-details-errors">Organisation details - errors</a>' },
+          { text: "Error state - fix errors and re-upload" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/org-details-success">Organisation details - success</a>' },
+          { text: "Success - file uploaded, optional brand/partner upload" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/brand-details">Brand details</a>' },
+          { text: "Upload brand details CSV file" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/brand-success">Brand details - success</a>' },
+          { text: "Brand file uploaded successfully" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/partner-details">Partner details</a>' },
+          { text: "Upload partner details CSV file" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/partner-success">Partner details - success</a>' },
+          { text: "Partner file uploaded successfully" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Review and submit</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/summary-of-uploads">Summary of uploads</a>' },
+          { text: "Review uploaded files before submission" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/declaration">Declaration</a>' },
+          { text: "Confirm and submit files to regulator" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/files-submitted">Files submitted</a>' },
+          { text: "Confirmation - files submitted successfully" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Payment</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee">Registration fee</a>' },
+          { text: "View registration fee amount" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee-clr">Registration fee (closed loop)</a>' },
+          { text: "Direct producer – closed loop packaging waste" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee-cso-lrg">Registration fees (CSO, large producer)</a>' },
+          { text: "Compliance scheme – large producer breakdown" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee-cso-sml">Registration fees (CSO, small producer)</a>' },
+          { text: "Compliance scheme – small producer breakdown" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee-direct-lrg">Registration fees (direct, large producer)</a>' },
+          { text: "Direct producer – large producer breakdown" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/reg-fee-direct-sml">Registration fees (direct, small producer)</a>' },
+          { text: "Direct producer – small producer breakdown" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/how-to-pay">How to pay</a>' },
+          { text: "Choose payment method" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-online">Pay online</a>' },
+          { text: "Online card payment option" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/payment-card-details">Card details</a>' },
+          { text: "Enter card payment details" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/confirm-payment">Confirm payment</a>' },
+          { text: "Review and confirm payment" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/payment-success">Payment success</a>' },
+          { text: "Payment completed successfully" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-bank-transfer">Bank transfer (England)</a>' },
+          { text: "Pay by bank transfer - Environment Agency" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-bank-transfer-sc">Bank transfer (Scotland)</a>' },
+          { text: "Pay by bank transfer - SEPA" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-bank-transfer-cy">Bank transfer (Wales)</a>' },
+          { text: "Pay by bank transfer - Natural Resources Wales" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-bank-transfer-ni">Bank transfer (Northern Ireland)</a>' },
+          { text: "Pay by bank transfer - DAERA/NIEA" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/pay-by-phone">Pay by phone</a>' },
+          { text: "Pay by phone instructions" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Status pages</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/dashboard">Direct producer dashboard</a>' },
+          { text: "Registration card states" }
+        ]
+      ]
+    }) }}
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index">Registration home</a>' },
+          { text: "Registration landing - default state" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-pending">Pending</a>' },
+          { text: "Registration submitted - awaiting approval" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-bank-or-phone-transfer">Bank/phone transfer</a>' },
+          { text: "Awaiting payment by bank/phone" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-complete">Complete</a>' },
+          { text: "Registration complete" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-complete-granted">Complete (granted)</a>' },
+          { text: "Registration complete (granted)" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-cancelled">Cancelled</a>' },
+          { text: "Registration cancelled by regulator" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-queried">Queried</a>' },
+          { text: "Registration queried - issue identified" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/index-refused">Refused</a>' },
+          { text: "Registration refused by regulator" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Task lists</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/task-list">Task list</a>' },
+          { text: "Registration task list - initial state" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/task-list-2">Task list 2</a>' },
+          { text: "Task list - in progress" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/task-list-3">Task list 3</a>' },
+          { text: "Task list - further progress" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/v2/registration/task-list-4">Task list 4</a>' },
+          { text: "Task list - near completion" }
+        ]
+      ]
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-l">Registration journey (R&D)</h2>
+
+    <p class="govuk-body">Experimental versions for usability testing.</p>
+
+    <h3 class="govuk-heading-m">Variants</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/testing/registration/reg-fee_v1">Registration fee v1</a>' },
+          { text: "Registration fee variant 1" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/testing/registration/reg-fee_v2">Registration fee v2</a>' },
+          { text: "Registration fee variant 2" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Core pages (R&D)</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/testing/registration/org-details">Organisation details</a>' },
+          { text: "Upload organisation details - R&D version" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/testing/registration/declaration">Declaration</a>' },
+          { text: "Declaration page - R&D version" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/testing/registration/files-submitted">Files submitted</a>' },
+          { text: "Confirmation - R&D version" }
+        ]
+      ]
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}
+
+

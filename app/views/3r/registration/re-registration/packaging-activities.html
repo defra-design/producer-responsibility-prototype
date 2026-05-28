@@ -1,0 +1,163 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your packaging activities – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "addresses"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="brands">
+
+      <h1 class="govuk-heading-l">Your packaging activities and obligations</h1>
+
+      <h2 class="govuk-heading-m">Activities you perform</h2>
+
+      {{ govukCheckboxes({
+        name: "packaging-activities",
+        fieldset: {
+          legend: {
+            text: "",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "Select all that apply"
+        },
+        items: [
+          {
+            value: "SO",
+            text: "Supplying: you supply packaging to organisations in the UK",
+            checked: data['packaging-activities'] and "SO" in data['packaging-activities']
+          },
+          {
+            value: "PF",
+            text: "Packing/Filling: you pack or fill packaging with goods",
+            checked: data['packaging-activities'] and "PF" in data['packaging-activities']
+          },
+          {
+            value: "IM",
+            text: "Importing: you import packaging or packaged goods into the UK",
+            checked: data['packaging-activities'] and "IM" in data['packaging-activities']
+          },
+          {
+            value: "SE",
+            text: "Selling empty packaging: you sell empty packaging directly to consumers",
+            checked: data['packaging-activities'] and "SE" in data['packaging-activities']
+          },
+          {
+            value: "HL",
+            text: "Hiring or loaning: you hire or loan out reusable packaging to UK organisations",
+            checked: data['packaging-activities'] and "HL" in data['packaging-activities']
+          },
+          {
+            value: "OM",
+            text: "Online marketplace: you own an online marketplace that allows non-UK organisations to sell packaged products in the UK",
+            checked: data['packaging-activities'] and "OM" in data['packaging-activities']
+          },
+          {
+            value: "SL",
+            text: "Selling to consumers: you sell empty or filled packaging directly to end consumers",
+            checked: data['packaging-activities'] and "SL" in data['packaging-activities']
+          }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Your obligations</h2>
+
+      {{ govukRadios({
+        name: "produce-blank-packaging-flag",
+        fieldset: {
+          legend: {
+            text: "Do you put packaging on the market which has no brand names, identifying marks or trademarks?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['produce-blank-packaging-flag'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['produce-blank-packaging-flag'] == "no" or not data['produce-blank-packaging-flag']
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        name: "liable-for-disposal-costs-flag",
+        fieldset: {
+          legend: {
+            text: "Do you place household packaging on the market?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "This determines if you are liable for disposal costs"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['liable-for-disposal-costs-flag'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['liable-for-disposal-costs-flag'] == "no" or not data['liable-for-disposal-costs-flag']
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        name: "meet-reporting-requirements-flag",
+        fieldset: {
+          legend: {
+            text: "Can you confirm that you are able to oversee the process for this organisation to report its packaging activities?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['meet-reporting-requirements-flag'] == "yes" or not data['meet-reporting-requirements-flag']
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['meet-reporting-requirements-flag'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

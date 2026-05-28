@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set signInEmail = data['email'] or "jim.wilson@gmail.com" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/check-details">
+
+      <span class="govuk-caption-l">Create an account</span>
+      <h1 class="govuk-heading-l">What is your telephone number?</h1>
+
+      <p class="govuk-body">We ask for this in case we need to call you directly with any queries about your account.</p>
+
+      {{ govukInput({
+        label: {
+          text: "Telephone number"
+        },
+        hint: {
+          text: "For international numbers include the country code"
+        },
+        id: "telephone",
+        name: "telephone",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukInsetText({
+        html: 'We may also contact you by email. We\'ll do this using the address you registered with for your GOV.UK account: <strong>' + (signInEmail | e) + '</strong>'
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

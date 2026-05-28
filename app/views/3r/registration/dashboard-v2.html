@@ -1,0 +1,128 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukNotificationBanner({
+      titleText: "Important",
+      html: "<p class=\"govuk-notification-banner__heading\">2026 small producer registration window is open</p><p class=\"govuk-body\">Applications must be submitted on or before <strong>1 April 2026</strong>.</p>"
+    }) }}
+  </div>
+</div>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <span class="govuk-caption-l">Small producer</span>
+    <h1 class="govuk-heading-l">Direct Producer Ltd</h1> 
+    </div>
+    </div>
+    <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+    <form action="account-details-summary" method="post">
+      {{ govukRadios({
+        name: "producer-size",
+        fieldset: {
+          legend: {
+            text: "Do you want to register for 2026 now?",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "small",
+            text: "Yes, continue to register as a small producer",
+            conditional: {
+              html: '
+                <ul class="govuk-list govuk-list--number">
+                  <li>Check and confirm your organisation details are up to date</li>
+                  <li>Upload your full years packaging data for 2025</li>
+                  <li>Pay your registration fees</li>
+                  <li>Submit your registration application</li>
+                </ul>
+              '
+            }
+          },
+          {
+            value: "large",
+            text: "Yes, change registration to a large producer",
+            conditional: {
+              html: '
+                <ul class="govuk-list govuk-list--number">
+                  <li>Check and confirm your organisation details are up to date</li>
+                  <li>Upload your second half years packaging data for 2025</li>
+                  <li>Pay your registration and late fees</li>
+                  <li>Submit your registration application</li>
+                </ul>
+              '
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "not-required",
+            text: "No, the organisation no longer meets the threshold to register as a small or large producer"
+          }
+        ]
+      }) }}
+
+      
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+    {{ govukDetails({
+      summaryText: "How should my organisation register?",
+      html: "
+      <p class=\"govuk-body\">You are a <strong>small producer</strong> if your organisation has:</p>
+      <ul class=\"govuk-list govuk-list--bullet\">
+        <li>an annual turnover of £2 million or less, <strong>or</strong></li>
+        <li>handled 50 tonnes or less of packaging in the previous calendar year</li>
+      </ul>
+      <p class=\"govuk-body\">You are a <strong>large producer</strong> if your organisation has:</p>
+      <ul class=\"govuk-list govuk-list--bullet\">
+        <li>an annual turnover of more than £2 million, <strong>and</strong></li>
+        <li>handled more than 50 tonnes of packaging in the previous calendar year</li>
+      </ul>
+      <p class=\"govuk-body\">If your organisation does not meet either threshold, you do not need to register.</p>
+      <p class=\"govuk-body\">If you are unsure, you should check your organisation's accounts and packaging records from the previous calendar year.</p>
+      <p class=\"govuk-body\"><a class=\"govuk-link\" href=\"https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do\" target=\"_blank\" rel=\"noreferrer noopener\">Read more about EPR for packaging on GOV.UK (opens in new tab)</a></p>
+      "
+    }) }}
+
+    
+  <div class="govuk-inset-text">
+    <p class="govuk-body">If your organisation details change, its your responsibility to update them within 28 days.</p>
+    <p><a href="#">View and update your organisation details</a></p>
+  </div>
+  </div>
+  <!--<div class="govuk-grid-column-one-third">
+    <h2 class="govuk-heading-m">What you'll need to do</h2>
+    
+    <ol class="govuk-list govuk-list--number">
+      <li>Check and confirm your organisation details are up to date</li>
+      <li>Upload your full years packaging data for 2025</li>
+      <li>Pay your registration fees</li>
+      <li>Submit your registration application</li>
+    </ol>
+  </div>-->
+</div>
+
+{% endblock %}

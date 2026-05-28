@@ -1,0 +1,65 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/registered-charity-answer">
+
+      {{ govukRadios({
+        name: "registered-charity",
+        fieldset: {
+          legend: {
+            text: "Is your organisation a registered charity?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

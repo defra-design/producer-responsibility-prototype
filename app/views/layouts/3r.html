@@ -1,0 +1,48 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "3r" %}
+{% set version = "3r" %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: serviceName,
+        navigation: [
+            {
+              href: "#",
+              text: "Manage team"
+            },
+            {
+              href: "/3r/account-management",
+              html: 'Account management <!--<span class="hmrc-notification-badge">3</span>-->'
+            },
+            {
+              href: "/3r/",
+              text: "Sign out"
+            },
+            {
+              html: 'English &nbsp; | &nbsp; <a href="#">Cymraeg</a>'
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  (function() {
+    var list = document.querySelector('.govuk-service-navigation__list');
+    if (list) {
+      var lastLi = list.querySelector('li:last-child');
+      if (lastLi) {
+        lastLi.classList.add('app-service-nav__item--end');
+      }
+    }
+  })();
+</script>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  {% include "3r/includes/chatbot.njk" %}
+{% endblock %}

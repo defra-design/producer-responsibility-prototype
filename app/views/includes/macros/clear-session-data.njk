@@ -1,0 +1,73 @@
+{%- from "govuk/components/button/macro.njk" import govukButton -%}
+
+{% macro clearSessionData(params) %}
+{% set showHeading = params.showHeading if params.showHeading !== undefined else true %}
+{% set showDescription = params.showDescription if params.showDescription !== undefined else true %}
+{% set showDivider = params.showDivider if params.showDivider !== undefined else true %}
+
+{% if showDivider %}
+<hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+{% endif %}
+
+{% if showHeading %}
+<h3 class="govuk-heading-s">Clear session data</h3>
+{% endif %}
+
+{% if showDescription %}
+<p class="govuk-body-s">Clears all data entered during this session.</p>
+{% endif %}
+
+<form id="clear-data-form" action="/manage-prototype/clear-data" method="post">
+  {{ govukButton({
+    text: "Clear data",
+    classes: "govuk-button--secondary"
+  }) }}
+</form>
+
+<div id="data-cleared-notification" 
+     role="status" 
+     aria-live="polite" 
+     tabindex="-1"
+     style="display: none; transition: opacity 0.5s ease-out">
+  <strong class="govuk-tag govuk-tag--green">Data cleared</strong>
+</div>
+
+<script>
+  document.getElementById('clear-data-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    sessionStorage.setItem('dataCleared', 'true');
+    fetch('/manage-prototype/clear-data', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      }
+    }).then(function() {
+      window.location.reload();
+    }).catch(function() {
+      window.location.reload();
+    });
+  });
+
+  // Show notification on page load if data was just cleared
+  (function() {
+    if (sessionStorage.getItem('dataCleared') === 'true') {
+      sessionStorage.removeItem('dataCleared');
+      var notification = document.getElementById('data-cleared-notification');
+      notification.style.display = 'inline-block';
+      notification.style.opacity = '1';
+      
+      // Focus for accessibility
+      notification.focus();
+      
+      // Fade out after 3 seconds
+      setTimeout(function() {
+        notification.style.opacity = '0';
+        setTimeout(function() {
+          notification.style.display = 'none';
+        }, 500);
+      }, 3000);
+    }
+  })();
+</script>
+{% endmacro %}
+

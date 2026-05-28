@@ -1,0 +1,78 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Small producer reporting requirements – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Small producer reporting requirements",
+      html: "Your reporting requirements are simplified"
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">What you must report</h2>
+
+    <p class="govuk-body">As a small producer, you must report:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the <strong>total weight</strong> of packaging you have handled</li>
+      <li><strong>drinks containers</strong> separately as 'Household drinks container'</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">What you do not need to report</h2>
+
+    <p class="govuk-body">You do not need to:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>split your packaging into household and non-household categories</li>
+      <li>report recyclability data for each material</li>
+      <li>report packaging that commonly ends up in public bins separately</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "Drinks containers must always be reported separately, regardless of where they end up."
+    }) }}
+
+    <h2 class="govuk-heading-m">Data file columns to use</h2>
+
+    <p class="govuk-body">Record your packaging data in these columns:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Total packaging weight</li>
+      <li>Household drinks container (for any drinks containers)</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Check another material",
+      href: "/3r/check-packaging-reporting/v1/start"
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">Read the full guidance on EPR reporting requirements (opens in new tab)</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

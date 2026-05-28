@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% set serviceName = "Report packaging data" %}
+
+{% block pageTitle %}
+  Sign in – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: 'Waste and Circular Economy',
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Sign in</h1>
+
+    <form>
+
+      {{ govukInput({
+        label: {
+          text: "Email address"
+        },
+        id: "email-address",
+        name: "email-address",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false
+      }) }}
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="password">
+          Password
+        </label>
+        <div class="govuk-input__wrapper">
+          <input class="govuk-input" id="password" name="password" type="password" autocomplete="current-password">
+          <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="toggle-password" aria-label="Show password" style="margin-bottom: 0; margin-left: 10px;">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <!--{{ govukButton({
+        text: "Sign in",
+        href: '/3r/enrolment/registered-charity'
+      }) }}-->
+      {{ govukButton({
+        text: "Sign in",
+        href: '/3r/circular-economy'
+      }) }}
+    </form>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="#">I've forgotten my password</a>
+    </p>
+
+    <h2 class="govuk-heading-m">Create a new account</h2>
+
+    <p class="govuk-body">
+      If you don't already have one, <a class="govuk-link" href="#">create a new account</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,15 +1,31 @@
 {% extends "layouts/main.html" %}
 
 {% set pageName="Home" %}
+{%- from "govuk/components/tag/macro.njk" import govukTag -%}
+{%- from "includes/macros/clear-session-data.njk" import clearSessionData -%}
+
+{% block beforeContent %}
+    {{ govukPhaseBanner({
+      tag: {
+        text: "Prototype"
+      },
+      html: ' '
+    }) }}
+{% endblock %}
 
 {% block content %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">Prototype</span>
+  <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-xl">
-      {{ serviceName }}
+      {{ serviceName }} prototype
     </h1>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
     <h2 class="govuk-heading-l">In design</h2>
 
     <ul class="govuk-task-list">
@@ -26,39 +42,346 @@
       </li>
   
     </ul>
-    
-    <h2 class="govuk-heading-l">Release 17</h2>
 
-    <ul class="govuk-task-list">
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          <a class="govuk-link govuk-task-list__link" href="/v2/" aria-describedby="before-you-start-1-status">
-          Increment 1</a>
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-1-status">
-          11/2025
-        </div>
+    {% set r17Html %}
+    <h2 class="govuk-heading-l">Azure platform</h2>
+    <p class="govuk-body"><a href="r17/contents">Table of contents</a></p>
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "DEV",
+        classes: "govuk-tag--green"
+      }) }}
+      Development
+    </h3>
+    <p class="govuk-body">Stable version for delivery</p>
+    <p class="govuk-hint">Last updated: April 2026</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="v2/sign-in">Sign-in (no JS)</a>
       </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          <a class="govuk-link govuk-task-list__link" href="testing" aria-describedby="before-you-start-1-status">
-          Design iteration from usability testing</a>
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-1-status">
-          11/2025
-        </div>
-      </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
-        <div class="govuk-task-list__name-and-hint">
-          <a href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" target="_blank">Baseline for CSO Small producer registration (Option 1)</a><br> 
-          <i>Design by ATOS. PW:steel-glass-paper</i>
-        </div>
-        <div class="govuk-task-list__status" id="before-you-start-2-status">
-            10/2025
-        </div>
+      <li>
+        <a class="govuk-link" href="v2">CSO small producer registration — e2e</a>
       </li>
     </ul>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "R&D",
+        classes: "govuk-tag--blue"
+      }) }}
+      Research and design
+    </h3>
+    <p class="govuk-body">Experimental design and usability testing</p>
+    <p class="govuk-hint">Last updated: November 2025</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="testing">CSO small producer registration — WiP</a>
+      </li>
+      <li>
+        <a class="govuk-link" href="testing/registration/reg-fee_v1">Reg fee v1</a> | <a class="govuk-link" href="testing/registration/reg-fee_v2">Reg fee v2</a>
+      </li>
+      <li>
+        <a class="govuk-link" href="testing/schema-relationships.html" target="_blank">CSV file data schema relationships</a>
+      </li>
+      <li>
+        <a class="govuk-link" href="testing/epr-producer-public-register.html" target="_blank">Producer register dashboard</a>
+      </li>
+    </ul>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "Atos",
+        classes: "govuk-tag--grey"
+      }) }}
+      Baseline prototype
+    </h3>
+    <p class="govuk-hint">Last updated: October 2025</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="https://defra-cpr-prototype.herokuapp.com/compliance-scheme/homepage" rel="noreferrer noopener" target="_blank">CSO small producer registration — Baseline (Option 1) (opens in new tab)</a>
+        <br>
+        <span class="govuk-hint">Password: steel-glass-paper</span>
+      </li>
+    </ul>
+    {% endset %}
+
+    {% set threeRsHtml %}
+    <h2 class="govuk-heading-l">Service redesign</h2>
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "R&D",
+        classes: "govuk-tag--blue"
+      }) }}
+      Research and design
+    </h3>
+    <p class="govuk-body">Experimental design work and testing</p>
+    <p class="govuk-hint">Last updated: March 2026</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a href="3r/scenario-v2">S&T - 3 March 2026</a></li>
+      <li><a href="3r/scenario">S&T - 17 February 2026</a></li>
+    </ul>
+
+    <div class="govuk-grid-row app-card-row">
+      <div class="govuk-grid-column-one-third">
+        <h2 class="govuk-heading-m">
+          Common journeys
+        </h2>
+        <ul class="govuk-list govuk-list--bullet">
+          <li><a href="/3r/govuk/">GOV.UK start page</a></li>
+          <li>Account creation</li>
+          <li>User enrolment</li> 
+          <li>Disposal fees and payment</li>
+          <li>
+            <a class="govuk-link" href="3r/dashboard-producer">Guidance</a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <h2 class="govuk-heading-m">
+          Direct producers
+        </h2>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            <a href="/3r/check-if-my-business-needs-to-register-for-epr/v4/start">Check if you need to register for EPR</a>
+          </li>
+          <li>
+            <a href="/3r/check-packaging-reporting/v2/start">Check if you need to report packaging</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/">Login</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/enrolment/registered-charity">Business enrolment</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/dashboard-producer-1">Confirm registration</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/dashboard-producer-2">Report packaging</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/obligations">Manage recycling notes</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="/3r/account-management">Account management</a>
+          </li>
+        </ul>      
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <h2 class="govuk-heading-m">
+          Compliance schemes
+        </h2>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            Business enrolment
+          </li>
+          <li>
+            <a class="govuk-link" href="3r/dashboard-cso">Dashboard</a>
+          </li>
+          <li>Annual and member registration</li> 
+        </ul>
+      </div>
+    </div>
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+  <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "SD",
+        classes: "govuk-tag--purple"
+      }) }}
+      Service design artefacts
+    </h3>
+    <p class="govuk-body">Blueprints, data models and discovery artefacts across batteries, packaging and cross-EPR streams.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/SD/">EPR design playground →</a></p>
+
+    <!--
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-third">
+        <h4 class="govuk-heading-s">Direct producers</h4>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            <a class="govuk-link" href="3r/">Enrolment</a>
+          </li>
+          <li>
+            <a class="govuk-link" href="3r/dashboard">Dashboard</a>
+          </li>
+          <li>Registration</li> 
+        </ul>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <h4 class="govuk-heading-s">CSOs</h4>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            Enrolment
+          </li>
+          <li>
+            <a class="govuk-link" href="3r/dashboard-cso">Dashboard</a>
+          </li>
+          <li>Registration</li> 
+        </ul>
+      </div>
+        <div class="govuk-grid-column-one-third">
+        <h4 class="govuk-heading-s">Common</h4>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>
+            Account creation
+          </li>
+          <li>User enrolment</li> 
+          <li>Account management and delegaton</li>
+          <li>Subsidiary management</li>
+          <li>Packaging data submission</li> 
+          <li>Disposal fees and payment</li> 
+        </ul>
+      </div>
+
+    </div>-->
+    {% endset %}
+
+    {{ govukTabs({
+      items: [
+        {
+          label: "Azure",
+          id: "r17",
+          panel: {
+            html: r17Html
+          }
+        },
+        {
+          label: "Redesign",
+          id: "three-rs",
+          panel: {
+            html: threeRsHtml
+          }
+        }
+      ]
+    }) }}
+  </div>
+  <div class="govuk-grid-column-one-quarter">
+    <h2 class="govuk-heading-m">Prototype settings</h2>
+    <div id="prototype-settings">
+      <form id="settings-form">
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Error validation
+            </legend>
+            <p class="govuk-body-s">Route related validation errors are always on. Session data is cleared on change.</p>
+            <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="validation-on" name="errorValidation" type="radio" value="on">
+                <label class="govuk-label govuk-radios__label" for="validation-on">
+                  On
+                </label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="validation-off" name="errorValidation" type="radio" value="off" checked>
+                <label class="govuk-label govuk-radios__label" for="validation-off">
+                  Off
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Chatbot
+            </legend>
+            <p class="govuk-body-s">When on, the help chatbot is visible on 3r pages. When off, it is hidden.</p>
+            <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hide-chatbot-on" name="hideChatbot" type="radio" value="on">
+                <label class="govuk-label govuk-radios__label" for="hide-chatbot-on">On</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hide-chatbot-off" name="hideChatbot" type="radio" value="off" checked>
+                <label class="govuk-label govuk-radios__label" for="hide-chatbot-off">Off</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+      <script>
+        (function() {
+          var savedSetting = localStorage.getItem('errorValidation');
+          if (savedSetting === 'on') {
+            document.getElementById('validation-on').checked = true;
+            document.getElementById('validation-off').checked = false;
+          }
+          var savedChatbot = localStorage.getItem('hideChatbot');
+          if (savedChatbot === 'on') {
+            var onEl = document.getElementById('hide-chatbot-on');
+            var offEl = document.getElementById('hide-chatbot-off');
+            if (onEl) onEl.checked = true;
+            if (offEl) offEl.checked = false;
+          }
+          
+          // Sync localStorage setting to session on page load
+          if (savedSetting) {
+            fetch('/prototype-settings/error-validation', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ errorValidation: savedSetting })
+            });
+          }
+          
+          document.querySelectorAll('input[name="errorValidation"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+              var newValue = this.value;
+              localStorage.setItem('errorValidation', newValue);
+              
+              // Save to session then clear other session data and reload
+              fetch('/prototype-settings/error-validation', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ errorValidation: newValue })
+              }).then(function() {
+                return fetch('/manage-prototype/clear-data', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                  }
+                });
+              }).then(function() {
+                // Re-save the setting after clearing (since clear-data wipes everything)
+                return fetch('/prototype-settings/error-validation', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json'
+                  },
+                  body: JSON.stringify({ errorValidation: newValue })
+                });
+              }).then(function() {
+                window.location.reload();
+              }).catch(function() {
+                window.location.reload();
+              });
+            });
+          });
+          document.querySelectorAll('input[name="hideChatbot"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+              var v = this.value;
+              localStorage.setItem('hideChatbot', v);
+              window.location.reload();
+            });
+          });
+        })();
+      </script>
+      {{ clearSessionData({}) }}
+    </div>
   </div>
 </div>
+
 
 {% endblock %}

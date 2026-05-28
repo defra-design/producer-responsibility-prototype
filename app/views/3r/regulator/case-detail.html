@@ -1,0 +1,68 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Case details – Regulator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {% set cases = data['regulator-cases'] or [] %}
+  {% set caseItem = cases | selectattr('id', 'equalto', caseId) | first %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator", href: "/3r/regulator" },
+      { text: "Cases", href: "/3r/regulator/cases" },
+      { text: caseItem.id if caseItem else caseId, href: "#" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set cases = data['regulator-cases'] or [] %}
+{% set caseItem = cases | selectattr('id', 'equalto', caseId) | first %}
+{% if not caseItem %}
+  <p class="govuk-body">Case not found.</p>
+  <p class="govuk-body"><a class="govuk-link" href="/3r/regulator/cases">Back to cases</a></p>
+{% else %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">{{ caseItem.id }}</h1>
+    <p class="govuk-body">{{ caseItem.summary }}</p>
+  </div>
+</div>
+<dl class="govuk-summary-list govuk-summary-list--no-border">
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Producer</dt>
+    <dd class="govuk-summary-list__value"><a class="govuk-link" href="/3r/regulator/producers/{{ caseItem.producerId }}">{{ caseItem.producerName }}</a></dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Type</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.type }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Status</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.status }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Assigned to</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.assignedTo }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Opened</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.openedDate }}</dd>
+  </div>
+  <div class="govuk-summary-list__row">
+    <dt class="govuk-summary-list__key">Due date</dt>
+    <dd class="govuk-summary-list__value">{{ caseItem.dueDate }}</dd>
+  </div>
+</dl>
+<p class="govuk-body"><a class="govuk-link" href="/3r/regulator/submissions">View related submissions</a></p>
+{% endif %}
+
+{% endblock %}

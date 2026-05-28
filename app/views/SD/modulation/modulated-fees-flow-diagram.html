@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulated Fees in PayCal – Flow Diagram</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: "GDS Transport", Arial, sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: #f3f2f1;
+      color: #0b0c0c;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 1.5rem 2rem;
+      outline: 1px solid #b1b4b6;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+      color: #0b0c0c;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #505a5f;
+      margin: 0 0 1.25rem 0;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .step {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.6rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 4px;
+      position: relative;
+    }
+    .step + .arrow,
+    .arrow + .step { margin-top: 0.25rem; }
+    .step.context {
+      background: #f3f2f1;
+      border: 1px solid #b1b4b6;
+      color: #0b0c0c;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .step.calc {
+      background: #1d70b8;
+      color: #fff;
+      border: none;
+    }
+    .step.modulation {
+      background: #912b58;
+      color: #fff;
+      border: none;
+    }
+    .step.gateway {
+      background: #fff;
+      color: #0b0c0c;
+      border: 2px solid #912b58;
+      font-size: 0.8rem;
+    }
+    .step.cap {
+      background: #2e358b;
+      color: #fff;
+      border: none;
+    }
+    .step.output {
+      background: #0b0c0c;
+      color: #fff;
+      border: none;
+    }
+    .arrow {
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #505a5f;
+      flex-shrink: 0;
+    }
+    .step-detail {
+      font-size: 0.75rem;
+      font-weight: 400;
+      margin-top: 2px;
+      opacity: 0.95;
+    }
+    .step.context .step-detail { color: #505a5f; }
+    .formula-block {
+      max-width: 420px;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #f8f8f8;
+      border-left: 4px solid #1d70b8;
+      font-size: 0.85rem;
+    }
+    .formula-block code { background: #f3f2f1; padding: 2px 6px; }
+    .formula-block .main { font-weight: 700; margin-bottom: 0.25rem; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #b1b4b6;
+      font-size: 0.75rem;
+      color: #505a5f;
+    }
+    .legend span { display: flex; align-items: center; gap: 0.35rem; }
+    .legend .swatch { width: 12px; height: 12px; border-radius: 2px; }
+    .legend .swatch.calc { background: #1d70b8; }
+    .legend .swatch.mod { background: #912b58; }
+    .legend .swatch.cap { background: #2e358b; }
+    @media print {
+      body { background: #fff; }
+      .wrapper { outline: 1px solid #0b0c0c; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>How modulated fees fit into PayCal</h1>
+    <p class="subtitle">Flow from base fee to disposal fee (2026 assessment year onwards)</p>
+
+    <div class="flow">
+      <div class="step context">
+        Scope: household packaging · large producers only
+        <div class="step-detail">Effective from 2026 assessment year</div>
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step calc">
+        Node 1: Base amount (pre-modulation)
+        <div class="step-detail">Base Amount = D × (CW / E)</div>
+      </div>
+      <div class="formula-block">
+        <div class="main">Base fee formula</div>
+        <strong>D</strong> = disposal costs (authorities, category) · <strong>CW</strong> = producer weight (t) minus offsets · <strong>E</strong> = total weight (t) minus offsets
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step modulation">
+        Node 2: RAM inputs &amp; modulation
+        <div class="step-detail">Green / Amber / Red → increase, reduce, or leave unchanged</div>
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step gateway">
+        Gateways: A Missing data → Red · B Problematic (EEE, SVHC, EuPIA, PFAS) · C Medical exemption · D Marketplace deferral
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step modulation">
+        Modulated amount
+        <div class="step-detail">Output = variable <strong>A</strong></div>
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step cap">
+        Final validation: modulation cap
+        <div class="step-detail">Σ modulated fees ≤ net efficient disposal costs (no over-recovery)</div>
+      </div>
+      <div class="arrow"></div>
+
+      <div class="step output">
+        Disposal fee
+        <div class="step-detail">Disposal Fee = A + B + C</div>
+      </div>
+      <div class="formula-block">
+        <div class="main">Final PayCal formula</div>
+        <code>A</code> = modulated disposal amount (this flow) · <code>B</code> = public information cost share · <code>C</code> = provision for impairments
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="swatch calc"></span> Base / calculation</span>
+      <span><span class="swatch mod"></span> Modulation</span>
+      <span><span class="swatch cap"></span> Cap / validation</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Based on the answers you've given, you do not need to enrol</h1>
+
+    <p class="govuk-body">This is because your organisation is a charity. Charities are not affected by extended producer responsibility (EPR) for packaging.</p>
+
+  </div>
+</div>
+
+{% endblock %}
+

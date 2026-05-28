@@ -1,0 +1,103 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-annual-turnover'] %}Error: {% endif %}What was your organisation's annual turnover? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: ' '
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v3/insolvency"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-annual-turnover'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select your organisation's annual turnover",
+            href: "#annual-turnover"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/check-registration/v3/annual-turnover-answer">
+
+      {{ govukRadios({
+        name: "annual-turnover",
+        idPrefix: "annual-turnover",
+        fieldset: {
+          legend: {
+            text: "What was your organisation's annual turnover?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Base this on your most recent annual accounts before 7 April of the relevant year."
+        },
+        errorMessage: { text: "Select your organisation's annual turnover" } if data['error-annual-turnover'],
+        items: [
+          {
+            value: "under-1m",
+            text: "Less than £1 million",
+            checked: data['annual-turnover'] == "under-1m"
+          },
+          {
+            value: "1m-to-2m",
+            text: "£1 million to less than £2 million",
+            checked: data['annual-turnover'] == "1m-to-2m"
+          },
+          {
+            value: "2m-plus",
+            text: "£2 million or more",
+            checked: data['annual-turnover'] == "2m-plus"
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "What counts as turnover?",
+        html: '
+          <p class="govuk-body">Turnover is the total value of sales your organisation made during the financial year.</p>
+          <p class="govuk-body">This includes:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>sales of goods and services</li>
+            <li>commissions received</li>
+            <li>tips and gratuities</li>
+          </ul>
+          <p class="govuk-body">It does not include VAT or money from selling business assets.</p>
+        '
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

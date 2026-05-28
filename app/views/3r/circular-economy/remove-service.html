@@ -1,0 +1,85 @@
+{% extends "layouts/3r.html" %}
+
+{% set serviceNames = {
+  'dwt': 'Digital waste tracking',
+  'reprocessors': 'Reprocessors and exporters',
+  'packaging-epr': 'Packaging EPR',
+  'batteries-epr': 'Batteries EPR',
+  'tobacco-epr': 'Tobacco EPR'
+} %}
+
+{% set serviceName = serviceNames[data['service']] or 'Service' %}
+
+{% block pageTitle %}
+  Remove {{ serviceName }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Waste and Circular Economy",
+    navigation: [
+      {
+        href: "#",
+        text: "Organisation details"
+      },
+      {
+        href: "/3r/",
+        text: "Sign out"
+      },
+      {
+        html: "English &nbsp; | &nbsp; <a href='#'>Cymraeg</a>"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/circular-economy"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Remove {{ serviceName }} from your account</h1>
+
+    {{ govukWarningText({
+      text: "If you remove this service, you will lose access to all data and features associated with it.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">Are you sure you want to remove {{ serviceName }} from your organisation's account?</p>
+
+    <p class="govuk-body">If you remove this service:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you will no longer be able to access the service dashboard</li>
+      <li>any draft submissions will be deleted</li>
+      <li>you can add the service again later if needed</li>
+    </ul>
+
+    <form method="POST" action="remove-service-confirm">
+      <input type="hidden" name="service" value="{{ data['service'] }}">
+      
+      <div class="govuk-button-group">
+        {{ govukButton({
+          text: "Remove " + serviceName,
+          classes: "govuk-button--warning"
+        }) }}
+        {{ govukButton({
+          text: "Cancel",
+          href: "/3r/circular-economy",
+          classes: "govuk-button--secondary"
+        }) }}
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

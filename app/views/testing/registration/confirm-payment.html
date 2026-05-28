@@ -1,0 +1,75 @@
+{% extends "/layouts/testing.html" %}
+
+{% block pageTitle %}
+  Confirm your payment – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">
+      Confirm your payment
+    </h1>
+    <div class="govuk-inset-text">
+      <h2 class="govuk-heading-m">Payment summary</h2>
+      <p class="govuk-body">
+        COMPLIANCE LTD <br>Application reference: <strong>222019EFGF</strong>
+      </p>
+      <p class="govuk-body">Total amount:<br><span class="govuk-heading-m govuk-!-margin-bottom-0">£8,290.00</span></p>
+    </div>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Card number
+        </dt>
+        <dd class="govuk-summary-list__value">
+          •••• •••• •••• 7418
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Expiry date
+        </dt>
+        <dd class="govuk-summary-list__value">
+          May 2023
+        </dd>  
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Name on card
+        </dt>
+        <dd class="govuk-summary-list__value">
+          undefined undefined
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Billing address
+        </dt>
+        <dd class="govuk-summary-list__value">
+          72 Guild Street<br>London<br>SE23 6FH
+        </dd>
+      </div>
+    </dl>
+    <form method="POST" action="payment-success">
+      <input type="hidden" name="answers-checked" value="true">
+      <button class="govuk-button" data-module="govuk-button">
+        Confirm payment
+      </button>
+      <br>
+      <p class="govuk-body">
+        <a href="how-to-pay">
+          Cancel payment
+        </a>
+      </p>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

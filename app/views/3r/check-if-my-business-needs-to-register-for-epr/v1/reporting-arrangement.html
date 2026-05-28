@@ -1,0 +1,97 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  How will your organisation register? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-if-my-business-needs-to-register-for-epr/v1/group-threshold"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-registration/v1/reporting-arrangement-answer">
+
+      {{ govukRadios({
+        name: "reporting-arrangement",
+        idPrefix: "reporting-arrangement",
+        fieldset: {
+          legend: {
+            text: "How will your organisation register?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "As part of a corporate group, you can choose how to register and report your data."
+        },
+        items: [
+          {
+            value: "group-registration",
+            text: "Group Registration (GR)",
+            hint: {
+              text: "The holding company will create an account and report data on behalf of all subsidiaries"
+            }
+          },
+          {
+            value: "individual",
+            text: "Individual producer (IN)",
+            hint: {
+              text: "Your organisation will register and report data separately"
+            }
+          },
+          {
+            value: "not-decided",
+            text: "We have not decided yet"
+          }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "What's the difference?",
+        html: '
+          <h3 class="govuk-heading-s">Group Registration</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>One account for the whole group</li>
+            <li>Holding company submits all data</li>
+            <li>Single registration fee for the group</li>
+            <li>Consolidated reporting</li>
+          </ul>
+          <h3 class="govuk-heading-s">Individual producer</h3>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>Separate account for each subsidiary</li>
+            <li>Each organisation submits its own data</li>
+            <li>Separate registration fee per organisation</li>
+            <li>Independent reporting</li>
+          </ul>
+        '
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

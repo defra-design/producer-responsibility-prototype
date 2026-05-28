@@ -1,0 +1,62 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check how to report your packaging – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Check how to report your packaging</h1>
+
+    <p class="govuk-body-l">Use this service to find out how to categorise and report a packaging material under extended producer responsibility (EPR) regulations.</p>
+
+    <p class="govuk-body">This service will help you determine:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>whether your packaging should be reported as household or non-household</li>
+      <li>if any special reporting categories apply (drinks containers, reusable packaging, etc.)</li>
+      <li>which columns to use in your packaging data file</li>
+    </ul>
+
+    <p class="govuk-body">It takes about 3 minutes to complete.</p>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/3r/check-packaging-reporting/v1/producer-status",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p class="govuk-body">You will need to know:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>whether you are a small or large producer</li>
+      <li>the type of packaging (primary, secondary, tertiary, or shipment)</li>
+      <li>who receives the packaging and how it is disposed of</li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,380 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Walkthrough demo – Check if your business needs to register for EPR – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <span class="govuk-caption-l">Check if your business needs to register for EPR (v3)</span>
+    <h1 class="govuk-heading-xl">Walkthrough demo</h1>
+    <p class="govuk-body-l">This demo steps through the checker with visuals, voiceover and captions. Use the controls to move through each step or play the voiceover.</p>
+    <p class="govuk-body">
+      <a class="govuk-link govuk-link--skip" href="#walkthrough-demo">Skip to demo</a>
+    </p>
+  </div>
+</div>
+
+<div class="govuk-grid-row govuk-!-margin-top-4">
+  <div class="govuk-grid-column-full">
+    <div class="walkthrough-demo" id="walkthrough-demo" data-module="walkthrough-demo" role="region" aria-label="Walkthrough demo steps">
+      <div class="walkthrough-demo__header">
+        <span class="walkthrough-demo__step" id="walkthrough-step-label" aria-live="polite">Step 1 of 10</span>
+        <span class="walkthrough-demo__title" id="walkthrough-title">Start</span>
+      </div>
+
+      <figure class="walkthrough-demo__figure" aria-labelledby="walkthrough-caption-heading">
+        <div class="walkthrough-demo__visual">
+          <iframe
+            id="walkthrough-iframe"
+            title="Current step: Start page"
+            src="/3r/check-if-my-business-needs-to-register-for-epr/v3/start"
+            class="walkthrough-demo__iframe"
+            tabindex="-1"
+          ></iframe>
+        </div>
+        <figcaption class="walkthrough-demo__captions" id="walkthrough-captions" role="status" aria-live="polite" aria-atomic="true">
+          <span class="walkthrough-demo__caption-heading" id="walkthrough-caption-heading">Voiceover text</span>
+          <p class="walkthrough-demo__caption-text" id="walkthrough-caption-text">This is the start page of the checker. It explains what the service does and what you will need. Click "Start now" to begin.</p>
+        </figcaption>
+      </figure>
+
+      <div class="walkthrough-demo__controls">
+        <button type="button" class="govuk-button govuk-button--secondary walkthrough-demo__btn" id="walkthrough-prev" aria-label="Previous step">Previous</button>
+        <button type="button" class="govuk-button walkthrough-demo__btn" id="walkthrough-play" aria-label="Play voiceover">Play voiceover</button>
+        <button type="button" class="govuk-button govuk-button--secondary walkthrough-demo__btn" id="walkthrough-next" aria-label="Next step">Next</button>
+      </div>
+
+      <nav class="walkthrough-demo__nav" aria-label="Jump to a step">
+        <p class="govuk-body-s govuk-!-margin-bottom-2" id="walkthrough-step-list-desc">Jump to step:</p>
+        <ul class="govuk-list walkthrough-demo__step-list" id="walkthrough-step-list" aria-labelledby="walkthrough-step-list-desc"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* WCAG 2.2 AA: contrast, focus, reflow. GOV.UK Design System colours. */
+  .govuk-link--skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: #ffdd00;
+    color: #0b0c0c;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: max(3px, 0.1875rem);
+  }
+  .govuk-link--skip:focus {
+    left: 0;
+    outline: 3px solid #0b0c0c;
+    outline-offset: 0;
+  }
+
+  .walkthrough-demo {
+    background: #f3f2f1;
+    border: 1px solid #b1b4b6;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .walkthrough-demo__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .walkthrough-demo__step {
+    font-weight: 700;
+    color: #0b0c0c;
+  }
+  .walkthrough-demo__title {
+    font-size: 1.25rem;
+    color: #0b0c0c;
+  }
+  .walkthrough-demo__figure {
+    margin: 0 0 1rem 0;
+  }
+  .walkthrough-demo__visual {
+    background: #fff;
+    border: 1px solid #b1b4b6;
+    overflow: hidden;
+    min-height: 400px;
+  }
+  .walkthrough-demo__iframe {
+    width: 100%;
+    max-width: 100%;
+    height: 500px;
+    border: 0;
+    display: block;
+  }
+  /* Caption: spoken text must meet 1.4.3 Contrast (Minimum). Explicit colour on
+     every text element so global p/body styles (e.g. .govuk-body) cannot override
+     and cause dark text on dark background. #ffffff on #0b0c0c = 18:1. */
+  .walkthrough-demo__captions {
+    background: #0b0c0c;
+    color: #ffffff;
+    padding: 1rem 1.25rem;
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .walkthrough-demo__captions .walkthrough-demo__caption-heading {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+  .walkthrough-demo__captions .walkthrough-demo__caption-text {
+    margin: 0;
+    color: #ffffff;
+  }
+  .walkthrough-demo__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .walkthrough-demo__btn {
+    margin-bottom: 0;
+  }
+  /* Disabled state: visible and meets non-text contrast 1.4.11 */
+  .walkthrough-demo__controls button:disabled {
+    opacity: 0.7;
+  }
+  .walkthrough-demo__step-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .walkthrough-demo__step-list li {
+    display: inline;
+  }
+  .walkthrough-demo__step-link {
+    font-size: 0.875rem;
+  }
+  .walkthrough-demo__step-link[aria-current="true"] {
+    font-weight: 700;
+  }
+  /* 2.4.7 Focus Visible: visible focus for step links */
+  .walkthrough-demo__step-link:focus-visible {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+    color: #0b0c0c;
+    background: #ffdd00;
+  }
+  .walkthrough-demo__step-link:focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (max-width: 40rem) {
+    .walkthrough-demo__iframe {
+      height: 400px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .walkthrough-demo__step-link:focus-visible {
+      outline-offset: 0;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  var steps = [
+    {
+      title: "Start",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/start",
+      caption: "This is the start page of the checker. It explains what the service does: you answer questions about your organisation's packaging activities, turnover and tonnage. It takes about 5 minutes. Click Start now to begin."
+    },
+    {
+      title: "Where is your organisation registered?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established",
+      caption: "First question: where is your organisation registered? Select a UK nation or outside the UK. Organisations registered outside the UK do not need to register for EPR in the UK."
+    },
+    {
+      title: "Which packaging activities do you perform?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-activities",
+      caption: "Which packaging activities do you perform? For example: brand owner, packer filler, importer, or online marketplace. If you select none of these, you are told you do not need to register."
+    },
+    {
+      title: "Is your organisation a registered charity?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/charity-status",
+      caption: "Is your organisation a registered charity? Registered charities are exempt from EPR for packaging. If you answer yes, you see a result page saying you do not need to register."
+    },
+    {
+      title: "Ceased trading due to insolvency?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/insolvency",
+      caption: "Have you ceased trading due to insolvency or incapacity? If yes, your obligations may be affected and you are directed to a result page with guidance."
+    },
+    {
+      title: "What is your annual turnover?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/annual-turnover",
+      caption: "What is your organisation's annual turnover? The answer is used with packaging tonnage to determine if you are a small or large producer. Large producers have higher turnover and tonnage thresholds."
+    },
+    {
+      title: "How much packaging did you handle?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/packaging-tonnage",
+      caption: "How much packaging did you handle in the relevant period? This is a key question. If your turnover is 2 million pounds or more and packaging is 50 tonnes or more, you may be a large producer and go straight to a result. Otherwise you continue to the next question."
+    },
+    {
+      title: "Part of a corporate group?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/corporate-group",
+      caption: "Is your organisation part of a corporate group? If yes, the next question asks whether the group meets aggregate turnover and tonnage thresholds. If no, you are routed to a result based on your individual figures."
+    },
+    {
+      title: "Does your group meet aggregate thresholds?",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/group-threshold",
+      caption: "Does your group meet the aggregate thresholds? Depending on combined turnover and packaging tonnage, you may need to register as a large producer, small producer, online marketplace operator, or you may be below the threshold."
+    },
+    {
+      title: "Result: Small producer",
+      url: "/3r/check-if-my-business-needs-to-register-for-epr/v3/result-small-producer",
+      caption: "This is an example result: you need to register as a small producer. The page explains why, what you must do, and that you can use a compliance scheme. It links to create an account and register."
+    }
+  ];
+
+  var currentStep = 0;
+  var isPlaying = false;
+  var utterance = null;
+
+  var stepLabel = document.getElementById("walkthrough-step-label");
+  var titleEl = document.getElementById("walkthrough-title");
+  var iframe = document.getElementById("walkthrough-iframe");
+  var captionText = document.getElementById("walkthrough-caption-text");
+  var captionContainer = document.getElementById("walkthrough-captions");
+  var btnPrev = document.getElementById("walkthrough-prev");
+  var btnPlay = document.getElementById("walkthrough-play");
+  var btnNext = document.getElementById("walkthrough-next");
+  var stepList = document.getElementById("walkthrough-step-list");
+
+  function speak(text, onEnd) {
+    if (utterance) {
+      window.speechSynthesis.cancel();
+    }
+    if (!text || !window.speechSynthesis) {
+      if (onEnd) onEnd();
+      return;
+    }
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    if (onEnd) {
+      utterance.onend = function() {
+        isPlaying = false;
+        btnPlay.textContent = "Play voiceover";
+        btnPlay.setAttribute("aria-label", "Play voiceover");
+        onEnd();
+      };
+      utterance.onerror = function() {
+        isPlaying = false;
+        btnPlay.textContent = "Play voiceover";
+        if (onEnd) onEnd();
+      };
+    }
+    window.speechSynthesis.speak(utterance);
+    isPlaying = true;
+    btnPlay.textContent = "Pause voiceover";
+    btnPlay.setAttribute("aria-label", "Pause voiceover");
+  }
+
+  function stopSpeaking() {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    isPlaying = false;
+    btnPlay.textContent = "Play voiceover";
+    btnPlay.setAttribute("aria-label", "Play voiceover");
+  }
+
+  function updateStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    currentStep = index;
+    var step = steps[currentStep];
+
+    stepLabel.textContent = "Step " + (currentStep + 1) + " of " + steps.length;
+    titleEl.textContent = step.title;
+    iframe.setAttribute("title", "Current step: " + step.title);
+    iframe.setAttribute("src", step.url);
+    captionText.textContent = step.caption;
+
+    btnPrev.disabled = currentStep === 0;
+    btnNext.disabled = currentStep === steps.length - 1;
+
+    stepList.querySelectorAll("a").forEach(function(a, i) {
+      a.setAttribute("aria-current", i === currentStep ? "true" : "false");
+    });
+  }
+
+  function buildStepList() {
+    steps.forEach(function(step, i) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#walkthrough-demo";
+      a.className = "govuk-link walkthrough-demo__step-link";
+      a.textContent = "Step " + (i + 1) + ": " + step.title;
+      a.setAttribute("aria-current", i === 0 ? "true" : "false");
+      a.addEventListener("click", function(e) {
+        e.preventDefault();
+        stopSpeaking();
+        updateStep(i);
+        a.focus();
+      });
+      li.appendChild(a);
+      stepList.appendChild(li);
+    });
+  }
+
+  btnPrev.addEventListener("click", function() {
+    stopSpeaking();
+    updateStep(currentStep - 1);
+  });
+
+  btnNext.addEventListener("click", function() {
+    stopSpeaking();
+    updateStep(currentStep + 1);
+  });
+
+  btnPlay.addEventListener("click", function() {
+    if (isPlaying) {
+      stopSpeaking();
+      return;
+    }
+    var step = steps[currentStep];
+    speak(step.caption);
+  });
+
+  buildStepList();
+  updateStep(0);
+})();
+</script>
+
+<div class="govuk-grid-row govuk-!-margin-top-6">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">About this demo</h2>
+    <p class="govuk-body">The visual above shows each page in the checker. The caption box displays the voiceover text. Use <strong>Play voiceover</strong> to hear the narration (your device must support speech synthesis). Use <strong>Previous</strong> and <strong>Next</strong> to move through the steps, or jump to a step using the links below the controls.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v3/start">Start the checker</a> to use the real service.</p>
+  </div>
+</div>
+
+{% endblock %}

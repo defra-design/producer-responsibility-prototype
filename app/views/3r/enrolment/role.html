@@ -1,0 +1,73 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+
+    {{ govukHeader() }}
+    {{ govukServiceNavigation({
+        serviceName: "Waste and Circular Economy",
+        navigation: [
+            {
+              href: "/3r/",
+              text: "Sign out"
+            }
+          ]
+    })}}
+
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/role-answer">
+
+      <span class="govuk-caption-l">Create an account</span>
+      {{ govukRadios({
+        name: "role",
+        fieldset: {
+          legend: {
+            text: "Select a person registered on Companies House to have overall responsibiliy",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "James Wilson",
+            text: "James Wilson, Director"
+          },
+          {
+            value: "Sarah Thompson",
+            text: "Sarah Thompson, Company Secretary"
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "none",
+            text: "None of the above"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

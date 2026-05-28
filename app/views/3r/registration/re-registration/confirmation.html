@@ -1,0 +1,68 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "EPR home",
+        href: "#"
+      },
+      {
+        text: "Packaging EPR",
+        href: "#"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+    {% set html %}
+      <h3 class="govuk-notification-banner__heading">
+        Registration details confirmed
+      </h3>
+      <p class="govuk-body">Your 2026 registration details have been updated.</p>
+    {% endset %}
+
+    {{ govukNotificationBanner({
+      html: html,
+      type: "success"
+    }) }}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">You have completed the first section of your 2026 application.</p>
+
+    <p class="govuk-body">You now need to:</p>
+
+    <ol class="govuk-list govuk-list--number">
+      <li>Review and pay your registration fee</li>
+      <li>Submit your application to the Environment Agency</li>
+    </ol>
+
+    <p class="govuk-body">Your application must be submitted by <strong>1 April 2026</strong>.</p>
+
+    {{ govukButton({
+      text: "Continue to application",
+      href: "task-list-2"
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

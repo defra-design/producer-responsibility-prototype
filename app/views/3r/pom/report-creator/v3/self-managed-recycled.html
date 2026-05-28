@@ -1,0 +1,47 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <form method="POST" action="/3r/pom/report-creator/v3/self-managed-recycled-answer">
+      {{ govukRadios({
+        name: "self-managed-recycled",
+        idPrefix: "self-managed-recycled",
+        hint: {
+          html: '<p class="govuk-body">You must have evidence that it has been recycled. The evidence must come from an accredited reprocessor or exporter.</p><p class="govuk-body">You must have evidence that the waste was recycled in the reporting period, not just sent for recycling.</p>'
+        },
+        fieldset: {
+          legend: {
+            text: "Has this packaging waste been recycled?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

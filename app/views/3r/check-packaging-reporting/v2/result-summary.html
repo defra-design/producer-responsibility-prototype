@@ -1,0 +1,389 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  How to report this packaging – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "javascript:history.back()"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "How to report this packaging"
+    }) }}
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Your reporting codes</h2>
+    <p class="govuk-body">Use these codes when preparing your CSV file to report your packaging data through the ‘Report packaging data’ service.</p>
+
+    <dl class="govuk-summary-list" id="reporting-codes-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Producer status</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['producer-status'] == 'large' %}
+            Large producer
+          {% else %}
+            Small producer
+          {% endif %}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Activity code</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-activity'] == 'brand' %}
+            Brand owner (BO)
+          {% elif data['packaging-activity'] == 'packed-filled' %}
+            Packer/filler (PF)
+          {% elif data['packaging-activity'] == 'imported' %}
+            Importer (IM)
+          {% elif data['packaging-activity'] == 'empty' %}
+            Seller of empty packaging (SE)
+          {% elif data['packaging-activity'] == 'hired-loaned' %}
+            Hirer/loaner (HL)
+          {% elif data['packaging-activity'] == 'online-marketplace' %}
+            Online marketplace (OM)
+          {% else %}
+            Not specified
+          {% endif %}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging class</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-class'] == 'primary' %}
+            Primary (P1)
+          {% elif data['packaging-class'] == 'secondary' %}
+            Secondary (P2)
+          {% elif data['packaging-class'] == 'shipment' %}
+            Shipment (P3)
+          {% elif data['packaging-class'] == 'tertiary' %}
+            Tertiary (P4)
+          {% else %}
+            Not specified
+          {% endif %}
+        </dd>
+      </div>
+      {% if data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging type</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-type-result'] == 'non-household' %}
+            Non-household (NH)
+          {% elif data['packaging-type-result'] == 'household' %}
+            Household (HH)
+          {% elif data['packaging-type-result'] == 'public-bins' %}
+            Packaging commonly ending up in public bins (PB)
+          {% else %}
+            {{ data['packaging-type-result'] | default('Not determined') }}
+          {% endif %}
+        </dd>
+      </div>
+      {% endif %}
+      {% if data['drinks-container'] == 'yes' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Special category</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['producer-status'] == 'small' %}
+            Household drinks container (HDC)
+          {% elif data['packaging-type-result'] == 'non-household' %}
+            Non-household drinks container (NHDC)
+          {% else %}
+            Household drinks container (HDC)
+          {% endif %}
+        </dd>
+      </div>
+      {% endif %}
+      {% if data['reusable'] == 'yes' and data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Reusable packaging</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-class'] == 'primary' %}
+            Reusable primary packaging (RP)
+          {% else %}
+            Reusable non-primary packaging (RNP)
+          {% endif %}
+        </dd>
+      </div>
+      {% endif %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Material</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['material-type'] == 'aluminium' %}
+            Aluminium (AL)
+          {% elif data['material-type'] == 'glass' %}
+            Glass (GL)
+          {% elif data['material-type'] == 'steel' %}
+            Steel (ST)
+          {% elif data['material-type'] == 'wood' %}
+            Wood (WD)
+          {% elif data['material-type'] == 'paper-board' %}
+            Paper or board (PC)
+          {% elif data['material-type'] == 'fibre-composite' %}
+            Fibre-based composite (FC)
+          {% elif data['material-type'] == 'plastic-rigid' %}
+            Plastic - rigid (PL-RI)
+          {% elif data['material-type'] == 'plastic-flexible' %}
+            Plastic - flexible (PL-FL)
+          {% elif data['material-type'] == 'plastic' %}
+            Plastic (PL)
+          {% elif data['material-type'] == 'other' %}
+            Other (OT)
+          {% else %}
+            Not specified
+          {% endif %}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Weight</dt>
+        <dd class="govuk-summary-list__value">{{ data['packaging-weight'] | default('Not specified') }} kg</dd>
+      </div>
+      {% if data['drinks-container'] == 'yes' and data['drinks-container-units'] %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Drinks container units</dt>
+        <dd class="govuk-summary-list__value">{{ data['drinks-container-units'] }}</dd>
+      </div>
+      {% endif %}
+      {% if data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Recyclability rating</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['recyclability-result'] == 'green' %}
+            <strong class="govuk-tag govuk-tag--green">Green - Recyclable</strong>
+          {% elif data['recyclability-result'] == 'amber' %}
+            <strong class="govuk-tag govuk-tag--yellow">Amber - Partially recyclable</strong>
+          {% elif data['recyclability-result'] == 'red' %}
+            <strong class="govuk-tag govuk-tag--red">Red - Not recyclable</strong>
+          {% elif data['recyclability-result'] == 'amber-medical' %}
+            <strong class="govuk-tag govuk-tag--yellow">Amber - Medical</strong>
+          {% elif data['recyclability-result'] == 'green-medical' %}
+            <strong class="govuk-tag govuk-tag--green">Green - Medical</strong>
+          {% elif data['recyclability-result'] == 'red-medical' %}
+            <strong class="govuk-tag govuk-tag--red">Red - Medical</strong>
+          {% else %}
+            {{ data['recyclability-result'] | default('Not determined') }}
+          {% endif %}
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+
+    <button type="button" class="govuk-button govuk-button--secondary" id="copy-codes-btn" data-module="govuk-button">
+      Copy data to clipboard
+    </button>
+    <span id="copy-confirmation" class="govuk-visually-hidden" aria-live="polite"></span>
+
+    <h2 class="govuk-heading-m">Your answers</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Producer status" },
+          value: { text: "Large producer" if data['producer-status'] == 'large' else "Small producer" },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/producer-status",
+                text: "Change",
+                visuallyHiddenText: "producer status"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Packaging activity" },
+          value: { text: data['packaging-activity'] | default('Not specified') | replace('-', ' ') | capitalize },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/packaging-activity",
+                text: "Change",
+                visuallyHiddenText: "packaging activity"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Packaging class" },
+          value: { text: data['packaging-class'] | default('Not specified') | capitalize },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/packaging-class",
+                text: "Change",
+                visuallyHiddenText: "packaging class"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Drinks container" },
+          value: { text: "Yes" if data['drinks-container'] == 'yes' else "No" },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/drinks-container",
+                text: "Change",
+                visuallyHiddenText: "drinks container"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Reusable packaging" },
+          value: { text: "Yes" if data['reusable'] == 'yes' else "No" },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/reusable",
+                text: "Change",
+                visuallyHiddenText: "reusable packaging"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Material type" },
+          value: { text: data['material-type'] | default('Not specified') | replace('-', ' ') | capitalize },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/material-type",
+                text: "Change",
+                visuallyHiddenText: "material type"
+              }
+            ]
+          }
+        },
+        {
+          key: { text: "Weight" },
+          value: { text: (data['packaging-weight'] | default('Not specified')) + ' kg' },
+          actions: {
+            items: [
+              {
+                href: "/3r/check-packaging-reporting/v2/packaging-weight",
+                text: "Change",
+                visuallyHiddenText: "weight"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <div class="govuk-button-group">
+      <!--{{ govukButton({
+        text: "Add another packaging item to report",
+        href: "/3r/check-packaging-reporting/v2/start"
+      }) }}-->
+
+      {{ govukButton({
+        text: "Clear results and check another packaging item",
+        href: "/3r/dashboard-producer",
+        classes: "govuk-button"
+      }) }}
+    </div>
+
+    <h2 class="govuk-heading-m">What to do next</h2>
+
+    <p class="govuk-body">Use these codes when submitting your packaging data. Make sure to include:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the activity code for how you supplied the packaging</li>
+      <li>the packaging class (primary, secondary, shipment, or tertiary)</li>
+      {% if data['producer-status'] == 'large' %}
+      <li>the packaging type (household, non-household, or public bins)</li>
+      {% endif %}
+      <li>the material type</li>
+      <li>the total weight in kilograms</li>
+      {% if data['drinks-container'] == 'yes' %}
+      <li>the number of drinks container units</li>
+      {% endif %}
+      {% if data['producer-status'] == 'large' %}
+      <li>the recyclability rating</li>
+      {% endif %}
+    </ul>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var copyBtn = document.getElementById('copy-codes-btn');
+    var confirmationEl = document.getElementById('copy-confirmation');
+    var reportingCodesList = document.getElementById('reporting-codes-list');
+    
+    if (copyBtn && reportingCodesList) {
+      copyBtn.addEventListener('click', function() {
+        // Get all dt (headers) and dd (values) from the reporting codes list
+        var rows = reportingCodesList.querySelectorAll('.govuk-summary-list__row');
+        var headers = [];
+        var values = [];
+        
+        rows.forEach(function(row) {
+          var dt = row.querySelector('.govuk-summary-list__key');
+          var dd = row.querySelector('.govuk-summary-list__value');
+          
+          if (dt && dd) {
+            // Get text content and clean up whitespace
+            var header = dt.textContent.trim();
+            var value = dd.textContent.trim().replace(/\s+/g, ' ');
+            
+            headers.push(header);
+            values.push(value);
+          }
+        });
+        
+        // Create tab-separated format (headers on first line, values on second)
+        var clipboardText = headers.join('\t') + '\n' + values.join('\t');
+        
+        // Copy to clipboard
+        navigator.clipboard.writeText(clipboardText).then(function() {
+          // Update button text temporarily
+          var originalText = copyBtn.textContent;
+          copyBtn.textContent = 'Copied';
+          
+          // Update screen reader announcement
+          confirmationEl.textContent = 'Reporting codes copied to clipboard';
+          confirmationEl.classList.remove('govuk-visually-hidden');
+          
+          // Reset after 3 seconds
+          setTimeout(function() {
+            copyBtn.textContent = originalText;
+            confirmationEl.classList.add('govuk-visually-hidden');
+          }, 3000);
+        }).catch(function(err) {
+          // Fallback for older browsers
+          console.error('Failed to copy:', err);
+          copyBtn.textContent = 'Copy failed';
+          setTimeout(function() {
+            copyBtn.textContent = 'Copy to clipboard';
+          }, 3000);
+        });
+      });
+    }
+  });
+</script>
+
+{% endblock %}

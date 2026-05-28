@@ -1,0 +1,244 @@
+{% extends "/layouts/v2.html" %}
+
+{% block pageTitle %}
+  Subsidiaries – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = false %}
+    {% set backLinkUrl = "/v2" %}
+    {% set backLinkText = "Home" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <h1 class="govuk-heading-l">Subsidiaries</h1>
+
+    {{ govukWarningText({
+      text: "Check all the information you have provided is accurate. If any of it is incorrect or incomplete, you will need to provide the correct information. Use the subsidiary IDs for all future organisation details and packaging data submissions.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <div class="govuk-inset-text">
+      <form method="get" action="#subsidiaries-list">
+        {{ govukInput({
+          label: {
+            text: "Search for a subsidiary by name, subsidiary ID, parent ID or Companies House number"
+          },
+          id: "subsidiary-search",
+          name: "subsidiarySearch"
+        }) }}
+        {{ govukButton({
+          text: "Search"
+        }) }}
+        <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+          <a class="govuk-link govuk-link--no-visited-state" href="/v2/subsidiaries">Clear and reset</a>
+        </p>
+      </form>
+    </div>
+
+    <p class="govuk-body">
+      <a class="govuk-link govuk-link--no-visited-state" href="#">Download subsidiaries list</a>
+      <span class="govuk-!-margin-left-3 govuk-!-margin-right-3">|</span>
+      <a class="govuk-link govuk-link--no-visited-state" href="#create-subsidiary-ids">Create subsidiary IDs</a>
+    </p>
+    </div>
+    </div>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="subsidiaries-list">Subsidiaries list</h2>
+
+    <table class="govuk-table govuk-table--small-text-until-tablet">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Subsidiary name</th>
+          <th scope="col" class="govuk-table__header">Subsidiary ID</th>
+          <th scope="col" class="govuk-table__header">Parent ID</th>
+          <th scope="col" class="govuk-table__header">Companies House number</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">ABC ANALYSIS LTD</td>
+          <td class="govuk-table__cell">100027</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">15284346</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">BRABY-FULLER LIMITED</td>
+          <td class="govuk-table__cell">100032</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">00002537</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">CARTER &amp; SONS PACKAGING LTD</td>
+          <td class="govuk-table__cell">100041</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">08451293</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">DELTA RECYCLING GROUP PLC</td>
+          <td class="govuk-table__cell">100058</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">11290471</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">EASTERN PACKAGING SOLUTIONS LTD</td>
+          <td class="govuk-table__cell">100063</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">07623418</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">FENTON TRADING COMPANY LIMITED</td>
+          <td class="govuk-table__cell">100071</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">03456721</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">GREENFIELD HOLDINGS UK LTD</td>
+          <td class="govuk-table__cell">100084</td>
+          <td class="govuk-table__cell">100018</td>
+          <td class="govuk-table__cell">09871234</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">HARTLEY &amp; PARTNERS LIMITED</td>
+          <td class="govuk-table__cell">100092</td>
+          <td class="govuk-table__cell">100018</td>
+          <td class="govuk-table__cell">02145678</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">IVORY MANUFACTURING LTD</td>
+          <td class="govuk-table__cell">100105</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">06543210</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">JAMESON RETAIL GROUP PLC</td>
+          <td class="govuk-table__cell">100118</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">12098765</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">KENSINGTON SUPPLIES LIMITED</td>
+          <td class="govuk-table__cell">100124</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">00891234</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">LANGLEY DISTRIBUTION LTD</td>
+          <td class="govuk-table__cell">100137</td>
+          <td class="govuk-table__cell">100012</td>
+          <td class="govuk-table__cell">09123456</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">MORGAN PACKAGING SERVICES LTD</td>
+          <td class="govuk-table__cell">100145</td>
+          <td class="govuk-table__cell">100012</td>
+          <td class="govuk-table__cell">05432198</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">NORTHSTAR LOGISTICS LIMITED</td>
+          <td class="govuk-table__cell">100152</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">07345612</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">OAKWOOD TRADING LTD</td>
+          <td class="govuk-table__cell">100168</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">04567890</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">PRESTON WHOLESALE GROUP PLC</td>
+          <td class="govuk-table__cell">100176</td>
+          <td class="govuk-table__cell">100018</td>
+          <td class="govuk-table__cell">10234567</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">QUARRY VIEW PACKAGING LTD</td>
+          <td class="govuk-table__cell">100189</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">08765432</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">RIVERSIDE COMMERCIAL LIMITED</td>
+          <td class="govuk-table__cell">100194</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">01239876</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">SOUTHERN PACKAGING CO LTD</td>
+          <td class="govuk-table__cell">100201</td>
+          <td class="govuk-table__cell">100012</td>
+          <td class="govuk-table__cell">05678901</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">THORNTON &amp; CO LIMITED</td>
+          <td class="govuk-table__cell">100215</td>
+          <td class="govuk-table__cell">100220</td>
+          <td class="govuk-table__cell">03987654</td>
+        </tr>
+      </tbody>
+    </table>
+
+    {{ govukPagination({
+      items: [
+        {
+          number: 1,
+          href: "/v2/subsidiaries",
+          current: true
+        },
+        {
+          number: 2,
+          href: "#"
+        }
+      ],
+      next: {
+        href: "#",
+        text: "Next"
+      }
+    }) }}
+    </div>
+    </div>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-three-quarters">
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8" id="create-subsidiary-ids">Create subsidiary IDs</h2>
+
+    <p class="govuk-body">Use the file upload to create subsidiary IDs – you will need these subsidiary IDs to add subsidiaries to your organisation.</p>
+
+    <p class="govuk-body">Before you upload your file, make sure you're using the latest version of the <a class="govuk-link govuk-link--no-visited-state" href="#" target="_blank" rel="noreferrer noopener">subsidiary file template (opens in a new tab)</a>.</p>
+
+    <form method="post" action="#">
+      {{ govukFileUpload({
+        id: "subsidiary-file",
+        name: "subsidiaryFile",
+        label: {
+          text: "Upload subsidiary file"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Upload file"
+      }) }}
+
+    </form>
+
+    <p class="govuk-body govuk-!-margin-top-3">
+      {{ govukButton({
+        text: "Download subsidiaries list",
+        classes: "govuk-button--secondary",
+        href: "#"
+      }) }}
+    </p>
+
+    <h3 class="govuk-heading-s govuk-!-margin-top-8">Adding and removing subsidiaries</h3>
+
+    <p class="govuk-body">To add or remove subsidiaries, you must update and resubmit your registration file within 28 days of the change. You will need to enter the subsidiary IDs to do this.</p>
+
+    <p class="govuk-body">Adding or removing members might affect your organisation's packaging obligations – make sure you have read the <a class="govuk-link govuk-link--no-visited-state" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" target="_blank" rel="noreferrer noopener">guidelines for extended producer responsibility for packaging (opens in a new tab)</a>.</p>
+
+{% endblock %}

@@ -1,0 +1,474 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <span class="govuk-caption-l">2026 EPR compliance: registration</span>
+    <h1 class="govuk-heading-l">Check your registration details</h1>
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Companies House information</h2>
+<!---<div>
+          <strong class="govuk-tag govuk-tag--green">
+          Verified
+          </strong>
+        </div>-->
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body govuk-!-margin-bottom-4">To update the information in this section, go to your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a>.</p>
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation name</dt>
+            <dd class="govuk-summary-list__value">Direct Producer Ltd</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Companies House number</dt>
+            <dd class="govuk-summary-list__value">12345678</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Trading name</dt>
+            <dd class="govuk-summary-list__value">
+                Not provided
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Organisation type</dt>
+            <dd class="govuk-summary-list__value">Private limited company</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Main activity SIC code</dt>
+            <dd class="govuk-summary-list__value">Non-specialised wholesale trade (46900)</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Home nation</dt>
+            <dd class="govuk-summary-list__value">England</dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Registered address</dt>
+            <dd class="govuk-summary-list__value">
+              123 Business Park<br>
+              Unit 4A<br>
+              Reading<br>
+              Berkshire<br>
+              RG1 1AA<br>
+            </dd>
+          </div>
+        </dl>
+        <button class="govuk-button govuk-button--secondary govuk-!-margin-bottom-2">Refresh details</button>
+      </div>
+    </div>
+
+    {% set turnoverRaw = data['turnover'] or "1.50" %}
+    {% set tonnageRaw = data['total-tonnage'] or "45" %}
+    {% set turnoverNum = turnoverRaw | replace(",", "") | float %}
+    {% set turnoverPounds = turnoverNum * 1000000 if turnoverNum < 10000 else turnoverNum %}
+    {% set tonnageNum = tonnageRaw | replace(",", "") | float %}
+    {% set isLarge = (turnoverPounds >= 2000000 and tonnageNum >= 50) %}
+    {% set isSmall = (turnoverPounds >= 1000000 and tonnageNum >= 25 and not isLarge) %}
+    {% set producerStatusFromThreshold = "large" if isLarge else ("small" if isSmall else "large") %}
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Producer status: {{ "Large" if producerStatusFromThreshold == "large" else "Small" }}</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Annual turnover"
+          },
+          value: {
+            text: "£" + (data['turnover'] or "1.50")
+          },
+          actions: {
+            items: [
+              {
+                href: "turnover",
+                text: "Change",
+                visuallyHiddenText: "annual turnover"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Total packaging tonnage"
+          },
+          value: {
+            text: (data['total-tonnage'] or "45.00") + " tonnes"
+          },
+          actions: {
+            items: [
+              {
+                href: "tonnage",
+                text: "Change",
+                visuallyHiddenText: "total tonnage"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+<h2 class="govuk-heading-m govuk-!-margin-top-8">Packaging activities</h2>
+
+    {{ govukSummaryList({
+      rows: [
+      {
+          key: {
+            text: "Packaging activities"
+          },
+          value: {
+            text: data['packaging-activities'] | join(", ") if data['packaging-activities'] else "Not selected"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "packaging activities"
+              }
+            ]
+          }
+        },
+      {
+          key: {
+            text: "Able to report packaging activities"
+          },
+          value: {
+            text: "Yes" if (data['meet-reporting-requirements-flag'] == "yes" or not data['meet-reporting-requirements-flag']) else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "reporting requirements"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Blank packaging"
+          },
+          value: {
+            text: "Yes" if data['produce-blank-packaging-flag'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "blank packaging"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Household packaging"
+          },
+          value: {
+            text: "Yes" if data['liable-for-disposal-costs-flag'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "household packaging"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+  
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">People in your organisation</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Approved person"
+          },
+          value: {
+            html: (data['approved-person-first-name'] or "James") + " " + (data['approved-person-last-name'] or "Wilson") + "<br>" + (data['approved-person-email'] or "jim@directproducer.co.uk") + "<br>" + (data['approved-person-phone'] or "01234 567890")
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "approved person"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Delegated person"
+          },
+          value: {
+            html: (data['delegated-person-first-name'] or "Sarah") + " " + (data['delegated-person-last-name'] or "Thompson") + "<br>" + (data['delegated-person-email'] or "sarah@directproducer.co.uk") + "<br>" + (data['delegated-person-phone'] or "01234 567891")
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "delegated person"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Primary contact"
+          },
+          value: {
+            html: (data['primary-contact-first-name'] or "James") + " " + (data['primary-contact-last-name'] or "Wilson") + "<br>" + (data['primary-contact-email'] or "jim@directproducer.co.uk") + "<br>" + (data['primary-contact-phone'] or "01234 567890")
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "primary contact"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Secondary contact"
+          },
+          value: {
+            text: (data['secondary-contact-first-name'] + " " + data['secondary-contact-last-name']) if data['secondary-contact-first-name'] else "Not provided"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "secondary contact"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+    
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Your addresses</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Principal place of business"
+          },
+          value: {
+            html: "Same as registered address" if (data['principal-same-as-registered'] == "yes" or not data['principal-same-as-registered']) else ((data['principal-addr-line-1'] or "") + "<br>" + ((data['principal-addr-line-2'] + "<br>") if data['principal-addr-line-2'] else "") + (data['principal-addr-city'] or "") + "<br>" + ((data['principal-addr-county'] + "<br>") if data['principal-addr-county'] else "") + (data['principal-addr-postcode'] or ""))
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "principal place of business"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Audit address"
+          },
+          value: {
+            text: "Same as registered address" if (data['audit-same-as-registered'] == "yes" or not data['audit-same-as-registered']) else (data['audit-addr-line-1'] + ", " + data['audit-addr-city'] + ", " + data['audit-addr-postcode'])
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "audit address"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Service of notice address"
+          },
+          value: {
+            text: "Same as registered address" if (data['notice-same-as-registered'] == "yes" or not data['notice-same-as-registered']) else (data['service-of-notice-addr-line-1'] + ", " + data['service-of-notice-addr-city'] + ", " + data['service-of-notice-addr-postcode'])
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "service of notice address"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+  
+
+    
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Brands you own</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Owns brands"
+          },
+          value: {
+            text: "Yes" if data['has-brands'] == "yes" else "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "whether you own brands"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Brand names"
+          },
+          value: {
+            text: (data['brand-name-1'] or "DirectPack") + (", " + data['brand-name-2'] if data['brand-name-2'] else "") if data['has-brands'] == "yes" else "Not applicable"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "brand names"
+              }
+            ]
+          } if data['has-brands'] == "yes" else {}
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Group structure</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: {
+            text: "Registration type"
+          },
+          value: {
+            text: "Individual organisation" if (data['registration-type-code'] == "IN" or not data['registration-type-code']) else "Part of a group"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "registration type"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Parent or child"
+          },
+          value: {
+            text: "Parent"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "registration type"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Franchisee, licensee, or tenant"
+          },
+          value: {
+            text: "No"
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "franchisee status"
+              }
+            ]
+          }
+        },
+        {
+          key: {
+            text: "Group changes"
+          },
+          value: {
+            text: "No changes" if (data['group-change'] == "none" or not data['group-change']) else ("Joined a group" if data['group-change'] == "joined" else "Left a group")
+          },
+          actions: {
+            items: [
+              {
+                href: "#",
+                text: "Change",
+                visuallyHiddenText: "group changes"
+              }
+            ]
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Now confirm your registration details</h2>
+
+    <p class="govuk-body">By confirming you are agreeing that, to the best of your knowledge, the details you are providing are correct.</p>
+
+    <form method="POST" action="people-details-error">
+      {{ govukButton({
+        text: "Confirm and continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

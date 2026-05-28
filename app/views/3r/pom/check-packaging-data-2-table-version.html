@@ -1,0 +1,54 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l">Check your packaging data</h1>
+
+    <p class="govuk-body">Review the packaging data from your uploaded file. If something is wrong, correct the data and <a class="govuk-link" href="/3r/pom/packaging-report-upload">upload the file again</a>.</p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-full">
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Uploaded data</h2>
+    <p class="govuk-body govuk-!-margin-bottom-4" id="pom-row-count">Your file contained 0 rows of packaging data.</p>
+
+    <div id="pom-uploaded-data-container">
+      <p class="govuk-body">Loading your data…</p>
+    </div>
+
+    <p class="govuk-body govuk-!-margin-bottom-4">Your file contains 3 types of packaging</p>
+    <div id="pom-uploaded-data-transposed-container">
+      <p class="govuk-body">Loading…</p>
+    </div>
+
+    <form method="get" action="loading-confirmation" class="govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Confirm and continue",
+        preventDoubleClick: true
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

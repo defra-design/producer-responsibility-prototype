@@ -1,0 +1,67 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check if your business needs to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Check if your organisation needs to register for extended producer responsibility for packaging</h1>
+
+    <p class="govuk-body-l">Use this service to find out if you need to register as a packaging producer under extended producer responsibility (EPR) regulations.</p>
+
+    <p class="govuk-body">This service will ask you questions about:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the packaging activities you perform</li>
+      <li>your organisation's legal status</li>
+      <li>your annual turnover</li>
+      <li>the amount of packaging you handle</li>
+      <li>whether you're part of a corporate group</li>
+    </ul>
+
+    <p class="govuk-body">It takes about 5 minutes to complete.</p>
+
+    <p class="govuk-body"><a href="/3r/check-if-my-business-needs-to-register-for-epr/v3/walkthrough-demo">Watch a walkthrough demo</a> with visuals, voiceover and captions.</p>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/3r/check-if-my-business-needs-to-register-for-epr/v3/uk-established",
+      isStartButton: true
+    }) }}
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p class="govuk-body">You may need:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your most recent annual accounts</li>
+      <li>records of packaging you imported or supplied to the UK market</li>
+      <li>information about your corporate group structure (if applicable)</li>
+    </ul>
+
+  </div>
+</div>
+
+{% endblock %}
+

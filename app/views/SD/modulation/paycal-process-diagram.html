@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paycal – Modulated Fee Process (EPR)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f5f6f8;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #16213e;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #5a5a72;
+      margin-bottom: 2rem;
+    }
+    .diagram {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 2rem;
+      position: relative;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .node {
+      width: 100%;
+      max-width: 420px;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .node + .node,
+    .node + .gateway,
+    .gateway + .node,
+    .gateway + .gateway,
+    .flow-line + .flow-arrow,
+    .flow-arrow + .gateway { margin-top: 0.5rem; }
+    .start {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+    }
+    .end {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+    }
+    .task {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0c4a6e;
+    }
+    .task.formula {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+    }
+    .gateway {
+      width: 80px;
+      height: 80px;
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #64748b;
+      background: #f8fafc;
+      position: relative;
+      z-index: 1;
+    }
+    .gateway-inner {
+      transform: rotate(-45deg);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      max-width: 52px;
+      color: #334155;
+    }
+    .gateway.gateway-a { border-color: #b91c1c; background: #fef2f2; }
+    .gateway.gateway-a .gateway-inner { color: #991b1b; }
+    .gateway.gateway-b { border-color: #c2410c; background: #fff7ed; }
+    .gateway.gateway-b .gateway-inner { color: #9a3412; }
+    .gateway.gateway-c { border-color: #a21caf; background: #fdf4ff; }
+    .gateway.gateway-c .gateway-inner { color: #701a75; }
+    .gateway.gateway-d { border-color: #1d4ed8; background: #eff6ff; }
+    .gateway.gateway-d .gateway-inner { color: #1e40af; }
+    .gateway.scope { border-color: #059669; background: #ecfdf5; }
+    .gateway.scope .gateway-inner { color: #047857; }
+    .gateway.cap { border-color: #4f46e5; background: #eef2ff; }
+    .gateway.cap .gateway-inner { color: #4338ca; }
+    .ram-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    .ram-legend span {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .ram-legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .ram-legend .green { background: #22c55e; }
+    .ram-legend .amber { background: #eab308; }
+    .ram-legend .red { background: #ef4444; }
+    .vars-box {
+      max-width: 420px;
+      margin: 1.5rem auto 0;
+      padding: 0.75rem 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      border-left: 4px solid #0ea5e9;
+      font-size: 0.75rem;
+      color: #475569;
+    }
+    .vars-box strong { color: #0c4a6e; }
+    .flow-line {
+      width: 2px;
+      min-height: 16px;
+      background: linear-gradient(to bottom, #64748b 0%, #64748b 70%, transparent 70%);
+      background-size: 2px 20px;
+      background-repeat: repeat-y;
+      flex-shrink: 0;
+    }
+    .flow-arrow {
+      width: 12px;
+      height: 12px;
+      border-right: 2px solid #64748b;
+      border-bottom: 2px solid #64748b;
+      transform: rotate(45deg);
+      margin: -2px 0;
+      flex-shrink: 0;
+    }
+    .gateway-label {
+      font-size: 0.65rem;
+      color: #64748b;
+      margin-top: 4px;
+      font-style: italic;
+      max-width: 140px;
+      text-align: center;
+    }
+    .flow > .gateway-label { margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Paycal – Modulated Fee Process</h1>
+  <p class="subtitle">EPR household packaging · Effective from 2026 assessment year</p>
+
+  <div class="diagram">
+    <div class="flow">
+      <div class="node start">Start: Calculate fees for assessment year</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway scope">
+        <div class="gateway-inner">Year ≥ 2026?</div>
+      </div>
+      <div class="gateway-label">No → base fee only, end</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway scope">
+        <div class="gateway-inner">In scope? (household / public bin / glass drink)</div>
+      </div>
+      <div class="gateway-label">No → base fee only</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="node task formula">Base Fee = D × (CW / E)</div>
+      <div class="vars-box">
+        <strong>D</strong> disposal costs (authorities) · <strong>CW</strong> producer weight (t) · <strong>E</strong> total weight (t)
+      </div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway gateway-a">
+        <div class="gateway-inner">A: RAM data provided?</div>
+      </div>
+      <div class="gateway-label">No → treat as Red (worst fee)</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway gateway-b">
+        <div class="gateway-inner">B: Auto Red? (EEE, SVHC, EuPIA, PFAS)</div>
+      </div>
+      <div class="gateway-label">Yes → Red</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway gateway-c">
+        <div class="gateway-inner">C: Medical & regulatory Red?</div>
+      </div>
+      <div class="gateway-label">Yes → report Amber-medical</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway gateway-d">
+        <div class="gateway-inner">D: Marketplace deferral?</div>
+      </div>
+      <div class="gateway-label">Yes → no modulation</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="node task">Apply modulation (Green / Amber / Red)</div>
+      <div class="node task">Modulated Fee = Base Fee × factor</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="gateway cap">
+        <div class="gateway-inner">Cap: Σ fees ≤ disposal costs?</div>
+      </div>
+      <div class="gateway-label">No → scale down all fees</div>
+      <div class="flow-line" style="height: 14px;"></div>
+      <div class="flow-arrow"></div>
+
+      <div class="node end">End: Final modulated fees</div>
+    </div>
+
+    <div class="ram-legend">
+      <span><span class="dot green"></span> Green: reduction</span>
+      <span><span class="dot amber"></span> Amber: baseline</span>
+      <span><span class="dot red"></span> Red: increase</span>
+    </div>
+  </div>
+</body>
+</html>

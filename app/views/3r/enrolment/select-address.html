@@ -1,0 +1,68 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your business address? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">What is your business address?</h1>
+
+    <p class="govuk-body govuk-!-margin-bottom-1">Postcode</p>
+    <p class="govuk-body">
+      <strong>{{ data['postcode'] if data['postcode'] else "RG40 3GZ" }}</strong>
+      <a class="govuk-link govuk-!-margin-left-2" href="/3r/enrolment/business-address">Change<span class="govuk-visually-hidden"> postcode</span></a>
+    </p>
+
+    <form method="POST" action="/3r/enrolment/uk-nation">
+
+      {{ govukSelect({
+        id: "business-address",
+        name: "business-address",
+        label: {
+          text: "Select an address"
+        },
+        items: [
+          {
+            value: "",
+            text: "1 addresses found",
+            selected: true
+          },
+          {
+            value: "crowthorne-house",
+            text: "Crowthorne House, Nine Mile Ride, Wokingham, RG40 3GZ"
+          }
+        ]
+      }) }}
+
+      <p class="govuk-body">
+        <a class="govuk-link" href="/3r/enrolment/manual-address">I can't find my address in the list</a>
+      </p>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

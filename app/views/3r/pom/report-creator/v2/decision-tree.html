@@ -1,0 +1,441 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Check packaging reporting decision tree (v2 – optimised flow)</h1>
+
+    <p class="govuk-body-l">This diagram shows the flow of questions in the <strong>optimised</strong> check packaging reporting tool (v2). It uses fewer questions: a single packaging type question and a merged collection route question. Choose <strong>Large producer</strong>, <strong>Small producer</strong>, or <strong>Complete decision tree</strong> to view the flow. Changing the view reloads the page so the diagram renders correctly.</p>
+
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">About this diagram</span>
+      </summary>
+      <div class="govuk-details__text">
+        <ul class="govuk-list govuk-list--bullet">
+          <li><strong>Large producer</strong>: full flow with single packaging type (Part 4), special categories, and recyclability (Part 6) – medical products then required non-recyclable, same as original flow</li>
+          <li><strong>Small producer</strong>: flow from producer status through to material and weight (no packaging type, no reusable question, no recyclability)</li>
+          <li><strong>Complete decision tree</strong>: combined flow for both large and small producers with all branches</li>
+          <li><strong>Blue boxes</strong> are questions</li>
+          <li><strong>Dark green boxes</strong> are outcomes/results</li>
+          <li><strong>Dark grey boxes</strong> are intermediate states</li>
+          <li><strong>Click any question or result box</strong> to go to that page in the v2 tool</li>
+        </ul>
+        <p class="govuk-body govuk-!-margin-top-4">A text summary of the flow is provided below the diagram.</p>
+        <p class="govuk-body">See <a class="govuk-link" href="#flow-summary">How the questions determine which codes to report</a> for a list of each question and how it sets the reporting codes.</p>
+      </div>
+    </details>
+
+    <p class="govuk-body"><a class="govuk-link" href="#flow-summary">Skip to text summary of the flow</a></p>
+
+    {% set currentView = view or 'large' %}
+    <div class="govuk-tabs">
+      <h2 class="govuk-tabs__title">Flow view</h2>
+      <ul class="govuk-tabs__list" role="navigation" aria-label="Decision tree views">
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'large' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'large' }}" href="/3r/pom/report-creator/v2/decision-tree">Large producer</a>
+        </li>
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'small' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'small' }}" href="/3r/pom/report-creator/v2/decision-tree?view=small">Small producer</a>
+        </li>
+        <li class="govuk-tabs__list-item {{ 'govuk-tabs__list-item--selected' if currentView == 'screenshots' }}" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentView == 'screenshots' }}" href="/3r/pom/report-creator/v2/decision-tree?view=screenshots">Complete decision tree</a>
+        </li>
+      </ul>
+      <div class="govuk-tabs__panel" id="tab-content">
+    {% if currentView == 'large' %}
+    <div class="decision-tree-container" role="img" aria-label="Decision tree for large producers (v2). A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Producer status"]
+        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    end
+    subgraph Part2["Part 2: Packaging activity"]
+        Q1 --> Q2{Which activity describes<br/>your supply of packaging?}
+    end
+    subgraph Part3["Part 3: Packaging class"]
+        Q2 --> Q3{What is the function<br/>of the packaging?}
+    end
+    Q3 --> Q4
+
+    subgraph Part4["Part 4: Packaging type (single question)"]
+        Q4{What packaging type<br/>applies?}
+    end
+
+    subgraph Part5["Part 5: Special categories"]
+        direction TB
+        Q4 --> Q5{Is item a<br/>drinks container?}
+        Q5 --> Q6{Is packaging<br/>reusable?}
+        Q6 --> Q7{Material type?}
+        Q7 --> Q8[Enter weight]
+    end
+    Q8 --> Part6
+
+    subgraph Part6["Part 6: Recyclability"]
+        direction TB
+        Q9{Medical product<br/>packaging?}
+        Q9 -->|Yes| Q10{Required to be<br/>non-recyclable?}
+        Q9 -->|No| Q11{Contains automatic<br/>red items?}
+        Q10 -->|Yes| AMBER_MED[Amber - Medical]
+        Q10 -->|No| Q11
+        Q11 -->|Yes| RED[Red - Not recyclable]
+        Q11 -->|No| Q12{How collected<br/>for recycling?}
+        Q12 -->|Kerbside| Q13{Can be sorted<br/>and reprocessed?}
+        Q12 -->|Take-back only| Q13
+        Q12 -->|Neither| RED2[Red - Not recyclable]
+        Q13 -->|No issues| GREEN[Green - Recyclable]
+        Q13 -->|Minor contaminants| AMBER[Amber - Partially recyclable]
+        Q13 -->|Significant| RED3[Red - Not recyclable]
+    end
+    AMBER_MED --> ADDREF
+    RED --> ADDREF
+    RED2 --> ADDREF
+    GREEN --> ADDREF
+    AMBER --> ADDREF
+    RED3 --> ADDREF
+    ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q9,Q10,Q11,Q12,Q13 question
+    class RESULT,GREEN,AMBER,RED,RED2,RED3,AMBER_MED outcome
+    class Q8,ADDREF state
+    class START start
+
+    click START href "/3r/pom/report-creator/v2/start" "Start"
+    click Q1 href "/3r/pom/report-creator/v2/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/v2/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/v2/packaging-class" "Packaging class"
+    click Q4 href "/3r/pom/report-creator/v2/packaging-type" "Packaging type"
+    click Q5 href "/3r/pom/report-creator/v2/drinks-container" "Drinks container?"
+    click Q6 href "/3r/pom/report-creator/v2/reusable" "Reusable?"
+    click Q7 href "/3r/pom/report-creator/v2/material-type" "Material type"
+    click Q8 href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
+    click Q9 href "/3r/pom/report-creator/v2/medical-products" "Medical products?"
+    click Q10 href "/3r/pom/report-creator/v2/medical-required-red" "Medical required red?"
+    click Q11 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
+    click Q12 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
+    click Q13 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
+    click ADDREF href "/3r/pom/report-creator/v2/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/v2/result-summary" "Result summary"
+      </pre>
+    </div>
+    {% elif currentView == 'small' %}
+    <div class="decision-tree-container" role="img" aria-label="Decision tree for small producers (v2). A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Producer status"]
+        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    end
+    subgraph Part2["Part 2: Packaging activity"]
+        Q1 --> Q2{Which activity describes<br/>your supply of packaging?}
+    end
+    subgraph Part3["Part 3: Packaging class"]
+        Q2 --> Q3{What is the function<br/>of the packaging?}
+    end
+    Q3 --> Part5
+
+    subgraph Part5["Part 5: Special categories (no reusable question)"]
+        direction TB
+        Q4{Is item a<br/>drinks container?}
+        Q4 --> Q5{Material type?}
+        Q5 --> Q6[Enter weight]
+    end
+    Q6 --> ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1,Q2,Q3,Q4,Q5 question
+    class RESULT outcome
+    class Q6,ADDREF state
+    class START start
+
+    click START href "/3r/pom/report-creator/v2/start" "Start"
+    click Q1 href "/3r/pom/report-creator/v2/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/v2/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/v2/packaging-class" "Packaging class"
+    click Q4 href "/3r/pom/report-creator/v2/drinks-container" "Drinks container?"
+    click Q5 href "/3r/pom/report-creator/v2/material-type" "Material type"
+    click Q6 href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
+    click ADDREF href "/3r/pom/report-creator/v2/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/v2/result-summary" "Result summary"
+      </pre>
+    </div>
+    {% elif currentView == 'screenshots' %}
+    <p class="govuk-body govuk-!-margin-bottom-4">Combined flow for both large and small producers (v2). Small producers skip packaging type and reusable, and go straight from packaging class to drinks container then material type.</p>
+    <div class="decision-tree-container" role="img" aria-label="Complete decision tree for large and small producers (v2). A text summary is provided below.">
+      <pre class="mermaid" aria-hidden="true">
+flowchart TD
+    subgraph Part1["Part 1: Producer status"]
+        START([Start]) --> Q1{Are you a large<br/>or small producer?}
+    end
+    subgraph Part2["Part 2: Packaging activity"]
+        Q1 --> Q2{Which activity describes<br/>your supply of packaging?}
+    end
+    subgraph Part3["Part 3: Packaging class"]
+        Q2 --> Q3{What is the function<br/>of the packaging?}
+    end
+    Q3 -->|Large| Q4
+    Q3 -->|Small| Q4S
+
+    subgraph Part4["Part 4: Packaging type - Large only"]
+        Q4{What packaging type<br/>applies?}
+    end
+
+    subgraph Part5S["Part 5: Small - no reusable"]
+        Q4S{Drinks container?}
+        Q4S --> Q5S{Material type?}
+        Q5S --> Q6S[Enter weight]
+    end
+
+    subgraph Part5["Part 5: Special categories - Large"]
+        direction TB
+        Q5{Drinks container?}
+        Q5 --> Q6{Reusable?}
+        Q6 --> Q7{Material type?}
+        Q7 --> Q8[Enter weight]
+    end
+    Q4 --> Q5
+    Q6S --> ADDREF
+    Q8 --> Q9
+
+    subgraph Part6["Part 6: Recyclability - Large only"]
+        direction TB
+        Q9{Medical product<br/>packaging?}
+        Q9 -->|Yes| Q10{Required<br/>non-recyclable?}
+        Q9 -->|No| Q11{Automatic red?}
+        Q10 -->|Yes| AMBER_MED[Amber - Medical]
+        Q10 -->|No| Q11
+        Q11 --> Q12{Collection route?}
+        Q12 --> Q13{Sorted and<br/>reprocessed?}
+    end
+    AMBER_MED --> ADDREF
+    Q13 --> ADDREF[Add reference]
+    ADDREF --> RESULT([Result Summary])
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    class Q1,Q2,Q3,Q4,Q4S,Q5,Q5S,Q6,Q6S,Q7,Q9,Q10,Q11,Q12,Q13 question
+    class RESULT,AMBER_MED outcome
+    class Q8,Q6S,ADDREF state
+    class START start
+
+    click START href "/3r/pom/report-creator/v2/start" "Start"
+    click Q1 href "/3r/pom/report-creator/v2/producer-status" "Producer status"
+    click Q2 href "/3r/pom/report-creator/v2/packaging-activity" "Packaging activity"
+    click Q3 href "/3r/pom/report-creator/v2/packaging-class" "Packaging class"
+    click Q4 href "/3r/pom/report-creator/v2/packaging-type" "Packaging type"
+    click Q4S href "/3r/pom/report-creator/v2/drinks-container" "Drinks container?"
+    click Q5 href "/3r/pom/report-creator/v2/drinks-container" "Drinks container?"
+    click Q5S href "/3r/pom/report-creator/v2/material-type" "Material type"
+    click Q6 href "/3r/pom/report-creator/v2/reusable" "Reusable?"
+    click Q6S href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
+    click Q7 href "/3r/pom/report-creator/v2/material-type" "Material type"
+    click Q8 href "/3r/pom/report-creator/v2/packaging-weight" "Packaging weight"
+    click Q9 href "/3r/pom/report-creator/v2/medical-products" "Medical products?"
+    click Q10 href "/3r/pom/report-creator/v2/medical-required-red" "Medical required red?"
+    click Q11 href "/3r/pom/report-creator/v2/automatic-red" "Automatic red?"
+    click Q12 href "/3r/pom/report-creator/v2/collection-route" "Collection route?"
+    click Q13 href "/3r/pom/report-creator/v2/sorted-reprocessed" "Sorted and reprocessed?"
+    click ADDREF href "/3r/pom/report-creator/v2/add-reference" "Add reference"
+    click RESULT href "/3r/pom/report-creator/v2/result-summary" "Result summary"
+      </pre>
+    </div>
+    {% endif %}
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary (v2)</h2>
+
+    <h3 class="govuk-heading-m">How the questions determine which codes to report</h3>
+    <p class="govuk-body">Each question in the v2 tool sets or influences the codes that appear in your packaging data submission. The table below lists each question in flow order.</p>
+
+    {{ govukTable({
+      caption: "Questions and reporting codes (v2)",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question" },
+        { text: "How it determines the code" },
+        { text: "Flow" }
+      ],
+      rows: [
+        [
+          { text: "Are you a large or small producer?" },
+          { html: "Sets <strong>Producer status</strong>. Controls which questions you see; small producers skip packaging type, reusable, and recyclability." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Which activity describes how you supply this packaging?" },
+          { html: "Sets <strong>Activity code</strong> (BO, PF, IM, SE, HL, OM)." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What is the function of the packaging?" },
+          { html: "Sets <strong>Packaging class</strong> (P1–P4). For large producers, Secondary or Tertiary pre-sets packaging type to Non-household before the next question." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What packaging type applies to this item?" },
+          { html: "Sets <strong>Packaging type</strong>: Household (HH), Non-household (NH), or Packaging commonly ending up in public bins (PB). Replaces the previous multi-question Part 4." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the item a drinks container?" },
+          { html: "If <strong>Yes</strong>, a <strong>Special category</strong> is reported (HDC or NHDC). Also controls whether you enter drinks container units at the weight step. Small producers skip the reusable question and go straight to material type." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Is the packaging reusable?" },
+          { html: "If <strong>Yes</strong>, reports Reusable primary (RP) or Reusable non-primary (RNP). Only asked for large producers." },
+          { text: "Large" }
+        ],
+        [
+          { text: "What material is the packaging made of?" },
+          { html: "Sets <strong>Material</strong> code (AL, FC, GL, PC, PL-FL, PL-RI, ST, WD, OT; or PL for small producers)." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "What is the weight of the packaging?" },
+          { html: "Sets <strong>Weight</strong> (kg) and, if applicable, <strong>Drinks container units</strong>." },
+          { text: "Small and Large" }
+        ],
+        [
+          { text: "Does the packaging contain medical products?" },
+          { html: "Only for large producers. <strong>Yes</strong> → next question (required to be non-recyclable). <strong>No</strong> → standard recyclability path (automatic red, collection route, etc.)." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Is the medical packaging required to be non-recyclable by law or regulation?" },
+          { html: "For medical packaging: <strong>Yes</strong> → <strong>Amber - Medical</strong>. <strong>No</strong> → continues to automatic red then collection route questions." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Does the packaging contain any 'automatic red' items?" },
+          { html: "<strong>Yes</strong> → <strong>Red - Not recyclable</strong>. <strong>No</strong> → collection route question." },
+          { text: "Large" }
+        ],
+        [
+          { text: "How is this packaging collected for recycling?" },
+          { html: "Single merged question. <strong>Kerbside</strong> → sorted/reprocessed (max Green). <strong>Take-back only</strong> → sorted/reprocessed (max Amber). <strong>Neither</strong> → <strong>Red - Not recyclable</strong>." },
+          { text: "Large" }
+        ],
+        [
+          { text: "Can the packaging be sorted and reprocessed?" },
+          { html: "No issues → <strong>Green</strong>. Minor contaminants → <strong>Amber</strong>. Significant contaminants → <strong>Red</strong>." },
+          { text: "Large" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Part 1: Producer status</h3>
+    <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
+
+    <h3 class="govuk-heading-m">Part 2: Packaging activity</h3>
+    <p class="govuk-body">Identifies how you supply the packaging (brand owner, packer/filler, importer, etc.).</p>
+
+    <h3 class="govuk-heading-m">Part 3: Packaging class</h3>
+    <p class="govuk-body">Classifies packaging as primary, secondary, shipment, or tertiary. For large producers, secondary or tertiary pre-sets packaging type to non-household.</p>
+
+    <h3 class="govuk-heading-m">Part 4: Packaging type – single question (Large producers only, v2)</h3>
+    <p class="govuk-body">One question: “What packaging type applies to this item?” with three options: Household (HH), Non-household (NH), or Packaging commonly ending up in public bins (PB). This replaces the previous multi-step Part 4.</p>
+
+    <h3 class="govuk-heading-m">Part 5: Special categories</h3>
+    <p class="govuk-body">Drinks container, then (for large only) reusable, then material type, then weight. Small producers skip the reusable question.</p>
+
+    <h3 class="govuk-heading-m">Part 6: Recyclability (Large producers only, v2)</h3>
+    <p class="govuk-body">Medical products packaging, then (if yes) required to be non-recyclable; then automatic red, then collection route (merged: kerbside / take-back / neither), then sorted and reprocessed. Same outcomes (Green, Amber, Red, including medical variants) as the original flow.</p>
+
+    <h3 class="govuk-heading-m">Add reference and result</h3>
+    <p class="govuk-body">After the recyclability outcome (or after weight for small producers), you add a reference for the packaging item and see the result summary.</p>
+
+    <div class="govuk-button-group govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Start the v2 tool",
+        href: "/3r/pom/report-creator/v2/start"
+      }) }}
+      <a class="govuk-link govuk-link--no-visited-state govuk-button--secondary govuk-button" href="/3r/pom/report-creator/decision-tree">View original flow decision tree</a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .decision-tree-container {
+    background: #f3f2f1;
+    padding: 20px;
+    border-radius: 0;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .decision-tree-container:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 0;
+  }
+  .mermaid {
+    background: #fff;
+    padding: 20px;
+  }
+  .mermaid .edgeLabel {
+    background-color: #fff !important;
+    color: #0b0c0c !important;
+    padding: 2px 4px;
+  }
+  @media (forced-colors: active) {
+    .decision-tree-container {
+      border: 2px solid currentColor;
+    }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose',
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#1d70b8',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#003078',
+      lineColor: '#505a5f',
+      secondaryColor: '#f3f2f1',
+      tertiaryColor: '#fff'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 50
+    }
+  });
+</script>
+
+{% endblock %}

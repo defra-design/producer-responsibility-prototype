@@ -1,0 +1,55 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check how to report your packaging – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Extended producer responsibility: check how to report your packaging</h1>
+    <p class="govuk-body-l">Use this service to determine how to report different kinds of packaging to meet EPR requirements.</p>
+
+    <p class="govuk-body">You’ll need to check each kind of packaging your organisation handles one at a time.</p>
+    <p class="govuk-body">The service will tell you which codes to use when preparing your packaging report for the ‘Report packaging data’ service.</p>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p class="govuk-body">You will need to know:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation’s annual turnover</li>
+      <li>the total weight of packaging you supply</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/3r/check-packaging-reporting/v2/producer-status",
+      isStartButton: true
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}

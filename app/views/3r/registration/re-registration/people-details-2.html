@@ -1,0 +1,315 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  People in your organisation – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "organisation-details"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% set showErrors = data['people-details-submitted'] and not data['approved-person-select'] %}
+
+    <form method="POST" action="addresses">
+
+      {% if showErrors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Your approved person must match one of the company officers listed on Companies House. Select one of the approved people to continue.",
+            href: "#approved-person-select"
+          }
+        ]
+      }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">People in your organisation</h1>
+
+      <h2 class="govuk-heading-m">Approved person</h2>
+      <p class="govuk-body">The person responsible for submitting data on behalf of your organisation.</p>
+
+      <div class="govuk-form-group {% if showErrors %}govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+            Approved person details
+          </legend>
+
+          {% if showErrors %}
+          {{ govukErrorMessage({
+            id: "approved-person-error",
+            text: "Your approved person must match one of the company officers listed on Companies House. Select one of the approved people to continue."
+          }) }}
+          {% endif %}
+
+          {{ govukRadios({
+            name: "approved-person-select",
+            id: "approved-person-select",
+            fieldset: {
+              legend: {
+                text: "",
+                classes: "govuk-fieldset__legend--s"
+              }
+            },
+            hint: {
+              html: 'If the person you need is not listed you must add them to your organisation on <a class="govuk-link" href="https://account.companieshouse.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House (opens in new tab)</a>.'
+            },
+            items: [
+              {
+                value: "james-wilson",
+                text: "James Wilson, Managing Director",
+                checked: data['approved-person-select'] == "james-wilson",
+                conditional: {
+                  html: '
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="james-wilson-email">Email address</label>
+                      <input class="govuk-input" id="james-wilson-email" name="james-wilson-email" type="email" value="" autocomplete="email">
+                    </div>
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="james-wilson-phone">Phone number</label>
+                      <input class="govuk-input govuk-input--width-20" id="james-wilson-phone" name="james-wilson-phone" type="tel" value="" autocomplete="tel">
+                    </div>
+                  '
+                }
+              },
+              {
+                value: "sarah-thompson",
+                text: "Sarah Thompson, Operations Director",
+                checked: data['approved-person-select'] == "sarah-thompson",
+                conditional: {
+                  html: '
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="sarah-thompson-email">Email address</label>
+                      <input class="govuk-input" id="sarah-thompson-email" name="sarah-thompson-email" type="email" value="" autocomplete="email">
+                    </div>
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="sarah-thompson-phone">Phone number</label>
+                      <input class="govuk-input govuk-input--width-20" id="sarah-thompson-phone" name="sarah-thompson-phone" type="tel" value="" autocomplete="tel">
+                    </div>
+                  '
+                }
+              },
+              {
+                value: "michael-chen",
+                text: "Michael Chen, Company secretary",
+                checked: data['approved-person-select'] == "michael-chen",
+                conditional: {
+                  html: '
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="michael-chen-email">Email address</label>
+                      <input class="govuk-input" id="michael-chen-email" name="michael-chen-email" type="email" value="" autocomplete="email">
+                    </div>
+                    <div class="govuk-form-group">
+                      <label class="govuk-label" for="michael-chen-phone">Phone number</label>
+                      <input class="govuk-input govuk-input--width-20" id="michael-chen-phone" name="michael-chen-phone" type="tel" value="" autocomplete="tel">
+                    </div>
+                  '
+                }
+              }
+            ]
+          }) }}
+
+        </fieldset>
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Delegated person</h2>
+      <p class="govuk-body">A backup person who can submit data if the approved person is unavailable.</p>
+
+      {{ govukInput({
+        label: {
+          text: "First name"
+        },
+        id: "delegated-person-first-name",
+        name: "delegated-person-first-name",
+        value: data['delegated-person-first-name'] or "Sarah",
+        autocomplete: "given-name"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Last name"
+        },
+        id: "delegated-person-last-name",
+        name: "delegated-person-last-name",
+        value: data['delegated-person-last-name'] or "Thompson",
+        autocomplete: "family-name"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Email address"
+        },
+        id: "delegated-person-email",
+        name: "delegated-person-email",
+        value: data['delegated-person-email'] or "sarah.thompson@directproducer.co.uk",
+        type: "email",
+        autocomplete: "email"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Phone number"
+        },
+        id: "delegated-person-phone",
+        name: "delegated-person-phone",
+        value: data['delegated-person-phone'] or "01234 567891",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Job title"
+        },
+        id: "delegated-person-job-title",
+        name: "delegated-person-job-title",
+        value: data['delegated-person-job-title'] or "Operations Director"
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Primary contact</h2>
+      <p class="govuk-body">The main contact for regulatory correspondence.</p>
+
+      {{ govukRadios({
+        name: "primary-contact-same-as",
+        fieldset: {
+          legend: {
+            text: "Is your primary contact the same as another contact?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "approved-person",
+            text: "Yes, the same as the approved person",
+            checked: data['primary-contact-same-as'] == "approved-person"
+          },
+          {
+            value: "delegated-person",
+            text: "Yes, the same as the delegated person",
+            checked: data['primary-contact-same-as'] == "delegated-person" or not data['primary-contact-same-as']
+          },
+          {
+            value: "somebody-else",
+            text: "No, somebody else",
+            checked: data['primary-contact-same-as'] == "somebody-else",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="primary-contact-first-name">First name</label>
+                  <input class="govuk-input" id="primary-contact-first-name" name="primary-contact-first-name" type="text" value="' + (data['primary-contact-first-name'] or '') + '" autocomplete="given-name">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="primary-contact-last-name">Last name</label>
+                  <input class="govuk-input" id="primary-contact-last-name" name="primary-contact-last-name" type="text" value="' + (data['primary-contact-last-name'] or '') + '" autocomplete="family-name">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="primary-contact-email">Email address</label>
+                  <input class="govuk-input" id="primary-contact-email" name="primary-contact-email" type="email" value="' + (data['primary-contact-email'] or '') + '" autocomplete="email">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="primary-contact-phone">Phone number</label>
+                  <input class="govuk-input govuk-input--width-20" id="primary-contact-phone" name="primary-contact-phone" type="tel" value="' + (data['primary-contact-phone'] or '') + '" autocomplete="tel">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="primary-contact-job-title">Job title</label>
+                  <input class="govuk-input" id="primary-contact-job-title" name="primary-contact-job-title" type="text" value="' + (data['primary-contact-job-title'] or '') + '">
+                </div>
+              '
+            }
+          }
+        ]
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">Secondary contact</h2>
+      <p class="govuk-body">An alternative contact for regulatory correspondence.</p>
+
+      {{ govukRadios({
+        name: "secondary-contact-same-as",
+        fieldset: {
+          legend: {
+            text: "Is your secondary contact the same as another contact?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "approved-person",
+            text: "Yes, the same as the approved person",
+            checked: data['secondary-contact-same-as'] == "approved-person"
+          },
+          {
+            value: "delegated-person",
+            text: "Yes, the same as the delegated person",
+            checked: data['secondary-contact-same-as'] == "delegated-person"
+          },
+          {
+            value: "somebody-else",
+            text: "No, somebody else",
+            checked: data['secondary-contact-same-as'] == "somebody-else",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="secondary-contact-first-name">First name</label>
+                  <input class="govuk-input" id="secondary-contact-first-name" name="secondary-contact-first-name" type="text" value="' + (data['secondary-contact-first-name'] or '') + '" autocomplete="given-name">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="secondary-contact-last-name">Last name</label>
+                  <input class="govuk-input" id="secondary-contact-last-name" name="secondary-contact-last-name" type="text" value="' + (data['secondary-contact-last-name'] or '') + '" autocomplete="family-name">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="secondary-contact-email">Email address</label>
+                  <input class="govuk-input" id="secondary-contact-email" name="secondary-contact-email" type="email" value="' + (data['secondary-contact-email'] or '') + '" autocomplete="email">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="secondary-contact-phone">Phone number</label>
+                  <input class="govuk-input govuk-input--width-20" id="secondary-contact-phone" name="secondary-contact-phone" type="tel" value="' + (data['secondary-contact-phone'] or '') + '" autocomplete="tel">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="secondary-contact-job-title">Job title</label>
+                  <input class="govuk-input" id="secondary-contact-job-title" name="secondary-contact-job-title" type="text" value="' + (data['secondary-contact-job-title'] or '') + '">
+                </div>
+              '
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "not-required",
+            text: "A secondary contact isn't needed",
+            checked: data['secondary-contact-same-as'] == "not-required" or not data['secondary-contact-same-as']
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is the name of the compliance scheme you're using? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/enrolment/confirm-compliance-scheme">
+
+      {{ govukRadios({
+        name: "compliance-scheme-name",
+        fieldset: {
+          legend: {
+            text: "What is the name of the compliance scheme you're using?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "beyondly", text: "Beyondly" },
+          { value: "biffpack", text: "Biffpack" },
+          { value: "comply-with-clarity", text: "Comply with Clarity" },
+          { value: "ecosurety-ea", text: "Ecosurety (EA)" },
+          { value: "erp-uk-ltd", text: "ERP UK Ltd" },
+          { value: "kite-environmental-solutions", text: "Kite Environmental Solutions" },
+          { value: "packcare", text: "Packcare" },
+          { value: "paperpak", text: "Paperpak" },
+          { value: "recycle-wales-nrw", text: "Recycle Wales (NRW)" },
+          { value: "recycling-lives-compliance-services", text: "Recycling Lives Compliance Services" },
+          { value: "repic", text: "REPIC" },
+          { value: "scotpak-sepa", text: "Scotpak (SEPA)" },
+          { value: "smart-comply-ea", text: "Smart Comply (EA)" },
+          { value: "valpak", text: "Valpak" },
+          { value: "valpak-scotland-ltd-sepa", text: "Valpak Scotland Ltd (SEPA)" },
+          { value: "veolia-ea", text: "Veolia (EA)" },
+          { value: "wastepack-ea", text: "Wastepack (EA)" },
+          { value: "wastepack-gb-sepa", text: "Wastepack GB (SEPA)" },
+          { value: "wastepack-northern-ireland-niea", text: "Wastepack Northern Ireland (NIEA)" }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "My compliance scheme is not listed",
+        html: '<p class="govuk-body">If your compliance scheme is not listed, it may be because it is not on the public register.</p>
+        <p class="govuk-body">You must work with a compliance scheme that\'s on the public register.</p>'
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

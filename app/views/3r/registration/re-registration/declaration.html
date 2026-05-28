@@ -1,0 +1,87 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data.declarationError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Enter your full name",
+            href: "#full-name"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">2026 EPR compliance</span>
+    <h1 class="govuk-heading-l">
+      Declaration
+    </h1>
+    <p class="govuk-body">By submitting your registration application to the environmental regulator, you are agreeing that: </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you can act on behalf of your organisation</li>
+      <li>the registration and packaging data you are submitting is accurate</li>
+    </ul>
+    <div class="govuk-inset-text">    
+      <p class="govuk-body">Submitted by:</p>
+      <h2 class="govuk-heading-m">James Wilson, Director</h2>
+      <p class="govuk-body-s">EPR approved person</p>
+    </div>
+    <form id="declaration-form" method="post" action="application-confirmation" class="govuk-!-display-inline-block govuk-!-margin-right-4">
+      {{ govukButton({
+        text: "Continue and submit",
+        preventDoubleClick: true,
+        classes: 'govuk-!-margin-top-4'
+      }) }}
+    </form>
+
+    <form method="post" action="declaration-answer" class="govuk-!-display-inline-block">
+      <input type="hidden" name="declaration-agree" value="no">
+      {{ govukButton({
+        text: "Change registration or packaging data",
+        preventDoubleClick: true,
+        classes: 'govuk-!-margin-top-4 govuk-button--secondary'
+      }) }}
+    </form>
+
+    <script>
+      document.getElementById('declaration-form').addEventListener('submit', function(e) {
+        var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+        if (!validationEnabled) return;
+        
+        var nameInput = document.getElementById('full-name');
+        if (!nameInput.value || nameInput.value.trim() === '') {
+          e.preventDefault();
+          window.location.href = '?declarationError=true';
+        }
+      });
+    </script>
+  </div>
+</div>
+{% endblock %}

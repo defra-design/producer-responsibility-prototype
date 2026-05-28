@@ -1,0 +1,64 @@
+{% extends "layouts/regulator.html" %}
+
+{% block pageTitle %}
+  Data governance – Regulator platform – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" },
+      { text: "Regulator platform", href: "/3r/regulator/v2" },
+      { text: "Data governance", href: "/3r/regulator/v2/data-governance" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Trusted data platform</h1>
+    <p class="govuk-body-l">Single source of truth for regulatory data. Data validation, lineage, version history and auditability.</p>
+  </div>
+</div>
+
+<p class="govuk-body">Core principles: data validation, data lineage, version history, auditability. Unified regulatory data model with a data lake for historical analysis and real-time monitoring.</p>
+
+<h2 class="govuk-heading-m">Data sources</h2>
+{% set sources = data['regulator-v2-data-sources'] or [] %}
+<table class="govuk-table">
+  <caption class="govuk-table__caption govuk-visually-hidden">Registered data sources and last sync</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Source</th>
+      <th scope="col" class="govuk-table__header">Status</th>
+      <th scope="col" class="govuk-table__header">Last sync</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+    {% for s in sources %}
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">{{ s.name }}</td>
+      <td class="govuk-table__cell"><span class="govuk-tag govuk-tag--green">{{ s.status }}</span></td>
+      <td class="govuk-table__cell">{{ s.lastSync }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="govuk-heading-m govuk-!-margin-top-6">Data governance</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Organisation submissions</li>
+  <li>Financial filings</li>
+  <li>Operational system data</li>
+  <li>External registries (e.g. Companies House)</li>
+</ul>
+<p class="govuk-body">All data is validated, versioned and auditable to ensure regulators work from reliable, integrated data.</p>
+
+{% endblock %}

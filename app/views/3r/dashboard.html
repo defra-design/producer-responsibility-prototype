@@ -1,0 +1,190 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Check if user is using a compliance scheme #}
+{% set hasComplianceScheme = data['using-compliance-scheme'] == "yes" %}
+
+{# Map compliance scheme values to display names #}
+{% set schemeDisplayNames = {
+  "beyondly": "Beyondly",
+  "biffpack": "Biffpack",
+  "comply-with-clarity": "Comply with Clarity",
+  "ecosurety-ea": "Ecosurety (EA)",
+  "erp-uk-ltd": "ERP UK Ltd",
+  "kite-environmental-solutions": "Kite Environmental Solutions",
+  "packcare": "Packcare",
+  "paperpak": "Paperpak",
+  "recycle-wales-nrw": "Recycle Wales (NRW)",
+  "recycling-lives-compliance-services": "Recycling Lives Compliance Services",
+  "repic": "REPIC",
+  "scotpak-sepa": "Scotpak (SEPA)",
+  "smart-comply-ea": "Smart Comply (EA)",
+  "valpak": "Valpak",
+  "valpak-scotland-ltd-sepa": "Valpak Scotland Ltd (SEPA)",
+  "veolia-ea": "Veolia (EA)",
+  "wastepack-ea": "Wastepack (EA)",
+  "wastepack-gb-sepa": "Wastepack GB (SEPA)",
+  "wastepack-northern-ireland-niea": "Wastepack Northern Ireland (NIEA)"
+} %}
+
+{% set schemeName = schemeDisplayNames[data['compliance-scheme-name']] if data['compliance-scheme-name'] else "Not selected" %}
+{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
+
+{% if hasComplianceScheme %}
+  {# User HAS a compliance scheme - show simplified account home #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+      <span class="govuk-caption-l">Account home</span>
+      <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+
+      <div class="govuk-inset-text">
+        <p class="govuk-body"><strong>Organisation ID: 100 233</strong></p>
+        <p class="govuk-body">Compliance scheme: {{ schemeName }}</p>
+      </div>
+
+      <h2 class="govuk-heading-m">What {{ schemeName }} is responsible for</h2>
+
+      <p class="govuk-body">On behalf of {{ orgName }}, {{ schemeName }} is responsible for:</p>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>submitting packaging data to the environmental regulator</li>
+        <li>reporting organisation details and keeping them up to date</li>
+        <li>handling packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) - these are evidence that packaging has been recycled, recovered or exported</li>
+        <li>paying fees and charges to the environmental regulator</li>
+      </ul>
+
+      <h2 class="govuk-heading-m">What {{ orgName }} is responsible for</h2>
+
+      <p class="govuk-body">Paying fees and charges to the scheme administrator.</p>
+
+      <h2 class="govuk-heading-m">Change or remove compliance scheme</h2>
+
+      <p class="govuk-body">You can <a class="govuk-link" href="/3r/enrolment/compliance-scheme">change or remove {{ orgName }}'s compliance scheme</a>.</p>
+
+    </div>
+  </div>
+
+{% else %}
+  {# User does NOT have a compliance scheme - show full dashboard #}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+      <span class="govuk-caption-l">Account home</span>
+      <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+
+      <div class="govuk-inset-text">
+        <p class="govuk-body"><strong>Organisation ID: 100 220</strong></p>
+        <p class="govuk-body">Your account is set up so you can submit your own data</p>
+        <p class="govuk-body"><a class="govuk-link" href="/3r/enrolment/compliance-scheme">Add a compliance scheme to your account</a></p>
+      </div>
+
+      <div class="govuk-grid-row app-card-row">
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">
+                <a class="govuk-link" href="#">Registration</a>
+              </h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">You must register your organisation for 2025. Apply by 1st April, 2025</p>
+            </div>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">
+                <a class="govuk-link" href="#">Report your organisation details</a>
+              </h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">You can:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>resubmit your organisation details</li>
+                <li>report changes to your organisation details</li>
+                <li>view your history</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="govuk-grid-row app-card-row">
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">
+                <a class="govuk-link" href="#">Packaging data</a>
+              </h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">You must report packaging data for January to June and July to December.</p>
+              <p class="govuk-body">You can also:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>resubmit your packaging data</li>
+                <li>view your history</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">Waste management fee</h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">No action needed at the moment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="govuk-grid-row app-card-row">
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">
+                <a class="govuk-link" href="#">Manage your 2025 recycling obligations</a>
+              </h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">Review your recycling obligations calculations and accept PRNs or PERNs to meet them. You can also:</p>
+              <ul class="govuk-list govuk-list--bullet">
+                <li>view recycling obligations by material</li>
+                <li>check your recycling obligations progress</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="govuk-summary-card">
+            <div class="govuk-summary-card__title-wrapper">
+              <h2 class="govuk-summary-card__title">
+                <a class="govuk-link" href="#">Subsidiaries</a>
+              </h2>
+            </div>
+            <div class="govuk-summary-card__content">
+              <p class="govuk-body">Add and manage your subsidiary companies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,865 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% block pageTitle %}
+  Producer register snapshot – Packaging EPR prototype – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: "This page is for research and testing."
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+  /* Leaflet: portrait golden ratio (height = φ × width); min height ≈ 2× prior caps. */
+  .pr-register-dashboard .pr-map-section #pr-map {
+    width: 100%;
+    aspect-ratio: 1 / 1.618;
+    min-height: min(96vh, 116rem);
+    height: auto;
+  }
+  @media (min-width: 40.0625em) {
+    .pr-register-dashboard .pr-register-map-lead {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .pr-register-dashboard .pr-register-map-lead .pr-map-section {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .pr-register-dashboard .pr-register-map-lead .pr-map-section #pr-map {
+      flex: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 1 / 1.618;
+      min-height: min(96vh, 116rem);
+      height: auto;
+    }
+  }
+  .pr-register-dashboard .pr-ch { position: relative; height: 15rem; }
+  .pr-register-dashboard .pr-doughnut-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pr-register-dashboard .pr-doughnut-canvas-wrap {
+    width: 13rem;
+    height: 13rem;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+  .pr-register-dashboard .pr-doughnut-legend { width: 100%; max-width: 100%; }
+  .pr-register-dashboard .pr-ch-bar-side {
+    position: relative;
+    height: 16.5rem;
+  }
+  .pr-register-dashboard .pr-ch-bar-schemes {
+    height: auto;
+    min-height: 16.5rem;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  @media (min-width: 40.0625em) {
+    .pr-register-dashboard .pr-ch-bar-side:not(.pr-ch-bar-schemes) {
+      height: 17.5rem;
+    }
+  }
+  .pr-register-dashboard .pr-register-status--error { border-left-color: #d4351c; }
+</style>
+
+<div class="pr-register-dashboard">
+  <div id="pr-status" class="govuk-inset-text govuk-!-margin-bottom-4" role="status" aria-live="polite" hidden></div>
+
+  <span class="govuk-caption-l">Packaging EPR prototype</span>
+  <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">Producer register dashboard</h1>
+
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-4">At a glance</h2>
+  <div class="govuk-grid-row govuk-!-margin-bottom-8">
+    <div class="govuk-grid-column-full">
+      <p class="govuk-body govuk-!-margin-bottom-4" id="pr-at-glance-intro">
+        Based on the public register snapshot, here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).
+      </p>
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Producer registration summary</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Registration type</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Large producers</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Small producers</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Total producers</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Direct (no scheme)</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-direct-total">—</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Indirect (with scheme)</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric" id="pr-summary-indirect-total">—</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-bold">Grand total</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-total-large">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-total-small">—</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold" id="pr-summary-grand-total">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="govuk-body-s govuk-hint govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+        <strong>Direct</strong> = no compliance scheme name on the row. <strong>Indirect</strong> = row has a compliance scheme. <strong>Large</strong> = Large/Small value L; any other value is counted as <strong>small</strong>.
+      </p>
+    </div>
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+  <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Breakdown</h2>
+  <div class="govuk-grid-row govuk-!-margin-bottom-8">
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-nations">
+        <h3 class="govuk-heading-s" id="pr-heading-nations">Nations breakdown</h3>
+        <div class="pr-doughnut-stack">
+          <div class="pr-doughnut-canvas-wrap">
+            <canvas id="pr-countryChart" aria-label="Chart: register rows by nation"></canvas>
+          </div>
+          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-countryChart-legend"></div>
+        </div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+          If <strong>Country</strong> is England, Scotland, Wales or Northern Ireland, that value is used. UK-wide values, blanks, and anything else are grouped as <strong>Other</strong> until the <strong>postcode</strong> (postcodes.io) assigns one of the four nations where possible.
+        </p>
+      </section>
+    </div>
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-regtype">
+        <h3 class="govuk-heading-s" id="pr-heading-regtype">Registration type</h3>
+        <div class="pr-doughnut-stack">
+          <div class="pr-doughnut-canvas-wrap">
+            <canvas id="pr-schemeTypeChart" aria-label="Chart: direct registration versus compliance scheme"></canvas>
+          </div>
+          <div class="pr-doughnut-legend govuk-!-margin-top-3" id="pr-schemeTypeChart-legend"></div>
+        </div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Organisations with any direct registration row compared with scheme-only rows.</p>
+      </section>
+    </div>
+    <div class="govuk-grid-column-one-third govuk-!-margin-bottom-6">
+      <section aria-labelledby="pr-heading-schemes">
+        <h3 class="govuk-heading-s" id="pr-heading-schemes">Compliance schemes</h3>
+        <div class="pr-ch-bar-side pr-ch-bar-schemes" id="pr-schemeChart-wrap"><canvas id="pr-schemeChart" aria-label="Chart: compliance schemes by unique organisation count"></canvas></div>
+        <p class="govuk-hint govuk-!-margin-top-4 govuk-!-margin-bottom-0">Unique organisations per scheme (rows that include a scheme name). All schemes with at least one organisation are shown.</p>
+      </section>
+    </div>
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-6">
+
+  <div class="govuk-grid-row govuk-!-margin-bottom-8">
+    <div class="govuk-grid-column-full pr-register-map-lead">
+      <section class="pr-map-section" aria-labelledby="pr-heading-map">
+        <h2 class="govuk-heading-m" id="pr-heading-map">Geographic distribution</h2>
+        <p class="govuk-hint govuk-!-margin-bottom-4">
+          Unique register entries per local authority district (each row counted once by subsidiary ID if present, otherwise by organisation ID). ONS December 2022 UK BGC boundaries. Labels use postcodes.io (admin district first, then county, then region), matched to ONS <code class="govuk-body-s">LAD22NM</code> where possible. Hover a district for counts. Districts with no matched data stay neutral.
+        </p>
+        <div id="pr-map" class="govuk-!-margin-bottom-0" aria-label="Map of England, Scotland, Wales and Northern Ireland by local authority district"></div>
+        <div id="pr-map-legend" class="govuk-!-margin-top-3 govuk-!-margin-bottom-0" role="region" aria-label="Map key" hidden></div>
+      </section>
+    </div>
+  </div>
+
+  <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible govuk-!-margin-bottom-8">
+
+  {% set aboutRegisterDataHtml %}
+    <p class="govuk-body-l govuk-!-margin-bottom-4">
+      Counts and charts from the Defra public register snapshot <strong>23 April 2026</strong> (<code class="govuk-body-s">Public_Register_Producers_23_April_2026.csv</code>), bundled in this prototype. If the bundled file is removed, the server falls back to downloading the same filename from Defra (cached at most once every 24 hours).
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-4" id="pr-about-register-meta">Loading register…</p>
+    <p class="govuk-body govuk-!-margin-bottom-4">Figures are worked out in the browser from a JSON snapshot served by this prototype. Duplicate CSV rows are removed server-side: one row per subsidiary ID when present, otherwise one row per organisation ID. The underlying file is Defra’s public register of producers.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="{{ publicRegisterCsvUrl }}" target="_blank" rel="noopener noreferrer">Public register of producers (Defra)</a></li>
+      <li>Snapshot endpoint: <code class="govuk-body-s">/testing/producer-register-json</code> (parsed on the server; the Defra CSV is downloaded at most every 24 hours)</li>
+      <li>Postcode lookup: <a class="govuk-link" href="https://postcodes.io" target="_blank" rel="noopener noreferrer">postcodes.io</a></li>
+    </ul>
+  {% endset %}
+  {{ govukDetails({
+    summaryText: "About this data",
+    html: aboutRegisterDataHtml
+  }) }}
+</div>
+
+{% endblock %}
+
+{% block pageScripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  var REGISTER_JSON = {{ producerRegisterJsonUrl | dump | safe }}
+  var DEFRA_REGISTER_URL = {{ publicRegisterCsvUrl | dump | safe }}
+  /** ONS Open Geography: Local Authority Districts Dec 2022 UK BGC (generalised), WGS84 GeoJSON (CORS open). */
+  var LAD_GEOJSON_URL = 'https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2022_UK_BGC_V2/FeatureServer/0/query?where=1%3D1&outFields=LAD22NM,LAD22CD&returnGeometry=true&outSR=4326&f=geojson'
+
+  var statusEl = document.getElementById('pr-status')
+  var aboutMetaEl = document.getElementById('pr-about-register-meta')
+
+  function setStatus (msg, isError) {
+    if (!statusEl) return
+    if (!msg) {
+      statusEl.hidden = true
+      statusEl.textContent = ''
+      statusEl.className = 'govuk-inset-text govuk-!-margin-bottom-4'
+      statusEl.setAttribute('role', 'status')
+      statusEl.setAttribute('aria-live', 'polite')
+      return
+    }
+    statusEl.hidden = false
+    statusEl.textContent = msg
+    statusEl.className = isError
+      ? 'govuk-inset-text govuk-!-margin-bottom-4 pr-register-status--error'
+      : 'govuk-inset-text govuk-!-margin-bottom-4'
+    if (isError) {
+      statusEl.setAttribute('role', 'alert')
+      statusEl.setAttribute('aria-live', 'assertive')
+    } else {
+      statusEl.setAttribute('role', 'status')
+      statusEl.setAttribute('aria-live', 'polite')
+    }
+  }
+
+  /** Four nations only from the register field; UK-wide, blank, and any other value map to Other (postcode may then resolve to a nation). */
+  function normaliseNation (countryRaw) {
+    var c = String(countryRaw || '').trim().toLowerCase()
+    if (c === 'england' || c === 'en') return 'England'
+    if (c === 'scotland' || c === 'sc') return 'Scotland'
+    if (c === 'wales') return 'Wales'
+    if (c === 'northern ireland' || c === 'ni') return 'Northern Ireland'
+    return 'Other'
+  }
+
+  /** postcodes.io returns country: England | Scotland | Wales | Northern Ireland */
+  function nationFromPostcodesIo (countryField) {
+    var c = String(countryField || '').trim()
+    if (c === 'England') return 'England'
+    if (c === 'Scotland') return 'Scotland'
+    if (c === 'Wales') return 'Wales'
+    if (c === 'Northern Ireland') return 'Northern Ireland'
+    return null
+  }
+
+  function needsPostcodeNationFallback (natLabel) {
+    return natLabel === 'Other'
+  }
+
+  function resolveRowNation (r, pcNationMap) {
+    var nat = normaliseNation(r['Country'])
+    if (!needsPostcodeNationFallback(nat)) return nat
+    var pc = normalisePostcode(r['Postcode'])
+    if (!pc || !pcNationMap) return nat
+    var fromPc = pcNationMap.get(pc)
+    return fromPc || nat
+  }
+
+  function normalisePostcode (pc) {
+    if (!pc) return null
+    var s = String(pc).trim().toUpperCase().replace(/\s+/g, ' ')
+    return s || null
+  }
+
+  /** Match server dedupe: one row per subsidiary ID when set, else per organisation ID. */
+  function registerEntityKey (r) {
+    var sub = String(r['Subsidiary ID'] == null ? '' : r['Subsidiary ID']).trim()
+    if (sub) return 'S:' + sub
+    var org = String(r['Organisation ID'] == null ? '' : r['Organisation ID']).trim()
+    if (org) return 'O:' + org
+    return null
+  }
+
+  function fmt (n) {
+    return Number(n).toLocaleString('en-GB')
+  }
+
+  /** One marker weight per postcode: count of distinct register entities (subsidiary ID else organisation ID). */
+  function extractPostcodeCounts (rows) {
+    var postcodeEntitySets = new Map()
+    rows.forEach(function (r) {
+      var ek = registerEntityKey(r)
+      if (!ek) return
+      var pc = normalisePostcode(r['Postcode'])
+      if (!pc) return
+      if (!postcodeEntitySets.has(pc)) postcodeEntitySets.set(pc, new Set())
+      postcodeEntitySets.get(pc).add(ek)
+    })
+    var postcodeCounts = new Map()
+    postcodeEntitySets.forEach(function (set, pc) {
+      postcodeCounts.set(pc, set.size)
+    })
+    return postcodeCounts
+  }
+
+  function aggregateRows (rows, pcNationMap, postcodeCounts) {
+    var orgIds = new Set()
+    var orgHasLarge = {}
+    var orgHasSmall = {}
+    var orgHasSchemeRow = {}
+    var orgHasDirectRow = {}
+    var nationRowCounts = {}
+    var schemeOrgSets = {}
+    var directLarge = 0
+    var directSmall = 0
+    var indirectLarge = 0
+    var indirectSmall = 0
+
+    rows.forEach(function (r) {
+      var ek = registerEntityKey(r)
+      if (!ek) return
+      var sch = String(r['Name of compliance scheme'] || '').trim()
+      var ls = String(r['Large/Small'] || '').trim().toUpperCase()
+      var isLarge = ls === 'L'
+      if (sch) {
+        if (isLarge) indirectLarge++
+        else indirectSmall++
+      } else {
+        if (isLarge) directLarge++
+        else directSmall++
+      }
+
+      var oid = String(r['Organisation ID'] || '').trim()
+      if (oid) orgIds.add(oid)
+
+      if (oid && ls === 'L') orgHasLarge[oid] = true
+      if (oid && ls === 'S') orgHasSmall[oid] = true
+
+      if (oid) {
+        if (sch) {
+          orgHasSchemeRow[oid] = true
+          if (!schemeOrgSets[sch]) schemeOrgSets[sch] = new Set()
+          schemeOrgSets[sch].add(oid)
+        } else {
+          orgHasDirectRow[oid] = true
+        }
+      }
+
+      var nat = resolveRowNation(r, pcNationMap || new Map())
+      nationRowCounts[nat] = (nationRowCounts[nat] || 0) + 1
+    })
+
+    var largeOrgs = 0
+    var smallOrgs = 0
+    orgIds.forEach(function (oid) {
+      if (orgHasLarge[oid]) largeOrgs++
+      else if (orgHasSmall[oid]) smallOrgs++
+    })
+
+    var viaScheme = 0
+    var directReg = 0
+    orgIds.forEach(function (oid) {
+      if (orgHasDirectRow[oid]) directReg++
+      else if (orgHasSchemeRow[oid]) viaScheme++
+    })
+    /* direct = organisation has at least one row with no scheme name; via scheme = only scheme-named rows */
+
+    var schemeList = Object.keys(schemeOrgSets).map(function (name) {
+      return { name: name, count: schemeOrgSets[name].size }
+    })
+    schemeList.sort(function (a, b) { return b.count - a.count })
+
+    var directTotal = directLarge + directSmall
+    var indirectTotal = indirectLarge + indirectSmall
+    var totalLarge = directLarge + indirectLarge
+    var totalSmall = directSmall + indirectSmall
+    var grandTotal = directTotal + indirectTotal
+
+    return {
+      uniqueOrgs: rows.length,
+      largeOrgs: largeOrgs,
+      smallOrgs: smallOrgs,
+      schemeCount: schemeList.length,
+      registrationSummary: {
+        directLarge: directLarge,
+        directSmall: directSmall,
+        directTotal: directTotal,
+        indirectLarge: indirectLarge,
+        indirectSmall: indirectSmall,
+        indirectTotal: indirectTotal,
+        totalLarge: totalLarge,
+        totalSmall: totalSmall,
+        grandTotal: grandTotal
+      },
+      nationRowCounts: nationRowCounts,
+      schemesAll: schemeList,
+      viaSchemeOrgs: viaScheme,
+      directRegOrgs: directReg,
+      postcodeCounts: postcodeCounts
+    }
+  }
+
+  /** Same ring geometry for all doughnuts (fixed square canvas; legend is HTML below). */
+  var DOUGHNUT_CUTOUT = '58%'
+  var DOUGHNUT_RADIUS = '88%'
+
+  function escapeHtml (s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+  }
+
+  function renderDoughnutHtmlLegend (containerId, labels, data, colors, total) {
+    var mount = document.getElementById(containerId)
+    if (!mount) return
+    var html = ['<ul class="govuk-list govuk-!-margin-bottom-0" role="list">']
+    labels.forEach(function (label, i) {
+      var raw = data[i]
+      var pct = total ? (Number(raw) / total * 100).toFixed(1) : '0'
+      var color = Array.isArray(colors) ? colors[i] : colors
+      html.push(
+        '<li class="govuk-body-s govuk-!-margin-bottom-1">' +
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + color + ';margin-right:8px;vertical-align:middle;border:1px solid rgba(0,0,0,.12)" aria-hidden="true"></span>' +
+        '<strong class="govuk-!-font-weight-regular">' + escapeHtml(label) + '</strong>: ' +
+        fmt(raw) + ' (' + pct + '%)</li>'
+      )
+    })
+    html.push('</ul>')
+    mount.innerHTML = html.join('')
+  }
+
+  function doughnut (canvasId, labels, data, colors, totalForPct) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var total = totalForPct || data.reduce(function (a, b) { return a + b }, 0)
+    var chart = new Chart(el, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: data,
+          backgroundColor: colors,
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: DOUGHNUT_CUTOUT,
+        radius: DOUGHNUT_RADIUS,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (c) {
+                var raw = c.raw
+                var pct = total ? (raw / total * 100).toFixed(1) : '0'
+                return ' ' + fmt(raw) + ' (' + pct + '%)'
+              }
+            }
+          }
+        }
+      }
+    })
+    renderDoughnutHtmlLegend(canvasId + '-legend', labels, data, colors, total)
+    return chart
+  }
+
+  /** Consistent slice colours and a descriptive legend (counts + %) for nations breakdown */
+  function nationColorForLabel (label) {
+    var map = {
+      'England': '#1d70b8',
+      'Scotland': '#00703c',
+      'Wales': '#d4351c',
+      'Northern Ireland': '#912b88',
+      'Other': '#f47738'
+    }
+    if (map[label]) return map[label]
+    var extras = ['#003078', '#5694ca', '#28a197', '#6f72af', '#4c2c92']
+    var h = 0
+    for (var i = 0; i < label.length; i++) h += label.charCodeAt(i)
+    return extras[h % extras.length]
+  }
+
+  function nationDoughnut (canvasId, labels, data, total) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var nationTotal = total || data.reduce(function (a, b) { return a + b }, 0)
+    var colors = labels.map(function (l) { return nationColorForLabel(l) })
+    var chart = new Chart(el, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#ffffff' }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: DOUGHNUT_CUTOUT,
+        radius: DOUGHNUT_RADIUS,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: function (items) {
+                if (!items.length) return ''
+                var chart = items[0].chart
+                var i = items[0].dataIndex
+                return chart.data.labels[i] || ''
+              },
+              label: function (c) {
+                var raw = c.raw
+                var pct = nationTotal ? (Number(raw) / nationTotal * 100).toFixed(1) : '0'
+                return ' ' + fmt(raw) + ' entries (' + pct + '%)'
+              }
+            }
+          }
+        }
+      }
+    })
+    renderDoughnutHtmlLegend(canvasId + '-legend', labels, data, colors, nationTotal)
+    return chart
+  }
+
+  function barH (canvasId, labels, data, label) {
+    var el = document.getElementById(canvasId)
+    if (!el) return null
+    var palette = ['#1d70b8', '#003078', '#00703c', '#5694ca', '#d4351c', '#f47738', '#912b88', '#4c2c92', '#505a5f', '#85994b', '#28a197', '#6f72af']
+    var bg = labels.map(function (_, i) { return palette[i % palette.length] })
+    return new Chart(el, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: label, data: data, backgroundColor: bg, borderWidth: 0 }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (c) {
+                return ' ' + fmt(c.raw) + ' ' + label.toLowerCase()
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: '#f3f2f1' } },
+          y: {
+            grid: { display: false },
+            ticks: {
+              font: { size: 10 },
+              autoSkip: false,
+              maxRotation: 0,
+              callback: function (tickValue, index) {
+                var t = labels[index]
+                if (t == null || t === undefined) return tickValue
+                var s = String(t)
+                if (s.length > 42) return s.slice(0, 39) + '…'
+                return s
+              }
+            }
+          }
+        }
+      }
+    })
+  }
+
+  /** Area label from postcodes.io — admin district first so names align with ONS LAD22NM; else ceremonial county; else region. */
+  function countyFromPostcodeIoResult (r) {
+    if (!r) return null
+    function clean (x) {
+      if (x == null || x === '') return ''
+      var s = String(x).trim()
+      return s && s.toLowerCase() !== 'null' ? s : ''
+    }
+    var ac = clean(r.admin_county)
+    var ad = clean(r.admin_district)
+    var reg = clean(r.region)
+    if (ad) return ad
+    if (ac) return ac
+    if (reg) return reg
+    return null
+  }
+
+  /** Normalise names for matching register labels to ONS LAD22NM. */
+  function normaliseAreaMatchName (s) {
+    return String(s || '')
+      .trim()
+      .toLowerCase()
+      .replace(/,/g, ' ')
+      .replace(/\bcounty of\b/g, '')
+      .replace(/\bcity of\b/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  }
+
+  async function geocodePostcodes (postcodeCounts) {
+    var keys = Array.from(postcodeCounts.keys())
+    var coordMap = new Map()
+    var pcNationMap = new Map()
+    var pcCountyMap = new Map()
+    for (var i = 0; i < keys.length; i += 100) {
+      var chunk = keys.slice(i, i + 100)
+      setStatus('Geocoding postcodes ' + fmt(i + 1) + '–' + fmt(Math.min(i + chunk.length, keys.length)) + ' of ' + fmt(keys.length) + '…')
+      var res = await fetch('https://api.postcodes.io/postcodes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ postcodes: chunk })
+      })
+      if (!res.ok) throw new Error('postcodes.io error ' + res.status)
+      var json = await res.json()
+      ;(json.result || []).forEach(function (item) {
+        if (item && item.result && item.query) {
+          var key = String(item.query).toUpperCase().replace(/\s+/g, ' ')
+          coordMap.set(key, {
+            lat: item.result.latitude,
+            lng: item.result.longitude
+          })
+          var ukNation = nationFromPostcodesIo(item.result.country)
+          if (ukNation) pcNationMap.set(key, ukNation)
+          var county = countyFromPostcodeIoResult(item.result)
+          if (county) pcCountyMap.set(key, county)
+        }
+      })
+      await new Promise(function (r) { setTimeout(r, 120) })
+    }
+    return { coordMap: coordMap, pcNationMap: pcNationMap, pcCountyMap: pcCountyMap }
+  }
+
+  /** Unique register entities per area label (matched to ONS LAD polygons by name). */
+  function buildCountyDensity (rows, coordMap, pcCountyMap) {
+    var countyEntitySets = new Map()
+    rows.forEach(function (r) {
+      var ek = registerEntityKey(r)
+      if (!ek) return
+      var pc = normalisePostcode(r['Postcode'])
+      if (!pc || !coordMap.has(pc)) return
+      var area = pcCountyMap.get(pc)
+      if (!area) return
+      if (!countyEntitySets.has(area)) countyEntitySets.set(area, new Set())
+      countyEntitySets.get(area).add(ek)
+    })
+    var countyCounts = new Map()
+    countyEntitySets.forEach(function (set, area) {
+      countyCounts.set(area, set.size)
+    })
+    return { countyCounts: countyCounts }
+  }
+
+  async function renderCountyDensityMap (countyCounts) {
+    var mapEl = document.getElementById('pr-map')
+    if (!mapEl) return
+    mapEl.innerHTML = ''
+    var map = L.map('pr-map', { center: [54.2, -2.5], zoom: 6 })
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map)
+
+    var countLookup = new Map()
+    countyCounts.forEach(function (n, name) {
+      countLookup.set(normaliseAreaMatchName(name), n)
+    })
+
+    function orgCountForLad (lad22nm) {
+      var k = normaliseAreaMatchName(lad22nm)
+      if (countLookup.has(k)) return countLookup.get(k)
+      return null
+    }
+
+    var vals = Array.from(countyCounts.values()).sort(function (a, b) { return a - b })
+    var nq = vals.length
+    function qVal (frac) {
+      if (!nq) return 0
+      var ix = Math.floor((nq - 1) * frac)
+      return vals[Math.min(nq - 1, Math.max(0, ix))]
+    }
+    var q1 = qVal(0.2)
+    var q2 = qVal(0.4)
+    var q3 = qVal(0.6)
+    var q4 = qVal(0.8)
+    function bandForCount (c) {
+      if (c > q4) return 4
+      if (c > q3) return 3
+      if (c > q2) return 2
+      if (c > q1) return 1
+      return 0
+    }
+
+    /** ColorBrewer YlOrRd (5): sequential palette — single hue progression, perceptual order for magnitude data. */
+    var CHOROPLETH_SEQUENTIAL = ['#ffffcc', '#fed976', '#fd8d3c', '#f03b20', '#bd0026']
+    function heatColourByBand (band) {
+      var b = Math.min(4, Math.max(0, band))
+      return CHOROPLETH_SEQUENTIAL[b]
+    }
+
+    var gjRes = await fetch(LAD_GEOJSON_URL, { cache: 'no-store' })
+    if (!gjRes.ok) throw new Error('Could not load LAD boundaries (' + gjRes.status + ')')
+    var gj = await gjRes.json()
+    if (!gj || gj.type !== 'FeatureCollection' || !gj.features) {
+      throw new Error('Unexpected GeoJSON from ONS')
+    }
+
+    var layer = L.geoJSON(gj, {
+      style: function (feature) {
+        var nm = feature.properties && (feature.properties.LAD22NM || feature.properties.LAD22nm)
+        var cnt = orgCountForLad(nm)
+        if (cnt == null) {
+          return {
+            fillColor: '#f3f2f1',
+            fillOpacity: 0.45,
+            color: '#b1b4b6',
+            weight: 0.5,
+            opacity: 0.85
+          }
+        }
+        var band = bandForCount(cnt)
+        return {
+          fillColor: heatColourByBand(band),
+          fillOpacity: 0.88,
+          color: '#505a5f',
+          weight: 0.65,
+          opacity: 0.95
+        }
+      },
+      onEachFeature: function (feature, lyr) {
+        var nm = feature.properties && (feature.properties.LAD22NM || feature.properties.LAD22nm)
+        var cnt = orgCountForLad(nm)
+        var tip = cnt == null
+          ? (nm + ': no matched register data')
+          : (nm + ': ' + fmt(cnt) + ' unique register entries')
+        lyr.bindTooltip(tip, { sticky: true, opacity: 0.95 })
+      }
+    }).addTo(map)
+
+    try {
+      map.fitBounds(layer.getBounds(), { padding: [8, 8], maxZoom: 12, animate: false })
+    } catch (e) {
+      console.warn(e)
+    }
+
+    var legendEl = document.getElementById('pr-map-legend')
+    if (legendEl) {
+      legendEl.hidden = false
+      legendEl.innerHTML =
+        '<p class="govuk-body-s govuk-!-margin-bottom-2"><strong>Local authority districts</strong></p>' +
+        '<p class="govuk-body-s govuk-hint govuk-!-margin-bottom-3">ONS December 2022 boundaries. One fifth of districts with data per band. Colour runs from light (lower) to dark (higher density) using a sequential scale.</p>' +
+        '<ul class="govuk-list govuk-!-margin-bottom-0 govuk-!-padding-left-0" style="list-style: none">' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#bd0026;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Highest: more than ' + fmt(q4) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f03b20;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Very high: more than ' + fmt(q3) + ', at most ' + fmt(q4) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fd8d3c;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>High: more than ' + fmt(q2) + ', at most ' + fmt(q3) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#fed976;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Medium: more than ' + fmt(q1) + ', at most ' + fmt(q2) + ' register entries</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-1"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#ffffcc;border:1px solid #505a5f;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>Low: ' + fmt(q1) + ' register entries or fewer</li>' +
+        '<li class="govuk-body-s govuk-!-margin-bottom-0"><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:#f3f2f1;border:1px solid #b1b4b6;margin-right:8px;vertical-align:middle" aria-hidden="true"></span>No matched data</li>' +
+        '</ul>'
+    }
+    setTimeout(function () { map.invalidateSize() }, 300)
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () {
+        map.invalidateSize()
+      })
+      ro.observe(mapEl)
+    }
+  }
+
+  async function main () {
+    setStatus('Loading pre-parsed register (server cache up to 24 hours)…')
+    if (aboutMetaEl) aboutMetaEl.textContent = 'Loading register…'
+
+    var res = await fetch(REGISTER_JSON, { cache: 'default' })
+    if (!res.ok) throw new Error('Register JSON returned ' + res.status)
+
+    var payload = await res.json()
+    if (!payload || !payload.rows) throw new Error('Invalid register JSON payload')
+
+    var meta = (payload.metaLines || []).join(' · ')
+    if (meta.length > 220) meta = meta.slice(0, 217) + '…'
+    var cacheHint = payload.cachedAt ? ' · Server cache from ' + payload.cachedAt : ''
+    if (aboutMetaEl) aboutMetaEl.textContent = (meta || 'Public register of producers') + cacheHint
+
+    var rows = payload.rows
+    setStatus('Counting unique register entries per postcode…')
+    var postcodeCounts = extractPostcodeCounts(rows)
+
+    setStatus('Geocoding ' + fmt(postcodeCounts.size) + ' distinct postcodes (nation fallback + map)…')
+    var geo = await geocodePostcodes(postcodeCounts)
+
+    setStatus('Aggregating organisations by county…')
+    var countyDensity = buildCountyDensity(rows, geo.coordMap, geo.pcCountyMap || new Map())
+
+    setStatus('Aggregating ' + fmt(rows.length) + ' rows…')
+    var agg = aggregateRows(rows, geo.pcNationMap, postcodeCounts)
+
+    var sum = agg.registrationSummary
+    if (sum) {
+      document.getElementById('pr-summary-direct-large').textContent = fmt(sum.directLarge)
+      document.getElementById('pr-summary-direct-small').textContent = fmt(sum.directSmall)
+      document.getElementById('pr-summary-direct-total').textContent = fmt(sum.directTotal)
+      document.getElementById('pr-summary-indirect-large').textContent = fmt(sum.indirectLarge)
+      document.getElementById('pr-summary-indirect-small').textContent = fmt(sum.indirectSmall)
+      document.getElementById('pr-summary-indirect-total').textContent = fmt(sum.indirectTotal)
+      document.getElementById('pr-summary-total-large').textContent = fmt(sum.totalLarge)
+      document.getElementById('pr-summary-total-small').textContent = fmt(sum.totalSmall)
+      document.getElementById('pr-summary-grand-total').textContent = fmt(sum.grandTotal)
+    }
+
+    var introEl = document.getElementById('pr-at-glance-intro')
+    if (introEl) {
+      if (meta && String(meta).trim()) {
+        introEl.textContent =
+          'Based on ' + meta + ', here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).'
+      } else {
+        introEl.textContent =
+          'Based on the public register snapshot, here is the breakdown of unique register entries (one row per subsidiary ID when present, otherwise per organisation ID).'
+      }
+    }
+
+    var nationLabels = Object.keys(agg.nationRowCounts)
+    nationLabels.sort(function (a, b) { return agg.nationRowCounts[b] - agg.nationRowCounts[a] })
+    var nationData = nationLabels.map(function (k) { return agg.nationRowCounts[k] })
+    var nationTotal = nationData.reduce(function (a, b) { return a + b }, 0)
+    nationDoughnut('pr-countryChart', nationLabels, nationData, nationTotal)
+
+    var regTotal = agg.viaSchemeOrgs + agg.directRegOrgs
+    doughnut('pr-schemeTypeChart', ['Via compliance scheme', 'Direct registration'], [agg.viaSchemeOrgs, agg.directRegOrgs], ['#1d70b8', '#00703c'], regTotal)
+
+    var schemesAll = agg.schemesAll || []
+    var schLabels = schemesAll.map(function (s) { return s.name })
+    var schData = schemesAll.map(function (s) { return s.count })
+    var schemeWrap = document.getElementById('pr-schemeChart-wrap')
+    if (schemeWrap && schLabels.length) {
+      var px = Math.min(Math.max(schLabels.length * 26 + 72, 200), Math.floor(window.innerHeight * 0.75))
+      schemeWrap.style.height = px + 'px'
+    }
+    barH('pr-schemeChart', schLabels, schData, 'Organisations')
+
+    setStatus('Loading ONS district boundaries and drawing map…')
+    await renderCountyDensityMap(countyDensity.countyCounts)
+
+    setStatus('')
+  }
+
+  main().catch(function (err) {
+    console.error(err)
+    setStatus('Error: ' + (err && err.message ? err.message : String(err)) + '. Check the console.', true)
+    if (aboutMetaEl) aboutMetaEl.textContent = 'Data source: ' + DEFRA_REGISTER_URL
+  })
+})()
+</script>
+
+{% endblock %}

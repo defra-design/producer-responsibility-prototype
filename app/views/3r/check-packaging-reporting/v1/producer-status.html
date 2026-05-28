@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is your producer status? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/v1/start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/v1/producer-status-answer">
+
+      {{ govukRadios({
+        name: "producer-status",
+        idPrefix: "producer-status",
+        fieldset: {
+          legend: {
+            text: "What is your producer status?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Your producer status is determined by your organisation's annual turnover and the amount of packaging you handle."
+        },
+        items: [
+          {
+            value: "small",
+            text: "Small producer",
+            hint: {
+              text: "Annual turnover between £1 million and £2 million, or handles between 25 and 50 tonnes of packaging"
+            },
+            checked: data['producer-status'] == "small"
+          },
+          {
+            value: "large",
+            text: "Large producer",
+            hint: {
+              text: "Annual turnover of £2 million or more, and handles 50 tonnes or more of packaging"
+            },
+            checked: data['producer-status'] == "large"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

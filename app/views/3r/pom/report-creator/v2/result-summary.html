@@ -1,0 +1,343 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+  <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l">Check and confirm your packaging data for 2025</h1>
+    {% if data['producer-status'] %}
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">{{ data['packaging-data-reference'] or 'Packaging component' }}</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/v2/remove-current">Remove</a><span aria-hidden="true"> | </span><a class="govuk-link" href="/3r/pom/report-creator/v2/add-reference">Change<span class="govuk-visually-hidden"> reference</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border" id="reporting-codes-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Producer status</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['producer-status'] == 'large' %}Large producer{% else %}Small producer{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/producer-status">Change<span class="govuk-visually-hidden"> producer status</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Activity code</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-activity'] == 'brand' %}Brand owner (BO)
+          {% elif data['packaging-activity'] == 'packed-filled' %}Packer/filler (PF)
+          {% elif data['packaging-activity'] == 'imported' %}Importer (IM)
+          {% elif data['packaging-activity'] == 'empty' %}Seller of empty packaging (SE)
+          {% elif data['packaging-activity'] == 'hired-loaned' %}Hirer/loaner (HL)
+          {% elif data['packaging-activity'] == 'online-marketplace' %}Online marketplace (OM)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-activity">Change<span class="govuk-visually-hidden"> activity code</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging class</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-class'] == 'primary' %}Primary (P1)
+          {% elif data['packaging-class'] == 'secondary' %}Secondary (P2)
+          {% elif data['packaging-class'] == 'shipment' %}Shipment (P3)
+          {% elif data['packaging-class'] == 'tertiary' %}Tertiary (P4)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-class">Change<span class="govuk-visually-hidden"> packaging class</span></a>
+        </dd>
+      </div>
+      {% if data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging type</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-type-result'] == 'non-household' %}Non-household (NH)
+          {% elif data['packaging-type-result'] == 'household' %}Household (HH)
+          {% elif data['packaging-type-result'] == 'public-bins' %}Packaging commonly ending up in public bins (PB)
+          {% else %}{{ data['packaging-type-result'] | default('Not determined') }}{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-type">Change<span class="govuk-visually-hidden"> packaging type</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if data['drinks-container'] == 'yes' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Special category</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['producer-status'] == 'small' %}Household drinks container (HDC)
+          {% elif data['packaging-type-result'] == 'non-household' %}Non-household drinks container (NHDC)
+          {% else %}Household drinks container (HDC){% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/drinks-container">Change<span class="govuk-visually-hidden"> special category</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if data['reusable'] == 'yes' and data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Reusable packaging</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['packaging-class'] == 'primary' %}Reusable primary packaging (RP){% else %}Reusable non-primary packaging (RNP){% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/reusable">Change<span class="govuk-visually-hidden"> reusable packaging</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Material</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['material-type'] == 'aluminium' %}Aluminium (AL)
+          {% elif data['material-type'] == 'glass' %}Glass (GL)
+          {% elif data['material-type'] == 'steel' %}Steel (ST)
+          {% elif data['material-type'] == 'wood' %}Wood (WD)
+          {% elif data['material-type'] == 'paper-board' %}Paper or board (PC)
+          {% elif data['material-type'] == 'fibre-composite' %}Fibre-based composite (FC)
+          {% elif data['material-type'] == 'plastic-rigid' %}Plastic - rigid (PL-RI)
+          {% elif data['material-type'] == 'plastic-flexible' %}Plastic - flexible (PL-FL)
+          {% elif data['material-type'] == 'plastic' %}Plastic (PL)
+          {% elif data['material-type'] == 'other' %}Other (OT)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/material-type">Change<span class="govuk-visually-hidden"> material</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Weight</dt>
+        <dd class="govuk-summary-list__value">{{ data['packaging-weight'] | default('Not specified') }} kg</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-weight">Change<span class="govuk-visually-hidden"> weight</span></a>
+        </dd>
+      </div>
+      {% if data['drinks-container'] == 'yes' and data['drinks-container-units'] %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Drinks container units</dt>
+        <dd class="govuk-summary-list__value">{{ data['drinks-container-units'] }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-weight">Change<span class="govuk-visually-hidden"> drinks container units</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if data['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Recyclability rating</dt>
+        <dd class="govuk-summary-list__value">
+          {% if data['recyclability-result'] == 'green' %}<strong class="govuk-tag govuk-tag--green">Green - Recyclable</strong>
+          {% elif data['recyclability-result'] == 'amber' %}<strong class="govuk-tag govuk-tag--yellow">Amber - Partially recyclable</strong>
+          {% elif data['recyclability-result'] == 'red' %}<strong class="govuk-tag govuk-tag--red">Red - Not recyclable</strong>
+          {% elif data['recyclability-result'] == 'amber-medical' %}<strong class="govuk-tag govuk-tag--yellow">Amber - Medical</strong>
+          {% elif data['recyclability-result'] == 'green-medical' %}<strong class="govuk-tag govuk-tag--green">Green - Medical</strong>
+          {% elif data['recyclability-result'] == 'red-medical' %}<strong class="govuk-tag govuk-tag--red">Red - Medical</strong>
+          {% else %}{{ data['recyclability-result'] | default('Not determined') }}{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/medical-products">Change<span class="govuk-visually-hidden"> recyclability rating</span></a>
+        </dd>
+      </div>
+      {% endif %}
+        </dl>
+      </div>
+    </div>
+    {% endif %}
+
+    {% set prevResults = data['report-creator-previous-results'] or [] %}
+    {% for prev in prevResults | reverse %}
+    <div class="govuk-summary-card govuk-!-margin-bottom-4">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">{{ prev['packaging-data-reference'] or ('Packaging component ' ~ loop.index) }}</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action">
+            <a class="govuk-link govuk-link--destructive" href="/3r/pom/report-creator/v2/remove-result?index={{ prevResults.length - 1 - loop.index0 }}">Remove</a><span aria-hidden="true"> | </span><a class="govuk-link" href="/3r/pom/report-creator/v2/add-reference">Change<span class="govuk-visually-hidden"> reference</span></a>
+          </li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Producer status</dt>
+        <dd class="govuk-summary-list__value">{{ "Large producer" if prev['producer-status'] == 'large' else "Small producer" }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/producer-status">Change<span class="govuk-visually-hidden"> producer status</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Activity code</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['packaging-activity'] == 'brand' %}Brand owner (BO)
+          {% elif prev['packaging-activity'] == 'packed-filled' %}Packer/filler (PF)
+          {% elif prev['packaging-activity'] == 'imported' %}Importer (IM)
+          {% elif prev['packaging-activity'] == 'empty' %}Seller of empty packaging (SE)
+          {% elif prev['packaging-activity'] == 'hired-loaned' %}Hirer/loaner (HL)
+          {% elif prev['packaging-activity'] == 'online-marketplace' %}Online marketplace (OM)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-activity">Change<span class="govuk-visually-hidden"> activity code</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging class</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['packaging-class'] == 'primary' %}Primary (P1)
+          {% elif prev['packaging-class'] == 'secondary' %}Secondary (P2)
+          {% elif prev['packaging-class'] == 'shipment' %}Shipment (P3)
+          {% elif prev['packaging-class'] == 'tertiary' %}Tertiary (P4)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-class">Change<span class="govuk-visually-hidden"> packaging class</span></a>
+        </dd>
+      </div>
+      {% if prev['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Packaging type</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['packaging-type-result'] == 'non-household' %}Non-household (NH)
+          {% elif prev['packaging-type-result'] == 'household' %}Household (HH)
+          {% elif prev['packaging-type-result'] == 'public-bins' %}Packaging commonly ending up in public bins (PB)
+          {% else %}{{ prev['packaging-type-result'] | default('Not determined') }}{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-type">Change<span class="govuk-visually-hidden"> packaging type</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if prev['drinks-container'] == 'yes' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Special category</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['producer-status'] == 'small' %}Household drinks container (HDC)
+          {% elif prev['packaging-type-result'] == 'non-household' %}Non-household drinks container (NHDC)
+          {% else %}Household drinks container (HDC){% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/drinks-container">Change<span class="govuk-visually-hidden"> special category</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if prev['reusable'] == 'yes' and prev['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Reusable packaging</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['packaging-class'] == 'primary' %}Reusable primary packaging (RP){% else %}Reusable non-primary packaging (RNP){% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/reusable">Change<span class="govuk-visually-hidden"> reusable packaging</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Material</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['material-type'] == 'aluminium' %}Aluminium (AL)
+          {% elif prev['material-type'] == 'glass' %}Glass (GL)
+          {% elif prev['material-type'] == 'steel' %}Steel (ST)
+          {% elif prev['material-type'] == 'wood' %}Wood (WD)
+          {% elif prev['material-type'] == 'paper-board' %}Paper or board (PC)
+          {% elif prev['material-type'] == 'fibre-composite' %}Fibre-based composite (FC)
+          {% elif prev['material-type'] == 'plastic-rigid' %}Plastic - rigid (PL-RI)
+          {% elif prev['material-type'] == 'plastic-flexible' %}Plastic - flexible (PL-FL)
+          {% elif prev['material-type'] == 'plastic' %}Plastic (PL)
+          {% elif prev['material-type'] == 'other' %}Other (OT)
+          {% else %}Not specified{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/material-type">Change<span class="govuk-visually-hidden"> material</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Weight</dt>
+        <dd class="govuk-summary-list__value">{{ prev['packaging-weight'] | default('Not specified') }} kg</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-weight">Change<span class="govuk-visually-hidden"> weight</span></a>
+        </dd>
+      </div>
+      {% if prev['drinks-container'] == 'yes' and prev['drinks-container-units'] %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Drinks container units</dt>
+        <dd class="govuk-summary-list__value">{{ prev['drinks-container-units'] }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/packaging-weight">Change<span class="govuk-visually-hidden"> drinks container units</span></a>
+        </dd>
+      </div>
+      {% endif %}
+      {% if prev['producer-status'] == 'large' %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Recyclability rating</dt>
+        <dd class="govuk-summary-list__value">
+          {% if prev['recyclability-result'] == 'green' %}<strong class="govuk-tag govuk-tag--green">Green - Recyclable</strong>
+          {% elif prev['recyclability-result'] == 'amber' %}<strong class="govuk-tag govuk-tag--yellow">Amber - Partially recyclable</strong>
+          {% elif prev['recyclability-result'] == 'red' %}<strong class="govuk-tag govuk-tag--red">Red - Not recyclable</strong>
+          {% elif prev['recyclability-result'] == 'amber-medical' %}<strong class="govuk-tag govuk-tag--yellow">Amber - Medical</strong>
+          {% elif prev['recyclability-result'] == 'green-medical' %}<strong class="govuk-tag govuk-tag--green">Green - Medical</strong>
+          {% elif prev['recyclability-result'] == 'red-medical' %}<strong class="govuk-tag govuk-tag--red">Red - Medical</strong>
+          {% else %}{{ prev['recyclability-result'] | default('Not determined') }}{% endif %}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v2/medical-products">Change<span class="govuk-visually-hidden"> recyclability rating</span></a>
+        </dd>
+      </div>
+      {% endif %}
+        </dl>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="govuk-button-group">
+      <a href="/3r/pom/report-creator/download-results-csv" role="button" draggable="false" class="govuk-button govuk-button--secondary" download>
+        Download data
+      </a>
+    </div>
+
+    <form method="POST" action="/3r/pom/report-creator/v2/result-summary-answer">
+      {{ govukRadios({
+        name: "result-summary-next",
+        idPrefix: "result-summary-next",
+        fieldset: {
+          legend: {
+            text: "What do you want to do next?",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          { value: "add-more", text: "Add more packaging data" },
+          { value: "clear-data", text: "Clear data and start again" },
+          { divider: "or" },
+          { value: "finish-submit", text: "All packaging added, confirm data" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

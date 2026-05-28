@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do you have evidence they do not supply the packaging to anyone else? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/end-user"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 4 of 6: Packaging type</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/evidence-end-user-answer">
+
+      {{ govukRadios({
+        name: "has-end-user-evidence",
+        idPrefix: "has-end-user-evidence",
+        fieldset: {
+          legend: {
+            text: "Do you have evidence that they do not supply the packaging to anyone else?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Evidence could include contracts, terms of supply, or documentation showing how the packaging is disposed of."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, I have evidence"
+          },
+          {
+            value: "no",
+            text: "No, I do not have evidence"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

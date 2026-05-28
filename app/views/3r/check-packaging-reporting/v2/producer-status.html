@@ -1,0 +1,82 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Are you a large or small producer? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+  {{ govukBackLink({
+    href: "/3r/check-packaging-reporting/v2/start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Part 1 of 6</span>
+
+    <form method="POST" action="/3r/check-packaging-reporting/v2/producer-status-answer">
+
+      {{ govukRadios({
+        name: "producer-status",
+        idPrefix: "producer-status",
+        fieldset: {
+          legend: {
+            text: "Are you a large or small producer?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Your producer status is based on your organisation's annual turnover and the weight of packaging you supply."
+        },
+        items: [
+          {
+            value: "small",
+            text: "Small producer",
+            hint: {
+              html: "<p class='govuk-hint'>Select if you have either an:</p>
+              <ul class='govuk-hint govuk-list govuk-list--bullet'>
+                <li>annual turnover between £1 million and £2 million and you handle more than 25 tonnes of packaging</li>
+                <li>annual turnover over £1 million and you handle between 25 and 50 tonnes of packaging</li>
+              </ul>"
+            }
+          },
+          {
+            value: "large",
+            text: "Large producer",
+            hint: {
+              text: "Select if your organisation has an annual turnover of £2 million or more and you handle more than 50 tonnes of packaging."
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

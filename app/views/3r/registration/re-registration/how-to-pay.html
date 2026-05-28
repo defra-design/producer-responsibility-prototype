@@ -1,0 +1,82 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+   {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data.howToPayError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select how you want to pay your registration fee",
+            href: "#howToPay"
+          }
+        ]
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-l">2026 EPR compliance: payment</span>
+
+    <form action="pay-online" method="post" novalidate>
+
+        {{ govukRadios({
+          name: "howToPay",
+          errorMessage: { text: "Select how you want to pay your registration fee" } if data.howToPayError,
+          fieldset: {
+            legend: {
+              text: "Choose how to pay your registration fee",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: "
+            Pay online for immediate confirmation. Payments by phone or bank transfer may take up to 3 working days to complete.",
+            classes: "govuk-body"
+          },
+          items: [
+            {
+              value: "online",
+              text: "Online"
+            },
+            {
+              value: "transfer",
+              text: "By bank transfer"
+            },
+            {
+              value: "phone",
+              text: "By phone"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

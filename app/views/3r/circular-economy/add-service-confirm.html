@@ -1,0 +1,116 @@
+{% extends "layouts/3r.html" %}
+
+{% set serviceNames = {
+  'dwt': 'Digital waste tracking',
+  'reprocessors': 'Reprocessors and exporters',
+  'packaging-epr': 'Packaging EPR',
+  'batteries-epr': 'Batteries EPR',
+  'tobacco-epr': 'Tobacco EPR'
+} %}
+
+{% set serviceLinks = {
+  'dwt': '/3r/circular-economy',
+  'reprocessors': '/3r/circular-economy',
+  'packaging-epr': '/3r/dashboard-producer-1',
+  'batteries-epr': '/3r/circular-economy',
+  'tobacco-epr': '/3r/circular-economy'
+} %}
+
+{% set serviceName = serviceNames[data['service']] or 'Service' %}
+{% set serviceLink = serviceLinks[data['service']] or '/3r/circular-economy' %}
+
+{% block pageTitle %}
+  {{ serviceName }} added – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Waste and Circular Economy",
+    navigation: [
+      {
+        href: "#",
+        text: "Organisation details"
+      },
+      {
+        href: "/3r/",
+        text: "Sign out"
+      },
+      {
+        html: "English &nbsp; | &nbsp; <a href='#'>Cymraeg</a>"
+      }
+    ]
+  }) }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: serviceName + " has been added",
+      html: "Your organisation can now use this service"
+    }) }}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    {% if data['service'] == 'packaging-epr' %}
+    <p class="govuk-body">You can now:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>check if you need to register as a small or large producer</li>
+      <li>complete your registration for the current compliance year</li>
+      <li>submit your packaging data</li>
+    </ul>
+    <p class="govuk-body">If you're a new producer, you'll need to complete eligibility checks before registering.</p>
+    {% elif data['service'] == 'batteries-epr' %}
+    <p class="govuk-body">You can now:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your registration as a battery producer</li>
+      <li>join or nominate a producer compliance scheme</li>
+      <li>submit your battery data returns</li>
+    </ul>
+    {% elif data['service'] == 'tobacco-epr' %}
+    <p class="govuk-body">You can now:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>complete your registration as a tobacco producer</li>
+      <li>submit your tobacco product data returns</li>
+      <li>pay any applicable fees</li>
+    </ul>
+    {% elif data['service'] == 'dwt' %}
+    <p class="govuk-body">You can now:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>create waste tracking records for waste movements</li>
+      <li>receive and accept waste from other organisations</li>
+      <li>view your waste movement history</li>
+    </ul>
+    {% elif data['service'] == 'reprocessors' %}
+    <p class="govuk-body">You can now:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>apply for accreditation as a reprocessor or exporter</li>
+      <li>issue PRNs or PERNs once accredited</li>
+      <li>manage your accreditation and issued notes</li>
+    </ul>
+    {% else %}
+    <p class="govuk-body">You can now access and manage this service from your Defra account.</p>
+    {% endif %}
+
+    <p class="govuk-body">We've sent a confirmation email to the approved person for your organisation.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Go to " + serviceName,
+        href: serviceLink
+      }) }}
+      {{ govukButton({
+        text: "Return to circular economy services",
+        href: "/3r/circular-economy",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Brands you own – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "packaging-activities"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="group-structure">
+
+      <h1 class="govuk-heading-l">Brands you own</h1>
+      <p class="govuk-body">Tell us about any brands you own that appear on packaging you place on the market.</p>
+
+      {{ govukRadios({
+        name: "has-brands",
+        fieldset: {
+          legend: {
+            text: "Do you own any brands that appear on packaging?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['has-brands'] == "yes" or not data['has-brands'],
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="brand-name-1">Brand name</label>
+                  <input class="govuk-input" id="brand-name-1" name="brand-name-1" type="text" value="' + (data['brand-name-1'] or 'DirectPack') + '">
+                </div>
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="brand-type-code-1">Brand type</label>
+                  <select class="govuk-select" id="brand-type-code-1" name="brand-type-code-1">
+                    <option value="">Select brand type</option>
+                    <option value="BN" ' + ('selected' if data['brand-type-code-1'] == 'BN' or not data['brand-type-code-1'] else '') + '>Brand name</option>
+                    <option value="TM" ' + ('selected' if data['brand-type-code-1'] == 'TM' else '') + '>Trademark</option>
+                    <option value="OT" ' + ('selected' if data['brand-type-code-1'] == 'OT' else '') + '>Other</option>
+                  </select>
+                </div>
+                <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+                <p class="govuk-body"><a class="govuk-link" href="#">Add another brand</a></p>
+              '
+            }
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['has-brands'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Circular economy services – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: "Your Defra account",
+    serviceUrl: "/3r/govuk/sign-in"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="post" action="sign-in-answer{% if data['govuk-sign-in-entry'] == 'defra-account' %}?entry=defra-account{% endif %}">
+      {{ govukRadios({
+        name: "sign-in-method",
+        fieldset: {
+          legend: {
+            text: "How do you want to sign in?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "one-login",
+            text: "Sign in with GOV.UK One Login",
+            hint: {
+              text: "Use your email address and password. If you don't have a GOV.UK One Login, you can create one."
+            }
+          },
+          {
+            value: "government-gateway",
+            text: "Sign in with Government Gateway",
+            hint: {
+              text: "You'll have a user ID if you've registered for Self Assessment or filed a tax return online before."
+            }
+          },
+          {
+            value: "local-authority",
+            text: "Sign in as a Local Authority",
+            hint: {
+              text: "Use your email address to obtain a one-time passcode."
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

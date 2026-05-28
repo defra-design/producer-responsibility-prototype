@@ -1,0 +1,56 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Confirm your choice of compliance scheme – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{# Map compliance scheme values to display names #}
+{% set schemeDisplayNames = {
+  "beyondly": "Beyondly",
+  "biffpack": "Biffpack",
+  "comply-with-clarity": "Comply with Clarity",
+  "ecosurety-ea": "Ecosurety (EA)",
+  "erp-uk-ltd": "ERP UK Ltd",
+  "kite-environmental-solutions": "Kite Environmental Solutions",
+  "packcare": "Packcare",
+  "paperpak": "Paperpak",
+  "recycle-wales-nrw": "Recycle Wales (NRW)",
+  "recycling-lives-compliance-services": "Recycling Lives Compliance Services",
+  "repic": "REPIC",
+  "scotpak-sepa": "Scotpak (SEPA)",
+  "smart-comply-ea": "Smart Comply (EA)",
+  "valpak": "Valpak",
+  "valpak-scotland-ltd-sepa": "Valpak Scotland Ltd (SEPA)",
+  "veolia-ea": "Veolia (EA)",
+  "wastepack-ea": "Wastepack (EA)",
+  "wastepack-gb-sepa": "Wastepack GB (SEPA)",
+  "wastepack-northern-ireland-niea": "Wastepack Northern Ireland (NIEA)"
+} %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Confirm your choice of compliance scheme</h1>
+
+    <p class="govuk-body">You told us you'll be using <strong>{{ schemeDisplayNames[data['compliance-scheme-name']] if data['compliance-scheme-name'] else "Not selected" }}</strong> as your compliance scheme.</p>
+
+    <p class="govuk-body">If you selected the wrong compliance scheme, <a class="govuk-link" href="/3r/enrolment/compliance-scheme-name">you can go back and change it</a></p>
+
+    <form method="POST" action="/3r/dashboard">
+      {{ govukButton({
+        text: "Confirm"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
+

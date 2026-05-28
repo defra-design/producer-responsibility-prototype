@@ -9,4 +9,4 @@ This repository builds on [defra-design/cpr-prototype](https://github.com/defra-
 ## Related prototypes:
 - Producers (Direct producers, Consultants and Compliance Schemes) https://github.com/defra-design/producer-responsibility-prototype
 - Regulators (EA/NIEA/SEPA/Natural Resources Wales) https://github.com/defra-design/regulator-responsibility-prototype
-- PackUK (scheme admins) https://github.com/defra-design/packuk-responsibility-prototype
+- Scheme administrators (PackUK) https://github.com/defra-design/admin-responsibility-prototype

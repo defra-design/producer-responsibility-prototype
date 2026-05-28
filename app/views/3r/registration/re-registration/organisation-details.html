@@ -1,0 +1,206 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  About your organisation – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "task-list-1"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="people-details">
+
+      <h1 class="govuk-heading-l">About your organisation</h1>
+
+      <h2 class="govuk-heading-m">Companies House information</h2>
+
+      <div>
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <!--<div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Organisation ID
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['organisation-id'] or "ORG-2024-001234" }}
+            </dd>
+          </div>-->
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Organisation name
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['organisation-name'] or "Direct Producer Ltd" }}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Companies House number
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['companies-house-number'] or "12345678" }}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Registered address
+            </dt>
+            <dd class="govuk-summary-list__value">
+              <p class="govuk-body-m">
+                123 Business Park<br>
+                Unit 4A<br>
+                Reading<br>
+                Berkshire<br>
+                RG1 1AA<br>
+              </p>
+            </dd>
+          </div>
+    
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Organisation type
+            </dt>
+            <dd class="govuk-summary-list__value">
+              Private limited company
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              Standard Industry Code (SIC)
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {{ data['main-activity-sic'] or "Non-specialised wholesale trade (46900)" }}
+            </dd>
+          </div>
+        </dl>
+        <p class="govuk-body govuk-!-margin-bottom-0">If you need to update these details, use your <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/signin" target="_blank" rel="noreferrer noopener">Companies House account (opens in new tab)</a>.</p>
+
+      
+       <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+       {{ govukRadios({
+        name: "has-trading-name",
+        fieldset: {
+          legend: {
+            text: "Do you use a trading name?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['has-trading-name'] == "yes",
+            conditional: {
+              html: '
+                <div class="govuk-form-group">
+                  <label class="govuk-label" for="trading-name">Trading name</label>
+                  <input class="govuk-input" id="trading-name" name="trading-name" type="text" value="' + (data['trading-name'] or '') + '">
+                </div>
+              '
+            }
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['has-trading-name'] == "no" or not data['has-trading-name']
+          }
+        ]
+      }) }}
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+      </div>
+
+      
+
+      <h2 class="govuk-heading-m">Where do you operate?</h2>
+
+      {{ govukRadios({
+        name: "home-nation-code",
+        fieldset: {
+          legend: {
+            text: "Home nation",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        items: [
+          {
+            value: "EN",
+            text: "England",
+            checked: data['home-nation-code'] == "EN" or not data['home-nation-code']
+          },
+          {
+            value: "SC",
+            text: "Scotland",
+            checked: data['home-nation-code'] == "SC"
+          },
+          {
+            value: "WA",
+            text: "Wales",
+            checked: data['home-nation-code'] == "WA"
+          },
+          {
+            value: "NI",
+            text: "Northern Ireland",
+            checked: data['home-nation-code'] == "NI"
+          }
+        ]
+      }) }}
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">What is your size and turnover?</h2>
+
+      {{ govukInput({
+        label: {
+          text: "Annual turnover"
+        },
+        hint: {
+          text: "Enter your most recent annual turnover"
+        },
+        id: "turnover",
+        name: "turnover",
+        value: data['turnover'] or "1500000",
+        classes: "govuk-input--width-5",
+        prefix: {
+          text: "£"
+        }
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Total packaging tonnage"
+        },
+        hint: {
+          text: "Total weight of all packaging activities in the calculation year (in tonnes)"
+        },
+        id: "total-tonnage",
+        name: "total-tonnage",
+        value: data['total-tonnage'] or "45",
+        classes: "govuk-input--width-5",
+        suffix: {
+          text: "tonnes"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Save and continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

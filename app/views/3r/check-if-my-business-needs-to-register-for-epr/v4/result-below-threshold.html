@@ -1,0 +1,56 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  You do not need to register – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Based on your answers, you do not need to register",
+      html: "You are below the registration threshold for EPR"
+    }) }}
+
+    <h2 class="govuk-heading-m">Why you do not need to register</h2>
+
+    <p class="govuk-body">To register for EPR for packaging, you must meet <strong>both</strong> of these thresholds:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>have an annual turnover of £1 million or more</li>
+      <li>handle packaging of 25 tonnes or more a year</li>
+    </ul>
+
+    <p class="govuk-body">Based on your answers, you do not meet one or both of these thresholds.</p>
+
+    {{ govukInsetText({
+      html: 'If your circumstances change and you meet both thresholds in the future, you will need to register.<br><br>Read the full guidance on who is affected by <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" rel="noreferrer noopener" target="_blank">extended producer responsibility for packaging</a>.'
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/check-if-my-business-needs-to-register-for-epr/v4/start">Start again</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

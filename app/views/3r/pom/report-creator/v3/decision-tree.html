@@ -1,0 +1,618 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Decision tree – Packaging report creator – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/pom/report-creator/v3/start"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Packaging report creator – decision tree</h1>
+
+    <p class="govuk-body-l">This diagram shows the flow of questions in the packaging report creator. Choose a view for the full integrated flow, individual producer paths, or the self-managed packaging waste section.</p>
+
+    {% set currentTab = tab or 'full' %}
+
+    <div class="govuk-tabs">
+      <ul class="govuk-tabs__list" role="navigation" aria-label="Decision tree views">
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'full' }}" href="/3r/pom/report-creator/v3/decision-tree">Full view</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'small' }}" href="/3r/pom/report-creator/v3/decision-tree?tab=small">Small producer</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'large' }}" href="/3r/pom/report-creator/v3/decision-tree?tab=large">Large producer</a>
+        </li>
+        <li class="govuk-tabs__list-item" role="presentation">
+          <a class="govuk-tabs__tab {{ 'govuk-tabs__tab--selected' if currentTab == 'selfmanaged' }}" href="/3r/pom/report-creator/v3/decision-tree?tab=selfmanaged">Self-managed waste</a>
+        </li>
+      </ul>
+
+      <div class="govuk-tabs__panel" id="tab-content">
+
+        {# ============================================================
+           FULL VIEW – integrated flow including self-managed section
+           ============================================================ #}
+        {% if currentTab == 'full' %}
+        <p class="govuk-body">Combined flow for both small and large producers. The small producer path ends at the result summary. For large producers, if packaging is medical or an automatic red item the path goes directly to the result summary; otherwise the self-managed packaging waste questions are completed before the result summary.</p>
+        <details class="govuk-details govuk-!-margin-bottom-4">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">About this diagram</span>
+          </summary>
+          <div class="govuk-details__text">
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Blue boxes</strong> are questions</li>
+              <li><strong>Dark green boxes</strong> are outcomes/results</li>
+              <li><strong>Dark grey boxes</strong> are intermediate states</li>
+              <li><strong>Red boxes</strong> are skip or do-not-report outcomes</li>
+              <li>Both producer types answer Parts 1–3 and Part 5; large producers also answer Parts 4 and 6</li>
+              <li>Large producers: if packaging is medical or an automatic red item, self-managed waste is skipped and the flow goes directly to result summary</li>
+              <li>Large producers: if packaging is not medical or an automatic red item, self-managed waste questions are completed before the result summary</li>
+              <li>Collection for recycling is one question in the journey with three options (widely collected at kerbside; only via take-back; neither). The diagram splits this into two decision nodes for clarity</li>
+            </ul>
+          </div>
+        </details>
+        <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Full integrated decision tree flowchart including self-managed packaging waste. A text summary is provided below.">
+          <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    subgraph F_Part1["Part 1 - Producer status"]
+        F_START([Start]) --> F_Q1{"Are you a large or\nsmall producer?"}
+    end
+
+    subgraph F_Part2["Part 2 - Reference and packaging activity"]
+        F_Q1 --> F_Q_REF{"Add a reference\nfor this packaging item?"}
+        F_Q_REF --> F_Q2{"Which activity describes\nhow you supply this packaging?"}
+    end
+
+    subgraph F_Part3["Part 3 - Packaging class"]
+        F_Q2 --> F_Q3{"What is the function\nof the packaging?"}
+    end
+
+    F_Q3 -->|"Primary or Shipment (Large)"| F_Part4
+    F_Q3 -->|"Secondary or Tertiary (Large)"| F_NH1[Non-household]
+    F_Q3 -->|Small producer| F_Part5
+    F_NH1 --> F_Part5
+
+    subgraph F_Part4["Part 4 - Packaging type (Large only)"]
+        F_Q4{"What packaging type\napplies to this item?\nHousehold / Non-household / Public bins"}
+    end
+    F_Q4 --> F_Part5
+
+    subgraph F_Part5["Part 5 - Special categories"]
+        direction TB
+        F_Q10{"Is the item a drinks container?"}
+        F_Q10 --> F_Q11{"Is the packaging reusable?"}
+        F_Q11 --> F_Q12{"What material is the packaging\nmade of?"}
+        F_Q12 --> F_Q13[Enter weight]
+    end
+
+    F_Q13 -->|Large| F_Part6
+    F_Q13 -->|Small| F_RESULT_SMALL
+
+    F_RESULT_SMALL([Result Summary\nSmall producer end])
+
+    subgraph F_Part6["Part 6 - Recyclability (Large only)"]
+        direction TB
+        F_Q14{"Does the packaging contain\nmedical products?"}
+        F_Q14 -->|Yes| F_Q15{"Is the medical packaging required to be\nnon-recyclable by law or regulation?"}
+        F_Q14 -->|No| F_Q16{"Does the packaging contain any\n'automatic red' items?"}
+        F_Q15 -->|Yes| F_AMBER_MED[Amber - Medical]
+        F_Q15 -->|No| F_Q16
+        F_Q16 -->|Yes| F_RED[Red - Not recyclable]
+        F_Q16 -->|No| F_Q17{"How is this packaging\ncollected for recycling?"}
+        F_Q17 -->|Kerbside| F_Q18{"Can the packaging be sorted\nand reprocessed?"}
+        F_Q17 -->|Not kerbside| F_Q19{"Collected via take-back,\nor not collected?"}
+        F_Q19 -->|Take-back| F_Q18
+        F_Q19 -->|Neither| F_RED2[Red - Not recyclable]
+        F_Q18 -->|No issues| F_GREEN[Green - Recyclable]
+        F_Q18 -->|Minor contaminants| F_AMBER[Amber - Partially recyclable]
+        F_Q18 -->|Significant contaminants| F_RED3[Red - Not recyclable]
+    end
+
+    F_AMBER_MED -->|"Medical or red item\n→ skip self-managed"| F_RESULT
+    F_RED -->|"Medical or red item\n→ skip self-managed"| F_RESULT
+
+    F_RED2 --> F_SM_Q2
+    F_GREEN --> F_SM_Q2
+    F_AMBER --> F_SM_Q2
+    F_RED3 --> F_SM_Q2
+
+    subgraph F_PartSM["Self-managed packaging waste"]
+        direction TB
+        F_SM_Q2{"Do you collect any of this packaging\nto send for recycling at your own cost?"}
+        F_SM_Q2 -->|No| F_SM_SKIP2[Section does not apply]
+        F_SM_Q2 -->|"Yes – non-household (NH)"| F_SM_NATION_C{"Which UK nation\ncollected from?"}
+        F_SM_Q2 -->|Yes| F_SM_TYPE{"Collection type"}
+        F_SM_TYPE --> F_SM_CONSUMER["From consumers\n(kerbside / take-back)"]
+        F_SM_TYPE --> F_SM_ONSITE["On-site\n(workplace collection)"]
+        F_SM_CONSUMER --> F_SM_Q3
+        F_SM_ONSITE --> F_SM_Q3
+        F_SM_Q3{"Has packaging waste\nbeen recycled?"}
+        F_SM_Q3 -->|No| F_SM_NOREPORT[Do not report\nthis waste]
+        F_SM_Q3 -->|"Yes – widely collected\nat kerbside"| F_SM_ORG[Classify as self-managed\norganisation waste]
+        F_SM_Q3 -->|"Yes – other collection route"| F_SM_NATION_C{"Which UK nation\ncollected from?"}
+        F_SM_ORG --> F_SM_NATION_C
+        F_SM_NATION_C --> F_SM_NATION_R{"Which UK nation\nsent for recycling?"}
+        F_SM_NATION_R --> F_SM_CM([Self-managed\nconsumer waste - CM])
+        F_SM_NATION_R --> F_SM_OM([Self-managed\norganisation waste - OM])
+    end
+
+    F_SM_SKIP2 --> F_RESULT
+    F_SM_NOREPORT --> F_RESULT
+    F_SM_CM --> F_RESULT
+    F_SM_OM --> F_RESULT
+
+    F_RESULT([Result Summary])
+
+    click F_START href "/3r/pom/report-creator/v3/start" "Start"
+    click F_Q1 href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click F_Q_REF href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click F_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click F_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click F_Q4 href "/3r/pom/report-creator/v3/packaging-type" "Packaging type"
+    click F_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click F_Q11 href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
+    click F_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click F_Q13 href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click F_Q14 href "/3r/pom/report-creator/v3/medical-products" "Medical products"
+    click F_Q15 href "/3r/pom/report-creator/v3/medical-required-red" "Medical required red"
+    click F_Q16 href "/3r/pom/report-creator/v3/automatic-red" "Automatic red"
+    click F_Q17 href "/3r/pom/report-creator/v3/collection-route" "Collection route"
+    click F_Q18 href "/3r/pom/report-creator/v3/sorted-reprocessed" "Sorted and reprocessed"
+    click F_Q19 href "/3r/pom/report-creator/v3/collection-route" "Take-back or neither"
+    click F_SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click F_SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click F_SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click F_SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click F_SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+    click F_RESULT href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+    click F_RESULT_SMALL href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    classDef skip fill:#d4351c,color:#fff,stroke:#942514
+
+    class F_Q1,F_Q2,F_Q3,F_Q4,F_Q10,F_Q11,F_Q12,F_Q14,F_Q15,F_Q16,F_Q17,F_Q18,F_Q19 question
+    class F_SM_Q2,F_SM_TYPE,F_SM_Q3,F_SM_NATION_C,F_SM_NATION_R question
+    class F_RESULT,F_GREEN,F_AMBER,F_RED,F_RED2,F_RED3,F_AMBER_MED,F_SM_CM,F_SM_OM,F_RESULT_SMALL outcome
+    class F_NH1,F_Q13,F_SM_CONSUMER,F_SM_ONSITE,F_SM_ORG state
+    class F_START start
+    class F_SM_SKIP2,F_SM_NOREPORT skip
+          </pre>
+        </div>
+        <h2 class="govuk-heading-l govuk-!-margin-top-6" id="flow-summary-full">Flow summary (full)</h2>
+        <p class="govuk-body">Small producer: Part 1 → Part 2 (reference + activity) → Part 3 → Part 5 → Result Summary. Large producer: Part 1 → Part 2 (reference + activity) → Part 3 → Part 4 → Part 5 → Part 6 → if medical/red item: Result Summary directly; if not: Self-managed waste → Result Summary.</p>
+        {% endif %}
+
+        {# ============================================================
+           SMALL PRODUCER
+           ============================================================ #}
+        {% if currentTab == 'small' %}
+        <p class="govuk-body">Small producers do not answer packaging type (Part 4) or recyclability (Part 6). They go from packaging class straight to special categories and weight, then to the result summary. The self-managed packaging waste section does not apply to small producers.</p>
+        <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Small producer decision tree flowchart.">
+          <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    S_START([Start]) --> S_Q1["Producer status - Small"]
+    S_Q1 --> S_Q_REF{"Add a reference\nfor this packaging item?"}
+    S_Q_REF --> S_Q2{"Which activity describes\nhow you supply this packaging?"}
+    S_Q2 --> S_Q3{"What is the function\nof the packaging?"}
+    S_Q3 --> S_Q10{"Is the item a drinks container?"}
+    S_Q10 --> S_Q12{"What material is the packaging\nmade of?"}
+    S_Q12 --> S_Q13[Enter weight]
+    S_Q13 --> S_RESULT([Result Summary])
+
+    click S_START href "/3r/pom/report-creator/v3/start" "Start"
+    click S_Q1 href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click S_Q_REF href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click S_Q2 href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click S_Q3 href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click S_Q10 href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click S_Q12 href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click S_Q13 href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click S_RESULT href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+
+    class S_Q_REF,S_Q2,S_Q3,S_Q10,S_Q12 question
+    class S_RESULT outcome
+    class S_Q1,S_Q13 state
+    class S_START start
+          </pre>
+        </div>
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Small producer flow summary</h2>
+        <ol class="govuk-list govuk-list--number">
+          <li><strong>Producer status</strong> – Small producer</li>
+          <li><strong>Reference</strong> – Add a packaging item reference (or use the default reference)</li>
+          <li><strong>Packaging activity</strong> – How you supply this packaging (brand, pack/fill, import, and so on)</li>
+          <li><strong>Packaging class</strong> – Primary, secondary, shipment, or tertiary</li>
+          <li><strong>Special categories</strong> – Drinks container, material type, weight (no reusable question)</li>
+          <li><strong>Result summary</strong> – No packaging type, recyclability rating, or self-managed waste section required</li>
+        </ol>
+        {% endif %}
+
+        {# ============================================================
+           LARGE PRODUCER
+           ============================================================ #}
+        {% if currentTab == 'large' %}
+        <p class="govuk-body">Large producers answer packaging type and the full recyclability assessment (Part 6). If packaging is medical or an automatic red item, the flow goes directly to the result summary. If not, the self-managed packaging waste questions are completed before the result summary.</p>
+        <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Large producer decision tree flowchart including self-managed waste section.">
+          <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    STARTA([Start]) --> Q1A["Producer status - Large"]
+    Q1A --> Q_REFA{"Add a reference\nfor this packaging item?"}
+    Q_REFA --> Q2A{"Which activity describes\nhow you supply this packaging?"}
+    Q2A --> Q3A{"What is the function\nof the packaging?"}
+    Q3A -->|Primary or Shipment| Q4A{"What packaging type\napplies to this item?\nHousehold / Non-household / Public bins"}
+    Q3A -->|Secondary or Tertiary| NH1A[Non-household]
+    NH1A --> Q10A
+    Q4A --> Q10A
+
+    subgraph PART5A["Part 5 - Special categories"]
+        Q10A{"Is the item a drinks container?"}
+        Q10A --> Q11A{"Is the packaging reusable?"}
+        Q11A --> Q12A{"What material is the packaging\nmade of?"}
+        Q12A --> Q13A[Enter weight]
+    end
+
+    Q13A --> Q14A
+
+    subgraph PART6A["Part 6 - Recyclability"]
+        Q14A{"Does the packaging contain\nmedical products?"}
+        Q14A -->|Yes| Q15A{"Is the medical packaging required to be\nnon-recyclable by law or regulation?"}
+        Q14A -->|No| Q16A{"Does the packaging contain any\n'automatic red' items?"}
+        Q15A -->|Yes| AMBER_MEDA[Amber - Medical]
+        Q15A -->|No| Q16A
+        Q16A -->|Yes| REDA[Red]
+        Q16A -->|No| Q17A{"How is this packaging\ncollected for recycling?"}
+        Q17A -->|Kerbside| Q18A{"Can the packaging be sorted\nand reprocessed?"}
+        Q17A -->|Not kerbside| Q19A{"Collected via take-back,\nor not collected?"}
+        Q19A -->|Take-back| Q18A
+        Q19A -->|Neither| RED2A[Red]
+        Q18A -->|No issues| GREENA[Green]
+        Q18A -->|Minor| AMBERA[Amber]
+        Q18A -->|Significant| RED3A[Red]
+    end
+
+    AMBER_MEDA -->|"Medical or red item\n→ skip self-managed"| RESULTA
+    REDA -->|"Medical or red item\n→ skip self-managed"| RESULTA
+
+    RED2A --> LA_SM_Q2
+    GREENA --> LA_SM_Q2
+    AMBERA --> LA_SM_Q2
+    RED3A --> LA_SM_Q2
+
+    subgraph LA_PartSM["Self-managed packaging waste"]
+        direction TB
+        LA_SM_Q2{"Do you collect any of this packaging\nto send for recycling at your own cost?"}
+        LA_SM_Q2 -->|No| LA_SM_SKIP2[Section does not apply]
+        LA_SM_Q2 -->|"Yes – non-household (NH)"| LA_SM_NATION_C{"Which UK nation\ncollected from?"}
+        LA_SM_Q2 -->|Yes| LA_SM_TYPE{"Collection type"}
+        LA_SM_TYPE --> LA_SM_CONSUMER["From consumers\n(kerbside / take-back)"]
+        LA_SM_TYPE --> LA_SM_ONSITE["On-site\n(workplace collection)"]
+        LA_SM_CONSUMER --> LA_SM_Q3
+        LA_SM_ONSITE --> LA_SM_Q3
+        LA_SM_Q3{"Has packaging waste\nbeen recycled?"}
+        LA_SM_Q3 -->|No| LA_SM_NOREPORT[Do not report\nthis waste]
+        LA_SM_Q3 -->|"Yes – widely collected\nat kerbside"| LA_SM_ORG[Classify as self-managed\norganisation waste]
+        LA_SM_Q3 -->|"Yes – other collection route"| LA_SM_NATION_C{"Which UK nation\ncollected from?"}
+        LA_SM_ORG --> LA_SM_NATION_C
+        LA_SM_NATION_C --> LA_SM_NATION_R{"Which UK nation\nsent for recycling?"}
+        LA_SM_NATION_R --> LA_SM_CM([Self-managed\nconsumer waste - CM])
+        LA_SM_NATION_R --> LA_SM_OM([Self-managed\norganisation waste - OM])
+    end
+
+    LA_SM_SKIP2 --> RESULTA
+    LA_SM_NOREPORT --> RESULTA
+    LA_SM_CM --> RESULTA
+    LA_SM_OM --> RESULTA
+    RESULTA([Result Summary])
+
+    click STARTA href "/3r/pom/report-creator/v3/start" "Start"
+    click Q1A href "/3r/pom/report-creator/v3/producer-status" "Producer status"
+    click Q_REFA href "/3r/pom/report-creator/v3/add-reference" "Add reference"
+    click Q2A href "/3r/pom/report-creator/v3/packaging-activity" "Packaging activity"
+    click Q3A href "/3r/pom/report-creator/v3/packaging-class" "Packaging class"
+    click Q4A href "/3r/pom/report-creator/v3/packaging-type" "Packaging type"
+    click Q10A href "/3r/pom/report-creator/v3/drinks-container" "Drinks container"
+    click Q11A href "/3r/pom/report-creator/v3/reusable" "Reusable packaging"
+    click Q12A href "/3r/pom/report-creator/v3/material-type" "Material type"
+    click Q13A href "/3r/pom/report-creator/v3/packaging-weight" "Packaging weight"
+    click Q14A href "/3r/pom/report-creator/v3/medical-products" "Medical products"
+    click Q15A href "/3r/pom/report-creator/v3/medical-required-red" "Medical required red"
+    click Q16A href "/3r/pom/report-creator/v3/automatic-red" "Automatic red"
+    click Q17A href "/3r/pom/report-creator/v3/collection-route" "Collection route"
+    click Q18A href "/3r/pom/report-creator/v3/sorted-reprocessed" "Sorted and reprocessed"
+    click Q19A href "/3r/pom/report-creator/v3/collection-route" "Take-back or neither"
+    click LA_SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click LA_SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click LA_SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click LA_SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click LA_SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+    click RESULTA href "/3r/pom/report-creator/v3/result-summary" "Result summary"
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    classDef skip fill:#d4351c,color:#fff,stroke:#942514
+
+    class Q_REFA,Q2A,Q3A,Q4A,Q10A,Q11A,Q12A,Q14A,Q15A,Q16A,Q17A,Q18A,Q19A question
+    class LA_SM_Q2,LA_SM_TYPE,LA_SM_Q3,LA_SM_NATION_C,LA_SM_NATION_R question
+    class RESULTA,GREENA,AMBERA,REDA,RED2A,RED3A,AMBER_MEDA,LA_SM_CM,LA_SM_OM outcome
+    class Q1A,NH1A,Q13A,LA_SM_CONSUMER,LA_SM_ONSITE,LA_SM_ORG state
+    class STARTA start
+    class LA_SM_SKIP2,LA_SM_NOREPORT skip
+          </pre>
+        </div>
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Large producer flow summary</h2>
+        <ol class="govuk-list govuk-list--number">
+          <li><strong>Producer status</strong> – Large producer</li>
+          <li><strong>Reference</strong> – Add a packaging item reference (or use the default reference)</li>
+          <li><strong>Packaging activity</strong> – Which activity describes how you supply this packaging</li>
+          <li><strong>Packaging class</strong> – Primary/shipment leads to packaging type; secondary/tertiary → non-household</li>
+          <li><strong>Packaging type</strong> – Household, non-household, or public bins</li>
+          <li><strong>Special categories</strong> – Drinks container, reusability, material, weight</li>
+          <li><strong>Recyclability (Part 6)</strong> – Green, amber, or red rating (RAM)
+            <ul class="govuk-list govuk-list--bullet govuk-!-margin-top-1">
+              <li>If medical product or automatic red item → go directly to Result Summary</li>
+              <li>If not medical or automatic red item → continue to self-managed waste questions</li>
+            </ul>
+          </li>
+          <li><strong>Self-managed waste</strong> (not medical/red only) – If packaging type is non-household (NH) and you collect at your own cost, skip collection type and recycled question → UK nation questions. Otherwise: collection type → recycled check → UK nation questions → CM or OM outcome</li>
+          <li><strong>Result summary</strong></li>
+        </ol>
+        {% endif %}
+
+        {# ============================================================
+           SELF-MANAGED WASTE (standalone tab)
+           ============================================================ #}
+        {% if currentTab == 'selfmanaged' %}
+        <p class="govuk-body">The self-managed packaging waste section applies to large producers only, where packaging is <strong>not</strong> a medical product or automatic red item. It is completed before the result summary, branching directly from Part 6.</p>
+        <details class="govuk-details govuk-!-margin-bottom-4">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">About this diagram</span>
+          </summary>
+          <div class="govuk-details__text">
+            <ul class="govuk-list govuk-list--bullet">
+              <li><strong>Blue boxes</strong> are questions</li>
+              <li><strong>Dark green boxes</strong> are final waste classification outcomes</li>
+              <li><strong>Dark grey boxes</strong> are intermediate states</li>
+              <li><strong>Red boxes</strong> are skip or do-not-report outcomes</li>
+              <li>CM = self-managed consumer waste; OM = self-managed organisation waste</li>
+              <li>UK nation questions determine which nation's data the tonnage is attributed to</li>
+            </ul>
+          </div>
+        </details>
+        <div class="decision-tree-container decision-tree-tab-panel" role="img" aria-label="Self-managed packaging waste standalone decision tree flowchart.">
+          <pre class="mermaid" id="mermaid-diagram" aria-hidden="true">
+flowchart TD
+    SM_START(["From Part 6\n(not medical or automatic red item)"]) --> SM_Q2{"Do you collect any of this packaging\nto send for recycling at your own cost?"}
+    SM_Q2 -->|No| SM_SKIP2[Section does not apply]
+    SM_Q2 -->|"Yes – non-household (NH)"| SM_NATION_C
+    SM_Q2 -->|Yes| SM_TYPE{"Collection type"}
+
+    SM_TYPE --> SM_CONSUMER["From consumers\n(kerbside collection or take-back scheme)\nPackaging collected directly from\nconsumers or the public"]
+    SM_TYPE --> SM_ONSITE["On-site\n(workplace collection)\nYou, staff and visitors use and dispose\nof packaging at your premises"]
+
+    SM_CONSUMER --> SM_Q3
+    SM_ONSITE --> SM_Q3
+
+    SM_Q3{"Has this packaging\nwaste been recycled?"}
+    SM_Q3 -->|No| SM_NOREPORT[Do not report this waste]
+    SM_Q3 -->|"Yes – widely collected\nat kerbside"| SM_ORG[Classify as self-managed\norganisation waste]
+    SM_Q3 -->|"Yes – other collection route"| SM_NATION_C
+    SM_ORG --> SM_NATION_C
+
+    SM_NATION_C{"Which UK nation do you collect\nthis packaging from?\nEngland / Scotland / Wales / Northern Ireland"}
+    SM_NATION_C --> SM_NATION_R{"Which UK nation do you send this\npackaging to for recycling?\nEngland / Scotland / Wales / Northern Ireland"}
+
+    SM_NATION_R --> SM_CM([Self-managed consumer waste\nCM])
+    SM_NATION_R --> SM_OM([Self-managed organisation waste\nOM])
+
+    click SM_Q2 href "/3r/pom/report-creator/v3/self-managed-own-cost" "Self-managed own-cost collection"
+    click SM_TYPE href "/3r/pom/report-creator/v3/self-managed-collection-type" "Self-managed collection type"
+    click SM_Q3 href "/3r/pom/report-creator/v3/self-managed-recycled" "Self-managed recycled check"
+    click SM_NATION_C href "/3r/pom/report-creator/v3/self-managed-nation-collected" "Nation collected from"
+    click SM_NATION_R href "/3r/pom/report-creator/v3/self-managed-nation-recycling" "Nation sent for recycling"
+
+    classDef question fill:#1d70b8,color:#fff,stroke:#003078
+    classDef outcome fill:#00703c,color:#fff,stroke:#005a30
+    classDef state fill:#505a5f,color:#fff,stroke:#383f43
+    classDef start fill:#0b0c0c,color:#fff,stroke:#0b0c0c
+    classDef skip fill:#d4351c,color:#fff,stroke:#942514
+
+    class SM_Q2,SM_TYPE,SM_Q3,SM_NATION_C,SM_NATION_R question
+    class SM_CM,SM_OM outcome
+    class SM_CONSUMER,SM_ONSITE,SM_ORG state
+    class SM_START start
+    class SM_SKIP2,SM_NOREPORT skip
+          </pre>
+        </div>
+        <h2 class="govuk-heading-l govuk-!-margin-top-6">Self-managed waste flow summary</h2>
+        <ol class="govuk-list govuk-list--number">
+          <li><strong>Entry point</strong> – Reached from Part 6 only when packaging is not a medical product or automatic red item</li>
+          <li><strong>Collection at own cost</strong> – If no, section does not apply and the flow proceeds to Result Summary</li>
+          <li><strong>Non-household (NH) shortcut</strong> – If packaging type is non-household (including secondary/tertiary) and you answer yes, skip collection type and the recycled question; go straight to UK nation questions (treated as organisation waste for CM/OM)</li>
+          <li><strong>Collection type</strong>
+            <ul class="govuk-list govuk-list--bullet govuk-!-margin-top-1">
+              <li><strong>From consumers</strong> – kerbside or take-back scheme. Proceeds if product is designed only for business or public institution use</li>
+              <li><strong>On-site</strong> – workplace collection by you, staff or visitors</li>
+            </ul>
+          </li>
+          <li><strong>Has packaging waste been recycled?</strong> – If no, do not report. Both paths then continue to Result Summary</li>
+          <li><strong>Kerbside check (derived)</strong> – Answer is taken from "How is this packaging collected for recycling?" earlier in the flow: widely collected at kerbside → classify as self-managed organisation waste first; any other collection route → go straight to UK nation questions</li>
+          <li><strong>UK nation – collection</strong> – England, Scotland, Wales or Northern Ireland</li>
+          <li><strong>UK nation – recycling destination</strong> – England, Scotland, Wales or Northern Ireland</li>
+          <li><strong>Outcome</strong> – CM (self-managed consumer waste) or OM (self-managed organisation waste), then Result Summary</li>
+        </ol>
+
+        {{ govukTable({
+          caption: "Self-managed waste outcome codes",
+          captionClasses: "govuk-table__caption--s",
+          head: [
+            { text: "Code" },
+            { text: "Description" },
+            { text: "Route" }
+          ],
+          rows: [
+            [{ text: "CM" }, { text: "Self-managed consumer waste" }, { text: "Consumer-facing product collected from consumers or the public" }],
+            [{ text: "OM" }, { text: "Self-managed organisation waste" }, { text: "On-site disposal, or kerbside-collected packaging from business or institution use" }]
+          ]
+        }) }}
+        {% endif %}
+
+      </div>
+    </div>
+
+    {# ============================================================
+       REFERENCE SUMMARY (all tabs)
+       ============================================================ #}
+    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary (reference)</h2>
+
+    <h3 class="govuk-heading-m">Part 1: Producer status</h3>
+    <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
+
+    <h3 class="govuk-heading-m">Part 2: Reference and packaging activity</h3>
+    <p class="govuk-body">First asks whether you want to add a custom reference for the packaging item; if not, a default reference is created. Then identifies how you supply this packaging — for example supply under your brand, pack or fill, import, supply as empty, hire or loan, or supply through an online marketplace.</p>
+
+    <h3 class="govuk-heading-m">Part 3: Packaging class</h3>
+    <p class="govuk-body">Classifies packaging as primary, secondary, shipment, or tertiary.</p>
+
+    {% if currentTab == 'full' or currentTab == 'large' %}
+    <h3 class="govuk-heading-m">Part 4: Packaging type (Large producers only)</h3>
+    <p class="govuk-body">One question: Household (HH), Non-household (NH), or Packaging commonly ending up in public bins (PB). Secondary and tertiary packaging is automatically non-household and skips this question.</p>
+    {% endif %}
+
+    <h3 class="govuk-heading-m">Part 5: Special categories</h3>
+    <p class="govuk-body">Captures drinks container status, material type, and weight. Reusability is only asked for large producers.</p>
+
+    {% if currentTab == 'full' or currentTab == 'large' %}
+    <h3 class="govuk-heading-m">Part 6: Recyclability assessment (Large producers only)</h3>
+    <p class="govuk-body">Determines the recyclability rating (green, amber, or red) using the Recyclability Assessment Methodology (RAM).</p>
+
+    {{ govukTable({
+      caption: "Recyclability outcomes",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Rating" },
+        { text: "Criteria" }
+      ],
+      rows: [
+        [{ html: "<strong class='govuk-tag govuk-tag--green'>Green</strong>" }, { text: "Widely collected, can be sorted and reprocessed with no issues" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--yellow'>Amber</strong>" }, { text: "Has take-back scheme OR minor contaminants affect recycling" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--red'>Red</strong>" }, { text: "Contains automatic red items, not widely collected with no take-back, or significant contaminants" }]
+      ]
+    }) }}
+    {% endif %}
+
+    <h3 class="govuk-heading-m">Self-managed packaging waste (Large producers only)</h3>
+    <p class="govuk-body">Applies to large producers only, and only where packaging is not a medical product or automatic red item. Completed before the result summary. Covers collection type (from consumers or on-site), whether waste was recycled, and which UK nation packaging was collected from and sent to for recycling. Results in a CM (consumer) or OM (organisation) classification, after which the flow reaches the result summary.</p>
+
+    <div class="govuk-button-group govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Start the tool",
+        href: "/3r/pom/report-creator/v3/start"
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .govuk-tabs__list-item:has(.govuk-tabs__tab--selected) {
+    background-color: #fff;
+    border: 1px solid #b1b4b6;
+    border-bottom-color: #fff;
+    margin-bottom: -1px;
+  }
+  .govuk-tabs__tab--selected {
+    background-color: #fff;
+    color: #0b0c0c;
+    border: 0;
+  }
+
+  .decision-tree-container {
+    background: #f3f2f1;
+    padding: 20px;
+    border-radius: 0;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .decision-tree-container:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 0;
+  }
+
+  .mermaid {
+    background: #fff;
+    padding: 20px;
+  }
+
+  .mermaid .edgeLabel {
+    background-color: #fff !important;
+    color: #0b0c0c !important;
+    padding: 2px 4px;
+  }
+
+  @media (forced-colors: active) {
+    .decision-tree-container {
+      border: 2px solid currentColor;
+    }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose',
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#1d70b8',
+      primaryTextColor: '#fff',
+      primaryBorderColor: '#003078',
+      lineColor: '#505a5f',
+      secondaryColor: '#f3f2f1',
+      tertiaryColor: '#fff'
+    },
+    flowchart: {
+      htmlLabels: true,
+      curve: 'basis',
+      nodeSpacing: 50,
+      rankSpacing: 50
+    }
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is the business or institution the end user? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block header %}
+  {{ govukHeader({
+    homepageUrl: "/",
+    serviceName: serviceName,
+    serviceUrl: "/3r"
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: {
+      text: "Prototype"
+    },
+    html: 'This is a prototype. It is not a real service.'
+  }) }}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/check-packaging-reporting/v1/supplied-to-business"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/3r/check-packaging-reporting/v1/end-user-answer">
+
+      {{ govukRadios({
+        name: "is-end-user",
+        idPrefix: "is-end-user",
+        fieldset: {
+          legend: {
+            text: "Is the business or public institution the end user of the packaging?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">The end user is the person or organisation that removes the packaging and discards it.</p><p class="govuk-hint">If they sell the product still inside the packaging, they are not the end user.</p>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes, they remove the packaging and discard it",
+            checked: data['is-end-user'] == "yes"
+          },
+          {
+            value: "no",
+            text: "No, they supply the product onwards still in its packaging",
+            checked: data['is-end-user'] == "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
