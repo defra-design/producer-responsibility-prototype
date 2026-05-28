@@ -1,0 +1,205 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "Manage your 2026 recycling obligations" %}
+{% set currentUrl = '/csoc/manage-obligations' %}
+
+{% set pastDeadline = submissionState == 'deadline-missed' or submissionState == 'cancelled-deadline-missed' %}
+{% set pastWarning  = submissionState == 'deadline-missed' or submissionState == 'cancelled-deadline-missed' or submissionState == 'not-ready-to-submit' %}
+{% set showCard2    = submissionState != 'not-ready-to-submit' %}
+{% set warningText  = "You may face enforcement action if you " + ("missed" if pastWarning else "miss") + " this deadline." %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+  {{ govukBackLink({ text: "Back", href: "/csoc/" }) }}
+{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">Manage your 2026 recycling obligations</h1>
+
+  <div style="max-width:630px">
+    {% if isDirectProducer %}
+      <p class="govuk-body">Producer: Petrie and Tew Limited<br>Regulator: Environment Agency</p>
+    {% else %}
+      <p class="govuk-body">Compliance scheme name: Hanley Compliance</p>
+    {% endif %}
+
+    <p class="govuk-body">
+      {% if pastDeadline %}You had until{% else %}You have until{% endif %}
+      <strong>31 January 2027</strong>
+      to meet your recycling obligations for 2026.
+    </p>
+
+    {{ govukWarningText({ text: warningText, iconFallbackText: "Warning" }) }}
+  </div>
+
+  {{ govukInsetText({
+    html: '<p class="govuk-body">Number of PRNs and PERNs awaiting acceptance</p>
+           <p class="govuk-heading-l govuk-!-margin-bottom-2">5</p>
+           <a href="#" class="govuk-link">Accept or reject PRNs and PERNs</a>',
+    attributes: { style: "max-width:630px" }
+  }) }}
+
+  <h2 class="govuk-heading-l">How to meet your recycling obligations</h2>
+  <p class="govuk-body">Acquire and accept PRNs and PERNs until your recycling obligations are fully met. Select a material for information on how the data was calculated and view your progress towards meeting your 2026 recycling obligations.</p>
+
+  <h3 class="govuk-heading-m">Your recycling obligations progress</h3>
+
+  <table class="govuk-table csoc-obligations-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header csoc-status-col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% set materials = [
+        { name: "Aluminium",    ob: "292",   aw: "0", ac: "292",   os: "0" },
+        { name: "Glass",        ob: "0",     aw: "0", ac: "0",     os: "0" },
+        { name: "Paper, board or fibre-based composite material", ob: "9,860", aw: "0", acMet: "9,860", osMet: "0", acNotMet: "9,740", osNotMet: "120" },
+        { name: "Plastic",      ob: "211",   aw: "0", ac: "211",   os: "0" },
+        { name: "Steel",        ob: "687",   aw: "0", ac: "687",   os: "0" },
+        { name: "Wood",         ob: "0",     aw: "0", ac: "0",     os: "0" }
+      ] %}
+      {% for m in materials %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">{{ m.name }}</a></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ob }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.aw }}</td>
+          {% if m.acMet %}
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.acMet if metStatus == 'met' else m.acNotMet }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.osMet if metStatus == 'met' else m.osNotMet }}</td>
+            <td class="govuk-table__cell csoc-status-cell">
+              {% if metStatus == 'met' %}
+                <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+              {% endif %}
+            </td>
+          {% else %}
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ac }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.os }}</td>
+            <td class="govuk-table__cell csoc-status-cell">
+              <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+            </td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell govuk-!-font-weight-bold">Totals</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">11,234</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ "11,234" if metStatus == 'met' else "11,114" }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ "0" if metStatus == 'met' else "120" }}</td>
+        <td class="govuk-table__cell csoc-status-cell">
+          {% if metStatus == 'met' %}
+            <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+          {% else %}
+            <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="govuk-heading-l">How to meet the glass recycling obligation</h2>
+  <p class="govuk-body">A minimum of 76% of your glass recycling obligation must be made up of glass re-melt PRNs or PERNs. This will make up a proportion of your overall glass recycling obligation. The remaining glass recycling obligation can be met by either glass re-melt, glass other or a mix of both.</p>
+
+  <h3 class="govuk-heading-m">Glass recycling obligation breakdown</h3>
+
+  <table class="govuk-table csoc-obligations-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header csoc-status-col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for m in [
+        { name: "Glass remelt",    ob: "0", aw: "0", ac: "0", os: "0" },
+        { name: "Remaining glass", ob: "0", aw: "0", ac: "0", os: "0" }
+      ] %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">{{ m.name }}</a></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ob }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.aw }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ac }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.os }}</td>
+          <td class="govuk-table__cell csoc-status-cell">
+            <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+          </td>
+        </tr>
+      {% endfor %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell govuk-!-font-weight-bold">Totals</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+        <td class="govuk-table__cell csoc-status-cell">
+          <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="govuk-heading-l">What to do next</h2>
+
+  <div style="border:1px solid #b1b4b6; padding:30px 30px 40px; max-width:630px; margin-bottom:30px">
+    <h3 class="govuk-heading-m">Review your PRNs and PERNs</h3>
+    <p class="govuk-body">View and accept any issued PRNs and PERNs to meet your recycling obligations.</p>
+    <p class="govuk-body"><a href="#" class="govuk-link">Accept or reject PRNs and PERNs</a></p>
+    <p class="govuk-body"><a href="#" class="govuk-link">Search PRNs and PERNs</a></p>
+    <p class="govuk-body"><a href="#" class="govuk-link">Download a list of all PRNs and PERNs (CSV)</a></p>
+  </div>
+
+  {% if showCard2 %}
+    <div style="border:1px solid #b1b4b6; padding:30px 30px 40px; max-width:630px; margin-bottom:30px">
+
+      {% if submissionState == 'not-submitted' %}
+        <h3 class="govuk-heading-m">Submit your {{ docLabel }} of compliance</h3>
+        <p class="govuk-body">An approved or delegated person must submit your 2026 {{ docLabel }} of compliance before or on <strong>31 January 2027</strong>.</p>
+        {% if isApprovedPerson %}
+          {{ govukButton({ text: "Submit " + docLabel, href: "/csoc/understanding-declarations", classes: "govuk-button--secondary" }) }}
+        {% endif %}
+
+      {% elif submissionState == 'submitted' %}
+        <h3 class="govuk-heading-m">View your {{ docLabel }} of compliance</h3>
+        <p class="govuk-body">Your 2026 {{ docLabel }} of compliance has been submitted.</p>
+        <p class="govuk-body"><a href="/csoc/view-compliance-document" class="govuk-link">View your {{ docLabel }} of compliance</a></p>
+
+      {% elif submissionState == 'deadline-missed' %}
+        <h3 class="govuk-heading-m">You missed the {{ docLabel }} of compliance deadline</h3>
+        <p class="govuk-body">You missed the submission deadline of 31 January 2027. You can no longer submit your 2026 {{ docLabel }} of compliance.</p>
+        <p class="govuk-body">The Environment Agency will contact you to discuss what happens next.</p>
+
+      {% elif submissionState == 'cancelled' %}
+        <h3 class="govuk-heading-m">Resubmit your {{ docLabel }} of compliance</h3>
+        <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+        {% if isApprovedPerson %}
+          {{ govukButton({ text: "Resubmit your " + docLabel, href: "/csoc/understanding-declarations", classes: "govuk-button--secondary" }) }}
+        {% endif %}
+
+      {% elif submissionState == 'cancelled-deadline-missed' %}
+        <h3 class="govuk-heading-m">You missed the {{ docLabel }} of compliance deadline</h3>
+        <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance.</p>
+        <p class="govuk-body">As the deadline of 31 January 2027 has now passed, you can no longer resubmit your {{ docLabel }}. The Environment Agency will contact you to discuss what happens next.</p>
+
+      {% endif %}
+
+    </div>
+  {% endif %}
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}

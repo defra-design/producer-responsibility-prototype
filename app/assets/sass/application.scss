@@ -21,6 +21,8 @@
 .defra-language-select__list-item {
 	text-align: right;
     list-style: none;
+    display: inline-block;
+    vertical-align: top;
 }
 
 .defra-language-select__list-item:first-child:after {
@@ -37,4 +39,124 @@
 	border-bottom: 5px solid #1D70B8;
 	min-height: 180px;
 	padding: 1.5em;
+}
+
+/* Layout helper used by CSOC homepages — equal height cards per row */
+.cards-equal-height-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.cards-equal-height-row > [class*="govuk-grid-column"] {
+  float: none;
+  display: flex;
+}
+
+.cards-equal-height-row .card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* CSOC homepage cards should hug content height */
+.csoc-homepage-card {
+  min-height: 0;
+}
+
+/* CSOC "What to do next" boxes should not have a grey fill */
+.csoc-next-box,
+.csoc-next-box .govuk-summary-card__content,
+.csoc-next-box .govuk-summary-card__title-wrapper {
+  background-color: #ffffff !important;
+}
+
+/* Constrain the "Status" tag column width */
+.csoc-obligations-table .csoc-status-col,
+.csoc-obligations-table .csoc-status-cell {
+  width: 96px;
+  max-width: 96px;
+}
+
+.csoc-obligations-table .csoc-status-cell {
+  white-space: nowrap;
+}
+
+.csoc-obligations-table .csoc-status-tag {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Certificate of compliance tables — Status column wide enough for Met / Not met tags */
+.csoc-certificate-table .govuk-table__header:last-child,
+.csoc-certificate-table .govuk-table__cell:last-child {
+  width: 120px;
+  min-width: 120px;
+  box-sizing: border-box;
+}
+
+.csoc-certificate-table .govuk-table__cell:last-child {
+  white-space: nowrap;
+}
+
+.csoc-certificate-table .govuk-table__cell:last-child .govuk-tag {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* CSOC success page spacing */
+.csoc-success-panel {
+  margin-bottom: 60px !important;
+}
+
+.csoc-ea-logo {
+  display: block;
+  max-width: 220px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.csoc-certificate-subtitle {
+  color: #484949;
+}
+
+/* Reusable certificate status card for met/not-met states */
+.certificate-status-card {
+  min-height: 90px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 0;
+  border-bottom: 4px solid #00703c;
+  background-color: #cfe4dc;
+}
+
+.certificate-status-met {
+  border-bottom-color: #00703c;
+  background-color: #cfe4dc;
+}
+
+.certificate-status-met .govuk-heading-m {
+  color: #0b0c0c;
+  margin: 0;
+}
+
+.certificate-status-not-met {
+  border-bottom-color: #d4351c;
+  background-color: #f6d7d2;
+}
+
+.certificate-status-not-met .govuk-heading-m {
+  color: #0b0c0c;
+  margin: 0;
+}
+
+/* CSOC prototype controls — inside GOV.UK footer */
+.csoc-prototype-details .govuk-details__text {
+  padding-bottom: 0;
 }

@@ -1,0 +1,101 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "About your 2026 " + docLabel + " of compliance" %}
+{% set currentUrl = '/csoc/understanding-declarations' %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+  {{ govukBackLink({ text: "Back", href: "/csoc/manage-obligations" }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% if isDirectProducer %}
+
+    <h1 class="govuk-heading-l">About your 2026 certificate of compliance</h1>
+
+    <p class="govuk-body">Your certificate of compliance tells the Environment Agency whether you have met your recycling obligations for 2026.</p>
+
+    <p class="govuk-body">You must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>be an approved or delegated person to submit the certificate of compliance</li>
+      <li>submit the certificate even if you have not met your recycling obligations</li>
+      <li>whether or not you have met your recycling obligations</li>
+      <li>submit on or before 31 January every year.</li>
+    </ul>
+
+    {{ govukWarningText({ text: "You may face enforcement action if you miss the deadline.", iconFallbackText: "Warning" }) }}
+
+    <h2 class="govuk-heading-l">How to submit your certificate</h2>
+
+    <p class="govuk-body">On the next screen you can check and submit your 2026 certificate of compliance.</p>
+
+    <p class="govuk-body">Before submitting, you must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>check your organisation details</li>
+      <li>check your recycling obligations</li>
+      <li>enter your full name underneath the legal declaration</li>
+    </ul>
+
+    <p class="govuk-body">If anything on your certificate is incorrect, contact the Environment Agency: <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.</p>
+
+    <p class="govuk-body">Your final certificate shows your recycling obligations status. To get a 'met' status, you must have met all of your recycling obligations.</p>
+
+  {% else %}
+
+    <h1 class="govuk-heading-l">About your 2026 statement of compliance</h1>
+
+    <p class="govuk-body">Compliance schemes must comply with <a href="#" class="govuk-link">regulation 43</a> of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024. This includes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>registering compliance scheme members</li>
+      <li>reporting members' packaging data</li>
+      <li>meeting recycling obligations</li>
+    </ul>
+
+    <p class="govuk-body">Your statement of compliance tells the Environment Agency whether you have complied with regulation 43 in 2026.</p>
+
+    <p class="govuk-body">You must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>be an approved or delegated person to submit the statement of compliance</li>
+      <li>submit the statement even if you have not complied with regulation 43</li>
+      <li>submit on or before 31 January every year.</li>
+    </ul>
+
+    {{ govukWarningText({ text: "You may face enforcement action if you miss the deadline.", iconFallbackText: "Warning" }) }}
+
+    <h2 class="govuk-heading-l">Submit your statement</h2>
+
+    <p class="govuk-body">On the next screen, you can check and submit your 2026 statement of compliance.</p>
+
+    <p class="govuk-body">Before submitting, you must:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>check your organisation details</li>
+      <li>check your recycling obligations</li>
+      <li>confirm whether you've complied with all other regulation 43 requirements</li>
+      <li>enter your full name under the legal declaration</li>
+    </ul>
+
+    <p class="govuk-body">If anything in your statement is incorrect, contact the Environment Agency: <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.</p>
+
+    <p class="govuk-body">Your final statement will show your compliance status. To be compliant, you must have:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>met your recycling obligations</li>
+      <li>complied with all other regulation 43 requirements</li>
+    </ul>
+
+  {% endif %}
+
+  {{ govukButton({ text: "Continue", href: "/csoc/declaration-of-compliance" }) }}
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}

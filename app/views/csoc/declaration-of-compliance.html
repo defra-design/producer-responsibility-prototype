@@ -1,0 +1,261 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "Check and submit your 2026 " + docLabel + " of compliance" %}
+{% set currentUrl = '/csoc/declaration-of-compliance' %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+  {{ govukBackLink({ text: "Back", href: "/csoc/understanding-declarations" }) }}
+{% endblock %}
+
+{% block content %}
+
+  {% if errors %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: errors
+    }) }}
+  {% endif %}
+
+  <h1 class="govuk-heading-xl">Check and submit your 2026 {{ docLabel }} of compliance</h1>
+
+  {{ govukInsetText({
+    html: 'If anything on this page is incorrect, contact the Environment Agency: <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.'
+  }) }}
+
+  {% if isDirectProducer %}
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Organisation name" },  value: { text: "Petrie and Tew Limited" } },
+        { key: { text: "Organisation ID" },     value: { text: "123 456" } },
+        { key: { text: "Address" },             value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
+        { key: { text: "Name on account" },     value: { text: "Your Name" } },
+        { key: { text: "Regulator" },           value: { text: "Environment Agency" } }
+      ]
+    }) }}
+  {% else %}
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Compliance scheme" },          value: { text: "Hanley Compliance" } },
+        { key: { text: "Compliance scheme operator" }, value: { text: "Hanley Analytics South West Ltd" } },
+        { key: { text: "Organisation ID" },            value: { text: "123 456" } },
+        { key: { text: "Address" },                    value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
+        { key: { text: "Name on account" },            value: { text: "Your Name" } },
+        { key: { text: "Regulator" },                  value: { text: "Environment Agency" } }
+      ]
+    }) }}
+  {% endif %}
+
+  <h2 class="govuk-heading-l">Recycling obligations</h2>
+  <p class="govuk-body">All values are in tonnes.</p>
+
+  {# DP met uses 3-col table (no "awaiting acceptance"); all other variants use 4-col #}
+  {% set useFourCols = not (isDirectProducer and metStatus == 'met') %}
+
+  {% if isDirectProducer and metStatus == 'met' %}
+    {% set materials = [
+      { name: "Aluminium",    ob: "292",   ac: "292",   os: "0",   met: true },
+      { name: "Glass",        ob: "30",    ac: "30",    os: "0",   met: true },
+      { name: "Paper, board or fibre-based composite material", ob: "9,860", ac: "9,860", os: "0", met: true },
+      { name: "Plastic",      ob: "4,131", ac: "4,131", os: "0",   met: true },
+      { name: "Steel",        ob: "687",   ac: "687",   os: "0",   met: true },
+      { name: "Wood",         ob: "0",     ac: "0",     os: "0",   met: true }
+    ] %}
+    {% set totals = { ob: "11,860", aw: "0", ac: "11,860", os: "0", met: true } %}
+  {% elif metStatus == 'met' %}
+    {% set materials = [
+      { name: "Aluminium",    ob: "292",   aw: "0", ac: "292",   os: "0", met: true },
+      { name: "Glass",        ob: "0",     aw: "0", ac: "0",     os: "0", met: true },
+      { name: "Paper, board or fibre-based composite material", ob: "9,860", aw: "0", ac: "9,860", os: "0", met: true },
+      { name: "Plastic",      ob: "211",   aw: "0", ac: "211",   os: "0", met: true },
+      { name: "Steel",        ob: "687",   aw: "0", ac: "687",   os: "0", met: true },
+      { name: "Wood",         ob: "0",     aw: "0", ac: "0",     os: "0", met: true }
+    ] %}
+    {% set totals = { ob: "11,234", aw: "0", ac: "11,234", os: "0", met: true } %}
+  {% else %}
+    {% set materials = [
+      { name: "Aluminium",    ob: "292",   aw: "0", ac: "292",   os: "0",   met: true },
+      { name: "Glass",        ob: "0",     aw: "0", ac: "0",     os: "0",   met: true },
+      { name: "Paper, board or fibre-based composite material", ob: "9,860", aw: "0", ac: "9,740", os: "120", met: false },
+      { name: "Plastic",      ob: "211",   aw: "0", ac: "211",   os: "0",   met: true },
+      { name: "Steel",        ob: "687",   aw: "0", ac: "687",   os: "0",   met: true },
+      { name: "Wood",         ob: "0",     aw: "0", ac: "0",     os: "0",   met: true }
+    ] %}
+    {% set totals = { ob: "11,234", aw: "0", ac: "11,114", os: "120", met: false } %}
+  {% endif %}
+
+  <table class="govuk-table csoc-certificate-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        {% if useFourCols %}
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+        {% else %}
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations</th>
+        {% endif %}
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header csoc-status-col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for m in materials %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ m.name }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ob }}</td>
+          {% if useFourCols %}
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.aw }}</td>
+          {% endif %}
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ac }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.os }}</td>
+          <td class="govuk-table__cell csoc-status-cell">
+            {% if m.met %}
+              <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell govuk-!-font-weight-bold">Totals</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ totals.ob }}</td>
+        {% if useFourCols %}
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.aw }}</td>
+        {% endif %}
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ totals.ac }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ totals.os }}</td>
+        <td class="govuk-table__cell csoc-status-cell">
+          {% if totals.met %}
+            <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+          {% else %}
+            <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="govuk-heading-m">Glass recycling obligation breakdown</h3>
+
+  {# DP glass table: 3 cols. CS glass table: 4 cols #}
+  {% if isDirectProducer %}
+    {% set glassMaterials = [
+      { name: "Glass remelt",    ob: "20", ac: "20", os: "0", met: true },
+      { name: "Remaining glass", ob: "10", ac: "10", os: "0", met: true }
+    ] %}
+    {% set glassTotals = { ob: "30", aw: "0", ac: "30", os: "0", met: true } %}
+  {% else %}
+    {% set glassMaterials = [
+      { name: "Glass remelt",    ob: "0", aw: "0", ac: "0", os: "0", met: true },
+      { name: "Remaining glass", ob: "0", aw: "0", ac: "0", os: "0", met: true }
+    ] %}
+    {% set glassTotals = { ob: "0", aw: "0", ac: "0", os: "0", met: true } %}
+  {% endif %}
+
+  <table class="govuk-table csoc-certificate-table">
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        {% if isDirectProducer %}
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations</th>
+        {% else %}
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+        {% endif %}
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header csoc-status-col">Status</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for m in glassMaterials %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ m.name }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ob }}</td>
+          {% if isComplianceScheme %}
+            <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.aw }}</td>
+          {% endif %}
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.ac }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ m.os }}</td>
+          <td class="govuk-table__cell csoc-status-cell">
+            {% if m.met %}
+              <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      <tr class="govuk-table__row">
+        <td class="govuk-table__cell govuk-!-font-weight-bold">Totals</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ glassTotals.ob }}</td>
+        {% if isComplianceScheme %}
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ glassTotals.aw }}</td>
+        {% endif %}
+        <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ glassTotals.ac }}</td>
+        <td class="govuk-table__cell govuk-table__cell--numeric">{{ glassTotals.os }}</td>
+        <td class="govuk-table__cell csoc-status-cell">
+          {% if glassTotals.met %}
+            <strong class="govuk-tag govuk-tag--green csoc-status-tag">Met</strong>
+          {% else %}
+            <strong class="govuk-tag govuk-tag--red csoc-status-tag">Not met</strong>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form method="post" action="/csoc/declaration-of-compliance">
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+
+    {% if isComplianceScheme %}
+
+      <h2 class="govuk-heading-l">Regulation 43</h2>
+
+      <p class="govuk-body">In addition to the recycling obligations above, have you complied with all other requirements in <a href="#" class="govuk-link">regulation 43</a> of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024?</p>
+
+      {{ govukRadios({
+        classes: "govuk-radios--inline",
+        name: "csoc-reg43-met",
+        items: [
+          { value: "yes", text: "Yes", checked: reg43Met == 'yes' },
+          { value: "no",  text: "No",  checked: reg43Met == 'no' }
+        ]
+      }) }}
+
+    {% endif %}
+
+    <h2 class="govuk-heading-l">Declaration</h2>
+
+    <p class="govuk-body">By entering your name and submitting this {{ docLabel }} of compliance, you are verifying:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you are an approved or delegated person who is eligible to submit this {{ docLabel }} of compliance on behalf {% if isDirectProducer %}Petrie and Tew Limited{% else %}of Hanley Compliance{% endif %}</li>
+      <li>the information you are submitting is accurate</li>
+      <li>you understand that you may face enforcement action if you submit false or misleading information</li>
+    </ul>
+
+    {{ govukInput({
+      id: "csoc-signatory-name",
+      name: "csoc-signatory-name",
+      label: { text: "Your full name" if isDirectProducer else "Enter your full name" },
+      hint:  { text: "Enter your full name as it appears on this account." if isDirectProducer else "This must be your full name as it appears on this account." },
+      value: signatoryNameValue,
+      errorMessage: errorName
+    }) }}
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Confirm and submit" }) }}
+      <a href="/csoc/manage-obligations" class="govuk-link">Cancel</a>
+    </div>
+
+  </form>
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}

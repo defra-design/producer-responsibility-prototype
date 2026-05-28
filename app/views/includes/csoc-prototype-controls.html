@@ -1,0 +1,159 @@
+{#
+  Prototype controls in GOV.UK Details + Radios (design: Prototype footer.pdf).
+  Requires: csocFolderOrg, csocFolderMet, csocFolderUser, csocPrototypePage
+  Session: csoc-submission-state
+#}
+
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set csocPage = csocPrototypePage | default("homepage") %}
+{% set csocSubmissionState = data["csoc-submission-state"] or "not-submitted" %}
+{% set csocCurrentPath = "/csoc/" ~ csocFolderOrg ~ "/" ~ csocFolderMet ~ "/" ~ csocFolderUser ~ "/" ~ csocPage ~ ".html" %}
+
+{# Query string to preserve submission state when switching HTML tree #}
+{% macro csocVariantUrl(org, met, user) -%}
+/csoc/{{ org }}/{{ met }}/{{ user }}/{{ csocPage }}.html?csoc-organisation-type={{ org }}&amp;csoc-met-status={{ met }}&amp;csoc-user-type={{ user }}&amp;csoc-submission-state={{ csocSubmissionState }}
+{%- endmacro %}
+
+{% set navOrgDp = csocVariantUrl("direct-producer", csocFolderMet, csocFolderUser) %}
+{% set navOrgCs = csocVariantUrl("compliance-scheme", csocFolderMet, csocFolderUser) %}
+{% set navMet = csocVariantUrl(csocFolderOrg, "met", csocFolderUser) %}
+{% set navNotMet = csocVariantUrl(csocFolderOrg, "not-met", csocFolderUser) %}
+{% set navAp = csocVariantUrl(csocFolderOrg, csocFolderMet, "approved-person") %}
+{% set navNap = csocVariantUrl(csocFolderOrg, csocFolderMet, "non-approved-person") %}
+
+{% set csocDetailsHtml %}
+  <form method="get" action="{{ csocCurrentPath }}" class="govuk-!-margin-bottom-4" data-csoc-submission-form novalidate>
+    {{ govukRadios({
+      name: "csoc-submission-state",
+      idPrefix: "csoc-submission-state",
+      classes: "govuk-radios--small",
+      fieldset: {
+        legend: {
+          text: "Submission state",
+          classes: "govuk-fieldset__legend--s govuk-!-margin-bottom-2"
+        }
+      },
+      items: [
+        { value: "not-submitted", text: "Not submitted", checked: csocSubmissionState == "not-submitted" },
+        { value: "submitted", text: "Submitted", checked: csocSubmissionState == "submitted" },
+        { value: "deadline-missed", text: "Deadline missed", checked: csocSubmissionState == "deadline-missed" },
+        { value: "cancelled", text: "Cancelled", checked: csocSubmissionState == "cancelled" },
+        { value: "cancelled-deadline-missed", text: "Cancelled (deadline missed)", checked: csocSubmissionState == "cancelled-deadline-missed" },
+        { value: "not-ready-to-submit", text: "Not ready to submit", checked: csocSubmissionState == "not-ready-to-submit" }
+      ]
+    }) }}
+  </form>
+
+  {{ govukRadios({
+    name: "_csoc_org",
+    idPrefix: "csoc-org",
+    classes: "govuk-radios--small",
+    fieldset: {
+      legend: {
+        text: "Organisation type",
+        classes: "govuk-fieldset__legend--s govuk-!-margin-bottom-2"
+      }
+    },
+    items: [
+      {
+        value: "direct-producer",
+        text: "Direct producer",
+        checked: csocFolderOrg == "direct-producer",
+        attributes: { "data-csoc-nav": navOrgDp }
+      },
+      {
+        value: "compliance-scheme",
+        text: "Compliance scheme",
+        checked: csocFolderOrg == "compliance-scheme",
+        attributes: { "data-csoc-nav": navOrgCs }
+      }
+    ]
+  }) }}
+
+  {{ govukRadios({
+    name: "_csoc_met",
+    idPrefix: "csoc-obligation",
+    classes: "govuk-radios--small govuk-!-margin-top-4",
+    fieldset: {
+      legend: {
+        text: "Obligation status",
+        classes: "govuk-fieldset__legend--s govuk-!-margin-bottom-2"
+      }
+    },
+    items: [
+      {
+        value: "met",
+        text: "Met",
+        checked: csocFolderMet == "met",
+        attributes: { "data-csoc-nav": navMet }
+      },
+      {
+        value: "not-met",
+        text: "Not met",
+        checked: csocFolderMet == "not-met",
+        attributes: { "data-csoc-nav": navNotMet }
+      }
+    ]
+  }) }}
+
+  {{ govukRadios({
+    name: "_csoc_user",
+    idPrefix: "csoc-user-type",
+    classes: "govuk-radios--small govuk-!-margin-top-4",
+    fieldset: {
+      legend: {
+        text: "User type",
+        classes: "govuk-fieldset__legend--s govuk-!-margin-bottom-2"
+      }
+    },
+    items: [
+      {
+        value: "approved-person",
+        text: "Approved or delegated person",
+        checked: csocFolderUser == "approved-person",
+        attributes: { "data-csoc-nav": navAp }
+      },
+      {
+        value: "non-approved-person",
+        text: "Non-delegated person",
+        checked: csocFolderUser == "non-approved-person",
+        attributes: { "data-csoc-nav": navNap }
+      }
+    ]
+  }) }}
+
+  <p class="govuk-body-s govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+    Use <strong>Clear data</strong> in the footer links above to reset the session.
+  </p>
+
+  <script>
+    (function () {
+      var root = document.getElementById("csoc-prototype-footer");
+      if (!root) return;
+      root.querySelectorAll("form[data-csoc-submission-form] input[type=radio]").forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          if (this.checked) this.form.submit();
+        });
+      });
+      root.querySelectorAll("input[type=radio][data-csoc-nav]").forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          if (!this.checked) return;
+          var href = this.getAttribute("data-csoc-nav");
+          if (href) window.location.href = href;
+        });
+      });
+    })();
+  </script>
+{% endset %}
+
+<div class="csoc-prototype-footer" id="csoc-prototype-footer">
+  <div class="govuk-width-container">
+    {{ govukDetails({
+      summaryText: "Prototype controls",
+      html: csocDetailsHtml,
+      classes: "csoc-prototype-details govuk-!-margin-bottom-0"
+    }) }}
+  </div>
+</div>

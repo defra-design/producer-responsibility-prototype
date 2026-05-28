@@ -1,0 +1,53 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "You have submitted your 2026 " + docLabel + " of compliance" %}
+{% set currentUrl = '/csoc/success' %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+{% endblock %}
+
+{% block content %}
+
+  {{ govukPanel({
+    titleText: "You have submitted your 2026 " + docLabel + " of compliance"
+  }) }}
+
+  <h2 class="govuk-heading-l">What happens next</h2>
+
+  <p class="govuk-body">We have sent a confirmation email to the email addresses on your account.</p>
+
+  <p class="govuk-body">You will find a link to your {{ docLabel }} of compliance at the bottom of the <a href="/csoc/manage-obligations" class="govuk-link">Manage your recycling obligations</a> page.</p>
+
+  <p class="govuk-body">The Environment Agency will contact you if they want you to:</p>
+
+  <ul class="govuk-list govuk-list--bullet">
+    <li>provide more information</li>
+    <li>resubmit your {{ docLabel }} of compliance</li>
+  </ul>
+
+  <p class="govuk-body">They will also update <a href="#" class="govuk-link">the public register</a> to show that you have:</p>
+
+  <ul class="govuk-list govuk-list--bullet">
+    <li>submitted your {{ docLabel }} of compliance</li>
+    {% if isComplianceScheme and reg43Met != 'yes' %}
+      <li>not complied with the requirements of regulation 43</li>
+    {% endif %}
+  </ul>
+
+  <p class="govuk-body">If you need to resubmit your {{ docLabel }} of compliance, contact the Environment Agency: <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.</p>
+
+  <div class="govuk-button-group">
+    {{ govukButton({
+      text: "View " + docLabel,
+      href: "/csoc/view-compliance-document"
+    }) }}
+    <a href="/csoc/manage-obligations" class="govuk-link">Return to your recycling obligations</a>
+  </div>
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}

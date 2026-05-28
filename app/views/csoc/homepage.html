@@ -1,0 +1,176 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "Account home" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">
+    {% if isDirectProducer %}Account home - Petrie and Tew Limited
+    {% else %}Account home - Hanley Compliance{% endif %}
+  </h1>
+
+  {% if isDirectProducer %}
+    <div class="govuk-inset-text govuk-!-margin-bottom-6" style="max-width:630px">
+      <p class="govuk-body"><strong>Organisation ID: 325 577</strong></p>
+      <p class="govuk-body">Your account is set up so you can submit your own data</p>
+      <a href="#" class="govuk-link">Add a compliance scheme to your account</a>
+    </div>
+  {% else %}
+    <div class="govuk-inset-text govuk-!-margin-bottom-6" style="max-width:630px">
+      <p class="govuk-body">Your account is linked to 3 members.<br>Last updated: 27 February 2025</p>
+      <a href="#" class="govuk-link">View and remove members</a>
+    </div>
+  {% endif %}
+
+  {% if isDirectProducer %}
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">2027 Registration</a></h2>
+          <p class="govuk-body">Your registration application for 2027 has been submitted.</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Report your organisation details</a></h2>
+          <p class="govuk-body">You can:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>resubmit your organisation details</li>
+            <li>report changes to your organisation details</li>
+            <li>view your history</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Report packaging data</a></h2>
+          <p class="govuk-body">You must report packaging data for 2026. Report this data by 1 October, 2026.</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="/csoc/manage-obligations" class="govuk-link">Manage your 2026 recycling obligations</a></h2>
+          <p class="govuk-body">Review your recycling obligations and accept PRNs or PERNs to meet them. You can also:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>see how your recycling obligations were calculated</li>
+            <li>check your recycling obligations progress</li>
+            {% if submissionState == 'submitted' %}
+              <li>view your {{ docLabel }} of compliance</li>
+            {% elif isApprovedPerson and submissionState in ['not-submitted', 'cancelled'] %}
+              <li>submit your {{ docLabel }} of compliance</li>
+            {% endif %}
+          </ul>
+          {% if isApprovedPerson and submissionState == 'not-submitted' %}
+            <p class="govuk-body">An approved or delegated person must submit your {{ docLabel }} of compliance on or before <strong>31 January 2027</strong>.</p>
+          {% elif isApprovedPerson and submissionState == 'cancelled' %}
+            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">View and pay waste disposal fees for packaging (opens in a new tab)</a></h2>
+          <p class="govuk-body">Go to PackUK (the scheme administrator for the Extended Producer Responsibility for packaging programme) to:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>pay the fees your organisation needs to pay</li>
+            <li>view previous payments</li>
+          </ul>
+          <a href="#" class="govuk-link">Learn more about PackUK (opens in a new tab).</a>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Subsidiaries</a></h2>
+          <p class="govuk-body">Add and manage your subsidiary companies.</p>
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Register your members</a></h2>
+          <p class="govuk-body">Large and small producers must be registered separately.</p>
+          <p class="govuk-body">You can also resubmit registration details.</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Members' organisation details</a></h2>
+          <p class="govuk-body">Previously reported organisation details.<br>You can also:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>resubmit your organisation details for 2024 and earlier</li>
+            <li>view your submission history</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Report packaging data</a></h2>
+          <p class="govuk-body">You must report packaging data for 2026. Report this data by 1 October, 2026.</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="/csoc/manage-obligations" class="govuk-link">Manage your 2026 recycling obligations</a></h2>
+          <p class="govuk-body">Review your recycling obligations and accept PRNs or PERNs to meet them. You can also:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>see how your recycling obligations were calculated</li>
+            <li>check your recycling obligations progress</li>
+            {% if submissionState == 'submitted' %}
+              <li>view your {{ docLabel }} of compliance</li>
+            {% elif isApprovedPerson and submissionState in ['not-submitted', 'cancelled'] %}
+              <li>submit your {{ docLabel }} of compliance</li>
+            {% endif %}
+          </ul>
+          {% if isApprovedPerson and submissionState == 'not-submitted' %}
+            <p class="govuk-body">An approved or delegated person must submit your {{ docLabel }} of compliance on or before <strong>31 January 2027</strong>.</p>
+          {% elif isApprovedPerson and submissionState == 'cancelled' %}
+            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Members' packaging data</a></h2>
+          <p class="govuk-body">You must report packaging data for January to June 2025 and July to December 2025.<br>You can also:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>resubmit your packaging data</li>
+            <li>view your history</li>
+          </ul>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-half">
+        <div class="card">
+          <h2 class="govuk-heading-m"><a href="#" class="govuk-link">Subsidiaries</a></h2>
+          <p class="govuk-body">Add and manage your subsidiary companies.</p>
+        </div>
+      </div>
+    </div>
+
+  {% endif %}
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}

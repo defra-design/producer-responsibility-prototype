@@ -1,0 +1,109 @@
+{% set csocSwitcherHtml %}
+<details class="govuk-details govuk-!-margin-bottom-0">
+  <summary class="govuk-details__summary">
+    <span class="govuk-details__summary-text">Prototype controls</span>
+  </summary>
+  <div class="govuk-details__text">
+    <form method="post" action="/csoc/switcher" id="csoc-switcher-form">
+      <input type="hidden" name="_csrf" value="{{ csrfToken }}">
+      <input type="hidden" name="redirect-to" value="{{ currentUrl or '/csoc/' }}">
+      <div class="govuk-grid-row">
+
+        <div class="govuk-grid-column-one-quarter">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-font-size-16">Submission state:</legend>
+            <div class="govuk-radios govuk-radios--small">
+              {% for item in [
+                {value:'not-submitted',label:'Not submitted'},
+                {value:'submitted',label:'Submitted'},
+                {value:'not-ready-to-submit',label:'Not ready to submit'},
+                {value:'deadline-missed',label:'Deadline missed'},
+                {value:'cancelled',label:'Cancelled'},
+                {value:'cancelled-deadline-missed',label:'Cancelled (deadline missed)'}
+              ] %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="state-{{item.value}}" name="csoc-submission-state" type="radio" value="{{item.value}}"
+                    {{'checked' if data['csoc-submission-state'] == item.value}}
+                    onchange="document.getElementById('csoc-switcher-form').submit()">
+                  <label class="govuk-label govuk-radios__label" for="state-{{item.value}}">{{item.label}}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-grid-column-one-quarter">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-font-size-16">Organisation type:</legend>
+            <div class="govuk-radios govuk-radios--small">
+              {% for item in [
+                {value:'direct-producer',label:'Direct producer'},
+                {value:'compliance-scheme',label:'Compliance scheme'}
+              ] %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="org-{{item.value}}" name="csoc-organisation-type" type="radio" value="{{item.value}}"
+                    {{'checked' if data['csoc-organisation-type'] == item.value}}
+                    onchange="document.getElementById('csoc-switcher-form').submit()">
+                  <label class="govuk-label govuk-radios__label" for="org-{{item.value}}">{{item.label}}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="govuk-grid-column-one-quarter">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-font-size-16">Obligation status:</legend>
+            <div class="govuk-radios govuk-radios--small">
+              {% for item in [{value:'met',label:'Met'},{value:'not-met',label:'Not met'}] %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="met-{{item.value}}" name="csoc-met-status" type="radio" value="{{item.value}}"
+                    {{'checked' if data['csoc-met-status'] == item.value}}
+                    onchange="document.getElementById('csoc-switcher-form').submit()">
+                  <label class="govuk-label govuk-radios__label" for="met-{{item.value}}">{{item.label}}</label>
+                </div>
+              {% endfor %}
+            </div>
+            {% if data['csoc-organisation-type'] == 'compliance-scheme' %}
+            <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-top-3 govuk-!-margin-bottom-1">Reg 43 met:</p>
+            <div class="govuk-radios govuk-radios--small">
+              {% for item in [{value:'yes',label:'Yes'},{value:'no',label:'No'}] %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="reg43-{{item.value}}" name="csoc-reg43-met" type="radio" value="{{item.value}}"
+                    {{'checked' if data['csoc-reg43-met'] == item.value}}
+                    onchange="document.getElementById('csoc-switcher-form').submit()">
+                  <label class="govuk-label govuk-radios__label" for="reg43-{{item.value}}">{{item.label}}</label>
+                </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </fieldset>
+        </div>
+
+        <div class="govuk-grid-column-one-quarter">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-font-size-16">User type:</legend>
+            <div class="govuk-radios govuk-radios--small">
+              {% for item in [
+                {value:'approved-person',label:'Approved or delegated person'},
+                {value:'non-approved-person',label:'Non-approved person'}
+              ] %}
+                <div class="govuk-radios__item">
+                  <input class="govuk-radios__input" id="user-{{item.value}}" name="csoc-user-type" type="radio" value="{{item.value}}"
+                    {{'checked' if data['csoc-user-type'] == item.value}}
+                    onchange="document.getElementById('csoc-switcher-form').submit()">
+                  <label class="govuk-label govuk-radios__label" for="user-{{item.value}}">{{item.label}}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </fieldset>
+        </div>
+
+      </div>
+    </form>
+    <p class="govuk-body-s govuk-!-margin-top-3 govuk-!-margin-bottom-0"><a href="/csoc/clear" class="govuk-link">Clear data</a></p>
+  </div>
+</details>
+{% endset %}
+
+{{ govukFooter({ meta: { html: csocSwitcherHtml } }) }}

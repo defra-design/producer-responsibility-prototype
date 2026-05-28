@@ -23,3 +23,5 @@ const router = govukPrototypeKit.requests.setupRouter()
 
  require("./routes/v2.js");
 
+
+require("./routes/csoc.js");

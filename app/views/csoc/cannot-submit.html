@@ -1,0 +1,26 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = "Report packaging data" %}
+{% set pageTitle = "You cannot submit this " + docLabel + " of compliance" %}
+{% set currentUrl = '/csoc/cannot-submit' %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
+  {{ govukBackLink({ text: "Back", href: "/csoc/manage-obligations" }) }}
+{% endblock %}
+
+{% block content %}
+
+  <h1 class="govuk-heading-l">You cannot submit this {{ docLabel }} of compliance</h1>
+
+  <p class="govuk-body">Only an approved or delegated person can submit the {{ docLabel }} of compliance.</p>
+
+  <p class="govuk-body">Contact your account administrator if you need to be added as an approved or delegated person.</p>
+
+  {{ govukButton({ text: "Return to account home", href: "/csoc/" , classes: "govuk-button--secondary" }) }}
+
+{% endblock %}
+
+{% block footer %}
+  {% include "csoc/_csoc-switcher.html" %}
+{% endblock %}
