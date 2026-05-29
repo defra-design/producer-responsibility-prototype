@@ -527,6 +527,10 @@ body.pain-filter-validated .chip.c-pain:not([data-validated="true"]) {
   opacity: 0.15;
   pointer-events: none;
 }
+/* Modern-shell "Validated only" pill — distinguish from lane toggles */
+.lane-pill.pill-validated { border-color:#d97706; color:#92400e; }
+.lane-pill.pill-validated:hover { background:#fef3c7; }
+.lane-pill.pill-validated.on { background:#92400e; border-color:#92400e; color:#fef3c7; }
 .c-opp   { background: #dcfce7; color: #14532d; border-left: 3px solid var(--g-green); padding-left: 6px; }
 
 
@@ -1082,6 +1086,7 @@ body { background: #faf9f7; }
           <button class="pill lane-pill on" data-target=".sw-ea" onclick="toggleLane('.sw-ea', this)">Backstage</button>
           <button class="pill lane-pill on" data-target=".sw-npwd" onclick="toggleLane('.sw-npwd', this)">NPWD + Data</button>
           <button class="pill lane-pill" data-target=".sw-pain" onclick="toggleLane('.sw-pain', this)">Pain points</button>
+          <button class="pill lane-pill pill-validated" id="pill-pain-val" onclick="togglePainFilter(this)" title="Dim pain points not confirmed in interviews — keep only those marked validated">Validated only</button>
           <button class="pill lane-pill on" data-target=".sw-opp" onclick="toggleLane('.sw-opp', this)">Opportunities</button>
         </div>
       </div>
@@ -2204,11 +2209,18 @@ function togglePainFilter(btn) {
   const active = document.body.classList.toggle('pain-filter-validated');
   btn.classList.toggle('on', active);
   if (active) {
-    const painRow = document.getElementById('sw-pain');
-    if (painRow && painRow.classList.contains('hidden')) {
-      togRow('sw-pain', 'tog-pain');
+    // Ensure the Pain points lane is visible — uses the modern lane-pill if present, falls back to legacy ctrl-strip button
+    const painPill = document.querySelector('.lane-pill[data-target=".sw-pain"]');
+    if (painPill && !painPill.classList.contains('on')) {
+      toggleLane('.sw-pain', painPill);
+    } else {
+      const painRow = document.getElementById('sw-pain');
+      if (painRow && painRow.classList.contains('hidden')) {
+        togRow('sw-pain', 'tog-pain');
+      }
     }
   }
+  if (typeof updateFilterBadge === 'function') updateFilterBadge();
 }
 
 /* ─── ADD BUTTON TOGGLE ──────────────────────────── */
