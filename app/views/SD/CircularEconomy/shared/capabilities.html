@@ -82,6 +82,12 @@ tbody tr.task-row:nth-child(even) td{background:#f8fafc;}
 .m-none{display:inline-block;font-size:15px;color:#cbd5e1;line-height:1;}
 .cell-qual{display:block;font-size:10.5px;color:#64748b;margin-top:2px;font-style:italic;}
 
+/* Inferred vs validated evidence marker */
+.inf-badge{display:inline-block;font-size:9px;font-weight:700;color:#92400e;background:#fef3c7;border:1px dashed #d97706;padding:0 4px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.4;}
+.val-badge{display:inline-block;font-size:9px;font-weight:700;color:#065f46;background:#d1fae5;border:1px solid #10b981;padding:0 4px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.4;}
+.fb[data-f="inf"].on{background:#92400e;}
+.fb[data-f="val"].on{background:#065f46;}
+
 /* Detail row */
 tr.task-detail{display:none;}
 tr.task-detail.show{display:table-row;}
@@ -120,6 +126,7 @@ tr.task-group-hdr.filtered-out{display:none;}
   <div class="stat"><div class="stat-n">22</div><div class="stat-l">Live in Packaging</div></div>
   <div class="stat"><div class="stat-n">14</div><div class="stat-l">Manual workaround today</div></div>
   <div class="stat"><div class="stat-n">8</div><div class="stat-l">Net-new requirement</div></div>
+  <div class="stat"><div class="stat-n" id="inf-count">0</div><div class="stat-l">Inferred cells (not directly evidenced)</div></div>
 </div>
 
 <div class="filters">
@@ -131,6 +138,8 @@ tr.task-group-hdr.filtered-out{display:none;}
   <button class="fb"    data-f="dwt"   onclick="setRegime('dwt',this)">DWT</button>
   <span class="fsep"></span>
   <button class="fb"    data-f="gap"   onclick="toggleGaps(this)">Has gap / manual</button>
+  <button class="fb"    data-f="inf"   onclick="toggleEvidence('inf',this)">Inferred only</button>
+  <button class="fb"    data-f="val"   onclick="toggleEvidence('val',this)">Validated only</button>
   <span class="fsep"></span>
   <button class="fb" data-f="expand" onclick="expandAll(true)">Expand all</button>
   <button class="fb" onclick="expandAll(false)">Collapse</button>
@@ -138,7 +147,7 @@ tr.task-group-hdr.filtered-out{display:none;}
 
 <div class="ctx">
   <span class="ctx-icon">ⓘ</span>
-  <span>Each row is a distinct regulator task. <strong>Batteries</strong> = NPWD (current system). <strong>Packaging</strong> = packaging EPR producer/scheme compliance. <strong>ReEx</strong> = accredited reprocessors and exporters who issue evidence notes (PRNs/BENs). <strong>DWT</strong> = downstream waste tracking for collection, transfer and treatment notifications. <strong>●</strong> = handled in-system. <strong>▲</strong> = partial — manual workaround or offline process. <strong>New</strong> = not currently in scope.</span>
+  <span>Each row is a distinct regulator task. <strong>Batteries</strong> = NPWD (current system). <strong>Packaging</strong> = packaging EPR producer/scheme compliance. <strong>ReEx</strong> = accredited reprocessors and exporters who issue evidence notes (PRNs/BENs). <strong>DWT</strong> = downstream waste tracking for collection, transfer and treatment notifications. <strong>●</strong> = handled in-system. <strong>▲</strong> = partial — manual workaround or offline process. <strong>New</strong> = not currently in scope. Cells carry an <span class="val-badge">validated</span> or <span class="inf-badge">inferred</span> tag — validated = backed by direct discovery evidence (EA interviews, NPWD/EPR observation, ReEx Registration &amp; Accreditation UR Dec 2024–May 2026); inferred = extrapolated from policy text, analogy to other regimes, or describing emerging / future requirements.</span>
 </div>
 
 <div class="wrap">
@@ -173,6 +182,11 @@ tr.task-group-hdr.filtered-out{display:none;}
     <div class="leg-item"><span class="gap-flag gf-reex">ReEx</span>Reprocessors / Exporters accreditation</div>
     <div class="leg-item"><span class="gap-flag gf-dwt">DWT</span>Downstream waste tracking</div>
   </div>
+  <div class="leg-grp">
+    <div class="leg-lbl">Evidence basis</div>
+    <div class="leg-item"><span class="val-badge">validated</span>Direct discovery evidence — EA UR, NPWD / EPR observation</div>
+    <div class="leg-item"><span class="inf-badge">inferred</span>Extrapolated from policy text, analogy, or future requirement</div>
+  </div>
 </div>
 
 <div class="foot">
@@ -181,8 +195,9 @@ tr.task-group-hdr.filtered-out{display:none;}
 
 <script>
 /* ── Status helpers ── */
-const F = (s,q) => ({s,q:q||null});
+const F = (s,q,inf) => ({s,q:q||null,inf:!!inf});
 /* s values: 'full' | 'partial' | 'manual' | 'netnew' | 'none' */
+/* inf: true = inferred (no direct discovery evidence); false/omitted = validated */
 
 /* ── Task data ── */
 /* groups: reg=Registration, sub=Submissions, evi=Evidence, pub=Registers, ovs=Oversight */
@@ -195,8 +210,8 @@ const TASKS = [
    sub:'GOV.UK guidance pages, technical updates, regulation interpretations',
    bat:F('manual','EA maintains battery EPR guidance on GOV.UK outside NPWD; updates manual'),
    pkg:F('manual','Packaging EPR guidance maintained on GOV.UK outside the service'),
-   reex:F('manual','Reprocessor / exporter guidance on GOV.UK; no in-system links'),
-   dwt:F('manual','Waste tracking guidance on GOV.UK; no in-system contextual help'),
+   reex:F('manual','Reprocessor / exporter guidance on GOV.UK; UR shows operators need clear guidance and templates to apply without regulator queries'),
+   dwt:F('manual','Waste tracking guidance on GOV.UK; no in-system contextual help',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Regulatory guidance for battery producers, schemes and ABTOs is published and maintained as GOV.UK content pages — outside NPWD. Updates are coordinated through GDS publishing workflows, not the regulatory system. Known gap: no contextual help inside NPWD; users must search GOV.UK separately. <span class="gap-flag gf-pkg">PKG</span> Same pattern for packaging EPR — guidance lives on GOV.UK with no in-service linking. <span class="gap-flag gf-reex">ReEx</span> Same for ReEx accreditation guidance. <span class="gap-flag gf-dwt">DWT</span> DWT has some inline help text but authoritative guidance lives on GOV.UK. Cross-cutting consolidation opportunity: one guidance-publishing capability with deep links into each regulatory service.'},
 
@@ -204,8 +219,8 @@ const TASKS = [
    sub:'Submission templates, classification codes, validation rules, threshold values',
    bat:F('partial','Some validation rules configurable in NPWD; many hardcoded and require supplier change request'),
    pkg:F('partial','EPR service has more configurable validation; some still hardcoded'),
-   reex:F('manual','Accreditation rules defined in policy docs; system enforces a subset'),
-   dwt:F('partial','Waste classification rules and EWC codes partially configurable in DWT'),
+   reex:F('manual','Accreditation rules defined in policy docs; UR confirms policy regulators need a flexible system to update for new legislation, needs and workflows'),
+   dwt:F('partial','Waste classification rules and EWC codes partially configurable in DWT',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Reporting templates, validation rules, and reference codes (battery chemistry list, target percentages, threshold values) are partially configurable in NPWD but most rule changes require a Solution 7 / Accenture change request. Known gap: policy-driven rule updates have a long lead time and high cost — flagged in discovery as a barrier to keeping pace with EU 2023/1542 changes. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has more configurable rules but recyclability / modulation classification updates still require dev work. <span class="gap-flag gf-reex">ReEx</span> Accreditation conditions are policy-defined in guidance; system enforces a subset of them. <span class="gap-flag gf-dwt">DWT</span> Waste classification rules and EWC codes are partially configurable.'},
 
@@ -240,7 +255,7 @@ const TASKS = [
   {n:'06', title:'Manage take-back scheme registrations',
    sub:'Portable battery take-back points registered by producers or schemes',
    bat:F('partial','Take-back point registration exists in NPWD but coverage is incomplete'),
-   pkg:F('netnew','Take-back obligation under EPR reform — no current mechanism'),
+   pkg:F('netnew','Take-back obligation under EPR reform — no current mechanism',true),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Producers and BCS can register portable battery take-back collection points in NPWD. Known gap: no automated auditing of whether registered points are operational. Coverage of the full network (pharmacies, supermarkets, HWRCs) is incomplete and relies on self-reporting. <span class="gap-flag gf-pkg">PKG</span> Extended producer responsibility reform may introduce take-back obligations for packaging. No current mechanism.'},
@@ -249,8 +264,8 @@ const TASKS = [
    sub:'Authorised signatories, acting-on-behalf-of registrations, agent appointments',
    bat:F('manual','Delegation via email to batteries@environment-agency.gov.uk; tracked in EA Excel spreadsheet'),
    pkg:F('partial','Partial — some delegation via online form, some via email'),
-   reex:F('manual','Authorised representative submissions handled offline'),
-   dwt:F('manual','Delegation managed via email and paper forms'),
+   reex:F('manual','UR shows strong demand for in-service delegation: temporary delegation, multiple admins, granular permissions, role clarity (Admin / Approved Person / Delegate), multi-org switching for consultants'),
+   dwt:F('manual','Delegation managed via email and paper forms',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> No in-system delegation workflow in NPWD. Large portable producers who cannot access NPWD directly must email the EA to have their data managed on their behalf. EA maintains a separate Excel tracker of all delegated accounts. Known gap: entire process is invisible to producers; no audit trail; creates single point of failure at the EA. <span class="gap-flag gf-pkg">PKG</span> Delegation partially supported via online form in packaging EPR. Some complex cases still handled via email. <span class="gap-flag gf-reex">ReEx</span> Authorised representatives for overseas exporters submit paper forms. <span class="gap-flag gf-dwt">DWT</span> Carrier/broker appointments managed offline.'},
 
@@ -277,8 +292,8 @@ const TASKS = [
    sub:'Quarterly waste data returns from schemes and treatment operators',
    bat:F('full','Quarterly Waste Batteries tab in same Excel file as POM; ABTO submits separate portable quarterly return'),
    pkg:F('full','Packaging waste data submitted via EPR service'),
-   reex:F('full','Monthly tonnage returns from accredited operators'),
-   dwt:F('full','Collection and transfer notifications submitted via DWT'),
+   reex:F('full','Monthly tonnage returns from accredited operators',true),
+   dwt:F('full','Collection and transfer notifications submitted via DWT',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD accepts quarterly waste data returns from BCS (same Excel workbook as POM, Quarterly Waste Batteries tab) and from ABTOs/ABEs (separate return form). Large portable producers are entirely absent from this step — they do not submit waste data directly, which creates a reconciliation gap between producer-level obligation and scheme-level waste collection reporting. <span class="gap-flag gf-pkg">PKG</span> Waste collection data is submitted by compliance schemes and reprocessors. <span class="gap-flag gf-reex">ReEx</span> Accredited operators submit monthly material inputs/outputs. <span class="gap-flag gf-dwt">DWT</span> Waste transfer notifications are the core data flow in DWT.'},
 
@@ -286,8 +301,8 @@ const TASKS = [
    sub:'Regulator decision on each submitted return; trigger resubmission where needed',
    bat:F('full','EA approves or rejects each ABTO/ABE quarterly return and BCS POM quarterly return within NPWD'),
    pkg:F('full','Regulator approves/rejects returns in packaging EPR service'),
-   reex:F('full','Monthly return decisions in ReEx'),
-   dwt:F('partial','Automated validation only — no regulator approval step'),
+   reex:F('full','Application processing within 12-week SLA; UR confirms regulators need stage tracking, risk-based prioritisation, query management, peer review on denials, and determination notice generation'),
+   dwt:F('partial','Automated validation only — no regulator approval step',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD provides an approval/rejection workflow for quarterly returns. Regulators can flag issues and require resubmission. The Q1 gate (Q2/Q3/Q4 locked until Q1 accepted) gives the regulator leverage but also creates bottlenecks. Known gap: no automated enforcement triggers or escalation paths — all decision-making is reactive and manual. SmartView (a separate plugin, not native to NPWD) used for risk profiling alongside. <span class="gap-flag gf-dwt">DWT</span> DWT validates submissions on receipt but there is no regulator review/approval step — transfers are accepted on submission.'},
 
@@ -295,7 +310,7 @@ const TASKS = [
    sub:'End-of-year compliance packs, declaration of obligation met, audit documentation',
    bat:F('full','BCS submits annual compliance pack (Excel + .docx) to EA via NPWD'),
    pkg:F('full','Annual compliance declaration via packaging EPR service'),
-   reex:F('full','Annual operator return in ReEx'),
+   reex:F('full','Annual operator return in ReEx',true),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Battery compliance schemes submit an annual compliance pack to the EA via NPWD — comprising the Excel workbook and a .docx narrative document. EA reviews and makes a compliance determination. Known gap: no digital compliance declaration or formal obligation sign-off in NPWD — the process is document-based and outcome tracking is informal. <span class="gap-flag gf-pkg">PKG</span> Packaging compliance is declared via the EPR service.'},
@@ -316,7 +331,7 @@ const TASKS = [
    bat:F('full','ABTOs/ABEs issue BENs within NPWD; schemes accept, reject or transfer'),
    pkg:F('full','Reprocessors issue PRNs / PERNs in packaging EPR'),
    reex:F('full','Core function — accredited operators issue evidence notes against verified material'),
-   dwt:F('partial','Waste transfer notes feed into evidence but are not evidence notes themselves'),
+   dwt:F('partial','Waste transfer notes feed into evidence but are not evidence notes themselves',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD provides a complete evidence note workflow for batteries. ABTOs issue BENs to schemes; ABEs issue export evidence notes. Schemes can accept, reject or transfer BENs. BCS reconciles evidence against calculated obligations and submits compliance packs. Known gaps: no real-time compliance view for producers; no acceptance date recorded on issued BENs; notes cannot be amended after issue. <span class="gap-flag gf-pkg">PKG</span> Packaging evidence is via PRNs (packaging recovery notes) and PERNs (export recovery notes). Structure is similar to BENs. Known gap: PRN and BEN issuance are entirely separate systems with no linked producer identity. <span class="gap-flag gf-reex">ReEx</span> Accredited reprocessors and exporters are the source of evidence notes in both batteries and packaging. This is their primary regulatory interaction.'},
 
@@ -340,7 +355,8 @@ const TASKS = [
    sub:'Fee invoicing, payment tracking, unpaid obligation chase, dispute resolution',
    bat:F('partial','Small producers integrated with WorldPay; large producer and ABTO/ABE fees taken manually via invoice'),
    pkg:F('full','PayCal handles producer fee calculation and payment workflow'),
-   reex:F('none'), dwt:F('none'),
+   reex:F('manual','ReEx applicants pay registration + accreditation fees; UR confirms strong demand for single-transaction payment across applications and for regulator-side reconciled payments'),
+   dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD integrates with WorldPay for small producer registration fees only. All other payments — large producer fees, ABTO/ABE approval charges, scheme fees — are taken manually via EA invoice or phone, with payment status tracked outside NPWD. Known gaps: charges cannot be updated without a supplier change request; no in-system view of unpaid obligations; no dispute resolution workflow. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR uses PayCal to calculate and collect producer fees. Payment status, unpaid obligations and dispute resolution are managed in or alongside the EPR service. <strong>Cross-regime consolidation opportunity:</strong> a shared payment + obligation-tracker capability would absorb the most fragmented finance-side workflow in the portfolio.'},
 
@@ -348,7 +364,7 @@ const TASKS = [
    sub:'Regulator determination that a scheme or producer has met its obligation for the year',
    bat:F('manual','EA assesses compliance pack documents; determination is communicated by email, not recorded in NPWD'),
    pkg:F('partial','Compliance assessment partially in-system; some determination steps offline'),
-   reex:F('manual','Annual audit outcome communicated offline — not recorded in ReEx'),
+   reex:F('manual','UR confirms regulators need to generate determination notices so applicants are informed in a legally compliant way; peer review needed on denials so decisions are defensible'),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
    detail:'<span class="gap-flag gf-bat">BAT</span> The EA assesses the annual compliance pack submitted by each BCS. The compliance determination — whether the scheme has met its obligation — is communicated to the scheme by email and is not formally recorded within NPWD. Known gap: no digital audit trail of compliance outcomes; compliance history is not queryable from NPWD. <span class="gap-flag gf-pkg">PKG</span> Some compliance assessment steps in-system; others via email or phone. <span class="gap-flag gf-reex">ReEx</span> Annual audit outcome for ReEx operators communicated offline — no in-system record.'},
@@ -377,8 +393,8 @@ const TASKS = [
    sub:'SEPA, NRW, NIEA — data extracts, statutory returns, cross-border totals',
    bat:F('manual','EA manually emails data extracts to SEPA, NRW and NIEA; no shared system access or API'),
    pkg:F('manual','Devolved packaging data shared via bilateral email; no automated transfer'),
-   reex:F('manual','ReEx accreditation data shared with SEPA and NRW via manual extract'),
-   dwt:F('partial','Some DWT data accessible to devolved regulators; completeness varies'),
+   reex:F('manual','ReEx accreditation data shared with SEPA and NRW via manual extract',true),
+   dwt:F('partial','Some DWT data accessible to devolved regulators; completeness varies',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> SEPA, NRW, and NIEA do not have direct access to NPWD. The EA manually compiles and emails data extracts to each devolved regulator — typically quarterly and annually. Known gap: no agreed data sharing standard, no audit trail of what was shared when, and devolved nations cannot verify UK totals independently. <span class="gap-flag gf-pkg">PKG</span> Same pattern for packaging EPR — entirely manual, bilateral, email-based. <span class="gap-flag gf-reex">ReEx</span> Accreditation data for Scottish and Welsh reprocessors shared manually. <span class="gap-flag gf-dwt">DWT</span> Partial — some data flows exist but completeness for devolved nations is not confirmed.'},
 
@@ -386,8 +402,8 @@ const TASKS = [
    sub:'Annual reports, UK-wide summaries, NI/GB split data for policy use',
    bat:F('manual','EA runs 13 pre-defined PDF reports from NPWD; UK-wide summary compiled manually outside system'),
    pkg:F('partial','Some reports generated in-system; UK totals and NI/GB splits require manual compilation'),
-   reex:F('manual','ReEx statistics compiled manually from system exports; no built-in reporting'),
-   dwt:F('partial','DWT provides some automated reporting; UK-level aggregation manual'),
+   reex:F('manual','UR confirms regulator need for aggregate <em>and</em> individual application-status views — to report to wider organisation and track work against 12-week processing periods; manager-level allocation analytics also wanted'),
+   dwt:F('partial','DWT provides some automated reporting; UK-level aggregation manual',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD can generate 13 pre-defined PDF reports from the system. All other analytical work requires CSV export and manual processing. The UK-wide data summary — combining data from England, Scotland, Wales and Northern Ireland — is compiled manually by the EA outside of NPWD. Known gap: no analyst-facing data interface; no API; no live dashboard. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR reporting partially in-system. UK totals require manual cross-regime aggregation. <span class="gap-flag gf-reex">ReEx</span> ReEx statistics are exported to spreadsheet for analysis. No built-in report builder.'},
 
@@ -398,7 +414,7 @@ const TASKS = [
    sub:'Flag late submissions, anomalous data, scheme outliers for follow-up',
    bat:F('manual','SmartView (separate plugin) used alongside NPWD for risk profiling; no native alerting in NPWD'),
    pkg:F('partial','Some in-system risk flags; SmartView used for packaging EPR too'),
-   reex:F('manual','Risk profiling of ReEx operators done via manual spreadsheet review'),
+   reex:F('manual','UR strongly confirms: regulators need to identify which applications need light-touch vs in-depth assessment, focus on riskiest parts of an application, and assess all applications from one operator together to spot inconsistencies'),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD has no native risk-profiling or alerting capability. EA compliance officers use SmartView — a separately licensed analytics plugin — to identify non-submitters, outliers, and scheme performance trends. SmartView is used alongside NPWD, not integrated with it. Known gap: SmartView licence is not available to devolved regulators; risk profiling is England-centric. <span class="gap-flag gf-pkg">PKG</span> Similar reliance on SmartView for packaging EPR risk profiling. <span class="gap-flag gf-reex">ReEx</span> No tool — reprocessor risk is profiled via spreadsheet review of monthly returns.'},
@@ -407,8 +423,8 @@ const TASKS = [
    sub:'Formal notices, civil sanctions, suspension / withdrawal of accreditations',
    bat:F('manual','Enforcement outcomes not recorded in NPWD; tracked in EA internal case management system'),
    pkg:F('manual','Packaging EPR enforcement tracked outside the EPR service'),
-   reex:F('manual','Accreditation withdrawal managed outside ReEx'),
-   dwt:F('manual'),
+   reex:F('manual','Accreditation suspension / withdrawal managed offline; UR confirms downstream consumers of the public register want suspended / cancelled entries clearly visible so they can avoid engaging with non-compliant businesses'),
+   dwt:F('manual',null,true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD does not have an enforcement or sanctions workflow. Formal enforcement actions — civil sanctions, withdrawal of ABTO approvals, scheme enforcement — are managed through the EA\'s internal case management systems (Confirm/Salesforce) and are not linked to NPWD records. Known gap: no way to query "which producers are currently under enforcement action" from NPWD; cross-referencing requires manual work. <span class="gap-flag gf-pkg">PKG</span> Same gap in packaging EPR. <span class="gap-flag gf-reex">ReEx</span> Accreditation suspension and withdrawal managed offline.'},
 
@@ -416,15 +432,15 @@ const TASKS = [
    sub:'Create, update, deactivate user accounts; password resets; access tier management',
    bat:F('manual','EA superuser model — account admin handled by EA staff responding to email requests; no self-service'),
    pkg:F('partial','GOV.UK One Login integration provides some self-service; EA still manages tier changes manually'),
-   reex:F('manual','ReEx accounts managed via email to EA administrator'),
-   dwt:F('partial','DWT has self-service account creation; access tier changes still manual'),
+   reex:F('manual','UR strongly confirms gaps: Approved Person role unclear, invitation flows confusing, no granular permissions, consultants cannot easily act for multiple clients, 28-day permission waits frustrate operators; strong Companies House verification wanted'),
+   dwt:F('partial','DWT has self-service account creation; access tier changes still manual',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD uses a superuser model where the EA administers accounts on behalf of organisations. Account creation, password resets, and delegation changes are handled by EA staff responding to email requests. There is no self-service portal. The static 6-digit PIN system has no MFA. Known gap: significant EA staff time consumed by account admin; single point of failure if key EA staff are unavailable. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR uses GOV.UK One Login which provides self-service account creation and authentication. EA still manages access tier changes manually. <span class="gap-flag gf-reex">ReEx</span> ReEx account creation and access changes handled via email to EA admin. <span class="gap-flag gf-dwt">DWT</span> DWT supports self-service account creation; access tier changes require EA intervention.'},
 
   {n:'26', title:'Coordinate cross-regulator oversight (OPSS, DESNZ, fire authorities)',
    sub:'Data sharing, joint enforcement, referrals for market surveillance or safety incidents',
-   bat:F('netnew','No formal data sharing mechanism with OPSS for market surveillance; no safety incident reporting pathway'),
-   pkg:F('netnew','Packaging market surveillance coordination with OPSS not systematised'),
+   bat:F('netnew','No formal data sharing mechanism with OPSS for market surveillance; no safety incident reporting pathway',true),
+   pkg:F('netnew','Packaging market surveillance coordination with OPSS not systematised',true),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> The EA has regulatory responsibility for ABTO accreditation and scheme compliance but OPSS (Office for Product Safety and Standards) has responsibility for market surveillance of batteries. There is no formal data sharing mechanism between NPWD and OPSS systems. Battery safety incidents (fires, thermal events) are reported to multiple bodies — OPSS, fire authorities, DESNZ — with no central reporting pathway. Known gap: growing risk of battery fires in waste facilities is not visible to the batteries compliance system. <span class="gap-flag gf-pkg">PKG</span> Similar gap in packaging EPR — OPSS market surveillance for packaging-related product safety is not linked to the EPR compliance system.'},
@@ -433,8 +449,8 @@ const TASKS = [
    sub:'Separate NI totals, Windsor Framework obligations, devolved reporting',
    bat:F('manual','NI data is embedded in UK totals within NPWD; no native NI/GB split; extracted manually'),
    pkg:F('manual','NI packaging data not separately tracked in EPR service'),
-   reex:F('manual','NI-based reprocessor data requires manual extraction'),
-   dwt:F('partial','DWT can filter by NI geography but reporting relies on manual aggregation'),
+   reex:F('manual','NI-based reprocessor data requires manual extraction',true),
+   dwt:F('partial','DWT can filter by NI geography but reporting relies on manual aggregation',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD has no native mechanism to separate Northern Ireland data from Great Britain data. NI is structurally invisible within the system — all data is recorded at UK level. Under the Windsor Framework, NI is bound to EU Regulation 2023/1542 and requires separate compliance reporting to the EU. The EA currently compiles NI data manually by extracting and filtering UK data. Known gap: this is a systemic architecture issue, not a report formatting issue — the data model does not support NI/GB segregation. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has the same structural gap for NI data. <span class="gap-flag gf-reex">ReEx</span> NI reprocessor data requires manual extraction from ReEx.'},
 
@@ -442,14 +458,14 @@ const TASKS = [
    sub:'Portable (51% by 2026, 61% by 2028, 73% by 2030) and LMT targets (future)',
    bat:F('partial','Collection rate data available in NPWD but uses different methodology to EU targets; no milestone tracking dashboard'),
    pkg:F('full','Collection rate monitoring in packaging EPR compliance service'),
-   reex:F('none'), dwt:F('partial','DWT collection data feeds into rate calculation but aggregation is manual'),
+   reex:F('none'), dwt:F('partial','DWT collection data feeds into rate calculation but aggregation is manual',true),
    regimes:['bat','pkg','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD tracks collection data from schemes and ABTOs but uses a calculation methodology that differs from the EU 2023/1542 portable collection rate methodology. The existing data infrastructure needs recalibration and interim milestone tracking (2026, 2028, 2030 targets) is not currently supported. A national collection point register would be required to support robust achievement monitoring. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has a more developed collection rate monitoring framework.'},
 
   {n:'29', title:'Process take-back scheme / collection point audits',
    sub:'Verify that registered take-back points are operational and meeting requirements',
-   bat:F('netnew','No audit workflow in NPWD; take-back point data not independently verified'),
-   pkg:F('netnew','Take-back point audit mechanism not yet defined under EPR reform'),
+   bat:F('netnew','No audit workflow in NPWD; take-back point data not independently verified',true),
+   pkg:F('netnew','Take-back point audit mechanism not yet defined under EPR reform',true),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD allows producers and BCS to register portable battery take-back collection points but provides no audit or verification workflow. Whether registered points are actually operational and accepting batteries is not confirmed. EA has no in-system mechanism to audit the take-back network. <span class="gap-flag gf-pkg">PKG</span> Extended producer responsibility reform may introduce take-back requirements for packaging but audit mechanism is not yet designed.'},
@@ -464,34 +480,34 @@ const TASKS = [
 
   {n:'31', title:'Manage digital product passport records',
    sub:'Battery passport issuance, QR code linkage, end-of-life instruction records',
-   bat:F('netnew','Not in scope in current NPWD; required for industrial >2 kWh, EV and LMT from Feb 2027'),
-   pkg:F('netnew','ESPR product passport framework applies to packaging categories from 2026 onwards'),
-   reex:F('netnew','Reprocessors will need to submit end-of-life data to passport records'),
-   dwt:F('netnew','DWT waste treatment records will feed passport end-of-life section'),
+   bat:F('netnew','Not in scope in current NPWD; required for industrial >2 kWh, EV and LMT from Feb 2027',true),
+   pkg:F('netnew','ESPR product passport framework applies to packaging categories from 2026 onwards',true),
+   reex:F('netnew','Reprocessors will need to submit end-of-life data to passport records',true),
+   dwt:F('netnew','DWT waste treatment records will feed passport end-of-life section',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> The battery digital product passport (EU 2023/1542 Art. 77–78) is the largest net-new data requirement in the regulation. Industrial batteries >2 kWh, EV, and LMT batteries must carry a digital product passport accessible via QR code, containing chemistry, carbon footprint, recycled content, supply chain due diligence, state of health, and end-of-life instructions. Applies from 18 February 2027. This is entirely new data infrastructure. <span class="gap-flag gf-pkg">PKG</span> ESPR (EU Reg 2024/1781) introduces product passports for packaging categories; phased from 2026. <span class="gap-flag gf-reex">ReEx</span> Accredited operators will need to contribute end-of-life processing data to passport records. <span class="gap-flag gf-dwt">DWT</span> Waste transfer records will be a data source for the passport end-of-life section.'},
 
   {n:'32', title:'Process carbon footprint declarations',
    sub:'EV battery declarations from Feb 2025; industrial >2 kWh from Feb 2026; LMT from Feb 2028',
-   bat:F('netnew','No mechanism in NPWD; required in NI from Feb 2025 (EV) and Feb 2026 (industrial)'),
+   bat:F('netnew','No mechanism in NPWD; required in NI from Feb 2025 (EV) and Feb 2026 (industrial)',true),
    pkg:F('none'), reex:F('none'), dwt:F('none'),
    regimes:['bat'],
    detail:'<span class="gap-flag gf-bat">BAT</span> EU 2023/1542 Art. 7 requires EV battery manufacturers to declare the carbon footprint of their batteries, verified by accredited third parties, with declarations updated when significant changes occur. In force in NI from February 2025. Industrial batteries >2 kWh follow from February 2026; LMT batteries from February 2028. No current mechanism in NPWD. New data domain: product-level declarations, third-party verifier references, model-specific carbon footprint values, and update history. Foundational for the battery passport.'},
 
   {n:'33', title:'Process supply chain due diligence attestations',
    sub:'Economic operators >€40m turnover; annual third-party audit; conflict minerals',
-   bat:F('netnew','Required for NI from Aug 2025 under EU 2023/1542 Art. 48–52; no mechanism in NPWD'),
-   pkg:F('netnew','Critical Raw Materials Act supply chain risk assessment — emerging requirement'),
-   reex:F('netnew','Upstream supply chain data required for attestation'), dwt:F('none'),
+   bat:F('netnew','Required for NI from Aug 2025 under EU 2023/1542 Art. 48–52; no mechanism in NPWD',true),
+   pkg:F('netnew','Critical Raw Materials Act supply chain risk assessment — emerging requirement',true),
+   reex:F('netnew','Upstream supply chain data required for attestation',true), dwt:F('none'),
    regimes:['bat','pkg','reex'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Economic operators with >€40m annual turnover placing batteries on the NI market must implement a supply chain due diligence policy covering conflict minerals, human rights, and environmental obligations. Annual third-party audit required from 18 August 2025. EU 2025/1561 updates the sourcing risk categories. No current mechanism. New declaration/attestation domain. <span class="gap-flag gf-pkg">PKG</span> Critical Raw Materials Act (EU Reg 2024/1252) introduces supply chain risk assessments for strategic raw materials used in packaging. In force in NI from May 2025. <span class="gap-flag gf-reex">ReEx</span> Upstream supply chain data from treatment operators will be required to support attestations.'},
 
   {n:'34', title:'Receive and route battery safety incident reports',
    sub:'Fires, thermal runaway, facility incidents — triage, notification, cross-body referral',
-   bat:F('netnew','No mandatory reporting framework in either UK 2009 Regs or EU 2023/1542; policy decision required'),
-   pkg:F('netnew','No battery safety incident pathway in packaging EPR'),
-   reex:F('netnew','ABTOs / reprocessors facing increasing fire risk; no mandatory reporting'),
-   dwt:F('netnew','Waste transfer records relevant to incident site identification but no incident module'),
+   bat:F('netnew','No mandatory reporting framework in either UK 2009 Regs or EU 2023/1542; policy decision required',true),
+   pkg:F('netnew','No battery safety incident pathway in packaging EPR',true),
+   reex:F('netnew','ABTOs / reprocessors facing increasing fire risk; no mandatory reporting',true),
+   dwt:F('netnew','Waste transfer records relevant to incident site identification but no incident module',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'No mandatory reporting framework exists for battery safety incidents — fires, thermal runaway events, personal injury incidents — in either the UK 2009 Regs or EU 2023/1542. Battery-related fires at waste facilities, in consumer products, and during EV charging are increasing significantly. OPSS, EA, DESNZ, and local fire authorities all have partial visibility but no coordinated reporting mechanism. <strong>Policy decision required</strong> before system design can proceed on this item. This is a cross-system gap that affects all four regimes in the matrix.'},
 
@@ -500,7 +516,7 @@ const TASKS = [
    bat:F('manual','EA conducts ABTO/ABE pre-application and in-year audits; recorded in EA case notes, not NPWD'),
    pkg:F('manual','Packaging reprocessor inspections recorded in EA inspection logs, not the EPR service'),
    reex:F('manual','Core ReEx regulator activity — sampling, audit, physical material verification — handled offline'),
-   dwt:F('manual','DWT-related site visits handled via EA permitting and ReEx inspection workflows; no in-DWT module'),
+   dwt:F('manual','DWT-related site visits handled via EA permitting and ReEx inspection workflows; no in-DWT module',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> ABTO and ABE pre-application audits and in-year compliance audits are conducted by EA officers on-site. Findings (sampling results, recordkeeping checks, treatment-capability verification) are recorded in EA case management systems, not in NPWD. Known gap: no in-system link between the inspection record and the ABTO/ABE accreditation. <span class="gap-flag gf-pkg">PKG</span> Same offline pattern for packaging reprocessor inspections. <span class="gap-flag gf-reex">ReEx</span> Site inspections, sampling and physical evidence-vs-material verification are the most significant single ReEx regulator activity — and the least system-supported. Audit findings, methodology reviews, and storage / handling assessments all live outside any digital regulatory system. <span class="gap-flag gf-dwt">DWT</span> Site visits relevant to waste tracking (treatment outcome verification, rejected-load review) are conducted via EA permitting and ReEx workflows and not captured in DWT. <strong>Highest-value cross-regime consolidation:</strong> an inspection workflow that links field findings to accreditation, evidence and movement records would close the largest single gap in the matrix.'},
 
@@ -508,7 +524,7 @@ const TASKS = [
    sub:'PRN / PERN / BEN price patterns, evidence transfers between schemes, unusual issuance behaviour',
    bat:F('manual','BEN issuance and transfers visible in NPWD; trend / anomaly analysis via SmartView'),
    pkg:F('manual','PRN / PERN market activity tracked via SmartView + manual EA review'),
-   reex:F('partial','ReEx has some visibility of issuance patterns but no market-level dashboard'),
+   reex:F('partial','ReEx has some visibility of issuance patterns but no market-level dashboard',true),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD records BEN issuance, acceptance and transfer events but provides no market-level analysis — price patterns, scheme-on-scheme trading, unusual issuance clusters are detected manually using SmartView. Known gap: market manipulation or fraud signals (e.g. ABTOs issuing volumes that exceed plausible treatment capacity) are not surfaced by the system. <span class="gap-flag gf-pkg">PKG</span> Same pattern for the PRN / PERN market — SmartView and manual EA review. <span class="gap-flag gf-reex">ReEx</span> Issuing operators have some visibility of their own evidence flow in ReEx but no aggregated market view. <strong>Discovery context:</strong> the lead-acid "recycled volumes exceed POM" pattern flagged in EA interviews is exactly the kind of signal that market-level monitoring should surface automatically.'},
@@ -517,8 +533,8 @@ const TASKS = [
    sub:'Queryable history of regulatory decisions, communications, and producer / operator status changes',
    bat:F('partial','NPWD logs some events but compliance history is not directly queryable'),
    pkg:F('partial','Packaging EPR service has some audit logging; not analyst-facing'),
-   reex:F('manual','Audit history of ReEx accreditation decisions held in case files, not the system'),
-   dwt:F('partial','DWT records movement history; audit trail of regulator decisions less developed'),
+   reex:F('manual','UR strongly confirms: assessors need visibility of what others have done (no repeat work), capture of decisions and reasoning (so defensible), and ability to refer back to previous assessments (to maintain consistency year-on-year and prepare for site visits)'),
+   dwt:F('partial','DWT records movement history; audit trail of regulator decisions less developed',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD captures some event-level logging (registrations, approvals, submissions) but the compliance history of any given producer or operator — past warnings, enforcement actions, evidence rejections, scheme transfers — is not directly queryable. Known gap: officers reconstruct compliance history manually when assessing risk or building enforcement cases. <span class="gap-flag gf-pkg">PKG</span> Same partial state in packaging EPR. <span class="gap-flag gf-reex">ReEx</span> Accreditation decision history (approvals, queries, conditions, suspensions) is held in EA case files, not the ReEx system. <span class="gap-flag gf-dwt">DWT</span> DWT records movement history well but the regulator-decision audit trail is less mature. <strong>Cross-cutting consolidation:</strong> a shared compliance-history capability would feed both routine risk profiling (#23) and enforcement-evidence assembly (#24), and would reduce the EA legal-resource burden flagged in discovery.'},
 ];
@@ -543,14 +559,18 @@ const STATUS_HTML = {
 
 function renderCell(f){
   if(!f) return STATUS_HTML.none;
+  if(f.s === 'none') return `<div class="cell-r">${STATUS_HTML.none}</div>`;
   const html = STATUS_HTML[f.s] || STATUS_HTML.none;
   const qual = f.q ? `<span class="cell-qual">${f.q}</span>` : '';
-  return `<div class="cell-r">${html}${qual}</div>`;
+  const badge = f.inf ? `<span class="inf-badge" title="Inferred — not backed by direct discovery evidence">inferred</span>`
+                      : `<span class="val-badge" title="Validated by direct discovery evidence">validated</span>`;
+  return `<div class="cell-r">${html}${qual}${badge}</div>`;
 }
 
 /* ── State ── */
 let activeRegime = 'all';
 let gapOnly = false;
+let evidenceFilter = null; // null | 'inf' | 'val'
 
 /* ── Build ── */
 function build(){
@@ -573,10 +593,17 @@ function build(){
                    ['manual','netnew','partial'].includes(item.reex?.s) ||
                    ['manual','netnew','partial'].includes(item.dwt?.s);
 
+    const cells = [item.bat, item.pkg, item.reex, item.dwt];
+    const evidenced = cells.filter(c => c && c.s !== 'none');
+    const hasInferred = evidenced.some(c => c.inf);
+    const hasValidated = evidenced.some(c => !c.inf);
+
     const tr = document.createElement('tr');
     tr.className = 'task-row';
     tr.dataset.regimes = (item.regimes||[]).join(',');
     tr.dataset.gap = hasGap;
+    tr.dataset.hasInf = hasInferred;
+    tr.dataset.hasVal = hasValidated;
     tr.innerHTML =
       `<td>${item.n}</td>` +
       `<td><div class="task-title">${item.title}<span class="chev">▶</span></div><div class="task-sub">${item.sub}</div></td>` +
@@ -616,6 +643,18 @@ function toggleGaps(btn){
   applyFilters();
 }
 
+function toggleEvidence(kind, btn){
+  if(evidenceFilter === kind){
+    evidenceFilter = null;
+    btn.classList.remove('on');
+  } else {
+    evidenceFilter = kind;
+    document.querySelectorAll('.fb[data-f="inf"],.fb[data-f="val"]').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  applyFilters();
+}
+
 function expandAll(open){
   document.querySelectorAll('.task-row').forEach(r => r.classList.toggle('open', open));
   document.querySelectorAll('.task-detail:not(.filtered-out)').forEach(d => d.classList.toggle('show', open));
@@ -635,6 +674,8 @@ function applyFilters(){
     let show = true;
     if(activeRegime !== 'all' && !regimes.includes(activeRegime)) show = false;
     if(gapOnly && !hasGap) show = false;
+    if(evidenceFilter === 'inf' && row.dataset.hasInf !== 'true') show = false;
+    if(evidenceFilter === 'val' && row.dataset.hasVal !== 'true') show = false;
 
     row.classList.toggle('filtered-out', !show);
     if(det && det.classList.contains('task-detail')){
@@ -657,6 +698,22 @@ function applyFilters(){
 }
 
 build();
+
+/* Count inferred cells across all tasks */
+(function countInferred(){
+  let inf = 0, total = 0;
+  TASKS.forEach(t => {
+    if(t.group !== undefined) return;
+    ['bat','pkg','reex','dwt'].forEach(k => {
+      const c = t[k];
+      if(c && c.s !== 'none'){
+        total++;
+        if(c.inf) inf++;
+      }
+    });
+  });
+  document.getElementById('inf-count').innerHTML = inf + '<span>/' + total + '</span>';
+})();
 
 function setStickyTops(){
   const hdrH = document.querySelector('.hdr').offsetHeight;
