@@ -30,10 +30,12 @@
   <p class="govuk-body">They will also update <a href="#" class="govuk-link">the public register</a> to show that you have:</p>
 
   <ul class="govuk-list govuk-list--bullet">
-    <li>submitted your {{ docLabel }} of compliance</li>
-    {% if isComplianceScheme and reg43Met != 'yes' %}
-      <li>not complied with the requirements of regulation 43</li>
+    {% if isDirectProducer %}
+      <li>{{ "met" if metStatus == 'met' else "not met" }} your recycling obligations</li>
+    {% else %}
+      <li>{{ "complied with" if complianceCompliant else "not complied with" }} regulation 43 requirements</li>
     {% endif %}
+    <li>submitted your {{ docLabel }} of compliance</li>
   </ul>
 
   <p class="govuk-body">If you need to resubmit your {{ docLabel }} of compliance, contact the Environment Agency: <a href="mailto:packagingproducers@environment-agency.gov.uk" class="govuk-link">packagingproducers@environment-agency.gov.uk</a>.</p>

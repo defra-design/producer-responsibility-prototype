@@ -25,6 +25,7 @@ router.use('/csoc', (req, res, next) => {
   res.locals.userType           = d['csoc-user-type']
   res.locals.reg43Met           = d['csoc-reg43-met']
   res.locals.docLabel           = isDP ? 'certificate' : 'statement'
+  res.locals.orgName            = isDP ? 'Petrie and Tew Limited' : 'Hanley Compliance'
   res.locals.complianceCompliant = metOb && metR43
   res.locals.signatoryName       = d['csoc-signatory-name'] || ''
   next()
@@ -60,10 +61,10 @@ router.post('/csoc/declaration-of-compliance', (req, res) => {
   }
   const name = (req.body['csoc-signatory-name'] || '').trim()
   const errors = []
-  if (!name)                       errors.push({ text: 'This cannot be left blank',            href: '#csoc-signatory-name' })
-  else if (name.length < 2)        errors.push({ text: 'This must be more than one character', href: '#csoc-signatory-name' })
-  else if (name.length > 254)      errors.push({ text: 'Must have less than 255 characters',   href: '#csoc-signatory-name' })
-  else if (/[@#$%&<>]/.test(name)) errors.push({ text: 'This cannot have special characters',  href: '#csoc-signatory-name' })
+  if (!name)                       errors.push({ text: 'You must enter your full name as it appears on this account',          href: '#csoc-signatory-name' })
+  else if (name.length < 2)        errors.push({ text: 'Your name must be more than one character',                            href: '#csoc-signatory-name' })
+  else if (name.length > 254)      errors.push({ text: 'Your name must be fewer than 255 characters',                          href: '#csoc-signatory-name' })
+  else if (/[@#$%&<>]/.test(name)) errors.push({ text: 'Your name cannot contain these characters: @, #, $, %, &, <, >',      href: '#csoc-signatory-name' })
 
   if (errors.length) {
     res.locals.errors = errors

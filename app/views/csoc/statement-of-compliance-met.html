@@ -2,7 +2,7 @@
 
 {% set serviceName = "Report packaging data" %}
 {% set pageTitle = "2026 statement of compliance" %}
-{% set currentUrl = '/csoc/statement-of-compliance-met' %}
+{% set currentUrl = '/csoc/view-compliance-document' %}
 
 {% block beforeContent %}
   {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
       {{ govukSummaryList({
         rows: [
-          { key: { text: "Compliance scheme" },          value: { text: "Hanley Compliance" } },
+          { key: { text: "Compliance scheme" },          value: { text: orgName } },
           { key: { text: "Compliance scheme operator" }, value: { text: "Hanley Analytics South West Ltd" } },
           { key: { text: "Organisation ID" },            value: { text: "123 456" } },
           { key: { text: "Address" },                    value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
@@ -35,7 +35,7 @@
     <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-0">Recycling obligations met</p>
   </div>
 
-  <p class="govuk-body">Hanley Compliance met its 2026 recycling obligations and complied with all other regulation 43 requirements.</p>
+  <p class="govuk-body">{{ orgName }} met its 2026 recycling obligations and complied with all other regulation 43 requirements.</p>
 
   <h2 class="govuk-heading-l">Recycling obligations</h2>
   <p class="govuk-body">All values are in tonnes.</p>
@@ -160,7 +160,7 @@
       <p class="govuk-body">By entering your name and submitting this statement of compliance, you are verifying:</p>
 
       <ul class="govuk-list govuk-list--bullet">
-        <li>you are an approved or delegated person who is eligible to submit this statement of compliance on behalf of Hanley Compliance</li>
+        <li>you are an approved or delegated person who is eligible to submit this statement of compliance on behalf of {{ orgName }}</li>
         <li>the information you are submitting is accurate</li>
         <li>you understand that you may face enforcement action if you submit false or misleading information</li>
       </ul>
