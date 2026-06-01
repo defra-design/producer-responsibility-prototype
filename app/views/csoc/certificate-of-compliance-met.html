@@ -2,7 +2,7 @@
 
 {% set serviceName = "Report packaging data" %}
 {% set pageTitle = "2026 certificate of compliance" %}
-{% set currentUrl = '/csoc/certificate-of-compliance-met' %}
+{% set currentUrl = '/csoc/view-compliance-document' %}
 
 {% block beforeContent %}
   {{ govukPhaseBanner({ tag: { text: "Alpha" }, html: 'This is not a live service. Exploring certificate of compliance' }) }}
@@ -17,7 +17,7 @@
     <div class="govuk-grid-column-two-thirds">
       {{ govukSummaryList({
         rows: [
-          { key: { text: "Organisation name" },    value: { text: "Hanley Analytics Ltd" } },
+          { key: { text: "Organisation name" },    value: { text: orgName } },
           { key: { text: "Organisation ID" },       value: { text: "123 456" } },
           { key: { text: "Address" },               value: { html: "Pixash Lane, Keynsham, Bristol,<br>BS31 1TP" } },
           { key: { text: "Name on account" },       value: { text: "Your Name" } },
@@ -157,7 +157,7 @@
       <p class="govuk-body">By entering your name and submitting this certificate of compliance, you are verifying:</p>
 
       <ul class="govuk-list govuk-list--bullet">
-        <li>you are an approved person who is eligible to submit this certificate of compliance on behalf of Hanley Analytics Ltd</li>
+        <li>you are an approved person who is eligible to submit this certificate of compliance on behalf of {{ orgName }}</li>
         <li>the information you are submitting is accurate</li>
         <li>you understand that you may face enforcement action if you submit false or misleading information</li>
       </ul>

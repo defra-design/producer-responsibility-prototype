@@ -8,10 +8,7 @@
 {% endblock %}
 
 {% block content %}
-  <h1 class="govuk-heading-xl">
-    {% if isDirectProducer %}Account home - Petrie and Tew Limited
-    {% else %}Account home - Hanley Compliance{% endif %}
-  </h1>
+  <h1 class="govuk-heading-xl">Account home - {{ orgName }}</h1>
 
   {% if isDirectProducer %}
     <div class="govuk-inset-text govuk-!-margin-bottom-6" style="max-width:630px">
@@ -71,7 +68,7 @@
           {% if isApprovedPerson and submissionState == 'not-submitted' %}
             <p class="govuk-body">An approved or delegated person must submit your {{ docLabel }} of compliance on or before <strong>31 January 2027</strong>.</p>
           {% elif isApprovedPerson and submissionState == 'cancelled' %}
-            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} on or before <strong>31 January 2027</strong>.</p>
           {% endif %}
         </div>
       </div>
@@ -142,7 +139,7 @@
           {% if isApprovedPerson and submissionState == 'not-submitted' %}
             <p class="govuk-body">An approved or delegated person must submit your {{ docLabel }} of compliance on or before <strong>31 January 2027</strong>.</p>
           {% elif isApprovedPerson and submissionState == 'cancelled' %}
-            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+            <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} on or before <strong>31 January 2027</strong>.</p>
           {% endif %}
         </div>
       </div>

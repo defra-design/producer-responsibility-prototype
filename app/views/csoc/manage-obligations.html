@@ -19,9 +19,9 @@
 
   <div style="max-width:630px">
     {% if isDirectProducer %}
-      <p class="govuk-body">Producer: Petrie and Tew Limited<br>Regulator: Environment Agency</p>
+      <p class="govuk-body">Producer: {{ orgName }}<br>Regulator: Environment Agency</p>
     {% else %}
-      <p class="govuk-body">Compliance scheme name: Hanley Compliance</p>
+      <p class="govuk-body">Compliance scheme name: {{ orgName }}</p>
     {% endif %}
 
     <p class="govuk-body">
@@ -166,7 +166,7 @@
 
       {% if submissionState == 'not-submitted' %}
         <h3 class="govuk-heading-m">Submit your {{ docLabel }} of compliance</h3>
-        <p class="govuk-body">An approved or delegated person must submit your 2026 {{ docLabel }} of compliance before or on <strong>31 January 2027</strong>.</p>
+        <p class="govuk-body">An approved or delegated person must submit your 2026 {{ docLabel }} of compliance on or before <strong>31 January 2027</strong>.</p>
         {% if isApprovedPerson %}
           {{ govukButton({ text: "Submit " + docLabel, href: "/csoc/understanding-declarations", classes: "govuk-button--secondary" }) }}
         {% endif %}
@@ -183,7 +183,7 @@
 
       {% elif submissionState == 'cancelled' %}
         <h3 class="govuk-heading-m">Resubmit your {{ docLabel }} of compliance</h3>
-        <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} before or on <strong>31 January 2027</strong>.</p>
+        <p class="govuk-body">The Environment Agency cancelled your 2026 {{ docLabel }} of compliance. An approved or delegated person must resubmit your {{ docLabel }} on or before <strong>31 January 2027</strong>.</p>
         {% if isApprovedPerson %}
           {{ govukButton({ text: "Resubmit your " + docLabel, href: "/csoc/understanding-declarations", classes: "govuk-button--secondary" }) }}
         {% endif %}
