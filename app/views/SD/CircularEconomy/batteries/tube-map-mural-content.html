@@ -728,6 +728,11 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="2.2">Create superuser accounts for each approved organisation (excluding small producers)</li>
         <li data-n="2.3">Process delegation requests off-system — email form received, NPWD and EA Excel updated manually</li>
         <li class="gap" data-n="⚠">Delegation entirely off-system — no audit trail, no time-bound expiry</li>
+        <li class="gap" data-n="⚠">Delegated Person setup runs on a Word doc emailed to the regulator — EA authorises, then manually configures the SP Authorised Signatory's ability to create a DP</li>
+        <li class="gap" data-n="⚠">Forms often don't contain all the necessary data — multiple authorisation rounds add days to onboarding</li>
+        <li class="gap" data-n="⚠">No validation at account creation — SPs self-assert tonnage; no Companies House cross-check</li>
+        <li class="gap" data-n="⚠">SP-to-LP threshold breaches are caught by an annual EA-run report (1-tonne, with chemistry) — not by a real-time alert</li>
+        <li class="gap" data-n="⚠">SPs typically use a consultant as their DP; the consultant relationship is invisible to the regulator</li>
       </ul>
     </div>
 
@@ -739,10 +744,13 @@ body.birdseye .copy-hint { display: none; }
       <span class="tp-chip">NPWD — account application portal and username/PIN login</span>
       <span class="tp-chip">BCS onboarding portal (scheme-specific, varies by BCS)</span>
       <span class="tp-chip">Approved/appropriate person form — paper or email to EA</span>
+      <span class="tp-chip">Delegated Person Word doc — emailed to EA for authorisation</span>
       <span class="tp-chip">EA Excel tracker — manual delegation record</span>
+      <span class="tp-chip">EA annual SP-threshold report — chemistry + tonnage check</span>
       <span class="tp-chip gap">⚠ No GOV.UK One Login</span>
       <span class="tp-chip gap">⚠ Static PIN — no MFA</span>
       <span class="tp-chip gap">⚠ Delegation entirely off-system</span>
+      <span class="tp-chip gap">⚠ No upfront validation — SPs self-assert</span>
     </div>
   </div>
 </div>
@@ -897,6 +905,10 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="3.3">BCS MDS: compare file against last accepted submission — accept or reject whole file</li>
         <li data-n="3.4">Communicate rejection reason by email — off-system, not recorded in NPWD</li>
         <li data-n="3.5">Apply approved member data overnight — public register updated the following day</li>
+        <li class="gap" data-n="⚠">Lots of missing information on submissions — 26 in May 2026, ~20 minutes each to chase; regulator time goes on form-correction not assessment</li>
+        <li class="gap" data-n="⚠">Registration channel is tick-a-box (SP) or Word form (LP) emailed to EA — EA then ticks a box in NPWD; "must be notified" is in the regs but the channel is paper/email</li>
+        <li class="gap" data-n="⚠">No payment reconciliation on NPWD — payments are not visible alongside the registration record; cross-check happens outside the system</li>
+        <li class="note" data-n="→">Member File rule — BCS member file due 31 October each year (can be submitted monthly); members must remain in the scheme for at least 12 months; the file identifies leavers with reason codes, creating a drop-off list</li>
       </ul>
     </div>
 
@@ -1203,6 +1215,11 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="5.1">Review and accept or reject quarterly waste data returns from BCS and ABTOs</li>
         <li data-n="5.2">Cross-check Reg 66 compliance manually — exports to spreadsheet and applies formulas</li>
         <li class="note" data-n="">Industrial/auto annual returns: OPSS boundary — EA batteries team does not review these</li>
+        <li class="gap" data-n="⚠">ABTO/ABE waste data lives in a "Desktop Monitoring" Excel workbook outside NPWD — what waste arrives and what evidence is issued is tracked in grey IT</li>
+        <li class="gap" data-n="⚠">Regulators compare waste data against BCS / producer submissions outside NPWD — discrepancies trigger manual contact with both parties via SharePoint and email</li>
+        <li class="gap" data-n="⚠">Devolved blind spot — when an ABTO sits in another part of the UK, EA cannot access the waste data submission; the relevant devolved regulator assesses and accepts/rejects</li>
+        <li class="gap" data-n="⚠">Reports only include "Submitted" / "Accepted" data — "Started" / "Returned" submissions are invisible, so reporting silently understates rejected volume and WIP</li>
+        <li class="gap" data-n="⚠">Scheme submissions show overall tonnage only — the ABTO breakdown is lumped together</li>
       </ul>
     </div>
 
@@ -1381,6 +1398,12 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="6.7">Issue Statement of Compliance or initiate enforcement action</li>
         <li class="gap" data-n="⚠">No automated alert when Due for Determination statutory deadline is reached</li>
         <li class="gap" data-n="⚠">No formal pre-prosecution notice stage — non-compliance goes directly to enforcement</li>
+        <li class="gap" data-n="⚠">ABTO applications take up to 12 weeks to process and arrive at the busiest time of year — backlog collides with quarterly returns</li>
+        <li class="gap" data-n="⚠">Carouseling — evidence can be issued on the same batteries multiple times; no system check prevents repeat issuance</li>
+        <li class="gap" data-n="⚠">ABTOs can move waste between sites when it has been stored too long, frustrating EA inspection — site-to-site movement is not tracked in NPWD</li>
+        <li class="gap" data-n="⚠">BCS-that-is-also-an-ABTO needs clear separation between scheme reporting and operator reporting; the system does not enforce it</li>
+        <li class="gap" data-n="⚠">Evidence note carries no acceptance date or acceptor identity; rejected notes cannot be amended — must be reissued, and the rejection reason is not visible to the ABTO</li>
+        <li class="note" data-n="→">Scale — 318 evidence notes issued in 2025; only 4 inter-scheme transfers; manual reconciliation is feasible at current volume but does not scale</li>
       </ul>
     </div>
 
@@ -1531,6 +1554,8 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="7.10">Compile UK data summary outside NPWD — manually publish to public reports</li>
         <li class="gap" data-n="⚠">No formal pre-prosecution notice stage — non-compliance goes directly to prosecution</li>
         <li class="gap" data-n="⚠">No cross-regime dashboard — Batteries / WEEE / Packaging entirely separate</li>
+        <li class="gap" data-n="⚠">Reports for FOI / EIR requests cannot be created in-service — every new request becomes a manual data exercise</li>
+        <li class="gap" data-n="⚠">No report builder — only the fixed catalogue of 13 PDFs; no Excel/CSV/JSON output</li>
       </ul>
     </div>
 
@@ -1556,6 +1581,7 @@ body.birdseye .copy-hint { display: none; }
       <span class="tp-chip">EA Excel tracker — delegation management off-system</span>
       <span class="tp-chip gap">⚠ PDF only — no API, no machine-readable output</span>
       <span class="tp-chip gap">⚠ UK data summary compiled partly outside NPWD</span>
+      <span class="tp-chip gap">⚠ No FOI / EIR report builder</span>
     </div>
   </div>
 </div>
@@ -1691,6 +1717,14 @@ body.birdseye .copy-hint { display: none; }
         <li data-n="8.3">Defra Batteries Policy team — padded-cell read-only NPWD access; relies on EA quarterly PDF reports in practice</li>
         <li class="gap" data-n="⚠">No cross-regime dashboard — Batteries / WEEE / Packaging / Annex VII entirely separate</li>
         <li class="gap" data-n="⚠">No GOV.UK One Login · no cross-EPR identity · no API · NI/GB divergence structurally invisible</li>
+        <li class="gap" data-n="⚠">Manual payment reconciliation at scale — out of ~1,000 producer/BCS submissions ~50 are manually reconciled each cycle; ~50 ABTO/ABE on top</li>
+        <li class="gap" data-n="⚠">NPWD fee calculations are inaccurate — based on old fees that cannot be modified without a supplier change request</li>
+        <li class="gap" data-n="⚠">BCSs pay multiple regimes (Batteries + Packaging) in one transaction — splitting out the batteries ABTO/ABE portion is manual</li>
+        <li class="gap" data-n="⚠">Refunds are entirely manual via SSCL — often triggered by connection errors, double-clicks on Submit, or applicants failing ABTO criteria after paying</li>
+        <li class="gap" data-n="⚠">ABTO/ABE pay by cheque, BACS or Worldpay — no invoice issued; cheque and BACS require manual verification before the 12-week assessment clock starts</li>
+        <li class="gap" data-n="⚠">Incorrect payments only visible in SSCL — not surfaced in NPWD; regulators work outside the system of record</li>
+        <li class="note" data-n="→">ABTO/ABE size split — Small vs Large determined by tonnage (15 t of portable evidence is the documented threshold; A&amp;I threshold tbc); exceeding either threshold (not both) tips an operator into "Large"</li>
+        <li class="note" data-n="→">SSCL / SOP holds the finance picture; NPWD does not — regulators dual-screen between SSCL and NPWD for any payment query</li>
       </ul>
     </div>
 
