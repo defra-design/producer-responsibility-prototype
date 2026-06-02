@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS-IS Packaging EPR — GDS Service Standard alignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --g-black:#0b0c0c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f; --g-grey-4:#383f43;
+  --g-blue:#1d70b8;
+  --rag-green-bg:#d1fae5;  --rag-green-fg:#065f46;  --rag-green-bd:#10b981;
+  --rag-amber-bg:#fef3c7;  --rag-amber-fg:#92400e;  --rag-amber-bd:#d97706;
+  --rag-red-bg:#fee2e2;    --rag-red-fg:#7f1d1d;    --rag-red-bd:#dc2626;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+html { scroll-behavior:smooth; scroll-padding-top:140px; }
+body { font-family:var(--font); background:#f1f5f9; color:var(--g-black); font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+
+/* Header */
+.hdr { background:#0f172a; color:#fff; padding:18px 24px 16px; position:sticky; top:0; z-index:200; border-bottom:3px solid var(--g-blue); }
+.hdr-meta { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8; margin-bottom:4px; }
+.hdr-title { font-size:20px; font-weight:700; line-height:1.25; margin-bottom:4px; }
+.hdr-sub { font-size:13px; color:#cbd5e1; max-width:1100px; }
+.hdr-sub a { color:#7dd3fc; }
+
+/* Overview banner */
+.intro { background:#fff; padding:18px 24px; border-bottom:1px solid #cbd5e1; }
+.intro p { max-width:1100px; color:var(--g-grey-3); font-size:13.5px; }
+.intro p + p { margin-top:8px; }
+.intro strong { color:var(--g-black); }
+.intro .changelog { background:#fffbeb; border-left:4px solid #d97706; padding:10px 14px; margin-top:12px; border-radius:0 4px 4px 0; }
+.intro .changelog strong { color:#92400e; }
+
+/* Headline stat strip */
+.stats { display:flex; gap:0; background:#fff; border-bottom:1px solid #cbd5e1; }
+.stat { flex:1; padding:14px 18px; border-right:1px solid #e2e8f0; }
+.stat:last-child { border-right:none; }
+.stat-n { font-size:26px; font-weight:700; line-height:1; color:var(--g-black); }
+.stat-n.s-green { color:var(--rag-green-fg); }
+.stat-n.s-amber { color:var(--rag-amber-fg); }
+.stat-n.s-red { color:var(--rag-red-fg); }
+.stat-l { font-size:11px; color:var(--g-grey-3); text-transform:uppercase; letter-spacing:0.05em; margin-top:4px; font-weight:600; }
+.stat-pct { font-size:13px; font-weight:400; color:var(--g-grey-2); margin-left:4px; }
+
+/* Stage nav */
+.stage-nav { background:#fff; padding:10px 24px; border-bottom:1px solid #e5e7eb; display:flex; gap:6px; flex-wrap:wrap; align-items:center; position:sticky; top:115px; z-index:150; }
+.stage-nav-lbl { font-size:11px; font-weight:700; color:var(--g-grey-3); text-transform:uppercase; letter-spacing:0.05em; margin-right:6px; }
+.stage-pill { font-size:12px; font-weight:600; padding:5px 11px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; color:#475569; cursor:pointer; text-decoration:none; transition:all 0.12s; }
+.stage-pill:hover { border-color:var(--g-blue); color:var(--g-blue); }
+.stage-pill.merged { border-color:#d97706; color:#92400e; background:#fffbeb; }
+
+/* Main wrapper */
+main { padding:24px; max-width:1500px; margin:0 auto; }
+
+/* Stage section */
+.stage { background:#fff; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:28px; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
+.stage-head { background:linear-gradient(to right, #f8fafc, #fff); padding:16px 20px 14px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+.stage-head-left { flex:1; min-width:300px; }
+.stage-num { font-size:11px; font-weight:700; color:var(--g-blue); text-transform:uppercase; letter-spacing:0.08em; }
+.stage-title { font-size:18px; font-weight:700; margin-top:2px; color:var(--g-black); }
+.stage-desc { font-size:12.5px; color:var(--g-grey-3); margin-top:3px; }
+.merged-badge { display:inline-block; background:#92400e; color:#fef3c7; font-size:10px; font-weight:700; padding:2px 7px; border-radius:3px; text-transform:uppercase; letter-spacing:0.04em; margin-left:8px; vertical-align:2px; }
+.stage-rag-mini { display:flex; gap:6px; align-items:center; font-size:11px; font-weight:700; }
+.rag-mini { display:inline-flex; align-items:center; gap:4px; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+.rag-mini.g { background:var(--rag-green-bg); color:var(--rag-green-fg); }
+.rag-mini.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); }
+.rag-mini.r { background:var(--rag-red-bg); color:var(--rag-red-fg); }
+
+/* Tables */
+table { width:100%; border-collapse:collapse; }
+thead th { background:#1e293b; color:#fff; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; padding:9px 12px; text-align:left; border:1px solid #334155; }
+thead th.tc { text-align:center; }
+thead th.col-sub { width:34%; }
+thead th.col-rag { width:90px; text-align:center; }
+thead th.col-std { width:140px; }
+thead th.col-notes { width:auto; }
+tbody td { border:1px solid #e2e8f0; padding:11px 12px; vertical-align:top; font-size:13px; line-height:1.55; }
+tbody tr:nth-child(even) td { background:#fafbfc; }
+tbody tr:hover td { background:#eef5fd; }
+.sub-title { font-weight:600; color:var(--g-black); }
+.sub-actor { display:inline-block; font-size:10px; font-weight:700; color:var(--g-grey-3); background:#e2e8f0; padding:1px 5px; border-radius:2px; margin-right:6px; text-transform:uppercase; letter-spacing:0.04em; vertical-align:1px; }
+
+/* RAG cells */
+.rag-cell { text-align:center; }
+.rag { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap; }
+.rag.g { background:var(--rag-green-bg); color:var(--rag-green-fg); border:1px solid var(--rag-green-bd); }
+.rag.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); border:1px solid var(--rag-amber-bd); }
+.rag.r { background:var(--rag-red-bg); color:var(--rag-red-fg); border:1px solid var(--rag-red-bd); }
+
+/* Standards chips */
+.stds { display:flex; flex-wrap:wrap; gap:3px; }
+.std { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:3px; background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; cursor:help; font-family:var(--font); }
+.std.empty { font-style:italic; font-weight:400; color:#94a3b8; background:transparent; border:none; padding:0; }
+
+/* Notes column */
+.notes ul { margin:0; padding-left:18px; }
+.notes ul li { margin:2px 0; font-size:12.5px; line-height:1.5; color:var(--g-grey-4); }
+.notes .green-line { font-size:12.5px; color:var(--rag-green-fg); font-style:italic; }
+.notes em.quote { color:#475569; font-style:italic; }
+
+/* Summary blocks */
+.summary { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:18px 22px 22px; margin-top:32px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
+.summary h2 { font-size:16px; font-weight:700; color:var(--g-black); margin-bottom:10px; }
+.summary h3 { font-size:14px; font-weight:700; color:var(--g-black); margin-top:18px; margin-bottom:8px; }
+.summary p { font-size:13px; color:var(--g-grey-3); }
+.summary table { margin-top:6px; }
+.summary thead th { background:#475569; }
+.summary td.num { text-align:center; font-weight:700; }
+.summary td.num.g { color:var(--rag-green-fg); }
+.summary td.num.a { color:var(--rag-amber-fg); }
+.summary td.num.r { color:var(--rag-red-fg); }
+
+/* Footer */
+footer { padding:18px 24px 36px; font-size:12px; color:var(--g-grey-3); text-align:center; }
+footer strong { color:var(--g-black); }
+
+/* Print */
+@page { size:A3 landscape; margin:10mm; }
+@media print {
+  body { background:#fff; }
+  .hdr, .stage-nav { position:static !important; }
+  .stage { break-inside:avoid; box-shadow:none; border:1px solid #cbd5e1; }
+  .stage-nav { display:none; }
+  thead th { background:#475569 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .rag, .rag-mini { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-meta">AS-IS Service Blueprint · DEFRA Discovery 2026 · v2</div>
+  <div class="hdr-title">Packaging EPR — GDS Service Standard alignment (RAG)</div>
+  <div class="hdr-sub">36 sub-stages across <strong>6 phases</strong> (Registration &amp; Data Submission now a single merged phase), rated against the <a href="https://www.gov.uk/service-manual/service-standard">GDS Service Standard</a>. Reasoning sourced from the AS-IS blueprint pain-points lane and the May–June 2026 stakeholder insights. Standards 6, 7, 8, 12 (team, agile, open code) sit at programme-team level and are not rated per sub-stage.</div>
+</div>
+
+<div class="intro">
+  <p><strong>How to read this page.</strong> Each phase is one section; each sub-stage is one row. <span class="rag g">Green</span> = aligned. <span class="rag a">Amber</span> = partially aligned or workaround in place. <span class="rag r">Red</span> = does not meet the standard. The "Standards challenged" column shows GDS Service Standard numbers (1–14) — hover for the full standard name. Reasoning is given for every Amber and Red row, with stakeholder quotes preserved where they sharpen the finding.</p>
+  <p><strong>Provenance.</strong> Every reasoning bullet traces to a chip in the <a href="epr_packaging_blueprint.html">AS-IS packaging blueprint</a> or to a stakeholder quote in <a href="insights/AS-IS_insight.md">insights/AS-IS_insight.md</a>. This is a working draft based on what's documented; re-rate as user research validates or refutes individual pain points.</p>
+  <div class="changelog">
+    <strong>What changed in v2 (2026-06-02).</strong> Stages 3 (Registration) and 4 (Data Submission) merged into a single <strong>Stage 3 — Registration &amp; Data Submission</strong> because they happen as one combined act in reality (same CSV upload covers both). Stages 5/6/7 renumbered to 4/5/6. Pain-point reasoning enriched with stakeholder evidence — notably the CSO trust gap on RPD calculations, the CSV/template friction set ("CSVs feel archaic"), the NoL/recycling-obligation period mismatch, RPD ↔ FSS design misalignment, and the lack of an official fee-forecast calculator.
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">36</div><div class="stat-l">Sub-stages rated</div></div>
+  <div class="stat"><div class="stat-n s-green">6 <span class="stat-pct">(17%)</span></div><div class="stat-l">Green — aligned</div></div>
+  <div class="stat"><div class="stat-n s-amber">17 <span class="stat-pct">(47%)</span></div><div class="stat-l">Amber — partial</div></div>
+  <div class="stat"><div class="stat-n s-red">13 <span class="stat-pct">(36%)</span></div><div class="stat-l">Red — not meeting</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--g-blue)">10</div><div class="stat-l">Service Standards assessed</div></div>
+</div>
+
+<div class="stage-nav">
+  <span class="stage-nav-lbl">Jump to</span>
+  <a href="#s1" class="stage-pill">1 · Awareness</a>
+  <a href="#s2" class="stage-pill">2 · Account</a>
+  <a href="#s3" class="stage-pill merged">3 · Registration &amp; Data</a>
+  <a href="#s4" class="stage-pill">4 · Financial</a>
+  <a href="#s5" class="stage-pill">5 · Recycling</a>
+  <a href="#s6" class="stage-pill">6 · Audit</a>
+  <a href="#summary" class="stage-pill">Summary</a>
+</div>
+
+<main>
+
+<!-- ────────────────────────── STAGE 1 ────────────────────────── -->
+<section class="stage" id="s1">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 01</div>
+      <div class="stage-title">Awareness &amp; Assessment</div>
+      <div class="stage-desc">Determine if obligated under EPR</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">0 G</span>
+      <span class="rag-mini a">4 A</span>
+      <span class="rag-mini r">1 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">1.1 Find out about EPR via GOV.UK or trade body</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>Information lives across GOV.UK, regulator websites, trade-body portals (INCPEN, BRC) — no single authoritative entry point</li><li>"Help split between gov.uk and portal" — producers don't know where to look</li><li>"Updates drop just before deadlines; we scramble every time"</li><li>Over-reliance on Helpdesk — high seasonal demand spikes</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">1.2 Check turnover threshold (£1m / £2m)</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Make sure everyone can use the service">5</span></div></td>
+        <td class="notes"><ul><li>Self-assessment against published thresholds with no in-service calculator</li><li>"Misunderstanding of LP/SP thresholds, reporting responsibilities, and exemption criteria"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">1.3 Check packaging tonnage threshold (25–50t / 50t+)</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>Manual self-assessment; no estimator or worked examples</li><li>No mandatory requirement for suppliers to provide packaging data — producers must chase and conduct weighing exercises</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">1.4 Confirm: small / large / exempt status</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>No single authoritative self-service eligibility tool</li><li>"Unclear how to complete tasks" — producers cite this directly</li><li>"Whole problem" (Std 2) not solved — eligibility decision left to the producer and their advisors</li><li>Perceived unfairness for SMEs and sustainable businesses — produces ill-will at the front door</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">1.5 Decide: register direct or join a CSO</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span></div></td>
+        <td class="notes"><ul><li>No comparison information on CSO offers in service</li><li>Decision frequently made off-system based on existing commercial relationships</li><li>CSO route then adds an extra off-system step (see 2.5)</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── STAGE 2 ────────────────────────── -->
+<section class="stage" id="s2">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 02</div>
+      <div class="stage-title">Account Creation &amp; Enrolment</div>
+      <div class="stage-desc">Establish digital identity and team access; pick reporting route</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">1 G</span>
+      <span class="rag-mini a">4 A</span>
+      <span class="rag-mini r">1 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">2.1 Create Defra ID or sign in</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Choose the right tools and technology">11</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>Bespoke authentication moving towards Defra Customer IDM — transition state</li><li>"Returning visitors treated as first time service users"</li><li>"System downtime and maintenance causing access issues"; "Login failures"</li><li>"Does not sit on a recognisable GOV domain"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">2.2 Review Companies House pre-filled organisation details</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Choose the right tools and technology">11</span></div></td>
+        <td class="notes"><ul><li>CH integration exists and pre-fills (good)</li><li>"For lookup, company name has to be an exact match for CH" — fragile</li><li>CH data sometimes outdated, corrections manual</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">2.3 Confirm approved person details</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make sure everyone can use the service">5</span><span class="std" title="Create a secure service which protects users' privacy">9</span></div></td>
+        <td class="notes"><ul><li>In-service form covers basic details</li><li>No verified-identity check on the approved person; relies on self-attestation</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">2.4 Select reporting route (Direct / CSO)</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">In-service decision captured at this point — aligned with Std 4.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">2.5 Join compliance scheme (CSO route)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Make the service simple to use">4</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>Compliance schemes themselves apply for approval offline from regulators — onboarding is outside the EPR service</li><li>Producer–scheme onboarding happens commercially; the service sees the link only when the scheme starts submitting</li><li>No visibility for the regulator of which producer has joined which scheme until the scheme reports it</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">2.6 Manage team members; assign roles; nominate delegates</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Make sure everyone can use the service">5</span><span class="std" title="Create a secure service which protects users' privacy">9</span></div></td>
+        <td class="notes"><ul><li>Role granularity is limited — admin vs finance is coarse for a multi-team producer</li><li>Audit logs of account access exist (good), but cross-regime identity is absent — separate registrations for packaging, batteries, WEEE</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── STAGE 3 (MERGED) ────────────────────────── -->
+<section class="stage" id="s3">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 03 <span class="merged-badge">merged</span></div>
+      <div class="stage-title">Registration &amp; Data Submission</div>
+      <div class="stage-desc">Register and submit POM data — one combined act each compliance year (was Stages 03 + 04)</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">1 G</span>
+      <span class="rag-mini a">3 A</span>
+      <span class="rag-mini r">4 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">3.1 Gather registration &amp; POM info (org, packaging activities, materials)</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span></div></td>
+        <td class="notes"><ul><li>Template CSVs <em>are</em> published on GOV.UK guidance pages (organisation, activities, materials) — producers download, fill offline, then re-upload</li><li>Templates live outside the service rather than as in-service structured data entry — file-handling and version risk remains the producer's</li><li>Producers must collate from internal systems (ERP, supply chain, packaging databases) before they can use the templates</li><li>"No mandatory requirement for suppliers to provide packaging data — must chase details and conduct weighing exercises"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.2 Prepare CSV files (up to 3 — organisation, activities, materials)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Make sure everyone can use the service">5</span></div></td>
+        <td class="notes"><ul><li>"Data manually entered on CSV is cumbersome and error-prone — up to 3 files depending on org structure"</li><li>"Horizontal templates unreadable" — accessibility and usability both fail</li><li>"Confusion over templates and what data needs to be added"</li><li>"Why can't we input data online? CSVs feel archaic"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.3 Upload CSVs to RPD (registration AND POM in the same upload)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Choose the right tools and technology">11</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>"Long delay for CSV upload — browser time-outs"</li><li>Antivirus scanning + validation engine sit between submission and acknowledgement</li><li>No API submission for direct reporters — manual CSV only</li><li>H1/H2 cadence — no in-year visibility for regulators (Std 10)</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.4 Review validation feedback; fix errors and re-submit</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Make sure everyone can use the service">5</span></div></td>
+        <td class="notes"><ul><li>"Error messages don't explain what's wrong"</li><li>"Code 89/99 errors, formatting mismatches, missing headers, blank rows"</li><li>"Error reports cite only cell refs"</li><li>"Error messages during data upload that don't match actual spreadsheet issues"</li><li>Resubmission required for minor errors — no in-line correction; full file replacement</li><li>"Rejection results in resubmission of reg data <em>and</em> fee"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.5 Pay registration fee (GOV.UK Pay / Stripe for devolved)</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Choose the right tools and technology">11</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>GOV.UK Pay (EA) / Stripe (devolved regulators) — common patterns used</li><li>"Inability to pay registration fees via credit card"</li><li>"Payment links redirect to sandbox/test environments" (flagged as needing verification)</li><li>"Late fee disputes"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.6 Submit registration; await regulator review</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Define what success looks like and publish performance data">10</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>"No alerts / reminders"; "Unclear submission status"; "No confirmation emails after submission"; "Lack of audit trails"</li><li>"Slow or absent responses from EA/Defra"</li><li>"Holding emails without resolution and lack of proactive updates"</li><li>Statutory timeframe for regulator review not always met</li><li>"Delay in data coming through to regulators" — H1/H2 cadence and CSV pipeline both contribute</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.7 Receive registration number; appear on public register</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">Auto-assign on approval; public register update from PackUK Data Warehouse — standard pattern with GOV.UK Notify email.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">3.8 Mid-year changes (organisational and data-driven MYCs) <span class="sub-actor">ongoing</span></span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>MYC workflow exists; RPD flags submission as ObligationChange / LiabilityChange / CombinedChange and sends delta to PayCal</li><li>"Confusion over early registration for future years (e.g., 2026 before 2025 ends)"</li><li>NoL / NoO re-issuance reaches the producer but liability owner determination (Reg 46 / Sch 9) is opaque to the producer</li><li>CSO route: scheme submits POM data on members' behalf; producer has no visibility of what was submitted</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── STAGE 4 ────────────────────────── -->
+<section class="stage" id="s4">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 04</div>
+      <div class="stage-title">Financial Obligation</div>
+      <div class="stage-desc">PackUK / PayCal calculate disposal fees; producer pays via GOV.UK Pay; LAPS/FSS distribute to LAs</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">2 G</span>
+      <span class="rag-mini a">1 A</span>
+      <span class="rag-mini r">3 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">4.1 PackUK / PayCal calculate obligations from POM data</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>"PayCal methodology is a 'black box' — producers distrust calculations"</li><li><em class="quote">"CSOs don't trust the calculations done by RPD, including registration fees, packaging-related disposal fees and recycling obligations, and even recalculations due to changes / resubmissions. Some don't even look at the RPD total, and send Regulator payment for their calculations."</em></li><li>"Admin and disposal fee (NoL) based on last reporting period" — but producer's recycling obligations are for the current year — period mismatch</li><li>"NPWD being phased out in 2026 — transitioning to RPD long term"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">4.2 Receive Notice of Liability (NoL)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>No forecasting tool — producers cannot project fee liability ahead of NoL</li><li>"Uncertainty around future cost increases and will it impact profitability"</li><li>"Whole problem" (Std 2) not solved — fee arrives without context for the producer</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">4.3 Review fee breakdown (disposal + admin + modulated)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Make the service simple to use">4</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li><em class="quote">"[CSOs] need to see more granular breakdowns of calculations, to best compare and spot errors — and ask payment from their individual members. NPWD used to give them this granularity, now RPD doesn't…"</em></li><li>Modulation drivers (recyclability / material) not transparently surfaced</li><li>No way to verify or query the calculation</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">4.4 Pay invoice via GOV.UK Pay (Stripe for EA)</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">GOV.UK Pay (Stripe for EA) — Std 11, 13 (common components).</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">4.5 Receive payment confirmation</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">Confirmation issued; payment receipt downloadable.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">4.6 PackUK reconciles; LAPS/FSS distribute funds to LAs <span class="sub-actor">backstage visible</span></span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>"Current design misalignment between RPD and FSS"</li><li>"Bottleneck towards deadline" — CoC want to automate to make it easier for regulators to handle</li><li>Fee payments held outside NPWD — no single financial view across the producer's regulatory footprint</li><li>DEFRA Finance reconciles nationally; cross-system reconciliation manual at the regulator end</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── STAGE 5 ────────────────────────── -->
+<section class="stage" id="s5">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 05</div>
+      <div class="stage-title">Recycling Obligation</div>
+      <div class="stage-desc">Acquire PRN/PERN evidence to meet recycling targets; confirm in NPWD</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">0 G</span>
+      <span class="rag-mini a">3 A</span>
+      <span class="rag-mini r">3 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">5.1 Calculate PRN tonnage obligation from POM data</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span></div></td>
+        <td class="notes"><ul><li>Calculation lives in NPWD, separate from RPD where POM was submitted</li><li>Producer moves between two systems to see one obligation — joined-up experience (Std 3) gap</li><li>"Unclear breakdowns" of obligation logic</li><li>"No official calculator helping to forecast costs — have had to create their own Excel sheet calculations"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">5.2 Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>External marketplaces (third-party); not part of the regulated service</li><li>No in-service comparison or signposting</li><li>"Unclear guidance on RAM (Recyclability Assessment Methodology)"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">5.3 Purchase PRN/PERNs from accredited reprocessors / exporters</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Operate a reliable service">14</span></div></td>
+        <td class="notes"><ul><li>PRN market unregulated — price volatility not managed by regulator</li><li>"Modulated fees are additional changes [producers] have to accommodate — needs process and financial change management"</li><li>"Must raise an internal invoice to pay the costs, as they can only be paid by BACS or cheque" — outdated payment channel for a regulated obligation</li><li>"Whole problem" (Std 2) not solved — producer dropped from regulated journey into unregulated market</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">5.4 Upload PRN/PERN evidence certificates to NPWD</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Choose the right tools and technology">11</span></div></td>
+        <td class="notes"><ul><li>Separate system (NPWD), separate workflow — fragmentation of the producer journey</li><li>PRN obligation (NPWD) and fee data (PackUK) in separate systems</li><li>PRN fraud risk — duplicate or invalid certificates hard to detect</li><li>"NPWD being phased out in 2026" — known platform transition adds further risk</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">5.5 Confirm obligations met (process window: 1 Jan – 31 Jan)</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>One-month window each year — short and compresses workload</li><li>Producers must coordinate marketplace purchase, evidence acceptance and NPWD reconciliation within the window</li><li>"Producers conscious of the quality of the PRNs they buy… but it's hard to find out about the 'fate' of their packaging"</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">5.6 Monitor NPWD evidence allocation dashboard</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>Dashboard exists in NPWD but isolated from RPD compliance view</li><li>Performance / shortfall not visualised against target</li><li>Small producers confused about PRN exemption — service does not signpost this clearly</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── STAGE 6 ────────────────────────── -->
+<section class="stage" id="s6">
+  <div class="stage-head">
+    <div class="stage-head-left">
+      <div class="stage-num">Stage 06</div>
+      <div class="stage-title">Audit &amp; Compliance</div>
+      <div class="stage-desc">Ongoing regulator oversight; Certificate / Statement of Compliance issued; enforcement where required</div>
+    </div>
+    <div class="stage-rag-mini">
+      <span class="rag-mini g">2 G</span>
+      <span class="rag-mini a">2 A</span>
+      <span class="rag-mini r">1 R</span>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th class="col-sub">Sub-stage</th><th class="col-rag tc">RAG</th><th class="col-std">Standards challenged</th><th class="col-notes">Notes / reasoning</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="sub-title">6.1 Monitor compliance status: Pending / Compliant / At Risk</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Make the service simple to use">4</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>Status badge exists but split across NPWD + RPD</li><li>No automated At Risk warning — non-compliance discovered late</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">6.2 Respond to audit requests or data queries</span></td>
+        <td class="rag-cell"><span class="rag a">Amber</span></td>
+        <td><div class="stds"><span class="std" title="Provide a joined-up experience across all channels">3</span><span class="std" title="Make the service simple to use">4</span></div></td>
+        <td class="notes"><ul><li>Notification triggers in-service</li><li>But responses commonly handled by email outside the service — audit trail breaks</li></ul></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">6.3 Receive notification when compliance confirmed</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">GOV.UK Notify email — common pattern.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">6.4 Download Certificate / Statement of Compliance (PDF)</span></td>
+        <td class="rag-cell"><span class="rag g">Green</span></td>
+        <td><div class="stds"><span class="std empty">—</span></div></td>
+        <td class="notes"><span class="green-line">PDF download in-service; retain for future audits.</span></td>
+      </tr>
+      <tr>
+        <td><span class="sub-title">6.5 Respond to enforcement notice if non-compliant</span></td>
+        <td class="rag-cell"><span class="rag r">Red</span></td>
+        <td><div class="stds"><span class="std" title="Understand users and their needs">1</span><span class="std" title="Solve a whole problem for users">2</span><span class="std" title="Make the service simple to use">4</span><span class="std" title="Define what success looks like and publish performance data">10</span></div></td>
+        <td class="notes"><ul><li>No automated enforcement triggers — regulator action is reactive</li><li>Compliance certificate process not fully automated — delayed</li><li>"Fear of inadvertent non-compliance due to complex rules"</li><li>Non-compliance discovered late — producers not warned when At Risk</li></ul></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ────────────────────────── SUMMARY ────────────────────────── -->
+<section class="summary" id="summary">
+  <h2>Summary</h2>
+
+  <h3>Per-stage rating counts</h3>
+  <table>
+    <thead><tr><th>Stage</th><th class="col-rag tc">Green</th><th class="col-rag tc">Amber</th><th class="col-rag tc">Red</th><th>Headline</th></tr></thead>
+    <tbody>
+      <tr><td>1. Awareness &amp; Assessment</td><td class="num g">0</td><td class="num a">4</td><td class="num r">1</td><td>No single eligibility tool; producers self-classify with consultant support</td></tr>
+      <tr><td>2. Account Creation &amp; Enrolment</td><td class="num g">1</td><td class="num a">4</td><td class="num r">1</td><td>Defra ID strong on paper; off-system CSO joining and reliability gaps drag it down</td></tr>
+      <tr><td>3. Registration &amp; Data Submission <span class="merged-badge" style="font-size:9px">merged</span></td><td class="num g">1</td><td class="num a">3</td><td class="num r">4</td><td>CSV / template friction is the journey's worst stretch; the merge makes the compounded pain visible</td></tr>
+      <tr><td>4. Financial Obligation</td><td class="num g">2</td><td class="num a">1</td><td class="num r">3</td><td>PayCal "black box" + CSO trust gap + period mismatch = producer flying blind</td></tr>
+      <tr><td>5. Recycling Obligation</td><td class="num g">0</td><td class="num a">3</td><td class="num r">3</td><td>PRN purchase drops producer into an unregulated external market with BACS-only payment</td></tr>
+      <tr><td>6. Audit &amp; Compliance</td><td class="num g">2</td><td class="num a">2</td><td class="num r">1</td><td>Reactive enforcement; no At Risk warning is the headline gap</td></tr>
+      <tr style="font-weight:700;background:#f1f5f9"><td><strong>Totals</strong></td><td class="num g">6</td><td class="num a">17</td><td class="num r">13</td><td><strong>6 / 36 sub-stages fully aligned (17%)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Standards most commonly challenged across the AS-IS journey</h3>
+  <table>
+    <thead><tr><th>Standard</th><th class="col-rag tc">Times rated &lt; Green</th><th>Primary failure pattern</th></tr></thead>
+    <tbody>
+      <tr><td><span class="std">4</span> &nbsp;Make the service simple to use</td><td class="num r">21</td><td>CSV uploads, cryptic error messages, off-system workarounds, no in-line correction</td></tr>
+      <tr><td><span class="std">3</span> &nbsp;Provide a joined-up experience</td><td class="num r">8</td><td>Three systems (RPD, NPWD, PackUK) plus external PRN market are not stitched together</td></tr>
+      <tr><td><span class="std">2</span> &nbsp;Solve a whole problem</td><td class="num r">7</td><td>Eligibility, fee forecasting and PRN purchase each leave the producer to fill the gap</td></tr>
+      <tr><td><span class="std">10</span> &nbsp;Define success / publish performance data</td><td class="num r">7</td><td>No SLA visibility on regulator review; no At Risk warning; PayCal "black box"; no CSO-grade per-member breakdown</td></tr>
+      <tr><td><span class="std">1</span> &nbsp;Understand users and their needs</td><td class="num r">6</td><td>No evidenced UR underpinning awareness, fee transparency, or PRN market navigation</td></tr>
+      <tr><td><span class="std">11</span> &nbsp;Choose the right tools and technology</td><td class="num r">5</td><td>CSV pipeline, browser time-outs, separate analytics (PowerBI), NPWD slated for phase-out</td></tr>
+      <tr><td><span class="std">14</span> &nbsp;Operate a reliable service</td><td class="num r">5</td><td>"Holding emails without resolution", login failures, PRN market price volatility</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the v2 merge made visible</h3>
+  <p>Treating Registration &amp; Data Submission as a single phase (rather than two adjacent ones) compresses the AS-IS journey from 7 phases to 6 and reveals that <strong>half the journey's Red sub-stages cluster in Stage 3</strong> — the CSV/template/error-message friction stack is the worst-performing stretch of the service end-to-end. The previous separation softened this picture by spreading the same pain across two phases. The merged view is a sharper input to TO-BE prioritisation: anything done in this phase should aim to take multiple Red sub-stages to Amber or Green at once (online data entry, in-line correction, plain-language validation, audit-trailed submission, confirmation emails, alerts).</p>
+
+  <h3>How to use this</h3>
+  <p>Use the RAG to drive prioritisation conversations with policy &amp; service teams. Pair this AS-IS rating with the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> to show what each Red moves to. Re-rate when UR validates or refutes a pain-point chip — this is a living draft, not a fixed verdict.</p>
+</section>
+
+</main>
+
+<footer>
+  <strong>AS-IS Packaging EPR — GDS Service Standard alignment · Draft v2</strong><br>
+  DEFRA Discovery Phase · 2026-06-02 · derived from <a href="epr_packaging_blueprint.html">epr_packaging_blueprint.html</a> and <a href="insights/AS-IS_insight.md">insights/AS-IS_insight.md</a> · 6-stage view with Registration &amp; Data Submission merged · not yet validated with users
+</footer>
+
+</body>
+</html>

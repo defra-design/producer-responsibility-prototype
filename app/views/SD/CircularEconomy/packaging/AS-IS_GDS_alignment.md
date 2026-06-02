@@ -52,7 +52,7 @@ Each sub-stage is rated against the [GDS Service Standard](https://www.gov.uk/se
 
 | Sub-stage | RAG | Standards challenged | Notes / reasoning |
 |---|---|---|---|
-| 4.1 Collate internal packaging data by material type | 🟠 Amber | 1, 2 | • Out-of-service activity — no in-service templates or guidance to help producers structure their data<br>• Schemes absorb the data-quality burden upstream (per UR); regulator never sees the underlying mess |
+| 4.1 Collate internal packaging data by material type | 🟠 Amber | 1, 2 | • Template CSVs *are* published on GOV.UK guidance pages (organisation, activities, materials) — producers download, fill offline, then re-upload<br>• Templates live outside the service rather than as in-service structured data entry — file-handling and version risk remains the producer's<br>• Schemes absorb the data-quality burden upstream (per UR); regulator never sees the underlying mess |
 | 4.2 Upload CSV to RPD (H1 January / H2 October) | 🟠 Amber | 4, 11 | • Manual CSV upload only — no API for direct reporters<br>• Cadence is twice yearly; no in-year visibility for regulators (Std 10) |
 | 4.3 Review validation feedback; download error report | 🔴 Red | 4, 5 | • Validation error messages unclear — expert interpretation often required<br>• Errors discovered after upload, not pre-flight<br>• Diagnostic is a downloadable file — workflow becomes offline |
 | 4.4 Fix errors and resubmit | 🔴 Red | 4 | • Resubmission required for minor data errors — no in-line correction<br>• Full file replacement; one bad row affects the whole submission |
