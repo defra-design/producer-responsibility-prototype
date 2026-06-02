@@ -3,7 +3,7 @@
     "title": "Regulator capabilities across Batteries, Packaging, ReEx & DWT",
     "project": "DEFRA Discovery — Producer Responsibility",
     "source": "app/views/SD/CircularEconomy/shared/capabilities.html",
-    "exportedAt": "2026-06-01T08:53:27.630Z",
+    "exportedAt": "2026-06-02T08:49:44.928Z",
     "totalTasks": 37,
     "statusLegend": {
       "full": "Handled in-system today",
@@ -760,25 +760,26 @@
         "label": "Evidence & obligation"
       },
       "title": "Manage fee payment status and disputes",
-      "sub": "Fee invoicing, payment tracking, unpaid obligation chase, dispute resolution",
+      "sub": "Three fee types — registration / accreditation (regulator-direct), scheme membership (commercial), and disposal (BR-F1: producer-direct under PKG EPR)",
       "appliesTo": [
         "bat",
-        "pkg"
+        "pkg",
+        "reex"
       ],
       "cells": {
         "bat": {
           "status": "partial",
-          "qualifier": "Small producers integrated with WorldPay; large producer and ABTO/ABE fees taken manually via invoice",
+          "qualifier": "Small-producer registration fee (~£30) via WorldPay. ABTO/ABE accreditation fees direct to regulator by cheque, BACS or WorldPay (no invoice). BCS membership fees commercial (scheme→producer), outside NPWD. No modulated disposal fee in current GB regime — net-new under any EUBR-aligned future state.",
           "evidence": "validated"
         },
         "pkg": {
           "status": "full",
-          "qualifier": "PayCal handles producer fee calculation and payment workflow",
+          "qualifier": "PayCal calculates and collects producer disposal fees direct to PackUK (BR-F1: schemes cannot intermediate). Membership fees flow commercially (scheme→producer). Registration fees regulator-collected separately.",
           "evidence": "validated"
         },
         "reex": {
           "status": "manual",
-          "qualifier": "ReEx applicants pay registration + accreditation fees; UR confirms strong demand for single-transaction payment across applications and for regulator-side reconciled payments",
+          "qualifier": "**Registration + accreditation fees:** direct to regulator from operator (no scheme intermediation in ReEx). UR confirms strong demand for single-transaction payment across registration + accreditation, and for regulator-side reconciled payments. No disposal fee — ReEx operators issue evidence, they do not pay disposal",
           "evidence": "validated"
         },
         "dwt": {
@@ -794,7 +795,7 @@
         "validatedCount": 3,
         "populatedCount": 3
       },
-      "detail": "[BAT] NPWD integrates with WorldPay for small producer registration fees only. All other payments — large producer fees, ABTO/ABE approval charges, scheme fees — are taken manually via EA invoice or phone, with payment status tracked outside NPWD. Known gaps: charges cannot be updated without a supplier change request; no in-system view of unpaid obligations; no dispute resolution workflow. [PKG] Packaging EPR uses PayCal to calculate and collect producer fees. Payment status, unpaid obligations and dispute resolution are managed in or alongside the EPR service. **Cross-regime consolidation opportunity:** a shared payment + obligation-tracker capability would absorb the most fragmented finance-side workflow in the portfolio."
+      "detail": "**Fee taxonomy** — three distinct fee types are conflated by \"fee payment\" but have different payers, collectors and policy purposes: **Registration / accreditation fees** — regulator-direct; producer or operator pays regulator. Applies to BAT, PKG and ReEx.**Scheme membership fees** — commercial; producer pays scheme. Applies to BAT (BCS) and PKG (legacy CS). Not a regulator capability.**Disposal fees** — regulator-direct under **BR-F1**; the modulated charge that funds kerbside collection. Producer pays PackUK direct; *schemes cannot intermediate*, because intermediation would collapse the recyclability modulation signal back to producer packaging-design decisions and undermine enforcement against individual non-payers. PKG only today; net-new for BAT under any EUBR-aligned future state. [BAT] Small producer registration via Worldpay; large producer / ABTO/ABE fees via cheque, BACS or Worldpay direct to EA. Scheme membership commercial, outside NPWD. **Stakeholder UR (Jun 2026)** corrected an earlier reading: ABTOs/ABEs do *not* pay via invoice — they pay direct by cheque, BACS or Worldpay, and 12-week assessment only starts once payment is verified. No disposal fee exists today. Known gaps: NPWD fee tables stale (cannot be modified without supplier change request); refunds entirely manual via SSCL; incorrect payments only visible in SSCL not NPWD; BCSs paying multiple regimes in one transaction blocks clean batteries-side reconciliation. [PKG] PayCal is the disposal-fee calculation and collection engine; producer pays direct to PackUK per BR-F1. The matrix previously read this as \"scheme-level fee handling\" — that was wrong. Scheme membership fees still exist commercially but sit outside PayCal. [ReEx] Operators pay registration and accreditation fees direct to regulator. **Cross-regime consolidation opportunity:** a shared regulator-direct payment + obligation-tracker capability — covering registration, accreditation and (PKG, future BAT) disposal — would absorb the most fragmented finance-side workflow in the portfolio. The scheme-membership leg stays commercial and out of scope."
     },
     {
       "n": "18",
@@ -1004,7 +1005,7 @@
         },
         "reex": {
           "status": "manual",
-          "qualifier": "UR confirms regulator need for aggregate <em>and</em> individual application-status views — to report to wider organisation and track work against 12-week processing periods; manager-level allocation analytics also wanted",
+          "qualifier": "UR confirms regulator need for aggregate *and* individual application-status views — to report to wider organisation and track work against 12-week processing periods; manager-level allocation analytics also wanted",
           "evidence": "validated"
         },
         "dwt": {
