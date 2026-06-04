@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validated regulator user needs — Batteries EPR</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;font-size:14px;line-height:1.45;}
+
+.hdr{background:#1a2332;color:#fff;padding:16px 22px 14px;position:sticky;top:0;z-index:200;border-bottom:3px solid #2e86c1;}
+.hdr-title{font-size:18px;font-weight:700;letter-spacing:.01em;}
+.hdr-sub{font-size:11.5px;color:#94a3b8;margin-top:4px;}
+.hdr-meta{font-size:11px;color:#7dd3fc;margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+
+.stats{display:flex;gap:0;background:#fff;border-bottom:1px solid #cbd5e1;}
+.stat{flex:1;padding:11px 16px;border-right:1px solid #cbd5e1;min-width:0;cursor:pointer;transition:background .12s;}
+.stat:last-child{border-right:none;}
+.stat:hover{background:#f8fafc;}
+.stat.on{background:#eef5fd;border-bottom:3px solid #1a5276;padding-bottom:8px;}
+.stat-n{font-size:26px;font-weight:700;color:#1a252f;line-height:1;}
+.stat-l{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-top:3px;font-weight:600;}
+
+.filters{padding:10px 22px;background:#fff;border-bottom:1px solid #cbd5e1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:62px;z-index:199;}
+.fl{font-size:11.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;}
+.fb{font-size:11.5px;padding:4px 11px;border-radius:16px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600;transition:all .12s;white-space:nowrap;color:#475569;}
+.fb:hover{border-color:#94a3b8;color:#1a252f;}
+.fb.on{color:#fff;border-color:transparent;background:#1a2332;}
+
+.wrap{padding:20px 22px 60px;}
+
+table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+thead th{background:#1a2332;color:#fff;font-size:11.5px;font-weight:700;padding:10px 12px;text-align:left;border:1px solid rgba(255,255,255,.08);text-transform:uppercase;letter-spacing:.04em;vertical-align:middle;}
+thead th.tc{text-align:center;}
+thead th.th-ref{width:48px;text-align:center;}
+thead th.th-need{min-width:380px;}
+thead th.th-outcome{min-width:240px;}
+thead th.th-role{width:160px;}
+thead th.th-source{width:200px;}
+thead th.th-evidence{width:130px;}
+
+tbody tr.role-hdr td{
+  background:#eef5fd;
+  font-size:11.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:#1a5276;
+  padding:9px 12px;
+  border:1px solid #cbd5e1;
+  border-left:4px solid #1a5276;
+}
+tbody tr.role-hdr.role-ea-cs td{border-left-color:#1a5276;color:#1a5276;background:#eef5fd;}
+tbody tr.role-hdr.role-ea-abto td{border-left-color:#92400e;color:#92400e;background:#fef3c7;}
+tbody tr.role-hdr.role-ea-fire td{border-left-color:#a93226;color:#a93226;background:#fdecea;}
+tbody tr.role-hdr.role-npwd td{border-left-color:#1e5631;color:#1e5631;background:#e8f5e9;}
+tbody tr.role-hdr.role-nrw td{border-left-color:#5b21b6;color:#5b21b6;background:#ede9fe;}
+tbody tr.role-hdr.role-cross td{border-left-color:#374151;color:#374151;background:#f1f5f9;}
+
+tbody tr.need-row td{border:1px solid #cbd5e1;padding:11px 12px;vertical-align:top;}
+tbody tr.need-row:hover td{background:#f8fafc;}
+tbody tr.need-row td.ref{text-align:center;font-weight:700;color:#94a3b8;font-size:12px;}
+tbody tr.need-row td.need{font-size:13px;line-height:1.5;color:#1a252f;}
+tbody tr.need-row td.need strong{color:#0f172a;}
+tbody tr.need-row td.outcome{font-size:12.5px;color:#475569;line-height:1.5;font-style:italic;}
+tbody tr.need-row td.role{font-size:11.5px;font-weight:600;color:#1a5276;}
+tbody tr.need-row td.source{font-size:11px;color:#64748b;line-height:1.5;}
+tbody tr.need-row td.source a{color:#1a5276;text-decoration:none;border-bottom:1px solid #cbd5e1;}
+tbody tr.need-row td.source a:hover{color:#0f172a;border-bottom-color:#1a5276;}
+tbody tr.need-row td.evidence{text-align:center;font-size:11px;}
+
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;}
+.badge-val{background:#1e5631;color:#fff;}
+
+.intro{background:#fff;border-left:4px solid #2e86c1;padding:14px 18px;margin-bottom:20px;font-size:13px;line-height:1.6;color:#334155;}
+.intro strong{color:#0f172a;}
+
+.footer-note{margin-top:24px;padding:14px 18px;background:#fff;border:1px solid #cbd5e1;border-radius:4px;font-size:12px;color:#64748b;line-height:1.6;}
+.footer-note strong{color:#1a252f;}
+
+@media print{
+  .filters,.hdr{position:static;}
+  body{background:#fff;}
+  .stat{cursor:default;}
+  table{box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">Validated regulator user needs — Batteries EPR</div>
+  <div class="hdr-sub">DEFRA Discovery 2026 · evidence-backed needs extracted from regulator interviews and validated discovery artefacts</div>
+  <div class="hdr-meta">37 validated needs · 6 regulator roles · Apr–Jun 2026 evidence base</div>
+</div>
+
+<div class="stats">
+  <div class="stat on" data-role="all"><div class="stat-n">37</div><div class="stat-l">All validated needs</div></div>
+  <div class="stat" data-role="ea-cs"><div class="stat-n">4</div><div class="stat-l">EA — Producers / CS</div></div>
+  <div class="stat" data-role="ea-abto"><div class="stat-n">8</div><div class="stat-l">EA — ABTO / ABE</div></div>
+  <div class="stat" data-role="ea-fire"><div class="stat-n">4</div><div class="stat-l">EA — Fire prevention</div></div>
+  <div class="stat" data-role="npwd"><div class="stat-n">10</div><div class="stat-l">NPWD system team</div></div>
+  <div class="stat" data-role="nrw"><div class="stat-n">7</div><div class="stat-l">NRW (devolved)</div></div>
+  <div class="stat" data-role="cross"><div class="stat-n">4</div><div class="stat-l">Cross-regulator</div></div>
+</div>
+
+<div class="filters">
+  <span class="fl">Filter</span>
+  <button class="fb on" data-role="all">All roles</button>
+  <button class="fb" data-role="ea-cs">EA Producers / CS</button>
+  <button class="fb" data-role="ea-abto">EA ABTO / ABE</button>
+  <button class="fb" data-role="ea-fire">EA Fire prevention</button>
+  <button class="fb" data-role="npwd">NPWD system team</button>
+  <button class="fb" data-role="nrw">NRW (devolved)</button>
+  <button class="fb" data-role="cross">Cross-regulator</button>
+</div>
+
+<div class="wrap">
+
+  <div class="intro">
+    <strong>Scope.</strong> All <strong>validated</strong> regulator user needs surfaced across the Batteries EPR Discovery evidence base (Apr–Jun 2026). Each need is anchored to a named interview source or directly observed discovery artefact. Inferred or hypothesis-only needs are excluded. Producer / BCS / ABTO / ABE user needs sit in separate artefacts.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="th-ref tc">#</th>
+        <th class="th-need">User need</th>
+        <th class="th-outcome">So that…</th>
+        <th class="th-role">Role</th>
+        <th class="th-source">Source</th>
+        <th class="th-evidence tc">Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="role-hdr role-ea-cs" data-role="ea-cs"><td colspan="6">EA — Producer Responsibility team (producers &amp; compliance schemes)</td></tr>
+
+      <tr class="need-row" data-role="ea-cs">
+        <td class="ref">1</td>
+        <td class="need"><strong>As a regulator, I need to assess producer compliance against their obligations</strong></td>
+        <td class="outcome">…so that I can identify and enforce against non-compliant producers.</td>
+        <td class="role">EA Producers / CS</td>
+        <td class="source"><a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-cs">
+        <td class="ref">2</td>
+        <td class="need"><strong>As a regulator, I need to identify producers deliberately misclassifying to reduce obligation (large → small)</strong></td>
+        <td class="outcome">…so that I can prevent category-gaming.</td>
+        <td class="role">EA Producers / CS</td>
+        <td class="source"><a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-cs">
+        <td class="ref">3</td>
+        <td class="need"><strong>As a regulator, I need to verify compliance-scheme data quality at the source</strong></td>
+        <td class="outcome">…so that poor data doesn't propagate at scale.</td>
+        <td class="role">EA Producers / CS</td>
+        <td class="source"><a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-cs">
+        <td class="ref">4</td>
+        <td class="need"><strong>As a regulator, I need to catch small producers who exceed the 1-tonne threshold</strong></td>
+        <td class="outcome">…so that they don't operate outside the scheme framework.</td>
+        <td class="role">EA Producers / CS</td>
+        <td class="source"><a href="validated-as-is-journey.md">validated-as-is-journey.md</a>, <a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+      <tr class="role-hdr role-ea-abto" data-role="ea-abto"><td colspan="6">EA — ABTO / ABE treatment &amp; accreditation team</td></tr>
+
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">5</td>
+        <td class="need"><strong>As a regulator, I need to assess ABTO / ABE compliance with Reg 58 (12-week assessment)</strong></td>
+        <td class="outcome">…so that only fit operators are approved.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">6</td>
+        <td class="need"><strong>As a regulator, I need to verify ABTOs / ABEs classify batteries by category and chemistry correctly</strong></td>
+        <td class="outcome">…so that evidence reflects actual treated material.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">7</td>
+        <td class="need"><strong>As a regulator, I need to ensure reported accepted tonnage does not exceed treated tonnage</strong></td>
+        <td class="outcome">…so that I can prevent over-issuing of evidence.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">8</td>
+        <td class="need"><strong>As a regulator, I need to prevent double-reporting of batteries by multiple ABTOs</strong></td>
+        <td class="outcome">…so that evidence reflects genuine treatment once only.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">9</td>
+        <td class="need"><strong>As a regulator, I need to verify evidence issued does not exceed batteries accepted</strong></td>
+        <td class="outcome">…so that I can detect fraudulent over-issuance.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">10</td>
+        <td class="need"><strong>As a regulator, I need to ensure ABTOs / ABEs only report UK waste, not imported waste</strong></td>
+        <td class="outcome">…so that collection obligations aren't met with foreign material.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">11</td>
+        <td class="need"><strong>As a regulator, I need to audit ABTO / ABE record-keeping under Reg 67</strong></td>
+        <td class="outcome">…so that I can verify treatment data is true and complete.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-abto">
+        <td class="ref">12</td>
+        <td class="need"><strong>As a regulator, I need to detect lead-acid batteries mis-classified as portable for evidence targets</strong></td>
+        <td class="outcome">…so that genuine portable recycling gets funded.</td>
+        <td class="role">EA ABTO / ABE</td>
+        <td class="source"><a href="ur-insights.md">ur-insights.md</a>, <a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+      <tr class="role-hdr role-ea-fire" data-role="ea-fire"><td colspan="6">EA — Fire prevention &amp; waste safety</td></tr>
+
+      <tr class="need-row" data-role="ea-fire">
+        <td class="ref">13</td>
+        <td class="need"><strong>As a regulator, I need to track batteries stored under exemption S2 (≤10 t / 6 mo)</strong></td>
+        <td class="outcome">…so that I can manage fire risk below the permit threshold.</td>
+        <td class="role">EA Fire prevention</td>
+        <td class="source"><a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-fire">
+        <td class="ref">14</td>
+        <td class="need"><strong>As a regulator, I need to receive and act on battery-fire incident reports from operators</strong></td>
+        <td class="outcome">…so that I can coordinate fire-safety interventions.</td>
+        <td class="role">EA Fire prevention</td>
+        <td class="source"><a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a>, <a href="ur-insights.md">ur-insights.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-fire">
+        <td class="ref">15</td>
+        <td class="need"><strong>As a regulator, I need to clarify the portable / VRLA classification contradiction</strong></td>
+        <td class="outcome">…so that batteries in uncertain categories aren't mishandled.</td>
+        <td class="role">EA Fire prevention</td>
+        <td class="source"><a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="ea-fire">
+        <td class="ref">16</td>
+        <td class="need"><strong>As a regulator, I need to ensure operators understand their battery-storage and handling obligations</strong></td>
+        <td class="outcome">…so that fire risk is mitigated.</td>
+        <td class="role">EA Fire prevention</td>
+        <td class="source"><a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+      <tr class="role-hdr role-npwd" data-role="npwd"><td colspan="6">NPWD system team / core regulatory functions</td></tr>
+
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">17</td>
+        <td class="need"><strong>As a regulator, I need automated obligation calculations from POM data</strong></td>
+        <td class="outcome">…so that manual calculation workload is eliminated.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">18</td>
+        <td class="need"><strong>As a regulator, I need full registration management (view, approve / reject, edit) for producers, ABTO / ABEs and schemes</strong></td>
+        <td class="outcome">…so that I can maintain a clean register.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">19</td>
+        <td class="need"><strong>As a regulator, I need to accept and validate POM data submissions</strong></td>
+        <td class="outcome">…so that data quality is assured at intake.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">20</td>
+        <td class="need"><strong>As a regulator, I need integrated charging functionality with easily updateable fee structures</strong></td>
+        <td class="outcome">…so that registration and approval fees can be changed without system overhaul.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">21</td>
+        <td class="need"><strong>As a regulator, I need to accept operator waste reports with review / approve / reject / edit workflows</strong></td>
+        <td class="outcome">…so that oversight is embedded in the submission flow.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">22</td>
+        <td class="need"><strong>As a regulator, I need automated system-generated reporting with pre-publication checks</strong></td>
+        <td class="outcome">…so that I can produce reports without manual compilation.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">23</td>
+        <td class="need"><strong>As a regulator, I need user-management tools</strong></td>
+        <td class="outcome">…so that access to the system is auditable.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">24</td>
+        <td class="need"><strong>As a regulator, I need full submission and evidence-upload workflows with complete monitoring access</strong></td>
+        <td class="outcome">…so that evidence tracking is transparent.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">25</td>
+        <td class="need"><strong>As a regulator, I need to track a battery's full journey through the waste / reprocessing lifecycle</strong></td>
+        <td class="outcome">…so that I can understand material flows end-to-end.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="npwd">
+        <td class="ref">26</td>
+        <td class="need"><strong>As a regulator, I need enforcement triggers to surface automatically alongside the legal-resource pipeline</strong></td>
+        <td class="outcome">…so that I can respond proactively rather than reactively.</td>
+        <td class="role">NPWD system team</td>
+        <td class="source"><a href="opportunities.md">opportunities.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+      <tr class="role-hdr role-nrw" data-role="nrw"><td colspan="6">NRW — Producer Responsibility team (Wales, devolved)</td></tr>
+
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">27</td>
+        <td class="need"><strong>As a devolved regulator, I need to see and report on data scoped to my own jurisdiction</strong></td>
+        <td class="outcome">…so that I have independent visibility of Welsh-located compliance.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">28</td>
+        <td class="need"><strong>As an infrequent specialist user, I need a workflow I can pick up and put down without losing context</strong></td>
+        <td class="outcome">…so that I don't have to rebuild expertise every quarter.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">29</td>
+        <td class="need"><strong>As a devolved regulator, I need access to specialist knowledge held at EA</strong></td>
+        <td class="outcome">…so that I can resolve technical questions without losing context.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">30</td>
+        <td class="need"><strong>As a devolved regulator, I need formal cross-agency support mechanisms, not just informal calls</strong></td>
+        <td class="outcome">…so that I can access help reliably.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">31</td>
+        <td class="need"><strong>As a regulator, I need in-system analytics, not bolted-on reports</strong></td>
+        <td class="outcome">…so that I can trust data and avoid fragmented tool-switching.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">32</td>
+        <td class="need"><strong>As a devolved regulator, I need a "help me find the right report" capability, distinct from running reports</strong></td>
+        <td class="outcome">…so that ad-hoc requests don't become a search task.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="nrw">
+        <td class="ref">33</td>
+        <td class="need"><strong>As a small devolved regulator, I need visibility of my accreditation caseload across assessment stages</strong></td>
+        <td class="outcome">…so that I can track progress and avoid slipping work.</td>
+        <td class="role">NRW (devolved)</td>
+        <td class="source"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+      <tr class="role-hdr role-cross" data-role="cross"><td colspan="6">Cross-regulator (EA / SEPA / NRW / NIEA)</td></tr>
+
+      <tr class="need-row" data-role="cross">
+        <td class="ref">34</td>
+        <td class="need"><strong>As a regulator, I need structured cross-jurisdiction data sharing with audit trails</strong></td>
+        <td class="outcome">…so that devolved nations can verify UK totals independently.</td>
+        <td class="role">Cross-regulator</td>
+        <td class="source"><a href="../../shared/capabilities.html">capabilities.html</a> row 21, <a href="REG-nrw-prores.md">REG-nrw-prores.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="cross">
+        <td class="ref">35</td>
+        <td class="need"><strong>As a regulator, I need to coordinate market surveillance with OPSS on battery safety</strong></td>
+        <td class="outcome">…so that product-safety issues are flagged upstream.</td>
+        <td class="role">Cross-regulator</td>
+        <td class="source"><a href="../../shared/capabilities.html">capabilities.html</a> row 26, <a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="cross">
+        <td class="ref">36</td>
+        <td class="need"><strong>As a regulator managing NI compliance, I need native NI / GB data segregation</strong></td>
+        <td class="outcome">…so that I can report separately to the EU under the Windsor Framework.</td>
+        <td class="role">Cross-regulator</td>
+        <td class="source"><a href="../../shared/capabilities.html">capabilities.html</a> row 27</td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+      <tr class="need-row" data-role="cross">
+        <td class="ref">37</td>
+        <td class="need"><strong>As a regulator, I need to flag suspicious evidence-market patterns — lead-acid spikes, anomalous issuance clusters</strong></td>
+        <td class="outcome">…so that I can detect fraud or manipulation.</td>
+        <td class="role">Cross-regulator</td>
+        <td class="source"><a href="../../shared/capabilities.html">capabilities.html</a> row 36, <a href="ur-insights.md">ur-insights.md</a></td>
+        <td class="evidence"><span class="badge badge-val">Validated</span></td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <strong>Provenance.</strong> Validated through Apr–Jun 2026 discovery interviews with EA Producers / CS team, EA ABTO / ABE team, EA fire-prevention officers (3 combined), NPWD system team, NRW Producer Responsibility team. Cross-regulator needs are anchored to validated cells in the <a href="../../shared/capabilities.html">shared capabilities matrix</a>. Producer / BCS / ABTO / ABE user needs are tracked separately and not included here.<br><br>
+    <strong>Related artefacts:</strong> <a href="../../shared/capabilities.html">Regulator capabilities matrix</a> · <a href="../AS-IS_epr_batteries_blueprint.html">AS-IS batteries blueprint</a> · <a href="../../regulator-end-to-end/tube-map.html">Regulator end-to-end tube map</a> · <a href="SUMMARY.md">Insights summary</a>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const filterButtons = document.querySelectorAll('.fb');
+  const statButtons = document.querySelectorAll('.stat');
+  const needRows = document.querySelectorAll('tr.need-row');
+  const roleHdrs = document.querySelectorAll('tr.role-hdr');
+
+  function applyFilter(role){
+    filterButtons.forEach(b => b.classList.toggle('on', b.dataset.role === role));
+    statButtons.forEach(s => s.classList.toggle('on', s.dataset.role === role));
+    needRows.forEach(r => {
+      r.style.display = (role === 'all' || r.dataset.role === role) ? '' : 'none';
+    });
+    roleHdrs.forEach(h => {
+      h.style.display = (role === 'all' || h.dataset.role === role) ? '' : 'none';
+    });
+  }
+
+  filterButtons.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.role)));
+  statButtons.forEach(s => s.addEventListener('click', () => applyFilter(s.dataset.role)));
+})();
+</script>
+
+</body>
+</html>

@@ -3,9 +3,9 @@
 
 ## About this artefact
 
-**Purpose.** A scannable 8-frame narrative showing a Discovery audience what a real large portable battery producer experiences under the current service. Used in workshops and policy / service-team conversations to make the AS-IS pain points concrete and personal, anchored to validated UR evidence (May 2026 BCS + EA fire-prevention + producer interviews; June 2026 EA stakeholder session). Pairs with the [ABTO/ABE storyboard](STORYBOARD_ABTO_AS-IS.md) and the [AS-IS blueprint](AS-IS_epr_batteries_blueprint.html).
+**Purpose.** An 8-frame view of what a large portable battery producer experiences under the current service. For workshops and policy / service conversations. Anchored to validated UR (May 2026 BCS + EA fire-prevention + producer interviews; June 2026 EA stakeholder session). Pairs with the [ABTO/ABE storyboard](STORYBOARD_ABTO_AS-IS.md) and the [AS-IS blueprint](AS-IS_epr_batteries_blueprint.html).
 
-**Scenario.** Anya is a compliance manager at a battery distributor that has just crossed the 1-tonne portable threshold. Over a compliance year she has to: discover the obligation, choose and join a Battery Compliance Scheme (entirely off-system), hand over her data to the BCS, prepare quarterly POM data (sometimes from a warehouse whiteboard), watch invisibly while the BCS submits it to NPWD, wait through the Q1 lockdown gate, receive a scheme-aggregate compliance statement she cannot verify, and pay two separate fees (commercial scheme membership + regulator registration). She never gets her own NPWD view — the scheme is the actor, Anya is the data source.
+**Scenario.** Anya, a compliance manager at a battery distributor, has just crossed the 1-tonne portable threshold. Over the year she joins a BCS off-system, hands her data over, prepares quarterly POM (sometimes from a warehouse whiteboard), waits through the Q1 lockdown, gets a scheme-aggregate compliance statement she can't verify, and pays two separate fees. The scheme is the actor; Anya is the data source.
 
 **Cast.**
 - **Anya** — protagonist; female compliance manager, late 30s, mixed South-Asian heritage. Recurs in frames 1, 3, 4, 6, 7, 8.
@@ -36,13 +36,13 @@ Anya at a desk in a battery distributor's small office. She is looking at a prin
 ```
 
 **Activity summary**
-Anya checks her annual sales summary and realises the business has crossed the 1-tonne portable threshold. She reads "Waste batteries: producer responsibility" on GOV.UK and works out she must use a Battery Compliance Scheme — there is no direct route for large producers.
+Anya spots that her sales have crossed the 1-tonne portable threshold. GOV.UK guidance says large producers must join a BCS — no direct route.
 
 **Backstage activity**
-Nothing happens in NPWD. The regulator has no view of a producer about to cross the threshold.
+Nothing in NPWD. The regulator has no view of a producer crossing the threshold.
 
 **Pain point**
-No interactive eligibility tool. LMT, EV and BESS obligations are not signposted on GOV.UK. Anya self-classifies from policy text and decides to join a scheme with no comparison support. *(Validated: AS-IS Stage 1.)*
+No interactive eligibility tool. LMT, EV and BESS obligations aren't signposted on GOV.UK. Anya self-classifies from policy text. *(Validated: AS-IS Stage 1.)*
 
 ---
 
@@ -58,13 +58,13 @@ A male BCS account manager in his early 40s (white, neat beard, casual shirt) si
 ```
 
 **Activity summary**
-Anya phones the four remaining UK Battery Compliance Schemes to compare offers. There is no comparison tool and no published price. She negotiates a commercial deal, signs a member agreement, and pays a scheme fee.
+Anya phones the four remaining UK BCS to compare offers. No comparison tool, no published prices. She signs a member agreement and pays a scheme fee.
 
 **Backstage activity**
-NPWD has no record. The regulator only learns about Anya's BCS membership when the scheme's annual Member File submission arrives — potentially months later.
+NPWD has no record. The regulator only learns of Anya's BCS membership at the next annual Member File submission — months later.
 
 **Pain point**
-BCS selection is entirely off-system. The handoff from unregulated to regulated status is invisible to the regulator and unsupported for the producer. *(Validated: AS-IS Stage 1.)*
+Scheme selection happens entirely off-system. The handoff from unregulated to regulated is invisible to the regulator and unsupported for the producer. *(Validated: AS-IS Stage 1.)*
 
 ---
 
@@ -80,13 +80,13 @@ Anya at her desk, sliding a small folder of printed documents across the desk to
 ```
 
 **Activity summary**
-Anya completes a Form LIT 10397 approved-person declaration, scans her Companies House certificate, and emails the pack to the BCS. The BCS sets up her record in their own systems and registers her in NPWD on her behalf. She gets a scheme portal login but no NPWD account.
+Anya emails the BCS a signed Form LIT 10397 approved-person declaration and a scanned Companies House certificate. The BCS registers her in NPWD. She gets a scheme portal login, no NPWD account.
 
 **Backstage activity**
-The BCS hand-keys her details into NPWD. The regulator stores her Companies House certificate as a manual attachment, not via a live API. Her approved-person form is filed in a regulator-side Excel delegation tracker. No audit trail.
+The BCS hand-keys her details into NPWD. The certificate is stored as a manual attachment, not via API. The approved-person form sits in an Excel delegation tracker. No audit trail.
 
 **Pain point**
-Anya has no NPWD account and cannot verify her own data. No GOV.UK One Login, no Companies House API, no cross-EPR identity. All three roles — super user, signatory, delegated authority — sit with the BCS. *(Validated: AS-IS Stages 2 and 3.)*
+Anya has no NPWD account and can't verify her own data. No One Login, no Companies House API, no cross-EPR identity. Super user, signatory and delegated authority all sit with the BCS. *(Validated: AS-IS Stages 2 and 3.)*
 
 ---
 
@@ -102,13 +102,13 @@ Anya in a small warehouse storeroom, standing with a clipboard, looking at a whi
 ```
 
 **Activity summary**
-Anya gathers POM data from internal systems each quarter. Imports are sometimes tracked informally on a warehouse whiteboard. She flattens real chemistries (Li-ion, NiMH, Li-poly, alkaline) into NPWD's three permitted categories: lead-acid, NiCd, and "other".
+Anya compiles quarterly POM data — sometimes from a warehouse whiteboard. She pre-formats it to the BCS's required shape, which mirrors NPWD's 2013 MDS template: lead-acid, NiCd, "other". Li-ion, NiMH, Li-poly and alkaline all collapse into "other" before the data leaves her desk.
 
 **Backstage activity**
-The BCS will later receive this data and front-load validation — chasing variances and narrating significant changes to speed regulator approval. Producer-side data hygiene stays invisible to the regulator.
+The BCS front-loads validation, then pastes the figures into the MDS. Producer-side data hygiene and the chemistry-detail loss are invisible to the regulator.
 
 **Pain point**
-NPWD chemistry categories haven't changed in 18 years. There's no way to capture EV, LMT, SLI or the lithium chemistries that now dominate. The scheme absorbs the data-quality burden, so the regulator never sees the underlying mess. *(Validated: AS-IS Stage 4; May & June 2026 UR.)*
+NPWD's chemistry categories haven't changed in 18 years — no place for EV, LMT, SLI or the lithium chemistries that now dominate. The MDS pushes the constraint upstream. *(Validated: AS-IS Stage 4; May & June 2026 UR — "technically it's two chemistries and everything else gets chucked in other.")*
 
 ---
 
@@ -124,13 +124,13 @@ A Black female regulator approval officer in her early 50s (close-cropped natura
 ```
 
 **Activity summary**
-The BCS uploads the Member Detail Submission — a 9-tab Excel workbook covering members, joiners, leavers, POM and waste data. Server-side validation runs automatically. One error in a 176-member file fails the entire submission. The BCS fixes the file offline and re-uploads the whole thing.
+Around 31 October the BCS uploads the annual MDS — a 2013 9-tab Excel covering members, joiners, leavers and headline POM/waste figures. One error in a 176-member file fails the whole upload. The BCS fixes it offline and re-uploads. (The producer's quarterly POM flows on a separate cadence — next frame.)
 
 **Backstage activity**
-The regulator reviews accepted MDS files. Approved member data applies overnight, not immediately. There is no per-member selective correction. Anya, the producer, sees none of this.
+The regulator reviews accepted MDS files. Approved data applies overnight. No per-member selective correction. Anya sees none of this.
 
 **Pain point**
-Anya is structurally invisible — LPs cannot see or verify their POM data in NPWD. The MDS template is 11 years old. The Q1 gate then locks Q2/Q3/Q4 until Q1 is accepted. *(Validated: AS-IS Stage 4.)*
+LPs are structurally invisible — no view of MDS or quarterly POM. The MDS template is 13 years old. One error fails the whole file. *(Validated: AS-IS Stage 4.)*
 
 ---
 
@@ -146,13 +146,13 @@ Anya at her desk, looking at her laptop with crossed arms. The laptop screen sho
 ```
 
 **Activity summary**
-Anya waits. Her data is with the BCS, the BCS's data is in NPWD, and the regulator is reviewing Q1 manually. She has no view of where her submission sits, no automated alert, no expected timeline.
+Anya waits. Her Q1 POM is with the BCS, in NPWD, under manual regulator review. Q2–Q4 are locked until Q1 is accepted. No alert, no expected timeline.
 
 **Backstage activity**
-The regulator reviews Q1, exports to spreadsheet for Reg 66 cross-checks, and applies formulas by hand. SmartView (a separate plugin) supports risk profiling but doesn't notify anyone. A "Desktop Monitoring" Excel sits alongside NPWD as the de facto reconciliation tool.
+The regulator exports Q1 data, applies Reg 66 cross-check formulas by hand, and tracks results in a "Desktop Monitoring" Excel sitting alongside NPWD. SmartView (a separate plugin) supports risk profiling but doesn't notify.
 
 **Pain point**
-Sequential bottleneck — a stalled Q1 review delays a whole year of submissions. No in-year visibility for the producer. Reconciliation lives in grey IT outside NPWD. *(Validated: AS-IS Stages 4–5; June 2026 stakeholder UR confirms the Desktop Monitoring workbook is grey IT.)*
+A stalled Q1 delays the whole year. No in-year visibility for the producer. Reconciliation lives in grey IT. *(Validated: AS-IS Stages 4–5; June 2026 stakeholder UR.)*
 
 ---
 
@@ -168,13 +168,13 @@ Anya at her desk on the phone, listening rather than speaking, expression carefu
 ```
 
 **Activity summary**
-The BCS reconciles BENs against the scheme's aggregate obligation. Anya receives an annual statement from the scheme telling her she's compliant. She cannot see her own contribution, the BENs raised against her tonnage, or any Certificate of Compliance in her name.
+The BCS reconciles BENs against the scheme's aggregate obligation. Anya gets an annual statement saying she's compliant. She can't see her contribution, the BENs raised against her tonnage, or any Certificate of Compliance in her name.
 
 **Backstage activity**
-ABTOs issue BENs to the scheme. The scheme accepts, rejects or transfers them. The regulator reconciles BCS submissions against ABTO Reg 66 data in a separate workbook, not NPWD. Carouseling — repeated issuance against the same physical batteries — is structurally possible. Lead-acid evidence dominates because it's cheaper than genuine collection.
+ABTOs issue BENs to the scheme; the scheme accepts, rejects or transfers. The regulator reconciles BCS submissions against ABTO Reg 66 data in a separate workbook. Carouseling is structurally possible. Lead-acid evidence dominates because it's cheaper than collection.
 
 **Pain point**
-Obligation is a scheme aggregate only. Anya's "compliance" is whatever the scheme tells her it is. The lead-acid distortion (confirmed across all 4 BCS — ~3-4% of POM but ~23% of evidence) means cheap paper crowds out genuine recycling. *(Validated: AS-IS Stage 6; May 2026 cross-BCS UR.)*
+Compliance is whatever the scheme tells Anya it is. Lead-acid distortion (all 4 BCS — ~3–4% of POM, ~23% of evidence) means cheap paper crowds out genuine recycling. *(Validated: AS-IS Stage 6; May 2026 cross-BCS UR.)*
 
 ---
 
@@ -190,25 +190,25 @@ Anya at her desk, head slightly tilted as she compares two paper artefacts side 
 ```
 
 **Activity summary**
-Anya pays the BCS its annual membership fee by BACS (commercial, scheme↔producer). Separately, the regulator issues a quarterly invoice for the regulator-side producer fee, paid by BACS or cheque. WorldPay is only for small producers. There is no consolidated payment view.
+Anya pays the BCS membership fee by BACS (commercial). Separately, the regulator invoices her quarterly for the registration fee, paid by BACS or cheque. WorldPay is small-producer-only. No consolidated view.
 
 **Backstage activity**
-The regulator's finance flows through SSCL/SOP, not NPWD. Refunds — triggered by incorrect amounts, connection errors, or applicants paying as ABTOs before failing criteria — are manual. Of ~1,000 producer/BCS submissions per cycle, about 50 are manually reconciled.
+Regulator finance flows through SSCL/SOP, not NPWD. Refunds (wrong amounts, connection errors, failed ABTO applications) are manual. Of ~1,000 producer/BCS submissions per cycle, ~50 are manually reconciled.
 
 **Pain point**
-Payment is fragmented across three channels (scheme commercial, regulator invoice, WorldPay) and two systems (SSCL and NPWD) that don't talk to each other. NPWD fee tables are stale — they need a supplier change request to update. BCSs paying multiple regimes in one transaction make the batteries portion hard to isolate. *(Validated: AS-IS Stage 8; June 2026 stakeholder UR.)*
+Three channels (scheme, regulator invoice, WorldPay), two systems (SSCL + NPWD), no integration. NPWD fee tables are stale — supplier change request needed to update them. Multi-regime BCS payments make the batteries portion hard to isolate *(inferred)*. *(Validated: AS-IS Stage 8; June 2026 stakeholder UR.)*
 
 ---
 
 ## Structural pain points underlying every frame
 
-These don't sit in one frame — they shape Anya's whole year:
+Cross-cutting issues that shape Anya's whole year:
 
-- **Obligation-timing flaw** — scheme obligation is based on 3-year POM *including the current year*, but discharge deadline is 31 January. Schemes (and therefore Anya's BCS) don't know the true target until partway into January, driving over-collection and stockpiling. WEEE and packaging use a historic period and avoid this. (Validated: May 2026 BCS exit-case interview.)
-- **Workflow lockdown** — battery and packaging systems lock after a submission and require regulator approval before anything else can be done; producer corrections cannot be filed during the 28-day window if a prior submission is still being approved. (Validated: May 2026 BCS interviews.)
-- **API demand is contested across schemes** — two of four BCS building bespoke systems want machine-to-machine integration; two prefer to export, eyeball and verify a file before it goes. The right framing is *support clean, low-friction ingestion (CSV at minimum, API ideally)* rather than a universal API mandate.
-- **Three different EPR ingestion mechanisms** — XML for electricals, CSV for packaging, prescribed template for batteries. A multi-stream scheme has to write three integrations.
-- **NPWD is being decommissioned March 2028** — Anya's compliance journey straddles a forced platform transition. The fourth scheme's view: whatever replaces NPWD must do everything NPWD does at least as well — NPWD itself isn't the problem.
+- **Obligation-timing flaw** — scheme obligation uses 3-year POM *including* the current year, but discharge deadline is 31 January. The target isn't known until partway into January, driving over-collection and stockpiling. WEEE and packaging use a historic period and avoid this. *(May 2026 BCS exit interview.)*
+- **Workflow lockdown** — submissions lock the system until regulator approval. Producer corrections can't be filed during the 28-day window. *(May 2026 BCS interviews.)*
+- **Split API demand** — two of four BCS want machine-to-machine integration; two prefer export-then-eyeball. Framing: *clean, low-friction ingestion (CSV minimum, API ideal)*, not universal API mandate.
+- **Three EPR ingestion formats** — XML (electricals), CSV (packaging), prescribed template (batteries). Multi-stream schemes write three integrations.
+- **NPWD decommission March 2028** — Anya's journey straddles a forced platform transition. Scheme view: a replacement must match NPWD as a floor — NPWD itself isn't the problem.
 
 ---
 
@@ -225,7 +225,7 @@ These don't sit in one frame — they shape Anya's whole year:
 | 7 | Reconciliation | "Am I actually compliant?" | "Is this lead-acid genuine?" | Scheme-aggregate obscures truth |
 | 8 | Payment | "Two invoices, no view" | "50 reconciliations per cycle" | Three channels, two systems |
 
-The single thread across frames 3–8 is that **the large producer is structurally invisible in their own compliance journey** — the scheme is the actor, the producer is the data source. Replacement service design needs to decide whether to preserve, reduce, or invert this invisibility.
+Across frames 3–8, **the large producer is structurally invisible in their own compliance journey** — the scheme is the actor, the producer the data source. Replacement service design must decide whether to preserve, reduce or invert this.
 
 ---
 

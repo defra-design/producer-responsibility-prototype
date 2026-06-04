@@ -3,7 +3,74 @@
 
 End-to-end view of the AS-IS packaging EPR service. Each stage is broken into sub-stages with a consistent five-block structure: **Description · Producer activity · Systems & tools · Data created / recalled · Backstage processing · Pain points**. Bullets and quotes preserved verbatim where useful; light cleanup of repetitions and typos.
 
-**Provenance.** Source: workshop notes and stakeholder sessions, May–June 2026.
+**Provenance.** Sources:
+- Workshop notes and stakeholder sessions, May–June 2026
+- **Regulator Grey IT Mapping — Round 1 (Feb 2026)** — Fia Virtala, Equal Experts / Esynergy. 7 NIEA spreadsheets + 14 EA spreadsheets + 1 PowerBI report, covering Enrolment, Registration (Direct & Schemes), Packaging data, Fee calculations, Allocations, Audit & risk scoring.
+
+---
+
+## Cross-cutting finding — Regulator Grey IT in the pEPR space
+
+Grey IT — the off-service spreadsheets and PowerBI reports built by regulator teams to bridge gaps in RPD — is so structural to the day-to-day running of the service that it warrants its own section before the per-stage detail. The eight findings below were established in the Feb 2026 mapping round and inform every backstage / regulator / systems / pain-point chip in the blueprint that carries the `Grey IT R1 · Feb 2026` badge.
+
+### 1. Spreadsheets all hold copies of RPD (and finance) data — none reflect the live service
+- NIEA source curated RPD data from the "Master spreadsheet" on SharePoint
+- EA source raw RPD data from the "Raw data dump" on SharePoint (R-script pipeline)
+- Both also copy across data from various RPD reporting outputs
+- Risk: different teams work from different snapshots; *"Everyone is working on different copies of data. There's copies everywhere."* · *"If you ask one person a question, they will give you a different answer than the next so there is no single source of truth."*
+
+### 2. Many spreadsheets have workflow and case management elements
+RPD provides no native workflow or casework capability. Regulators have hand-built it into spreadsheets:
+- **Assignee** — who owns a specific producer or piece of work
+- **Free-text comments** — for case workers to detail progress / actions
+- **Status** — so the case worker can see where a task sits and prioritise
+- **Flag** — cases that need further action
+- **Decisions / outcomes** — cases may move on to other teams when completed or be removed from the workflow
+- *"There is no support for our casework on RPD. We have had to build our own spreadsheets for that."*
+
+### 3. Spreadsheets create a centralised view of a producer manually
+Regulators need a linear view of a producer's progress through the service — submissions / re-submissions completed, checks done, fees paid. RPD doesn't provide it. They build it in a spreadsheet with columns: Org Name · Organisation ID · Packaging data status · PRNs bought · CoC received? · CoC Approved? · Compliant.
+- *"There is no single view of a producer on RPD. I need this, to be able to work efficiently on checks, compliance and producer support."*
+
+### 4. Spreadsheets retain historical data — RPD removes it after 6 months
+- Comparison between submission windows and years is critical in compliance work
+- Many spreadsheets have tabs for previous events and submissions
+- Need to compare what a producer submitted previous year for consistency and to flag deviances
+- The raw-data role is partly to retain data beyond the 6-month RPD cut-off
+- *"We rely on data dumps stored on Sharepoint to access historical data for our compliance work. It's not on RPD."*
+
+### 5. Spreadsheets track re-submissions — RPD has no audit trail
+- RPD re-submission overwrites the previous data set; no indication of what's changed
+- Grey-IT "Resubmission Packaging Data Accuracy Check", "Packaging Data RESUBMISSIONS Calculator", "Scheme RESUBMISSION Fee Calculator" sheets keep the before/after audit trail
+- *"RPD lack critical audit trails, data is overwritten, which undermines our compliance work."*
+
+### 6. Payment data is critical for checks and compliance
+- Finance data is a critical part of compliance — fee payments, refunds, status checks
+- Payments are manually checked in finance spreadsheets; status is added to the tracking sheets
+- RPD has no connection to FSS — the only system that logs BACS payments (the majority channel)
+- *"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."*
+- "PR Refunds 2026" spreadsheet captures: Company · Fee Type · Date Refund Requested · Cheque/BACS · Receipt Number · Quarter · Refund Amount · Date Refund Issued · Comments
+
+### 7. FAME (Companies House) data is integrated into spreadsheets for checks
+- FAME data cross-checks producer details with Companies House
+- Used for registration and re-submission checks (approved persons, company details)
+- Checks are critical to ensure submissions are legal (linked to APs and verified companies)
+- RPD does not integrate fully with the CH API — FAME data is downloaded from a third-party tool and imported manually
+- *"I need FAME data to check compliance, but currently it's all done manually outside the RPD service."*
+
+### 8. No 1-to-1 correlation between process and spreadsheet — modular mix-and-match
+- Many processes involve multiple spreadsheets, depending on the task
+- Data also accessed / copied from RPD direct, and from RPD PowerBI reports (sparingly — used to spot-check data that may be more up-to-date than the Master spreadsheet)
+- Bespoke PowerBI reports also used by EA (advanced risk auditing, cross-data checks)
+- *"We don't use all of these templates for every submission; we mix and match the ones we need."* · *"It's meant to be quite modular, so if a resubmission only involves the registration data or the packaging data, we will only use the relevant checkers."*
+
+### Key differences: EA vs NIEA
+
+| | **EA** | **NIEA** |
+|---|---|---|
+| **Compliance work** | Wider and more complex: audit & risk reports combining intelligence on individual producers; advanced packaging-data accuracy checks; cross-check / query org data with H1/H2 + RAM calculations and comparisons | More focused on individual producers: small regulator, case workers have "their own" producers; individual case-worker spreadsheets alongside shared sheets |
+| **Data source** | "Raw data dump" on SharePoint — Master spreadsheet too curated; works with raw data via R-script pipeline | "Master spreadsheet" on SharePoint — curated extract; sufficient for current needs |
+| **Scheme focus** | Dedicated scheme management; off-service calculation tools | Less focus on scheme management — NIEA currently has one scheme in NI |
 
 ---
 

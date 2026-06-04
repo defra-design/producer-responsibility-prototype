@@ -164,6 +164,9 @@ body[data-zoom="overview"] .fp{display:none}
 body.pain-hidden .chip.c-pain,
 body.pain-hidden .chip.c-gap{display:none}
 
+/* ─── EVIDENCE-SOURCE BADGES ─── */
+.val-badge-greyit{display:inline-block;background:#0b6b3a;color:#e6fff1;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:middle;letter-spacing:0.04em;text-transform:uppercase;line-height:1.5;cursor:text;user-select:text}
+
 /* ─── STAGE BG ────────────────────────── */
 .s1{background:var(--s1)} .s2{background:var(--s2)} .s3{background:var(--s3)}
 .s4{background:var(--s4)} .s5{background:var(--s5)} .s6{background:var(--s6)} .s7{background:var(--s7)}
@@ -555,6 +558,11 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">Anomaly flags raised for regulator monitoring</span>
         <span class="chip c-sys">MYC events flagged as ObligationChange / LiabilityChange / CombinedChange; sent to PayCal for recalculation</span>
         <span class="chip c-gap">RPD and PowerBI are separate systems — no integrated analytical view</span>
+        <span class="chip c-gap">Regulator runs casework <em>outside</em> RPD in a stack of grey-IT spreadsheets (assignee, comments, status, flag, decision fields all hand-built)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">EA pulls a "Raw data dump" from RPD via R-script pipeline into SharePoint; NIEA pulls a curated "Master spreadsheet". Two regulators, two data sources, neither live<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">FAME (Companies House) data report is downloaded from a third-party tool and imported into spreadsheets manually for AP / org-details checks — RPD does not integrate fully with the CH API<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">Re-submissions overwrite previous data in RPD — no audit trail. Grey-IT "Resubmission Checker" sheets keep the before/after comparison<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">No single producer view in RPD — regulators rebuild it in spreadsheets (Org Name · Org ID · packaging data status · PRNs bought · CoC received? · CoC approved? · Compliant)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">PackUK sends verified data to PayCal</span>
@@ -565,6 +573,9 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">FSS / LAPS issue LA invoices and record payments from grant pool</span>
         <span class="chip c-sys">Funds distributed to local authorities via LAPS/FSS</span>
         <span class="chip c-sys">DEFRA Finance reconciles national payment records</span>
+        <span class="chip c-gap">RPD has no connection to FSS — the only system that logs BACS payments (the majority channel). Regulator manually cross-checks BACS in a separate finance spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">Refunds tracked in a "PR Refunds 2026" spreadsheet (Company · Fee Type · Date refund requested · Cheque/BACS · Receipt · Refund amount · Date refund issued) — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">Linking a BACS payment to the right producer is hard when the producer's reference is missing or wrong — manual sifting through the FSS list<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">Accredited reprocessors/exporters (AATF/AE) issue PRNs/PERNs</span>
@@ -580,6 +591,10 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">Certificate / Statement of Compliance issued by regulator</span>
         <span class="chip c-sys">Non-compliant producers flagged in regulator dashboard</span>
         <span class="chip c-sys">Enforcement queue managed by EA case management</span>
+        <span class="chip c-gap">RPD removes all data (except "pending" states) from view after 6 months — historical compliance comparison only possible from SharePoint-stored data dumps<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based calculations, H1/H2 comparisons, cross-data checks — outside RPD<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">NIEA case workers each own "their" producers — small regulator, individual producer-profile spreadsheets alongside shared sheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap">No 1-to-1 correlation between process and spreadsheet — modular mix-and-match depending on whether the task is registration data, packaging data, allocations or resubmission<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
     </div>
   </div>
@@ -716,6 +731,10 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">Helpdesk / CRM (e.g. Zendesk)</span>
         <span class="chip c-sys">Data Lake &amp; PowerBI — analytics and reporting</span>
         <span class="chip c-sys">GOV.UK Notify — decision and confirmation emails</span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — EA "Raw data dump" (R-script pipeline) on SharePoint<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — NIEA "Master spreadsheet" (curated RPD extract) on SharePoint<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — FAME data report (Companies House cross-check, manual 3rd-party download)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — Registration / Packaging-data accuracy checkers, Resubmission checkers, Resubmission Fee Calculator (spreadsheets)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">PackUK producer portal</span>
@@ -726,6 +745,8 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">FSS — funding and grant distribution</span>
         <span class="chip c-sys">Compliance Scheme Portal — group invoices and member reconciliation</span>
         <span class="chip c-sys">Helpdesk systems (ServiceNow, Zendesk)</span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — Finance team BACS spreadsheet (manual link of BACS payments to producer reference)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — "PR Refunds 2026" tracking spreadsheet (manual refund workflow)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">NPWD — National Packaging Waste Database (PRN/PERN issuance + allocation)</span>
@@ -739,6 +760,9 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">Compliance monitoring dashboard</span>
         <span class="chip c-sys">NPWD — evidence verification</span>
         <span class="chip c-sys">Public register — enforcement decisions</span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — Bespoke EA PowerBI reports (RAM-based audit, H1/H2 cross-checks, advanced risk auditing)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — NIEA case-worker individual producer spreadsheets (one per producer assigned to a case worker)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — SharePoint historical data dumps (beyond 6-month RPD cut-off)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
     </div>
   </div>
@@ -782,6 +806,13 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-pain">H1/H2 cadence — no in-year visibility for regulators</span>
         <span class="chip c-pain">Delay in data coming through to regulators</span>
         <span class="chip c-pain">Master list of producers (CSV) managed by regulator — outside RPD</span>
+        <span class="chip c-pain"><em>"Everyone is working on different copies of data. There's copies everywhere."</em> — no single source of truth across regulator teams<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain"><em>"If you ask one person a question, they will give you a different answer than the next so there is no single source of truth."</em><span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain"><em>"There is no support for our casework on RPD. We have had to build our own spreadsheets for that."</em> — assignee, comments, status, flags, decisions all live in grey IT<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain"><em>"There is no single view of a producer on RPD. I need this, to be able to work efficiently on checks, compliance and producer support."</em><span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain"><em>"RPD lack critical audit trails, data is overwritten, which undermines our compliance work."</em> — resubmissions overwrite previous data; before/after comparison lives in spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain"><em>"I need FAME data to check compliance, but currently it's all done manually outside the RPD service."</em> — RPD does not integrate fully with Companies House API<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">Grey-IT stack is modular: regulators "mix and match" sheets per task (resubmission · registration · packaging data · allocation)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-mot">Am I officially registered AND submitted? — relief when registration number arrives</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -796,6 +827,8 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-pain">NPWD being phased out in 2026 — transitioning to RPD long term</span>
         <span class="chip c-pain">Fee payments held outside NPWD — no single financial view</span>
         <span class="chip c-pain">Uncertainty around future cost increases and impact on profitability</span>
+        <span class="chip c-pain"><em>"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."</em> — RPD has no FSS connection<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">Refunds tracked in a "PR Refunds 2026" spreadsheet — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-mot">Do I clearly understand what I owe? — confusion at first NoL is common</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -816,6 +849,10 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-pain">Fear of inadvertent non-compliance due to complex rules</span>
         <span class="chip c-pain">Compliance certificate process not fully automated — delayed</span>
         <span class="chip c-pain">Non-compliance discovered late — producers not warned when At Risk</span>
+        <span class="chip c-pain"><em>"We rely on data dumps stored on Sharepoint to access historical data for our compliance work. It's not on RPD."</em> — RPD removes data from view after 6 months<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based, H1/H2 comparisons, cross-data checks — entirely outside RPD<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">NIEA case workers own "their own" producers in individual spreadsheets — small-regulator workflow without system support<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">EA pulls data via R-script pipeline (raw data dump); NIEA uses curated Master spreadsheet. Devolved divergence means different regulators see different shapes of the same data<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-mot">Am I officially compliant? — the green tick / certificate is the relief moment</span>
       </div></div>
     </div>
@@ -847,6 +884,12 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-opp">Automated free-rider detection via Companies House cross-reference</span>
         <span class="chip c-opp">Credit-card payment option for registration fees</span>
         <span class="chip c-opp">Bring MYC workflow into the same journey — handle joiner / leaver / data-driven changes with one form</span>
+        <span class="chip c-opp">Built-in workflow / case management for regulators — assignee, comments, status, flag, decision fields native to the service (retire grey-IT casework sheets)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Single producer view in-service — Org Name · Org ID · packaging data status · PRNs bought · CoC received / approved · Compliant — replaces manually-built spreadsheet rows<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Full Companies House API integration — kill the manual FAME-data download / import loop<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Versioned submission history with diff view — show what changed on resubmission rather than overwriting<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Indefinite historical data retention — remove the 6-month cut-off that pushes compliance work to SharePoint<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Single source of truth — one live producer record visible to every regulator, devolved or otherwise (replace EA "raw data dump" + NIEA "Master spreadsheet" divergence)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Fee forecast tool — let producers see projected liability before NoL</span>
@@ -856,6 +899,8 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-opp">Unified view: combine PackUK fee data and NPWD evidence</span>
         <span class="chip c-opp">Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution</span>
         <span class="chip c-opp">Smooth submission load before the deadline — automated reminders and progressive disclosure of obligations</span>
+        <span class="chip c-opp">Live BACS / payment ↔ producer linkage — kill the manual "sift the FSS list for the right reference" workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">In-service refund workflow with audit trail — replace the "PR Refunds 2026" spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Official cost calculator — replace producers' own Excel forecasts</span>
@@ -870,6 +915,8 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-opp">Automated compliance status update when evidence verified</span>
         <span class="chip c-opp">Proactive 'At Risk' alert — notify producers before deadline</span>
         <span class="chip c-opp">Automated enforcement triggers based on data flags</span>
+        <span class="chip c-opp">Embedded compliance analytics — RAM-based, H1/H2 comparisons, cross-data checks built into the service (retire EA bespoke PowerBI)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Producer-portfolio assignment in-service — case workers can have "their own" producers natively, with shared visibility (replaces NIEA-style individual spreadsheets)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
     </div>
   </div>
