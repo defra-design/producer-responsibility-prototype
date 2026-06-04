@@ -61,6 +61,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
 .ps-hmw{margin-top:12px;background:#f8fafc;border-left:3px solid #2e86c1;padding:9px 12px;border-radius:0 3px 3px 0;}
 .ps-hmw .ps-label{color:#1a5276;}
 .ps-hmw .ps-body{font-size:13px;font-style:italic;color:#1a2332;font-weight:500;}
+.ps-hmw ul{margin:4px 0 0;padding:0 0 0 18px;list-style:disc;}
+.ps-hmw li{font-size:13px;font-style:italic;color:#1a2332;font-weight:500;margin-top:4px;line-height:1.5;}
+.ps-hmw li:first-child{margin-top:0;}
+.ps-hmw-src{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em;margin-top:8px;font-style:normal;}
+.ps-hmw-src a{color:#64748b;text-decoration:none;border-bottom:1px solid #cbd5e1;}
+.ps-hmw-src a:hover{color:#0f172a;border-bottom-color:#1a5276;}
+.ps-hmw-note{font-size:11px;color:#92400e;background:#fef3c7;padding:5px 8px;border-radius:3px;margin-top:8px;font-style:normal;font-weight:600;}
 
 .ps-evi{margin-top:10px;font-size:11px;color:#64748b;line-height:1.5;}
 .ps-evi a{color:#1a5276;text-decoration:none;border-bottom:1px solid #cbd5e1;}
@@ -117,7 +124,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-01</span><div class="ps-title">Large producers are invisible in their own compliance journey</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">LPs registered via a BCS have no NPWD account ("we don't encourage that"). All three roles — super user, signatory, delegated authority — sit with the BCS. The producer can't see what's submitted in their name or verify it.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">The scheme is the actor; the producer is the data source. LPs can't query, correct or escalate. A 176-member MDS failure is invisible to the member it concerns.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…give large producers their own view of every submission the BCS makes on their behalf — with the ability to query, comment or escalate — so the producer is in the loop without taking over the scheme's role?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>help large producers verify and trust submissions made by their BCS on their behalf</li>
+            <li>enable producers to have better visibility of their compliance</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §1</div>
+        </div>
         <div class="ps-evi"><a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a> · <a href="validated-as-is-journey.md">validated-as-is-journey.md</a> · <a href="../STORYBOARD_LP_AS-IS.md">STORYBOARD_LP_AS-IS.md</a></div>
       </div>
 
@@ -125,7 +138,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-02</span><div class="ps-title">The identity model can't represent who's actually using the service — and there's no common platform behind it</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">Static 6-digit PINs, no GOV.UK One Login, no MFA, no DP-level credential. PIN reset runs on paper to the registrant's address — even when a Delegated Person is the actual user. No Companies House API check at registration. No cross-EPR identifier across batteries, packaging and WEEE — each regime maintains its own siloed identity, fee and onboarding capability with no shared platform behind them.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">The credential goes to the wrong person. Annual cadence × static PIN stalls every SP renewal by a week. Producers manage three separate logins, fees and forms across regimes; multi-regime schemes write three separate integrations. Data already provided in one regime can't be reused in another.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…replace the static-PIN identity model with GOV.UK One Login, DP-level credentials and Companies House API verification — sitting on a common EPR platform / shared identity capability that issues a single producer identifier across batteries, packaging, WEEE and adjacent regimes (DWT, hazardous waste) — so the system recognises both the user and the producer once, across all regimes?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>ensure producers have access to contextual services</li>
+            <li>ensure any tasks can be handled any authorised person</li>
+            <li>interact with adjacent regimes (packaging EPR, DWT, WEEE, hazardous waste returns)</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §3, §4, §5</div>
+        </div>
         <div class="ps-evi"><a href="validated-as-is-journey.md">validated-as-is-journey.md</a> · June 2026 EA stakeholder UR · <a href="../STORYBOARD_SP_AS-IS.md">STORYBOARD_SP_AS-IS.md</a> · <a href="opportunities.md">opportunities.md</a> §3, §5</div>
       </div>
 
@@ -133,7 +153,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-07</span><div class="ps-title">The consultant-as-DP layer is structurally invisible</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">A small consultancy shadow-administers a large fraction of SPs — submitting POM under producer names, holding records in its own system. No permission model captures the consultant-producer link.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Concentration risk is invisible. The regulator can't see who's actually using the service, can't enforce on the operational tier, can't batch DP-level work.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…recognise the Delegated Person relationship in the identity model — with explicit consultant-producer links, role-based permissions and audit trails?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>ensure any tasks can be handled any authorised person</li>
+            <li>give regulators appropriate access to data and services based on their role and permissions</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §4</div>
+        </div>
         <div class="ps-evi">June 2026 EA stakeholder UR · <a href="../STORYBOARD_SP_AS-IS.md">STORYBOARD_SP_AS-IS.md</a></div>
       </div>
 
@@ -148,7 +174,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-03</span><div class="ps-title">Chemistry categories don't match reality</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">NPWD captures three portable buckets — lead-acid, NiCd, "other". Li-ion, NiMH, Li-poly, alkaline all collapse into "other". MDS template from 2013. EU 2023/1542 needs five categories plus chemistry-specific fields.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Risk profiling is blind to chemistries that dominate the market. Lead-acid distortion (3–4% POM, 23% evidence) invisible at chemistry level.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…make chemistry a first-class entity end-to-end (POM → recovered material) so the regime tracks the materials that actually matter for fire risk, critical-minerals recovery and EU alignment?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>handle the more complex battery chemistry data needed to meet EUBR</li>
+            <li>handle the more complex battery chemistry data needed to meet fire risks / harm (not just compliance)</li>
+            <li>help producers and ABTOs submit more granular data</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §2, §6</div>
+        </div>
         <div class="ps-evi"><a href="../AS-IS_producer-data-npwd.md">AS-IS_producer-data-npwd.md</a> · <a href="ur-insights.md">ur-insights.md</a> · <a href="REG-eu-regulation-2023-1542.md">REG-eu-regulation-2023-1542.md</a></div>
       </div>
 
@@ -156,7 +189,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-05</span><div class="ps-title">The Q1 gate stalls a whole year of submissions</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">Quarterly POM is sequentially locked — Q2/Q3/Q4 can't be submitted until Q1 is accepted. Q1 review is manual. No alert, no timeline, no in-year producer visibility.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">A stalled Q1 delays a year of data. Regulator review capacity is the bottleneck for the whole regime.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…replace the Q1-gated quarterly lockdown with continuous, validated data flow — producers see their position live, anomalies surface automatically?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>provide relevant, timely data and insights for regulators</li>
+            <li>enable producers to have better visibility of their compliance</li>
+            <li>reduce reliance on systems outside of the digital service to do tasks that should be within</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §1, §5</div>
+        </div>
         <div class="ps-evi"><a href="../AS-IS_epr_batteries_blueprint.html">AS-IS_epr_batteries_blueprint.html</a> · May 2026 BCS interviews</div>
       </div>
 
@@ -164,7 +204,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-06</span><div class="ps-title">SP-to-LP threshold detection is reactive</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">One annual NPWD report is the only mechanism catching SPs who cross 1 tonne. No real-time alert. No interactive eligibility tool at entry — producers self-classify from policy text.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Producers spend months in the wrong regime undetected. Misclassification goes unchecked. The transition compliance position is undefined.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…detect threshold crossings in real time and define an in-service transition path — so producers move between SP and LP before, not after, their compliance position breaks?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>help regulators detect fraud / risk</li>
+            <li>help identify anomalies in submitted data</li>
+            <li>help producers understand the requirements</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §2, §3</div>
+        </div>
         <div class="ps-evi">June 2026 EA stakeholder session · <a href="REG-ea-producers-cs.md">REG-ea-producers-cs.md</a></div>
       </div>
 
@@ -179,7 +226,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-04</span><div class="ps-title">The most important reconciliation lives outside the system of record</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">Reg 66 cross-checks and BCS-vs-ABTO reconciliation live in a "Desktop Monitoring" Excel outside NPWD. SmartView is a separate plugin. Discrepancies trigger SharePoint files and email chases.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Regulatory truth is incomplete. Reconciliation depends on individual officer knowledge of where data sits. Devolved regulators can't see UK-level reconciliation.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…bring grey-IT reconciliation into the system of record as a first-class system function, so the regulatory truth lives in the regulator's primary tool?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>reduce reliance on systems outside of the digital service to do tasks that should be within</li>
+            <li>provide relevant, timely data and insights for regulators</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §5</div>
+        </div>
         <div class="ps-evi"><a href="stakeholder-call-opportunities.md">stakeholder-call-opportunities.md</a> · <a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></div>
       </div>
 
@@ -187,7 +240,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-08</span><div class="ps-title">Reg 67 record-keeping isn't enforceable</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">Reg 67 is not a Condition of Approval. Records sit in email, paper, consultant systems — not NPWD. ABTO/ABEs operate without battery-specific appropriate-measures guidance (drafted late 2025, awaiting sign-off).</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">When a question arises, the regulator has no system view of what records exist. No published battery-specific standard to lean on.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…bring producer and operator records inside the system of record — with defined format, retention policy and audit access?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>reduce reliance on systems outside of the digital service to do tasks that should be within</li>
+            <li>allow Producers &amp; BCSs to submit valid data more easily</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §3, §5 (closest fits)</div>
+          <div class="ps-hmw-note">Gap: opportunities.md doesn't yet name an HMW for Reg 67 enforceability or operator record-keeping inside the system of record. Worth raising at the next opportunity session.</div>
+        </div>
         <div class="ps-evi"><a href="REG-ea-abto-abe-treatment.md">REG-ea-abto-abe-treatment.md</a> · <a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a></div>
       </div>
 
@@ -195,7 +255,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-09</span><div class="ps-title">Evidence notes can't be amended — carouseling is possible</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">BENs can't be amended after issue. No acceptance date or accepter recorded. No cross-reference between notes issued and treatment volumes. Same batteries can have evidence raised more than once.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Compliant evidence doesn't confirm genuine recycling. Lead-acid distortion (3–4% POM, 23% evidence; £5,600/t vs £1,200/t) crowds out lithium investment.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…tie every BEN to traceable physical material with a chemistry chain-of-custody, with amendment paths the regulator can audit?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>track the battery journey through the waste / reprocessing lifecycle</li>
+            <li>allow regulators to manage their workflow</li>
+            <li>help regulators detect fraud / risk</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §2, §4, §6</div>
+        </div>
         <div class="ps-evi">May 2026 cross-BCS UR · <a href="ur-insights.md">ur-insights.md</a> · <a href="stakeholder-call-opportunities.md">stakeholder-call-opportunities.md</a></div>
       </div>
 
@@ -210,7 +277,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-10</span><div class="ps-title">Devolved regulators have no joined-up view</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">EA can't see submissions from sites in other devolved nations. NRW phones EA for specialist knowledge. No agreed cross-jurisdiction sharing standard, no audit trail, no devolved analytics. NI is structurally invisible.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Discrepancies sit unreconciled. NI can't report to the EU under the Windsor Framework from the current system.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…give every regulator the right view of UK and jurisdiction-scoped data, with audited sharing and in-system analytics — so devolved oversight isn't dependent on individual phone calls?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>increase knowledge sharing across regulators</li>
+            <li>provide relevant, timely data and insights for regulators</li>
+            <li>give regulators appropriate access to data and services based on their role and permissions</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §4, §5, §6</div>
+        </div>
         <div class="ps-evi"><a href="REG-nrw-prores.md">REG-nrw-prores.md</a> · <a href="../../shared/capabilities.html">capabilities.html</a> rows 21, 26, 27</div>
       </div>
 
@@ -218,7 +292,14 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-11</span><div class="ps-title">Operational harm sits outside the regime's data</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">Li-ion fires occur weekly in the waste system. Storage exemptions (≤10 t / 6 months) have limited visibility. Fire incidents go to multiple bodies with no central pathway. EV packs separated by ATFs have no onward route.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">The regime tracks compliance, not harm. The most-cited UR intervention (separate kerbside collection) can't be assessed against current data. EV packs sit stranded.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…make the service part of reducing operational harm — fires, exempt storage, chemistry signals, traction-battery routing?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>gather relevant battery fire risk data</li>
+            <li>handle the more complex battery chemistry data needed to meet fire risks / harm (not just compliance)</li>
+            <li>allow regulators see wider waste activity</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §4, §6</div>
+        </div>
         <div class="ps-evi"><a href="REG-ea-fire-prevention.md">REG-ea-fire-prevention.md</a> · <a href="../../shared/capabilities.html">capabilities.html</a> · <a href="ur-insights.md">ur-insights.md</a></div>
       </div>
 
@@ -226,7 +307,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-12</span><div class="ps-title">Payment is fragmented across three channels</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">LPs pay BCS commercial + regulator quarterly invoice (BACS/cheque); SPs use WorldPay; ABTO/ABEs pay direct with no invoice. Finance flows via SSCL/SOP, not NPWD. Fee tables stale — supplier change request needed. ~50 of ~1,000 submissions per cycle manually reconciled.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">ABTO assessment clocks wait on manual cheque verification. Fee changes slow. Refunds off-system.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…consolidate payment into a single integrated channel (GOV.PAY on CDP) with regulator-configurable fee tables?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>ensure consistant payment channel for all users</li>
+            <li>ensure the service can evolve as policy changes</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §5, §7</div>
+        </div>
         <div class="ps-evi">June 2026 stakeholder UR · <a href="REG-npwd-system-team.md">REG-npwd-system-team.md</a></div>
       </div>
 
@@ -234,7 +321,13 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;fo
         <div class="ps-hdr"><span class="ps-id">PS-13</span><div class="ps-title">Every journey straddles a forced platform transition</div></div>
         <div class="ps-field"><div class="ps-label">Observation</div><div class="ps-body">NPWD decommissions March 2028. EU 2023/1542 obligations land before, on or after — battery passport from Feb 2027, recycled-content targets from 2031, element-level recycling from Dec 2027 in NI.</div></div>
         <div class="ps-field"><div class="ps-label">Impact</div><div class="ps-body">Discovery decisions now constrain a Beta build that must launch into a moving regulatory environment. SPs are least likely to discover the change in time.</div></div>
-        <div class="ps-hmw"><div class="ps-label">How might we</div><div class="ps-body">…design the replacement service to land before March 2028, support GB and NI paths, and evolve as EU implementing acts and Defra policy continue to land?</div></div>
+        <div class="ps-hmw"><div class="ps-label">How might we</div>
+          <ul>
+            <li>ensure the service can evolve as policy changes</li>
+            <li>interact with adjacent regimes (packaging EPR, DWT, WEEE, hazardous waste returns)</li>
+          </ul>
+          <div class="ps-hmw-src">Source: <a href="opportunities.md">opportunities.md</a> §5</div>
+        </div>
         <div class="ps-evi">Hard constraint per <a href="../CLAUDE.md">CLAUDE.md</a> · <a href="REG-eu-regulation-2023-1542.md">REG-eu-regulation-2023-1542.md</a></div>
       </div>
 
