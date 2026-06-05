@@ -99,7 +99,18 @@
       "Bash(grep '\\\\.md$')",
       "Bash(git ls-files *)",
       "Bash(git commit -q -m 'Stop publishing internal SD discovery artefacts *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(python3 /tmp/git-filter-repo --force --invert-paths --path app/views/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html --path app/views/SD/CircularEconomy/batteries/npwd_key_screen_flow.html --path app/views/SD/CircularEconomy/batteries/npwd_key_journeys.html --path app/views/SD/CircularEconomy/batteries/STORYBOARD_LP_TO-BE.md --path-glob app/views/SD/CircularEconomy/batteries/insights/*.md)",
+      "Bash(grep -ioE '\\\\.[a-z0-9]+$')",
+      "Bash(grep -iE '\\\\.\\(png|jpe?g|gif|svg|webp|avif\\)$')",
+      "Bash(grep -icE '\\\\.\\(png|jpe?g|gif|svg|webp|avif\\)$')",
+      "Bash(git add *)",
+      "Bash(grep -vxFf /tmp/sd_remove_list.txt)",
+      "Bash(grep -c '\\\\.html$' /tmp/sd_stays.txt)",
+      "Bash(grep -icE '\\\\.\\(png|jpe?g|gif|svg|webp|avif\\)$' /tmp/sd_stays.txt)",
+      "Bash(echo \" html: $\\(grep -c '\\\\.html$' /tmp/sd_stays.txt\\) | images: $\\(grep -icE '\\\\.\\(png|jpe?g|gif|svg|webp|avif\\)$' /tmp/sd_stays.txt\\)\")",
+      "Bash(grep -viE '\\\\.\\(html|png|jpe?g|gif|svg|webp|avif\\)$' /tmp/sd_stays.txt)",
+      "Bash(git commit -q -m 'Publish only curated SD artefacts; untrack the rest *)"
     ],
     "additionalDirectories": [
       "/tmp",
