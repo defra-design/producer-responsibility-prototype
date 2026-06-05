@@ -77,10 +77,26 @@ Procfile
 docker-compose.yml
 
 # ------------------------------------------------------------
-# Internal SD discovery artefacts — kept locally, not published
+# Internal SD design work — publish only a curated allowlist.
+# Everything under app/views/SD/ is ignored EXCEPT:
+#   - all image files (storyboard / screen images), any depth
+#   - the specific curated HTML artefacts listed below
+# To publish another file, add a matching "!" re-include line.
 # ------------------------------------------------------------
-app/views/SD/CircularEconomy/packaging/TO-BE_epr_packaging_blueprint.html
-app/views/SD/CircularEconomy/batteries/npwd_key_screen_flow.html
-app/views/SD/CircularEconomy/batteries/npwd_key_journeys.html
-app/views/SD/CircularEconomy/batteries/STORYBOARD_LP_TO-BE.md
-app/views/SD/CircularEconomy/batteries/insights/*.md
+/app/views/SD/**
+# allow git to descend into every sub-directory
+!/app/views/SD/**/
+# keep all images anywhere under SD
+!/app/views/SD/**/*.png
+!/app/views/SD/**/*.jpg
+!/app/views/SD/**/*.jpeg
+!/app/views/SD/**/*.gif
+!/app/views/SD/**/*.svg
+!/app/views/SD/**/*.webp
+!/app/views/SD/**/*.avif
+# keep the curated HTML artefacts
+!/app/views/SD/CircularEconomy/shared/service-patterns.html
+!/app/views/SD/CircularEconomy/shared/capabilities.html
+!/app/views/SD/CircularEconomy/packaging/epr_packaging_blueprint.html
+!/app/views/SD/CircularEconomy/batteries/AS-IS_epr_batteries_blueprint.html
+!/app/views/SD/CircularEconomy/batteries/index.html
