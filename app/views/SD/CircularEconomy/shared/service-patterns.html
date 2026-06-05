@@ -118,6 +118,32 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
 /* Per-tab show/hide */
 .view{display:none}
 .view.on{display:block}
+
+/* ── Universal patterns tab — GOV.UK / GDS guidance style ── */
+#view-universal{background:#fff}
+#view-universal .gds-wrap{max-width:920px;margin:0 auto;padding:44px 24px 80px;font-family:arial,"Helvetica Neue",Helvetica,sans-serif;color:#0b0c0c;font-size:19px;line-height:1.31}
+#view-universal .gds-caption{display:block;font-size:19px;color:#505a5f;font-weight:400;margin-bottom:5px}
+#view-universal h1{font-size:43px;line-height:1.09;font-weight:700;letter-spacing:-.01em;margin:0 0 22px}
+#view-universal .gds-lead{font-size:24px;line-height:1.32;margin:0 0 20px;max-width:30em}
+#view-universal .gds-body{font-size:19px;line-height:1.31;margin:0 0 20px;max-width:38em}
+#view-universal .gds-h2{font-size:32px;line-height:1.13;font-weight:700;margin:0 0 16px;scroll-margin-top:120px}
+#view-universal a{color:#1d70b8;text-decoration:underline;text-underline-offset:.1em}
+#view-universal a:hover{color:#003078}
+#view-universal strong{font-weight:700}
+#view-universal .gds-break{border:0;border-top:2px solid #b1b4b6;margin:44px 0}
+#view-universal .gds-contents{border-top:1px solid #b1b4b6;padding-top:10px;margin-bottom:14px}
+#view-universal .gds-contents-h{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+#view-universal .gds-contents ol{padding-left:22px;margin:0}
+#view-universal .gds-contents li{margin-bottom:7px}
+#view-universal table.govuk-table{border-collapse:collapse;width:100%;min-width:0;margin:0 0 26px;font-size:19px}
+#view-universal table.govuk-table caption{text-align:left;font-weight:700;font-size:15px;color:#505a5f;text-transform:uppercase;letter-spacing:.04em;padding:0 0 10px}
+#view-universal table.govuk-table th,#view-universal table.govuk-table td{padding:11px 20px 11px 0;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #b1b4b6;line-height:1.3;white-space:normal}
+#view-universal table.govuk-table thead th{position:static;background:#fff;color:#0b0c0c;font-weight:700;font-size:19px;z-index:auto}
+#view-universal table.govuk-table thead th:first-child{width:auto;text-align:left}
+#view-universal table.govuk-table tbody th{font-weight:700;width:240px}
+#view-universal .gds-includes{display:block;margin-top:6px;font-size:16px;color:#505a5f;line-height:1.3}
+#view-universal .gds-only{display:inline-block;font-size:13px;font-weight:700;color:#594d00;background:#fff7bf;padding:1px 7px;border-radius:3px;margin-left:6px;letter-spacing:.02em;vertical-align:2px}
+#view-universal .gds-dash{color:#b1b4b6}
 </style>
 </head>
 <body>
@@ -128,12 +154,96 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
 </div>
 
 <div class="tabs" role="tablist">
-  <button class="tab on" data-tab="epr" onclick="setTab('epr')">EPR service composites <span class="tab-n">13</span></button>
+  <button class="tab on" data-tab="universal" onclick="setTab('universal')">Universal patterns <span class="tab-n">7+7</span></button>
+  <button class="tab"    data-tab="epr" onclick="setTab('epr')">EPR service composites <span class="tab-n">13</span></button>
   <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">12</span></button>
 </div>
 
+<!-- ══════════ TAB 0 — Universal patterns (GDS guidance style) ══════════ -->
+<div class="view on" id="view-universal">
+  <div class="gds-wrap">
+
+    <span class="gds-caption">Cross-regime service design · DEFRA Discovery 2026</span>
+    <h1>Universal service patterns</h1>
+
+    <p class="gds-lead">Across batteries, packaging, WEEE, permitting and waste tracking, the interactions people have with a regulatory service reduce to a small, repeatable set of patterns.</p>
+
+    <p class="gds-body">Designing and building these <strong>once</strong> — rather than per task or per regime — is the basis for a shared, reusable platform. Every regulated interaction has two sides: <strong>front-stage actors</strong> (producers, compliance schemes, operators) perform seven patterns, and <strong>regulators</strong> perform seven in response. Most regulator patterns are the mirror image of a front-stage one, plus two that only regulators perform.</p>
+
+    <nav class="gds-contents" aria-label="Contents">
+      <div class="gds-contents-h">Contents</div>
+      <ol>
+        <li><a href="#u-front">Front-stage actor patterns</a></li>
+        <li><a href="#u-reg">Regulator patterns</a></li>
+        <li><a href="#u-mirror">How the two sides mirror</a></li>
+      </ol>
+    </nav>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-front">Front-stage actor patterns</h2>
+    <p class="gds-body">What a producer, compliance scheme or operator is trying to do when they use the service — regardless of which regime they are in.</p>
+    <table class="govuk-table">
+      <caption>Seven patterns · producers, schemes, operators</caption>
+      <thead><tr><th>Pattern</th><th>What the user is doing</th></tr></thead>
+      <tbody>
+        <tr><th>Proving identity</th><td>Confirming who the user is and whether they're authorised to act.</td></tr>
+        <tr><th>Submitting information</th><td>Providing data, evidence or declarations to the service.</td></tr>
+        <tr><th>Making a payment</th><td>Paying fees, charges or liabilities in a traceable way.</td></tr>
+        <tr><th>Making changes</th><td>Checking, correcting or updating previously submitted information.</td></tr>
+        <tr><th>Tracking status</th><td>Understanding progress, deadlines and what happens next.</td></tr>
+        <tr><th>Receiving notifications</th><td>Being informed about decisions, deadlines or issues.</td></tr>
+        <tr><th>Managing submitted information</th><td>Viewing, reviewing and reusing past submissions and records.</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-reg">Regulator patterns</h2>
+    <p class="gds-body">What a regulator is doing in response. These are abstracted from the RPD, DWT and ReEx task lists so a single pattern covers every regime — rather than a task-specific action such as “approve a registration or accreditation”. The <span class="gds-includes" style="display:inline">grey text</span> shows the task-specific work each pattern absorbs.</p>
+    <table class="govuk-table">
+      <caption>Seven patterns · any regulator, any regime</caption>
+      <thead><tr><th>Pattern</th><th>What the regulator is doing</th></tr></thead>
+      <tbody>
+        <tr><th>Setting the rules</th><td>Defining, publishing and maintaining the requirements, guidance and validation logic that regulated parties must meet.<span class="gds-includes">Includes: publish guidance · define reporting, validation &amp; classification rules · maintain permitting frameworks.</span></td></tr>
+        <tr><th>Authorising participants</th><td>Granting, refusing, suspending or revoking the registrations, accreditations, permits and access that let an organisation operate.<span class="gds-includes">Includes: review, approve &amp; reject registrations and accreditations · approve delegated users and permissions · suspend or revoke.</span></td></tr>
+        <tr><th>Maintaining records</th><td>Holding accurate, current records of regulated organisations, their status, relationships and history.<span class="gds-includes">Includes: maintain producer, operator &amp; site records · manage scheme relationships · review organisation changes · access audit trails.</span></td></tr>
+        <tr><th>Assessing submissions</th><td>Receiving, validating and verifying data, evidence and declarations, and determining whether they meet the rules.<span class="gds-includes">Includes: receive &amp; validate submissions · review anomalies and resubmissions · verify evidence · confirm evidence against physical material · reconcile obligations.</span></td></tr>
+        <tr><th>Monitoring activity</th><td>Watching flows, balances, payments and risk indicators across the system to surface anomalies and trends.<span class="gds-includes">Includes: monitor risk indicators, waste movements, evidence balances, fee status &amp; market activity · compare historical patterns · identify non-compliance.</span></td></tr>
+        <tr><th>Investigating and enforcing</th><td>Probing suspected non-compliance and taking graduated action — from queries and interventions through to sanctions and case management.<span class="gds-includes">Includes: open investigations &amp; cases · request additional evidence · coordinate interventions · escalate, suspend or revoke · manage end-to-end cases.</span></td></tr>
+        <tr><th>Communicating and reporting</th><td>Issuing decisions, notices and queries to organisations, and producing assurance reporting and trend insight for oversight and policy.<span class="gds-includes">Includes: contact organisations · support dispute resolution · produce operational, compliance, assurance &amp; intelligence reporting · analyse trends.</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-mirror">How the two sides mirror</h2>
+    <p class="gds-body">Most regulator patterns are the inverse of a front-stage one — two sides of the same interaction. Two regulator patterns have no front-stage equivalent, because only the regulator performs them.</p>
+    <table class="govuk-table">
+      <caption>Front-stage ↔ regulator</caption>
+      <thead><tr><th>Front-stage actor does…</th><th>Regulator does…</th></tr></thead>
+      <tbody>
+        <tr><th>Proving identity</th><td>Authorising participants</td></tr>
+        <tr><th>Submitting information</th><td>Assessing submissions</td></tr>
+        <tr><th>Making a payment</th><td>Monitoring activity <span class="gds-includes" style="display:inline">(fees &amp; payment oversight)</span></td></tr>
+        <tr><th>Making changes</th><td>Maintaining records</td></tr>
+        <tr><th>Tracking status</th><td>Monitoring activity</td></tr>
+        <tr><th>Receiving notifications</th><td>Communicating and reporting</td></tr>
+        <tr><th>Managing submitted information</th><td>Communicating and reporting</td></tr>
+        <tr><th><span class="gds-dash">—</span></th><td>Setting the rules <span class="gds-only">regulator-only</span></td></tr>
+        <tr><th><span class="gds-dash">—</span></th><td>Investigating and enforcing <span class="gds-only">regulator-only</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <p class="gds-body" style="color:#505a5f;font-size:16px">Open the <a href="#" onclick="setTab('epr');return false;">EPR service composites</a> and <a href="#" onclick="setTab('reg');return false;">Regulator patterns</a> tabs to see how these universal patterns map to concrete, reusable services across each regime.</p>
+
+  </div>
+</div>
+
 <!-- ══════════ TAB 1 — EPR service composites ══════════ -->
-<div class="view on" id="view-epr">
+<div class="view" id="view-epr">
   <div class="stats">
     <div class="stat"><div class="stat-n" id="epr-count">13<span>/13</span></div><div class="stat-l">Patterns shown</div></div>
     <div class="stat"><div class="stat-n">6</div><div class="stat-l">Same shape — high reuse</div></div>
@@ -597,10 +707,16 @@ regBuild();
 function syncStickyTops() {
   const hdrH    = document.querySelector('.hdr').offsetHeight;
   const tabsH   = document.querySelector('.tabs').offsetHeight;
-  const statsH  = document.querySelector('.view.on .stats').offsetHeight;
   document.querySelectorAll('.tabs').forEach(el => el.style.top = hdrH + 'px');
   document.querySelectorAll('.filters').forEach(f => f.style.top = (hdrH + tabsH) + 'px');
-  document.querySelectorAll('thead th').forEach(th => th.style.top = (hdrH + tabsH + document.querySelector('.view.on .filters').offsetHeight) + 'px');
+  // Only the EPR / regulator tables have sticky headers sitting under a filters bar.
+  // Skip when the active view has no filters (e.g. the Universal tab) so we never
+  // clobber those headers' offset with a too-small value.
+  const activeFilters = document.querySelector('.view.on .filters');
+  if (activeFilters) {
+    const top = (hdrH + tabsH + activeFilters.offsetHeight) + 'px';
+    document.querySelectorAll('#view-epr thead th, #view-reg thead th').forEach(th => th.style.top = top);
+  }
 }
 syncStickyTops();
 window.addEventListener('resize', syncStickyTops);
