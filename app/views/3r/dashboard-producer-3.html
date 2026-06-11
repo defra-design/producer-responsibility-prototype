@@ -1,0 +1,376 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Compliance timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-1"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Material Matters Ltd</h1>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-l">Compliance tasks</h2>
+    <p class="govuk-body-l">Complete these activities to comply with your EPR for packaging.</p>
+    <h3 class="govuk-heading-m">2026 compliance year</h3>
+    <ul class="govuk-task-list">
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Confirm registration details
+            <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              By 1 October 2025
+            </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Pay registration fee
+        </div>
+        <div class="govuk-task-list__status" id="company-details-3-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Report packaging data
+          <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+            January to June 2025 (H1)
+          </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-2-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Submit your registration application
+        </div>
+        <div class="govuk-task-list__status" id="company-details-4-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          {% if data['packaging-data-submitted'] %}
+            Report packaging data
+          {% else %}
+          <a class="govuk-link govuk-task-list__link" href="/3r/pom/packaging-report-method" aria-describedby="company-details-h2-status">
+            Report packaging data
+          </a>
+          {% endif %}
+          <div class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+            July to December 2025 (H2) by April 1 2026
+          </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-h2-status">
+          {% if data['packaging-data-submitted'] %}
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--red">
+            Overdue
+          </strong>
+          {% endif %}
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          {% if data['packaging-data-submitted'] %}
+          <a class="govuk-link govuk-task-list__link" href="/3r/obligations" aria-describedby="company-details-obligations-status">
+            Obligation compliance: (PRNs and PERNs)
+          </a>
+          {% else %}
+            Obligation compliance: (PRNs and PERNs)
+          {% endif %}
+            <div class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              Calculated after packaging report accepted
+            </div>
+        </div>
+        
+        <div class="govuk-task-list__status" id="company-details-obligations-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          {% if data['packaging-data-submitted'] %}
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-invoice-status">
+            Pay notice of liability invoice
+          </a>
+          {% else %}
+            Pay notice of liability invoice
+          {% endif %}
+            <div class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              Calculated after packaging report accepted
+            </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-invoice-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
+          </strong>
+        </div>
+      </li>
+    </ul>
+
+    {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+    {{ govukInsetText({
+      text: "Registration for 2027 will start on 1 July 2026 and must be completed by 1 October 2026 to avoid a late fee."
+    }) }}
+
+   <!-- <h3 class="govuk-heading-m">2027 compliance year</h3>
+    <ul class="govuk-task-list">
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Confirm registration details
+            <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              By 1 October 2026
+            </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Pay registration fee
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Report packaging data
+          <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+            January to June 2026 (H1)
+          </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Submit your 2027 registration application
+            <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              By 1 October 2026
+            </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="/3r/pom/packaging-report-method" aria-describedby="company-details-2-status">
+            Report packaging data
+          </a>
+          <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+            July to December 2025 (H2)
+          </div>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-2-status">
+          {% if data['packaging-data-submitted'] %}
+          <strong class="govuk-tag govuk-tag--blue">
+            Completed
+          </strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
+          </strong>
+          {% endif %}
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Manage recycling obligations
+        </div>
+        <div class="govuk-task-list__status" id="company-details-4-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+            Pay notice of liability invoice
+        </div>
+        <div class="govuk-task-list__status" id="company-details-5-status">
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+        </div>
+      </li>
+    </ul>
+  -->
+    <h2 class="govuk-heading-m govuk-!-margin-top-9">Compliance history</h2>
+    <ol class="hmrc-timeline">    
+      {% if data['packaging-data-submitted'] %}
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Report packaging data</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 16 June 2026</time>
+        <div class="hmrc-timeline__event-content">
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      {% endif %}
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit registration details</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Approved on 16 June 2026</time>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 28 May 2026</time>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit registration application</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Approved on 16 June 2026</time>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 28 May 2026</time>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Compliance certification</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2026-01-31">Signed on 31 January 2026</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">The approved person has certified that:<br><strong>Direct Producer Ltd has met all its recycling targets for 2025</strong>.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View compliance certification</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay packaging liability</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-11-30">Paid on 30 November 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">Large producers of household packaging are charged disposal fees and an administration fee. Your fee may be reduced with evidence of <a class="govuk-link" href="#">self-managed consumer waste</a>.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View invoice</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Manage recycling notes (PRNs and PERNs)</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-12-30">All met on 30 December 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">Accept PRNs/PERNs towards your recycling obligations. Notes for December waste can be accepted for current or following year.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">View your calculated obligations</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">The regulator has 12 weeks to respond</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Received on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">The regulator has received payment</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="/3r/pom/file-upload/packaging-report-method">Resubmit packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h3>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body-s"><a class="govuk-link" href="#">Resubmit organisation data</a></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+  </div>
+<!--
+  <div class="govuk-grid-column-one-third">
+    <div class="govuk-!-margin-bottom-4">
+      <h3 class="govuk-heading-m">Account actions</h3>
+      <ul class="govuk-list">
+        <li><a class="govuk-link" href="/3r/registration/re-registration/check-confirm">Update organisation details</a></li>
+        <li><a class="govuk-link" href="/3r/pom/file-upload/packaging-report-upload">Report packaging data</a></li>
+        <li><a class="govuk-link" href="/3r/obligations">Manage recycling obligations</a></li>
+        <li><a class="govuk-link" href="#">View invoices</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+-->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var today = new Date()
+    var options = { day: 'numeric', month: 'long', year: 'numeric' }
+    var formattedDate = today.toLocaleDateString('en-GB', options)
+    var isoDate = today.toISOString().split('T')[0]
+
+    document.querySelectorAll('.dynamic-date').forEach(function (el) {
+      if (!el.textContent.trim() || el.textContent.trim() === 'Submitted on') {
+        el.textContent = 'Submitted on ' + formattedDate
+        el.setAttribute('datetime', isoDate)
+      }
+    })
+
+    document.querySelectorAll('.dynamic-date-paid').forEach(function (el) {
+      if (!el.textContent.trim() || el.textContent.trim() === 'Payment received on') {
+        el.textContent = 'Payment received on ' + formattedDate
+        el.setAttribute('datetime', isoDate)
+      }
+    })
+  })
+</script>
+
+{% endblock %}
