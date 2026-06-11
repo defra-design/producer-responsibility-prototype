@@ -40,7 +40,7 @@
     </div>
 
     <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
-    <h1 class="govuk-heading-l">
+    <h1 class="govuk-heading-l" id="org-name-heading">
       Material Matters Ltd
     </h1>
     <h2 class="govuk-heading-m">What happens next</h2>
@@ -55,4 +55,14 @@
 
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'cso'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('org-name-heading')
+      if (heading) heading.textContent = 'Material Compliance'
+    }
+  })
+</script>
 {% endblock %}

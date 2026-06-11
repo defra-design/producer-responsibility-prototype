@@ -28,7 +28,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Material Matters Ltd</h1>
+    <h1 class="govuk-heading-xl" id="org-name-heading">Material Matters Ltd</h1>
   </div>
 </div>
 
@@ -294,7 +294,7 @@
         <h3 class="hmrc-timeline__event-title govuk-heading-s" id="timeline-compliance-label">Compliance certification</h3>
         <time class="hmrc-timeline__event-meta" datetime="2026-01-31">Signed on 31 January 2026</time>
         <div class="hmrc-timeline__event-content">
-          <p class="govuk-body-s">The approved person has certified that:<br><strong>Material Matters Ltd has met all its recycling targets for 2025</strong></p>
+          <p class="govuk-body-s">The approved person has certified that:<br><strong id="timeline-compliance-statement">Material Matters Ltd has met all its recycling targets for 2025</strong></p>
           <ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body-s"><a class="govuk-link" href="#">View compliance certification</a></li>
           </ul>
@@ -401,6 +401,15 @@
         reportPackagingLink.href = isCso
           ? '/3r/pom/file-upload/packaging-report-upload'
           : '/3r/pom/packaging-report-method'
+      }
+
+      var orgName = isCso ? 'Material Compliance' : 'Material Matters Ltd'
+      var orgHeading = document.getElementById('org-name-heading')
+      if (orgHeading) orgHeading.textContent = orgName
+
+      var complianceStatement = document.getElementById('timeline-compliance-statement')
+      if (complianceStatement) {
+        complianceStatement.textContent = orgName + ' has met all its recycling targets for 2025'
       }
     }
 
