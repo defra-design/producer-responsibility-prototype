@@ -1,4 +1,5 @@
 {% extends "layouts/3r.html" %}
+{%- from "includes/macros/clear-session-data.njk" import clearSessionData -%}
 
 {% block pageTitle %}
   Compliance timeline – {{ serviceName }} – GOV.UK
@@ -15,7 +16,7 @@
       },
       {
         text: "Packaging EPR",
-        href: "/3r/dashboard-producer-1"
+        href: "/3r/dashboard-producer-3"
       }
     ]
   }) }}
@@ -53,6 +54,9 @@
       <li class="govuk-task-list__item govuk-task-list__item--with-link">
         <div class="govuk-task-list__name-and-hint">
             Pay registration fee
+            <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              By 1 October 2025
+            </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-3-status">
           <strong class="govuk-tag govuk-tag--blue">
@@ -64,7 +68,7 @@
         <div class="govuk-task-list__name-and-hint">
             Report packaging data
           <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
-            January to June 2025 (H1)
+            January to June 2025 (H1) by 1 October 2025
           </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-2-status">
@@ -75,7 +79,10 @@
       </li>
       <li class="govuk-task-list__item govuk-task-list__item--with-link">
         <div class="govuk-task-list__name-and-hint">
-            Submit your registration application
+            Submit registration application
+            <div id="company-details-3-hint" class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
+              By 1 October 2025
+            </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-4-status">
           <strong class="govuk-tag govuk-tag--blue">
@@ -88,7 +95,7 @@
           {% if data['packaging-data-submitted'] %}
             Report packaging data
           {% else %}
-          <a class="govuk-link govuk-task-list__link" href="/3r/pom/packaging-report-method" aria-describedby="company-details-h2-status">
+          <a class="govuk-link govuk-task-list__link" id="task-report-packaging-data-link" href="/3r/pom/packaging-report-method" aria-describedby="company-details-h2-status">
             Report packaging data
           </a>
           {% endif %}
@@ -102,8 +109,8 @@
             Completed
           </strong>
           {% else %}
-          <strong class="govuk-tag govuk-tag--red">
-            Overdue
+          <strong class="govuk-tag govuk-tag--grey">
+            Not started
           </strong>
           {% endif %}
         </div>
@@ -123,12 +130,18 @@
         </div>
         
         <div class="govuk-task-list__status" id="company-details-obligations-status">
+          {% if data['packaging-data-submitted'] %}
           <strong class="govuk-tag govuk-tag--grey">
             Not started
           </strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+          {% endif %}
         </div>
       </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+      <li class="govuk-task-list__item govuk-task-list__item--with-link" id="task-pay-liability-invoice" style="display: none">
         <div class="govuk-task-list__name-and-hint">
           {% if data['packaging-data-submitted'] %}
           <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-invoice-status">
@@ -142,9 +155,15 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-invoice-status">
+          {% if data['packaging-data-submitted'] %}
           <strong class="govuk-tag govuk-tag--grey">
             Not started
           </strong>
+          {% else %}
+          <strong class="govuk-tag govuk-tag--grey">
+            Cannot start yet
+          </strong>
+          {% endif %}
         </div>
       </li>
     </ul>
@@ -272,16 +291,16 @@
         <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 28 May 2026</time>
       </li>
       <li class="hmrc-timeline__event hmrc-timeline__event--completed">
-        <h3 class="hmrc-timeline__event-title govuk-heading-s">Compliance certification</h3>
+        <h3 class="hmrc-timeline__event-title govuk-heading-s" id="timeline-compliance-label">Compliance certification</h3>
         <time class="hmrc-timeline__event-meta" datetime="2026-01-31">Signed on 31 January 2026</time>
         <div class="hmrc-timeline__event-content">
-          <p class="govuk-body-s">The approved person has certified that:<br><strong>Direct Producer Ltd has met all its recycling targets for 2025</strong>.</p>
+          <p class="govuk-body-s">The approved person has certified that:<br><strong>Material Matters Ltd has met all its recycling targets for 2025</strong></p>
           <ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body-s"><a class="govuk-link" href="#">View compliance certification</a></li>
           </ul>
         </div>
       </li>
-      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed" id="timeline-pay-packaging-liability" style="display: none">
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Pay packaging liability</h3>
         <time class="hmrc-timeline__event-meta" datetime="2025-11-30">Paid on 30 November 2025</time>
         <div class="hmrc-timeline__event-content">
@@ -328,9 +347,9 @@
         <h3 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h3>
         <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
         <div class="hmrc-timeline__event-content">
-          <ul class="govuk-list govuk-!-margin-bottom-0">
+          <!--<ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body-s"><a class="govuk-link" href="#">Resubmit organisation data</a></li>
-          </ul>
+          </ul>-->
         </div>
       </li>
     </ol>
@@ -352,6 +371,50 @@
 -->
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    var orgTypeKey = 'dashboard-producer-3-org-type'
+    var savedOrgType = localStorage.getItem(orgTypeKey) || 'cso'
+    var orgTypeRadios = document.querySelectorAll('input[name="dashboard-org-type"]')
+
+    function updateOrgTypeView () {
+      var selected = document.querySelector('input[name="dashboard-org-type"]:checked')
+      if (!selected) return
+      var isCso = selected.value === 'cso'
+
+      var invoiceTask = document.getElementById('task-pay-liability-invoice')
+      if (invoiceTask) {
+        // GOV.UK task list sets display:table on items, which overrides the hidden attribute
+        invoiceTask.style.display = isCso ? 'none' : ''
+      }
+
+      var complianceLabel = document.getElementById('timeline-compliance-label')
+      if (complianceLabel) {
+        complianceLabel.textContent = isCso ? 'Compliance statement' : 'Compliance certification'
+      }
+
+      var payLiabilityEvent = document.getElementById('timeline-pay-packaging-liability')
+      if (payLiabilityEvent) {
+        payLiabilityEvent.style.display = isCso ? 'none' : ''
+      }
+
+      var reportPackagingLink = document.getElementById('task-report-packaging-data-link')
+      if (reportPackagingLink) {
+        reportPackagingLink.href = isCso
+          ? '/3r/pom/file-upload/packaging-report-upload'
+          : '/3r/pom/packaging-report-method'
+      }
+    }
+
+    orgTypeRadios.forEach(function (radio) {
+      radio.checked = radio.value === savedOrgType
+      radio.addEventListener('change', function () {
+        if (!this.checked) return
+        localStorage.setItem(orgTypeKey, this.value)
+        updateOrgTypeView()
+      })
+    })
+
+    updateOrgTypeView()
+
     var today = new Date()
     var options = { day: 'numeric', month: 'long', year: 'numeric' }
     var formattedDate = today.toLocaleDateString('en-GB', options)
@@ -373,4 +436,54 @@
   })
 </script>
 
+{% endblock %}
+
+{% block footer %}
+  {% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+  {% set prototypeControlsHtml %}
+  <h2 class="govuk-heading-m">Get help</h2>
+  <p class="govuk-body">Email: <a class="govuk-footer__link govuk-link--no-visited-state" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
+  <p class="govuk-body">Telephone: 0300 060 0002</p>
+  <p class="govuk-body">Monday to Friday, 8am to 6pm</p>
+  <h2 class="govuk-visually-hidden">Support links</h2>
+  <ul class="govuk-footer__inline-list govuk-!-margin-top-7">
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Cookies</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Privacy</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Accessibility statement</a>
+    </li>
+  </ul>
+  <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-0">
+    <summary class="govuk-details__summary">
+      <span class="govuk-details__summary-text">Prototype controls</span>
+    </summary>
+    <div class="govuk-details__text">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Organisation type</legend>
+        <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-cso" name="dashboard-org-type" type="radio" value="cso" checked>
+            <label class="govuk-label govuk-radios__label" for="org-type-cso">CSO</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-direct-producer" name="dashboard-org-type" type="radio" value="direct-producer">
+            <label class="govuk-label govuk-radios__label" for="org-type-direct-producer">Direct producer</label>
+          </div>
+        </div>
+      </fieldset>
+      {{ clearSessionData({}) }}
+    </div>
+  </details>
+  {% endset %}
+
+  {{ govukFooter({
+    meta: {
+      html: prototypeControlsHtml
+    }
+  }) }}
 {% endblock %}

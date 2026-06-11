@@ -30,7 +30,7 @@
   {{ govukBreadcrumbs({
     items: [
       { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
     ]
   }) }}
   {% set showBackLink = false %}
@@ -46,7 +46,7 @@
   <div class="govuk-grid-column-two-thirds">
 
     <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
-    <h1 class="govuk-heading-l">Check your packaging data</h1>
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your packaging data</h1>
 
   </div>
 </div>
@@ -162,6 +162,16 @@
     })
   }
 })()
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'cso'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('check-packaging-data-heading')
+      if (heading) heading.textContent = 'Check packaging data'
+    }
+  })
 </script>
 
 {% endblock %}
