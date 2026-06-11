@@ -2219,16 +2219,16 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
     var packagingReportMethod = request.session.data['packaging-report-method']
     
     if (packagingReportMethod === 'upload-csv') {
-        return response.redirect(`/${version}/pom/packaging-report-upload`)
+        return response.redirect(`/${version}/pom/file-upload/packaging-report-upload`)
     }
     
     if (packagingReportMethod === 'update-last') {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator v2
+    // Create a new packaging report – go to report creator v3
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/v3/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
@@ -2264,6 +2264,59 @@ router.post('/pom/check-packaging-data-error-answer', function(request, response
         return response.redirect(`/${version}/pom/fix-packaging-data/1`)
     }
     return response.redirect(`/${version}/pom/check-packaging-data-error`)
+})
+
+// =====================================================
+// POM file-upload journey (versioned copy under /pom/file-upload)
+// =====================================================
+
+var fileUploadBase = version + '/pom/file-upload'
+
+router.post('/pom/file-upload/packaging-report-method-answer', function (request, response) {
+  var packagingReportMethod = request.session.data['packaging-report-method']
+
+  if (packagingReportMethod === 'upload-csv') {
+    return response.redirect(`/${fileUploadBase}/packaging-report-upload`)
+  }
+
+  if (packagingReportMethod === 'update-last') {
+    return response.redirect(`/${version}/pom/pom`)
+  }
+
+  if (packagingReportMethod === 'create-new') {
+    return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+  }
+
+  return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+router.post('/pom/file-upload/packaging-report-upload-answer', function (request, response) {
+  return response.redirect(`/${fileUploadBase}/loading-pom`)
+})
+
+router.post('/pom/file-upload/check-packaging-data-error-answer', function (request, response) {
+  var choice = request.body['check-packaging-data-error-choice']
+  if (choice === 'upload-again') {
+    return response.redirect(`/${fileUploadBase}/packaging-report-upload?uploadAgain=1`)
+  }
+  if (choice === 'fix-one-by-one') {
+    return response.redirect(`/${fileUploadBase}/fix-packaging-data/1`)
+  }
+  return response.redirect(`/${fileUploadBase}/check-packaging-data-error`)
+})
+
+router.post('/pom/file-upload/summary-of-uploads-answer', function (request, response) {
+  return response.redirect(`/${fileUploadBase}/confirmation`)
+})
+
+router.post('/pom/file-upload/confirmation-answer', function (request, response) {
+  request.session.data['packaging-data-submitted'] = true
+  var now = new Date()
+  var day = now.getDate()
+  var month = now.toLocaleString('en-GB', { month: 'long' })
+  var year = now.getFullYear()
+  request.session.data['packaging-data-submitted-date'] = day + ' ' + month + ' ' + year
+  return response.redirect(`/${version}/dashboard-producer-3`)
 })
 
 // =====================================================
@@ -2419,6 +2472,11 @@ router.get('/pom/remove-row', function(request, response) {
 // Confirm submit – go to confirmation
 router.post('/pom/confirm', function(request, response) {
     return response.redirect(`/${version}/pom/confirmation`)
+})
+
+router.post('/pom/confirmation-answer', function (request, response) {
+  request.session.data['packaging-data-submitted'] = true
+  return response.redirect(`/${version}/dashboard-producer-3`)
 })
 
 module.exports = router

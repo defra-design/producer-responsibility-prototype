@@ -522,7 +522,7 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 // Chatbot widget (3r prototype help)
 .chatbot-widget {
   position: fixed;
-  bottom: 24px;
+  bottom: auto;
   right: 24px;
   z-index: 999;
   font-family: "GDS Transport", arial, sans-serif;
@@ -562,7 +562,7 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 .chatbot-widget__panel {
   display: none;
   position: absolute;
-  bottom: 70px;
+  top: calc(100% + 8px);
   right: 0;
   width: 360px;
   max-width: calc(100vw - 48px);
@@ -625,8 +625,14 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   margin-bottom: 12px;
   padding: 10px 14px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 1em;
   line-height: 1.4;
+}
+
+#chatbot-widget .chatbot-widget__message p {
+  margin: 0;
+  font-size: 1em !important;
+  line-height: 1.4 !important;
 }
 
 .chatbot-widget__message--bot {
@@ -636,12 +642,12 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 
 .chatbot-widget__message--user {
   background: #1d70b8;
-  color: white;
+  color: #ffffff;
   margin-left: 24px;
-}
 
-.chatbot-widget__message p {
-  margin: 0;
+  p {
+    color: #ffffff;
+  }
 }
 
 .chatbot-widget__suggestions {
