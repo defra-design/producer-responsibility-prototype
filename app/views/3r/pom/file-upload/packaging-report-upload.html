@@ -1,0 +1,72 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Report your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-3"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l" id="packaging-report-heading">Report your packaging data</h1>
+    <p class="govuk-body">
+      <a href="https://www.gov.uk/government/publications/extended-producer-responsibility-for-packaging-example-file-for-packaging-data" target="_blank">View example files (opens in a new tab)</a></a>.
+    </p>
+
+    <h2 class="govuk-heading-m" id="packaging-report-upload-heading">Upload your packaging data file</h2>
+    <div class="govuk-inset-text">
+      <p class="govuk-body">The file you upload must be in .csv format.</p>
+    </div>
+
+    <form method="post" action="packaging-report-upload-answer" id="packaging-report-upload-form">
+      <div class="govuk-form-group {% if data.packagingReportUploadError %}govuk-form-group--error{% endif %}">
+        {% if data.packagingReportUploadError %}
+          <p id="packaging-report-upload-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.packagingReportUploadError %}govuk-file-upload--error{% endif %}" id="packaging-report-file" name="packaging-report-file" type="file" accept=".csv" aria-describedby="{% if data.packagingReportUploadError %}packaging-report-upload-error{% endif %}">
+      </div>
+      {{ govukButton({
+        text: "Upload file"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'cso'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('packaging-report-heading')
+      if (heading) heading.textContent = 'Report packaging data'
+
+      var uploadHeading = document.getElementById('packaging-report-upload-heading')
+      if (uploadHeading) uploadHeading.textContent = 'Upload packaging data file'
+    }
+  })
+</script>
+
+{% endblock %}
