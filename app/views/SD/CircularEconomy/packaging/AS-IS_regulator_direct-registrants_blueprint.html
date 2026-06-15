@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Registrants — Regulator Service Blueprint (cross-regulator, validated UR)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky-h) + 16px)}
+:root{
+  --font:'DM Sans',system-ui,sans-serif;
+  --s1:#1d70b8; --s2:#0F6E56; --s3:#6d28d9; --s4:#b45309; --s5:#854F0B; --s6:#166534; --s7:#0e7490; --s8:#475569;
+  --r-producer:#f0f7ff; --r-frontstage:#f9fafb; --r-regulator:#fffbf0; --r-alloc:#f5f3ff; --r-systems:#f8f9fa;
+  --r-pain:#fff5f5; --r-opp:#f0fdf4; --r-lov:#fff1f1;
+  --col-min:194px; --lbl-w:162px; --sticky-h:0px;
+  --ease:cubic-bezier(0.4,0,0.2,1); --accent:#854F0B;
+  --ea:#1d70b8; --ni:#15803d; --sepa:#7c3aed; --nrw:#b91c1c;
+}
+body{font-family:var(--font);background:#faf9f7;color:#0f172a;font-size:16px;line-height:1.5;overflow-x:hidden}
+
+/* SHELL */
+.shell{position:sticky;top:0;z-index:300;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:3px solid var(--accent);box-shadow:0 1px 8px rgba(15,23,42,0.07)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 20px 7px;gap:12px}
+.hdr-title h1{font-size:13px;font-weight:700;color:#0f172a;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
+.vbadge{display:inline-flex;align-items:center;gap:4px;background:#dcfce7;color:#14532d;border:1px solid #86efac;border-radius:999px;font-size:9px;font-weight:700;padding:1px 7px;text-transform:uppercase;letter-spacing:0.04em}
+.hdr-title p{font-size:10px;color:#64748b;margin-top:1px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.seg{border:1px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:6px;padding:5px 11px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .12s}
+.seg:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+.seg.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.tsep{width:1px;height:20px;background:#e2e8f0}
+.btn-f{display:flex;align-items:center;gap:5px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer}
+.btn-f:hover{background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+.fbadge{background:var(--accent);color:#fff;border-radius:999px;font-size:9px;font-weight:700;padding:1px 5px;min-width:16px;text-align:center;display:none}
+.fbadge:not(:empty){display:inline-block}
+.btn-pdf{border:1.5px solid #cbd5e1;background:#fff;color:#475569;border-radius:6px;padding:5px 12px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.btn-pdf:hover{border-color:#64748b;background:#f8fafc;color:#0f172a}
+.btn-pfmt{border:1.5px solid #cbd5e1;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 8px center;color:#475569;border-radius:6px;padding:5px 26px 5px 10px;font-size:11px;font-weight:600;font-family:var(--font);cursor:pointer;appearance:none;-webkit-appearance:none}
+
+/* FILTERS */
+.fp{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.22s var(--ease)}
+.fp.open{grid-template-rows:1fr}
+.fp-inner{overflow:hidden;min-height:0}
+.mf{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 20px 14px;border-top:1px solid #e5e7eb;background:#fff}
+.fg{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;margin-right:4px}
+.fgh{font-weight:400;text-transform:none;letter-spacing:0;color:#94a3b8;font-size:9px}
+.pill{border:1px solid #e2e8f0;background:#fff;color:#64748b;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:all .12s}
+.lp.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.lp:hover:not(.on){background:#f1f5f9;border-color:#94a3b8;color:#0f172a}
+.rp{background:#fff}
+.rp.on{color:#fff}
+.rp[data-r="all"].on{background:#0f172a;border-color:#0f172a}
+.rp[data-r="ea"].on{background:var(--ea);border-color:var(--ea)}
+.rp[data-r="ni"].on{background:var(--ni);border-color:var(--ni)}
+.rp[data-r="sepa"].on{background:var(--sepa);border-color:var(--sepa)}
+.rp[data-r="nrw"].on{background:var(--nrw);border-color:var(--nrw)}
+.vp.on{color:#fff}
+.vp[data-v="all"].on{background:#0f172a;border-color:#0f172a}
+.vp[data-v="overlap"].on{background:#059669;border-color:#059669}
+.vp[data-v="diff"].on{background:#b45309;border-color:#b45309}
+#vg{background:#f0fdf4;padding:8px 12px;border-radius:8px;border:1px solid #bbf7d0}
+#rg{background:#f0f7ff;padding:8px 12px;border-radius:8px;border:1px solid #bfdbfe}
+#lg{background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0}
+
+/* OVERVIEW */
+.ov{padding:22px 24px 8px}
+.ov-meta{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent);margin-bottom:8px}
+.ov-title{font-size:24px;font-weight:700;color:#0f172a;letter-spacing:-0.02em;margin-bottom:6px;line-height:1.2}
+.ov-sub{font-size:13px;color:#475569;max-width:820px;line-height:1.6;margin-bottom:14px}
+.zoomctx{display:inline-flex;align-items:center;gap:8px;background:#f0f7ff;border:1px solid #bcd9f5;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:600;color:#1e40af;margin-bottom:18px}
+.zoomctx a{color:#1d70b8}
+.tiles{display:grid;gap:9px;padding:0 0 14px;grid-template-columns:repeat(4,minmax(150px,1fr))}
+.tile{border-radius:10px;padding:12px 12px 11px;color:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s;border:none;text-align:left;font-family:var(--font)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
+.t-n{font-size:10.5px;font-weight:700;opacity:0.7;letter-spacing:0.04em;margin-bottom:3px}
+.t-name{font-size:13.5px;font-weight:700;line-height:1.2;margin-bottom:3px}
+.t-desc{font-size:11px;opacity:0.8;line-height:1.35}
+.dcard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin:6px 0 0;font-size:13px;color:#374151;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.dcard h3{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:8px}
+.dcard ul{list-style:disc;margin-left:18px}
+.dcard li{font-size:12.5px;line-height:1.5;margin-bottom:4px}
+.dcard a{color:#1d70b8}
+
+body[data-zoom="overview"] .bp-canvas{display:none}
+body[data-zoom="deep"] .ov{display:none}
+body[data-zoom="overview"] .fp{display:none}
+
+.bp-canvas{overflow-x:auto;padding-bottom:40px;max-height:calc(100vh - var(--sticky-h));overflow-y:auto}
+
+/* STAGE HDR */
+.shdr{display:grid;position:sticky;top:0;z-index:200}
+.shc-lbl{background:#0f172a;border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;padding:10px 12px 8px}
+.shc-lbl-t{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em;line-height:1.3}
+.shc{padding:10px 11px 8px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:filter .12s;border-right:1px solid rgba(255,255,255,0.12);color:#fff}
+.shc:last-child{border-right:none}
+.shc.dimmed{filter:brightness(0.55)}
+.shc.focused{outline:2px solid rgba(255,255,255,0.5);outline-offset:-2px}
+.sn{font-size:10px;font-weight:700;opacity:0.65;letter-spacing:0.05em;margin-bottom:3px}
+.sm{font-size:12.5px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:4px}
+.sd{font-size:10px;color:rgba(255,255,255,0.72);line-height:1.35}
+.regonly{display:inline-block;background:#fcd34d;color:#7c2d12;font-size:8px;font-weight:700;padding:1px 4px;border-radius:2px;letter-spacing:0.03em;margin-top:4px}
+
+/* SWIMLANES */
+.sw{display:flex;transition:opacity .15s}
+.sw.hidden{display:none}
+.swl{width:var(--lbl-w);min-width:var(--lbl-w);max-width:var(--lbl-w);padding:10px 12px;display:flex;flex-direction:column;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;position:sticky;left:0;z-index:10;background:inherit}
+.swl-t{font-size:12px;font-weight:700;color:#374151;line-height:1.3}
+.swl-s{font-size:10px;color:#6b7280;margin-top:2px;line-height:1.35}
+.swl-layer{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8;margin-top:4px}
+.swb{display:grid;flex:1;min-width:0}
+.swc{padding:9px 9px 11px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;min-width:0}
+.swc:last-child{border-right:none}
+.swc.dimmed{opacity:0.25}
+.swc.focused{opacity:1}
+.sw-producer{background:var(--r-producer)}
+.sw-frontstage{background:var(--r-frontstage)}
+.sw-regulator{background:var(--r-regulator)}
+.sw-alloc{background:var(--r-alloc)}
+.sw-systems{background:var(--r-systems)}
+.sw-pain{background:var(--r-pain)}
+.sw-opp{background:var(--r-opp)}
+.sw-lov{background:var(--r-lov);border-top:2px solid #b91c1c;border-bottom:2px solid #b91c1c}
+.sw-storyboard{background:#fff}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{display:inline-block;font-size:11.5px;padding:5px 8px;border-radius:3px;line-height:1.35;font-weight:500;transition:opacity .12s}
+.chip.reg-dim{opacity:0.1;pointer-events:none}
+.c-prod {background:#eaf3ff;color:#1e3a5f;border-left:3px solid #1d70b8}
+.c-front{background:#fff;color:#475569;border:0.5px solid #cbd5e1}
+.c-reg  {background:#fef9c3;color:#713f12;border-left:3px solid #d97706}
+.c-alloc{background:#ede9fe;color:#4c1d95;border-left:3px solid #7c3aed}
+.c-sys  {background:#e2e8f0;color:#0f172a;border:0.5px solid #64748b;font-weight:500}
+.c-grey {background:#fef3c7;color:#78350f;border:1px dashed #d97706}
+.c-pain {background:#fee2e2;color:#3b0000;border-left:3px solid #dc2626}
+.c-opp  {background:#dcfce7;color:#14532d;border-left:3px solid #16a34a}
+.c-cap  {background:#d1fae5;color:#065f46;border:1px solid #34d399;border-left:3px solid #059669;font-weight:600}
+.lov-txt{font-size:11px;color:#450a0a;line-height:1.5}
+/* regulator badge */
+.rb{display:inline-block;font-size:8.5px;font-weight:700;border-radius:2px;padding:0 4px;margin-right:4px;color:#fff;vertical-align:1px;letter-spacing:0.02em}
+.rb-ea{background:var(--ea)} .rb-ni{background:var(--ni)} .rb-sepa{background:var(--sepa)} .rb-nrw{background:var(--nrw)}
+.val-badge-greyit{display:inline-block;background:#0b6b3a;color:#e6fff1;font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:5px;vertical-align:middle;letter-spacing:0.04em;text-transform:uppercase;line-height:1.5}
+
+/* STORYBOARD */
+.sb-frame{width:100%;aspect-ratio:16/9;border-radius:6px;background:#f3f4f6;border:1.5px dashed #d1d5db;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.sb-icon{font-size:20px;opacity:.25}
+.sb-label{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#b1b4b6;text-align:center;padding:0 6px;line-height:1.3}
+
+@page{size:1400mm 560mm;margin:8mm}
+@media print{
+  body{background:#fff}
+  .shell,.shdr{position:static}
+  .bp-canvas{overflow:visible;max-height:none}
+  .chip,.shc,.tile,.rb,.c-pain,.c-opp,.c-cap,.c-reg,.c-grey{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body data-zoom="overview">
+
+<!-- SHELL -->
+<div class="shell" id="shell">
+  <div class="hdr">
+    <div class="hdr-title">
+      <h1>Direct Registrants — Regulator Service Blueprint <span class="vbadge">✓ Validated UR</span></h1>
+      <p id="hdr-sub">AS-IS &nbsp;·&nbsp; cross-regulator (EA · NI · SEPA · NRW) &nbsp;·&nbsp; Registration + Packaging data &nbsp;·&nbsp; DEFRA Discovery 2026</p>
+    </div>
+    <div class="toolbar">
+      <button class="seg on" id="z-ov" onclick="setZoom('overview')">Overview</button>
+      <button class="seg" id="z-bp" onclick="setZoom('deep')">Blueprint</button>
+      <span class="tsep"></span>
+      <a class="seg" href="epr_packaging_blueprint.html#stage-3" style="text-decoration:none">↤ End-to-end journey</a>
+      <span class="tsep"></span>
+      <button class="btn-f" id="btn-f" onclick="toggleFP()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        Filters <span class="fbadge" id="fbadge"></span>
+      </button>
+      <select class="btn-pfmt" id="pfmt" onchange="setPF(this.value)" title="Print format">
+        <option value="panoramic">Poster (1400×560mm)</option>
+        <option value="a1">A1 landscape</option>
+        <option value="a3">A3 landscape</option>
+        <option value="a4">A4 landscape</option>
+      </select>
+      <button class="btn-pdf" onclick="window.print()">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h10M8 3v7M5 7l3 3 3-3"/></svg>
+        Save PDF
+      </button>
+    </div>
+  </div>
+  <div class="fp" id="fp">
+    <div class="fp-inner">
+      <div class="mf">
+        <div class="fg" id="vg">
+          <span class="fgl">Highlight <span class="fgh">overlap vs differences</span></span>
+          <button class="pill vp on" data-v="all"     onclick="setView('all',this)">All</button>
+          <button class="pill vp" data-v="overlap" onclick="setView('overlap',this)">◇ Overlap</button>
+          <button class="pill vp" data-v="diff"    onclick="setView('diff',this)">◆ Differences</button>
+        </div>
+        <div class="fg" id="rg">
+          <span class="fgl">Regulator <span class="fgh">focus one operating model</span></span>
+          <button class="pill rp on" data-r="all"  onclick="setReg('all',this)">All</button>
+          <button class="pill rp" data-r="ea"   onclick="setReg('ea',this)">EA</button>
+          <button class="pill rp" data-r="ni"   onclick="setReg('ni',this)">NI</button>
+          <button class="pill rp" data-r="sepa" onclick="setReg('sepa',this)">SEPA</button>
+          <button class="pill rp" data-r="nrw"  onclick="setReg('nrw',this)">NRW</button>
+        </div>
+        <div class="fg" id="lg">
+          <span class="fgl">Swimlanes <span class="fgh">show / hide rows</span></span>
+          <button class="pill lp"    data-t=".sw-storyboard" onclick="togLane('.sw-storyboard',this)">Storyboard</button>
+          <button class="pill lp on" data-t=".sw-producer"   onclick="togLane('.sw-producer',this)">Producer</button>
+          <button class="pill lp on" data-t=".sw-frontstage" onclick="togLane('.sw-frontstage',this)">Front stage</button>
+          <button class="pill lp on" data-t=".sw-regulator"  onclick="togLane('.sw-regulator',this)">Regulator activity</button>
+          <button class="pill lp on" data-t=".sw-alloc"      onclick="togLane('.sw-alloc',this)">Work allocation</button>
+          <button class="pill lp on" data-t=".sw-systems"    onclick="togLane('.sw-systems',this)">Tools &amp; data</button>
+          <button class="pill lp on" data-t=".sw-pain"       onclick="togLane('.sw-pain',this)">Pain points</button>
+          <button class="pill lp on" data-t=".sw-opp"        onclick="togLane('.sw-opp',this)">Opportunities</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="ov">
+  <div class="ov-meta">Validated cross-regulator UR &nbsp;·&nbsp; Direct registrants &nbsp;·&nbsp; Registration + Packaging (POM) data</div>
+  <div class="ov-title">Direct registrants — the regulator's as-is process</div>
+  <div class="ov-sub">How the four UK regulators (<strong>EA, NI, SEPA, NRW</strong>) actually handle direct-registrant registration and packaging (POM) data today, from researcher interviews. <strong>One common process spine, four divergent operating models.</strong> Use the <strong>Regulator</strong> filter to focus one; shared spine activity is untagged, divergences carry a coloured regulator badge.</div>
+  <div class="zoomctx">⤢ Zoomed into <strong>&nbsp;Stage 03 · Registration &amp; Data Submission&nbsp;</strong> of the <a href="epr_packaging_blueprint.html#stage-3">end-to-end journey ↦</a></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="dcard">
+    <h3>Reading this blueprint</h3>
+    <ul>
+      <li><strong><span class="vbadge">✓ Validated UR</span></strong> — from researcher interviews across EA, NI, SEPA and NRW. Source: <a href="insights/direct-registrants.md">direct-registrants.md</a>.</li>
+      <li><strong>Four regulators, one spine</strong> — the columns are the common process spine. Untagged chips are shared; divergences carry a <span class="rb rb-ea">EA</span> <span class="rb rb-ni">NI</span> <span class="rb rb-sepa">SEPA</span> <span class="rb rb-nrw">NRW</span> badge. Filter to one regulator to read its operating model.</li>
+      <li><strong>◇ Overlap vs ◆ Differences</strong> — use the <strong>Highlight</strong> filter to show only the <strong>shared spine</strong> (what's common across all four) or only the <strong>regulator-specific divergences</strong> (where the operating models differ). Combine with the Regulator filter to isolate one regulator's differences.</li>
+      <li><strong>Three research layers as lanes</strong> — <span class="chip c-reg" style="padding:1px 6px">Regulator activity</span> (triggers &amp; tasks), <span class="chip c-sys" style="padding:1px 6px">Tools &amp; data</span> and <span class="chip c-alloc" style="padding:1px 6px">Work allocation &amp; case work</span> mirror the way the research was captured.</li>
+      <li><strong>★ Shared capabilities</strong> — <span class="chip c-cap" style="padding:1px 6px">★ green</span> chips are the "design once, flex per regulator" candidates from the cross-regulator synthesis (§5.6).</li>
+      <li><strong>Grey IT</strong> — <span class="chip c-grey" style="padding:1px 6px">yellow-dashed</span> / <span class="val-badge-greyit">Grey IT</span> mark off-system spreadsheets, Masterscript and blob-file workarounds — across all four, this is the real system of record.</li>
+      <li><strong>Scale flex</strong> — any shared capability must flex from <strong>NRW</strong> (2 officers / 16 producers) to <strong>EA</strong> (64 officers / ~550 producers). SEPA runs fully manual after a cyber-attack; NI self-picks by postcode.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CANVAS -->
+<div class="bp-canvas" id="bpc">
+  <div class="shdr" id="shdr"></div>
+  <div id="lanes"></div>
+</div>
+
+<footer style="padding:14px 22px 40px;font-size:11.5px;color:#64748b;text-align:center">
+  <strong style="color:#0f172a">Direct Registrants — Regulator Service Blueprint · cross-regulator AS-IS · Draft v4</strong><br>
+  DEFRA Discovery Phase · validated user research across EA, NI, SEPA &amp; NRW (insights/direct-registrants.md) · one common spine, four operating models · grey IT is the real system of record · zoom-lens into Stage 03 of the end-to-end journey
+</footer>
+
+<script>
+/* ───── DATA ───── */
+const REGLAB={ea:'EA',ni:'NI',sepa:'SEPA',nrw:'NRW'};
+const COLS=[
+  {n:'1', s:'s1', name:'Nudge', desc:'Escalating email sequence to prompt registration / submission'},
+  {n:'2', s:'s2', name:'Producer submits', desc:'Reg data / H1 / H2 placed on the service'},
+  {n:'3', s:'s3', name:'Detect &amp; transfer', desc:'Spot new submissions; copy to the allocation tracker'},
+  {n:'4', s:'s4', name:'Payment', desc:'Check fee paid → chase → log on RPD', regOnly:true},
+  {n:'5', s:'s5', name:'Check &amp; compare', desc:'Validate vs external sources; compare Reg/H1, H1/H2, year-on-year'},
+  {n:'6', s:'s6', name:'Decide', desc:'Approve / Reject / Query / Resubmission'},
+  {n:'7', s:'s7', name:'Confirm &amp; comms', desc:'Registration number, notification, next-step guidance'},
+  {n:'8', s:'s8', name:'Change &amp; late refusal', desc:'CoC → NOL; late-registration refusal (31 Dec)'}
+];
+
+/* chip: {x:class, t:text, reg:'ea'|'ni'|'sepa'|'nrw' (omit = shared), g:greyITbadge} */
+const LANES=[
+  { cls:'sw-storyboard', t:'Storyboard', s:'Visual narrative per step', def:false, story:true },
+
+  { cls:'sw-producer', t:'Producer actions', s:'The direct registrant', layer:'customer', def:true, cells:[
+    [{x:'c-prod',t:'Receives escalating email nudges; some register, some need chasing'}],
+    [{x:'c-prod',t:'Submits registration data'},{x:'c-prod',t:'Submits H1 / H2 packaging (POM) data'},{x:'c-prod',reg:'ni',t:'~50% or fewer submit reg + H1 at the same time'}],
+    [],
+    [{x:'c-prod',t:'Pays the registration fee'},{x:'c-prod',reg:'ea',t:'Card via GovPay'},{x:'c-prod',reg:'ni',t:'BACS (clears in a few days)'},{x:'c-prod',reg:'sepa',t:'BACS'},{x:'c-prod',reg:'nrw',t:'BACS'}],
+    [],
+    [{x:'c-prod',t:'Responds to queries before any rejection (email / calls)'}],
+    [{x:'c-prod',t:'Receives registration number &amp; confirmation'},{x:'c-prod',reg:'ea',t:'Expects a confirmation due to the step-based process'}],
+    [{x:'c-prod',t:'Submits a Change of Circumstance (CoC) if details change'}]
+  ]},
+
+  { cls:'sw-frontstage', t:'Front stage / service', s:'What the producer sees', layer:'customer', def:true, cells:[
+    [{x:'c-front',t:'Escalating nudge emails'}],
+    [{x:'c-front',t:'RPD producer service — registration / packaging data submission'},{x:'c-front',reg:'ni',t:'Redundant 2023 "submit org details" link still shows'}],
+    [],
+    [{x:'c-front',reg:'ea',t:'GovPay (card only)'},{x:'c-front',reg:'nrw',t:'NRW payment service / myNRW'}],
+    [],
+    [{x:'c-front',t:'Outcome: granted / refused / queried / resubmission'}],
+    [{x:'c-front',t:'Letter with registration number (manual) + service notification'},{x:'c-front',t:'Email: how to buy PRNs/PERNs &amp; meet obligations'}],
+    [{x:'c-front',t:'CoC form → Notice of Liability (NOL)'}]
+  ]},
+
+  { cls:'sw-lov', t:'Line of visibility', s:'producer above ▲ / regulator below ▼', def:true, lov:[
+    'Producer sees: nudge emails',
+    'Producer sees: RPD submission service',
+    '— backstage only —',
+    'Producer sees: payment (GovPay / BACS)',
+    '— backstage only —',
+    'Producer sees: outcome notification',
+    'Producer sees: reg number, letter, guidance email',
+    'Producer sees: CoC form, NOL'
+  ]},
+
+  { cls:'sw-regulator', t:'Regulator activity', s:'Triggers &amp; tasks — the process spine', layer:'layer 1', def:true, cells:[
+    [{x:'c-reg',t:'Nudge producers via an escalating email sequence'},
+     {x:'c-reg',reg:'ea',t:'3 emails: detailed (~1mo), urgency chaser (~2wk), "not submitted final step" chaser'},
+     {x:'c-reg',reg:'nrw',t:'Friendly → urgent → "act now"; final email bespoke / 1-to-1'},
+     {x:'c-reg',reg:'ni',t:'RPD admin for new emails; Grey IT for previous registrants'},
+     {x:'c-reg',reg:'sepa',t:'At least a couple of email chasers'}],
+    [{x:'c-reg',t:'Event: producer confirmed / submitted'},
+     {x:'c-reg',reg:'ea',t:'Reg &amp; H1 can be submitted asynchronously → separate workflows / statuses'}],
+    [{x:'c-reg',t:'Check for new registrations / submissions coming in'},
+     {x:'c-reg',t:'Transfer new cases to the Allocation spreadsheet / tracker'},
+     {x:'c-reg',reg:'ea',t:'Reviewed daily — copy new cases over to the Grey IT tracker'},
+     {x:'c-pain',t:'Resubmissions arrive as a generic "pending" — sorted from duplicates by hand'}],
+    [{x:'c-reg',t:'Check the reg fee is paid → chase (email / calls) → log as paid on RPD'},
+     {x:'c-reg',t:'"0" on RPD = paid on gov.uk'},
+     {x:'c-reg',reg:'ea',t:'Payments also taken over the phone'},
+     {x:'c-reg',reg:'nrw',t:'Log into NRW service; Finance flags EPR on myNRW; contact finance if unallocated'},
+     {x:'c-reg',reg:'ni',t:'BACS clears in a few days; logged in Grey IT; admin liaise with central Finance'}],
+    [{x:'c-reg',t:'Registration: check against external sources → granted / refused / queried / resubmission'},
+     {x:'c-reg',reg:'ea',t:'Detective work: CH legal entity, address, name, approved &amp; delegated people; tonnage + turnover obligation; Google what they do'},
+     {x:'c-reg',reg:'ea',t:'Check declared brands for gaps / missing'},
+     {x:'c-reg',t:'Packaging: compare H2 vs previous H1; H1/H2 spikes; year-on-year'},
+     {x:'c-reg',reg:'ni',t:'Packaging deviation threshold 20% (household = 10%)'},
+     {x:'c-reg',reg:'sepa',t:'Comparison (Reg/H1, H1/H2, prior years) is the central activity — all manual in Grey IT'}],
+    [{x:'c-reg',t:'Query before rejecting — email first; once understood, reject &amp; ask to resubmit'},
+     {x:'c-reg',t:'Outcomes: granted/approved · refused/rejected · queried · resubmission'},
+     {x:'c-reg',t:'Tracker states: Started / Approved / Rejected / Queried'},
+     {x:'c-reg',reg:'ea',t:'Don’t approve unless both reg + H1 submitted; switch reg/POM workflows to complete (used as a bargaining tool)'},
+     {x:'c-reg',reg:'ni',t:'H1 only Approve/Reject (no query); packaging cannot be queried on the system'}],
+    [{x:'c-reg',t:'Send letter + registration number (manual); notification via the service'},
+     {x:'c-reg',t:'Email guidance on buying PRNs/PERNs &amp; meeting obligations'},
+     {x:'c-reg',reg:'ea',t:'New registration number each year'}],
+    [{x:'c-reg',t:'CoC process → Notice of Liability (NOL) — separate route'},
+     {x:'c-reg',reg:'ea',t:'Separate late-refusal stage (e.g. wants to join a CSO); late-registration refusal at 31 Dec'}]
+  ]},
+
+  { cls:'sw-alloc', t:'Work allocation &amp; case work', s:'Four divergent operating models', layer:'layer 3', def:true, cells:[
+    [],
+    [],
+    [{x:'c-alloc',reg:'ea',t:'Central: TL adds to spreadsheet → assigns by workload → CW adds start date. LP geographic/individual to Area teams; SP "mass-checker" (4 ppl, batches of 10, lighter scrutiny). 64 officers, ~12 cases each. Priority = date order. SP now mirroring LP.'},
+     {x:'c-alloc',reg:'ni',t:'No active allocation — CWs self-pick by postcode; TL "keeps an eye". ~40 producers.'},
+     {x:'c-alloc',reg:'sepa',t:'Tech admin allocates by geography + speciality (e.g. batteries) + workload; allocated early at first contact; manager/tech-admin/CW roles overlap. 5 CWs (2 FT), 53 DR.'},
+     {x:'c-alloc',reg:'nrw',t:'2 officers allocate between themselves; no rules; at first contact; process new since Apr 2023. 16 producers, 0 schemes.'}],
+    [{x:'c-alloc',reg:'ea',t:'Cases currently allocated before the fee is paid — ideally only after'},
+     {x:'c-alloc',reg:'nrw',t:'Can’t wait for payment — start checks before fees (short window, 2 officers)'}],
+    [{x:'c-alloc',reg:'ea',t:'CW retains the case through registration; H2 routed to the H1 caseworker (background + relationship)'},
+     {x:'c-alloc',t:'Audit notes critical; case notes referred to when H2 is picked up'}],
+    [{x:'c-alloc',reg:'ea',t:'Re-assign: CW → TL → reassign; caseworker changes should be tracked'},
+     {x:'c-alloc',reg:'ea',t:'SLAs hard to apply to DRs — many need hand-holding'}],
+    [],
+    []
+  ]},
+
+  { cls:'sw-systems', t:'Tools &amp; data sources', s:'What supports the work', layer:'layer 2', def:true, cells:[
+    [{x:'c-sys',t:'Manual group emails'},
+     {x:'c-sys',reg:'ea',t:'Power BI — find "uploaded but not submitted"; cross-check non-registrants'},
+     {x:'c-grey',reg:'nrw',t:'Contact-list spreadsheet (updated as they register)',g:true}],
+    [{x:'c-sys',t:'RPD producer service'}],
+    [{x:'c-sys',t:'Allocation spreadsheet / Excel tracker'},
+     {x:'c-grey',reg:'ea',t:'Grey IT tracker on SharePoint — reviewed daily; access via the finance team',g:true},
+     {x:'c-grey',reg:'ni',t:'Power BI / blob downloads feed the trackers',g:true}],
+    [{x:'c-sys',t:'RPD Admin — fee logged here'},
+     {x:'c-grey',reg:'ea',t:'GovPay — card only, timeouts / unstable; looking at BACS',g:true},
+     {x:'c-grey',reg:'ea',t:'Finance / FSS spreadsheet — ALL EA payments (not just RPD)',g:true},
+     {x:'c-sys',reg:'ni',t:'Central Finance team (email / phone)'},
+     {x:'c-sys',reg:'nrw',t:'myNRW finance software'}],
+    [{x:'c-sys',t:'RPD Admin — manage registrations / packaging submissions'},
+     {x:'c-sys',reg:'ea',t:'FAME (Companies House) — mainly SP; CH directly for LP'},
+     {x:'c-grey',reg:'sepa',t:'Masterscript — relied on heavily (lack of trust in downloads)',g:true},
+     {x:'c-grey',reg:'ni',t:'Masterscript — compliance monitoring',g:true},
+     {x:'c-grey',reg:'nrw',t:'Masterscript — patches Power BI gaps; "snapshot of a snapshot"',g:true},
+     {x:'c-grey',t:'Grey IT H1/H2 comparison (SEPA new this year; EA checker)',g:true},
+     {x:'c-sys',t:'Power BI — distrusted / slow, single-line data; most download instead'},
+     {x:'c-grey',reg:'sepa',t:'Blob file (raw dump) — for past-6-month / overwritten resubmissions',g:true},
+     {x:'c-sys',reg:'ni',t:'Packaging supplied report (3 tabs); Audit report'}],
+    [{x:'c-sys',t:'RPD — Accept / Reject / Query'},
+     {x:'c-grey',t:'Grey IT tracker — statuses + case notes',g:true}],
+    [{x:'c-sys',t:'RPD notification'},
+     {x:'c-sys',t:'Notify (wanted — not yet integrated)'},
+     {x:'c-grey',t:'SharePoint producer folders — correspondence',g:true}],
+    [{x:'c-sys',t:'Separate CoC process → NOL'}]
+  ]},
+
+  { cls:'sw-pain', t:'Pain points', s:'Validated friction &amp; constraints', def:true, cells:[
+    [{x:'c-pain',reg:'ea',t:'Producers not knowing they have to pay delays the whole process'},
+     {x:'c-pain',t:'Nudge / chaser sequence is all manual group emails'}],
+    [{x:'c-pain',t:'Reg + Packaging submitted separately / asynchronously — only ~50% at the same time'},
+     {x:'c-pain',reg:'ea',t:'1–3 hr upload time before paying the reg fee'}],
+    [{x:'c-pain',t:'#1 universal: resubmissions can’t be told apart from new — RPD shows only "pending"; manual duplicate-sorting'},
+     {x:'c-pain',reg:'ni',t:'No notification when registrations turn up'},
+     {x:'c-pain',t:'Central spreadsheet + Grey IT (+ Masterscript) is the real system of record; RPD used narrowly'}],
+    [{x:'c-pain',t:'BACS / payment reconciliation manual &amp; clunky across the board'},
+     {x:'c-pain',reg:'ea',t:'GovPay card-only, unstable, timeouts; late fees can’t be recorded in RPD; comment box on reg-fees page broken'},
+     {x:'c-pain',reg:'ni',t:'BACS clearing delay builds lag into payment confirmation'},
+     {x:'c-pain',t:'Payment-vs-allocation tension: EA wants allocate-after-pay; NRW must start before'}],
+    [{x:'c-pain',t:'THE central capability gap: comparison / change-detection (Reg/H1, H1/H2, YoY) — stated four ways'},
+     {x:'c-pain',t:'Power BI distrusted / underused everywhere — slow, single-line, unclear naming, data delays'},
+     {x:'c-pain',reg:'sepa',t:'No automation post-cyber-attack — everything manual; trackers not updated (data-quality risk)'},
+     {x:'c-pain',reg:'ni',t:'Packaging data cannot be queried on the system — accept / reject only'},
+     {x:'c-pain',reg:'nrw',t:'Masterscript snapshot proliferation'}],
+    [{x:'c-pain',reg:'ea',t:'Has to switch between reg &amp; POM workflows to complete one registration'},
+     {x:'c-pain',reg:'nrw',t:'Resubmissions: unclear if producer-initiated vs requested; unclear reject text; notes not linked to a submission'},
+     {x:'c-pain',reg:'ea',t:'H1 case notes don’t carry over to H2'}],
+    [{x:'c-pain',t:'Comms / case notes stored outside the service (SharePoint folders, shared mailboxes, contact spreadsheets)'},
+     {x:'c-pain',reg:'ea',t:'Producers expect a confirmation; the current flow doesn’t reliably give one'}],
+    [{x:'c-pain',reg:'ea',t:'CoC and late-refusal sit outside the main flow as separate processes'}]
+  ]},
+
+  { cls:'sw-opp', t:'Opportunities', s:'★ = shared capability (design once)', def:true, cells:[
+    [{x:'c-opp',reg:'ea',t:'Use Power BI to systematically chase "uploaded but not submitted"'},
+     {x:'c-opp',t:'Set due dates for chasing producers'}],
+    [{x:'c-cap',t:'★ Unified Reg + Packaging submission / workflow — don’t approve unless both submitted'},
+     {x:'c-opp',reg:'ni',t:'Force H1 to be submitted first'},
+     {x:'c-opp',t:'Remove the redundant org-details section'}],
+    [{x:'c-cap',t:'★ Submission-status model: new vs resubmission (and producer-initiated vs requested)'},
+     {x:'c-cap',t:'★ Notifications when new submissions / resubmissions / registrations arrive'},
+     {x:'c-cap',t:'★ Flexible allocation across all four models (central / postcode / speciality / ad-hoc)'}],
+    [{x:'c-cap',t:'★ Payment handling: BACS support, reconciliation visibility, late-fee recording'},
+     {x:'c-opp',t:'Decouple allocation from payment where needed (allocate-after-pay vs start-before)'},
+     {x:'c-opp',reg:'ea',t:'Connect with Notify to store &amp; action comms'}],
+    [{x:'c-cap',t:'★ Comparison / change-detection tool — visual, trusted, batch-capable (Reg/H1, H1/H2, YoY). The most-requested capability.'},
+     {x:'c-opp',reg:'ea',t:'Build the reg-details / mass checker that flags discrepancies'},
+     {x:'c-opp',reg:'ni',t:'A "what’s changed" report like the Audit report / closer to NPWD'},
+     {x:'c-opp',reg:'nrw',t:'Fix PBI/RPD data delay; clearer report naming + training'},
+     {x:'c-cap',t:'★ Carry H1 case notes through to H2 automatically'}],
+    [{x:'c-opp',reg:'nrw',t:'Distinguish producer-initiated vs requested resubmission; tie notes to the submission'},
+     {x:'c-opp',t:'Auto-log time on status change; track caseworker changes'}],
+    [{x:'c-cap',t:'★ In-service case notes + correspondence (replace SharePoint folders / shared mailboxes); Notify integration'}],
+    [{x:'c-opp',t:'Bring CoC &amp; late-refusal into the unified case view'}]
+  ]}
+];
+
+/* ───── RENDER ───── */
+const GTC='repeat('+COLS.length+',minmax(var(--col-min),1fr))';
+function chipHtml(ch){
+  const rb = (ch.reg) ? `<span class="rb rb-${ch.reg}">${REGLAB[ch.reg]}</span>` : '';
+  const g  = ch.g ? `<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span>` : '';
+  return `<span class="chip ${ch.x}" data-reg="${ch.reg||'all'}">${rb}${ch.t}${g}</span>`;
+}
+function renderTiles(){
+  document.getElementById('tiles').innerHTML = COLS.map((c,i)=>`
+    <button class="tile" style="background:var(--${c.s})" onclick="goDeep(${i+1})">
+      <div class="t-n">STEP ${c.n}</div><div class="t-name">${c.name}</div><div class="t-desc">${c.desc}</div>
+    </button>`).join('');
+}
+function renderHeader(){
+  const el=document.getElementById('shdr');
+  el.style.gridTemplateColumns='var(--lbl-w) '+GTC;
+  let h='<div class="shc-lbl"><span class="shc-lbl-t">Process<br>step →</span></div>';
+  h+=COLS.map((c,i)=>`
+    <div class="shc" id="shc-${i+1}" style="background:var(--${c.s})" onclick="focusS(${i+1},this)">
+      <div class="sn">STEP ${c.n}</div><div class="sm">${c.name}</div><div class="sd">${c.desc}</div>${c.regOnly?'<span class="regonly">Registration only</span>':''}
+    </div>`).join('');
+  el.innerHTML=h;
+}
+function renderLanes(){
+  let html='';
+  LANES.forEach(L=>{
+    let body='';
+    if(L.story){ body=COLS.map(c=>`<div class="swc"><div class="sb-frame"><div class="sb-icon">🛡️</div><div class="sb-label">Step ${c.n} · ${c.name}</div></div></div>`).join(''); }
+    else if(L.lov){ body=L.lov.map(t=>`<div class="swc"><span class="lov-txt">${t}</span></div>`).join(''); }
+    else { body=L.cells.map(cell=>`<div class="swc"><div class="chips">${cell.map(chipHtml).join('')}</div></div>`).join(''); }
+    const sub=L.s+(L.layer?` <span class="swl-layer">${L.layer}</span>`:'');
+    html+=`<div class="sw ${L.cls}"><div class="swl"><span class="swl-t">${L.t}</span><span class="swl-s">${sub}</span></div><div class="swb" style="grid-template-columns:${GTC}">${body}</div></div>`;
+  });
+  document.getElementById('lanes').innerHTML=html;
+}
+
+/* ───── INTERACTION ───── */
+let zoom='overview', reg='all', view='all', focusedS=null;
+const lv={}; LANES.forEach(L=>{ if(L.cls!=='sw-lov') lv['.'+L.cls]=L.def; });
+
+function setZoom(z){ zoom=z; document.body.dataset.zoom=z;
+  document.getElementById('z-ov').classList.toggle('on',z==='overview');
+  document.getElementById('z-bp').classList.toggle('on',z==='deep');
+  history.replaceState(null,'','#'+(z==='deep'?'blueprint':'overview'));
+  if(z==='deep') syncH();
+}
+function goDeep(n){ setZoom('deep'); const el=document.getElementById('shc-'+n); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),80); }
+function toggleFP(){ document.getElementById('fp').classList.toggle('open'); }
+function applyFilters(){
+  document.querySelectorAll('.chip[data-reg]').forEach(c=>{
+    const cr=c.dataset.reg, shared=cr==='all';
+    const okView = view==='all' || (view==='overlap'&&shared) || (view==='diff'&&!shared);
+    const okReg  = reg==='all' || shared || cr===reg;
+    c.classList.toggle('reg-dim', !(okView&&okReg));
+  });
+}
+function setReg(r,btn){ reg=r;
+  document.querySelectorAll('.rp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on'); applyFilters(); badge();
+}
+function setView(v,btn){ view=v;
+  document.querySelectorAll('.vp').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on'); applyFilters(); badge();
+}
+function togLane(sel,btn){ lv[sel]=!btn.classList.contains('on'); btn.classList.toggle('on',lv[sel]);
+  document.querySelectorAll(sel).forEach(r=>r.classList.toggle('hidden',!lv[sel])); badge();
+}
+function badge(){ const h=Object.values(lv).filter(v=>!v).length+(reg!=='all'?1:0)+(view!=='all'?1:0);
+  document.getElementById('fbadge').textContent=h>0?h:''; }
+function focusS(n,el){ const hs=document.querySelectorAll('.shdr .shc');
+  if(focusedS===n){ focusedS=null; hs.forEach(h=>h.classList.remove('dimmed','focused'));
+    document.querySelectorAll('.swb .swc').forEach(c=>c.classList.remove('dimmed','focused'));
+  } else { focusedS=n;
+    hs.forEach((h,i)=>{h.classList.toggle('dimmed',i!==n-1);h.classList.toggle('focused',i===n-1)});
+    document.querySelectorAll('.swb').forEach(b=>b.querySelectorAll('.swc').forEach((c,i)=>{c.classList.toggle('dimmed',i!==n-1);c.classList.toggle('focused',i===n-1)}));
+  }
+}
+function setPF(fmt){ const cfg={panoramic:{size:'1400mm 560mm',col:'190px',fs:'12px'},a1:{size:'841mm 594mm',col:'170px',fs:'12px'},a3:{size:'420mm 297mm',col:'130px',fs:'10px'},a4:{size:'297mm 210mm',col:'96px',fs:'9px'}};
+  const c=cfg[fmt]||cfg.panoramic; let el=document.getElementById('dps');
+  if(!el){el=document.createElement('style');el.id='dps';el.media='print';document.head.appendChild(el);}
+  el.textContent=`@page{size:${c.size}}:root{--col-min:${c.col}}html,body{font-size:${c.fs}!important}`;
+}
+function syncH(){ const h=Math.ceil(document.getElementById('shell').getBoundingClientRect().height); document.documentElement.style.setProperty('--sticky-h',h+'px'); }
+
+(function init(){
+  renderTiles(); renderHeader(); renderLanes();
+  Object.entries(lv).forEach(([s,v])=>document.querySelectorAll(s).forEach(r=>r.classList.toggle('hidden',!v)));
+  badge(); syncH(); window.addEventListener('resize',syncH);
+  const hash=window.location.hash.toLowerCase().replace('#','');
+  if(hash==='blueprint'||hash==='deep'){ setZoom('deep'); }
+  else if(hash==='overview'){ history.replaceState(null,'','#overview'); }
+  else { const m=hash.match(/^(?:step-?)?([1-8])$/); if(m) goDeep(parseInt(m[1],10)); }
+})();
+</script>
+</body>
+</html>
