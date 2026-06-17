@@ -24,6 +24,7 @@ body { font-family:var(--font); background:#f1f5f9; color:var(--g-black); font-s
 /* Header */
 .hdr { background:#0f172a; color:#fff; padding:18px 24px 16px; border-bottom:3px solid var(--g-blue); }
 .hdr-meta { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8; margin-bottom:4px; }
+.hdr-edition { color:#7dd3fc; }
 .hdr-title { font-size:20px; font-weight:700; line-height:1.25; margin-bottom:4px; }
 .hdr-sub { font-size:13px; color:#cbd5e1; max-width:1100px; }
 .hdr-sub a { color:#7dd3fc; }
@@ -67,6 +68,13 @@ main { padding:24px; max-width:1320px; margin:0 auto; }
 .card-top { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:4px; }
 .card-h { font-size:16px; font-weight:700; color:var(--g-black); }
 .card-sub { font-size:12.5px; color:var(--g-grey-3); margin-bottom:14px; max-width:980px; }
+.card-details { margin-bottom:14px; }
+.card-details > summary { cursor:pointer; font-size:12.5px; font-weight:700; color:var(--g-blue); list-style:none; display:inline-flex; align-items:center; gap:6px; padding:2px 0; }
+.card-details > summary::-webkit-details-marker { display:none; }
+.card-details > summary::before { content:"\25B8"; font-size:11px; transition:transform 0.12s; }
+.card-details[open] > summary::before { transform:rotate(90deg); }
+.card-details > summary:hover { text-decoration:underline; }
+.card-details .card-sub { margin:9px 0 0; }
 
 /* Legend */
 .legend { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:11.5px; font-weight:600; color:var(--g-grey-3); }
@@ -79,18 +87,24 @@ main { padding:24px; max-width:1320px; margin:0 auto; }
 
 /* Matrix table */
 .matrix-wrap { overflow-x:auto; margin-top:4px; }
-table.matrix { border-collapse:separate; border-spacing:4px; width:100%; min-width:880px; }
+table.matrix { border-collapse:separate; border-spacing:6px; width:100%; min-width:880px; }
 table.matrix th, table.matrix td { padding:0; }
 .m-corner { background:transparent; }
-.m-colhead { background:#1e293b; color:#fff; border-radius:6px; padding:8px 8px 9px; vertical-align:bottom; text-align:center; min-width:118px; }
+.m-colhead { background:#1e293b; color:#fff; border-radius:6px; padding:12px 14px 13px; vertical-align:middle; text-align:center; min-width:134px; }
 .m-colhead .cnum { font-size:9.5px; font-weight:700; color:#7dd3fc; letter-spacing:0.06em; }
 .m-colhead.merged { background:#92400e; }
 .m-colhead.merged .cnum { color:#fcd34d; }
 .m-colhead.same { background:#0f766e; }
 .m-colhead.same .cnum { color:#99f6e4; }
-.m-colhead .cname { font-size:11.5px; font-weight:700; line-height:1.2; display:block; margin-top:2px; }
+.m-colhead .cname { font-size:13px; font-weight:700; line-height:1.25; display:block; margin-top:2px; }
 .m-colhead .merged-badge { display:inline-block; background:#fcd34d; color:#7c2d12; font-size:8px; font-weight:700; padding:1px 4px; border-radius:2px; letter-spacing:0.04em; margin-top:4px; }
+.m-colhead .cteams { display:flex; flex-wrap:wrap; gap:3px; justify-content:center; margin-top:9px; }
+.m-colhead .cteams-lbl { width:100%; font-size:8px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:2px; }
+.m-colhead .cteam { font-size:9px; font-weight:600; background:rgba(255,255,255,0.16); color:rgba(255,255,255,0.92); padding:2px 5px; border-radius:3px; line-height:1.3; white-space:nowrap; }
 .m-colhead.same .merged-badge { background:#99f6e4; color:#134e4a; }
+.m-colhead.reg { background:#3730a3; }
+.m-colhead.reg .cnum { color:#c7d2fe; }
+.m-colhead.reg .merged-badge { background:#c7d2fe; color:#312e81; }
 .m-colhead.tot { background:#475569; min-width:84px; }
 .m-colhead.tot .cname { color:#e2e8f0; }
 
@@ -98,7 +112,7 @@ table.matrix th, table.matrix td { padding:0; }
 .m-rowhead { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:8px 10px; min-width:222px; max-width:240px; }
 .m-rowhead.service { background:#f1f5f9; border-style:dashed; }
 .m-rowhead .rnum { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px; background:#1e293b; color:#fff; font-size:11px; font-weight:700; margin-right:8px; vertical-align:1px; }
-.m-rowhead.service .rnum { background:#94a3b8; }
+.m-rowhead.service .rnum { background:#1e293b; }
 .m-rowhead .rname { font-size:12.5px; font-weight:600; color:var(--g-black); }
 .m-rowhead .rtag { display:block; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#94a3b8; margin-top:3px; margin-left:28px; }
 .gds-line { display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-left:28px; margin-top:5px; }
@@ -108,13 +122,6 @@ table.matrix th, table.matrix td { padding:0; }
 .gds-badge.g { background:var(--rag-green-bg); color:var(--rag-green-fg); border-color:var(--rag-green-bd); }
 .gds-badge.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); border-color:var(--rag-amber-bd); }
 .gds-badge.r { background:var(--rag-red-bg); color:var(--rag-red-fg); border-color:var(--rag-red-bd); }
-.reg-line { margin-left:28px; margin-top:4px; }
-.reg-badge { display:inline-flex; align-items:center; gap:5px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 7px; border-radius:999px; border:1px dashed; }
-.reg-badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
-.reg-badge.g { background:var(--rag-green-bg); color:var(--rag-green-fg); border-color:var(--rag-green-bd); }
-.reg-badge.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); border-color:var(--rag-amber-bd); }
-.reg-badge.r { background:var(--rag-red-bg); color:var(--rag-red-fg); border-color:var(--rag-red-bd); }
-.reg-badge.p { background:var(--grey-bg); color:var(--grey-fg); border-color:var(--grey-bd); }
 
 /* cells (buttons) */
 .cell { width:100%; font-family:var(--font); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; height:46px; border-radius:6px; border:1px solid; border-left-width:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; transition:transform 0.08s, box-shadow 0.08s; cursor:pointer; }
@@ -124,7 +131,7 @@ table.matrix th, table.matrix td { padding:0; }
 .cell.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); border-color:var(--rag-amber-bd); }
 .cell.r { background:var(--rag-red-bg); color:var(--rag-red-fg); border-color:var(--rag-red-bd); }
 .cell.z { background:var(--grey-bg); color:var(--grey-fg); border-color:var(--grey-bd); }
-.cell .glyph { font-size:13px; line-height:1; }
+.cell .glyph { font-size:18px; line-height:1; }
 .cell-sw { flex-direction:row; gap:7px; justify-content:flex-start; padding-left:12px; text-transform:none; letter-spacing:0; font-size:11.5px; }
 
 /* row total cell */
@@ -146,11 +153,6 @@ table.matrix th, table.matrix td { padding:0; }
 .ctot .line .r { background:var(--rag-red-bg); color:var(--rag-red-fg); }
 .m-rowhead.totrow { background:#475569; color:#fff; }
 .m-rowhead.totrow .rname { color:#fff; }
-
-/* Service-wide hint */
-.sw-hint { margin-top:14px; font-size:12px; color:var(--g-grey-3); background:#fafbfc; border:1px dashed var(--grey-bd); border-radius:6px; padding:10px 12px; }
-.sw-hint strong { color:var(--g-black); }
-.sw-hint code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11px; background:#eef2f6; padding:1px 4px; border-radius:3px; }
 
 /* Note */
 .note { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:16px 20px; margin-bottom:28px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
@@ -174,7 +176,7 @@ footer strong { color:var(--g-black); }
 .drawer-badge.g { background:var(--rag-green-bg); color:var(--rag-green-fg); }
 .drawer-badge.a { background:var(--rag-amber-bg); color:var(--rag-amber-fg); }
 .drawer-badge.r { background:var(--rag-red-bg); color:var(--rag-red-fg); }
-.drawer-badge.z { background:var(--grey-bg); color:var(--grey-fg); }
+.drawer-badge.z, .drawer-badge.p { background:var(--grey-bg); color:var(--grey-fg); }
 .drawer-close { position:absolute; top:14px; right:16px; width:30px; height:30px; border-radius:6px; border:none; background:rgba(255,255,255,0.12); color:#fff; font-size:18px; line-height:1; cursor:pointer; }
 .drawer-close:hover { background:rgba(255,255,255,0.24); }
 .drawer-body { padding:18px 20px 28px; overflow-y:auto; flex:1 1 auto; }
@@ -207,46 +209,22 @@ footer strong { color:var(--g-black); }
 <body>
 
 <div class="hdr">
-  <div class="hdr-meta">AS-IS Service Blueprint · DEFRA Discovery 2026 · matrix view</div>
+  <div class="hdr-meta">AS-IS Service Blueprint · DEFRA Discovery · matrix view · <span class="hdr-edition">June 2026</span></div>
   <div class="hdr-title">Packaging EPR — GDS Service Standard alignment matrix</div>
-  <div class="hdr-sub">All 14 GDS <a href="https://www.gov.uk/service-manual/service-standard">Service Standard</a> points down the side, the 7 producer-journey phases across the top, one RAG rating per cell. <strong>Click any cell to open its full evidence in the side panel.</strong></div>
+  <div class="hdr-sub">All 14 GDS <a href="https://www.gov.uk/service-manual/service-standard">Service Standard</a> points down the side — each now rated <strong>per phase</strong> — with the producer-journey delivery phases (Awareness is out of the delivery teams’ scope and hidden for now) plus a separate <strong>regulator-service</strong> column across the top, one RAG rating per cell. <strong>Click any cell to open its full evidence in the side panel.</strong></div>
 </div>
 
 <div class="stats">
-  <div class="stat"><div class="stat-n">63</div><div class="stat-l">Standard × phase cells</div></div>
-  <div class="stat"><div class="stat-n s-green">22 <span class="stat-pct">(35%)</span></div><div class="stat-l">Green — no gap recorded</div></div>
-  <div class="stat"><div class="stat-n s-amber">13 <span class="stat-pct">(21%)</span></div><div class="stat-l">Amber — partial</div></div>
-  <div class="stat"><div class="stat-n s-red">28 <span class="stat-pct">(44%)</span></div><div class="stat-l">Red — not meeting</div></div>
-  <div class="stat"><div class="stat-n" style="color:var(--g-blue)">14</div><div class="stat-l">Standards listed</div></div>
+  <div class="stat"><div class="stat-n">84</div><div class="stat-l">Standard × phase cells</div></div>
+  <div class="stat"><div class="stat-n s-green">31 <span class="stat-pct">(37%)</span></div><div class="stat-l">Green — no gap recorded</div></div>
+  <div class="stat"><div class="stat-n s-amber">26 <span class="stat-pct">(31%)</span></div><div class="stat-l">Amber — partial</div></div>
+  <div class="stat"><div class="stat-n s-red">27 <span class="stat-pct">(32%)</span></div><div class="stat-l">Red — not meeting</div></div>
+  <div class="stat"><div class="stat-n" style="color:var(--g-blue)">14</div><div class="stat-l">Standards × 6 phases</div></div>
   <div class="stat"><div class="stat-n" style="font-size:19px"><span class="s-red">RED</span> → <span class="s-amber">AMBER</span></div><div class="stat-l">Producer svc · GDS beta → reassess 2024</div></div>
   <div class="stat"><div class="stat-n" style="font-size:16px">5G · 4A · 1R</div><div class="stat-l">Regulator tooling svc (+4 pending)</div></div>
 </div>
 
 <main>
-
-<!-- Callouts -->
-<section class="callouts">
-  <div class="callout red">
-    <div class="callout-k">Standard 4 · Simple to use</div>
-    <div class="callout-n r">Red in 6 of 7 phases</div>
-    <div class="callout-d">CSV uploads, post-upload error codes, off-system workarounds and the ≤28-day delegation wait make <strong>"simple to use" the single most-breached standard</strong> end-to-end.</div>
-  </div>
-  <div class="callout red">
-    <div class="callout-k">Standard 2 · Solve a whole problem</div>
-    <div class="callout-n r">Red in 5 of 7 phases</div>
-    <div class="callout-d">Eligibility, fee forecasting, PRN purchase, delegation and the regulator's own data review each <strong>leave a gap the producer must close themselves</strong>.</div>
-  </div>
-  <div class="callout amber">
-    <div class="callout-k">Registration ≠ POM submission</div>
-    <div class="callout-n">Same act, different alignment</div>
-    <div class="callout-d">Splitting the combined Stage 3 is revealing: <strong>Registration</strong> is greener (1, 2, 5 met — fee &amp; reg-number screens work), while <strong>POM submission</strong> stays red on accessibility (5), tooling (11) and reliability (14). The <strong>data-handling burden, not registration itself</strong>, is the deeper problem.</div>
-  </div>
-  <div class="callout amber">
-    <div class="callout-k">Holding up best</div>
-    <div class="callout-n">Std 9 · Secure &amp; private</div>
-    <div class="callout-d">Only standard with <strong>no red anywhere</strong> — but rests on self-attestation (no verified ID check on the approved person), so not a clean pass either.</div>
-  </div>
-</section>
 
 <!-- Matrix -->
 <section class="card">
@@ -259,15 +237,38 @@ footer strong { color:var(--g-black); }
       <span class="key"><span class="swatch z">–</span> To rate</span>
     </div>
   </div>
-  <p class="card-sub">Each cell takes the <strong>worst RAG of any sub-stage challenging that standard in that phase</strong>; <span class="pill g">green</span> = no gap recorded (not a verified pass). The <strong>GDS</strong> / dashed <strong>reg&nbsp;svc</strong> row badges are the official assessment verdicts (see <em>About</em> below). <strong>Registration</strong> and <strong>POM submission</strong> are shown as separate columns even though they are <em>one combined act</em>. <strong>Click any cell to open the evidence panel.</strong></p>
+  <details class="card-details">
+    <summary>How to read this matrix</summary>
+    <p class="card-sub">Each producer-phase cell takes the <strong>worst RAG of any sub-stage challenging that standard in that phase</strong>; <span class="pill g">green</span> = no gap recorded (not a verified pass). The <strong>beta ’24 / reassess</strong> badge on each row is the official GDS panel verdict for the producer service. The indigo <strong>Regulator service</strong> column is the separate regulator tooling Service Standard assessment. Standards <strong>6, 7, 8, 12</strong> are programme-level, so their rating is the same in every phase; <strong>13</strong> varies by phase. <strong>Registration</strong> and <strong>POM submission</strong> are separate columns though they are <em>one combined act</em>. <strong>Click any cell to open the evidence panel.</strong></p>
+  </details>
 
   <div class="matrix-wrap">
     <table class="matrix" id="matrix" aria-label="GDS Service Standard alignment matrix"></table>
   </div>
   <noscript><p class="card-sub" style="color:var(--rag-red-fg)">This matrix is rendered with JavaScript — enable JavaScript to view it.</p></noscript>
+</section>
 
-  <div class="sw-hint">
-    <strong>Service-wide standards (6, 7, 8, 12, 13)</strong> carry the official <a href="insights/assessment.md">GDS assessment</a> ratings: <strong>6 Red→Green</strong> (cleared at the Jul ’24 reassessment) <strong>· 7 Amber · 8 Amber · 12 Green · 13 Green</strong>. To revise one, edit its entry in the <code>SW</code> object near the top of the page script (<code>rag</code> / <code>label</code> / <code>note</code>); the per-row official verdicts live in the <code>off</code> (beta) and <code>reoff</code> (reassessment) fields of the <code>STANDARDS</code> array. The cell colour and drawer text update automatically.
+<!-- Callouts (key takeaways from the matrix above) -->
+<section class="callouts">
+  <div class="callout red">
+    <div class="callout-k">Standard 4 · Simple to use</div>
+    <div class="callout-n r">Red in 5 of 6 phases</div>
+    <div class="callout-d">CSV uploads, post-upload error codes, off-system workarounds and the ≤28-day delegation wait make <strong>"simple to use" the single most-breached standard</strong> end-to-end.</div>
+  </div>
+  <div class="callout red">
+    <div class="callout-k">Standard 2 · Solve a whole problem</div>
+    <div class="callout-n r">Red in 4 of 6 phases</div>
+    <div class="callout-d">Eligibility, fee forecasting, PRN purchase, delegation and the regulator's own data review each <strong>leave a gap the producer must close themselves</strong>.</div>
+  </div>
+  <div class="callout amber">
+    <div class="callout-k">Holding up best</div>
+    <div class="callout-n">Std 9 · Secure &amp; private</div>
+    <div class="callout-d">Only standard with <strong>no red anywhere</strong> — but rests on self-attestation (no verified ID check on the approved person), so not a clean pass either.</div>
+  </div>
+  <div class="callout">
+    <div class="callout-k">Regulator tooling service · separate assessment</div>
+    <div class="callout-n">Green team, Red on data</div>
+    <div class="callout-d">A newly-formed multidisciplinary team scores <strong>Green on team, agile, iterate (6, 7, 8) and tools (11)</strong>, but <strong>Red on performance data (10)</strong> and Amber on whole-problem, joined-up and simple-to-use (2, 3, 4) — regulators still rely on spreadsheets and grey IT. Shown as the indigo <strong>Regulator service</strong> column; 5, 9, 12 &amp; 13 pending.</div>
   </div>
 </section>
 
@@ -277,9 +278,9 @@ footer strong { color:var(--g-black); }
   <ul>
     <li><strong>Self-contained.</strong> Every cell's evidence — sub-stage ratings, stakeholder quotes and October 2025 screen-validation notes — lives in the side panel, so this single page replaces the long-form alignment write-up.</li>
     <li><strong>Green means "no gap found", not "verified good".</strong> The AS-IS evidence records pain-points; absence of a recorded pain-point against a standard in a phase shows as green. Treat green as "no issue surfaced yet", not a tick.</li>
-    <li><strong>What it reveals.</strong> Standards 2 and 4 fail in 5–6 of 7 phases — the service is weakest on solving the whole problem and being simple to use. Phase 1 looks greenest only because fewer standards were assessed there (it is not yet screen-validated).</li>
-    <li><strong>Registration vs POM submission.</strong> They happen as one combined act (the <span style="color:#0f766e;font-weight:700">↔ one act</span> columns), but split they diverge: <strong>Registration</strong> is greener (the itemised fee and registration-number screens work), while <strong>POM submission</strong> carries the accessibility (5), tooling (11) and reliability (14) reds — the CSV / data-handling burden, not registration itself. Splitting them keeps that distinction visible for TO-BE prioritisation.</li>
-    <li><strong>Two services, one programme.</strong> The solid <strong>GDS</strong> badges rate the producer-facing service; the dashed <strong>reg svc</strong> badge rates the regulator-facing tooling service (<a href="insights/ccts-regulator.md">assessment</a>). The regulator team scores Green on team / agile / iterate (6, 7, 8) but Red on performance data (10) — the two services share that same Std 10 weakness from opposite ends. "Pending" reg-svc points (5, 9, 12, 13) were not yet rated.</li>
+    <li><strong>What it reveals.</strong> Standards 2 and 4 fail in 4–5 of the 6 in-scope phases — the service is weakest on solving the whole problem and being simple to use. Programme-level standards (6, 7, 8, 12) read as flat rows because the official rating does not vary by journey stage; standard 13 dips red where bespoke CSV and Power BI patterns replace common components.</li>
+    <li><strong>Registration vs POM submission.</strong> They happen as one combined act (the two <span style="color:#166534;font-weight:700">green</span> columns, matching the TO-BE Registration &amp; Data Submission stage), but split they diverge: <strong>Registration</strong> is greener (the itemised fee and registration-number screens work), while <strong>POM submission</strong> carries the accessibility (5), tooling (11) and reliability (14) reds — the CSV / data-handling burden, not registration itself. Splitting them keeps that distinction visible for TO-BE prioritisation.</li>
+    <li><strong>Two services, one programme.</strong> The producer-facing service is rated in the phase cells (our AS-IS evidence), with the official <strong>GDS panel verdict</strong> shown as the beta/reassess badge on each row. The separate indigo <strong>Regulator service</strong> column rates the regulator-facing tooling service from its own Service Standard assessment — Green on team / agile / iterate (6, 7, 8) and tools (11), Red on performance data (10), Amber on 2 / 3 / 4 / 14, with 5, 9, 12 and 13 still pending. Both services share the same Standard 10 weakness from opposite ends. Click any regulator cell for the assessment narrative.</li>
     <li><strong>Use it for.</strong> Driving TO-BE prioritisation — anything that moves a whole row (e.g. online structured data entry lifting Std 4 across phases) is worth more than a single-cell fix.</li>
   </ul>
 </section>
@@ -287,8 +288,8 @@ footer strong { color:var(--g-black); }
 </main>
 
 <footer>
-  <strong>AS-IS Packaging EPR — GDS Service Standard matrix · Draft v3</strong><br>
-  DEFRA Discovery Phase · evidence embedded from the AS-IS blueprint pain-points and the October 2025 service-screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · 7-phase view, Registration and POM submission shown separately (one combined act) · not yet validated with users
+  <strong>AS-IS Packaging EPR — GDS Service Standard matrix · Draft v4 · June 2026 edition</strong><br>
+  DEFRA Discovery Phase · all 14 standards rated per phase (6, 7, 8, 12 programme-level, applied uniformly) · regulator-facing tooling service shown as a separate column from its own Service Standard assessment · producer evidence from the AS-IS blueprint pain-points and the October 2025 screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · Registration and POM submission shown separately (one combined act) · delivery teams per phase and phase header colours lifted (draft) from the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> stages · Awareness phase hidden (out of delivery scope) · not yet validated with users
 </footer>
 
 <!-- Drawer -->
@@ -307,56 +308,82 @@ footer strong { color:var(--g-black); }
 <script>
 /* ───────────────── DATA LAYER (single source of truth) ───────────────── */
 
+/* team[] lifted from TO-BE_epr_packaging_blueprint.html delivery-team lane,
+   mapped onto the AS-IS phases by function (TO-BE labels them "draft").
+   color = the matching TO-BE blueprint stage colour, where a phase maps to one. */
 const PHASES = [
-  { n:'01', name:'Awareness & Assessment' },
-  { n:'02', name:'Account & Enrolment' },
-  { n:'3a', name:'Registration', same:true },
-  { n:'3b', name:'POM submission', same:true },
-  { n:'04', name:'Financial Obligation' },
-  { n:'05', name:'Recycling Obligation' },
-  { n:'06', name:'Audit & Compliance' }
+  { n:'01', name:'Awareness & Assessment', hidden:true, team:['Manage Account'], color:'#2c5282' },  /* TO-BE Stage 1. Out of delivery-team scope — hidden for now; data kept so it can be re-enabled by removing this flag */
+  { n:'02', name:'Account & Enrolment', team:['Manage Account'], color:'#0F6E56' },                  /* TO-BE Stage 3 — Authentication & account creation */
+  { n:'3a', name:'Registration', same:true, team:['Submit Data','Manage Account'], color:'#166534' },  /* TO-BE Stage 6 — Registration & Data Submission */
+  { n:'3b', name:'POM submission', same:true, team:['Submit Data'], color:'#166534' }, /* TO-BE Stage 6 — Registration & Data Submission */
+  { n:'04', name:'Financial Obligation', team:['Manage Liabilities'], color:'#8B2500' },             /* TO-BE Stage 7 — Meet obligations (fees) */
+  { n:'05', name:'Recycling Obligation', team:['Meet Obligations','Re/Ex Product'], color:'#8B2500' },/* TO-BE Stage 7 — Meet obligations (PRNs) */
+  { n:'06', name:'Audit & Compliance', team:['Regulator Tooling','Manage Account'], color:'#374151' } /* TO-BE Stage 8 — Certification & Assurance */
 ];
 
 /* off   = producer-facing service · GDS beta assessment (May 2024). g/a/r.
    reoff = producer-facing service · beta reassessment (Jul 2024) — only the three reds were re-rated.
-   reg   = regulator-facing tooling service · Service Standard assessment (ccts-regulator.md). g/a/r/p (pending). */
+   reg   = regulator-facing tooling service · Service Standard assessment. g/a/r/p (pending). */
 const STANDARDS = [
-  { n:1,  name:'Understand users and their needs', scope:'phase', off:'g', reg:'g' },
-  { n:2,  name:'Solve a whole problem for users', scope:'phase', off:'a', reg:'a' },
-  { n:3,  name:'Provide a joined-up experience', scope:'phase', off:'a', reg:'a' },
-  { n:4,  name:'Make the service simple to use', scope:'phase', off:'r', reoff:'a', reg:'a' },
-  { n:5,  name:'Make sure everyone can use the service', scope:'phase', off:'a', reg:'p' },
-  { n:6,  name:'Have a multidisciplinary team', scope:'service', off:'r', reoff:'g', reg:'g' },
-  { n:7,  name:'Use agile ways of working', scope:'service', off:'a', reg:'g' },
-  { n:8,  name:'Iterate and improve frequently', scope:'service', off:'a', reg:'g' },
-  { n:9,  name:'Create a secure service which protects users’ privacy', scope:'phase', off:'g', reg:'p' },
-  { n:10, name:'Define success and publish performance data', scope:'phase', off:'r', reoff:'a', reg:'r' },
-  { n:11, name:'Choose the right tools and technology', scope:'phase', off:'g', reg:'g' },
-  { n:12, name:'Make new source code open', scope:'service', off:'g', reg:'p' },
-  { n:13, name:'Use common components and patterns', scope:'service', off:'g', reg:'p' },
-  { n:14, name:'Operate a reliable service', scope:'phase', off:'g', reg:'a' }
+  { n:1,  name:'Understand users and their needs', off:'g', reg:'g' },
+  { n:2,  name:'Solve a whole problem for users', off:'a', reg:'a' },
+  { n:3,  name:'Provide a joined-up experience', off:'a', reg:'a' },
+  { n:4,  name:'Make the service simple to use', off:'r', reoff:'a', reg:'a' },
+  { n:5,  name:'Make sure everyone can use the service', off:'a', reg:'p' },
+  { n:6,  name:'Have a multidisciplinary team', off:'r', reoff:'g', reg:'g', programme:true,
+           pnote:'Official GDS: RED at beta (May 2024) — no Performance Analytics capability and no plans to recruit. Upgraded to GREEN at the July 2024 reassessment once a performance analyst joined with a plan to measure success and iterate. Programme-level: the same multidisciplinary team supports the whole producer journey, so the rating does not vary by phase.' },
+  { n:7,  name:'Use agile ways of working', off:'a', reg:'g', programme:true,
+           pnote:'Official GDS beta assessment (May 2024): Amber. Good knowledge transfer on third-party supplier input, but the panel wanted more interaction with day-to-day agile ceremonies and more evidence of iteration in response to analytics and user feedback. Programme-level — applied uniformly across phases.' },
+  { n:8,  name:'Iterate and improve frequently', off:'a', reg:'g', programme:true,
+           pnote:'Official GDS beta assessment (May 2024): Amber. With no performance analyst it was hard to see how feedback was monitored and acted on; KPIs were mentioned but their impact on the service was not shown. Programme-level — applied uniformly across phases.' },
+  { n:9,  name:'Create a secure service which protects users’ privacy', off:'g', reg:'p' },
+  { n:10, name:'Define success and publish performance data', off:'r', reoff:'a', reg:'r' },
+  { n:11, name:'Choose the right tools and technology', off:'g', reg:'g' },
+  { n:12, name:'Make new source code open', off:'g', reg:'p', programme:true,
+           pnote:'Official GDS beta assessment (May 2024): Green. All source code published publicly at github.com/orgs/DEFRA/repositories?q=epr. Programme-level — the codebase is open for the whole service, so the rating is the same in every phase.' },
+  { n:13, name:'Use common components and patterns', off:'g', reg:'p' },
+  { n:14, name:'Operate a reliable service', off:'g', reg:'a' }
 ];
 
-/* Per-phase ratings (index 0–5 = phases 1–6). Only phase-scoped standards. */
+/* Per-phase ratings (index 0–6 = phases 1, 2, 3a, 3b, 4, 5, 6).
+   Standards 6, 7, 8, 12 are programme-level — the official rating is applied
+   uniformly to every phase (it does not vary by journey stage). Standard 13
+   genuinely varies by phase against the components/patterns actually used. */
 const RATINGS = {
   1:  ['r','a','g','a','r','g','r'],
   2:  ['r','r','g','a','r','r','r'],
   3:  ['g','r','r','a','a','r','r'],
   4:  ['r','r','r','r','r','a','r'],
   5:  ['a','a','g','r','g','g','g'],
+  6:  ['g','g','g','g','g','g','g'],
+  7:  ['a','a','a','a','a','a','a'],
+  8:  ['a','a','a','a','a','a','a'],
   9:  ['g','a','g','g','g','g','g'],
   10: ['g','r','r','g','r','a','r'],
   11: ['g','a','a','r','g','r','g'],
+  12: ['g','g','g','g','g','g','g'],
+  13: ['g','a','g','r','g','a','r'],
   14: ['g','a','r','r','g','r','g']
 };
 
-/* Service-wide ratings — now set from the official GDS beta assessment (May 2024). */
-const SW = {
-  6:  { rag:'g', label:'Green (was Red)', note:'Official GDS: RED at beta (May 2024) — no Performance Analytics capability and no plans to recruit; no provision to identify and respond to key metrics. Upgraded to GREEN at the July 2024 reassessment: the team brought a performance analyst on board with a plan to measure success and iterate.' },
-  7:  { rag:'a', label:'Amber', note:'Official GDS beta assessment (May 2024): Amber. Good knowledge transfer on third-party supplier input, but the panel wanted more interaction with day-to-day agile ceremonies and more evidence of iteration in response to analytics and user feedback.' },
-  8:  { rag:'a', label:'Amber', note:'Official GDS beta assessment (May 2024): Amber. With no performance analyst, it was hard to see how feedback was monitored and acted on; KPIs were mentioned but their impact on the service was not shown.' },
-  12: { rag:'g', label:'Green', note:'Official GDS beta assessment (May 2024): Green. All source code published publicly at github.com/orgs/DEFRA/repositories?q=epr.' },
-  13: { rag:'g', label:'Green', note:'Official GDS beta assessment (May 2024): Green. (Our earlier screen-based read had this as Partial — GOV.UK Pay/Notify used well, but some bespoke CSV/RPD/Power BI patterns are not common components. The official panel rated it Green.)' }
+/* Regulator-facing tooling service — Service Standard assessment narrative,
+   one entry per standard, sourced from the regulator tooling Service Standard assessment.
+   Shown in the dedicated "Regulator service" column and its drawer. */
+const REG_NOTE = {
+  1:  'Green. A dedicated user researcher runs ongoing research with multiple regulator groups (Environment Agency, devolved administrations); insights into operational processes, allocation approaches and compliance activities are shaping design decisions and future capabilities.',
+  2:  'Amber. Regulator journeys remain fragmented — significant compliance activity happens outside the service in spreadsheets and other manual processes, and users move between multiple tools to complete tasks. Single producer views, integrated case allocation and consolidated data access are still in development.',
+  3:  'Amber. The experience is not fully joined up — regulators rely on data exported from operational systems, maintain separate local processes, and work with information that may not always align with what producers can see. The team is working towards a more unified experience.',
+  4:  'Amber. Research has identified complex regulator workflows, significant manual activity and reliance on large data tables, filtering and spreadsheet-based processing. Improvements are being designed, but much of the current experience remains operationally challenging.',
+  5:  'Pending — not yet rated in the assessment.',
+  6:  'Green. A multidisciplinary team spanning product, delivery, user research, interaction and content design, software engineering, QA, architecture and data engineering, with active collaboration across disciplines.',
+  7:  'Green. Uses user research, technical exploration and incremental delivery to reduce uncertainty, balancing legislative commitments, platform migration and service improvement rather than a single large-scale replacement.',
+  8:  'Green. Ongoing research, workshops and technical exploration feed incremental delivery and future improvements — though the team is sometimes unable to work on the highest-value items because of technical sequencing constraints.',
+  9:  'Pending — not yet rated in the assessment.',
+  10: 'Red. Meaningful service performance measures are currently absent. Analytics, observability and monitoring are planned via CDP and Google Analytics, but there is limited ability today to understand regulator behaviour, capability adoption or service outcomes.',
+  11: 'Green. Actively migrating capabilities to CDP, investing in observability, monitoring and analytics, and undertaking technical discovery on integration before wider adoption — technical decisions informed by long-term service needs.',
+  12: 'Pending — not yet rated in the assessment.',
+  13: 'Pending — not yet rated in the assessment.',
+  14: 'Amber. Historical challenges around releases, production deployment and operational visibility; improving through CDP migration and investment in monitoring and observability, but operational maturity remains in transition.'
 };
 
 /* Evidence keyed "<standard>-<phaseIndex>". Only non-green cells listed. */
@@ -444,14 +471,24 @@ const EV = {
          {id:'3.6',t:'Submit; await review',rag:'r',n:['“Holding emails without resolution”; “slow or absent responses from EA/Defra.”']}],
   '14-3':[{id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['Browser time-outs on upload.']}],
   '14-5':[{id:'5.2',t:'Browse PRN/PERN availability',rag:'r',n:['PRN market price volatility not managed by the regulator.']},
-         {id:'5.3',t:'Purchase PRN/PERNs',rag:'r',n:['Price volatility; outdated BACS / cheque payment channel for a regulated obligation.']}]
+         {id:'5.3',t:'Purchase PRN/PERNs',rag:'r',n:['Price volatility; outdated BACS / cheque payment channel for a regulated obligation.']}],
+
+  /* Standard 13 — common components & patterns, broken down by phase.
+     Official GDS panel rated Std 13 Green overall; this per-phase view flags where bespoke patterns appear. */
+  '13-0':[{id:'1.1',t:'Find out about EPR (GOV.UK content)',rag:'g',n:['Standard GOV.UK guidance and content patterns — no bespoke components at this stage.']}],
+  '13-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['Bespoke Defra ID / Customer IDM authentication rather than a common GOV.UK sign-in component; “does not sit on a recognisable GOV domain.”']}],
+  '13-2':[{id:'3.5 / 3.7',t:'Pay fee, confirmation & registration number',rag:'g',n:['GOV.UK Pay, task-list, check-answers and GOV.UK Notify — common components and patterns used well.']}],
+  '13-3':[{id:'3.2–3.4',t:'Prepare, upload & validate CSV files',rag:'r',n:['CSV upload, a bespoke validation engine and a Power BI warnings flow replace standard GOV.UK form patterns for data entry — not common components.','Official GDS panel rated Standard 13 Green overall; this per-phase view flags where bespoke (non-common-component) patterns appear.']}],
+  '13-4':[{id:'4.4',t:'Pay invoice via GOV.UK Pay',rag:'g',n:['GOV.UK Pay reused for fee payment — a common component.']}],
+  '13-5':[{id:'5.4',t:'PRN/PERN evidence in NPWD',rag:'a',n:['NPWD and the external PRN marketplaces are separate, non-standard systems outside the common-component set.']}],
+  '13-6':[{id:'6.1',t:'Regulator review via Power BI',rag:'r',n:['The core regulator review runs in a detached Power BI report rather than a common service pattern.']}]
 };
 
 /* ───────────────── RENDER MATRIX ───────────────── */
 
-const RAG_GLYPH = { g:'✓', a:'~', r:'✗', z:'–' };
-const RAG_SHORT = { g:'No gap', a:'Partial', r:'Not met', z:'To rate' };
-const RAG_FULL  = { g:'Met / no gap recorded', a:'Partial / at risk', r:'Not met', z:'Not yet rated' };
+const RAG_GLYPH = { g:'✓', a:'~', r:'✗', z:'–', p:'–' };
+const RAG_SHORT = { g:'No gap', a:'Partial', r:'Not met', z:'To rate', p:'Pending' };
+const RAG_FULL  = { g:'Met / no gap recorded', a:'Partial / at risk', r:'Not met', z:'Not yet rated', p:'Pending — not yet rated' };
 const GDS_LABEL = { g:'Green', a:'Amber', r:'Red', p:'Pending' };
 function gdsBadge(off, reoff){
   if(!off) return '';
@@ -459,52 +496,57 @@ function gdsBadge(off, reoff){
   if(reoff) h += `<span class="gds-arrow" aria-hidden="true">→</span><span class="gds-badge ${reoff}" title="Producer service · GDS beta reassessment, Jul 2024: ${GDS_LABEL[reoff]}">reassess ’24: ${GDS_LABEL[reoff]}</span>`;
   return `<div class="gds-line">${h}</div>`;
 }
-function regBadge(reg){
-  if(!reg) return '';
-  return `<div class="reg-line"><span class="reg-badge ${reg}" title="Regulator-facing tooling service · Service Standard assessment (ccts-regulator.md): ${GDS_LABEL[reg]}">reg svc: ${GDS_LABEL[reg]}</span></div>`;
-}
 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function teamTags(teams){
+  if(!teams || !teams.length) return '';
+  return `<span class="cteams"><span class="cteams-lbl">Teams</span>${teams.map(t=>`<span class="cteam">${esc(t)}</span>`).join('')}</span>`;
+}
 
 function buildMatrix(){
   const t = document.getElementById('matrix');
   let head = '<thead><tr><th class="m-corner"></th>';
   PHASES.forEach(p => {
-    head += `<th class="m-colhead${p.same?' same':''}"><span class="cnum">PHASE ${p.n}</span><span class="cname">${esc(p.name)}</span>${p.same?'<span class="merged-badge">↔ one act</span>':''}</th>`;
+    if (p.hidden) return;
+    head += `<th class="m-colhead${p.same?' same':''}"${p.color?` style="background:${p.color}"`:''}><span class="cname">${esc(p.name)}</span>${teamTags(p.team)}</th>`;
   });
-  head += '<th class="m-colhead tot"><span class="cname">Row total</span></th></tr></thead>';
+  head += `<th class="m-colhead reg"><span class="cnum">SEPARATE SVC</span><span class="cname">Regulator service</span>${teamTags(['Regulator Tooling'])}</th>`;
+  head += '<th class="m-colhead tot"><span class="cname">Producer total</span></th></tr></thead>';
 
   const colT = PHASES.map(()=>({g:0,a:0,r:0}));
+  const regT = {g:0,a:0,r:0,p:0};
   let body = '<tbody>';
 
   STANDARDS.forEach(std => {
-    if (std.scope === 'phase') {
-      const row = RATINGS[std.n];
-      const rt = {g:0,a:0,r:0};
-      let cells = '';
-      row.forEach((rag,i) => {
-        rt[rag]++; colT[i][rag]++;
-        const ev = EV[std.n+'-'+i];
-        const title = ev ? `${ev[0].id} ${ev[0].t}` : 'No alignment gap recorded in this phase';
-        cells += `<td><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(PHASES[i].name)}: ${RAG_FULL[rag]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span>${RAG_SHORT[rag]}</button></td>`;
-      });
-      const rtot = `<td><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span></div></td>`;
-      body += `<tr><td class="m-rowhead"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span>${gdsBadge(std.off, std.reoff)}${regBadge(std.reg)}</td>${cells}${rtot}</tr>`;
-    } else {
-      const sw = SW[std.n];
-      body += `<tr><td class="m-rowhead service"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span><span class="rtag">Service-wide</span>${gdsBadge(std.off, std.reoff)}${regBadge(std.reg)}</td>`
-            + `<td colspan="6"><button class="cell cell-sw ${sw.rag}" data-sw="${std.n}" aria-label="Standard ${std.n}, service-wide: ${RAG_FULL[sw.rag]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[sw.rag]}</span> Service-wide rating · ${esc(sw.label)}</button></td>`
-            + `<td><div class="rtot na">—</div></td></tr>`;
-    }
+    const row = RATINGS[std.n];
+    const rt = {g:0,a:0,r:0};
+    let cells = '';
+    row.forEach((rag,i) => {
+      if (PHASES[i].hidden) return;
+      rt[rag]++; colT[i][rag]++;
+      const ev = EV[std.n+'-'+i];
+      const title = std.programme ? 'Programme-level standard — same official rating across all phases (open panel)'
+                  : (ev ? `${ev[0].id} ${ev[0].t}` : 'No alignment gap recorded in this phase');
+      cells += `<td><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(PHASES[i].name)}: ${RAG_FULL[rag]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span></button></td>`;
+    });
+    // regulator-service cell (separate service — excluded from producer totals)
+    const reg = std.reg; regT[reg]++;
+    const rc = reg==='p' ? 'z' : reg;
+    const regCell = `<td><button class="cell ${rc}" data-reg="${std.n}" title="Regulator service · ${GDS_LABEL[reg]}" aria-label="Standard ${std.n}, regulator service: ${GDS_LABEL[reg]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[reg]}</span></button></td>`;
+    const rtot = `<td><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span></div></td>`;
+    body += `<tr><td class="m-rowhead${std.programme?' service':''}"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span>${std.programme?'<span class="rtag">Programme-level</span>':''}${gdsBadge(std.off, std.reoff)}</td>${cells}${regCell}${rtot}</tr>`;
   });
 
-  // column totals
+  // column totals (producer phases only; regulator column summarised separately)
   let ctotRow = '<tr><td class="m-rowhead totrow"><span class="rname">Phase total</span></td>';
   let gT=0,aT=0,rT=0;
-  colT.forEach(c => {
+  colT.forEach((c,idx) => {
+    if (PHASES[idx].hidden) return;
     gT+=c.g; aT+=c.a; rT+=c.r;
     ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${c.g}G</span><span class="a">${c.a}A</span><span class="r">${c.r}R</span></div></div></td>`;
   });
+  ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${regT.g}G</span><span class="a">${regT.a}A</span><span class="r">${regT.r}R</span></div><span style="font-size:9px;color:var(--grey-fg);font-weight:700">${regT.p} pending</span></div></td>`;
   ctotRow += `<td><div class="ctot"><b>${gT}G · ${aT}A · ${rT}R</b></div></td></tr>`;
   body += ctotRow + '</tbody>';
 
@@ -519,25 +561,28 @@ const drawer = document.getElementById('drawer');
 
 function openDrawer(std, phase){
   const standard = STANDARDS.find(s => s.n === std);
-  const isSW = (phase === 'sw');
-  const rag = isSW ? SW[std].rag : RATINGS[std][phase];
+  const isReg = (phase === 'reg');
+  const rag = isReg ? standard.reg : RATINGS[std][phase];
 
-  document.getElementById('drawerEyebrow').textContent = isSW
-    ? `Standard ${std} · Service-wide`
+  document.getElementById('drawerEyebrow').textContent = isReg
+    ? `Standard ${std} · Regulator service`
     : `Standard ${std} × Phase ${PHASES[phase].n}`;
   document.getElementById('drawerTitle').textContent = standard.name;
-  document.getElementById('drawerPhase').textContent = isSW
-    ? 'Rated once across the whole service, not per phase'
-    : PHASES[phase].name;
+  document.getElementById('drawerPhase').textContent = isReg
+    ? 'Regulator-facing tooling service · Service Standard assessment'
+    : (standard.programme ? 'Programme-level — same rating across all phases' : PHASES[phase].name);
 
   const badge = document.getElementById('drawerBadge');
-  badge.className = 'drawer-badge ' + rag;
+  badge.className = 'drawer-badge ' + (rag === 'p' ? 'z' : rag);
   badge.textContent = RAG_FULL[rag];
 
   const body = document.getElementById('drawerBody');
-  if (isSW) {
-    body.innerHTML = `<h4>Why this rating</h4><p class="drawer-lede">${esc(SW[std].note)}</p>`
-      + `<div class="drawer-foot">Programme/team-level standard. Edit the <code>SW</code> object in the page script to change this rating.</div>`;
+  if (isReg) {
+    body.innerHTML = `<h4>Regulator tooling service</h4><p class="drawer-lede">${esc(REG_NOTE[std])}</p>`
+      + `<div class="drawer-foot">The regulator-facing tooling service (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service.</div>`;
+  } else if (standard.programme) {
+    body.innerHTML = `<h4>Programme-level standard</h4><p class="drawer-lede">${esc(standard.pnote)}</p>`
+      + `<div class="drawer-foot">Standards 6, 7, 8 and 12 are assessed once for the whole programme — the same official rating shows in every phase column; it does not vary by journey stage.</div>`;
   } else {
     const ev = EV[std+'-'+phase];
     if (!ev) {
@@ -572,7 +617,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('matrix').addEventListener('click', e => {
     const btn = e.target.closest('button.cell');
     if (!btn) return;
-    if (btn.dataset.sw) openDrawer(+btn.dataset.sw, 'sw');
+    if (btn.dataset.reg) openDrawer(+btn.dataset.reg, 'reg');
     else openDrawer(+btn.dataset.std, +btn.dataset.phase);
   });
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
