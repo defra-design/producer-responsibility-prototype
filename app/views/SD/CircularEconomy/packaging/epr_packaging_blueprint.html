@@ -166,6 +166,7 @@ body.pain-hidden .chip.c-gap{display:none}
 
 /* ─── EVIDENCE-SOURCE BADGES ─── */
 .val-badge-greyit{display:inline-block;background:#0b6b3a;color:#e6fff1;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:middle;letter-spacing:0.04em;text-transform:uppercase;line-height:1.5;cursor:text;user-select:text}
+.val-badge-dr{display:inline-block;background:#0e7490;color:#e0f7ff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:middle;letter-spacing:0.04em;text-transform:uppercase;line-height:1.5;cursor:text;user-select:text}
 
 /* ─── STAGE BG ────────────────────────── */
 .s1{background:var(--s1)} .s2{background:var(--s2)} .s3{background:var(--s3)}
@@ -226,6 +227,7 @@ body.pain-hidden .chip.c-gap{display:none}
       <button class="seg"    id="z-bp" onclick="setZoom('deep')">Blueprint</button>
       <span class="tsep"></span>
       <a class="seg" href="TO-BE_epr_packaging_blueprint.html" style="text-decoration:none">View TO-BE →</a>
+      <a class="seg" href="AS-IS_regulator_direct-registrants_blueprint.html#blueprint" style="text-decoration:none">Regulator deep-dive →</a>
       <span class="tsep"></span>
       <button class="btn-f" id="btn-f" onclick="toggleFP()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -328,6 +330,7 @@ body.pain-hidden .chip.c-gap{display:none}
       <li><strong>Compliance scheme (CSO)</strong> — large producers may join a compliance scheme which manages reporting and PRN obligations on their behalf.</li>
       <li><strong>PackUK</strong> — Scheme Administrator. Calculates disposal fees via PayCal, distributes funds to local authorities.</li>
       <li><strong>RPD</strong> — Report Packaging Data. The submission portal for POM data. Separate from NPWD which holds PRN evidence.</li>
+      <li><strong>Regulator detail (Stage 3) is validated UR.</strong> Chips marked <span class="val-badge-dr">DR UR · 2026</span> come from cross-regulator user research across EA, NI, SEPA &amp; NRW — see the <a href="AS-IS_regulator_direct-registrants_blueprint.html#blueprint" style="color:#0e7490;font-weight:600">Regulator deep-dive</a> and <a href="insights/direct-registrants.md" style="color:#0e7490;font-weight:600">direct-registrants.md</a>. One common spine, four operating models.</li>
     </ul>
   </div>
 
@@ -674,6 +677,13 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-gap">No automated free-rider detection — monitoring is manual</span>
         <span class="chip c-gap">No integrated analytical view — RPD and PowerBI separate</span>
         <span class="chip c-gap">Master list of producers (CSV) managed by regulator — outside RPD</span>
+        <span class="chip c-reg">Nudge via escalating email chasers (detailed → urgency → "not yet submitted")<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-reg">Check reg fee paid → chase (email / calls) → log on RPD ("0" = paid on gov.uk)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-reg">Allocate to caseworker — <em>four divergent models</em>: EA central (64 officers, ~550), NI postcode self-pick (~40), SEPA tech-admin by speciality (53, fully manual post-cyber-attack), NRW 2-officer ad-hoc (16)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-reg">Compare Reg/H1, H1/H2 &amp; year-on-year — the central manual checking activity (NI threshold 20%, household 10%)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-reg">Query before rejecting (email first); confirm via letter + registration number (manual) + service notification<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-gap">Resubmissions can't be distinguished from new — RPD shows only "pending"; manual duplicate-sorting (all four regulators)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-gap">Masterscript + blob file + Grey IT tracker are the real system of record; RPD used narrowly (accept / reject / manage)<span class="val-badge-dr">DR UR · 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-reg">Monitor fee collection totals against expected revenue</span>
@@ -813,6 +823,11 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-pain"><em>"RPD lack critical audit trails, data is overwritten, which undermines our compliance work."</em> — resubmissions overwrite previous data; before/after comparison lives in spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-pain"><em>"I need FAME data to check compliance, but currently it's all done manually outside the RPD service."</em> — RPD does not integrate fully with Companies House API<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-pain">Grey-IT stack is modular: regulators "mix and match" sheets per task (resubmission · registration · packaging data · allocation)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">Resubmissions can't be told apart from new — RPD only shows "pending"; manual duplicate-sorting (#1 universal pain, all four regulators)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-pain">Reg + Packaging tracked separately / asynchronously — only ~50% submit together; H1 case notes don't carry to H2<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-pain">Comparison / change-detection is the #1 capability gap — "Need comparison tool!" (SEPA); "what's-changed report" (NI); stated four ways<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-pain">Power BI distrusted / underused everywhere — slow, single-line data, unclear naming, data delays → file / blob downloads<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-pain">Payment-vs-allocation tension — EA wants allocate-after-pay; NRW must start before fees (short window, 2 officers)<span class="val-badge-dr">DR UR · 2026</span></span>
         <span class="chip c-mot">Am I officially registered AND submitted? — relief when registration number arrives</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -890,6 +905,11 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-opp">Versioned submission history with diff view — show what changed on resubmission rather than overwriting<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-opp">Indefinite historical data retention — remove the 6-month cut-off that pushes compliance work to SharePoint<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-opp">Single source of truth — one live producer record visible to every regulator, devolved or otherwise (replace EA "raw data dump" + NIEA "Master spreadsheet" divergence)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp">Submission-status model — distinguish new vs resubmission (and producer-initiated vs requested)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp">Unified Reg + Packaging case view — stop tracking separately; carry H1 case notes through to H2<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp">Comparison / change-detection tool — visual, trusted, batch-capable (Reg/H1, H1/H2, YoY); the most-requested capability across all four regulators<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp">Flexible allocation across the four models (central / postcode / speciality / ad-hoc), scaling from 2 to 64 officers<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp">Notifications when new submissions / resubmissions / registrations arrive — replace daily manual checking<span class="val-badge-dr">DR UR · 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Fee forecast tool — let producers see projected liability before NoL</span>
