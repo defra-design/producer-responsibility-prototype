@@ -20,7 +20,7 @@ var producerRegisterCsvUrl =
   'https://report-packaging-data.defra.gov.uk/public-register/report' +
   '?fileName=2026/Public_Register_Producers_23_April_2026.csv&type=public-register-producers'
 
-var bundledRegisterCsvPath = path.join(__dirname, '../data/Public_Register_Producers_23_April_2026.csv')
+var bundledRegisterCsvPath = path.join(__dirname, '../data/2026_register_of_producers.csv')
 
 /** In-memory cache: raw CSV + parsed rows, refreshed at most every REGISTER_CACHE_MS. */
 var registerCache = {
