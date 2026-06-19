@@ -353,10 +353,10 @@ footer strong { color:var(--g-black); }
     <li><strong>All pain points are inherited — Nov 2025 is the benchmark.</strong> Every issue recorded was present when the team took on the service, so the <strong>Nov 2025</strong> view is the baseline the service must beat. The 32 inherited pain-point themes (10 recurring across almost every workshop) are pulled from the AS-IS packaging blueprint and workshops and shown <strong>in the drawer</strong> for every standard they touch — click a tile to see them.</li>
     <li><strong>A pain point is not automatically a red.</strong> Taking the same approach as the official GDS panel, a recorded pain point is evidence but caps at <strong>amber</strong> (partial / at risk) unless the official assessment also rated that standard red — so reds appear only in Standards 4, 6 and 10. This is a fairer reading than treating every pain point as a failure.</li>
     <li><strong>June 2026 shows real movement.</strong> The benchmark with the team's improvements applied: a performance analyst joined the team and a dedicated Regulator Tooling team was formed (Std 1, 6), a drastically reduced path to release means more frequent, easier releases (Std 7, 8, 14), and analytics are rolling out across the service (Std 10) — including a new PayCal error report that flags producer-data issues for analysts in the Financial Obligation phase. Cells marked <strong>↑</strong> improved; reds fall sharply. Everything unmarked is unchanged — the inherited pain points remain.</li>
-    <li><strong>Regulator service is recent.</strong> There was no Regulator Tooling team at the Nov 2025 benchmark, so the benchmark has <strong>no regulator column</strong>; its absence instead shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance — resolved in June 2026 once the team was formed). The indigo <strong>Regulator service</strong> column appears on the <strong>June 2026 view only</strong>, carrying its own Service Standard assessment. Elsewhere each cell defaults to the standard's high-level GDS verdict unless a per-phase pain point was recorded.</li>
+    <li><strong>Regulator service is recent.</strong> There was no Regulator Tooling team at the Nov 2025 benchmark, so the benchmark has <strong>no regulator column</strong>; its absence instead shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance — resolved in June 2026 once the team was formed). The indigo <strong>Regulator service</strong> column appears on the <strong>June 2026 view only</strong>, carrying its own CCTS assurance check-in. Elsewhere each cell defaults to the standard's high-level GDS verdict unless a per-phase pain point was recorded.</li>
     <li><strong>What it reveals.</strong> Standards 2 and 4 carry the most pressure — the service is weakest on solving the whole problem and being simple to use (4 stays red). Programme-level standards (6, 7, 8, 12) carry one rating across the row. The GDS view shows each standard as a single end-to-end bar, since the official assessment was not done per phase.</li>
     <li><strong>Registration vs POM submission.</strong> They happen as one combined act (the two teal-headed columns, matching the TO-BE Registration &amp; Data Submission stage), but split they diverge: <strong>Registration</strong> is cleaner (the itemised fee and registration-number screens work), while <strong>POM submission</strong> carries the accessibility (5), tooling (11) and reliability (14) reds — the CSV / data-handling burden, not registration itself. Splitting them keeps that distinction visible for TO-BE prioritisation.</li>
-    <li><strong>Two services, one programme.</strong> The producer-facing service is rated in the phase cells (our AS-IS evidence), with the official <strong>GDS panel verdict</strong> shown as the beta/reassess badge on each row. The separate indigo <strong>Regulator service</strong> column rates the regulator-facing tooling service from its own Service Standard assessment — Green on team / agile / iterate (6, 7, 8) and tools (11), Red on performance data (10), Amber on 2 / 3 / 4 / 14, with 5, 9, 12 and 13 still pending. Both services share the same Standard 10 weakness from opposite ends. Click any regulator cell for the assessment narrative.</li>
+    <li><strong>Two services, one programme.</strong> The producer-facing service is rated in the phase cells (our AS-IS evidence), with the official <strong>GDS panel verdict</strong> shown as the beta/reassess badge on each row. The separate indigo <strong>Regulator service</strong> column rates the regulator-facing tooling service from its own CCTS assurance check-in — Green on team / agile / iterate (6, 7, 8) and tools (11), Red on performance data (10), Amber on 2 / 3 / 4 / 14, with 5, 9, 12 and 13 still pending. Both services share the same Standard 10 weakness from opposite ends. Click any regulator cell for the assessment narrative.</li>
     <li><strong>Use it for.</strong> Driving TO-BE prioritisation — anything that moves a whole row (e.g. online structured data entry lifting Std 4 across phases) is worth more than a single-cell fix.</li>
   </ul>
 </section>
@@ -365,7 +365,7 @@ footer strong { color:var(--g-black); }
 
 <footer>
   <strong>AS-IS Packaging EPR — GDS Service Standard matrix · Draft v4 · June 2026 edition</strong><br>
-  DEFRA Discovery Phase · all 14 standards rated per phase (6, 7, 8, 12 programme-level, applied uniformly) · regulator-facing tooling service shown as a separate column from its own Service Standard assessment · producer evidence from the AS-IS blueprint pain-points and the October 2025 screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · Registration and POM submission shown separately (one combined act) · delivery teams per phase and phase header colours lifted (draft) from the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> stages · Awareness phase hidden (out of delivery scope) · not yet validated with users
+  DEFRA Discovery Phase · all 14 standards rated per phase (6, 7, 8, 12 programme-level, applied uniformly) · regulator-facing tooling service shown as a separate column from its own CCTS assurance check-in · producer evidence from the AS-IS blueprint pain-points and the October 2025 screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · Registration and POM submission shown separately (one combined act) · delivery teams per phase and phase header colours lifted (draft) from the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> stages · Awareness phase hidden (out of delivery scope) · not yet validated with users
 </footer>
 
 <!-- Drawer -->
@@ -400,7 +400,7 @@ const PHASES = [
 
 /* off   = producer-facing service · GDS beta assessment (May 2024). g/a/r.
    reoff = producer-facing service · beta reassessment (Jul 2024) — only the three reds were re-rated.
-   reg   = regulator-facing tooling service · Service Standard assessment. g/a/r/p (pending). */
+   reg   = regulator-facing tooling service · CCTS assurance check-in. g/a/r/p (pending). */
 const STANDARDS = [
   { n:1,  name:'Understand users and their needs', off:'g', reg:'g' },
   { n:2,  name:'Solve a whole problem for users', off:'a', reg:'a' },
@@ -443,8 +443,8 @@ const RATINGS = {
   14: ['g','a','r','r','g','r','g']
 };
 
-/* Regulator-facing tooling service — Service Standard assessment narrative,
-   one entry per standard, sourced from the regulator tooling Service Standard assessment.
+/* Regulator-facing tooling service — CCTS assurance check-in narrative,
+   one entry per standard, sourced from the regulator tooling CCTS assurance check-in.
    Shown in the dedicated "Regulator service" column and its drawer. */
 const REG_NOTE = {
   1:  'Green. A dedicated user researcher runs ongoing research with multiple regulator groups (Environment Agency, devolved administrations); insights into operational processes, allocation approaches and compliance activities are shaping design decisions and future capabilities.',
@@ -916,7 +916,7 @@ function openDrawer(std, phase){
     : viewMode==='gds' ? `Standard ${std} · GDS assessment` : `Standard ${std} × Phase ${PHASES[phase].n}`;
   document.getElementById('drawerTitle').textContent = standard.name;
   document.getElementById('drawerPhase').textContent = isReg
-    ? 'Regulator-facing tooling service · Service Standard assessment'
+    ? 'Regulator-facing tooling service · CCTS assurance check-in'
     : viewMode==='gds' ? 'High-level official verdict · same across all phases'
     : standard.programme ? `Programme-level · ${VIEW_LABEL[viewMode]}`
     : `${PHASES[phase].name} · ${VIEW_LABEL[viewMode]}`;
@@ -935,12 +935,12 @@ function openDrawer(std, phase){
   if (isReg) {
     if (regMay) {
       body.innerHTML = `<h4>No regulator service yet</h4>`
-        + `<p class="drawer-lede">At the <strong>Nov 2025 benchmark</strong> there was no Regulator Tooling team — the regulator-facing service did not exist, so there was nothing to assess (shown red). The team was formed later. Switch to <strong>June 2026</strong> for its Service Standard assessment.</p>`
+        + `<p class="drawer-lede">At the <strong>Nov 2025 benchmark</strong> there was no Regulator Tooling team — the regulator-facing service did not exist, so there was nothing to assess (shown red). The team was formed later. Switch to <strong>June 2026</strong> for its CCTS assurance check-in.</p>`
         + `<div class="drawer-foot">The regulator service is assessed separately from the producer service.</div>`;
       setDate(esc(D_MAY));
     } else {
       body.innerHTML = `<h4>Regulator tooling service</h4><p class="drawer-lede">${esc(REG_NOTE[std])}</p>`
-        + `<div class="drawer-foot">The recently-formed Regulator Tooling team (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service — ratings from its June 2026 Service Standard assessment.</div>`;
+        + `<div class="drawer-foot">The recently-formed Regulator Tooling team (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service — ratings come from a June 2026 assurance check-in by the CCTS assurance team, not a formal GDS Service Standard assessment.</div>`;
       setDate(viewMode==='gds' ? esc(baseDate) : esc(D_JUNE));
     }
   } else if (viewMode==='gds') {
