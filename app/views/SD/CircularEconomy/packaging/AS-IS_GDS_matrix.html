@@ -207,15 +207,23 @@ footer strong { color:var(--g-black); }
 .evi-date::before { content:"\1F4C5"; font-size:10px; }
 
 /* View toggle */
-.view-switch { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:10px 0 2px; }
+.view-switch { display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; margin:10px 0 2px; }
 .view-toggle { display:inline-flex; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:3px; gap:3px; }
 .view-toggle button { font-family:var(--font); font-size:11.5px; font-weight:700; padding:6px 13px; border:none; border-radius:6px; background:transparent; color:var(--g-grey-3); cursor:pointer; display:inline-flex; flex-direction:column; align-items:flex-start; line-height:1.25; }
 .view-toggle button .vt-sub { font-weight:600; color:var(--g-grey-2); font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; }
 .view-toggle button[aria-pressed="true"] { background:#0f172a; color:#fff; box-shadow:0 1px 3px rgba(15,23,42,0.22); }
 .view-toggle button[aria-pressed="true"] .vt-sub { color:#7dd3fc; }
 .view-toggle button:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
-.view-caption { font-size:12px; color:var(--g-grey-3); max-width:640px; }
+.view-caption { font-size:12px; color:var(--g-grey-3); max-width:760px; }
 .view-caption strong { color:var(--g-black); }
+.view-more > summary { cursor:pointer; list-style:none; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding:7px 0; }
+.view-more > summary::-webkit-details-marker { display:none; }
+.vm-short { color:var(--g-black); font-weight:500; }
+.vm-cta { color:var(--g-blue); font-weight:700; font-size:11.5px; white-space:nowrap; }
+.vm-cta::after { content:"View more \25B8"; }
+.view-more[open] .vm-cta::after { content:"View less \25BE"; }
+.view-more[open] .vm-short { color:var(--g-grey-3); }
+.vm-full { margin:2px 0 0; max-width:900px; }
 .rtot .z { background:var(--grey-bg); color:var(--grey-fg); }
 .ctot .line .z { background:var(--grey-bg); color:var(--grey-fg); }
 
@@ -302,6 +310,10 @@ footer strong { color:var(--g-black); }
       <span class="key"><span class="swatch" style="background:var(--rag-green-bd);color:#fff;border-color:var(--rag-green-bd)">↑</span> Improved (June)</span>
     </div>
   </div>
+  <details class="card-details how-to-read">
+    <summary>How to read this matrix</summary>
+    <p class="card-sub">Rows are the 14 GDS standards; columns are the producer-journey phases. Each cell <strong>defaults to its standard's high-level GDS verdict</strong> and is only coloured down where a per-phase pain point was recorded. Programme-level standards (6, 7, 8, 12) carry one rating across the row; the <strong>beta ’24 / reassess</strong> badge is the official GDS verdict. <strong>Click any cell</strong> for its evidence and the benchmark themes it touches.</p>
+  </details>
   <div class="view-switch">
     <div class="view-toggle" role="group" aria-label="Choose which view to show">
       <button id="btnGds" type="button" aria-pressed="false">GDS assessment<span class="vt-sub">high-level verdict</span></button>
@@ -310,10 +322,6 @@ footer strong { color:var(--g-black); }
     </div>
     <div class="view-caption" id="viewCaption"></div>
   </div>
-  <details class="card-details">
-    <summary>How to read this matrix</summary>
-    <p class="card-sub">Three views via the toggle: <strong>GDS assessment</strong> is the high-level official verdict per standard (coarse, programme-level, the same across every phase); <strong>Nov 2025</strong> is the inherited benchmark — per-phase pain-point evidence, the baseline to beat; <strong>June 2026</strong> is today, the benchmark plus the team's improvements (cells marked <strong>↑</strong> on Standards 6, 7, 8, 10 and 14). In the dated views each cell <strong>defaults to the standard's high-level GDS verdict</strong> and is only coloured down where a per-phase pain point was recorded. Programme-level standards (6, 7, 8, 12) carry one rating across the row. The <strong>beta ’24 / reassess</strong> row badge is the official GDS verdict. The indigo <strong>Regulator service</strong> column (June 2026 view only — there was no regulator team at the benchmark) is the separate regulator tooling assessment. <strong>Registration</strong> and <strong>POM submission</strong> are separate columns though they are <em>one combined act</em>. <strong>Click any cell</strong> for its pain points and the benchmark themes it touches.</p>
-  </details>
 
   <div class="matrix-wrap">
     <table class="matrix" id="matrix" aria-label="GDS Service Standard alignment matrix"></table>
@@ -577,10 +585,10 @@ const IMPROVE = {
 };
 /* Why each improved standard moved — shown in the June 2026 drawer. */
 const IMPROVE_NOTE = {
-  6:  'A performance analyst (Shams) has now joined the multidisciplinary team — closing the capability gap the Nov 2025 benchmark recorded. A dedicated Regulator Tooling team has also been formed, extending the multidisciplinary team to the regulator-facing service it lacked at benchmark. The submit team continues to work closely with policy, service design, architecture and engineering colleagues to manage dependencies and reduce delivery risk. On Manage Liabilities, new DEFRA Product and BA colleagues have been embedded into the service, strengthening service ownership and engagement with consuming teams.',
+  6:  'A performance analyst has now joined the multidisciplinary team — closing the capability gap the Nov 2025 benchmark recorded. A dedicated Regulator Tooling team has also been formed, extending the multidisciplinary team to the regulator-facing service it lacked at benchmark. The submit team continues to work closely with policy, service design, architecture and engineering colleagues to manage dependencies and reduce delivery risk. On Manage Liabilities, new DEFRA Product and BA colleagues have been embedded into the service, strengthening service ownership and engagement with consuming teams.',
   7:  'A drastically reduced path to release means the team now iterates far more frequently, in smaller increments — with regular releases across Registration, PoM submission, CSO, CLR and platform capabilities, and user research, stakeholder engagement and service mapping shaping roadmap priorities and product decisions. The Meet Obligations and Manage Liabilities teams are likewise delivering regular releases for Obligations. Four platform releases have shipped since April (17.3–17.6) on a roughly 2–3 week cadence.',
   8:  'Easier, more frequent releases let the team iterate and improve continuously rather than in large, infrequent drops. A clearer roadmap and prioritisation approach now spans current platform work and the transition to CDP, and the team is taking part in Defra Product & Delivery Assurance reviews assessing team maturity and readiness for future EPR service assessments. Manage Liabilities (PayCal) has delivered 11 incremental releases since Jan 2026, including the Modulation release, with quality strengthened through automated testing and story-level evidence capture.',
-  10: 'A Performance Analyst (Shams) has now joined the team — closing the gap the benchmark recorded (no Performance Analyst and no published KPIs, including the 4 mandatory GDS KPIs). The four mandatory KPI definitions (completion rate, user satisfaction, digital take-up, cost per transaction) are now agreed and baselining has begun (starting with completion rate for ReEx), supported by a v1 EPR Performance Analytics Register and an MVP performance-data repository mapped to the Defra measurement framework. Two epics — Establish GDS KPI Measurement and Enable GDS Assessment Readiness — are building the Point 10 evidence per service phase. Still amber rather than green: defining and baselining are under way, but performance data is not yet published across the service.',
+  10: 'A Performance Analyst has now joined the team — closing the gap the benchmark recorded (no Performance Analyst and no published KPIs, including the 4 mandatory GDS KPIs). The four mandatory KPI definitions (completion rate, user satisfaction, digital take-up, cost per transaction) are now agreed and baselining has begun (starting with completion rate for ReEx), supported by a v1 EPR Performance Analytics Register and an MVP performance-data repository mapped to the Defra measurement framework. Two epics — Establish GDS KPI Measurement and Enable GDS Assessment Readiness — are building the Point 10 evidence per service phase. Still amber rather than green: defining and baselining are under way, but performance data is not yet published across the service.',
   14: 'A simpler release path and new monitoring make deployments easier and more reliable, easing the reliability issues seen at benchmark. The release lead time is being cut from 8 days to 3 via a standard change, with a dedicated Synapse release process for independent workspace deployments — moving off the central CCoE-gated route.'
 };
 /* Phase-specific June 2026 improvement notes — override the per-standard note for a single cell. */
@@ -853,15 +861,26 @@ function updateStats(tot){
   document.getElementById('statGreenL').textContent = viewMode==='gds' ? 'Green — official verdict' : 'Green — no recorded gap';
 }
 
-function updateCaption(){
-  const el = document.getElementById('viewCaption');
-  if (viewMode==='gds') {
-    el.innerHTML = `Showing the <strong>high-level GDS assessment</strong> — the official Service Standard verdict (beta May 2024, reassessed July 2024). It was assessed <strong>end-to-end</strong>, not per phase, so each standard is a single bar spanning the whole journey. Switch to <strong>Nov 2025</strong> for the per-phase benchmark.`;
-  } else if (viewMode==='june2026') {
-    el.innerHTML = `Showing the service <strong>today (June 2026)</strong> — the Nov 2025 benchmark with the team's improvements applied: a <strong>performance analyst on the team</strong>, a new <strong>regulator tool and dedicated team</strong> (addressing the gap in understanding regulator users' needs), a <strong>drastically reduced path to release</strong> (more frequent, easier releases) and <strong>analytics rolling out</strong>. Cells marked <strong>↑</strong> have improved on Standards 1, 6, 7, 8, 10 and 14. Everything else is unchanged — the inherited pain points remain.`;
-  } else {
-    el.innerHTML = `Showing the <strong>Nov 2025 benchmark</strong> — every recorded pain point was inherited, present when the team took on the service. This is the baseline the service must beat. Each cell <strong>defaults to the standard's high-level GDS verdict</strong> and only differs where a per-phase pain point was recorded. There was no regulator team yet, so there is <strong>no regulator column</strong> — its absence shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance). <strong>Click any tile</strong> for its pain points and the benchmark themes it touches.`;
+/* One-line summary + full context per view (shown below the toggle, expandable). */
+const VIEW_SUMMARY = {
+  gds: {
+    short: 'The official high-level GDS verdict per standard — assessed end-to-end, not per phase.',
+    full: `Showing the <strong>high-level GDS assessment</strong> — the official Service Standard verdict (beta May 2024, reassessed July 2024). It was assessed <strong>end-to-end</strong>, not per phase, so each standard is a single bar spanning the whole journey. Switch to <strong>Nov 2025</strong> for the per-phase benchmark.`
+  },
+  june2026: {
+    short: `The service today (June 2026) — the benchmark with the team's improvements applied.`,
+    full: `Showing the service <strong>today (June 2026)</strong> — the Nov 2025 benchmark with the team's improvements applied: a <strong>performance analyst on the team</strong>, a new <strong>regulator tool and dedicated team</strong> (addressing the gap in understanding regulator users' needs), a <strong>drastically reduced path to release</strong> (more frequent, easier releases) and <strong>analytics rolling out</strong>. Cells marked <strong>↑</strong> have improved on Standards 1, 6, 7, 8, 10 and 14. Everything else is unchanged — the inherited pain points remain.`
+  },
+  may2025: {
+    short: 'The inherited Nov 2025 benchmark — the baseline the service must beat.',
+    full: `Showing the <strong>Nov 2025 benchmark</strong> — every recorded pain point was inherited, present when the team took on the service. This is the baseline the service must beat. Each cell <strong>defaults to the standard's high-level GDS verdict</strong> and only differs where a per-phase pain point was recorded. There was no regulator team yet, so there is <strong>no regulator column</strong> — its absence shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance). <strong>Click any tile</strong> for its pain points and the benchmark themes it touches.`
   }
+};
+
+function updateCaption(){
+  const v = VIEW_SUMMARY[viewMode] || VIEW_SUMMARY.may2025;
+  document.getElementById('viewCaption').innerHTML =
+    `<details class="view-more"><summary><span class="vm-short">${v.short}</span><span class="vm-cta"></span></summary><p class="vm-full">${v.full}</p></details>`;
 }
 
 /* URL hash ↔ view — lets #gds / #day1 / #june26 deep-link to (and reflect) the selected view. */
