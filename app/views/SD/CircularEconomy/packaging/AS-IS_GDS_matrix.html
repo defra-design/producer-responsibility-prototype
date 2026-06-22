@@ -104,6 +104,16 @@ table.matrix th.m-colhead { padding:15px 14px; }
 .m-colhead .cteams-lbl { width:100%; font-size:8px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:2px; }
 .m-colhead .cteam { font-size:9px; font-weight:600; background:rgba(255,255,255,0.16); color:rgba(255,255,255,0.92); padding:2px 5px; border-radius:3px; line-height:1.3; white-space:nowrap; }
 .m-colhead .cteam.dg { background:transparent; border:1px solid rgba(255,255,255,0.4); font-weight:700; letter-spacing:0.04em; }
+/* Per-column focus / toggle */
+.coldim { opacity:0.3; transition:opacity 0.15s; }
+th.m-colhead.colfocus { outline:2px solid #7dd3fc; outline-offset:-2px; }
+.m-colhead.phase-click { cursor:pointer; }
+.m-colhead.phase-click:hover { filter:brightness(1.14); }
+.m-colhead.phase-click:focus-visible { outline:2px solid #7dd3fc; outline-offset:-2px; }
+.col-toggle { display:flex; gap:3px; justify-content:center; align-items:center; margin-top:9px; flex-wrap:wrap; }
+.col-toggle .ct { font-family:var(--font); font-size:8.5px; font-weight:700; padding:3px 6px; border-radius:3px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.12); color:#fff; cursor:pointer; line-height:1; }
+.col-toggle .ct[aria-pressed="true"] { background:#fff; color:#0f172a; border-color:#fff; }
+.col-toggle .col-clear { background:transparent; font-size:9px; padding:3px 5px; }
 .m-colhead.same .merged-badge { background:#99f6e4; color:#134e4a; }
 .m-colhead.reg { background:#3730a3; }
 .m-colhead.reg .cnum { color:#c7d2fe; }
@@ -514,7 +524,7 @@ const EV = {
          {id:'1.2',t:'Check turnover threshold',rag:'a',n:['Self-assessment against published thresholds with no in-service calculator.']},
          {id:'1.3',t:'Check packaging tonnage threshold',rag:'a',n:['Manual self-assessment; no estimator or worked examples.']},
          {id:'1.4',t:'Confirm small / large / exempt status',rag:'r',n:['“Unclear how to complete tasks.”']}],
-  '4-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['“Returning visitors treated as first time service users”; login failures.']},
+  '4-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['“Returning visitors treated as first time service users”; login failures.']},
          {id:'2.5',t:'Join compliance scheme',rag:'r',n:['Producer–scheme onboarding happens off-system.']},
          {id:'2.6',t:'Manage team members; assign roles',rag:'a',n:['Permission model conceptually dense — employee / consultant / scheme, Approved vs Delegated Person.']},
          {id:'2.7',t:'Delegate submit authority',rag:'r',n:['≤28-day regulator-gated wait; rules users are unlikely to hold.']}],
@@ -550,14 +560,14 @@ const EV = {
   '10-6':[{id:'6.1',t:'Monitor compliance status',rag:'r',n:['No automated At Risk warning — non-compliance discovered late.']},
          {id:'6.5',t:'Respond to enforcement notice',rag:'r',n:['Reactive; producers not warned when At Risk.']}],
 
-  '11-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['Bespoke auth in transition to Defra Customer IDM; “does not sit on a recognisable GOV domain.”']},
+  '11-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['Bespoke authentication that “does not sit on a recognisable GOV domain”; Defra ID / Customer IDM is only being explored for the planned CDP re-platform, not part of the AS-IS service.']},
          {id:'2.2',t:'Review Companies House details',rag:'a',n:['CH lookup fragile — needs an exact name match.']}],
   '11-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['GOV.UK Pay / Stripe used (good); “payment links redirect to sandbox/test environments” flagged for verification.']},
           {id:'3.5',t:'Payment routes',rag:'r',n:['EA is GOV.UK Pay / card-only with timeouts and instability and no BACS option; SEPA and NI are BACS-only, carrying a multi-day clearing delay before payment is confirmed.']}],
   '11-3':[{id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['No API submission for direct reporters — manual CSV only; antivirus scanning + validation engine sit between submission and acknowledgement.']}],
   '11-5':[{id:'5.4',t:'Upload PRN/PERN evidence to NPWD',rag:'r',n:['NPWD being phased out in 2026; separate system from RPD.']}],
 
-  '14-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['“System downtime and maintenance causing access issues”; “Login failures.”']}],
+  '14-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['“System downtime and maintenance causing access issues”; “Login failures.”']}],
   '14-2':[{id:'3.5',t:'Pay registration fee',rag:'r',n:['“Payment links redirect to sandbox/test environments” (needs verification).','EA card payments suffer timeouts and instability; SEPA/NI BACS payments carry a multi-day clearing delay before confirmation.']},
          {id:'3.6',t:'Submit; await review',rag:'r',n:['“Holding emails without resolution”; “slow or absent responses from EA/Defra.”','No reliable registration confirmation — the registration-number letter is issued manually alongside a service notification.']}],
   '14-3':[{id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['Browser time-outs on upload.']}],
@@ -567,7 +577,7 @@ const EV = {
   /* Standard 13 — common components & patterns, broken down by phase.
      Official GDS panel rated Std 13 Green overall; this per-phase view flags where bespoke patterns appear. */
   '13-0':[{id:'1.1',t:'Find out about EPR (GOV.UK content)',rag:'g',n:['Standard GOV.UK guidance and content patterns — no bespoke components at this stage.']}],
-  '13-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['Bespoke Defra ID / Customer IDM authentication rather than a common GOV.UK sign-in component; “does not sit on a recognisable GOV domain.”']}],
+  '13-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['Bespoke authentication rather than a common GOV.UK sign-in component; “does not sit on a recognisable GOV domain.” Defra ID / Customer IDM is only being explored for the planned CDP re-platform.']}],
   '13-2':[{id:'3.5 / 3.7',t:'Pay fee, confirmation & registration number',rag:'g',n:['GOV.UK Pay, task-list, check-answers and GOV.UK Notify — common components and patterns used well.']}],
   '13-3':[{id:'3.2–3.4',t:'Prepare, upload & validate CSV files',rag:'r',n:['CSV upload, a bespoke validation engine and a Power BI warnings flow replace standard GOV.UK form patterns for data entry — not common components.','Official GDS panel rated Standard 13 Green overall; this per-phase view flags where bespoke (non-common-component) patterns appear.']}],
   '13-4':[{id:'4.4',t:'Pay invoice via GOV.UK Pay',rag:'g',n:['GOV.UK Pay reused for fee payment — a common component.']}],
@@ -741,8 +751,21 @@ function june2026RAG(std, i){
   const lift = IMPROVE[std.n];
   return (lift && lift[base]) || base;
 }
+/* Per-column focus: click a team name to isolate one phase column and toggle it between benchmark and current. */
+let focusPhase = null;
+let focusView = 'june2026';
+function colView(i){ return focusPhase===i ? focusView : viewMode; }
 function cellRAG(std, i){
-  return viewMode==='gds' ? gdsRAG(std) : viewMode==='june2026' ? june2026RAG(std, i) : may2025RAG(std, i);
+  const view = colView(i);
+  return view==='gds' ? gdsRAG(std) : view==='june2026' ? june2026RAG(std, i) : may2025RAG(std, i);
+}
+/* Per-column benchmark↔current toggle shown in a focused phase header. */
+function colToggle(i){
+  return `<span class="col-toggle">`
+    + `<button type="button" class="ct" data-colview="may2025" data-cphase="${i}" aria-pressed="${focusView==='may2025'}">Nov 2025</button>`
+    + `<button type="button" class="ct" data-colview="june2026" data-cphase="${i}" aria-pressed="${focusView==='june2026'}">June 2026</button>`
+    + `<button type="button" class="ct col-clear" data-colclear="1" aria-label="Clear focus" title="Clear focus">✕</button>`
+    + `</span>`;
 }
 /* True where June 2026 is a better rating than the Nov 2025 benchmark for this cell. */
 function improvedSince(std, i){
@@ -767,19 +790,26 @@ function teamTags(teams){
 function buildMatrix(){
   const t = document.getElementById('matrix');
   const isGds = viewMode==='gds';
-  // Delivery-team labels: GDS shows none; Nov 2025 benchmark shows the old DG team structure; June 2026 shows the current line-up.
-  const headerTeams = p => viewMode==='june2026' ? teamTags(p.team) : viewMode==='may2025' ? benchTeamTag(p.bteam) : '';
   // The regulator-facing service is only assessed in the latest view — at the benchmark there was no regulator team.
   const showReg = viewMode==='june2026';
+  // Team labels per column: GDS none; benchmark shows the old DG structure; June the current line-up. Clickable to focus the column.
+  const headerTeams = (p,i) => {
+    if (isGds) return '';
+    const teams = colView(i)==='june2026' ? teamTags(p.team) : benchTeamTag(p.bteam);
+    return teams + (focusPhase===i ? colToggle(i) : '');
+  };
+  const colCls = i => focusPhase==null ? '' : (i===focusPhase ? 'colfocus' : 'coldim');
+  const dimAttr = focusPhase==null ? '' : ' class="coldim"';
   let head = '<thead><tr><th class="m-corner"></th>';
-  PHASES.forEach(p => {
+  PHASES.forEach((p,i) => {
     if (p.hidden) return;
-    head += `<th class="m-colhead${p.same?' same':''}"${p.color?` style="background:${p.color}"`:''}>${p.icon?(ICONS[p.icon]||''):''}<span class="cname">${esc(p.name)}</span>${headerTeams(p)}</th>`;
+    const foc = isGds ? '' : ` data-focus="${i}" tabindex="0" title="Click to focus this phase"`;
+    head += `<th class="m-colhead${isGds?'':' phase-click'}${p.same?' same':''}${focusPhase==null?'':' '+colCls(i)}"${p.color?` style="background:${p.color}"`:''}${foc}>${p.icon?(ICONS[p.icon]||''):''}<span class="cname">${esc(p.name)}</span>${headerTeams(p,i)}</th>`;
   });
   // Regulator service is a separate, later assessment — shown on the June 2026 view only (no regulator team at the benchmark).
-  if (showReg) head += `<th class="m-colhead reg">${ICONS.regulator}<span class="cname">Regulator service</span>${teamTags(['Regulator Tooling'])}</th>`;
+  if (showReg) head += `<th class="m-colhead reg${focusPhase==null?'':' coldim'}">${ICONS.regulator}<span class="cname">Regulator service</span>${teamTags(['Regulator Tooling'])}</th>`;
   // Producer total adds nothing on the GDS view (each standard is a single end-to-end bar) — show it only on the dated views.
-  if (!isGds) head += '<th class="m-colhead tot"><span class="cname">Producer total</span></th>';
+  if (!isGds) head += `<th class="m-colhead tot${focusPhase==null?'':' coldim'}"><span class="cname">Producer total</span></th>`;
   head += '</tr></thead>';
 
   const visible = PHASES.filter(p => !p.hidden);
@@ -803,7 +833,7 @@ function buildMatrix(){
         const rag = cellRAG(std, i);
         rt[rag]++; colT[i][rag]++;
         const ev = EV[std.n+'-'+i];
-        const improved = viewMode==='june2026' && improvedSince(std, i);
+        const improved = colView(i)==='june2026' && improvedSince(std, i);
         let title;
         if (rag==='z') title = 'No per-phase insight recorded — not rated (open panel)';
         else if (improved) title = 'Improved since the Nov 2025 benchmark (open panel)';
@@ -811,7 +841,7 @@ function buildMatrix(){
         else if (std.programme) title = 'Programme-level standard (open panel)';
         else title = 'No alignment gap recorded in this phase';
         const mark = improved ? `<span class="ob improved" aria-hidden="true">↑</span>` : '';
-        cells += `<td><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(p.name)}: ${RAG_FULL[rag]}${improved?', improved since the Nov 2025 benchmark':''}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span>${mark}</button></td>`;
+        cells += `<td${focusPhase==null?'':` class="${colCls(i)}"`}><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(p.name)}: ${RAG_FULL[rag]}${improved?', improved since the Nov 2025 benchmark':''}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span>${mark}</button></td>`;
       });
       gT+=rt.g; aT+=rt.a; rT+=rt.r; zT+=rt.z;
     }
@@ -821,9 +851,9 @@ function buildMatrix(){
       const reg = std.reg;
       regT[reg]++;
       const rc = reg==='p' ? 'z' : reg;
-      regCell = `<td><button class="cell ${rc}" data-reg="${std.n}" title="${esc('Regulator service · ' + GDS_LABEL[reg])}" aria-label="Standard ${std.n}, regulator service: ${GDS_LABEL[reg]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[reg]}</span></button></td>`;
+      regCell = `<td${dimAttr}><button class="cell ${rc}" data-reg="${std.n}" title="${esc('Regulator service · ' + GDS_LABEL[reg])}" aria-label="Standard ${std.n}, regulator service: ${GDS_LABEL[reg]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[reg]}</span></button></td>`;
     }
-    const rtot = isGds ? '' : `<td><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span>${rt.z?`<span class="z">${rt.z}</span>`:''}</div></td>`;
+    const rtot = isGds ? '' : `<td${dimAttr}><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span>${rt.z?`<span class="z">${rt.z}</span>`:''}</div></td>`;
     body += `<tr><td class="m-rowhead${std.programme?' service':''}"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span>${std.programme?'<span class="rtag">Programme-level</span>':''}${isGds ? gdsPrevBadge(std.off, std.reoff) : gdsBadge(std.off, std.reoff)}</td>${cells}${regCell}${rtot}</tr>`;
   });
 
@@ -834,11 +864,11 @@ function buildMatrix(){
   } else {
     colT.forEach((c,idx) => {
       if (PHASES[idx].hidden) return;
-      ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${c.g}G</span><span class="a">${c.a}A</span><span class="r">${c.r}R</span>${c.z?`<span class="z">${c.z}–</span>`:''}</div></div></td>`;
+      ctotRow += `<td${focusPhase==null?'':` class="${colCls(idx)}"`}><div class="ctot"><div class="line"><span class="g">${c.g}G</span><span class="a">${c.a}A</span><span class="r">${c.r}R</span>${c.z?`<span class="z">${c.z}–</span>`:''}</div></div></td>`;
     });
   }
-  if (showReg) ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${regT.g}G</span><span class="a">${regT.a}A</span><span class="r">${regT.r}R</span></div>${regT.p?`<span style="font-size:9px;color:var(--grey-fg);font-weight:700">${regT.p} pending</span>`:''}</div></td>`;
-  if (!isGds) ctotRow += `<td><div class="ctot"><b>${gT}G · ${aT}A · ${rT}R${zT?` · ${zT}–`:''}</b></div></td>`;
+  if (showReg) ctotRow += `<td${dimAttr}><div class="ctot"><div class="line"><span class="g">${regT.g}G</span><span class="a">${regT.a}A</span><span class="r">${regT.r}R</span></div>${regT.p?`<span style="font-size:9px;color:var(--grey-fg);font-weight:700">${regT.p} pending</span>`:''}</div></td>`;
+  if (!isGds) ctotRow += `<td${dimAttr}><div class="ctot"><b>${gT}G · ${aT}A · ${rT}R${zT?` · ${zT}–`:''}</b></div></td>`;
   ctotRow += '</tr>';
   body += ctotRow + '</tbody>';
 
@@ -890,6 +920,7 @@ function viewFromHash(){ return HASH_VIEW[(location.hash||'').replace('#','').to
 
 function setView(v){
   viewMode = v;
+  focusPhase = null;  // leaving a view clears any per-column focus
   document.getElementById('btnGds').setAttribute('aria-pressed', String(v==='gds'));
   document.getElementById('btnMay').setAttribute('aria-pressed', String(v==='may2025'));
   document.getElementById('btnJune').setAttribute('aria-pressed', String(v==='june2026'));
@@ -930,20 +961,21 @@ const VIEW_LABEL = { gds:'high-level GDS assessment', may2025:'Nov 2025 benchmar
 function openDrawer(std, phase){
   const standard = STANDARDS.find(s => s.n === std);
   const isReg = (phase === 'reg');
+  const cview = isReg ? viewMode : colView(phase);  // respect a focused column's own benchmark/current view
   const rag = isReg ? standard.reg : cellRAG(standard, phase);
   const ev = isReg ? null : EV[std+'-'+phase];
   const v = isReg ? null : PHASES[phase].val;
-  const improved = !isReg && viewMode==='june2026' && improvedSince(standard, phase);
+  const improved = !isReg && cview==='june2026' && improvedSince(standard, phase);
 
   document.getElementById('drawerEyebrow').textContent = isReg
     ? `Standard ${std} · Regulator service`
-    : viewMode==='gds' ? `Standard ${std} · GDS assessment` : `Standard ${std} × Phase ${PHASES[phase].n}`;
+    : cview==='gds' ? `Standard ${std} · GDS assessment` : `Standard ${std} × Phase ${PHASES[phase].n}`;
   document.getElementById('drawerTitle').textContent = standard.name;
   document.getElementById('drawerPhase').textContent = isReg
     ? 'Regulator-facing tooling service · CCTS assurance check-in'
-    : viewMode==='gds' ? 'High-level official verdict · same across all phases'
-    : standard.programme ? `Programme-level · ${VIEW_LABEL[viewMode]}`
-    : `${PHASES[phase].name} · ${VIEW_LABEL[viewMode]}`;
+    : cview==='gds' ? 'High-level official verdict · same across all phases'
+    : standard.programme ? `Programme-level · ${VIEW_LABEL[cview]}`
+    : `${PHASES[phase].name} · ${VIEW_LABEL[cview]}`;
 
   const regMay = isReg && viewMode==='may2025';
   const badge = document.getElementById('drawerBadge');
@@ -967,7 +999,7 @@ function openDrawer(std, phase){
         + `<div class="drawer-foot">The recently-formed Regulator Tooling team (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service — ratings come from a June 2026 assurance check-in by the CCTS assurance team, not a formal GDS Service Standard assessment.</div>`;
       setDate(viewMode==='gds' ? esc(baseDate) : esc(D_JUNE));
     }
-  } else if (viewMode==='gds') {
+  } else if (cview==='gds') {
     // high-level official verdict
     body.innerHTML = `<h4>High-level GDS assessment</h4>`
       + `<p class="drawer-lede">The official GDS Service Standard verdict for Standard ${std}. It is coarse and programme-level — it did <strong>not</strong> measure individual phases, so every phase column shows the same rating. For the per-phase picture, switch to the <strong>Nov 2025</strong> benchmark.</p>`
@@ -998,7 +1030,7 @@ function openDrawer(std, phase){
     }
     html += themes;
     body.innerHTML = html;
-    setDate(improved ? esc(D_JUNE) : viewMode==='june2026' ? esc(D_JUNE) : (v ? `Screen-validated · ${esc(v)}` : esc(D_MAY)));
+    setDate(improved ? esc(D_JUNE) : cview==='june2026' ? esc(D_JUNE) : (v ? `Screen-validated · ${esc(v)}` : esc(D_MAY)));
   }
 
   lastFocus = document.activeElement;
@@ -1022,11 +1054,43 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnMay').addEventListener('click', () => setView('may2025'));
   document.getElementById('btnJune').addEventListener('click', () => setView('june2026'));
   document.getElementById('matrix').addEventListener('click', e => {
+    if (e.target.closest('[data-colclear]')) { focusPhase = null; buildMatrix(); return; }
+    const cv = e.target.closest('[data-colview]');
+    if (cv) { focusPhase = +cv.dataset.cphase; focusView = cv.dataset.colview; buildMatrix(); return; }
     const btn = e.target.closest('button.cell');
-    if (!btn) return;
-    if (btn.dataset.reg) openDrawer(+btn.dataset.reg, 'reg');
-    else openDrawer(+btn.dataset.std, +btn.dataset.phase);
+    if (btn) {
+      if (btn.dataset.reg) openDrawer(+btn.dataset.reg, 'reg');
+      else openDrawer(+btn.dataset.std, +btn.dataset.phase);
+      return;
+    }
+    const foc = e.target.closest('[data-focus]');
+    if (foc) {
+      const i = +foc.dataset.focus;
+      if (focusPhase===i) focusPhase = null;          // click the focused phase again → revert
+      else { focusPhase = i; focusView = viewMode; }   // focus this vertical; compare time via the in-header toggle
+      buildMatrix();
+      return;
+    }
+    if (focusPhase!=null) { focusPhase = null; buildMatrix(); }  // clicked off a phase (rowhead/totals/gap) → revert
   });
+  // keyboard: Enter/Space on a focused phase header toggles its focus
+  document.getElementById('matrix').addEventListener('keydown', e => {
+    if (e.key!=='Enter' && e.key!==' ') return;
+    const foc = e.target.closest('[data-focus]');
+    if (!foc) return;
+    e.preventDefault();
+    const i = +foc.dataset.focus;
+    if (focusPhase===i) focusPhase = null;
+    else { focusPhase = i; focusView = viewMode; }
+    buildMatrix();
+  });
+  // click anywhere off the matrix (and not in the drawer) reverts focus to the default view.
+  // Capture phase: evaluate the target before the matrix handler's rebuild can detach it.
+  document.addEventListener('click', e => {
+    if (focusPhase==null) return;
+    if (e.target.closest('#matrix') || e.target.closest('.drawer') || e.target.closest('#overlay')) return;
+    focusPhase = null; buildMatrix();
+  }, true);
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
   overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
