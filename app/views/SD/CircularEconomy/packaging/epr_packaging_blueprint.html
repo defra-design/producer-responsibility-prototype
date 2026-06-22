@@ -211,6 +211,27 @@ body.pain-hidden .chip.c-gap{display:none}
 .sb-placeholder-icon{font-size:22px;opacity:.2;line-height:1}
 .sb-placeholder-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#b1b4b6;text-align:center;padding:0 8px;line-height:1.3}
 
+/* ─── ACTIVITY DRAWER ────────────────────────── */
+.sw-producer .chip:not(.c-div){cursor:pointer}
+.sw-producer .chip:not(.c-div):hover{filter:brightness(0.97);box-shadow:0 1px 5px rgba(15,23,42,0.16)}
+.bpd-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.45);opacity:0;visibility:hidden;transition:opacity .18s;z-index:500}
+.bpd-overlay.open{opacity:1;visibility:visible}
+.bpd{position:fixed;top:0;right:0;height:100vh;width:min(520px,96vw);background:#fff;box-shadow:-6px 0 28px rgba(15,23,42,0.25);transform:translateX(100%);transition:transform .24s var(--ease);z-index:501;display:flex;flex-direction:column}
+.bpd.open{transform:translateX(0)}
+.bpd-head{padding:16px 20px 15px;color:#fff;flex:0 0 auto;position:relative;background:#0f172a}
+.bpd-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.8)}
+.bpd-title{font-size:16px;font-weight:700;line-height:1.3;margin-top:5px;padding-right:30px}
+.bpd-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.bpd-tags .tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;background:rgba(255,255,255,0.22);color:#fff;padding:3px 9px;border-radius:999px}
+.bpd-close{position:absolute;top:14px;right:16px;width:28px;height:28px;border:none;border-radius:6px;background:rgba(255,255,255,0.18);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.bpd-close:hover{background:rgba(255,255,255,0.34)}
+.bpd-body{padding:16px 20px 34px;overflow-y:auto;flex:1 1 auto}
+.bpd-intro{font-size:12px;line-height:1.5;color:#475569;margin-bottom:16px}
+.bpd-card{margin-bottom:16px}
+.bpd-card h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;margin-bottom:8px}
+.bpd-card .bpd-count{background:#e2e8f0;color:#475569;border-radius:999px;font-size:9px;padding:1px 6px;font-weight:700;margin-left:4px}
+body.pain-hidden .bpd .chip.c-pain,body.pain-hidden .bpd .chip.c-gap{display:inline-block}
+
 </style>
 </head>
 <body data-zoom="overview" data-actor="all">
@@ -296,7 +317,7 @@ body.pain-hidden .chip.c-gap{display:none}
     <button class="tile s2" onclick="goDeep(2)">
       <div class="t-n">STAGE 02</div>
       <div class="t-name">Account Creation &amp; Enrolment</div>
-      <div class="t-desc">Create Defra ID. Set up team access and select reporting route.</div>
+      <div class="t-desc">Create an account. Set up team access and select reporting route.</div>
     </button>
     <button class="tile s3" onclick="goDeep(3)">
       <div class="t-n">STAGE 03</div>
@@ -389,7 +410,7 @@ body.pain-hidden .chip.c-gap{display:none}
     </div>
     <div class="swb v-asis">
       <div class="swc"><span class="lov-txt">Producer sees: GOV.UK guidance, eligibility checker result</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: Defra ID, org details form, GOV.UK Pay, dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: account sign-in, org details form, GOV.UK Pay, dashboard</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: RPD CSV upload, validation feedback, registration number, dashboard status (Registered / Action required)</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: NPWD evidence dashboard, PRN marketplace (external)</span></div>
@@ -415,7 +436,7 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-cs"><span class="act-n">1.5</span>Contact CSO; CSO assesses and onboards producer</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-all"><span class="act-n">2.1</span>Create Defra ID or sign in with existing account</span>
+        <span class="chip c-all"><span class="act-n">2.1</span>Create an account or sign in with existing account</span>
         <span class="chip c-all"><span class="act-n">2.2</span>Review Companies House pre-filled organisation details</span>
         <span class="chip c-all"><span class="act-n">2.3</span>Confirm approved person personal details (name, role, contact)</span>
         <span class="chip c-all"><span class="act-n">2.4</span>Select reporting route: direct or via CSO</span>
@@ -484,7 +505,7 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-all">Clear result: small / large producer / exempt</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Defra ID sign-in / sign-up</span>
+        <span class="chip c-sys">Bespoke account sign-in / sign-up</span>
         <span class="chip c-sys">Organisation details form — pre-filled from Companies House</span>
         <span class="chip c-sys">Approved person details entry</span>
         <span class="chip c-sys">Reporting route selection (Direct / CSO)</span>
@@ -540,7 +561,7 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-data">Threshold rules: £1m/£2m turnover; 25t/50t packaging</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Defra ID linked to Companies House CRN — golden record assembled</span>
+        <span class="chip c-sys">Bespoke account linked to Companies House CRN — golden record assembled</span>
         <span class="chip c-sys">Companies House API pre-populates org details</span>
         <span class="chip c-sys">Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography</span>
         <span class="chip c-sys">Statutory timeframe tracking begins on receipt</span>
@@ -721,7 +742,7 @@ body.pain-hidden .chip.c-gap{display:none}
         <span class="chip c-sys">INCPEN / WRAP industry guidance portals</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Defra ID — identity provider</span>
+        <span class="chip c-sys">Bespoke account / IDM — identity provider (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)</span>
         <span class="chip c-sys">Companies House API — organisation pre-fill</span>
         <span class="chip c-sys">GOV.UK Pay — registration fee</span>
         <span class="chip c-sys">GOV.UK Notify — confirmation emails</span>
@@ -943,6 +964,18 @@ body.pain-hidden .chip.c-gap{display:none}
 
 </div><!-- /bp-canvas -->
 
+<!-- ─── ACTIVITY DRAWER ─── -->
+<div class="bpd-overlay" id="bpd-overlay" onclick="closeBpd()"></div>
+<aside class="bpd" id="bpd" role="dialog" aria-modal="true" aria-labelledby="bpd-title" aria-hidden="true">
+  <div class="bpd-head" id="bpd-head">
+    <button class="bpd-close" onclick="closeBpd()" aria-label="Close">✕</button>
+    <div class="bpd-eyebrow" id="bpd-eyebrow"></div>
+    <div class="bpd-title" id="bpd-title"></div>
+    <div class="bpd-tags" id="bpd-tags"></div>
+  </div>
+  <div class="bpd-body" id="bpd-body"></div>
+</aside>
+
 <script>
 let zoom='overview', actor='all', focusedS=null;
 const lv={'.sw-storyboard':true,'.sw-producer':true,'.sw-frontstage':true,'.sw-backstage':true,'.sw-packuk':true,'.sw-regulator':true,'.sw-systems':true,'.sw-data':true,'.sw-pain':false,'.sw-opp':true};
@@ -1009,6 +1042,78 @@ function syncH(){
   const h=Math.ceil(document.getElementById('shell').getBoundingClientRect().height);
   document.documentElement.style.setProperty('--sticky-h',h+'px');
 }
+/* ─── ACTIVITY DRAWER ─── */
+const BP_STAGES=[
+  {n:'01',name:'Awareness & Assessment',color:'var(--s1)'},
+  {n:'02',name:'Account Creation & Enrolment',color:'var(--s2)'},
+  {n:'03',name:'Registration & Data Submission',color:'var(--s3)'},
+  {n:'04',name:'Financial Obligation',color:'var(--s4)'},
+  {n:'05',name:'Recycling Obligation',color:'var(--s5)'},
+  {n:'06',name:'Audit & Compliance',color:'var(--s6)'}
+];
+const BP_LANES=[
+  ['What the producer sees','.sw-frontstage'],
+  ['Behind the scenes','.sw-backstage'],
+  ['PackUK','.sw-packuk'],
+  ['Regulator','.sw-regulator'],
+  ['Systems & tools','.sw-systems'],
+  ['Pain points & moments','.sw-pain'],
+  ['Opportunities','.sw-opp']
+];
+function bpLaneChips(sel,idx){
+  const swb=document.querySelector(sel+' .swb');
+  if(!swb) return [];
+  const cell=swb.children[idx];
+  if(!cell) return [];
+  return Array.from(cell.querySelectorAll('.chip')).filter(c=>!c.classList.contains('c-div')).map(c=>{
+    const clone=c.cloneNode(true); clone.classList.remove('actor-chip-dim'); return clone.outerHTML;
+  });
+}
+function openBpd(chip){
+  const cell=chip.closest('.swc'), swb=chip.closest('.swb');
+  if(!cell||!swb) return;
+  const idx=Array.prototype.indexOf.call(swb.children,cell);
+  const stage=BP_STAGES[idx]; if(!stage) return;
+  const actEl=chip.querySelector('.act-n');
+  const actNum=actEl?actEl.textContent.trim():'';
+  const actText=(actEl?chip.textContent.replace(actEl.textContent,''):chip.textContent).trim();
+  let actor='All producers';
+  if(chip.classList.contains('c-sp')) actor='Small producer';
+  else if(chip.classList.contains('c-lp')) actor='Large producer';
+  else if(chip.classList.contains('c-cs')) actor='Compliance scheme';
+  document.getElementById('bpd-head').style.background=stage.color;
+  document.getElementById('bpd-eyebrow').textContent='Stage '+stage.n+' · '+stage.name;
+  document.getElementById('bpd-title').textContent=actText;
+  document.getElementById('bpd-tags').innerHTML=(actNum?'<span class="tag">Activity '+actNum+'</span>':'')+'<span class="tag">'+actor+'</span>';
+  let html='<p class="bpd-intro">This producer activity sits in <strong>Stage '+stage.n+' · '+stage.name+'</strong>. Below is the supporting detail recorded for this stage — what the producer sees, what happens behind the scenes, the systems involved, and the pain points and opportunities.</p>';
+  BP_LANES.forEach(([label,sel])=>{
+    const chips=bpLaneChips(sel,idx);
+    if(!chips.length) return;
+    html+='<div class="bpd-card"><h4>'+label+'<span class="bpd-count">'+chips.length+'</span></h4><div class="chips">'+chips.join('')+'</div></div>';
+  });
+  document.getElementById('bpd-body').innerHTML=html;
+  document.getElementById('bpd-overlay').classList.add('open');
+  const d=document.getElementById('bpd'); d.classList.add('open'); d.setAttribute('aria-hidden','false');
+}
+function closeBpd(){
+  document.getElementById('bpd-overlay').classList.remove('open');
+  const d=document.getElementById('bpd'); d.classList.remove('open'); d.setAttribute('aria-hidden','true');
+}
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.sw-producer .chip');
+  if(chip && !chip.classList.contains('c-div')) openBpd(chip);
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBpd(); });
+
+/* ─── STORYBOARD IMAGES ─── load asis-1.jpeg … asis-6.jpeg into the storyboard frames; placeholder stays if a file is missing */
+document.querySelectorAll('.sw-storyboard .sb-frame').forEach((frame,i)=>{
+  const img=new Image();
+  const label=frame.querySelector('.sb-placeholder-label');
+  img.alt=label?label.textContent.trim():'AS-IS storyboard — stage '+(i+1);
+  img.src='images/storyboard/asis-'+(i+1)+'.jpeg';
+  img.onload=()=>{ frame.appendChild(img); frame.classList.add('loaded'); };
+});
+
 (function init(){
   Object.entries(lv).forEach(([s,v])=>{
     document.querySelectorAll(s).forEach(r=>r.classList.toggle('hidden',!v));
