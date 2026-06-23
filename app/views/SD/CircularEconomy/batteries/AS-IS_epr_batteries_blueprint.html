@@ -1020,6 +1020,14 @@ body { background: #faf9f7; }
 
 .detail-panel { border-radius: 8px; }
 
+/* ─── ZOOM-INTO-PHASE CTA (appears when a stage is focused) ─── */
+.zoom-cta{position:fixed;right:24px;bottom:24px;z-index:600;display:none;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:#0f172a;color:#fff;font-family:var(--font, 'DM Sans',sans-serif);font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(15,23,42,0.32);transition:transform .12s,box-shadow .12s}
+.zoom-cta.show{display:inline-flex}
+.zoom-cta:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(15,23,42,0.4)}
+.zoom-cta.is-soon{background:#6b7280;cursor:not-allowed;box-shadow:0 6px 20px rgba(15,23,42,0.2)}
+.zoom-cta.is-soon:hover{transform:none}
+.zoom-cta .zoom-cta-tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;background:rgba(255,255,255,0.22);padding:2px 7px;border-radius:999px}
+@media print{.zoom-cta{display:none!important}}
 
 </style>
 </head>
@@ -2099,6 +2107,29 @@ const STAGE_META = {
   8:{ color:'#374151', tint:'#eceef1', desc:'Excel-as-interface, email coordination, NI/GB divergence' }
 };
 
+/* ─── Detailed phase views (batteries/detailed/) — link surfaced on stage focus ─── */
+/* Stages with a built detailed view → file path. Add entries as each is authored. */
+var DETAIL_BUILT = { 4: 'detailed/AS-IS_stage4.html' };
+function updateZoomCta(n) {
+  const cta = document.getElementById('zoom-cta'); if (!cta) return;
+  const label = document.getElementById('zoom-cta-label');
+  if (!n) { cta.classList.remove('show'); cta.setAttribute('aria-hidden', 'true'); return; }
+  const name = (typeof STAGE_NAMES !== 'undefined' && STAGE_NAMES[n]) ? STAGE_NAMES[n] : ('Stage ' + n);
+  if (DETAIL_BUILT[n]) {
+    cta.classList.remove('is-soon');
+    cta.href = DETAIL_BUILT[n];
+    cta.removeAttribute('aria-disabled');
+    label.textContent = 'Zoom into ' + name + ' →';
+  } else {
+    cta.classList.add('is-soon');
+    cta.removeAttribute('href');
+    cta.setAttribute('aria-disabled', 'true');
+    label.innerHTML = 'Stage ' + n + ' detail — <span class="zoom-cta-tag">coming soon</span>';
+  }
+  cta.classList.add('show');
+  cta.setAttribute('aria-hidden', 'false');
+}
+
 function focusStage(n, btn) {
   if (focused === n) { clearFocus(); return; }
   focused = n;
@@ -2127,7 +2158,8 @@ function focusStage(n, btn) {
   if (ind) { ind.textContent = '→ ' + STAGE_SHORT[n]; ind.style.display = 'inline'; }
 
   document.getElementById('btn-clear').classList.add('on');
-  syncStageHdrWidth();
+  syncStickyHeight();
+  updateZoomCta(n);
 }
 
 function clearFocus() {
@@ -2139,7 +2171,8 @@ function clearFocus() {
   document.getElementById('btn-clear').classList.remove('on');
   const ind = document.getElementById('focus-indicator');
   if (ind) ind.style.display = 'none';
-  syncStageHdrWidth();
+  syncStickyHeight();
+  updateZoomCta(null);
 }
 
 document.addEventListener('keydown', e => {
@@ -2270,6 +2303,7 @@ const laneVisibility = {};
 function goDeep(n) {
   activeStage = n;
   setZoom('deep');
+  if (typeof updateZoomCta === 'function') updateZoomCta(n);
   const el = document.getElementById('shc-' + n);
   if (el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 80);
 }
@@ -2392,6 +2426,8 @@ function selectStage(stage) {
   document.querySelectorAll('.stage-tile').forEach(t => t.classList.toggle('active', +t.dataset.s === stage));
   renderDetail(stage);
   if (zoomLevel !== 'overview') focusStage(stage, null);
+  // Surface the "Zoom into Stage N" detailed-blueprint link as soon as a phase is selected
+  if (typeof updateZoomCta === 'function') updateZoomCta(stage);
 }
 
 function openTaskDetail(taskText, meta) {
@@ -2508,6 +2544,17 @@ function setPrintFormat(fmt) {
   }
   el.textContent = `@page { size: ${cfg.size}; } :root { --col-min: ${cfg.colMin}; } html, body { font-size: ${cfg.fontSize} !important; }`;
 }
+
+/* updateZoomCta + DETAIL_BUILT are declared near the top of the script (var-hoisted) and
+   called directly from focusStage / clearFocus / goDeep / selectStage. */
 </script>
+
+<!-- ─── ZOOM-INTO-PHASE CTA (shown when a stage is focused) ─── -->
+<a class="zoom-cta" id="zoom-cta" href="#" aria-hidden="true">
+  <span id="zoom-cta-label">Zoom into this phase</span>
+  <span class="zoom-cta-icon" aria-hidden="true">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+  </span>
+</a>
 </body>
 </html>
