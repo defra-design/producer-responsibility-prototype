@@ -147,7 +147,8 @@
       "Bash(sed -n '2061,2549p' AS-IS_epr_batteries_blueprint.html)",
       "Bash(node --check /tmp/bat_script2.js)",
       "Bash(awk 'NR>=1206 && NR<=2060 && /id=\"canvas\"|<!-- ══|bp-canvas|task-detail|<script/' AS-IS_epr_batteries_blueprint.html)",
-      "Bash(perl -0pi -e 's/syncStageHdrWidth\\\\\\(\\\\\\)/syncStickyHeight\\(\\)/g' AS-IS_epr_batteries_blueprint.html)"
+      "Bash(perl -0pi -e 's/syncStageHdrWidth\\\\\\(\\\\\\)/syncStickyHeight\\(\\)/g' AS-IS_epr_batteries_blueprint.html)",
+      "Bash(awk '/<!-- LANE:/ { if \\(name!=\"\"\\) print count\" → \"name; name=$0; count=0 } /<div class=\"cell/ { count++ } END { if\\(name!=\"\"\\) print count\" → \"name }' detailed/AS-IS_stage3.html)"
     ],
     "additionalDirectories": [
       "/tmp",
