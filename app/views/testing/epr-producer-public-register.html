@@ -121,8 +121,8 @@
           </tr>
         </tbody>
       </table>
-      <p class="govuk-body-s govuk-hint govuk-!-margin-top-2 govuk-!-margin-bottom-0">
-        <strong>Direct</strong> = no compliance scheme name on the row. <strong>Indirect</strong> = row has a compliance scheme. <strong>Large</strong> = Large/Small value L; any other value is counted as <strong>small</strong>.
+      <p class="govuk-body-s govuk-hint govuk-!-margin-top-2 govuk-!-margin-bottom-0" id="pr-summary-legend">
+        <strong>Direct</strong> = no compliance scheme name on the row. <strong>Indirect</strong> = row has a compliance scheme. <strong>Large</strong> = Large/Small value L; any other value is counted as <strong>small</strong>. Main figures count unique register entries (one row per subsidiary ID when present, otherwise per organisation ID). Figures in brackets count unique organisation IDs only (subsidiaries grouped under their organisation).
       </p>
     </div>
   </div>
@@ -292,6 +292,10 @@
     return Number(n).toLocaleString('en-GB')
   }
 
+  function fmtWithOrgCount (entityCount, orgCount) {
+    return fmt(entityCount) + ' (' + fmt(orgCount) + ')'
+  }
+
   /** One marker weight per postcode: count of distinct register entities (subsidiary ID else organisation ID). */
   function extractPostcodeCounts (rows) {
     var postcodeEntitySets = new Map()
@@ -322,6 +326,12 @@
     var directSmall = 0
     var indirectLarge = 0
     var indirectSmall = 0
+    var directLargeOrgs = new Set()
+    var directSmallOrgs = new Set()
+    var indirectLargeOrgs = new Set()
+    var indirectSmallOrgs = new Set()
+    var directOrgs = new Set()
+    var indirectOrgs = new Set()
 
     rows.forEach(function (r) {
       var ek = registerEntityKey(r)
@@ -338,18 +348,22 @@
       }
 
       var oid = String(r['Organisation ID'] || '').trim()
-      if (oid) orgIds.add(oid)
-
-      if (oid && ls === 'L') orgHasLarge[oid] = true
-      if (oid && ls === 'S') orgHasSmall[oid] = true
-
       if (oid) {
+        orgIds.add(oid)
+        if (ls === 'L') orgHasLarge[oid] = true
+        if (ls === 'S') orgHasSmall[oid] = true
         if (sch) {
           orgHasSchemeRow[oid] = true
+          indirectOrgs.add(oid)
+          if (isLarge) indirectLargeOrgs.add(oid)
+          else indirectSmallOrgs.add(oid)
           if (!schemeOrgSets[sch]) schemeOrgSets[sch] = new Set()
           schemeOrgSets[sch].add(oid)
         } else {
           orgHasDirectRow[oid] = true
+          directOrgs.add(oid)
+          if (isLarge) directLargeOrgs.add(oid)
+          else directSmallOrgs.add(oid)
         }
       }
 
@@ -382,6 +396,7 @@
     var totalLarge = directLarge + indirectLarge
     var totalSmall = directSmall + indirectSmall
     var grandTotal = directTotal + indirectTotal
+    var orgGrandTotal = orgIds.size
 
     return {
       uniqueOrgs: rows.length,
@@ -397,7 +412,16 @@
         indirectTotal: indirectTotal,
         totalLarge: totalLarge,
         totalSmall: totalSmall,
-        grandTotal: grandTotal
+        grandTotal: grandTotal,
+        orgDirectLarge: directLargeOrgs.size,
+        orgDirectSmall: directSmallOrgs.size,
+        orgDirectTotal: directOrgs.size,
+        orgIndirectLarge: indirectLargeOrgs.size,
+        orgIndirectSmall: indirectSmallOrgs.size,
+        orgIndirectTotal: indirectOrgs.size,
+        orgTotalLarge: largeOrgs,
+        orgTotalSmall: smallOrgs,
+        orgGrandTotal: orgGrandTotal
       },
       nationRowCounts: nationRowCounts,
       schemesAll: schemeList,
@@ -807,15 +831,15 @@
 
     var sum = agg.registrationSummary
     if (sum) {
-      document.getElementById('pr-summary-direct-large').textContent = fmt(sum.directLarge)
-      document.getElementById('pr-summary-direct-small').textContent = fmt(sum.directSmall)
-      document.getElementById('pr-summary-direct-total').textContent = fmt(sum.directTotal)
-      document.getElementById('pr-summary-indirect-large').textContent = fmt(sum.indirectLarge)
-      document.getElementById('pr-summary-indirect-small').textContent = fmt(sum.indirectSmall)
-      document.getElementById('pr-summary-indirect-total').textContent = fmt(sum.indirectTotal)
-      document.getElementById('pr-summary-total-large').textContent = fmt(sum.totalLarge)
-      document.getElementById('pr-summary-total-small').textContent = fmt(sum.totalSmall)
-      document.getElementById('pr-summary-grand-total').textContent = fmt(sum.grandTotal)
+      document.getElementById('pr-summary-direct-large').textContent = fmtWithOrgCount(sum.directLarge, sum.orgDirectLarge)
+      document.getElementById('pr-summary-direct-small').textContent = fmtWithOrgCount(sum.directSmall, sum.orgDirectSmall)
+      document.getElementById('pr-summary-direct-total').textContent = fmtWithOrgCount(sum.directTotal, sum.orgDirectTotal)
+      document.getElementById('pr-summary-indirect-large').textContent = fmtWithOrgCount(sum.indirectLarge, sum.orgIndirectLarge)
+      document.getElementById('pr-summary-indirect-small').textContent = fmtWithOrgCount(sum.indirectSmall, sum.orgIndirectSmall)
+      document.getElementById('pr-summary-indirect-total').textContent = fmtWithOrgCount(sum.indirectTotal, sum.orgIndirectTotal)
+      document.getElementById('pr-summary-total-large').textContent = fmtWithOrgCount(sum.totalLarge, sum.orgTotalLarge)
+      document.getElementById('pr-summary-total-small').textContent = fmtWithOrgCount(sum.totalSmall, sum.orgTotalSmall)
+      document.getElementById('pr-summary-grand-total').textContent = fmtWithOrgCount(sum.grandTotal, sum.orgGrandTotal)
     }
 
     var introEl = document.getElementById('pr-at-glance-intro')
