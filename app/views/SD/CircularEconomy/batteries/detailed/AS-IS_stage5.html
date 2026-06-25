@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS-IS Batteries · Stage 5 — Waste reporting · Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#1a5276; --stage-dark:#123c56; --stage-tint:#e8eef3;
+  --col-min:252px; --label-w:178px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:15px; font-weight:700; letter-spacing:0.02em; }
+.asis-pill { font-size:9px; font-weight:700; letter-spacing:0.06em; background:rgba(255,255,255,0.28); padding:1px 5px; border-radius:3px; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── VIEW TOGGLE (producer route) ─── */
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 13px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+
+/* Route filtering — show everything in view-all; otherwise hide chips/lanes not in the chosen route */
+body.view-sp [data-route]:not([data-route~="sp"]) { display:none !important; }
+body.view-lp [data-route]:not([data-route~="lp"]) { display:none !important; }
+body.view-ai [data-route]:not([data-route~="ai"]) { display:none !important; }
+
+/* ─── PHASE NAV ─── */
+.phase-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 11px; align-items:center; }
+.phase-nav-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:4px; }
+.pn { font-size:11px; font-weight:700; border:1.5px solid #d1d5db; background:#fff; color:#9ca3af; border-radius:6px; padding:4px 9px; text-decoration:none; cursor:not-allowed; }
+.pn.built { color:#334155; cursor:pointer; }
+.pn.built:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.pn.current { background:var(--stage); border-color:var(--stage); color:#fff; cursor:default; }
+.pn .soon { font-size:8px; font-weight:700; opacity:0.7; margin-left:3px; }
+
+/* ─── MENTAL-MODEL DISCLOSURE ─── */
+.mm { margin-top:12px; max-width:1060px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; -webkit-tap-highlight-color:transparent; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm > summary:focus-visible { outline:3px solid #ffdd00; outline-offset:2px; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#7f1d1d; background:#fef2f2; border:1px solid #fecaca; padding:1px 6px; border-radius:3px; }
+.mm-body { background:#fff7f7; border:1px solid #fecaca; border-left:4px solid var(--g-red); border-radius:6px; padding:12px 16px; margin-top:8px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:#7f1d1d; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px; }
+.mm-body p { font-size:13px; color:#7f1d1d; line-height:1.6; max-width:none; }
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 18px; }
+.mm-wrap .mm { margin-top:0; }
+
+/* ─── KEY BAR ─── */
+.keybar { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:9px 20px; min-width:calc(var(--label-w) + 7 * var(--col-min)); }
+.keybar-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.keybar-item { display:flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + 7 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); background:var(--stage); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.78); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 7 * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-sp    { background:#f3fbf5; } .lane-sp    .lane-lbl { border-right-color:#86efac; } .lane-sp    .lane-lbl-t { color:#14532d; }
+.lane-lpp   { background:#f3f8ff; } .lane-lpp   .lane-lbl { border-right-color:#93c5fd; } .lane-lpp   .lane-lbl-t { color:#1e3a5f; }
+.lane-aip   { background:#fffdf4; } .lane-aip   .lane-lbl { border-right-color:#fde68a; } .lane-aip   .lane-lbl-t { color:#713f12; }
+.lane-bcs   { background:#f5f2ff; } .lane-bcs   .lane-lbl { border-right-color:#c4b5fd; } .lane-bcs   .lane-lbl-t { color:#5b21b6; }
+.lane-oe    { background:#fdf2f8; } .lane-oe    .lane-lbl { border-right-color:#f0abfc; } .lane-oe    .lane-lbl-t { color:#701a75; }
+.lane-front { background:#f0f6ff; } .lane-front .lane-lbl { border-right-color:#60a5fa; } .lane-front .lane-lbl-t { color:#1e3a5f; }
+.lane-npwd  { background:#f4f0fa; } .lane-npwd  .lane-lbl { border-right-color:#a78bfa; } .lane-npwd  .lane-lbl-t { color:#3b0764; }
+.lane-ea    { background:#fef0e7; } .lane-ea    .lane-lbl { border-right-color:#fbbf24; } .lane-ea    .lane-lbl-t { color:#92400e; }
+.lane-cap   { background:#f0fdfa; } .lane-cap   .lane-lbl { border-right-color:#5eead4; } .lane-cap   .lane-lbl-t { color:#134e4a; }
+.lane-pain  { background:#fff5f5; } .lane-pain  .lane-lbl { border-right-color:#fca5a5; } .lane-pain  .lane-lbl-t { color:#7f1d1d; }
+.lane-opp   { background:#f0fdf4; } .lane-opp   .lane-lbl { border-right-color:#6ee7b7; } .lane-opp   .lane-lbl-t { color:#14532d; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + 7 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.lane-sp    .chip { border-left:3px solid #16a34a; }
+.lane-lpp   .chip { border-left:3px solid #1d70b8; }
+.lane-aip   .chip { border-left:3px solid #d97706; }
+.lane-bcs   .chip { border-left:3px solid #7c3aed; }
+.lane-oe    .chip { border-left:3px solid #c026d3; }
+.lane-front .chip { border-left:3px solid #2563eb; }
+.lane-npwd  .chip { border-left:3px solid #7c3aed; }
+.lane-ea    .chip { border-left:3px solid #d4351c; }
+.lane-cap   .chip { border-left:3px solid #0d9488; }
+.lane-pain  .chip { border-left:3px solid #dc2626; color:#7f1d1d; }
+.lane-opp   .chip { border-left:3px solid #16a34a; color:#14532d; }
+.chip.gap { background:#fef3c7; border:1px dashed #d97706; border-left:3px dashed #d97706; color:#7c2d12; }
+.chip.data-ent { background:#faf5ff; border:0.5px solid #c4b5fd; font-family:'DM Sans',monospace; font-size:11px; color:#4c1d95; }
+.chip.na-chip { background:#f3f4f6; color:#9ca3af; font-style:italic; border:1px dashed #d1d5db; border-left:1px dashed #d1d5db; }
+
+/* Route tags */
+.rt { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 5px; border-radius:2px; margin-right:6px; vertical-align:1px; }
+.rt-sp { background:#dcfce7; color:#14532d; }
+.rt-lp { background:#dbeafe; color:#1e3a5f; }
+.rt-ai { background:#fef9c3; color:#713f12; }
+.cap-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:2px; margin-right:5px; background:#cffafe; color:#155e75; font-family:'DM Sans',monospace; }
+.cap-tag a { color:inherit; text-decoration:none; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── USER NEEDS PANEL ─── */
+.needs-wrap { background:#f0fdf4; border-top:1px solid #bbf7d0; padding:18px 20px 20px; }
+.needs-h { font-size:14px; font-weight:700; color:#14532d; margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.needs-key { font-size:11px; font-weight:500; color:#3f6212; }
+.needs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:8px; max-width:1100px; }
+.need { background:#fff; border:1px solid #bbf7d0; border-left:3px solid #22c55e; border-radius:4px; padding:9px 11px; font-size:12.5px; color:#14532d; line-height:1.45; }
+.need-who { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; color:rgba(0,0,0,0.6); background:rgba(0,0,0,0.08); padding:1px 5px; border-radius:2px; margin-right:6px; }
+.ev { display:inline-block; font-size:8.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 4px; border-radius:2px; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.ev-v { background:#dcfce7; color:#166534; }
+.ev-h { background:#fef9c3; color:#854d0e; }
+@media print { .needs-wrap { background:#fff; } }
+
+@page { size:1300mm 580mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .phase-nav { display:none !important; } }
+</style>
+</head>
+<body class="view-all">
+
+<!-- ══ SHELL ══ -->
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">05 <span class="asis-pill">AS-IS</span></span>
+      <div>
+        <h1>Waste reporting — detailed blueprint</h1>
+        <p>AS-IS · EPR for Batteries · Stage 5 detail · report waste batteries collected, treated &amp; exported</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span class="vt-label">View route</span>
+      <div class="view-toggle" role="group" aria-label="Choose producer route">
+        <button id="vt-all" class="on" onclick="setRoute('all')" aria-pressed="true">All routes</button>
+        <button id="vt-sp" onclick="setRoute('sp')" aria-pressed="false">Small portable</button>
+        <button id="vt-lp" onclick="setRoute('lp')" aria-pressed="false">Large portable · BCS</button>
+        <button id="vt-ai" onclick="setRoute('ai')" aria-pressed="false">Ind / auto</button>
+      </div>
+      <a class="back-link" href="../AS-IS_epr_batteries_blueprint.html#blueprint">← Back to full blueprint</a>
+    </div>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">AS-IS phases</span>
+    <span class="pn">1 · Awareness<span class="soon">soon</span></span>
+    <a class="pn built" href="AS-IS_stage2.html">2 · Account creation</a>
+    <a class="pn built" href="AS-IS_stage3.html">3 · Registration</a>
+    <a class="pn built" href="AS-IS_stage4.html">4 · POM reporting</a>
+    <span class="pn current">5 · Waste reporting</span>
+    <a class="pn built" href="AS-IS_stage6.html">6 · Evidence &amp; compliance</a>
+    <span class="pn">7 · Oversight &amp; records<span class="soon">soon</span></span>
+    <span class="pn">8 · Cross-cutting<span class="soon">soon</span></span>
+  </div>
+</div>
+
+<!-- ══ KEY ══ -->
+<div class="keybar">
+  <span class="keybar-label">Route key</span>
+  <span class="keybar-item"><span class="rt rt-sp">Small</span> small portable — no waste obligation, absent from this stage</span>
+  <span class="keybar-item"><span class="rt rt-lp">Large·BCS</span> large portable — reported at scheme level by the BCS</span>
+  <span class="keybar-item"><span class="rt rt-ai">Ind/auto</span> industrial / automotive — via ABTO returns, OPSS boundary</span>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="canvas">
+
+  <!-- Step headers -->
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">5.A</div><div class="sh-name">Obligation &amp; scope</div></div>
+    <div class="sh"><div class="sh-num">5.B</div><div class="sh-name">Capture batteries accepted</div></div>
+    <div class="sh"><div class="sh-num">5.C</div><div class="sh-name">Treat, recycle &amp; export</div></div>
+    <div class="sh"><div class="sh-num">5.D</div><div class="sh-name">Submit the return</div></div>
+    <div class="sh"><div class="sh-num">5.E</div><div class="sh-name">Validation</div></div>
+    <div class="sh"><div class="sh-num">5.F</div><div class="sh-name">Reg 66 reconciliation</div></div>
+    <div class="sh"><div class="sh-num">5.G</div><div class="sh-name">Regulator review &amp; gaps</div></div>
+  </div>
+
+  <!-- LANE: Small portable -->
+  <div class="lane lane-sp" data-route="sp">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-sp">Small</span>Small portable</div><div class="lane-lbl-s">no waste obligation</div></div>
+    <div class="cell"><div class="chip">No waste-data obligation — small portable is completely absent from this stage</div></div>
+    <div class="cell"><div class="chip na-chip">Not in scope</div></div>
+    <div class="cell"><div class="chip na-chip">Not in scope</div></div>
+    <div class="cell"><div class="chip na-chip">Nothing to submit</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">No regulator review — nothing is reported</div></div>
+  </div>
+
+  <!-- LANE: Large portable — via BCS -->
+  <div class="lane lane-lpp" data-route="lp">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-lp">Large·BCS</span>Large portable</div><div class="lane-lbl-s">scheme-level · via BCS</div></div>
+    <div class="cell"><div class="chip">Waste reporting is a scheme-level duty discharged by the BCS — not a producer activity</div></div>
+    <div class="cell"><div class="chip na-chip">The producer doesn't handle waste — collection is arranged by the BCS</div></div>
+    <div class="cell"><div class="chip na-chip">Treatment sits with ABTOs / ABEs contracted by the scheme</div></div>
+    <div class="cell"><div class="chip na-chip">The BCS submits on the membership's behalf (see BCS lane)</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip gap">The producer cannot see what the BCS reported on its behalf</div></div>
+  </div>
+
+  <!-- LANE: Industrial / automotive -->
+  <div class="lane lane-aip" data-route="ai">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-ai">Ind/auto</span>Industrial / auto</div><div class="lane-lbl-s">via ABTO · OPSS boundary</div></div>
+    <div class="cell"><div class="chip">Industrial / automotive waste is reported via ABTO annual returns — OPSS boundary, outside EA scope</div></div>
+    <div class="cell"><div class="chip na-chip">Take-back handled directly; treatment via ABTOs</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">Annual ind / auto data return submitted by ABTOs (see ABTO / ABE lane)</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip gap">OPSS boundary — the EA batteries team has no visibility of ind / auto waste data</div></div>
+  </div>
+
+  <!-- LANE: BCS / compliance scheme -->
+  <div class="lane lane-bcs" data-route="lp">
+    <div class="lane-lbl"><div class="lane-lbl-t">BCS / compliance scheme</div><div class="lane-lbl-s">large portable route only</div></div>
+    <div class="cell"><div class="chip">Holds the waste obligation for its large portable membership — 45% of the 3-year rolling POM average</div></div>
+    <div class="cell"><div class="chip na-chip">Doesn't operate treatment directly — contracts ABTOs / ABEs for evidence</div></div>
+    <div class="cell"><div class="chip">Reports what it has <em>financed</em> on behalf of the whole membership, not per-producer; collects only enough to meet 45%, not 100%</div></div>
+    <div class="cell"><div class="chip">Completes the Quarterly Waste Batteries tab in the same 11-tab Excel as POM market data; same quarterly deadlines</div></div>
+    <div class="cell"><div class="chip gap">Market and waste data in one file — a single failure affects both; if rejected, an entirely new submission is required</div></div>
+    <div class="cell"><div class="chip">Tonnage delivered to ABTOs must reconcile with what ABTOs report as accepted on its behalf</div></div>
+    <div class="cell"><div class="chip na-chip">EA reviews and accepts / rejects (see Backstage)</div></div>
+  </div>
+
+  <!-- LANE: ABTO / ABE — the real reporters -->
+  <div class="lane lane-oe">
+    <div class="lane-lbl"><div class="lane-lbl-t">ABTO / ABE</div><div class="lane-lbl-s">treatment operators &amp; exporters · the real reporters</div></div>
+    <div class="cell"><div class="chip">Reg 66 duty — quarterly portable data return (Q1–Q4), deadline the last day of Apr / Jul / Oct / Jan; annual ind / auto return by 31 Jan</div></div>
+    <div class="cell"><div class="chip">Report batteries <strong>accepted</strong> at site, split by compliance scheme and chemistry (lead-acid / Ni-Cd / other)</div></div>
+    <div class="cell"><div class="chip">Report batteries <strong>treated &amp; recycled</strong> at site, and batteries <strong>delivered to an approved exporter</strong> — split by chemistry</div></div>
+    <div class="cell"><div class="chip">Submit the Reg 66 return in NPWD; industrial / automotive reported annually</div></div>
+    <div class="cell"><div class="chip na-chip">Validation runs on submission — no pre-upload tool</div></div>
+    <div class="cell"><div class="chip">Reg 66 reconciliation — the ABTO reports what it accepted on a scheme's behalf; the scheme reports what it delivered. Accepted can't exceed delivered — the regulator's primary in-system check</div></div>
+    <div class="cell"><div class="chip na-chip">Returns reviewed and accepted / rejected by the EA</div></div>
+  </div>
+
+  <!-- LANE: Front stage touchpoints -->
+  <div class="lane lane-front">
+    <div class="lane-lbl"><div class="lane-lbl-t">Front stage</div><div class="lane-lbl-s">systems &amp; channels</div></div>
+    <div class="cell"><div class="chip">GOV.UK / Reg 66 guidance on waste-reporting duties (static)</div></div>
+    <div class="cell"><div class="chip">NPWD Reg 66 quarterly return — "Waste Portable Batteries Accepted" step</div></div>
+    <div class="cell"><div class="chip">NPWD Reg 66 — "Treated" and "Exported" steps (split by chemistry)</div></div>
+    <div class="cell"><div class="chip" data-route="lp">BCS quarterly Excel upload (Quarterly Waste Batteries tab)</div><div class="chip">NPWD ABTO / ABE Reg 66 return</div></div>
+    <div class="cell"><div class="chip gap">⚠ No pre-upload validation tool — errors surface only after submission</div></div>
+    <div class="cell"><div class="chip gap">⚠ Reg 66 cross-checks run in a "Desktop Monitoring" Excel outside NPWD</div></div>
+    <div class="cell"><div class="chip">Accept / reject surfaced in NPWD or by email</div></div>
+  </div>
+
+  <!-- LINE OF VISIBILITY -->
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body">Above: GOV.UK guidance, the BCS quarterly Excel and the ABTO / ABE Reg 66 returns. Below: NPWD validation, the Reg 66 reconciliation and the off-system <strong>"Desktop Monitoring" workbook</strong> where the regulator actually cross-checks. <strong>Small portable</strong> producers are absent entirely; <strong>large portable</strong> can't see what their BCS reported; <strong>ind / auto</strong> sits behind the OPSS boundary.</div>
+  </div>
+
+  <!-- LANE: NPWD system & data -->
+  <div class="lane lane-npwd">
+    <div class="lane-lbl"><div class="lane-lbl-t">NPWD — system &amp; data</div><div class="lane-lbl-s">core system &amp; schema</div></div>
+    <div class="cell"><div class="chip na-chip">Obligation rules read off-system</div></div>
+    <div class="cell"><div class="chip">Accept the quarterly waste upload (same file as the POM market data)</div></div>
+    <div class="cell">
+      <div class="chip data-ent">ReprocessorQtrSubmission (quarterly ABTO/ABE waste data; ReprocessorApprovalId FK, ReplacedById version chain)</div>
+      <div class="chip data-ent">ReprocessorQtrTonnage + ReprocessorNewQtrTonnage (EntityTypeId, BatteryChemistryId, BatterySubCategoryId)</div>
+    </div>
+    <div class="cell">
+      <div class="chip data-ent" data-route="lp">SchemeQuarterlyWasteBatteries + SchemeNewQuarterlyWasteBatteries (BatteryTypeCode, CompliancePeriodId, ImportId)</div>
+      <div class="chip data-ent" data-route="lp">SchemeQtrWasteTonnage (SchemeOrgId FK, CompliancePeriodId FK)</div>
+    </div>
+    <div class="cell"><div class="chip gap">POM and waste data coupled in one file — a single upload failure blocks both streams</div></div>
+    <div class="cell"><div class="chip">Feed accepted data into obligation reports and evidence reconciliation</div></div>
+    <div class="cell">
+      <div class="chip gap">Gap: no element-level (Li / Co / Ni / Pb) tracking — required by EU Delegated Reg 2025/606</div>
+      <div class="chip gap">Gap: small portable has no waste-data entity; ind / auto waste data exists but sits outside EA access</div>
+    </div>
+  </div>
+
+  <!-- LANE: Backstage (EA) -->
+  <div class="lane lane-ea">
+    <div class="lane-lbl"><div class="lane-lbl-t">Backstage — EA</div><div class="lane-lbl-s">regulator processing</div></div>
+    <div class="cell"><div class="chip na-chip">Not involved until a return arrives</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip">Review and accept or reject quarterly waste-data returns from BCS and ABTOs</div></div>
+    <div class="cell"><div class="chip">Rely on submitted data quality — no pre-upload validation to catch errors</div></div>
+    <div class="cell"><div class="chip gap">Reg 66 reconciliation done by export-to-spreadsheet ("Desktop Monitoring" workbook); discrepancies chased via SharePoint and email</div></div>
+    <div class="cell">
+      <div class="chip" data-route="ai">Ind / auto annual returns sit behind the OPSS boundary — the EA batteries team doesn't review these</div>
+      <div class="chip gap">Cross-UK devolved blind spot — when an ABTO sits in another nation, regulators cannot access the submission</div>
+    </div>
+  </div>
+
+  <!-- LANE: Shared capabilities -->
+  <div class="lane lane-cap">
+    <div class="lane-lbl"><div class="lane-lbl-t">Capabilities</div><div class="lane-lbl-s">refs to capabilities.html</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#02</a></span>Define eligibility / reporting rules</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#10</a></span>Accept &amp; validate waste / collection data</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#10</a></span>Accept &amp; validate waste / collection data</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#10</a></span>Accept &amp; validate waste / collection data (parameterised — waste schema)</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#10</a></span>Validation rules — regime-specific</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#11</a></span>Approve / reject periodic returns &amp; reconcile</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../shared/capabilities.html">#37</a></span>Maintain audit trail &amp; submission history</div></div>
+  </div>
+
+  <!-- LANE: Pain points -->
+  <div class="lane lane-pain">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">friction today</div></div>
+    <div class="cell"><div class="chip">I/A waste data is a complete blind spot for the EA — a structural OPSS boundary</div></div>
+    <div class="cell"><div class="chip">Reporting silently understates — only Submitted / Accepted data shown; scheme tonnage lumped with no ABTO breakdown</div></div>
+    <div class="cell"><div class="chip">Element-level data (Li / Co / Ni / Pb) not captured — required by EU 2025/606 from July 2025; no link between compliance data and fire / incident risk</div></div>
+    <div class="cell"><div class="chip">Market and waste data coupled in one file — a single rejection affects both</div></div>
+    <div class="cell"><div class="chip">No pre-upload validation, so errors surface late</div></div>
+    <div class="cell"><div class="chip">Reconciliation lives in grey IT — a "Desktop Monitoring" Excel outside NPWD; Reg 66 cross-checks by export-to-spreadsheet; discrepancies chased via SharePoint and email</div></div>
+    <div class="cell"><div class="chip">Cross-UK devolved blind spot — when an ABTO sits in another nation, regulators cannot access the submission; resolved by regulator-to-regulator phone calls</div></div>
+  </div>
+
+  <!-- LANE: Opportunities -->
+  <div class="lane lane-opp">
+    <div class="lane-lbl"><div class="lane-lbl-t">Opportunities</div><div class="lane-lbl-s">design &amp; policy moves</div></div>
+    <div class="cell"><div class="chip">Clarify the OPSS / EA boundary for industrial / automotive — a policy decision</div></div>
+    <div class="cell"><div class="chip">Decouple market and waste data so one rejection doesn't block both</div></div>
+    <div class="cell"><div class="chip">Capture element-level recycling data (Li / Co / Ni / Pb) ahead of EU Reg 2025/606</div></div>
+    <div class="cell"><div class="chip">Explore unifying portable and ind / auto data flows in a single future service</div></div>
+    <div class="cell"><div class="chip">Pre-upload validation so errors are caught before submission</div></div>
+    <div class="cell"><div class="chip">Automate Reg 66 cross-checks — the system calculates and flags anomalies rather than the regulator doing it in spreadsheets</div></div>
+    <div class="cell"><div class="chip">Waste Battery Fire Register — link ABTO / ABE site compliance to fire-incident data; surface storage &amp; handling guidance at the point of the Reg 66 return</div></div>
+  </div>
+
+</div>
+
+<!-- ══ USER NEEDS ══ -->
+<div class="needs-wrap">
+  <h2 class="needs-h">User needs at waste reporting <span class="needs-key"><span class="ev ev-v">Validated</span> in discovery · <span class="ev ev-h">Hypothesis</span> to test</span></h2>
+  <div class="needs-grid">
+    <div class="need"><span class="need-who">ABTO / ABE</span>Report element-level data (Li / Co / Ni / Pb) for EU 2025/606<span class="ev ev-h">Hypothesis</span></div>
+    <div class="need"><span class="need-who">ABTO / ABE</span>Submit my Reg 66 return without rebuilding it on every rejection<span class="ev ev-h">Hypothesis</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Accept operator waste reports with review / approve / reject / edit workflows<span class="ev ev-v">Validated</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Ensure operators report only UK waste, with no double-reporting across ABTOs<span class="ev ev-v">Validated</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Reconcile Reg 66 tonnages in-system, not in a desktop spreadsheet<span class="ev ev-v">Validated</span></div>
+  </div>
+</div>
+
+<!-- ══ MENTAL MODEL (below the blueprint) ══ -->
+<div class="mm-wrap">
+  <details class="mm">
+    <summary><span class="mm-tag">Mental model</span> Why waste reporting barely touches producers</summary>
+    <div class="mm-body">
+      <h3>The producers step back; the operators do the reporting</h3>
+      <p>Waste reporting is where the battery EPR blueprint stops being about producers. <strong>Small portable</strong> producers have no waste obligation at all. <strong>Large portable</strong> producers discharge theirs entirely through their <strong>BCS</strong>, which reports at scheme level — what it has <em>financed</em> across its whole membership, only enough to hit the <strong>45%</strong> target, never per-producer, and never visible to the producer. <strong>Industrial / automotive</strong> waste is reported through ABTOs but sits behind the <strong>OPSS boundary</strong>, invisible to the EA. The real reporters are the <strong>ABTOs and ABEs</strong>, filing quarterly <strong>Reg 66</strong> returns of what they accepted, treated and exported by chemistry — and the one hard check, <strong>Reg 66 reconciliation</strong> (accepted can't exceed delivered), is run by exporting NPWD data into a "Desktop Monitoring" Excel and chasing discrepancies over SharePoint and email. No element-level data, no fire-risk link, and a devolved blind spot when an operator sits in another nation. See the <a href="AS-IS_stage4.html">Stage 4 POM-reporting detail</a> for the obligation this waste discharges.</p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>EPR for Batteries · AS-IS Stage 5 detailed blueprint.</strong>
+  The full breakdown of the Waste-reporting phase, mapped step by step — a superset of the Stage 5 column in the <a href="../AS-IS_epr_batteries_blueprint.html#blueprint">end-to-end batteries blueprint</a>. Use the <strong>View route</strong> toggle to focus on small portable, large portable (BCS) or industrial / automotive. Capability chips link to the <a href="../../shared/capabilities.html">37-capability matrix</a>. Activities reflect the current service; user needs are drawn from the discovery evidence base (validated and hypothesis) — see <strong>User needs at waste reporting</strong> above.
+</footer>
+
+<script>
+/* ─── Producer-route toggle (All / Small portable / Large portable / Ind-auto) ─── */
+function setRoute(route) {
+  document.body.classList.remove('view-all','view-sp','view-lp','view-ai');
+  document.body.classList.add('view-' + route);
+  ['all','sp','lp','ai'].forEach(r => {
+    const b = document.getElementById('vt-' + r);
+    if (b) { b.classList.toggle('on', r === route); b.setAttribute('aria-pressed', String(r === route)); }
+  });
+  if (window.location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
+}
+/* Respect hash on load (e.g. #lp opens the large-portable route directly) */
+(function(){
+  const h = (window.location.hash || '').replace('#','');
+  if (['sp','lp','ai'].includes(h)) setRoute(h);
+})();
+</script>
+
+</body>
+</html>
