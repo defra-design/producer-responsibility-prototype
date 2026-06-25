@@ -50,7 +50,7 @@ body { font-family:var(--font); background:#f1f5f9; color:var(--g-black); font-s
 .stat-l { font-size:11px; color:var(--g-grey-3); text-transform:uppercase; letter-spacing:0.05em; margin-top:4px; font-weight:600; }
 .stat-pct { font-size:13px; font-weight:400; color:var(--g-grey-2); margin-left:4px; }
 
-main { padding:24px; max-width:1320px; margin:0 auto; }
+main { padding:24px; }
 
 /* Callouts */
 .callouts { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-bottom:24px; }
@@ -89,8 +89,10 @@ main { padding:24px; max-width:1320px; margin:0 auto; }
 .matrix-wrap { overflow-x:auto; margin-top:4px; }
 table.matrix { border-collapse:separate; border-spacing:6px; width:100%; min-width:880px; }
 table.matrix th, table.matrix td { padding:0; }
+table.matrix th.m-colhead { padding:15px 14px; }
 .m-corner { background:transparent; }
-.m-colhead { background:#1e293b; color:#fff; border-radius:6px; padding:12px 14px 13px; vertical-align:middle; text-align:center; min-width:134px; }
+.m-colhead { background:#1e293b; color:#fff; border-radius:6px; padding:15px 14px 15px; vertical-align:middle; text-align:center; min-width:134px; }
+.m-colhead .cicon { display:block; margin:0 auto 12px; width:28px; height:28px; color:#fff; }
 .m-colhead .cnum { font-size:9.5px; font-weight:700; color:#7dd3fc; letter-spacing:0.06em; }
 .m-colhead.merged { background:#92400e; }
 .m-colhead.merged .cnum { color:#fcd34d; }
@@ -101,6 +103,17 @@ table.matrix th, table.matrix td { padding:0; }
 .m-colhead .cteams { display:flex; flex-wrap:wrap; gap:3px; justify-content:center; margin-top:9px; }
 .m-colhead .cteams-lbl { width:100%; font-size:8px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:2px; }
 .m-colhead .cteam { font-size:9px; font-weight:600; background:rgba(255,255,255,0.16); color:rgba(255,255,255,0.92); padding:2px 5px; border-radius:3px; line-height:1.3; white-space:nowrap; }
+.m-colhead .cteam.dg { background:transparent; border:1px solid rgba(255,255,255,0.4); font-weight:700; letter-spacing:0.04em; }
+/* Per-column focus / toggle */
+.coldim { opacity:0.3; transition:opacity 0.15s; }
+th.m-colhead.colfocus { outline:2px solid #7dd3fc; outline-offset:-2px; }
+.m-colhead.phase-click { cursor:pointer; }
+.m-colhead.phase-click:hover { filter:brightness(1.14); }
+.m-colhead.phase-click:focus-visible { outline:2px solid #7dd3fc; outline-offset:-2px; }
+.col-toggle { display:flex; gap:3px; justify-content:center; align-items:center; margin-top:9px; flex-wrap:wrap; }
+.col-toggle .ct { font-family:var(--font); font-size:8.5px; font-weight:700; padding:3px 6px; border-radius:3px; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.12); color:#fff; cursor:pointer; line-height:1; }
+.col-toggle .ct[aria-pressed="true"] { background:#fff; color:#0f172a; border-color:#fff; }
+.col-toggle .col-clear { background:transparent; font-size:9px; padding:3px 5px; }
 .m-colhead.same .merged-badge { background:#99f6e4; color:#134e4a; }
 .m-colhead.reg { background:#3730a3; }
 .m-colhead.reg .cnum { color:#c7d2fe; }
@@ -133,6 +146,8 @@ table.matrix th, table.matrix td { padding:0; }
 .cell.z { background:var(--grey-bg); color:var(--grey-fg); border-color:var(--grey-bd); }
 .cell .glyph { font-size:18px; line-height:1; }
 .cell-sw { flex-direction:row; gap:7px; justify-content:flex-start; padding-left:12px; text-transform:none; letter-spacing:0; font-size:11.5px; }
+.cell.wide { flex-direction:row; gap:10px; justify-content:center; }
+.cell.wide .wide-lbl { text-transform:none; letter-spacing:0.02em; font-size:11.5px; font-weight:700; }
 
 /* row total cell */
 .rtot { display:flex; align-items:center; justify-content:center; gap:3px; height:46px; border-radius:6px; background:#f1f5f9; border:1px solid #e2e8f0; }
@@ -196,6 +211,73 @@ footer strong { color:var(--g-black); }
 .evi ul { margin:0; padding-left:17px; }
 .evi li { font-size:12.5px; color:var(--g-grey-4); line-height:1.5; margin:3px 0; }
 .drawer-foot { font-size:11.5px; color:var(--g-grey-3); border-top:1px solid #e2e8f0; padding-top:12px; margin-top:6px; }
+.drawer-date { font-size:11px; font-weight:600; color:#cbd5e1; margin-top:11px; display:flex; align-items:center; gap:6px; }
+.drawer-date::before { content:"\1F4C5"; font-size:11px; filter:grayscale(1) brightness(1.6); }
+.evi-date { font-size:10.5px; font-weight:600; color:var(--g-grey-3); margin-top:7px; display:flex; align-items:center; gap:5px; }
+.evi-date::before { content:"\1F4C5"; font-size:10px; }
+
+/* View toggle */
+.view-switch { display:flex; flex-direction:column; align-items:flex-start; gap:8px; margin:10px 0 2px; }
+.view-toggle { display:inline-flex; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; padding:3px; gap:3px; }
+.view-toggle button { font-family:var(--font); font-size:11.5px; font-weight:700; padding:6px 13px; border:none; border-radius:6px; background:transparent; color:var(--g-grey-3); cursor:pointer; display:inline-flex; flex-direction:column; align-items:flex-start; line-height:1.25; }
+.view-toggle button .vt-sub { font-weight:600; color:var(--g-grey-2); font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; }
+.view-toggle button[aria-pressed="true"] { background:#0f172a; color:#fff; box-shadow:0 1px 3px rgba(15,23,42,0.22); }
+.view-toggle button[aria-pressed="true"] .vt-sub { color:#7dd3fc; }
+.view-toggle button:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.view-caption { font-size:12px; color:var(--g-grey-3); max-width:760px; }
+.view-caption strong { color:var(--g-black); }
+.view-more > summary { cursor:pointer; list-style:none; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; padding:7px 0; }
+.view-more > summary::-webkit-details-marker { display:none; }
+.vm-short { color:var(--g-black); font-weight:500; }
+.vm-cta { color:var(--g-blue); font-weight:700; font-size:11.5px; white-space:nowrap; }
+.vm-cta::after { content:"View more \25B8"; }
+.view-more[open] .vm-cta::after { content:"View less \25BE"; }
+.view-more[open] .vm-short { color:var(--g-grey-3); }
+.vm-full { margin:2px 0 0; max-width:900px; }
+.rtot .z { background:var(--grey-bg); color:var(--grey-fg); }
+.ctot .line .z { background:var(--grey-bg); color:var(--grey-fg); }
+
+/* origin-since-handover marker on a tile */
+.cell { position:relative; }
+.cell .ob { position:absolute; top:3px; right:4px; font-size:7.5px; font-weight:800; line-height:1; padding:1px 3px; border-radius:3px; letter-spacing:0.02em; }
+.cell .ob.new { background:var(--rag-amber-bd); color:#fff; }
+.cell .ob.improved { background:var(--rag-green-bd); color:#fff; }
+/* origin tag inside the drawer */
+.origin-tag { display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; padding:6px 11px; border-radius:6px; margin-bottom:14px; border:1px solid; line-height:1.35; }
+.origin-tag::before { font-size:11px; }
+.origin-tag.pre { background:#eef2f6; color:#475569; border-color:#cbd5e1; }
+.origin-tag.pre::before { content:"\21BB"; }
+.origin-tag.new { background:var(--rag-amber-bg); color:var(--rag-amber-fg); border-color:var(--rag-amber-bd); }
+.origin-tag.new::before { content:"\2731"; }
+.origin-tag.improved { background:var(--rag-green-bg); color:var(--rag-green-fg); border-color:var(--rag-green-bd); }
+.origin-tag.improved::before { content:"\2191"; }
+
+/* Inherited pain-point benchmark */
+.themes { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:10px; margin-top:8px; }
+.theme { border:1px solid #e2e8f0; border-radius:8px; padding:11px 13px 12px; background:#fff; border-left:3px solid var(--g-grey-2); }
+.theme.top { border-left-color:var(--rag-red-bd); background:#fffafa; }
+.theme-h { display:flex; align-items:flex-start; gap:8px; }
+.theme-rank { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:50%; background:var(--rag-red-bd); color:#fff; font-size:10.5px; font-weight:800; margin-top:1px; }
+.theme-name { font-size:12.5px; font-weight:700; color:var(--g-black); line-height:1.3; }
+.theme-d { font-size:11.5px; color:var(--g-grey-3); line-height:1.45; margin:5px 0 9px; }
+.theme-meta { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+.theme-scope { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:2px 6px; border-radius:3px; }
+.scope-P { background:#dbeafe; color:#1e40af; }
+.scope-R { background:#ede9fe; color:#5b21b6; }
+.scope-X { background:#e2e8f0; color:#475569; }
+.scope-F { background:var(--rag-amber-bg); color:var(--rag-amber-fg); }
+.theme-std { font-size:9px; font-weight:700; background:#1e293b; color:#fff; padding:2px 5px; border-radius:3px; letter-spacing:0.02em; cursor:default; }
+.bench-key { display:flex; gap:13px; align-items:center; flex-wrap:wrap; font-size:11px; font-weight:600; color:var(--g-grey-3); }
+.bench-key .k { display:inline-flex; align-items:center; gap:5px; }
+.bench-key .sw { width:11px; height:11px; border-radius:3px; }
+
+/* benchmark themes inside the drawer */
+.dtheme { border:1px solid #e2e8f0; border-radius:7px; border-left:3px solid var(--g-grey-2); padding:9px 11px; margin-bottom:8px; background:#fff; }
+.dtheme.top { border-left-color:var(--rag-red-bd); background:#fffafa; }
+.dtheme-h { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.dtheme-name { font-size:12px; font-weight:700; color:var(--g-black); }
+.dtheme-d { font-size:11.5px; color:var(--g-grey-3); line-height:1.45; margin-top:4px; }
+.dtheme .theme-rank { width:17px; height:17px; font-size:9.5px; }
 
 @page { size:A3 landscape; margin:10mm; }
 @media print {
@@ -215,10 +297,10 @@ footer strong { color:var(--g-black); }
 </div>
 
 <div class="stats">
-  <div class="stat"><div class="stat-n">84</div><div class="stat-l">Standard × phase cells</div></div>
-  <div class="stat"><div class="stat-n s-green">31 <span class="stat-pct">(37%)</span></div><div class="stat-l">Green — no gap recorded</div></div>
-  <div class="stat"><div class="stat-n s-amber">26 <span class="stat-pct">(31%)</span></div><div class="stat-l">Amber — partial</div></div>
-  <div class="stat"><div class="stat-n s-red">27 <span class="stat-pct">(32%)</span></div><div class="stat-l">Red — not meeting</div></div>
+  <div class="stat"><div class="stat-n" id="statTotalN">84</div><div class="stat-l" id="statTotalL">Standard × phase cells</div></div>
+  <div class="stat"><div class="stat-n s-green" id="statGreen">31 <span class="stat-pct">(37%)</span></div><div class="stat-l" id="statGreenL">Green — no gap recorded</div></div>
+  <div class="stat"><div class="stat-n s-amber" id="statAmber">26 <span class="stat-pct">(31%)</span></div><div class="stat-l">Amber — partial</div></div>
+  <div class="stat"><div class="stat-n s-red" id="statRed">27 <span class="stat-pct">(32%)</span></div><div class="stat-l">Red — not meeting</div></div>
   <div class="stat"><div class="stat-n" style="color:var(--g-blue)">14</div><div class="stat-l">Standards × 6 phases</div></div>
   <div class="stat"><div class="stat-n" style="font-size:19px"><span class="s-red">RED</span> → <span class="s-amber">AMBER</span></div><div class="stat-l">Producer svc · GDS beta → reassess 2024</div></div>
   <div class="stat"><div class="stat-n" style="font-size:16px">5G · 4A · 1R</div><div class="stat-l">Regulator tooling svc (+4 pending)</div></div>
@@ -235,12 +317,21 @@ footer strong { color:var(--g-black); }
       <span class="key"><span class="swatch a">~</span> Partial</span>
       <span class="key"><span class="swatch r">✗</span> Not met</span>
       <span class="key"><span class="swatch z">–</span> To rate</span>
+      <span class="key"><span class="swatch" style="background:var(--rag-green-bd);color:#fff;border-color:var(--rag-green-bd)">↑</span> Improved (June)</span>
     </div>
   </div>
-  <details class="card-details">
+  <details class="card-details how-to-read">
     <summary>How to read this matrix</summary>
-    <p class="card-sub">Each producer-phase cell takes the <strong>worst RAG of any sub-stage challenging that standard in that phase</strong>; <span class="pill g">green</span> = no gap recorded (not a verified pass). The <strong>beta ’24 / reassess</strong> badge on each row is the official GDS panel verdict for the producer service. The indigo <strong>Regulator service</strong> column is the separate regulator tooling Service Standard assessment. Standards <strong>6, 7, 8, 12</strong> are programme-level, so their rating is the same in every phase; <strong>13</strong> varies by phase. <strong>Registration</strong> and <strong>POM submission</strong> are separate columns though they are <em>one combined act</em>. <strong>Click any cell to open the evidence panel.</strong></p>
+    <p class="card-sub">Rows are the 14 GDS standards; columns are the producer-journey phases. Each cell <strong>defaults to its standard's high-level GDS verdict</strong> and is only coloured down where a per-phase pain point was recorded. Programme-level standards (6, 7, 8, 12) carry one rating across the row; the <strong>beta ’24 / reassess</strong> badge is the official GDS verdict. <strong>Click any cell</strong> for its evidence and the benchmark themes it touches.</p>
   </details>
+  <div class="view-switch">
+    <div class="view-toggle" role="group" aria-label="Choose which view to show">
+      <button id="btnGds" type="button" aria-pressed="false">GDS assessment<span class="vt-sub">high-level verdict</span></button>
+      <button id="btnMay" type="button" aria-pressed="false">Nov 2025<span class="vt-sub">benchmark · inherited</span></button>
+      <button id="btnJune" type="button" aria-pressed="true">June 2026<span class="vt-sub">current · improved</span></button>
+    </div>
+    <div class="view-caption" id="viewCaption"></div>
+  </div>
 
   <div class="matrix-wrap">
     <table class="matrix" id="matrix" aria-label="GDS Service Standard alignment matrix"></table>
@@ -276,11 +367,15 @@ footer strong { color:var(--g-black); }
 <section class="note">
   <h3>About this matrix</h3>
   <ul>
-    <li><strong>Self-contained.</strong> Every cell's evidence — sub-stage ratings, stakeholder quotes and October 2025 screen-validation notes — lives in the side panel, so this single page replaces the long-form alignment write-up.</li>
-    <li><strong>Green means "no gap found", not "verified good".</strong> The AS-IS evidence records pain-points; absence of a recorded pain-point against a standard in a phase shows as green. Treat green as "no issue surfaced yet", not a tick.</li>
-    <li><strong>What it reveals.</strong> Standards 2 and 4 fail in 4–5 of the 6 in-scope phases — the service is weakest on solving the whole problem and being simple to use. Programme-level standards (6, 7, 8, 12) read as flat rows because the official rating does not vary by journey stage; standard 13 dips red where bespoke CSV and Power BI patterns replace common components.</li>
-    <li><strong>Registration vs POM submission.</strong> They happen as one combined act (the two <span style="color:#166534;font-weight:700">green</span> columns, matching the TO-BE Registration &amp; Data Submission stage), but split they diverge: <strong>Registration</strong> is greener (the itemised fee and registration-number screens work), while <strong>POM submission</strong> carries the accessibility (5), tooling (11) and reliability (14) reds — the CSV / data-handling burden, not registration itself. Splitting them keeps that distinction visible for TO-BE prioritisation.</li>
-    <li><strong>Two services, one programme.</strong> The producer-facing service is rated in the phase cells (our AS-IS evidence), with the official <strong>GDS panel verdict</strong> shown as the beta/reassess badge on each row. The separate indigo <strong>Regulator service</strong> column rates the regulator-facing tooling service from its own Service Standard assessment — Green on team / agile / iterate (6, 7, 8) and tools (11), Red on performance data (10), Amber on 2 / 3 / 4 / 14, with 5, 9, 12 and 13 still pending. Both services share the same Standard 10 weakness from opposite ends. Click any regulator cell for the assessment narrative.</li>
+    <li><strong>Self-contained.</strong> Every cell's evidence — sub-stage ratings, stakeholder quotes, October 2025 screen-validation notes and the inherited benchmark themes it touches — lives in the side panel, so this single page replaces the long-form alignment write-up.</li>
+    <li><strong>All pain points are inherited — Nov 2025 is the benchmark.</strong> Every issue recorded was present when the team took on the service, so the <strong>Nov 2025</strong> view is the baseline the service must beat. The 32 inherited pain-point themes (10 recurring across almost every workshop) are pulled from the AS-IS packaging blueprint and workshops and shown <strong>in the drawer</strong> for every standard they touch — click a tile to see them.</li>
+    <li><strong>A pain point is not automatically a red.</strong> Taking the same approach as the official GDS panel, a recorded pain point is evidence but caps at <strong>amber</strong> (partial / at risk) unless the official assessment also rated that standard red — so reds appear only in Standards 4, 6 and 10. This is a fairer reading than treating every pain point as a failure.</li>
+    <li><strong>June 2026 shows real movement.</strong> The benchmark with the team's improvements applied: a performance analyst joined the team and a dedicated Regulator Tooling team was formed (Std 1, 6), a drastically reduced path to release means more frequent, easier releases (Std 7, 8, 14), and analytics are rolling out across the service (Std 10) — including a new PayCal error report that flags producer-data issues for analysts in the Financial Obligation phase. Cells marked <strong>↑</strong> improved; reds fall sharply. Everything unmarked is unchanged — the inherited pain points remain.</li>
+    <li><strong>Accessibility audit under way (Standard 5).</strong> Working with Defra, the team has commissioned the <strong>Digital Accessibility Centre (DAC)</strong> to audit EPR services against <strong>WCAG 2.2 AA</strong>, testing end-to-end journeys for reprocessors &amp; exporters, producers &amp; compliance schemes (RPD and FSS), and internal users (regulators &amp; PayCal). It will surface current compliance and gaps so accessibility is embedded into the redesign from the outset rather than retrospectively, and help prepare for the <strong>service assessment slated for March 2027</strong>. Standard 5 stays amber for now — the audit is starting, not yet passed.</li>
+    <li><strong>Regulator service is recent.</strong> There was no Regulator Tooling team at the Nov 2025 benchmark, so the benchmark has <strong>no regulator column</strong>; its absence instead shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance — resolved in June 2026 once the team was formed). The indigo <strong>Regulator service</strong> column appears on the <strong>June 2026 view only</strong>, carrying its own CCTS assurance check-in. Elsewhere each cell defaults to the standard's high-level GDS verdict unless a per-phase pain point was recorded.</li>
+    <li><strong>What it reveals.</strong> Standards 2 and 4 carry the most pressure — the service is weakest on solving the whole problem and being simple to use (4 stays red). Programme-level standards (6, 7, 8, 12) carry one rating across the row. The GDS view shows each standard as a single end-to-end bar, since the official assessment was not done per phase.</li>
+    <li><strong>Registration vs POM submission.</strong> They happen as one combined act (the two teal-headed columns, matching the TO-BE Registration &amp; Data Submission stage), but split they diverge: <strong>Registration</strong> is cleaner (the itemised fee and registration-number screens work), while <strong>POM submission</strong> carries the accessibility (5), tooling (11) and reliability (14) reds — the CSV / data-handling burden, not registration itself. Splitting them keeps that distinction visible for TO-BE prioritisation.</li>
+    <li><strong>Two services, one programme.</strong> The producer-facing service is rated in the phase cells (our AS-IS evidence), with the official <strong>GDS panel verdict</strong> shown as the beta/reassess badge on each row. The separate indigo <strong>Regulator service</strong> column rates the regulator-facing tooling service from its own CCTS assurance check-in — Green on team / agile / iterate (6, 7, 8) and tools (11), Red on performance data (10), Amber on 2 / 3 / 4 / 14, with 5, 9, 12 and 13 still pending. Both services share the same Standard 10 weakness from opposite ends. Click any regulator cell for the assessment narrative.</li>
     <li><strong>Use it for.</strong> Driving TO-BE prioritisation — anything that moves a whole row (e.g. online structured data entry lifting Std 4 across phases) is worth more than a single-cell fix.</li>
   </ul>
 </section>
@@ -289,7 +384,7 @@ footer strong { color:var(--g-black); }
 
 <footer>
   <strong>AS-IS Packaging EPR — GDS Service Standard matrix · Draft v4 · June 2026 edition</strong><br>
-  DEFRA Discovery Phase · all 14 standards rated per phase (6, 7, 8, 12 programme-level, applied uniformly) · regulator-facing tooling service shown as a separate column from its own Service Standard assessment · producer evidence from the AS-IS blueprint pain-points and the October 2025 screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · Registration and POM submission shown separately (one combined act) · delivery teams per phase and phase header colours lifted (draft) from the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> stages · Awareness phase hidden (out of delivery scope) · not yet validated with users
+  DEFRA Discovery Phase · all 14 standards rated per phase (6, 7, 8, 12 programme-level, applied uniformly) · regulator-facing tooling service shown as a separate column from its own CCTS assurance check-in · producer evidence from the AS-IS blueprint pain-points and the October 2025 screen walkthroughs (Stages 2, 3 &amp; 6 screen-validated) · Registration and POM submission shown separately (one combined act) · delivery teams per phase and phase header colours lifted (draft) from the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> stages · Awareness phase hidden (out of delivery scope) · not yet validated with users
 </footer>
 
 <!-- Drawer -->
@@ -301,6 +396,7 @@ footer strong { color:var(--g-black); }
     <div class="drawer-title" id="drawerTitle"></div>
     <div class="drawer-phase" id="drawerPhase"></div>
     <div class="drawer-badge" id="drawerBadge"></div>
+    <div class="drawer-date" id="drawerDate" style="display:none"></div>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
@@ -312,34 +408,34 @@ footer strong { color:var(--g-black); }
    mapped onto the AS-IS phases by function (TO-BE labels them "draft").
    color = the matching TO-BE blueprint stage colour, where a phase maps to one. */
 const PHASES = [
-  { n:'01', name:'Awareness & Assessment', hidden:true, team:['Manage Account'], color:'#2c5282' },  /* TO-BE Stage 1. Out of delivery-team scope — hidden for now; data kept so it can be re-enabled by removing this flag */
-  { n:'02', name:'Account & Enrolment', team:['Manage Account'], color:'#0F6E56' },                  /* TO-BE Stage 3 — Authentication & account creation */
-  { n:'3a', name:'Registration', same:true, team:['Submit Data','Manage Account'], color:'#166534' },  /* TO-BE Stage 6 — Registration & Data Submission */
-  { n:'3b', name:'POM submission', same:true, team:['Submit Data'], color:'#166534' }, /* TO-BE Stage 6 — Registration & Data Submission */
-  { n:'04', name:'Financial Obligation', team:['Manage Liabilities'], color:'#8B2500' },             /* TO-BE Stage 7 — Meet obligations (fees) */
-  { n:'05', name:'Recycling Obligation', team:['Meet Obligations','Re/Ex Product'], color:'#8B2500' },/* TO-BE Stage 7 — Meet obligations (PRNs) */
-  { n:'06', name:'Audit & Compliance', team:['Regulator Tooling','Manage Account'], color:'#374151' } /* TO-BE Stage 8 — Certification & Assurance */
+  { n:'01', name:'Awareness & Assessment', icon:'awareness', bteam:{name:'PRODUCER', dg:'DG1'}, hidden:true, team:['Manage Account'], color:'#2c5282' },  /* TO-BE Stage 1. Out of delivery-team scope — hidden for now; data kept so it can be re-enabled by removing this flag */
+  { n:'02', name:'Account & Enrolment', icon:'account', bteam:{name:'PRODUCER', dg:'DG1'}, val:'October 2025', team:['Manage Account'], color:'#0F6E56' },                  /* TO-BE Stage 3 — Authentication & account creation · screen-validated Oct 2025 */
+  { n:'3a', name:'Registration', icon:'registration', bteam:{name:'PRODUCER', dg:'DG1'}, same:true, val:'October 2025', team:['Submit Data','Manage Account'], color:'#166534' },  /* TO-BE Stage 6 — Registration & Data Submission · screen-validated Oct 2025 */
+  { n:'3b', name:'POM submission', icon:'pom', bteam:{name:'PRODUCER', dg:'DG1'}, same:true, val:'October 2025', team:['Submit Data'], color:'#166534' }, /* TO-BE Stage 6 — Registration & Data Submission · screen-validated Oct 2025 */
+  { n:'04', name:'Financial Obligation', icon:'financial', bteam:{name:'CALCULATOR', dg:'DG3'}, team:['Manage Liabilities'], color:'#8B2500' },             /* TO-BE Stage 7 — Meet obligations (fees) */
+  { n:'05', name:'Recycling Obligation', icon:'recycling', bteam:{name:'CALCULATOR', dg:'DG3'}, team:['Meet Obligations'], color:'#8B2500' },/* TO-BE Stage 7 — Meet obligations (PRNs) */
+  { n:'06', name:'Audit & Compliance', icon:'audit', bteam:{name:'DATA & REPORTING', dg:'DG6'}, val:'October 2025', team:['Regulator Tooling','Manage Account'], color:'#374151' } /* TO-BE Stage 8 — Certification & Assurance · screen-validated Oct 2025 */
 ];
 
 /* off   = producer-facing service · GDS beta assessment (May 2024). g/a/r.
    reoff = producer-facing service · beta reassessment (Jul 2024) — only the three reds were re-rated.
-   reg   = regulator-facing tooling service · Service Standard assessment. g/a/r/p (pending). */
+   reg   = regulator-facing tooling service · CCTS assurance check-in. g/a/r/p (pending). */
 const STANDARDS = [
   { n:1,  name:'Understand users and their needs', off:'g', reg:'g' },
   { n:2,  name:'Solve a whole problem for users', off:'a', reg:'a' },
   { n:3,  name:'Provide a joined-up experience', off:'a', reg:'a' },
   { n:4,  name:'Make the service simple to use', off:'r', reoff:'a', reg:'a' },
   { n:5,  name:'Make sure everyone can use the service', off:'a', reg:'p' },
-  { n:6,  name:'Have a multidisciplinary team', off:'r', reoff:'g', reg:'g', programme:true,
+  { n:6,  name:'Have a multidisciplinary team', off:'r', reoff:'g', reg:'g', programme:true, pmay:'r', pjune:'g',
            pnote:'Official GDS: RED at beta (May 2024) — no Performance Analytics capability and no plans to recruit. Upgraded to GREEN at the July 2024 reassessment once a performance analyst joined with a plan to measure success and iterate. Programme-level: the same multidisciplinary team supports the whole producer journey, so the rating does not vary by phase.' },
-  { n:7,  name:'Use agile ways of working', off:'a', reg:'g', programme:true,
-           pnote:'Official GDS beta assessment (May 2024): Amber. Good knowledge transfer on third-party supplier input, but the panel wanted more interaction with day-to-day agile ceremonies and more evidence of iteration in response to analytics and user feedback. Programme-level — applied uniformly across phases.' },
-  { n:8,  name:'Iterate and improve frequently', off:'a', reg:'g', programme:true,
-           pnote:'Official GDS beta assessment (May 2024): Amber. With no performance analyst it was hard to see how feedback was monitored and acted on; KPIs were mentioned but their impact on the service was not shown. Programme-level — applied uniformly across phases.' },
+  { n:7,  name:'Use agile ways of working', off:'a', reg:'g', programme:true, pmay:'r', pjune:'g',
+           pnote:'Official GDS beta assessment (May 2024): Amber. By the Nov 2025 benchmark, compliance confidence had fallen to Red (last reviewed June 2025) — agile ways of working were constrained under the incumbent supplier, with limited iteration. Resolved in the latest view as the team moved to frequent, smaller releases. Programme-level — applied uniformly across phases.' },
+  { n:8,  name:'Iterate and improve frequently', off:'a', reg:'g', programme:true, pmay:'r', pjune:'g',
+           pnote:'Official GDS beta assessment (May 2024): Amber. By the Nov 2025 benchmark, compliance confidence had fallen to Red (last reviewed August 2025): the supplier was focused on core regulatory data submission/review with no capacity for iteration, and a new supplier was forming a team to assess transition options with a full plan due that October. Resolved in the latest view as easier, more frequent releases let the team iterate continuously. Programme-level — applied uniformly across phases.' },
   { n:9,  name:'Create a secure service which protects users’ privacy', off:'g', reg:'p' },
   { n:10, name:'Define success and publish performance data', off:'r', reoff:'a', reg:'r' },
   { n:11, name:'Choose the right tools and technology', off:'g', reg:'g' },
-  { n:12, name:'Make new source code open', off:'g', reg:'p', programme:true,
+  { n:12, name:'Make new source code open', off:'g', reg:'p', programme:true, pmay:'g', pjune:'g',
            pnote:'Official GDS beta assessment (May 2024): Green. All source code published publicly at github.com/orgs/DEFRA/repositories?q=epr. Programme-level — the codebase is open for the whole service, so the rating is the same in every phase.' },
   { n:13, name:'Use common components and patterns', off:'g', reg:'p' },
   { n:14, name:'Operate a reliable service', off:'g', reg:'a' }
@@ -351,7 +447,7 @@ const STANDARDS = [
    genuinely varies by phase against the components/patterns actually used. */
 const RATINGS = {
   1:  ['r','a','g','a','r','g','r'],
-  2:  ['r','r','g','a','r','r','r'],
+  2:  ['r','r','r','a','r','r','r'],
   3:  ['g','r','r','a','a','r','r'],
   4:  ['r','r','r','r','r','a','r'],
   5:  ['a','a','g','r','g','g','g'],
@@ -366,8 +462,8 @@ const RATINGS = {
   14: ['g','a','r','r','g','r','g']
 };
 
-/* Regulator-facing tooling service — Service Standard assessment narrative,
-   one entry per standard, sourced from the regulator tooling Service Standard assessment.
+/* Regulator-facing tooling service — CCTS assurance check-in narrative,
+   one entry per standard, sourced from the regulator tooling CCTS assurance check-in.
    Shown in the dedicated "Regulator service" column and its drawer. */
 const REG_NOTE = {
   1:  'Green. A dedicated user researcher runs ongoing research with multiple regulator groups (Environment Agency, devolved administrations); insights into operational processes, allocation approaches and compliance activities are shaping design decisions and future capabilities.',
@@ -379,7 +475,7 @@ const REG_NOTE = {
   7:  'Green. Uses user research, technical exploration and incremental delivery to reduce uncertainty, balancing legislative commitments, platform migration and service improvement rather than a single large-scale replacement.',
   8:  'Green. Ongoing research, workshops and technical exploration feed incremental delivery and future improvements — though the team is sometimes unable to work on the highest-value items because of technical sequencing constraints.',
   9:  'Pending — not yet rated in the assessment.',
-  10: 'Red. Meaningful service performance measures are currently absent. Analytics, observability and monitoring are planned via CDP and Google Analytics, but there is limited ability today to understand regulator behaviour, capability adoption or service outcomes.',
+  10: 'Red. Meaningful service performance measures are currently absent. Analytics, observability and monitoring are planned via CDP and Google Analytics, but from a data perspective there is limited ability today to understand regulator behaviour, capability adoption or service outcomes.',
   11: 'Green. Actively migrating capabilities to CDP, investing in observability, monitoring and analytics, and undertaking technical discovery on integration before wider adoption — technical decisions informed by long-term service needs.',
   12: 'Pending — not yet rated in the assessment.',
   13: 'Pending — not yet rated in the assessment.',
@@ -395,11 +491,15 @@ const EV = {
   '1-3':[{id:'3.1',t:'Gather registration & POM info',rag:'a',n:['Producers must collate from internal systems (ERP, supply chain) before using the templates.','“No mandatory requirement for suppliers to provide packaging data — must chase details and conduct weighing exercises.”']}],
   '1-4':[{id:'4.1',t:'PackUK / PayCal calculate obligations',rag:'r',n:['“PayCal methodology is a ‘black box’ — producers distrust calculations.”','Some CSOs send the regulator payment for their own calculations rather than trust the RPD total.']},
          {id:'4.2',t:'Receive Notice of Liability (NoL)',rag:'r',n:['No forecasting tool — producers cannot project fee liability ahead of the NoL.','“Uncertainty around future cost increases and will it impact profitability.”']}],
-  '1-6':[{id:'6.5',t:'Respond to enforcement notice',rag:'r',n:['“Fear of inadvertent non-compliance due to complex rules.”','Enforcement is reactive; producers not warned when At Risk.']}],
+  '1-6':[{id:'6.5',t:'Respond to enforcement notice',rag:'r',n:['“Fear of inadvertent non-compliance due to complex rules.”','Enforcement is reactive; producers not warned when At Risk.']},
+         {id:'6.0',t:'No regulator-facing team (benchmark)',rag:'a',n:['At the Nov 2025 benchmark there was no dedicated regulator team, so regulator users’ needs in audit & compliance were not being researched or designed for.']}],
 
   '2-0':[{id:'1.4',t:'Confirm small / large / exempt status',rag:'r',n:['“Whole problem” not solved — eligibility decision left to producer and advisors.']},
          {id:'1.5',t:'Decide: register direct or join a CSO',rag:'a',n:['CSO route adds an extra off-system step (see sub-stage 2.5).']}],
   '2-1':[{id:'2.7',t:'Delegate authority to submit data',rag:'r',n:['Granting a colleague authority to legally submit is gated by an environmental-regulator approval step — the screens state this “can take up to 28 days”.','A multi-week, regulator-gated wait to let a team member act blocks the producer organising their own work.']}],
+  '2-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['Producers do not always know they have to pay — combined with manual fee-checking on the regulator side, this delays the whole registration.']},
+         {id:'3.6 / 3.7',t:'Submit, confirm & receive registration number',rag:'r',n:['Registration and H1/POM data are tracked separately and submitted asynchronously, so producers are unsure what they have actually completed.','“Uploaded but not submitted” trap — producers can upload registration data without completing the final submit step, so a dedicated chaser email (Email 3) is needed to nudge that group.','No reliable registration confirmation — the producer registration-number letter is issued manually alongside a service notification, rather than dependably in-service.']},
+         {id:'3.8',t:'Annual re-registration',rag:'a',n:['Re-registration repeats information already provided; producers want previous registration and government-held data reused.']}],
   '2-3':[{id:'3.1',t:'Gather registration & POM info',rag:'a',n:['Producers must collate the whole dataset before the service helps; templates live outside the service.']}],
   '2-4':[{id:'4.1',t:'PackUK / PayCal calculate obligations',rag:'r',n:['Calculation is a “black box”; producers distrust it.']},
          {id:'4.2',t:'Receive Notice of Liability',rag:'r',n:['Fee arrives without context; no forecasting.']},
@@ -410,8 +510,8 @@ const EV = {
          {id:'6.5',t:'Respond to enforcement notice',rag:'r',n:['No automated enforcement triggers — regulator action is reactive.']}],
 
   '3-1':[{id:'2.2',t:'Review Companies House details',rag:'a',n:['CH data sometimes outdated, corrections manual; could be derived via API.']},
-         {id:'2.5',t:'Join compliance scheme (CSO route)',rag:'r',n:['Scheme onboarding happens commercially, outside the EPR service.','No regulator visibility of which producer joined which scheme until the scheme reports it.']}],
-  '3-2':[{id:'3.6',t:'Submit; await regulator review',rag:'r',n:['Rejection reaches the producer by email; reviewer annotation: “Notification of rejected CSV? Or direct from regulator. Manual? Automatic?”','Feedback loop neither clearly in-service nor clearly automated.']}],
+         {id:'2.5',t:'Join compliance scheme (CSO route)',rag:'a',n:['Joining a scheme is a legitimate commercial step outside the service — GDS does not require it in-service. The joined-up gap is that the producer’s chosen-scheme membership is not reflected back in-service until the scheme reports it.']}],
+  '3-2':[{id:'3.6',t:'Submit; await regulator review',rag:'r',n:['Rejection reaches the producer by email; reviewer annotation: “Notification of rejected CSV? Or direct from regulator. Manual? Automatic?”','Feedback loop neither clearly in-service nor clearly automated.','Registration and H1/POM are tracked separately and submitted asynchronously — a disjointed experience that leaves the producer unsure what they have completed.','Correspondence lives on SharePoint in producer folders rather than in the service, so the interaction is not joined up.']}],
   '3-3':[{id:'3.8',t:'Mid-year changes (MYCs)',rag:'a',n:['CSO route: scheme submits POM on members’ behalf; producer has no visibility of what was submitted.']}],
   '3-4':[{id:'4.6',t:'Reconcile; LAPS/FSS distribute to LAs',rag:'a',n:['“Current design misalignment between RPD and FSS.”','Cross-system reconciliation manual at the regulator end.']}],
   '3-5':[{id:'5.1',t:'Calculate PRN tonnage obligation',rag:'a',n:['Calculation lives in NPWD, separate from RPD where POM was submitted.']},
@@ -425,12 +525,12 @@ const EV = {
          {id:'1.2',t:'Check turnover threshold',rag:'a',n:['Self-assessment against published thresholds with no in-service calculator.']},
          {id:'1.3',t:'Check packaging tonnage threshold',rag:'a',n:['Manual self-assessment; no estimator or worked examples.']},
          {id:'1.4',t:'Confirm small / large / exempt status',rag:'r',n:['“Unclear how to complete tasks.”']}],
-  '4-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['“Returning visitors treated as first time service users”; login failures.']},
-         {id:'2.5',t:'Join compliance scheme',rag:'r',n:['Producer–scheme onboarding happens off-system.']},
+  '4-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['“Returning visitors treated as first time service users”; login failures.']},
+         {id:'2.5',t:'Join compliance scheme',rag:'a',n:['Joining a scheme is a legitimate commercial step outside the government service — GDS does not require it in-service, so this is not a “simple to use” failure on its own. Any usability concern is limited to in-service signposting and a clean hand-off to the chosen scheme.']},
          {id:'2.6',t:'Manage team members; assign roles',rag:'a',n:['Permission model conceptually dense — employee / consultant / scheme, Approved vs Delegated Person.']},
          {id:'2.7',t:'Delegate submit authority',rag:'r',n:['≤28-day regulator-gated wait; rules users are unlikely to hold.']}],
-  '4-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['Itemised fee + GOV.UK Pay are well-aligned, but credit-card payment is not supported.']},
-         {id:'3.6',t:'Submit; await review',rag:'r',n:['“Unclear submission status”; “No confirmation emails after submission.”']}],
+  '4-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['Itemised fee + GOV.UK Pay are well-aligned, but credit-card payment is not supported.','Producers do not always realise they have to pay, so the step stalls.']},
+         {id:'3.6',t:'Submit; await review',rag:'r',n:['“Unclear submission status”; “No confirmation emails after submission.”','“Uploaded but not submitted” trap — data can be uploaded without completing the final submit step, so a dedicated chaser email is needed.','Confusing terminology and an unclear process — producers want to be shown what to do, and in what order, in plain English.']}],
   '4-3':[{id:'3.2',t:'Prepare CSV files (up to 3)',rag:'r',n:['“Data manually entered on CSV is cumbersome and error-prone.”','“Why can’t we input data online? CSVs feel archaic.”','No in-service structured data entry — the file is built entirely offline before upload.']},
          {id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['“Long delay for CSV upload — browser time-outs.”']},
          {id:'3.4',t:'Review validation feedback; re-submit',rag:'r',n:['“Error messages don’t explain what’s wrong”; “Error reports cite only cell refs.”','Resubmission required for minor errors — full file replacement, no in-line correction.']},
@@ -452,7 +552,8 @@ const EV = {
          {id:'2.6',t:'Manage team members; roles',rag:'a',n:['Audit logs of account access exist (good), but cross-regime identity is absent — separate registrations for packaging, batteries, WEEE.']}],
 
   '10-1':[{id:'2.5',t:'Join compliance scheme',rag:'r',n:['No regulator visibility of which producer joined which scheme until the scheme reports it.']}],
-  '10-2':[{id:'3.6',t:'Submit; await review',rag:'r',n:['Statutory timeframe for regulator review not always met; H1/H2 cadence gives no in-year visibility.']}],
+  '10-2':[{id:'3.6',t:'Submit; await review',rag:'r',n:['Statutory timeframe for regulator review not always met; H1/H2 cadence gives no in-year visibility.']},
+          {id:'3.6',t:'Regulator processing of registration',rag:'r',n:['Cases are allocated before the fee is paid (because of the chasing), when allocation should ideally follow payment.','Resubmissions are hard to track — RPD shows them only as “pending”, so a resubmission cannot be told apart from a new submission.','Late fees cannot be recorded in RPD — they are handled outside the service and are invisible in it.','SLAs are hard to apply to direct registrants, many of whom need hand-holding.']}],
   '10-4':[{id:'4.1',t:'PackUK / PayCal calculate',rag:'r',n:['“Black box”; admin/disposal fee based on last reporting period while the recycling obligation is current-year — period mismatch.']},
          {id:'4.3',t:'Review fee breakdown',rag:'r',n:['No CSO-grade per-member breakdown to compare and spot errors.']},
          {id:'4.6',t:'Reconcile; distribute to LAs',rag:'a',n:['“Bottleneck towards deadline” — pressure to automate for regulators.']}],
@@ -460,15 +561,16 @@ const EV = {
   '10-6':[{id:'6.1',t:'Monitor compliance status',rag:'r',n:['No automated At Risk warning — non-compliance discovered late.']},
          {id:'6.5',t:'Respond to enforcement notice',rag:'r',n:['Reactive; producers not warned when At Risk.']}],
 
-  '11-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['Bespoke auth in transition to Defra Customer IDM; “does not sit on a recognisable GOV domain.”']},
+  '11-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['Bespoke authentication that “does not sit on a recognisable GOV domain”; Defra ID / Customer IDM is only being explored for the planned CDP re-platform, not part of the AS-IS service.']},
          {id:'2.2',t:'Review Companies House details',rag:'a',n:['CH lookup fragile — needs an exact name match.']}],
-  '11-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['GOV.UK Pay / Stripe used (good); “payment links redirect to sandbox/test environments” flagged for verification.']}],
+  '11-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['GOV.UK Pay / Stripe used (good); “payment links redirect to sandbox/test environments” flagged for verification.']},
+          {id:'3.5',t:'Payment routes',rag:'r',n:['EA is GOV.UK Pay / card-only with timeouts and instability and no BACS option; SEPA and NI are BACS-only, carrying a multi-day clearing delay before payment is confirmed.']}],
   '11-3':[{id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['No API submission for direct reporters — manual CSV only; antivirus scanning + validation engine sit between submission and acknowledgement.']}],
   '11-5':[{id:'5.4',t:'Upload PRN/PERN evidence to NPWD',rag:'r',n:['NPWD being phased out in 2026; separate system from RPD.']}],
 
-  '14-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['“System downtime and maintenance causing access issues”; “Login failures.”']}],
-  '14-2':[{id:'3.5',t:'Pay registration fee',rag:'a',n:['“Payment links redirect to sandbox/test environments” (needs verification).']},
-         {id:'3.6',t:'Submit; await review',rag:'r',n:['“Holding emails without resolution”; “slow or absent responses from EA/Defra.”']}],
+  '14-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['“System downtime and maintenance causing access issues”; “Login failures.”']}],
+  '14-2':[{id:'3.5',t:'Pay registration fee',rag:'r',n:['“Payment links redirect to sandbox/test environments” (needs verification).','EA card payments suffer timeouts and instability; SEPA/NI BACS payments carry a multi-day clearing delay before confirmation.']},
+         {id:'3.6',t:'Submit; await review',rag:'r',n:['“Holding emails without resolution”; “slow or absent responses from EA/Defra.”','No reliable registration confirmation — the registration-number letter is issued manually alongside a service notification.']}],
   '14-3':[{id:'3.3',t:'Upload CSVs to RPD',rag:'r',n:['Browser time-outs on upload.']}],
   '14-5':[{id:'5.2',t:'Browse PRN/PERN availability',rag:'r',n:['PRN market price volatility not managed by the regulator.']},
          {id:'5.3',t:'Purchase PRN/PERNs',rag:'r',n:['Price volatility; outdated BACS / cheque payment channel for a regulated obligation.']}],
@@ -476,13 +578,94 @@ const EV = {
   /* Standard 13 — common components & patterns, broken down by phase.
      Official GDS panel rated Std 13 Green overall; this per-phase view flags where bespoke patterns appear. */
   '13-0':[{id:'1.1',t:'Find out about EPR (GOV.UK content)',rag:'g',n:['Standard GOV.UK guidance and content patterns — no bespoke components at this stage.']}],
-  '13-1':[{id:'2.1',t:'Create Defra ID or sign in',rag:'a',n:['Bespoke Defra ID / Customer IDM authentication rather than a common GOV.UK sign-in component; “does not sit on a recognisable GOV domain.”']}],
+  '13-1':[{id:'2.1',t:'Create an account or sign in',rag:'a',n:['Bespoke authentication rather than a common GOV.UK sign-in component; “does not sit on a recognisable GOV domain.” Defra ID / Customer IDM is only being explored for the planned CDP re-platform.']}],
   '13-2':[{id:'3.5 / 3.7',t:'Pay fee, confirmation & registration number',rag:'g',n:['GOV.UK Pay, task-list, check-answers and GOV.UK Notify — common components and patterns used well.']}],
   '13-3':[{id:'3.2–3.4',t:'Prepare, upload & validate CSV files',rag:'r',n:['CSV upload, a bespoke validation engine and a Power BI warnings flow replace standard GOV.UK form patterns for data entry — not common components.','Official GDS panel rated Standard 13 Green overall; this per-phase view flags where bespoke (non-common-component) patterns appear.']}],
   '13-4':[{id:'4.4',t:'Pay invoice via GOV.UK Pay',rag:'g',n:['GOV.UK Pay reused for fee payment — a common component.']}],
   '13-5':[{id:'5.4',t:'PRN/PERN evidence in NPWD',rag:'a',n:['NPWD and the external PRN marketplaces are separate, non-standard systems outside the common-component set.']}],
   '13-6':[{id:'6.1',t:'Regulator review via Power BI',rag:'r',n:['The core regulator review runs in a detached Power BI report rather than a common service pattern.']}]
 };
+
+/* June 2026 improvements over the Nov 2025 benchmark, as a per-standard severity lift.
+   Std 10 — analytics rolling out: recorded reds lift to amber (improving, not yet resolved).
+   Std 14 — easier, more reliable releases: reliability ambers lift to green.
+   Programme standards 6, 7, 8 carry their own pmay → pjune ratings on the STANDARDS entries. */
+const IMPROVE = {
+  10: { r:'a' },
+  14: { a:'g', r:'a' }
+};
+/* Why each improved standard moved — shown in the June 2026 drawer. */
+const IMPROVE_NOTE = {
+  6:  'A performance analyst has now joined the multidisciplinary team — closing the capability gap the Nov 2025 benchmark recorded. A dedicated Regulator Tooling team has also been formed, extending the multidisciplinary team to the regulator-facing service it lacked at benchmark. The submit team continues to work closely with policy, service design, architecture and engineering colleagues to manage dependencies and reduce delivery risk. On Manage Liabilities, new DEFRA Product and BA colleagues have been embedded into the service, strengthening service ownership and engagement with consuming teams.',
+  7:  'A drastically reduced path to release means the team now iterates far more frequently, in smaller increments — with regular releases across Registration, PoM submission, CSO, CLR and platform capabilities, and user research, stakeholder engagement and service mapping shaping roadmap priorities and product decisions. The Meet Obligations and Manage Liabilities teams are likewise delivering regular releases for Obligations. Four platform releases have shipped since April (17.3–17.6) on a roughly 2–3 week cadence.',
+  8:  'Easier, more frequent releases let the team iterate and improve continuously rather than in large, infrequent drops. A clearer roadmap and prioritisation approach now spans current platform work and the transition to CDP, and the team is taking part in Defra Product & Delivery Assurance reviews assessing team maturity and readiness for future EPR service assessments. Manage Liabilities (PayCal) has delivered 11 incremental releases since Jan 2026, including the Modulation release, with quality strengthened through automated testing and story-level evidence capture.',
+  10: 'A Performance Analyst has now joined the team — closing the gap the benchmark recorded (no Performance Analyst and no published KPIs, including the 4 mandatory GDS KPIs). The four mandatory KPI definitions (completion rate, user satisfaction, digital take-up, cost per transaction) are agreed, with a v1 EPR Performance Analytics Register and an MVP performance-data repository mapped to the Defra measurement framework, plus two epics (Establish GDS KPI Measurement, Enable GDS Assessment Readiness) building the Point 10 evidence per phase. The strategy is to build an end-to-end analytics capability on the ReEx service first, then lift-and-shift it to packaging (PEPR) and batteries with adjustments — so baselining has started on ReEx, with packaging to follow. Still amber rather than green: for packaging the capability is on its way but not yet published end-to-end.',
+  14: 'A simpler release path and new monitoring make deployments easier and more reliable, easing the reliability issues seen at benchmark. The release lead time is being cut from 8 days to 3 via a standard change, with a dedicated Synapse release process for independent workspace deployments — moving off the central CCoE-gated route.'
+};
+/* Phase-specific June 2026 improvement notes — override the per-standard note for a single cell. */
+const IMPROVE_NOTE_CELL = {
+  // Manage Liabilities · PayCal release — error-report section added to the Results file.
+  '10-4': 'Manage Liabilities released an error-report section in the (large) PayCal Results file — it detects and flags issues in producer data, so PackUK users and analysts can quickly find what’s wrong and request clarifications where needed. A concrete step up in fee-calculation data quality and visibility, alongside the new Performance Analyst and the analytics rollout. Improved service observability, monitoring and dashboarding now support operational performance and faster issue resolution.',
+  // Manage Obligations · June 2026 update — regular releases landed; further CDP work built but not yet released.
+  '14-5': 'Operating more reliably as the simpler release path and new monitoring land, with the Meet Obligations team delivering regular releases for Obligations. Further work is built on CDP but not yet released — new pages, seamless login between Azure and CDP, and a back-end Certificate / Statement of Compliance Service.',
+  // Regulator Tooling team formed after the benchmark — closes the regulator user-needs gap.
+  '1-6': 'A dedicated Regulator Tooling team has since been formed, with a user researcher running ongoing research with regulator groups (Environment Agency, devolved administrations). Regulator users’ needs in audit & compliance are now understood and designed for — closing the gap the Nov 2025 benchmark recorded, when no regulator team existed.',
+  // Manage Liabilities · PayCal — CCTS pre-assessment (no reds) + Modulation release.
+  '4-4': 'Manage Liabilities (PayCal) has delivered 11 successful releases since Jan 2026 — all with defined rollback processes and no failed deployments — including the Modulation release that improves fee transparency, plus stronger observability, monitoring and automated testing. A recent CCTS GDS pre-assessment returned Green/Amber findings with no Reds, giving confidence in the service direction. Lifted from red to amber: transparency of the calculation and Notice of Liability is improving, but not yet fully resolved.'
+};
+/* Per-cell rating change between Nov 2025 and June 2026 — overrides the standard-wide rules for a single cell. */
+const IMPROVE_CELL_RAG = {
+  // No regulator-facing team at the benchmark was a gap in understanding regulator users' needs (Std 1, audit & compliance);
+  // resolved in the latest view once a dedicated Regulator Tooling team was formed.
+  '1-6': { may:'a', june:'g' },
+  // Manage Liabilities (PayCal) — CCTS GDS pre-assessment returned no Red findings; the Modulation release and frequent
+  // reliable releases improve fee transparency, lifting Std 4 (simple to use) in the Financial Obligation phase.
+  '4-4': { may:'r', june:'a' }
+};
+/* In-progress initiatives shown as a callout on every cell of a standard (June 2026 view) without changing its RAG. */
+const INITIATIVE_NOTE = {
+  5: 'An accessibility audit of EPR services is under way — the Digital Accessibility Centre (DAC) is testing end-to-end journeys against WCAG 2.2 AA for: reprocessors and exporters; producers and compliance schemes (RPD and FSS); and internal users (regulators and PayCal). It will surface current compliance and gaps so accessibility is embedded into the redesign from the outset, and help prepare for the service assessment slated for March 2027. Standard 5 stays amber for now — the audit is under way, not yet passed.'
+};
+
+/* Inherited pain-point benchmark — thematic clusters from the EPR workshops, producer/regulator
+   journeys and research (RPD, PackUK, PayCal, RAM, PRNs, compliance). All are inherited, so they
+   form the benchmark the TO-BE service must beat. scope: P producer · R regulator · X cross-cutting
+   · F future regimes. std = the GDS standard(s) the theme challenges. rank = top-10 recurring. */
+const THEMES = [
+  { t:'Duplicate data entry', scope:'X', std:[2,3,11], rank:1, d:'Users repeatedly provide the same information across services, reporting periods, compliance schemes and regulatory processes.' },
+  { t:'Fragmented service landscape', scope:'X', std:[3,2], rank:2, d:'Producers, schemes and regulators navigate multiple systems, teams and processes to complete related tasks.' },
+  { t:'Difficulty determining obligations', scope:'P', std:[2,4], rank:3, d:'Knowing whether an organisation is obligated, and to what extent, needs complex interpretation of the rules.' },
+  { t:'Poor visibility of status', scope:'X', std:[2,4,14], rank:4, d:'Users struggle to see what stage an application, registration, approval, payment or compliance activity has reached.' },
+  { t:'Manual regulator processes', scope:'R', std:[2,11], rank:5, d:'Many approval, verification and investigation activities rely on manual review and intervention.' },
+  { t:'Lack of a single organisational view', scope:'R', std:[2,3,10], rank:6, d:'Regulators cannot easily see registrations, reporting, obligations, payments and compliance in one place.' },
+  { t:'Complexity of fees, liabilities & PRNs', scope:'P', std:[2,4], rank:7, d:'PRN evidence, obligations, pricing, modulation and liabilities are difficult for many producers to understand.' },
+  { t:'Managing organisational & delegation changes', scope:'X', std:[2,4], rank:8, d:'Mergers, group changes, delegates, Approved Persons and restructuring create administrative burden.' },
+  { t:'Data quality & validation issues', scope:'X', std:[14,4], rank:9, d:'Inconsistent or inaccurate data drives delays, validation failures, resubmission and compliance risk.' },
+  { t:'Scalability to future EPR regimes', scope:'F', std:[11,13], rank:10, d:'Current approaches risk separate solutions for packaging, batteries, DRS, WEEE and future schemes.' },
+  { t:'Complexity of regulations', scope:'P', std:[4], d:'Packaging regulations, thresholds, obligations and exemptions are hard to understand and apply correctly.' },
+  { t:'Unclear reporting requirements', scope:'P', std:[4,2], d:'Organisations are unsure what data to report, when to report it and in what format.' },
+  { t:'Timing & reporting windows', scope:'P', std:[4,2], d:'Multiple reporting periods, deadlines and submission windows create confusion and non-compliance risk.' },
+  { t:'Poor guidance & decision support', scope:'P', std:[4], d:'Guidance is hard to find, hard to interpret, or not contextualised to the user’s circumstances.' },
+  { t:'Delegation & permissions complexity', scope:'X', std:[4,2], d:'Managing roles, delegates, agents and compliance schemes is cumbersome and difficult to understand.' },
+  { t:'Limited integration with business systems', scope:'P', std:[11,2,3], d:'Organisations keep manual spreadsheets and re-enter information already held elsewhere.' },
+  { t:'Validation & correction effort', scope:'X', std:[4,14], d:'Significant effort is spent resolving errors, resubmitting data and answering regulator queries.' },
+  { t:'Risk identification challenges', scope:'R', std:[10,2], d:'Regulators struggle to identify non-compliance, free-riders and emerging risks early enough.' },
+  { t:'Free-rider detection', scope:'R', std:[10,2], d:'Identifying organisations that should be registered but are not remains difficult and resource-intensive.' },
+  { t:'PRN cancellation & corrections', scope:'P', std:[2,14], d:'Evidence cancellations and corrections trigger significant manual effort and downstream impacts.' },
+  { t:'Payment transparency', scope:'P', std:[2,4], d:'Producers want clearer explanations of how fees, obligations and liabilities are calculated.' },
+  { t:'Notice of Liability complexity', scope:'P', std:[4,2], d:'Enhanced NoLs with RAM data, modulation and multiple fee categories become difficult to understand.' },
+  { t:'Lack of audit trail visibility', scope:'X', std:[2,9,14], d:'Users struggle to see historic submissions, decisions, amendments and rationale.' },
+  { t:'Inconsistent user experience', scope:'X', std:[3,13], d:'Different services and policy areas use different terminology, processes and interaction patterns.' },
+  { t:'Communication overload', scope:'X', std:[4,3], d:'Users receive communications from multiple parties and cannot easily spot the actions that need attention.' },
+  { t:'Monitoring ongoing compliance', scope:'X', std:[2,10], d:'Compliance is treated as periodic submissions rather than a continuous compliance journey.' },
+  { t:'Evidence burden', scope:'X', std:[2,4], d:'Producers and regulators must gather, review and maintain substantial supporting evidence.' },
+  { t:'Understanding fee changes', scope:'P', std:[2,4], d:'Mid-year changes, RAM adjustments, modulation and policy changes make liabilities hard to predict.' },
+  { t:'Reconciliation effort', scope:'X', std:[2,3], d:'Significant effort is needed to reconcile reporting data, obligations, payments and evidence.' },
+  { t:'Limited proactive support', scope:'X', std:[2,8,10], d:'Users discover issues only after validation failures, regulator intervention or missed deadlines.' },
+  { t:'Accessibility of complex information', scope:'X', std:[5,4], d:'Large tables, technical terminology and regulatory language can overwhelm users.' },
+  { t:'Future extensibility constraints', scope:'F', std:[11,13], d:'Existing designs may not easily accommodate batteries, tobacco, textiles and future EPR schemes.' }
+];
+const SCOPE = { P:'Producer', R:'Regulator', X:'Cross-cutting', F:'Future regimes' };
 
 /* ───────────────── RENDER MATRIX ───────────────── */
 
@@ -497,7 +680,112 @@ function gdsBadge(off, reoff){
   return `<div class="gds-line">${h}</div>`;
 }
 
+/* Latest official GDS assessment as a badge label — shown in the GDS end-to-end tile. */
+function gdsLatestLabel(std){
+  return std.reoff ? `reassess ’24: ${GDS_LABEL[std.reoff]}` : `beta ’24: ${GDS_LABEL[std.off]}`;
+}
+/* Previous official assessment(s) only — shown in the standards column on the GDS view, since the
+   latest verdict already sits in the end-to-end tile. Empty when there is only one assessment. */
+function gdsPrevBadge(off, reoff){
+  if(!reoff) return '';
+  return `<div class="gds-line"><span class="gds-badge ${off}" title="Producer service · GDS beta assessment, May 2024: ${GDS_LABEL[off]}">beta ’24: ${GDS_LABEL[off]}</span></div>`;
+}
+
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* Monotone phase icons — inline SVG, stroked in currentColor so they sit cleanly on the dark headers. */
+const ICONS = {
+  awareness:    `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a4 4 0 0 1 0 7"/></svg>`,
+  account:      `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.6 3.2-5.6 7.5-5.6s7.5 2 7.5 5.6"/></svg>`,
+  registration: `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11h7M8.5 15h4.5"/></svg>`,
+  pom:          `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>`,
+  financial:    `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>`,
+  recycling:    `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>`,
+  audit:        `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>`,
+  regulator:    `<svg class="cicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 4.8-3.4 8.3-8 9.7C7.4 19.3 4 15.8 4 11V6z"/><path d="M9 11.5l2 2 4-4"/></svg>`
+};
+
+/* Benchmark (Nov 2025) delivery team — the old DG structure (name + DG code). */
+function benchTeamTag(bt){
+  if(!bt) return '';
+  return `<span class="cteams"><span class="cteams-lbl">Team</span><span class="cteam">${esc(bt.name)}</span><span class="cteam dg">${esc(bt.dg)}</span></span>`;
+}
+
+/* ───────────────── VIEW STATE & DATES ───────────────── */
+/* Three views:
+   'gds'      = high-level official GDS verdict per standard (reoff||off), flat across phases —
+                a coarse, programme-level rating that did NOT measure individual phases.
+   'may2025'  = the inherited benchmark. Per-phase pain-point evidence; programme standards carry
+                their pmay rating; cells with no evidence are grey (to rate). The baseline to beat.
+   'june2026' = current. The benchmark with the team's improvements applied (Std 6,7,8 programme
+                pjune; Std 10,14 reds lifting to amber as analytics and easier releases land). */
+let viewMode = 'june2026';
+
+const SEV        = { r:0, a:1, g:2 };
+const D_BETA     = 'GDS beta assessment · May 2024';
+const D_REASSESS = 'Reassessment · July 2024';
+const D_MAY      = 'Benchmark · Nov 2025';
+const D_JUNE     = 'Current · June 2026';
+
+/* High-level official GDS verdict for a standard (reassessed value where it exists). */
+function gdsRAG(std){ return std.reoff || std.off; }
+/* Fair per-phase rating. A recorded pain point is evidence, not automatically a red — taking the
+   same approach as the official GDS panel, a cell is only RED where the official assessment also
+   rated that standard red (off==='r', i.e. Standards 4 & 10). Elsewhere a pain point caps at amber. */
+function fairRAG(std, i){
+  // Default to the high-level GDS verdict for this standard; only diverge where a per-phase pain point exists.
+  if (!EV[std.n+'-'+i]) return gdsRAG(std);
+  const base = RATINGS[std.n][i];
+  if (base === 'r' && std.off !== 'r') return 'a';
+  return base;
+}
+/* Nov 2025 benchmark rating for a cell. */
+function may2025RAG(std, i){
+  const cell = IMPROVE_CELL_RAG[std.n+'-'+i];
+  if (cell) return cell.may;
+  if (std.programme) return std.pmay || 'z';
+  return fairRAG(std, i);
+}
+/* June 2026 rating for a cell — benchmark plus the recorded improvements. */
+function june2026RAG(std, i){
+  const cell = IMPROVE_CELL_RAG[std.n+'-'+i];
+  if (cell) return cell.june;
+  if (std.programme) return std.pjune || may2025RAG(std, i);
+  const base = may2025RAG(std, i);
+  if (base === 'z') return 'z';
+  const lift = IMPROVE[std.n];
+  return (lift && lift[base]) || base;
+}
+/* Per-column focus: click a team name to isolate one phase column and toggle it between benchmark and current. */
+let focusPhase = null;
+let focusView = 'june2026';
+function colView(i){ return focusPhase===i ? focusView : viewMode; }
+function cellRAG(std, i){
+  const view = colView(i);
+  return view==='gds' ? gdsRAG(std) : view==='june2026' ? june2026RAG(std, i) : may2025RAG(std, i);
+}
+/* Per-column benchmark↔current toggle shown in a focused phase header. */
+function colToggle(i){
+  return `<span class="col-toggle">`
+    + `<button type="button" class="ct" data-colview="may2025" data-cphase="${i}" aria-pressed="${focusView==='may2025'}">Nov 2025</button>`
+    + `<button type="button" class="ct" data-colview="june2026" data-cphase="${i}" aria-pressed="${focusView==='june2026'}">June 2026</button>`
+    + `<button type="button" class="ct col-clear" data-colclear="1" aria-label="Clear focus" title="Clear focus">✕</button>`
+    + `</span>`;
+}
+/* True where June 2026 is a better rating than the Nov 2025 benchmark for this cell. */
+function improvedSince(std, i){
+  const m = may2025RAG(std, i), j = june2026RAG(std, i);
+  if (m==='z' || j==='z') return false;
+  return SEV[j] > SEV[m];
+}
+/* Benchmark pain-point themes that challenge a given standard (AS-IS blueprint & workshops). */
+function themesForStd(n){ return THEMES.filter(t => t.std.includes(n)); }
+/* Broad GDS verdict line for a standard. */
+function gdsVerdictLine(std){
+  let s = `beta ’24: ${GDS_LABEL[std.off]}`;
+  if (std.reoff) s += ` → reassess ’24: ${GDS_LABEL[std.reoff]}`;
+  return s;
+}
 
 function teamTags(teams){
   if(!teams || !teams.length) return '';
@@ -506,51 +794,148 @@ function teamTags(teams){
 
 function buildMatrix(){
   const t = document.getElementById('matrix');
+  const isGds = viewMode==='gds';
+  // The regulator-facing service is only assessed in the latest view — at the benchmark there was no regulator team.
+  const showReg = viewMode==='june2026';
+  // Team labels per column: GDS none; benchmark shows the old DG structure; June the current line-up. Clickable to focus the column.
+  const headerTeams = (p,i) => {
+    if (isGds) return '';
+    const teams = colView(i)==='june2026' ? teamTags(p.team) : benchTeamTag(p.bteam);
+    return teams + (focusPhase===i ? colToggle(i) : '');
+  };
+  const colCls = i => focusPhase==null ? '' : (i===focusPhase ? 'colfocus' : 'coldim');
+  const dimAttr = focusPhase==null ? '' : ' class="coldim"';
   let head = '<thead><tr><th class="m-corner"></th>';
-  PHASES.forEach(p => {
+  PHASES.forEach((p,i) => {
     if (p.hidden) return;
-    head += `<th class="m-colhead${p.same?' same':''}"${p.color?` style="background:${p.color}"`:''}><span class="cname">${esc(p.name)}</span>${teamTags(p.team)}</th>`;
+    const foc = isGds ? '' : ` data-focus="${i}" tabindex="0" title="Click to focus this phase"`;
+    head += `<th class="m-colhead${isGds?'':' phase-click'}${p.same?' same':''}${focusPhase==null?'':' '+colCls(i)}"${p.color?` style="background:${p.color}"`:''}${foc}>${p.icon?(ICONS[p.icon]||''):''}<span class="cname">${esc(p.name)}</span>${headerTeams(p,i)}</th>`;
   });
-  head += `<th class="m-colhead reg"><span class="cnum">SEPARATE SVC</span><span class="cname">Regulator service</span>${teamTags(['Regulator Tooling'])}</th>`;
-  head += '<th class="m-colhead tot"><span class="cname">Producer total</span></th></tr></thead>';
+  // Regulator service is a separate, later assessment — shown on the June 2026 view only (no regulator team at the benchmark).
+  if (showReg) head += `<th class="m-colhead reg${focusPhase==null?'':' coldim'}">${ICONS.regulator}<span class="cname">Regulator service</span>${teamTags(['Regulator Tooling'])}</th>`;
+  // Producer total adds nothing on the GDS view (each standard is a single end-to-end bar) — show it only on the dated views.
+  if (!isGds) head += `<th class="m-colhead tot${focusPhase==null?'':' coldim'}"><span class="cname">Total</span></th>`;
+  head += '</tr></thead>';
 
-  const colT = PHASES.map(()=>({g:0,a:0,r:0}));
-  const regT = {g:0,a:0,r:0,p:0};
+  const visible = PHASES.filter(p => !p.hidden);
+  const nVis = visible.length;
+  const colT = PHASES.map(()=>({g:0,a:0,r:0,z:0}));
+  const regT = {g:0,a:0,r:0,z:0,p:0};
+  let gT=0,aT=0,rT=0,zT=0;
   let body = '<tbody>';
 
   STANDARDS.forEach(std => {
-    const row = RATINGS[std.n];
-    const rt = {g:0,a:0,r:0};
+    const rt = {g:0,a:0,r:0,z:0};
     let cells = '';
-    row.forEach((rag,i) => {
-      if (PHASES[i].hidden) return;
-      rt[rag]++; colT[i][rag]++;
-      const ev = EV[std.n+'-'+i];
-      const title = std.programme ? 'Programme-level standard — same official rating across all phases (open panel)'
-                  : (ev ? `${ev[0].id} ${ev[0].t}` : 'No alignment gap recorded in this phase');
-      cells += `<td><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(PHASES[i].name)}: ${RAG_FULL[rag]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span></button></td>`;
-    });
-    // regulator-service cell (separate service — excluded from producer totals)
-    const reg = std.reg; regT[reg]++;
-    const rc = reg==='p' ? 'z' : reg;
-    const regCell = `<td><button class="cell ${rc}" data-reg="${std.n}" title="Regulator service · ${GDS_LABEL[reg]}" aria-label="Standard ${std.n}, regulator service: ${GDS_LABEL[reg]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[reg]}</span></button></td>`;
-    const rtot = `<td><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span></div></td>`;
-    body += `<tr><td class="m-rowhead${std.programme?' service':''}"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span>${std.programme?'<span class="rtag">Programme-level</span>':''}${gdsBadge(std.off, std.reoff)}</td>${cells}${regCell}${rtot}</tr>`;
+    if (isGds) {
+      // end-to-end assessment — one full-width bar per standard, not per phase
+      const rag = gdsRAG(std);
+      rt[rag]++; gT+=(rag==='g'); aT+=(rag==='a'); rT+=(rag==='r'); zT+=(rag==='z');
+      cells = `<td colspan="${nVis}"><button class="cell wide ${rag}" data-std="${std.n}" data-phase="1" title="High-level GDS verdict — assessed end-to-end (open panel)" aria-label="Standard ${std.n}, assessed end-to-end: ${RAG_FULL[rag]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span><span class="wide-lbl">${gdsLatestLabel(std)}</span></button></td>`;
+    } else {
+      PHASES.forEach((p,i) => {
+        if (p.hidden) return;
+        const rag = cellRAG(std, i);
+        rt[rag]++; colT[i][rag]++;
+        const ev = EV[std.n+'-'+i];
+        const improved = colView(i)==='june2026' && improvedSince(std, i);
+        let title;
+        if (rag==='z') title = 'No per-phase insight recorded — not rated (open panel)';
+        else if (improved) title = 'Improved since the Nov 2025 benchmark (open panel)';
+        else if (ev) title = `${ev[0].id} ${ev[0].t}`;
+        else if (std.programme) title = 'Programme-level standard (open panel)';
+        else title = 'No alignment gap recorded in this phase';
+        const mark = improved ? `<span class="ob improved" aria-hidden="true">↑</span>` : '';
+        cells += `<td${focusPhase==null?'':` class="${colCls(i)}"`}><button class="cell ${rag}" data-std="${std.n}" data-phase="${i}" title="${esc(title)}" aria-label="Standard ${std.n}, ${esc(p.name)}: ${RAG_FULL[rag]}${improved?', improved since the Nov 2025 benchmark':''}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[rag]}</span>${mark}</button></td>`;
+      });
+      gT+=rt.g; aT+=rt.a; rT+=rt.r; zT+=rt.z;
+    }
+    // regulator-service cell (separate service — excluded from producer totals). June 2026 view only.
+    let regCell = '';
+    if (showReg) {
+      const reg = std.reg;
+      regT[reg]++;
+      const rc = reg==='p' ? 'z' : reg;
+      rt[rc]++;  // fold the regulator cell into this standard's row total
+      if(rc==='g') gT++; else if(rc==='a') aT++; else if(rc==='r') rT++; else zT++;  // …and the grand/stat counts
+      regCell = `<td${dimAttr}><button class="cell ${rc}" data-reg="${std.n}" title="${esc('Regulator service · ' + GDS_LABEL[reg])}" aria-label="Standard ${std.n}, regulator service: ${GDS_LABEL[reg]}"><span class="glyph" aria-hidden="true">${RAG_GLYPH[reg]}</span></button></td>`;
+    }
+    const rtot = isGds ? '' : `<td${dimAttr}><div class="rtot"><span class="g${rt.g?'':' zero'}">${rt.g}</span><span class="a${rt.a?'':' zero'}">${rt.a}</span><span class="r${rt.r?'':' zero'}">${rt.r}</span>${rt.z?`<span class="z">${rt.z}</span>`:''}</div></td>`;
+    body += `<tr><td class="m-rowhead${std.programme?' service':''}"><span class="rnum">${std.n}</span><span class="rname">${esc(std.name)}</span>${std.programme?'<span class="rtag">Programme-level</span>':''}${isGds ? gdsPrevBadge(std.off, std.reoff) : gdsBadge(std.off, std.reoff)}</td>${cells}${regCell}${rtot}</tr>`;
   });
 
-  // column totals (producer phases only; regulator column summarised separately)
-  let ctotRow = '<tr><td class="m-rowhead totrow"><span class="rname">Phase total</span></td>';
-  let gT=0,aT=0,rT=0;
-  colT.forEach((c,idx) => {
-    if (PHASES[idx].hidden) return;
-    gT+=c.g; aT+=c.a; rT+=c.r;
-    ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${c.g}G</span><span class="a">${c.a}A</span><span class="r">${c.r}R</span></div></div></td>`;
-  });
-  ctotRow += `<td><div class="ctot"><div class="line"><span class="g">${regT.g}G</span><span class="a">${regT.a}A</span><span class="r">${regT.r}R</span></div><span style="font-size:9px;color:var(--grey-fg);font-weight:700">${regT.p} pending</span></div></td>`;
-  ctotRow += `<td><div class="ctot"><b>${gT}G · ${aT}A · ${rT}R</b></div></td></tr>`;
+  // totals row
+  let ctotRow = `<tr><td class="m-rowhead totrow"><span class="rname">${isGds?'End-to-end':'Phase'} total</span></td>`;
+  if (isGds) {
+    ctotRow += `<td colspan="${nVis}"><div class="ctot"><div class="line"><span class="g">${gT}G</span><span class="a">${aT}A</span><span class="r">${rT}R</span>${zT?`<span class="z">${zT}–</span>`:''}</div></div></td>`;
+  } else {
+    colT.forEach((c,idx) => {
+      if (PHASES[idx].hidden) return;
+      ctotRow += `<td${focusPhase==null?'':` class="${colCls(idx)}"`}><div class="ctot"><div class="line"><span class="g">${c.g}G</span><span class="a">${c.a}A</span><span class="r">${c.r}R</span>${c.z?`<span class="z">${c.z}–</span>`:''}</div></div></td>`;
+    });
+  }
+  if (showReg) ctotRow += `<td${dimAttr}><div class="ctot"><div class="line"><span class="g">${regT.g}G</span><span class="a">${regT.a}A</span><span class="r">${regT.r}R</span></div>${regT.p?`<span style="font-size:9px;color:var(--grey-fg);font-weight:700">${regT.p} pending</span>`:''}</div></td>`;
+  if (!isGds) ctotRow += `<td${dimAttr}><div class="ctot"><b>${gT}G · ${aT}A · ${rT}R${zT?` · ${zT}–`:''}</b></div></td>`;
+  ctotRow += '</tr>';
   body += ctotRow + '</tbody>';
 
   t.innerHTML = head + body;
+  updateStats({g:gT,a:aT,r:rT,z:zT});
+}
+
+function stdName(n){ const s = STANDARDS.find(x=>x.n===n); return s ? s.name : ''; }
+
+/* Update the top stat strip to reflect the active view. */
+function updateStats(tot){
+  const nVis = PHASES.filter(p=>!p.hidden).length;
+  const total = viewMode==='gds' ? STANDARDS.length : STANDARDS.length * nVis + (viewMode==='june2026' ? STANDARDS.length : 0);
+  const pct = n => Math.round(n/total*100);
+  document.getElementById('statGreen').innerHTML = `${tot.g} <span class="stat-pct">(${pct(tot.g)}%)</span>`;
+  document.getElementById('statAmber').innerHTML = `${tot.a} <span class="stat-pct">(${pct(tot.a)}%)</span>`;
+  document.getElementById('statRed').innerHTML   = `${tot.r} <span class="stat-pct">(${pct(tot.r)}%)</span>`;
+  document.getElementById('statTotalN').textContent = tot.z;
+  document.getElementById('statTotalL').textContent = viewMode==='gds' ? 'Not phase-rated' : 'To rate — no insight';
+  document.getElementById('statGreenL').textContent = viewMode==='gds' ? 'Green — official verdict' : 'Green — no recorded gap';
+}
+
+/* One-line summary + full context per view (shown below the toggle, expandable). */
+const VIEW_SUMMARY = {
+  gds: {
+    short: 'The official high-level GDS verdict per standard — assessed end-to-end, not per phase.',
+    full: `Showing the <strong>high-level GDS assessment</strong> — the official Service Standard verdict (beta May 2024, reassessed July 2024). It was assessed <strong>end-to-end</strong>, not per phase, so each standard is a single bar spanning the whole journey. Switch to <strong>Nov 2025</strong> for the per-phase benchmark.`
+  },
+  june2026: {
+    short: `The service today (June 2026) — the benchmark with the team's improvements applied.`,
+    full: `Showing the service <strong>today (June 2026)</strong> — the Nov 2025 benchmark with the team's improvements applied: a <strong>performance analyst on the team</strong>, a new <strong>regulator tool and dedicated team</strong> (addressing the gap in understanding regulator users' needs), a <strong>drastically reduced path to release</strong> (more frequent, easier releases) and <strong>analytics rolling out</strong>. An <strong>accessibility audit</strong> (Digital Accessibility Centre) is also under way across EPR journeys (Standard 5), preparing for a service assessment in March 2027. Cells marked <strong>↑</strong> have improved on Standards 1, 6, 7, 8, 10 and 14. Everything else is unchanged — the inherited pain points remain.`
+  },
+  may2025: {
+    short: 'The inherited Nov 2025 benchmark — the baseline the service must beat.',
+    full: `Showing the <strong>Nov 2025 benchmark</strong> — every recorded pain point was inherited, present when the team took on the service. This is the baseline the service must beat. Each cell <strong>defaults to the standard's high-level GDS verdict</strong> and only differs where a per-phase pain point was recorded. There was no regulator team yet, so there is <strong>no regulator column</strong> — its absence shows as a gap on the standards it affects (e.g. Standard 1, audit &amp; compliance). <strong>Click any tile</strong> for its pain points and the benchmark themes it touches.`
+  }
+};
+
+function updateCaption(){
+  const v = VIEW_SUMMARY[viewMode] || VIEW_SUMMARY.may2025;
+  document.getElementById('viewCaption').innerHTML =
+    `<details class="view-more"><summary><span class="vm-short">${v.short}</span><span class="vm-cta"></span></summary><p class="vm-full">${v.full}</p></details>`;
+}
+
+/* URL hash ↔ view — lets #gds / #day1 / #june26 deep-link to (and reflect) the selected view. */
+const VIEW_HASH = { gds:'gds', may2025:'day1', june2026:'june26' };
+const HASH_VIEW = { gds:'gds', day1:'may2025', benchmark:'may2025', nov2025:'may2025', may2025:'may2025', june26:'june2026', june2026:'june2026', current:'june2026', latest:'june2026' };
+function viewFromHash(){ return HASH_VIEW[(location.hash||'').replace('#','').toLowerCase()] || null; }
+
+function setView(v){
+  viewMode = v;
+  focusPhase = null;  // leaving a view clears any per-column focus
+  document.getElementById('btnGds').setAttribute('aria-pressed', String(v==='gds'));
+  document.getElementById('btnMay').setAttribute('aria-pressed', String(v==='may2025'));
+  document.getElementById('btnJune').setAttribute('aria-pressed', String(v==='june2026'));
+  if (drawer.classList.contains('open')) closeDrawer();
+  buildMatrix();
+  updateCaption();
+  const hash = VIEW_HASH[v];
+  if (hash && (location.hash||'').replace('#','').toLowerCase() !== hash) history.replaceState(null, '', '#' + hash);
 }
 
 /* ───────────────── DRAWER ───────────────── */
@@ -559,43 +944,102 @@ let lastFocus = null;
 const overlay = document.getElementById('overlay');
 const drawer = document.getElementById('drawer');
 
+function setDate(html){
+  const dd = document.getElementById('drawerDate');
+  dd.innerHTML = html || '';
+  dd.style.display = html ? 'flex' : 'none';
+}
+
+/* Benchmark pain-point themes for a standard — inherited, present from the Nov 2025 benchmark. */
+function drawerThemes(stdN){
+  const list = themesForStd(stdN);
+  if (!list.length) return '';
+  const ordered = list.filter(t=>t.rank).sort((a,b)=>a.rank-b.rank).concat(list.filter(t=>!t.rank));
+  return `<h4 style="margin-top:18px">Benchmark pain-point themes · ${list.length}</h4>`
+    + `<p class="drawer-lede" style="margin-bottom:10px">Inherited themes from the AS-IS packaging blueprint and workshops that challenge this standard — all present from the <strong>Nov 2025 benchmark</strong>.</p>`
+    + ordered.map(t => `<div class="dtheme${t.rank?' top':''}"><div class="dtheme-h">`
+        + `${t.rank?`<span class="theme-rank">${t.rank}</span>`:''}<span class="dtheme-name">${esc(t.t)}</span>`
+        + `<span class="theme-scope scope-${t.scope}">${esc(SCOPE[t.scope])}</span></div>`
+        + `<div class="dtheme-d">${esc(t.d)}</div></div>`).join('');
+}
+
+const VIEW_LABEL = { gds:'high-level GDS assessment', may2025:'Nov 2025 benchmark', june2026:'June 2026' };
+
 function openDrawer(std, phase){
   const standard = STANDARDS.find(s => s.n === std);
   const isReg = (phase === 'reg');
-  const rag = isReg ? standard.reg : RATINGS[std][phase];
+  const cview = isReg ? viewMode : colView(phase);  // respect a focused column's own benchmark/current view
+  const rag = isReg ? standard.reg : cellRAG(standard, phase);
+  const ev = isReg ? null : EV[std+'-'+phase];
+  const v = isReg ? null : PHASES[phase].val;
+  const improved = !isReg && cview==='june2026' && improvedSince(standard, phase);
 
   document.getElementById('drawerEyebrow').textContent = isReg
     ? `Standard ${std} · Regulator service`
-    : `Standard ${std} × Phase ${PHASES[phase].n}`;
+    : cview==='gds' ? `Standard ${std} · GDS assessment` : `Standard ${std} × Phase ${PHASES[phase].n}`;
   document.getElementById('drawerTitle').textContent = standard.name;
   document.getElementById('drawerPhase').textContent = isReg
-    ? 'Regulator-facing tooling service · Service Standard assessment'
-    : (standard.programme ? 'Programme-level — same rating across all phases' : PHASES[phase].name);
+    ? 'Regulator-facing tooling service · CCTS assurance check-in'
+    : cview==='gds' ? 'High-level official verdict · same across all phases'
+    : standard.programme ? `Programme-level · ${VIEW_LABEL[cview]}`
+    : `${PHASES[phase].name} · ${VIEW_LABEL[cview]}`;
 
+  const regMay = isReg && viewMode==='may2025';
   const badge = document.getElementById('drawerBadge');
-  badge.className = 'drawer-badge ' + (rag === 'p' ? 'z' : rag);
-  badge.textContent = RAG_FULL[rag];
+  badge.className = 'drawer-badge ' + (regMay ? 'r' : rag === 'p' ? 'z' : rag);
+  badge.textContent = regMay ? 'No team at benchmark' : RAG_FULL[rag];
 
   const body = document.getElementById('drawerBody');
+  setDate('');
+
+  const baseDate = D_BETA + (standard.reoff ? ' → ' + D_REASSESS : '');
+  const themes = isReg ? '' : drawerThemes(std);
+
   if (isReg) {
-    body.innerHTML = `<h4>Regulator tooling service</h4><p class="drawer-lede">${esc(REG_NOTE[std])}</p>`
-      + `<div class="drawer-foot">The regulator-facing tooling service (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service.</div>`;
-  } else if (standard.programme) {
-    body.innerHTML = `<h4>Programme-level standard</h4><p class="drawer-lede">${esc(standard.pnote)}</p>`
-      + `<div class="drawer-foot">Standards 6, 7, 8 and 12 are assessed once for the whole programme — the same official rating shows in every phase column; it does not vary by journey stage.</div>`;
-  } else {
-    const ev = EV[std+'-'+phase];
-    if (!ev) {
-      body.innerHTML = `<h4>Why this rating</h4><p class="drawer-lede">No alignment gap was recorded against this standard in this phase. Treat this as “no issue surfaced yet”, not a verified pass — phases not yet screen-validated may simply have less evidence.</p>`;
+    if (regMay) {
+      body.innerHTML = `<h4>No regulator service yet</h4>`
+        + `<p class="drawer-lede">At the <strong>Nov 2025 benchmark</strong> there was no Regulator Tooling team — the regulator-facing service did not exist, so there was nothing to assess (shown red). The team was formed later. Switch to <strong>June 2026</strong> for its CCTS assurance check-in.</p>`
+        + `<div class="drawer-foot">The regulator service is assessed separately from the producer service.</div>`;
+      setDate(esc(D_MAY));
     } else {
-      let html = `<h4>Driven by ${ev.length} sub-stage${ev.length>1?'s':''}</h4>`;
+      body.innerHTML = `<h4>Regulator tooling service</h4><p class="drawer-lede">${esc(REG_NOTE[std])}</p>`
+        + `<div class="drawer-foot">The recently-formed Regulator Tooling team (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service — ratings come from a June 2026 assurance check-in by the CCTS assurance team, not a formal GDS Service Standard assessment.</div>`;
+      setDate(viewMode==='gds' ? esc(baseDate) : esc(D_JUNE));
+    }
+  } else if (cview==='gds') {
+    // high-level official verdict
+    body.innerHTML = `<h4>High-level GDS assessment</h4>`
+      + `<p class="drawer-lede">The official GDS Service Standard verdict for Standard ${std}. It is coarse and programme-level — it did <strong>not</strong> measure individual phases, so every phase column shows the same rating. For the per-phase picture, switch to the <strong>Nov 2025</strong> benchmark.</p>`
+      + (standard.pnote ? `<p class="drawer-lede">${esc(standard.pnote)}</p>` : '')
+      + `<div class="drawer-foot">Verdict: ${esc(gdsVerdictLine(standard))}.</div>`
+      + themes;
+    setDate(esc(baseDate));
+  } else {
+    // dated per-phase view (Nov 2025 benchmark / June 2026)
+    let html = '';
+    if (improved) html += `<div class="origin-tag improved">Improved since the Nov 2025 benchmark</div>`
+      + `<p class="drawer-lede">${esc(IMPROVE_NOTE_CELL[std+'-'+phase] || IMPROVE_NOTE[std] || 'This rating has improved since the benchmark.')}</p>`;
+    if (cview==='june2026' && INITIATIVE_NOTE[std]) html += `<div class="origin-tag pre">Initiative in progress</div>`
+      + `<p class="drawer-lede">${esc(INITIATIVE_NOTE[std])}</p>`;
+
+    if (ev && rag !== 'z') {
+      html += `<h4>Driven by ${ev.length} sub-stage${ev.length>1?'s':''}</h4>`;
       ev.forEach(item => {
         html += `<div class="evi ${item.rag}"><div class="evi-h"><span class="evi-id">${esc(item.id)}</span><span class="evi-rag ${item.rag}">${RAG_SHORT[item.rag]}</span></div>`
-              + `<div class="evi-t">${esc(item.t)}</div><ul>${item.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+              + `<div class="evi-t">${esc(item.t)}</div><ul>${item.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+              + (v ? `<div class="evi-date">Screen-validated · ${esc(v)}</div>` : '')
+              + `</div>`;
       });
-      html += `<div class="drawer-foot">Cell rating = worst RAG of any sub-stage challenging this standard in this phase.</div>`;
-      body.innerHTML = html;
+    } else if (standard.programme) {
+      html += `<h4>Programme-level standard</h4><p class="drawer-lede">${esc(standard.pnote)}</p>`
+        + `<div class="drawer-foot">Standards 6, 7, 8 and 12 are assessed once for the whole programme — the rating is the same in every phase.</div>`;
+    } else if (rag === 'z') {
+      html += `<h4>No per-phase insight</h4>`
+        + `<p class="drawer-lede">No pain point has been recorded against this standard in <strong>${esc(PHASES[phase].name)}</strong>, so it is left grey rather than rated. Treat grey as “no issue surfaced yet”, not a verified pass.</p>`;
     }
+    html += themes;
+    body.innerHTML = html;
+    setDate(improved ? esc(D_JUNE) : cview==='june2026' ? esc(D_JUNE) : (v ? `Screen-validated · ${esc(v)}` : esc(D_MAY)));
   }
 
   lastFocus = document.activeElement;
@@ -613,13 +1057,49 @@ function closeDrawer(){
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  buildMatrix();
+  setView(viewFromHash() || 'june2026');
+  window.addEventListener('hashchange', () => { const v = viewFromHash(); if (v && v!==viewMode) setView(v); });
+  document.getElementById('btnGds').addEventListener('click', () => setView('gds'));
+  document.getElementById('btnMay').addEventListener('click', () => setView('may2025'));
+  document.getElementById('btnJune').addEventListener('click', () => setView('june2026'));
   document.getElementById('matrix').addEventListener('click', e => {
+    if (e.target.closest('[data-colclear]')) { focusPhase = null; buildMatrix(); return; }
+    const cv = e.target.closest('[data-colview]');
+    if (cv) { focusPhase = +cv.dataset.cphase; focusView = cv.dataset.colview; buildMatrix(); return; }
     const btn = e.target.closest('button.cell');
-    if (!btn) return;
-    if (btn.dataset.reg) openDrawer(+btn.dataset.reg, 'reg');
-    else openDrawer(+btn.dataset.std, +btn.dataset.phase);
+    if (btn) {
+      if (btn.dataset.reg) openDrawer(+btn.dataset.reg, 'reg');
+      else openDrawer(+btn.dataset.std, +btn.dataset.phase);
+      return;
+    }
+    const foc = e.target.closest('[data-focus]');
+    if (foc) {
+      const i = +foc.dataset.focus;
+      if (focusPhase===i) focusPhase = null;          // click the focused phase again → revert
+      else { focusPhase = i; focusView = viewMode; }   // focus this vertical; compare time via the in-header toggle
+      buildMatrix();
+      return;
+    }
+    if (focusPhase!=null) { focusPhase = null; buildMatrix(); }  // clicked off a phase (rowhead/totals/gap) → revert
   });
+  // keyboard: Enter/Space on a focused phase header toggles its focus
+  document.getElementById('matrix').addEventListener('keydown', e => {
+    if (e.key!=='Enter' && e.key!==' ') return;
+    const foc = e.target.closest('[data-focus]');
+    if (!foc) return;
+    e.preventDefault();
+    const i = +foc.dataset.focus;
+    if (focusPhase===i) focusPhase = null;
+    else { focusPhase = i; focusView = viewMode; }
+    buildMatrix();
+  });
+  // click anywhere off the matrix (and not in the drawer) reverts focus to the default view.
+  // Capture phase: evaluate the target before the matrix handler's rebuild can detach it.
+  document.addEventListener('click', e => {
+    if (focusPhase==null) return;
+    if (e.target.closest('#matrix') || e.target.closest('.drawer') || e.target.closest('#overlay')) return;
+    focusPhase = null; buildMatrix();
+  }, true);
   document.getElementById('drawerClose').addEventListener('click', closeDrawer);
   overlay.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
