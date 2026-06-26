@@ -183,7 +183,20 @@
       "Bash(perl -pi -e 's{\\\\]\\\\\\(\\\\.\\\\./\\\\.\\\\./regulator-end-to-end/}{]\\(../../../regulator-end-to-end/}g; s{\\\\]\\\\\\(\\\\.\\\\./shared/}{]\\(../../../shared/}g' discovery/storyboards/*.md)",
       "Bash(perl -pi -e 's{insights/data-model/}{discovery/insights/data-model/}g' index.html)",
       "Bash(perl -pi -e 's{CircularEconomy/batteries/\\(AS-IS_epr_batteries_blueprint\\\\.html|insights/|npwd_key_screen_flow\\\\.html\\)}{CircularEconomy/batteries/discovery/$1}g' index-local.html)",
-      "Bash(grep -nE '^@|discovery/\\(insights|storyboards|AS-IS|npwd\\)|`\\\\.\\\\./shared|archive/' CircularEconomy/batteries/CLAUDE.md)"
+      "Bash(grep -nE '^@|discovery/\\(insights|storyboards|AS-IS|npwd\\)|`\\\\.\\\\./shared|archive/' CircularEconomy/batteries/CLAUDE.md)",
+      "Bash(grep -noE '.{0,30}STORYBOARD.{0,30}' epr_packaging_blueprint.html TO-BE_epr_packaging_blueprint.html AS-IS_regulator_direct-registrants_blueprint.html)",
+      "Bash(perl -pi -e 's{\\\\.\\\\./\\\\.\\\\./batteries/discovery/storyboards/STORYBOARD_STYLE\\\\.md}{../batteries/discovery/storyboards/STORYBOARD_STYLE.md}g' CLAUDE.md README.md)",
+      "Bash(grep -rln 'additional-indights' .)",
+      "Bash(mv CircularEconomy/packaging/insights/additional-indights.md CircularEconomy/packaging/insights/additional-insights.md)",
+      "Bash(perl -0pi -e 's{    <h2 class=\"group-label\">Packaging EPR</h2>}{    <h2 class=\"group-label\" style=\"display:flex; align-items:center; justify-content:space-between;\">Packaging EPR <a href=\"CircularEconomy/packaging/index.html\" style=\"font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var\\(--blue\\); text-decoration:none;\">Packaging landing&nbsp;&rarr;</a></h2>}' index-local.html)",
+      "Bash(perl -pi -e 's{<code>regulatorURinsights\\\\.md}{<code>insights/regulatorURinsights.md}g' TO-BE_cross-epr-blueprint.html)",
+      "Bash(perl -pi -e 's{class=\"card gds-alignment\"\\( href=\"[^\"]*AS-IS_regulator_direct-registrants_blueprint\\\\.html\"\\)}{class=\"card regulator\"$1}' index.html)",
+      "Bash(grep -rhoE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-z]{2,}' .)",
+      "Bash(grep -rhoE '\\(\\\\+44|\\\\b0\\)[0-9 ]{9,13}' .)",
+      "Bash(grep -noE '.{0,25}Nancy Jones.{0,25}' batteries/discovery/insights/ur-insights.md)",
+      "Bash(sed 's#^#  #')",
+      "Bash(echo \"exit=$? \\(1=not ignored\\)\")",
+      "Bash(grep -nE 'ev_summary|discovery/screens/$|screens/\\\\*\\\\.jpeg|^\\\\*\\\\*/screens|# probe' .gitignore)"
     ],
     "additionalDirectories": [
       "/tmp",
