@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batteries EPR – NPWD Data Model</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "GDS Transport", Arial, sans-serif; background: #f3f2f1; color: #0b0c0c; padding: 32px; min-height: 100vh; }
+
+    header { border-top: 10px solid #1d70b8; padding-top: 24px; margin-bottom: 16px; }
+    header .tag { display: inline-block; background: #1d70b8; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-bottom: 4px; }
+    header .tag-verified { display: inline-block; background: #00703c; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-bottom: 4px; margin-left: 6px; }
+    header .tag-assumed { display: inline-block; background: #c49a00; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; margin-bottom: 4px; margin-left: 6px; }
+    h1 { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #505a5f; margin-bottom: 6px; }
+    .notice-box { border-left: 4px solid #00703c; background: #f0fff4; padding: 10px 14px; margin-top: 14px; max-width: 900px; font-size: 13px; color: #0b0c0c; line-height: 1.5; }
+    .notice-box-amber { border-left: 4px solid #c49a00; background: #fef9e7; padding: 10px 14px; margin-top: 14px; max-width: 900px; font-size: 13px; color: #0b0c0c; line-height: 1.5; }
+    .notice-box strong, .notice-box-amber strong { font-weight: 700; }
+
+    /* ── Toggle ── */
+    .view-toggle { display: flex; gap: 0; margin: 20px 0 24px; border-radius: 4px; overflow: hidden; border: 2px solid #1d70b8; width: fit-content; }
+    .toggle-btn { padding: 8px 20px; font-size: 14px; font-weight: 400; background: #fff; color: #1d70b8; border: none; cursor: pointer; font-family: inherit; letter-spacing: 0; line-height: 1.4; }
+    .toggle-btn:not(:last-child) { border-right: 2px solid #1d70b8; }
+    .toggle-btn.active { background: #1d70b8; color: #fff; font-weight: 700; }
+    .toggle-btn:hover:not(.active) { background: #e8f1fa; }
+
+    /* ── View visibility ── */
+    body[data-view="confirmed"] .view-assumed { display: none; }
+    body[data-view="assumed"]   .view-confirmed { display: none; }
+
+    /* ── Legend ── */
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .legend-item { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── Domain grid ── */
+    .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .domain-card { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .domain-header { padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #fff; }
+    .domain-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* ── Entity cards ── */
+    .entity { border: 1.5px solid #e0e0e0; border-radius: 3px; overflow: hidden; }
+    .entity-name { padding: 6px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+    .entity-note { padding: 4px 10px 6px; font-size: 11px; color: #6f777b; font-style: italic; border-bottom: 1px solid #e8e8e8; }
+    .entity-fields { border-top: 1px solid #e8e8e8; padding: 6px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .field-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; gap: 8px; }
+    .field-name { color: #0b0c0c; }
+    .field-type { color: #6f777b; font-style: italic; white-space: nowrap; }
+    .pk { font-weight: 700; }
+    .fk { color: #1d70b8; }
+    .self-ref-badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; background: #f3f2f1; border: 1px solid #b1b4b6; border-radius: 2px; padding: 1px 4px; color: #505a5f; vertical-align: middle; margin-left: 4px; }
+
+    /* ── Confirmed domain colours ── */
+    .reference   .domain-header { background: #6f777b; }
+    .reference   .entity-name   { background: #eff0f1; color: #383f43; }
+    .reference   .entity        { border-color: #bfc1c3; }
+    .producer    .domain-header { background: #1d70b8; }
+    .producer    .entity-name   { background: #e8f1fa; color: #003078; }
+    .producer    .entity        { border-color: #b1c9e8; }
+    .scheme      .domain-header { background: #003078; }
+    .scheme      .entity-name   { background: #dde4f0; color: #003078; }
+    .scheme      .entity        { border-color: #9dafd4; }
+    .reprocessor .domain-header { background: #4c2c92; }
+    .reprocessor .entity-name   { background: #ede8f9; color: #2d1a5e; }
+    .reprocessor .entity        { border-color: #b8a6e0; }
+    .pom-ind     .domain-header { background: #28a197; }
+    .pom-ind     .entity-name   { background: #e0f4f2; color: #0a5c55; }
+    .pom-ind     .entity        { border-color: #93d4cf; }
+    .pom-small   .domain-header { background: #00703c; }
+    .pom-small   .entity-name   { background: #e3f4eb; color: #00402c; }
+    .pom-small   .entity        { border-color: #80c9a0; }
+    .repro-annual .domain-header { background: #d4351c; }
+    .repro-annual .entity-name   { background: #fce9e6; color: #7a1309; }
+    .repro-annual .entity        { border-color: #f0998f; }
+    .repro-qtr   .domain-header { background: #f47738; }
+    .repro-qtr   .entity-name   { background: #fef0e7; color: #7a3000; }
+    .repro-qtr   .entity        { border-color: #f9b48a; }
+    .scheme-qtr  .domain-header { background: #5694ca; }
+    .scheme-qtr  .entity-name   { background: #e3eef8; color: #003078; }
+    .scheme-qtr  .entity        { border-color: #9fc3e9; }
+    .scheme-ind  .domain-header { background: #3d6bad; }
+    .scheme-ind  .entity-name   { background: #e3eaef; color: #003078; }
+    .scheme-ind  .entity        { border-color: #94b0cf; }
+    .evidence    .domain-header { background: #0b0c0c; }
+    .evidence    .entity-name   { background: #f3f2f1; }
+    .evidence    .entity        { border-color: #b1b4b6; }
+
+    /* ── Not-in-schema (amber) ── */
+    .entity.not-in-schema { border-color: #c49a00; background: #fef9e7; }
+    .entity.not-in-schema .entity-name { background: #fef3c7; color: #7a5c00; font-style: italic; }
+    .entity.not-in-schema .entity-fields { border-top-color: #f0d060; }
+    .entity.not-in-schema .entity-note { background: #fef9e7; border-bottom-color: #f0d060; color: #7a5c00; }
+
+    /* ── Assumed domain colours ── */
+    .a-reference   .domain-header { background: #6f777b; }
+    .a-reference   .entity-name   { background: #eff0f1; color: #383f43; }
+    .a-reference   .entity        { border-color: #bfc1c3; }
+    .a-producer    .domain-header { background: #1d70b8; }
+    .a-producer    .entity-name   { background: #e8f1fa; color: #003078; }
+    .a-producer    .entity        { border-color: #b1c9e8; }
+    .a-compliance  .domain-header { background: #003078; }
+    .a-compliance  .entity-name   { background: #dde4f0; color: #003078; }
+    .a-compliance  .entity        { border-color: #9dafd4; }
+    .a-pom         .domain-header { background: #28a197; }
+    .a-pom         .entity-name   { background: #e0f4f2; color: #0a5c55; }
+    .a-pom         .entity        { border-color: #93d4cf; }
+    .a-export      .domain-header { background: #6f777b; }
+    .a-export      .entity-name   { background: #eff0f1; color: #383f43; }
+    .a-export      .entity        { border-color: #bfc1c3; }
+
+    /* ── Sections ── */
+    .relationships-section, .self-ref-section, .er-section { background: #fff; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 32px; }
+    .relationships-section h2, .self-ref-section h2, .er-section h2 { font-size: 14px; font-weight: 700; padding: 12px 16px; background: #0b0c0c; color: #fff; letter-spacing: 0.04em; }
+    .self-ref-section h2 { background: #505a5f; }
+    .rel-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .rel-table th { text-align: left; padding: 8px 14px; background: #f3f2f1; color: #6f777b; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid #e0e0e0; }
+    .rel-table td { padding: 7px 14px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+    .rel-table tr:last-child td { border-bottom: none; }
+    .rel-from { font-weight: 700; color: #003078; }
+    .rel-to   { font-weight: 700; color: #0a5c55; }
+    .rel-cardinality { display: inline-block; font-family: monospace; font-size: 11px; background: #f3f2f1; border: 1px solid #e0e0e0; border-radius: 3px; padding: 2px 6px; color: #383f43; }
+    .rel-label { color: #505a5f; }
+    .self-ref-list { padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .self-ref-tag { display: inline-block; font-size: 12px; font-family: monospace; background: #f3f2f1; border: 1px solid #b1b4b6; border-radius: 3px; padding: 4px 10px; }
+    .er-inner { padding: 24px; overflow-x: auto; }
+    .mermaid { min-width: 1000px; }
+    footer { font-size: 12px; color: #6f777b; border-top: 1px solid #b1b4b6; padding-top: 16px; }
+  
+
+</style>
+</head>
+<body data-view="confirmed">
+
+  <header>
+    <div>
+      <span class="tag view-confirmed">AS IS · Physical Data Model</span>
+      <span class="tag-verified view-confirmed">Verified May 2026</span>
+      <span class="tag view-assumed">AS IS · Conceptual Model</span>
+      <span class="tag-assumed view-assumed">Pre-verification hypothesis</span>
+    </div>
+    <h1>Batteries EPR – NPWD Data Model</h1>
+    <p class="subtitle view-confirmed">37 verified physical entities · Source: BATTERIES-MASTER-ERD.svg · Waste Batteries and Accumulators Regulations 2009</p>
+    <p class="subtitle view-assumed">10 conceptual entities · desk research hypothesis · superseded by verified physical schema (May 2026)</p>
+    <div class="notice-box view-confirmed">
+      <strong>Verified against physical NPWD schema (May 2026).</strong> Entities are extracted from the live ERD (BATTERIES-MASTER-ERD.svg). Six entities from the original conceptual model — PRODUCER, APPROVED_PERSON, BRAND, BCS (as table), EMBEDDED_BATTERY_DECLARATION, EXPORT_TRACKING — are <em>not confirmed</em> in the physical schema and are shown in the assumed view only. Toggle to compare.
+    </div>
+    <div class="notice-box-amber view-assumed">
+      <strong>This is the pre-verification assumed model — not confirmed in the physical ERD.</strong> These entities were hypothesised from desk research and the conceptual documentation (discovery/insights/data-model/AS-IS_producer-data-npwd.md) before the physical NPWD schema was extracted. Toggle to "Confirmed" to see what the schema actually contains.
+    </div>
+  </header>
+
+  <!-- Toggle -->
+  <div class="view-toggle">
+    <button id="btn-confirmed" class="toggle-btn active" onclick="setView('confirmed')">Confirmed · Physical ERD (37 entities)</button>
+    <button id="btn-assumed" class="toggle-btn" onclick="setView('assumed')">Assumed · Conceptual (10 entities)</button>
+  </div>
+
+  <!-- ══ CONFIRMED: Legend ══ -->
+  <div class="view-confirmed">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#6f777b"></div> Reference / lookup</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1d70b8"></div> Producer identity &amp; registration</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#003078"></div> Compliance scheme</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4c2c92"></div> Reprocessor (ABTO/ABE) approvals</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#28a197"></div> Producer POM — ind/auto</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#00703c"></div> Producer POM — small</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#d4351c"></div> Reprocessor returns — annual</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f47738"></div> Reprocessor returns — quarterly</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5694ca"></div> Scheme submissions — quarterly</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3d6bad"></div> Scheme submissions — ind/auto</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#0b0c0c"></div> Evidence</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fef3c7; border:1.5px solid #c49a00"></div> Not confirmed in physical ERD</div>
+    </div>
+  </div>
+
+  <!-- ══ ASSUMED: Legend ══ -->
+  <div class="view-assumed">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#6f777b"></div> Reference / lookup</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1d70b8"></div> Producer identity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#003078"></div> Compliance registration</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#28a197"></div> POM submissions</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6f777b; opacity:0.6"></div> Export tracking</div>
+    </div>
+  </div>
+
+  <!-- ══ CONFIRMED: Domain grid ══ -->
+  <div class="view-confirmed">
+    <div class="domain-grid">
+
+      <div class="domain-card reference">
+        <div class="domain-header">Reference / Lookup</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">ApprovalType</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ApprovalTypeId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ApprovalTypeCode</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">ApprovalTypeDesc</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">BatteryChemistry</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">BatteryChemistryId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ChemistryName</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">IsPortable / IsIndustrial / IsAutomotive</span><span class="field-type">BIT</span></div>
+              <div class="field-row"><span class="field-name">IsMarketOnly</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">BatterySubcategory <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">BatterySubCategoryId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">BatteryCategory</span><span class="field-type">CHAR</span></div>
+              <div class="field-row"><span class="field-name fk">ParentSubCategoryId</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name">ActsAsCategory</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">BatteryChemistryMap</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">BatteryChemistryMapId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">BatteryChemistryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">BatterySubCategoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">Type</span><span class="field-type">CHAR</span></div>
+              <div class="field-row"><span class="field-name">Allow</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ObligationTarget</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ObligationTargetId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">Target</span><span class="field-type">DEC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card producer">
+        <div class="domain-header">Producer Identity &amp; Registration</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">ProducerLoginRequest</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ProducerLoginRequestId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">LoginRequestId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ProducerRegistration</div>
+            <div class="entity-note">Producer identity = ProducerOrgId FK into shared org model. No standalone PRODUCER table.</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ProducerRegistrationId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ProducerOrgId</span><span class="field-type">UID · FK (org model)</span></div>
+              <div class="field-row"><span class="field-name">SchemeOrgId / AgencyOrgId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name fk">CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">RegistrationNo</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">IsPortable / IsIndustrial / IsAutomotive</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ProducerRegistrationSubmission <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ProducerRegistrationSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReplacedById</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">CompanyName</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">SICCode</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity not-in-schema"><div class="entity-name">PRODUCER</div><div class="entity-note">Not in physical schema — producer identity is ProducerOrgId FK into a shared org model</div></div>
+          <div class="entity not-in-schema"><div class="entity-name">APPROVED_PERSON</div><div class="entity-note">Not in physical schema — delegation handled off-system (paper/email form)</div></div>
+          <div class="entity not-in-schema"><div class="entity-name">BRAND</div><div class="entity-note">Not in physical schema — brand names not a discrete entity in the physical ERD</div></div>
+        </div>
+      </div>
+
+      <div class="domain-card scheme">
+        <div class="domain-header">Compliance Scheme</div>
+        <div class="domain-body">
+          <div class="entity not-in-schema"><div class="entity-name">BCS (as table)</div><div class="entity-note">Not in physical schema — scheme identity = SchemeOrgId FK. Closest entity = SchemeApproval</div></div>
+          <div class="entity">
+            <div class="entity-name">SchemeApproval</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeApprovalId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">SchemeOrgId</span><span class="field-type">UID · FK (org model)</span></div>
+              <div class="field-row"><span class="field-name fk">AgencyId / StatusId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">EvidenceAvailableStatusId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name">ApprovalNo</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeApprovalSubmission</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeApprovalSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">SubmissionId / StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">ReplacedBy / SchemeName</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeMembers</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">MemberId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / OrgId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">MemberName / SchemeRefNumber</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeJoiners</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">JoinerId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / OrgId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeLeavers</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">LeaverId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / OrgId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">ReasonForLeavingCode</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeObligation</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeObligationId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">OrgId / CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">ObligationTonnes</span><span class="field-type">DEC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card reprocessor">
+        <div class="domain-header">Reprocessor (ABTO/ABE) Approvals</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">ReprocessorApproval <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorApprovalId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">OrgId / ParentOrgId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">ParentApprovalId</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">ApprovalTypeId / CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">ApprovalNo</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">IsPortable / IsIndustrial / IsAutomotive</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorApprovalSubmission <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorApprovalSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ApprovalTypeId / CompanyTypeId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">ReplacedById</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorApprovalSite</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorApprovalSiteId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorApprovalSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">OrgId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">SiteName</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">IsDeleted</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorApprovalAgency</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorApprovalAgencyId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorApprovalSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">AcceptedDate / DeterminationDueDate</span><span class="field-type">DT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card pom-ind">
+        <div class="domain-header">Producer POM — Industrial / Automotive</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">IndustrialAutomotiveAnnualSubmission <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">IndustrialAutomotiveAnnualSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReplacedById</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">UseDetailedDataEntry</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">IndAutoSubmissionTonnage</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">IndAutoSubmissionTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">IndustrialAutomotiveAnnualSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">BatteryChemistryId / BatterySubCategoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">BatteryCategory / Activity / Tonnes</span><span class="field-type">mixed</span></div>
+            </div>
+          </div>
+          <div class="entity not-in-schema"><div class="entity-name">EMBEDDED_BATTERY_DECLARATION</div><div class="entity-note">Not in physical schema — no EEE/battery weight split table in the physical ERD</div></div>
+        </div>
+      </div>
+
+      <div class="domain-card pom-small">
+        <div class="domain-header">Producer POM — Small Producer</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">SmallProducerAnnualSubmission</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SmallProducerAnnualSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">UseDetailedDataEntry</span><span class="field-type">BIT</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SmallProducerSubmissionTonnage</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SmallProducerSubmissionTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">SmallProducerAnnualSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">BatteryChemistryId / BatterySubCategoryId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">Tonnes</span><span class="field-type">DEC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card repro-annual">
+        <div class="domain-header">Reprocessor Returns — Annual</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">ReprocessorAnnualSubmission <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorAnnualSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorApprovalId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">ReplacedById</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorAnnualTonnage <span class="self-ref-badge">legacy</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorAnnualTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorAnnualSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">EntityTypeId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">EntityId</span><span class="field-type">UID (string ref)</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorNewAnnualTonnage <span class="self-ref-badge">normalised</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorNewAnnualTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorAnnualSubmissionId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">BatteryChemistryId / BatterySubCategoryId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity not-in-schema"><div class="entity-name">EXPORT_TRACKING</div><div class="entity-note">Not in physical schema — ABE exports captured within ReprocessorAnnualSubmission</div></div>
+        </div>
+      </div>
+
+      <div class="domain-card repro-qtr">
+        <div class="domain-header">Reprocessor Returns — Quarterly</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">ReprocessorQtrSubmission <span class="self-ref-badge">self-ref</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorQtrSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ReprocessorApprovalId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">ReplacedById</span><span class="field-type">UID · FK self</span></div>
+              <div class="field-row"><span class="field-name fk">StatusHistoryId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorQtrTonnage <span class="self-ref-badge">legacy</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorQtrTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ReprocessorQtrSubmissionId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name fk">EntityTypeId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">EntityId</span><span class="field-type">UID</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">ReprocessorNewQtrTonnage <span class="self-ref-badge">normalised</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">ReprocessorNewQtrTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ReprocessorQtrSubmissionId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name fk">BatteryChemistryId / BatterySubCategoryId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card scheme-qtr">
+        <div class="domain-header">Scheme Submissions — Quarterly</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">SchemeQuarterlyMarketData <span class="self-ref-badge">legacy</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">QuarterlyMarketDataId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / CompliancePeriodId / OrgId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeNewQuarterlyMarketData <span class="self-ref-badge">normalised</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">QuarterlyMarketDataId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ImportId / CompliancePeriodId / OrgId</span><span class="field-type">UID</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeQuarterlyWasteBatteries <span class="self-ref-badge">legacy</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">QuarterlyWasteBatteriesId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">BatteryTypeCode</span><span class="field-type">VC (string)</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeNewQuarterlyWasteBatteries <span class="self-ref-badge">normalised</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">QuarterlyWasteBatteriesId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name">ImportId / CompliancePeriodId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name">BatteryTypeCode</span><span class="field-type">VC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeQtrMarketTonnage</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeQtrMarketTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">SchemeOrgId / MemberOrgId / CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">LeadAcidTonnes / NiCdTonnes / OtherTonnes</span><span class="field-type">DEC</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeQtrWasteTonnage</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeQtrWasteTonnageId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">SchemeOrgId / CompliancePeriodId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card scheme-ind">
+        <div class="domain-header">Scheme Submissions — Industrial / Automotive</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">SchemeIndustrialAutomotiveSubmission <span class="self-ref-badge">legacy</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeIndAutoSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / CompliancePeriodId / OrgId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">SchemeNewIndustrialAutomotiveSubmission <span class="self-ref-badge">normalised</span></div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">SchemeIndAutoSubmissionId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">ImportId / CompliancePeriodId / OrgId</span><span class="field-type">UID · FK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card evidence">
+        <div class="domain-header">Evidence</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">Evidence</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">EvidenceId</span><span class="field-type">UID · PK</span></div>
+              <div class="field-row"><span class="field-name fk">EntityTypeId / IssuedFromEntityTypeId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">IssuedFromEntityId</span><span class="field-type">UID</span></div>
+              <div class="field-row"><span class="field-name fk">IssuedByOrgId / IssuedToOrgId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">IssuedToProducerRegistrationId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name fk">StatusId</span><span class="field-type">UID · FK</span></div>
+              <div class="field-row"><span class="field-name">EvidenceNo</span><span class="field-type">VC</span></div>
+              <div class="field-row"><span class="field-name">EvidenceTonnes</span><span class="field-type">FLOAT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end confirmed domain-grid -->
+  </div><!-- end view-confirmed -->
+
+  <!-- ══ ASSUMED: Domain grid ══ -->
+  <div class="view-assumed">
+    <div class="domain-grid">
+
+      <div class="domain-card a-reference">
+        <div class="domain-header">Reference / Lookup</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">BATTERY_CATEGORY</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">category_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name">category_name</span><span class="field-type">portable / automotive / industrial</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">BATTERY_CHEMISTRY</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">chemistry_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name">chemistry_name</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">other_description</span><span class="field-type">string (free text)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card a-producer">
+        <div class="domain-header">Producer Identity</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">PRODUCER</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">producer_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name">producer_name</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">bprn</span><span class="field-type">string (BPRN)</span></div>
+              <div class="field-row"><span class="field-name">producer_type</span><span class="field-type">large / small / auto / industrial</span></div>
+              <div class="field-row"><span class="field-name">regulator_jurisdiction</span><span class="field-type">EA / OPSS / SEPA / NRW / NIEA</span></div>
+              <div class="field-row"><span class="field-name">contact_email / contact_phone</span><span class="field-type">string</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">APPROVED_PERSON</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">approved_person_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK → PRODUCER</span></div>
+              <div class="field-row"><span class="field-name">name / role</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">delegated_flag</span><span class="field-type">boolean</span></div>
+              <div class="field-row"><span class="field-name">delegation_status</span><span class="field-type">active / revoked</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">BRAND</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">brand_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK → PRODUCER</span></div>
+              <div class="field-row"><span class="field-name">brand_name</span><span class="field-type">string</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card a-compliance">
+        <div class="domain-header">Compliance Registration</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">BCS</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">scheme_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name">scheme_name</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">regulator_jurisdiction</span><span class="field-type">string</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">PRODUCER_REGISTRATION</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">registration_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK → PRODUCER</span></div>
+              <div class="field-row"><span class="field-name fk">scheme_id</span><span class="field-type">FK → BCS (null for direct)</span></div>
+              <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">compliance_route</span><span class="field-type">bcs / direct-small / direct-auto-ind</span></div>
+              <div class="field-row"><span class="field-name">registration_status</span><span class="field-type">active / pending / revoked</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card a-pom">
+        <div class="domain-header">POM Submissions</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">POM_SUBMISSION</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">pom_submission_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK → PRODUCER</span></div>
+              <div class="field-row"><span class="field-name fk">scheme_id</span><span class="field-type">FK → BCS (null for direct)</span></div>
+              <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name">submission_status</span><span class="field-type">submitted / approved / rejected</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">POM_LINE_ITEM</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">pom_line_item_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK → POM_SUBMISSION</span></div>
+              <div class="field-row"><span class="field-name fk">category_id</span><span class="field-type">FK → BATTERY_CATEGORY</span></div>
+              <div class="field-row"><span class="field-name fk">chemistry_id</span><span class="field-type">FK → BATTERY_CHEMISTRY</span></div>
+              <div class="field-row"><span class="field-name">tonnage</span><span class="field-type">float</span></div>
+              <div class="field-row"><span class="field-name fk">brand_id</span><span class="field-type">FK → BRAND</span></div>
+            </div>
+          </div>
+          <div class="entity">
+            <div class="entity-name">EMBEDDED_BATTERY_DECLARATION</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">embedded_decl_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">pom_submission_id</span><span class="field-type">FK → POM_SUBMISSION</span></div>
+              <div class="field-row"><span class="field-name">eee_weight_excluding_batteries</span><span class="field-type">float (kg)</span></div>
+              <div class="field-row"><span class="field-name">battery_weight_within_eee</span><span class="field-type">float (kg)</span></div>
+              <div class="field-row"><span class="field-name fk">chemistry_id / category_id</span><span class="field-type">FK</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="domain-card a-export">
+        <div class="domain-header">Export Tracking</div>
+        <div class="domain-body">
+          <div class="entity">
+            <div class="entity-name">EXPORT_TRACKING</div>
+            <div class="entity-fields">
+              <div class="field-row"><span class="field-name pk">export_tracking_id</span><span class="field-type">string · PK</span></div>
+              <div class="field-row"><span class="field-name fk">producer_id</span><span class="field-type">FK → PRODUCER</span></div>
+              <div class="field-row"><span class="field-name">reporting_year</span><span class="field-type">string</span></div>
+              <div class="field-row"><span class="field-name fk">chemistry_id</span><span class="field-type">FK → BATTERY_CHEMISTRY</span></div>
+              <div class="field-row"><span class="field-name">exported_battery_weight</span><span class="field-type">float (tonnes)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end assumed domain-grid -->
+  </div><!-- end view-assumed -->
+
+  <!-- ══ CONFIRMED: Relationships ══ -->
+  <div class="view-confirmed">
+    <div class="relationships-section">
+      <h2>Relationships — 23 verified edges</h2>
+      <table class="rel-table">
+        <thead><tr><th>#</th><th>From</th><th>Card.</th><th>To</th><th>Context</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="rel-from">BatteryChemistry</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">BatteryChemistryMap</td><td class="rel-label">chemistry allowed in subcategory</td></tr>
+          <tr><td>2</td><td class="rel-from">BatterySubcategory</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">BatteryChemistryMap</td><td class="rel-label">subcategory allows chemistry</td></tr>
+          <tr><td>3</td><td class="rel-from">ApprovalType</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApproval</td><td class="rel-label">approval classified by type</td></tr>
+          <tr><td>4</td><td class="rel-from">ReprocessorApprovalSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApproval</td><td class="rel-label">submission creates/amends approval</td></tr>
+          <tr><td>5</td><td class="rel-from">ApprovalType</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApprovalSubmission</td><td class="rel-label">submission type (ABTO / ABE)</td></tr>
+          <tr><td>6</td><td class="rel-from">ReprocessorApproval</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApprovalSubmission</td><td class="rel-label">approval has submissions</td></tr>
+          <tr><td>7</td><td class="rel-from">ReprocessorApprovalSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApprovalSite</td><td class="rel-label">submission lists sites</td></tr>
+          <tr><td>8</td><td class="rel-from">ReprocessorApprovalSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorApprovalAgency</td><td class="rel-label">submission has agency determination</td></tr>
+          <tr><td>9</td><td class="rel-from">IndustrialAutomotiveAnnualSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">IndAutoSubmissionTonnage</td><td class="rel-label">submission contains tonnage lines</td></tr>
+          <tr><td>10</td><td class="rel-from">BatteryChemistry</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">IndAutoSubmissionTonnage</td><td class="rel-label">chemistry of tonnage line</td></tr>
+          <tr><td>11</td><td class="rel-from">BatterySubcategory</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">IndAutoSubmissionTonnage</td><td class="rel-label">subcategory of tonnage line</td></tr>
+          <tr><td>12</td><td class="rel-from">SmallProducerAnnualSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">SmallProducerSubmissionTonnage</td><td class="rel-label">submission contains tonnage lines</td></tr>
+          <tr><td>13</td><td class="rel-from">BatteryChemistry</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">SmallProducerSubmissionTonnage</td><td class="rel-label">chemistry of tonnage line</td></tr>
+          <tr><td>14</td><td class="rel-from">BatterySubcategory</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">SmallProducerSubmissionTonnage</td><td class="rel-label">subcategory of tonnage line</td></tr>
+          <tr><td>15</td><td class="rel-from">ReprocessorApproval</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorAnnualSubmission</td><td class="rel-label">approval has annual returns</td></tr>
+          <tr><td>16</td><td class="rel-from">ReprocessorAnnualSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorAnnualTonnage</td><td class="rel-label">legacy tonnage lines</td></tr>
+          <tr><td>17</td><td class="rel-from">ReprocessorAnnualSubmission</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorNewAnnualTonnage</td><td class="rel-label">normalised tonnage lines</td></tr>
+          <tr><td>18</td><td class="rel-from">BatteryChemistry</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorNewAnnualTonnage</td><td class="rel-label">chemistry</td></tr>
+          <tr><td>19</td><td class="rel-from">BatterySubcategory</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorNewAnnualTonnage</td><td class="rel-label">subcategory</td></tr>
+          <tr><td>20</td><td class="rel-from">ReprocessorApproval</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorQtrSubmission</td><td class="rel-label">approval has quarterly returns</td></tr>
+          <tr><td>21</td><td class="rel-from">BatteryChemistry</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorNewQtrTonnage</td><td class="rel-label">chemistry</td></tr>
+          <tr><td>22</td><td class="rel-from">BatterySubcategory</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">ReprocessorNewQtrTonnage</td><td class="rel-label">subcategory</td></tr>
+          <tr><td>23</td><td class="rel-from">ProducerRegistration</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">Evidence</td><td class="rel-label">evidence issued to registration</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="self-ref-section">
+      <h2>Self-referential entities — versioning / replacement chains (7 total)</h2>
+      <div class="self-ref-list">
+        <span class="self-ref-tag">BatterySubcategory (ParentSubCategoryId)</span>
+        <span class="self-ref-tag">ProducerRegistrationSubmission (ReplacedById)</span>
+        <span class="self-ref-tag">ReprocessorApproval (ParentApprovalId)</span>
+        <span class="self-ref-tag">ReprocessorApprovalSubmission (ReplacedById)</span>
+        <span class="self-ref-tag">IndustrialAutomotiveAnnualSubmission (ReplacedById)</span>
+        <span class="self-ref-tag">ReprocessorAnnualSubmission (ReplacedById)</span>
+        <span class="self-ref-tag">ReprocessorQtrSubmission (ReplacedById)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ASSUMED: Relationships ══ -->
+  <div class="view-assumed">
+    <div class="relationships-section">
+      <h2>Relationships — 15 conceptual edges (assumed model)</h2>
+      <table class="rel-table">
+        <thead><tr><th>#</th><th>From</th><th>Card.</th><th>To</th><th>Relationship</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="rel-from">PRODUCER</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">PRODUCER_REGISTRATION</td><td class="rel-label">registers</td></tr>
+          <tr><td>2</td><td class="rel-from">PRODUCER</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">POM_SUBMISSION</td><td class="rel-label">makes</td></tr>
+          <tr><td>3</td><td class="rel-from">PRODUCER</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">BRAND</td><td class="rel-label">owns</td></tr>
+          <tr><td>4</td><td class="rel-from">PRODUCER</td><td><span class="rel-cardinality">1→0..1</span></td><td class="rel-to">APPROVED_PERSON</td><td class="rel-label">declares through</td></tr>
+          <tr><td>5</td><td class="rel-from">PRODUCER</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">EXPORT_TRACKING</td><td class="rel-label">records</td></tr>
+          <tr><td>6</td><td class="rel-from">BCS</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">PRODUCER_REGISTRATION</td><td class="rel-label">supports</td></tr>
+          <tr><td>7</td><td class="rel-from">BCS</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">POM_SUBMISSION</td><td class="rel-label">submits for</td></tr>
+          <tr><td>8</td><td class="rel-from">POM_SUBMISSION</td><td><span class="rel-cardinality">1→1..n</span></td><td class="rel-to">POM_LINE_ITEM</td><td class="rel-label">contains</td></tr>
+          <tr><td>9</td><td class="rel-from">POM_SUBMISSION</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">EMBEDDED_BATTERY_DECLARATION</td><td class="rel-label">includes</td></tr>
+          <tr><td>10</td><td class="rel-from">BATTERY_CATEGORY</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">POM_LINE_ITEM</td><td class="rel-label">classifies</td></tr>
+          <tr><td>11</td><td class="rel-from">BATTERY_CATEGORY</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">EMBEDDED_BATTERY_DECLARATION</td><td class="rel-label">classifies</td></tr>
+          <tr><td>12</td><td class="rel-from">BATTERY_CHEMISTRY</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">POM_LINE_ITEM</td><td class="rel-label">describes</td></tr>
+          <tr><td>13</td><td class="rel-from">BATTERY_CHEMISTRY</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">EMBEDDED_BATTERY_DECLARATION</td><td class="rel-label">describes</td></tr>
+          <tr><td>14</td><td class="rel-from">BATTERY_CHEMISTRY</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">EXPORT_TRACKING</td><td class="rel-label">describes</td></tr>
+          <tr><td>15</td><td class="rel-from">BRAND</td><td><span class="rel-cardinality">1→0..n</span></td><td class="rel-to">POM_LINE_ITEM</td><td class="rel-label">labels</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ ASSUMED: ER diagram ══ -->
+  <div class="view-assumed">
+    <div class="er-section" id="er-assumed">
+      <h2>ER Diagram — assumed conceptual model (10 entities, 15 edges)</h2>
+      <div class="er-inner">
+        <div class="mermaid">
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#e8f1fa", "primaryTextColor": "#003078", "primaryBorderColor": "#1d70b8", "lineColor": "#6f777b"}}}%%
+erDiagram
+    PRODUCER { string producer_id PK; string producer_name; string bprn; string producer_type; string regulator_jurisdiction }
+    APPROVED_PERSON { string approved_person_id PK; string producer_id FK; string name; string role; bool delegated_flag }
+    BRAND { string brand_id PK; string producer_id FK; string brand_name }
+    BCS { string scheme_id PK; string scheme_name; string regulator_jurisdiction }
+    PRODUCER_REGISTRATION { string registration_id PK; string producer_id FK; string scheme_id FK; string compliance_route; string registration_status }
+    POM_SUBMISSION { string pom_submission_id PK; string producer_id FK; string scheme_id FK; string reporting_year; string submission_status }
+    POM_LINE_ITEM { string pom_line_item_id PK; string pom_submission_id FK; string category_id FK; string chemistry_id FK; float tonnage }
+    EMBEDDED_BATTERY_DECLARATION { string embedded_decl_id PK; string pom_submission_id FK; float eee_weight; float battery_weight }
+    BATTERY_CATEGORY { string category_id PK; string category_name }
+    BATTERY_CHEMISTRY { string chemistry_id PK; string chemistry_name }
+    EXPORT_TRACKING { string export_tracking_id PK; string producer_id FK; string chemistry_id FK; float exported_battery_weight }
+
+    PRODUCER             ||--o{ PRODUCER_REGISTRATION          : "registers"
+    PRODUCER             ||--o{ POM_SUBMISSION                 : "makes"
+    PRODUCER             ||--o{ BRAND                          : "owns"
+    PRODUCER             ||--o| APPROVED_PERSON                : "declares through"
+    PRODUCER             ||--o{ EXPORT_TRACKING                : "records"
+    BCS                  ||--o{ PRODUCER_REGISTRATION          : "supports"
+    BCS                  ||--o{ POM_SUBMISSION                 : "submits for"
+    POM_SUBMISSION       ||--|{ POM_LINE_ITEM                  : "contains"
+    POM_SUBMISSION       ||--o{ EMBEDDED_BATTERY_DECLARATION   : "includes"
+    BATTERY_CATEGORY     ||--o{ POM_LINE_ITEM                  : "classifies"
+    BATTERY_CATEGORY     ||--o{ EMBEDDED_BATTERY_DECLARATION   : "classifies"
+    BATTERY_CHEMISTRY    ||--o{ POM_LINE_ITEM                  : "describes"
+    BATTERY_CHEMISTRY    ||--o{ EMBEDDED_BATTERY_DECLARATION   : "describes"
+    BATTERY_CHEMISTRY    ||--o{ EXPORT_TRACKING                : "describes"
+    BRAND                ||--o{ POM_LINE_ITEM                  : "labels"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Batteries EPR · NPWD Data Model · Source: BATTERIES-MASTER-ERD.svg (verified) + discovery/insights/data-model/AS-IS_producer-data-npwd.md (assumed) · DEFRA Discovery Phase · May 2026
+  </footer>
+
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'base' });
+
+    function setView(v) {
+      document.body.dataset.view = v;
+      document.getElementById('btn-confirmed').classList.toggle('active', v === 'confirmed');
+      document.getElementById('btn-assumed').classList.toggle('active', v === 'assumed');
+      if (v === 'assumed') {
+        var el = document.querySelector('#er-assumed .mermaid');
+        if (el && !el.dataset.processed) { mermaid.run({ nodes: [el] }); }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var el = document.querySelector('#er-confirmed .mermaid');
+      if (el) { mermaid.run({ nodes: [el] }); }
+    });
+  </script>
+
+</body>
+</html>
