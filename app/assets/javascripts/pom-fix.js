@@ -105,6 +105,9 @@
 
   function getPomJourneyBase () {
     var path = window.location.pathname || ''
+    if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
+      return '/3r/pom/file-upload/v2'
+    }
     if (path.indexOf('/3r/pom/file-upload') === 0) {
       return '/3r/pom/file-upload'
     }

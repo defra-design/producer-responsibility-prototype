@@ -1,0 +1,110 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Destination volumes – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-3"
+      }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l govuk-!-display-block govuk-!-margin-bottom-4">Question {{ progressCurrent }} of {{ progressTotal }}: {{ summaryGroup }} {{ materialLabel | lower }} packaging</span>
+
+    <form method="post" action="{{ pageSlug }}-answer" novalidate>
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <h1 class="govuk-fieldset__heading">{{ questionHeading }}</h1>
+        </legend>
+        <div class="govuk-hint">
+          {{ pageHint }}
+        </div>
+
+      {{ govukInput({
+        id: "england-volume",
+        name: "england-volume",
+        label: {
+          text: "England",
+          classes: "govuk-label--m"
+        },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data[sessionPrefix + '-england'] if data[sessionPrefix + '-england'] else ''
+      }) }}
+
+      {{ govukInput({
+        id: "northern-ireland-volume",
+        name: "northern-ireland-volume",
+        label: {
+          text: "Northern Ireland",
+          classes: "govuk-label--m"
+        },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data[sessionPrefix + '-northern-ireland'] if data[sessionPrefix + '-northern-ireland'] else ''
+      }) }}
+
+      {{ govukInput({
+        id: "scotland-volume",
+        name: "scotland-volume",
+        label: {
+          text: "Scotland",
+          classes: "govuk-label--m"
+        },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data[sessionPrefix + '-scotland'] if data[sessionPrefix + '-scotland'] else ''
+      }) }}
+
+      {{ govukInput({
+        id: "wales-volume",
+        name: "wales-volume",
+        label: {
+          text: "Wales",
+          classes: "govuk-label--m"
+        },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data[sessionPrefix + '-wales'] if data[sessionPrefix + '-wales'] else ''
+      }) }}
+
+      </fieldset>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
