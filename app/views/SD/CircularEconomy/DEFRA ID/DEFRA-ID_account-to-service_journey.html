@@ -51,6 +51,14 @@ body.hub-managewaste [data-hub="defraid"] { display:none !important; }
 .takeaway-icon { flex-shrink:0; width:30px; height:30px; border-radius:7px; background:var(--stage); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; }
 .takeaway p { font-size:13.5px; color:#0f172a; line-height:1.55; }
 .takeaway p strong { color:var(--stage-dark); }
+.takeaway details { flex:1; }
+.takeaway summary { list-style:none; cursor:pointer; font-size:13.5px; color:#0f172a; line-height:1.55; -webkit-tap-highlight-color:transparent; }
+.takeaway summary::-webkit-details-marker { display:none; }
+.takeaway summary strong { color:var(--stage-dark); }
+.takeaway summary:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; border-radius:3px; }
+.takeaway .ta-more { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--stage-dark); background:var(--stage-tint); border:1px solid #a5f3fc; border-radius:3px; padding:1px 7px; margin-left:6px; vertical-align:1px; }
+.takeaway details[open] .ta-more { display:none; }
+.takeaway details p { margin-top:8px; }
 
 /* ─── LEGEND ─── */
 .legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:10px 20px; min-width:calc(var(--label-w) + 6 * var(--col-min)); }
@@ -188,7 +196,10 @@ footer a { color:var(--g-blue); }
 <div class="takeaway">
   <div class="takeaway-inner">
     <div class="takeaway-icon">★</div>
-    <p><strong>Defra ID captures the foundational identity, organisation and role data once.</strong> On handover, Packaging EPR <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles — and asks only for what is genuinely service-specific. A dedicated Waste &amp; Circular dashboard isn't needed yet: the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool. The same foundation hands straight over into <strong>other Circular Economy services</strong> — such as <strong>ReEx (Record reprocessed or exported packaging waste)</strong> — each a separate relying party that inherits the same identity, organisation and roles and asks only for its own delta (bottom lane).</p>
+    <details class="takeaway-details">
+      <summary><strong>Defra ID captures the foundational identity, organisation and role data once.</strong> On handover the service inherits it and asks only for its own delta.<span class="ta-more">Read more</span></summary>
+      <p>On handover, Packaging EPR <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles — and asks only for what is genuinely service-specific. A dedicated Waste &amp; Circular dashboard isn't needed yet: the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool. The same foundation hands straight over into <strong>other Circular Economy services</strong> — such as <strong>ReEx (Record reprocessed or exported packaging waste)</strong> — each a separate relying party that inherits the same identity, organisation and roles and asks only for its own delta (bottom lane).</p>
+    </details>
   </div>
 </div>
 
