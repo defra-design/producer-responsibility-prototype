@@ -131,8 +131,17 @@ footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; b
 footer strong { color:var(--g-black); }
 footer a { color:var(--g-blue); }
 
+/* ─── COPY ROW (export a lane to clipboard, left→right order, for Mural etc.) ─── */
+.copy-row { margin-top:9px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; font-family:var(--font); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#475569; background:#fff; border:1.5px solid #cbd5e1; border-radius:999px; padding:4px 9px; cursor:pointer; transition:all 0.12s; }
+.copy-row:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.copy-row:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.copy-row.copied { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+.copy-row svg { width:11px; height:11px; flex-shrink:0; }
+.copy-toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px); background:#0f172a; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.18s, transform 0.18s; z-index:1000; }
+.copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
 @page { size:1300mm 580mm landscape; margin:10mm; }
-@media print { body { background:#fff; } .shell, .phase-nav { display:none !important; } }
+@media print { body { background:#fff; } .shell, .phase-nav, .copy-row, .copy-toast { display:none !important; } }
 </style>
 </head>
 <body class="view-direct">
@@ -363,6 +372,76 @@ function setActorView(view) {
 }
 /* Respect hash on load (#scheme opens the compliance-scheme view directly) */
 if (window.location.hash === '#scheme') setActorView('scheme');
+</script>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+<script>
+/* ─── Copy a lane's steps to the clipboard in left→right order ───
+   The lanes are flex rows with a sticky label inside a horizontally-scrolling canvas,
+   so a manual select-and-copy can land in the wrong order when pasted into Mural.
+   This writes clean text — one line per step, in step order — so paste keeps the sequence. */
+(function () {
+  const stepNums = [...document.querySelectorAll('.step-hdr .sh .sh-num')].map(n => n.textContent.trim());
+  const range = stepNums.length ? `${stepNums[0]} → ${stepNums[stepNums.length - 1]}` : 'left → right';
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  // Only chips actually visible in the current actor view (hidden ones have display:none → no offsetParent).
+  const visibleChips = cell => [...cell.querySelectorAll('.chip')].filter(c => c.offsetParent !== null);
+
+  function laneSteps(lane) {
+    const cells = [...lane.querySelectorAll(':scope > .cell')];
+    const out = [];
+    cells.forEach((cell, i) => {
+      const chips = visibleChips(cell);
+      if (!chips.length) return;                 // empty cell for this view — skip, keep step numbers aligned
+      const text = chips.map(c => c.textContent.replace(/\s+/g, ' ').trim()).join(' — ');
+      out.push({ n: stepNums[i] || String(i + 1), text });
+    });
+    return out;
+  }
+
+  function flash(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(flash._t); flash._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  async function writeClip(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall back below (e.g. file:// or denied) */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+
+  function onCopy(lane, btn) {
+    const steps = laneSteps(lane);
+    if (!steps.length) { flash('Nothing to copy in this row'); return; }
+    const text = steps.map(s => `${s.n}  ${s.text}`).join('\n');   // one step per line, in order
+    writeClip(text).then(ok => {
+      const name = (lane.querySelector('.lane-lbl-t') || {}).textContent || 'Row';
+      if (ok) {
+        flash(`Copied ${steps.length} steps · ${name.trim()} · left → right`);
+        btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1400);
+      } else { flash('Copy failed — select the row and copy manually'); }
+    });
+  }
+
+  document.querySelectorAll('.lane').forEach(lane => {
+    const lbl = lane.querySelector('.lane-lbl');
+    if (!lbl) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-row';
+    btn.innerHTML = ICON + '<span>Copy row</span>';
+    btn.title = `Copy this row’s steps in order (${range}) — paste into Mural as ordered sticky notes`;
+    btn.addEventListener('click', () => onCopy(lane, btn));
+    lbl.appendChild(btn);
+  });
+})();
 </script>
 
 </body>

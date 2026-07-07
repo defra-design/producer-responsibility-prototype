@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS-IS Batteries · Stage 3 — Registration · Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#0F6E56; --stage-dark:#0a4d3c; --stage-tint:#e9f6f0;
+  --col-min:252px; --label-w:178px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:15px; font-weight:700; letter-spacing:0.02em; }
+.asis-pill { font-size:9px; font-weight:700; letter-spacing:0.06em; background:rgba(255,255,255,0.28); padding:1px 5px; border-radius:3px; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── VIEW TOGGLE (producer route) ─── */
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 13px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+
+/* Route filtering — show everything in view-all; otherwise hide chips/lanes not in the chosen route */
+body.view-sp [data-route]:not([data-route~="sp"]) { display:none !important; }
+body.view-lp [data-route]:not([data-route~="lp"]) { display:none !important; }
+body.view-ai [data-route]:not([data-route~="ai"]) { display:none !important; }
+
+/* ─── PHASE NAV ─── */
+.phase-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 11px; align-items:center; }
+.phase-nav-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:4px; }
+.pn { font-size:11px; font-weight:700; border:1.5px solid #d1d5db; background:#fff; color:#9ca3af; border-radius:6px; padding:4px 9px; text-decoration:none; cursor:not-allowed; }
+.pn.built { color:#334155; cursor:pointer; }
+.pn.built:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.pn.current { background:var(--stage); border-color:var(--stage); color:#fff; cursor:default; }
+.pn .soon { font-size:8px; font-weight:700; opacity:0.7; margin-left:3px; }
+
+/* ─── MENTAL-MODEL DISCLOSURE ─── */
+.mm { margin-top:12px; max-width:1060px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; -webkit-tap-highlight-color:transparent; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm > summary:focus-visible { outline:3px solid #ffdd00; outline-offset:2px; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#7f1d1d; background:#fef2f2; border:1px solid #fecaca; padding:1px 6px; border-radius:3px; }
+.mm-body { background:#fff7f7; border:1px solid #fecaca; border-left:4px solid var(--g-red); border-radius:6px; padding:12px 16px; margin-top:8px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:#7f1d1d; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px; }
+.mm-body p { font-size:13px; color:#7f1d1d; line-height:1.6; max-width:none; }
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 18px; }
+.mm-wrap .mm { margin-top:0; }
+
+/* ─── KEY BAR ─── */
+.keybar { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:9px 20px; min-width:calc(var(--label-w) + 7 * var(--col-min)); }
+.keybar-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.keybar-item { display:flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + 7 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); background:var(--stage); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.78); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 7 * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-sp    { background:#f3fbf5; } .lane-sp    .lane-lbl { border-right-color:#86efac; } .lane-sp    .lane-lbl-t { color:#14532d; }
+.lane-lpp   { background:#f3f8ff; } .lane-lpp   .lane-lbl { border-right-color:#93c5fd; } .lane-lpp   .lane-lbl-t { color:#1e3a5f; }
+.lane-aip   { background:#fffdf4; } .lane-aip   .lane-lbl { border-right-color:#fde68a; } .lane-aip   .lane-lbl-t { color:#713f12; }
+.lane-bcs   { background:#f5f2ff; } .lane-bcs   .lane-lbl { border-right-color:#c4b5fd; } .lane-bcs   .lane-lbl-t { color:#5b21b6; }
+.lane-front { background:#f0f6ff; } .lane-front .lane-lbl { border-right-color:#60a5fa; } .lane-front .lane-lbl-t { color:#1e3a5f; }
+.lane-npwd  { background:#f4f0fa; } .lane-npwd  .lane-lbl { border-right-color:#a78bfa; } .lane-npwd  .lane-lbl-t { color:#3b0764; }
+.lane-ea    { background:#fef0e7; } .lane-ea    .lane-lbl { border-right-color:#fbbf24; } .lane-ea    .lane-lbl-t { color:#92400e; }
+.lane-cap   { background:#f0fdfa; } .lane-cap   .lane-lbl { border-right-color:#5eead4; } .lane-cap   .lane-lbl-t { color:#134e4a; }
+.lane-pain  { background:#fff5f5; } .lane-pain  .lane-lbl { border-right-color:#fca5a5; } .lane-pain  .lane-lbl-t { color:#7f1d1d; }
+.lane-opp   { background:#f0fdf4; } .lane-opp   .lane-lbl { border-right-color:#6ee7b7; } .lane-opp   .lane-lbl-t { color:#14532d; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + 7 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.lane-sp    .chip { border-left:3px solid #16a34a; }
+.lane-lpp   .chip { border-left:3px solid #1d70b8; }
+.lane-aip   .chip { border-left:3px solid #d97706; }
+.lane-bcs   .chip { border-left:3px solid #7c3aed; }
+.lane-front .chip { border-left:3px solid #2563eb; }
+.lane-npwd  .chip { border-left:3px solid #7c3aed; }
+.lane-ea    .chip { border-left:3px solid #d4351c; }
+.lane-cap   .chip { border-left:3px solid #0d9488; }
+.lane-pain  .chip { border-left:3px solid #dc2626; color:#7f1d1d; }
+.lane-opp   .chip { border-left:3px solid #16a34a; color:#14532d; }
+.chip.gap { background:#fef3c7; border:1px dashed #d97706; border-left:3px dashed #d97706; color:#7c2d12; }
+.chip.data-ent { background:#faf5ff; border:0.5px solid #c4b5fd; font-family:'DM Sans',monospace; font-size:11px; color:#4c1d95; }
+.chip.na-chip { background:#f3f4f6; color:#9ca3af; font-style:italic; border:1px dashed #d1d5db; border-left:1px dashed #d1d5db; }
+
+/* Route tags */
+.rt { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 5px; border-radius:2px; margin-right:6px; vertical-align:1px; }
+.rt-sp { background:#dcfce7; color:#14532d; }
+.rt-lp { background:#dbeafe; color:#1e3a5f; }
+.rt-ai { background:#fef9c3; color:#713f12; }
+.cap-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:2px; margin-right:5px; background:#cffafe; color:#155e75; font-family:'DM Sans',monospace; }
+.cap-tag a { color:inherit; text-decoration:none; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── USER NEEDS PANEL ─── */
+.needs-wrap { background:#f0fdf4; border-top:1px solid #bbf7d0; padding:18px 20px 20px; }
+.needs-h { font-size:14px; font-weight:700; color:#14532d; margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.needs-key { font-size:11px; font-weight:500; color:#3f6212; }
+.needs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:8px; max-width:1100px; }
+.need { background:#fff; border:1px solid #bbf7d0; border-left:3px solid #22c55e; border-radius:4px; padding:9px 11px; font-size:12.5px; color:#14532d; line-height:1.45; }
+.need-who { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; color:rgba(0,0,0,0.6); background:rgba(0,0,0,0.08); padding:1px 5px; border-radius:2px; margin-right:6px; }
+.ev { display:inline-block; font-size:8.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 4px; border-radius:2px; margin-left:5px; vertical-align:1px; white-space:nowrap; }
+.ev-v { background:#dcfce7; color:#166534; }
+.ev-h { background:#fef9c3; color:#854d0e; }
+
+@page { size:1300mm 580mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .phase-nav { display:none !important; } }
+
+
+</style>
+</head>
+<body class="view-all">
+
+<!-- ══ SHELL ══ -->
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">03 <span class="asis-pill">AS-IS</span></span>
+      <div>
+        <h1>Registration — detailed blueprint</h1>
+        <p>AS-IS · EPR for Batteries · Stage 3 detail · register as a producer or operator</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span class="vt-label">View route</span>
+      <div class="view-toggle" role="group" aria-label="Choose producer route">
+        <button id="vt-all" class="on" onclick="setRoute('all')" aria-pressed="true">All routes</button>
+        <button id="vt-sp" onclick="setRoute('sp')" aria-pressed="false">Small portable</button>
+        <button id="vt-lp" onclick="setRoute('lp')" aria-pressed="false">Large portable · BCS</button>
+        <button id="vt-ai" onclick="setRoute('ai')" aria-pressed="false">Ind / auto</button>
+      </div>
+    </div>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">AS-IS phases</span>
+    <a class="pn built" href="AS-IS_stage1.html">1 · Awareness</a>
+    <a class="pn built" href="AS-IS_stage2.html">2 · Account creation</a>
+    <span class="pn current">3 · Registration</span>
+    <a class="pn built" href="AS-IS_stage4.html">4 · POM reporting</a>
+    <a class="pn built" href="AS-IS_stage5.html">5 · Waste reporting</a>
+    <a class="pn built" href="AS-IS_stage6.html">6 · Evidence &amp; compliance</a>
+    <a class="pn built" href="AS-IS_stage7.html">7 · Oversight &amp; records</a>
+    <a class="pn built" href="AS-IS_stage8.html">8 · Cross-cutting</a>
+  </div>
+</div>
+
+<!-- ══ KEY ══ -->
+<div class="keybar">
+  <span class="keybar-label">Route key</span>
+  <span class="keybar-item"><span class="rt rt-sp">Small</span> small portable — direct NPWD, auto-approves</span>
+  <span class="keybar-item"><span class="rt rt-lp">Large·BCS</span> large portable — registered by a compliance scheme via MDS</span>
+  <span class="keybar-item"><span class="rt rt-ai">Ind/auto</span> industrial / automotive — direct NPWD, OPSS-approved</span>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="canvas">
+
+  <!-- Step headers -->
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">3.A</div><div class="sh-name">Determine obligation &amp; type</div></div>
+    <div class="sh"><div class="sh-num">3.B</div><div class="sh-name">Choose compliance route</div></div>
+    <div class="sh"><div class="sh-num">3.C</div><div class="sh-name">Provide registration details</div></div>
+    <div class="sh"><div class="sh-num">3.D</div><div class="sh-name">Register / submit</div></div>
+    <div class="sh"><div class="sh-num">3.E</div><div class="sh-name">Pay fee</div></div>
+    <div class="sh"><div class="sh-num">3.F</div><div class="sh-name">Approval &amp; BPRN</div></div>
+    <div class="sh"><div class="sh-num">3.G</div><div class="sh-name">Ongoing changes</div></div>
+  </div>
+
+  <!-- LANE: Small portable — producer action (one step per column) -->
+  <div class="lane lane-sp" data-route="sp">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-sp">Small</span>Small portable</div><div class="lane-lbl-s">producer action · direct</div></div>
+    <div class="cell"><div class="chip">Discover the obligation (GOV.UK); determine type &amp; check tonnage (under 1 t portable)</div></div>
+    <div class="cell"><div class="chip">Choose the direct NPWD route — or optionally join a BCS</div></div>
+    <div class="cell"><div class="chip">Enter company, contact, address &amp; signatory in the 4-step NPWD wizard</div></div>
+    <div class="cell"><div class="chip">Register directly in NPWD — rolling, any time; POM submitted in the same process</div></div>
+    <div class="cell"><div class="chip">Pay the £30 fee via WorldPay, inside the journey</div></div>
+    <div class="cell"><div class="chip">Auto-approves on submission — BPRN assigned, no regulator review</div></div>
+    <div class="cell"><div class="chip">If no longer small portable, tell the regulator within 1 month; change approved person via Form LIT 10397</div></div>
+  </div>
+
+  <!-- LANE: Large portable — producer action (one step per column) -->
+  <div class="lane lane-lpp" data-route="lp">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-lp">Large·BCS</span>Large portable</div><div class="lane-lbl-s">producer action · via BCS</div></div>
+    <div class="cell"><div class="chip">Discover the obligation; at or above 1 t portable → must use a BCS</div></div>
+    <div class="cell"><div class="chip">Select a Battery Compliance Scheme and join (off-system)</div></div>
+    <div class="cell"><div class="chip">Provide company &amp; brand data to the BCS</div></div>
+    <div class="cell"><div class="chip">BCS registers on its behalf annually via MDS — the producer can't see or verify it in NPWD</div></div>
+    <div class="cell"><div class="chip">Pay the BCS membership fee (commercial, to the scheme — not a direct EA fee)</div></div>
+    <div class="cell"><div class="chip">Appears on the public register when the BCS submission is accepted; BPRN assigned</div></div>
+    <div class="cell"><div class="chip">Tell the BCS of any change within 14 days; new members need the previous 2 years of POM</div></div>
+  </div>
+
+  <!-- LANE: Industrial / automotive — producer action (one step per column) -->
+  <div class="lane lane-aip" data-route="ai">
+    <div class="lane-lbl"><div class="lane-lbl-t"><span class="rt rt-ai">Ind/auto</span>Industrial / auto</div><div class="lane-lbl-s">producer action · direct, OPSS</div></div>
+    <div class="cell"><div class="chip">Discover the obligation — OPSS-regulated, not EA</div></div>
+    <div class="cell"><div class="chip">Choose the direct NPWD route — no compliance scheme required</div></div>
+    <div class="cell"><div class="chip">Complete the 4-step NPWD registration form</div></div>
+    <div class="cell"><div class="chip">Register directly within 28 days of first placing on market — a discrete step, separate from the annual POM</div></div>
+    <div class="cell"><div class="chip">No registration or compliance fee to the EA (OPSS-regulated)</div></div>
+    <div class="cell"><div class="chip">Regulator reviews and approves / rejects (no auto-approve); BPRN assigned</div></div>
+    <div class="cell"><div class="chip">Notify changes; change approved person via Form LIT 10397</div></div>
+  </div>
+
+  <!-- LANE: BCS / compliance scheme (large portable only) -->
+  <div class="lane lane-bcs" data-route="lp">
+    <div class="lane-lbl"><div class="lane-lbl-t">BCS / compliance scheme</div><div class="lane-lbl-s">large portable route only</div></div>
+    <div class="cell"><div class="chip na-chip">Engaged once a producer joins — not at the obligation stage</div></div>
+    <div class="cell"><div class="chip">Onboard the joining producer; gather company &amp; brand data</div></div>
+    <div class="cell"><div class="chip">Download the annual MDS Excel template (2013, 9 tabs); complete Members / Joiners / Leavers — one row per producer (e.g. 176 at Valpak)</div></div>
+    <div class="cell"><div class="chip gap">Upload MDS to NPWD; server-side validation runs — one error fails the whole file → fix offline, re-upload the entire file</div></div>
+    <div class="cell"><div class="chip">Pay the scheme registration fee (~£90–100k); invoice members</div></div>
+    <div class="cell"><div class="chip">Member data applied overnight after regulator acceptance (not immediate); MDS deadline 31 Oct for the following year</div></div>
+    <div class="cell"><div class="chip">Members flow continuously; mid-year joiners added via later uploads</div></div>
+  </div>
+
+  <!-- LANE: Front stage touchpoints -->
+  <div class="lane lane-front">
+    <div class="lane-lbl"><div class="lane-lbl-t">Front stage</div><div class="lane-lbl-s">systems &amp; channels</div></div>
+    <div class="cell"><div class="chip">GOV.UK guidance pages (static); EA / OPSS websites</div></div>
+    <div class="cell"><div class="chip" data-route="sp ai">NPWD account application</div><div class="chip" data-route="lp">BCS onboarding portal (off-system; varies by scheme)</div></div>
+    <div class="cell"><div class="chip" data-route="sp ai">NPWD 4-step registration form</div><div class="chip" data-route="lp">MDS Excel template — Batteries_Registration_YYYY.xlsx (v2013)</div></div>
+    <div class="cell"><div class="chip" data-route="sp">NPWD PIN submission</div><div class="chip" data-route="ai">NPWD form (regulator-approved)</div><div class="chip" data-route="lp">NPWD MDS upload + MDS status screen (Accepted / Failed / Rejected counters)</div></div>
+    <div class="cell"><div class="chip" data-route="sp">WorldPay £30 fee</div><div class="chip gap">All other payments by manual invoice</div></div>
+    <div class="cell"><div class="chip">NPWD public register entry on approval</div><div class="chip gap">⚠ Static 6-digit PIN, no MFA; no Companies House API (CH certificate uploaded manually)</div></div>
+    <div class="cell"><div class="chip">Email — delegation forms (LIT 10397), rejection communications</div><div class="chip gap">Regulator Excel tracker — manual delegation record</div></div>
+  </div>
+
+  <!-- LINE OF VISIBILITY -->
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body">Above: GOV.UK guidance, the NPWD wizard or BCS onboarding, WorldPay. Below: NPWD validation, BPRN assignment, the overnight MDS apply and regulator review. For <strong>large portable the line sits high</strong> — the producer never touches NPWD; the BCS registers it. <strong>Ind / auto</strong> sits behind the OPSS boundary.</div>
+  </div>
+
+  <!-- LANE: NPWD system & data -->
+  <div class="lane lane-npwd">
+    <div class="lane-lbl"><div class="lane-lbl-t">NPWD — system &amp; data</div><div class="lane-lbl-s">core system &amp; schema</div></div>
+    <div class="cell"><div class="chip na-chip">No system interaction — guidance is read off-system</div></div>
+    <div class="cell"><div class="chip na-chip">Route chosen off-system (NPWD account or BCS onboarding)</div></div>
+    <div class="cell">
+      <div class="chip">Org identity = ProducerOrgId FK into a shared org model</div>
+      <div class="chip gap">Gap: no PRODUCER / APPROVED_PERSON / BRAND tables in the batteries schema</div>
+    </div>
+    <div class="cell">
+      <div class="chip data-ent">ProducerRegistration (ProducerOrgId, CompliancePeriodId, RegistrationNo; IsPortable / IsIndustrial / IsAutomotive) · ProducerRegistrationSubmission (ReplacedById version chain)</div>
+      <div class="chip data-ent" data-route="lp">SchemeMembers / SchemeJoiners / SchemeLeavers (MDS import; OrgId, ImportId, ReasonForLeavingCode)</div>
+      <div class="chip gap" data-route="lp">Run MDS server-side validation → per-member error XLSX if it fails</div>
+    </div>
+    <div class="cell"><div class="chip na-chip">Payments are not in the NPWD data model</div></div>
+    <div class="cell">
+      <div class="chip" data-route="sp">Auto-approve small producer on PIN submission — no queue</div>
+      <div class="chip">Assign BPRN on registration approval</div>
+      <div class="chip data-ent" data-route="lp">SchemeApproval (SchemeOrgId, ApprovalNo, StatusId) · apply MDS member data overnight</div>
+    </div>
+    <div class="cell">
+      <div class="chip gap">Gap: no CH API — CH ref manually entered, unverified</div>
+      <div class="chip gap">Gap: delegation not in the NPWD model — off-system Excel tracker only</div>
+      <div class="chip gap">Gap: no cross-EPR identity — batteries ≠ packaging ≠ WEEE BPRN</div>
+    </div>
+  </div>
+
+  <!-- LANE: Backstage (EA) -->
+  <div class="lane lane-ea">
+    <div class="lane-lbl"><div class="lane-lbl-t">Backstage — EA</div><div class="lane-lbl-s">regulator processing</div></div>
+    <div class="cell"><div class="chip na-chip">Not involved — producer self-assesses</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip" data-route="ai lp">Review industrial / automotive registrations and BCS MDS — approve or reject (no auto-approve); compare vs the last accepted submission</div><div class="chip na-chip" data-route="sp">Small portable auto-approves — no EA review</div></div>
+    <div class="cell"><div class="chip gap">No payment reconciliation in NPWD</div></div>
+    <div class="cell"><div class="chip">Communicate rejection reason off-system by email — not recorded in NPWD</div></div>
+    <div class="cell"><div class="chip">~20 minutes per case chasing missing data; delegation handled by emailed paper form</div></div>
+  </div>
+
+  <!-- LANE: Shared capabilities -->
+  <div class="lane lane-cap">
+    <div class="lane-lbl"><div class="lane-lbl-t">Capabilities</div><div class="lane-lbl-s">refs to capabilities.html</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#01</a></span>Publish &amp; maintain guidance</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#02</a></span>Define eligibility / threshold rules</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#25</a></span>Administer accounts &amp; access</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#03</a></span>Register &amp; maintain producers</div><div class="chip" data-route="lp"><span class="cap-tag"><a href="../../../shared/capabilities.html">#04</a></span>Register compliance schemes</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#17</a></span>Manage fee payment status</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#19</a></span>Maintain &amp; publish producer register</div></div>
+    <div class="cell"><div class="chip"><span class="cap-tag"><a href="../../../shared/capabilities.html">#07</a></span>Process delegation of authority</div></div>
+  </div>
+
+  <!-- LANE: Pain points -->
+  <div class="lane lane-pain">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">friction today</div></div>
+    <div class="cell"><div class="chip">No classification / threshold tool; NI EU 2023/1542 obligations invisible at this stage</div></div>
+    <div class="cell"><div class="chip">Large portable forced into a BCS; scheme registration fee ~£90–100k vs ~£13k WEEE/packaging; only 4 BCS left, free-rider problem unenforced</div></div>
+    <div class="cell"><div class="chip">No Companies House API — CH ref manually entered, unverified; no cross-EPR identity (BPRN batteries-only); delegation in an Excel tracker outside the system</div></div>
+    <div class="cell"><div class="chip">Brittle MDS — one error fails a 176-member file; member changes apply overnight, not immediately; duplicate-registration risk on bad timing; mid-year BCS switch issues</div></div>
+    <div class="cell"><div class="chip">No payment reconciliation in NPWD — all but the small-producer £30 are manual invoices</div></div>
+    <div class="cell"><div class="chip">Producer-side invisibility — large portable can't see or verify their own registration data submitted by the BCS; rejection reasons emailed, not recorded</div></div>
+    <div class="cell"><div class="chip">Off-system regulator workflow — ~20 min/case chasing; delegation via paper Form LIT 10397; static PIN, no MFA</div></div>
+  </div>
+
+  <!-- LANE: Opportunities -->
+  <div class="lane lane-opp">
+    <div class="lane-lbl"><div class="lane-lbl-t">Opportunities</div><div class="lane-lbl-s">design &amp; policy moves</div></div>
+    <div class="cell"><div class="chip">Classification / threshold tool, surfacing NI EU obligations early</div></div>
+    <div class="cell"><div class="chip">Resolve duplicate registration; better handling of MDS timing edge cases</div></div>
+    <div class="cell"><div class="chip">Companies House API — verify the company at registration, remove the manual doc upload</div></div>
+    <div class="cell"><div class="chip">Stronger field validation — SIC, CH ref, email, large-to-small timing controls</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip">Producer portal — let large producers see and verify BCS-submitted data; GOV.UK One Login replaces the static PIN</div></div>
+    <div class="cell"><div class="chip">Bring delegation in-service — time-bound, digitally tracked within NPWD</div></div>
+  </div>
+
+</div>
+
+<!-- ══ USER NEEDS ══ -->
+<div class="needs-wrap">
+  <h2 class="needs-h">User needs at registration <span class="needs-key"><span class="ev ev-v">Validated</span> in discovery · <span class="ev ev-h">Hypothesis</span> to test</span></h2>
+  <div class="needs-grid">
+    <div class="need"><span class="need-who">Producer</span>Register once and carry one identity across batteries, packaging and WEEE<span class="ev ev-h">Hypothesis</span></div>
+    <div class="need"><span class="need-who">Large portable</span>See and verify what my BCS registered on my behalf<span class="ev ev-h">Hypothesis</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Full registration management — view, approve / reject and edit producers, ABTO / ABEs and schemes<span class="ev ev-v">Validated</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Verify compliance-scheme data quality at source<span class="ev ev-v">Validated</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Identify producers misclassifying large → small, and catch small producers over the 1-tonne threshold<span class="ev ev-v">Validated</span></div>
+    <div class="need"><span class="need-who">Regulator</span>Integrated charging with easily updateable fee structures<span class="ev ev-v">Validated</span></div>
+  </div>
+</div>
+
+<!-- ══ MENTAL MODEL (below the blueprint) ══ -->
+<div class="mm-wrap">
+  <details class="mm">
+    <summary><span class="mm-tag">Mental model</span> Why batteries registration is three doorways into one old system</summary>
+    <div class="mm-body">
+      <h3>Three routes, one 2013-era system</h3>
+      <p>Registration splits three ways. <strong>Small portable</strong> self-register in NPWD via a 4-step wizard, pay £30 by WorldPay, and <strong>auto-approve</strong> with no regulator review — registration and POM in one go. <strong>Large portable</strong> never touch NPWD: their <strong>BCS</strong> registers them in bulk via a 9-tab 2013 Member Detail Submission (MDS) Excel, where one error fails the whole 176-member file and member data only applies <strong>overnight</strong> after acceptance — the producer can't see or verify their own record. <strong>Industrial / automotive</strong> register directly within 28 days but are <strong>OPSS-approved</strong>, outside the EA's view, and pay no EA fee. Across all three: a static 6-digit PIN (no MFA), no Companies House API (CH refs typed in, unverified), delegation on a paper LIT-10397 form, and a BPRN that doesn't carry across batteries, packaging and WEEE. See the <a href="AS-IS_stage4.html">Stage 4 POM-reporting detail</a> for what these same producers do next.</p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>EPR for Batteries · AS-IS Stage 3 detailed blueprint.</strong>
+  The full breakdown of the Registration phase, mapped step by step — a superset of the Stage 3 column in the <a href="../AS-IS_epr_batteries_blueprint.html#blueprint">end-to-end batteries blueprint</a>. Use the <strong>View route</strong> toggle to focus on small portable, large portable (BCS) or industrial / automotive. Capability chips link to the <a href="../../../shared/capabilities.html">37-capability matrix</a>. Activities reflect the current service; user needs are drawn from the discovery evidence base (validated and hypothesis) — see <strong>User needs at registration</strong> above.
+</footer>
+
+<script>
+/* ─── Producer-route toggle (All / Small portable / Large portable / Ind-auto) ─── */
+function setRoute(route) {
+  document.body.classList.remove('view-all','view-sp','view-lp','view-ai');
+  document.body.classList.add('view-' + route);
+  ['all','sp','lp','ai'].forEach(r => {
+    const b = document.getElementById('vt-' + r);
+    if (b) { b.classList.toggle('on', r === route); b.setAttribute('aria-pressed', String(r === route)); }
+  });
+  if (window.location.hash !== '#' + route) history.replaceState(null, '', '#' + route);
+}
+/* Respect hash on load (e.g. #lp opens the large-portable route directly) */
+(function(){
+  const h = (window.location.hash || '').replace('#','');
+  if (['sp','lp','ai'].includes(h)) setRoute(h);
+})();
+</script>
+
+</body>
+</html>
