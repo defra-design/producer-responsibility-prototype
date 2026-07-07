@@ -15,7 +15,7 @@ html { scroll-behavior:smooth; }
   --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
   --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
   --stage:#0e7490; --stage-dark:#0a4d5c; --stage-tint:#ecfeff;
-  --col-min:252px; --label-w:178px;
+  --col-min:252px; --label-w:178px; --cols:6;
   --font:'DM Sans','Helvetica Neue',sans-serif;
 }
 
@@ -44,6 +44,7 @@ body.idp-onelogin [data-idp="gg"] { display:none !important; }
 /* ─── ACCOUNT-MODEL TOGGLE (Lean on Defra ID / Manage Waste layer) ─── */
 body.hub-defraid [data-hub="managewaste"] { display:none !important; }
 body.hub-managewaste [data-hub="defraid"] { display:none !important; }
+body.hub-managewaste { --cols:7; } /* the Manage Waste dashboard adds a phase column */
 
 /* ─── KEY TAKEAWAY ─── */
 .takeaway { background:linear-gradient(180deg,#f0fdff,#fff); border-bottom:1px solid #e5e7eb; padding:14px 20px 15px; }
@@ -61,7 +62,7 @@ body.hub-managewaste [data-hub="defraid"] { display:none !important; }
 .takeaway details p { margin-top:8px; }
 
 /* ─── LEGEND ─── */
-.legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:10px 20px; min-width:calc(var(--label-w) + 6 * var(--col-min)); }
+.legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:10px 20px; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); }
 .legend-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
 .legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; }
 .db { display:inline-block; font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; line-height:1.4; white-space:nowrap; }
@@ -81,7 +82,7 @@ body.hub-managewaste [data-hub="defraid"] { display:none !important; }
 .canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
 
 /* Step header row */
-.step-hdr { display:flex; min-width:calc(var(--label-w) + 6 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr { display:flex; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); position:sticky; top:0; z-index:80; }
 .step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
 .step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
 .sh { flex:1; min-width:var(--col-min); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
@@ -91,7 +92,7 @@ body.hub-managewaste [data-hub="defraid"] { display:none !important; }
 .sh-route { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.24); padding:1px 6px; border-radius:3px; margin-top:6px; }
 
 /* Lane rows */
-.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 6 * var(--col-min)); }
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); }
 .lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
 .lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
 .lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
@@ -108,7 +109,7 @@ body.hub-managewaste [data-hub="defraid"] { display:none !important; }
 .lane-reex    { background:#effcfb; } .lane-reex    .lane-lbl { border-right-color:#14b8a6; } .lane-reex    .lane-lbl-t { color:#115e59; }
 
 /* Line of visibility */
-.lov { display:flex; min-width:calc(var(--label-w) + 6 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov { display:flex; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
 .lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
 .lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
 .lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
@@ -198,7 +199,7 @@ footer a { color:var(--g-blue); }
     <div class="takeaway-icon">★</div>
     <details class="takeaway-details">
       <summary><strong>Defra ID captures the foundational identity, organisation and role data once.</strong> On handover the service inherits it and asks only for its own delta.<span class="ta-more">Read more</span></summary>
-      <p>On handover, Packaging EPR <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles — and asks only for what is genuinely service-specific. A dedicated Waste &amp; Circular dashboard isn't needed yet: the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool. The same foundation hands straight over into <strong>other Circular Economy services</strong> — such as <strong>ReEx (Record reprocessed or exported packaging waste)</strong> — each a separate relying party that inherits the same identity, organisation and roles and asks only for its own delta (bottom lane).</p>
+      <p>On handover, Packaging EPR <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles — and asks only for what is genuinely service-specific. Today the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool; whether a dedicated Waste &amp; Circular dashboard is needed on top is an <strong>open question to test</strong> (compare the two via the Account model toggle). The same foundation hands straight over into <strong>other Circular Economy services</strong> — such as <strong>ReEx (Record reprocessed or exported packaging waste)</strong> — each a separate relying party that inherits the same identity, organisation and roles and asks only for its own delta (bottom lane).</p>
     </details>
   </div>
 </div>
@@ -229,6 +230,7 @@ footer a { color:var(--g-blue); }
     <div class="sh" style="background:#0f766e"><div class="sh-num">STEP 3</div><div class="sh-name">Set up Your Defra account</div><span class="sh-route">Personal</span></div>
     <div class="sh" style="background:#6d28d9"><div class="sh-num">STEP 4</div><div class="sh-name">Add your organisation</div><span class="sh-route">Business path</span></div>
     <div class="sh" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Handover to the service</div><span class="sh-route">Redirect + claims</span></div>
+    <div class="sh" data-hub="managewaste" style="background:#6d28d9"><div class="sh-num">CE LAYER</div><div class="sh-name">Manage Waste dashboard</div><span class="sh-route">Domain home · extra hop</span></div>
     <div class="sh" style="background:#166534"><div class="sh-num">STEP 6</div><div class="sh-name">In the service</div><span class="sh-route">Access granted · RPD / ReEx</span></div>
   </div>
 
@@ -240,6 +242,7 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip">Accept the privacy notice &amp; T&amp;Cs → choose <strong>account type</strong> (individual, or business / organisation) → give personal details → set a memorable word → <strong>Check your answers</strong> → Confirm</div></div>
     <div class="cell"><div class="chip">(Representing a business) Choose the <strong>organisation type</strong> — sole trader, Companies House company, non-UK organisation or charity — provide the company / charity number, confirm the <strong>registered address</strong>, and add business contact details</div></div>
     <div class="cell"><div class="chip">On confirm, the user is <strong>automatically redirected back</strong> to the Packaging EPR service they started from — no second sign-in</div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip">Land on the <strong>Manage Waste dashboard</strong> — all your waste services, obligations and deadlines in one place; open the service you need</div></div>
     <div class="cell"><div class="chip">Land in the service. Answer any <strong>service-specific questions</strong> to finalise, or go straight to the dashboard</div></div>
   </div>
 
@@ -251,6 +254,7 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip">"Your Defra account" set-up journey — terms, account-type, details, memorable word, and a Check-your-answers screen</div></div>
     <div class="cell"><div class="chip">Organisation set-up screens, with a <strong>Companies House</strong> company lookup</div></div>
     <div class="cell"><div class="chip">Brief redirect → the service's own entry screen</div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip"><strong>Manage Waste dashboard</strong> — "Your waste services" tiles, cross-regime obligations &amp; deadlines, unified notifications</div></div>
     <div class="cell"><div class="chip">Packaging EPR interface (EPR eligibility / setup screens only where needed)</div></div>
   </div>
 
@@ -263,10 +267,11 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-org">Organisation</span> Type sets the path — <strong>Sole trader</strong> · <strong>Companies House company</strong> · <strong>Non-UK org</strong> · <strong>Charity</strong> — each with its own fields</div><div class="chip"><span class="db db-org">Organisation</span> Company: <strong>Company Registration Number</strong> (8-char alphanumeric, e.g. <code>AC012345</code>) → name, type &amp; registered address pulled from <strong>Companies House</strong> (manual address only if CH holds none). Charity: nation (E&amp;W / Scotland / NI) + charity number + name</div><div class="chip"><span class="db db-org">Organisation</span> Main business contact (telephone + email) · a reusable <strong>Address object</strong> across personal / business / charity · <em>surfaced &amp; reused</em> by every service the org uses</div></div>
     <div class="cell">
       <div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-role">Roles</span> <strong>Account role</strong> (Admin / Standard) · <strong>Service entitlement</strong> granted (e.g. UK REACH, IPAFFS, EPR, ReEx) · <strong>Service role</strong> (e.g. REACH Manager, Certifier, Reprocessor, Approved Person)</div>
-      <div class="chip" data-hub="defraid"><span class="own own-id">Defra ID owns</span> <span class="db db-svc">Routing</span> Waste services appear directly under <strong>"Your services"</strong> on Your Defra account, routing straight to each sub-service — <strong>no separate Manage Waste layer</strong> at first (lean model)</div>
+      <div class="chip" data-hub="defraid"><span class="own own-id">Defra ID owns</span> <span class="db db-svc">Routing</span> Waste services appear directly under <strong>"Your services"</strong> on Your Defra account, routing straight to each sub-service — <strong>no separate Manage Waste layer</strong> in this model</div>
       <div class="chip" data-hub="managewaste"><span class="own own-mw">Manage Waste owns</span> <span class="db db-svc">CE participation</span> Which producer-responsibility regimes the org is in scope for / enrolled in (packaging · batteries · ReEx), scheme membership, and the <strong>"Your waste services"</strong> routing — the CE domain layer, <em>not</em> operational data</div>
       <div class="chip"><span class="db db-inherit">Handover payload</span> The minimal claims to route the user into <strong>any</strong> sub-service: <strong>authenticated identity + acting organisation + roles / entitlement</strong>. <strong>No sub-service data needed</strong> — the account layer (Defra ID<span data-hub="managewaste"> + Manage Waste</span>) needs nothing about ReEx, Batteries or POM to hand over successfully</div>
     </div>
+    <div class="cell" data-hub="managewaste"><div class="chip"><span class="own own-mw">Manage Waste owns</span> <span class="db db-svc">CE view</span> Surfaces the cross-regime view — participation, obligations, deadlines — the dashboard <strong>reads</strong> operational data from each sub-service to display it, but does <em>not</em> own it</div></div>
     <div class="cell"><div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Service-specific</span> Only the delta the account layer (Defra ID<span data-hub="managewaste"> / Manage Waste</span>) doesn't hold — e.g. <strong>EPR eligibility, reporting route, POM</strong> (RPD); <strong>accreditation, sites, PRN / PERN</strong> (ReEx). Captured, stored &amp; surfaced <strong>inside the sub-service</strong></div></div>
   </div>
 
@@ -284,6 +289,7 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip">Creates the canonical <strong>person record</strong>; links it to the authenticated identity; issues the Contact Support ID</div></div>
     <div class="cell"><div class="chip">Creates / links the canonical <strong>organisation record</strong>; validates against <strong>Companies House</strong>; sets this user as <strong>Account Administrator</strong></div></div>
     <div class="cell"><div class="chip">Issues the <strong>service entitlement</strong> and assembles the identity + organisation + role <strong>claims</strong> for handover</div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip">Not involved — the identity, organisation and role claims were already issued at handover; the dashboard <strong>trusts</strong> them, no re-authentication</div></div>
     <div class="cell"><div class="chip">Not involved in service-specific data — remains the <strong>source of truth</strong> for identity, organisation and roles</div></div>
   </div>
 
@@ -295,7 +301,8 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip">The person profile is now <strong>reusable across every Defra service</strong> — captured once, never re-keyed</div></div>
     <div class="cell"><div class="chip">Person ↔ organisation link set; the Admin can later <strong>invite members</strong> and use <strong>"Give service access"</strong> to assign roles</div></div>
     <div class="cell"><div class="chip"><strong>OIDC redirect</strong> carries identity + acting-organisation + roles to Packaging EPR; the service now appears under <strong>"Your services"</strong></div></div>
-    <div class="cell"><div class="chip">Ongoing access via <strong>"Your services"</strong> on the Defra ID landing page — <strong>no separate Waste &amp; Circular dashboard needed</strong></div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip"><strong>Second hop</strong> — from a dashboard tile the user opens a service; the same identity + acting-organisation + role claims are carried on into the chosen sub-service</div></div>
+    <div class="cell"><div class="chip" data-hub="defraid">Ongoing access via <strong>"Your services"</strong> on the Defra ID landing page — <strong>no separate Waste &amp; Circular dashboard in this model</strong></div><div class="chip" data-hub="managewaste">Ongoing access via the <strong>Manage Waste dashboard</strong> — the CE domain home that aggregates your waste services, obligations and deadlines</div></div>
   </div>
 
   <!-- LANE: Packaging EPR inherits -->
@@ -306,6 +313,7 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> name, email, phone and address — <strong>never re-asked</strong></div></div>
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> the <strong>validated organisation</strong> and the user's role in it — <strong>never re-asked</strong></div></div>
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> identity + organisation + role <strong>claims</strong> — a trusted, pre-validated context</div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip"><span class="db db-inherit">Inherits</span> reached via its <strong>dashboard tile</strong> — same inherited identity, org &amp; roles; nothing re-keyed</div></div>
     <div class="cell"><div class="chip">Asks <strong>only</strong> the service-specific delta — eligibility, reporting route, POM (the EPR "Service setup" step)</div></div>
   </div>
 
@@ -317,6 +325,7 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> name, email, phone and address — <strong>never re-asked</strong></div></div>
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> the <strong>validated organisation</strong> and the user's role in it (e.g. Reprocessor / Exporter / Approved Person) — <strong>never re-asked</strong></div></div>
     <div class="cell"><div class="chip"><span class="db db-inherit">Inherits</span> the same identity + organisation + role <strong>claims</strong> — ReEx is a <strong>separate registered relying party</strong>, so it gets its <em>own</em> OIDC handover, exactly like Packaging EPR / RPD</div></div>
+    <div class="cell" data-hub="managewaste"><div class="chip"><span class="db db-inherit">Inherits</span> also opened from the <strong>dashboard</strong> — same inherited context, its own delta</div></div>
     <div class="cell"><div class="chip">Asks <strong>only</strong> the ReEx-specific delta — <strong>reprocessor / exporter accreditation</strong>, accredited site(s), material categories &amp; tonnage band, sampling &amp; evidence, and <strong>PRN / PERN issuance</strong> setup</div></div>
   </div>
 
@@ -330,15 +339,14 @@ footer a { color:var(--g-blue); }
       <h3>Don't conflate the three layers</h3>
       <p><strong>Identity</strong> (GOV.UK One Login, strategic / Government Gateway, today) authenticates the <em>person</em>. <strong>Defra ID — "Your Defra account"</strong> is the <em>account hub</em>: it links person ↔ organisation ↔ service access, roles and delegation. The <strong>service</strong> (Packaging EPR and other EPR tools) is a standalone app that trusts Defra ID for who-you-are, which-org and what-role.</p>
       <p>A "Waste &amp; Circular dashboard" and the "Your Defra account" page sit at <em>different</em> layers. Defra ID <em>is</em> the hub — so the real question isn't "hub vs no hub", it's "do we need a domain-level home on top of it <em>yet</em>?"</p>
-      <h3>Recommendation — lean on Defra ID, defer the dashboard</h3>
-      <p>Leverage "Your Defra account" as the hub now (matches the TO-BE principle of <em>do less, reduce duplication</em>). Build a Waste &amp; Circular dashboard only when a real trigger appears:</p>
+      <h3>Open question — lean on Defra ID vs a Manage Waste layer</h3>
+      <p>Two options, shown side by side via the <strong>Account model</strong> toggle (top right) — <em>not</em> a recommendation. <strong>Lean on Defra ID</strong> — Defra ID owns identity, org and roles and lists the waste services directly under "Your services", so handover goes straight into the sub-service, no extra layer. <strong>Manage Waste layer</strong> — a CE domain service that owns participation &amp; routing and adds a <strong>Manage Waste dashboard phase</strong> (an <em>extra hop</em>) between handover and the sub-service; it would be a thin overlay on Defra ID, not a replacement.</p>
+      <p><strong>Hypothesis to test:</strong> that "Your services" on Defra ID is a sufficient home and no Manage Waste layer is needed at MVP. Signals that would challenge it — to explore in research, not decide here:</p>
       <ul>
         <li><strong>Cross-regime aggregation</strong> — a user obligated under packaging <em>and</em> batteries wants one combined view of obligations, deadlines and status. Defra ID lists services; it doesn't aggregate their content.</li>
         <li><strong>Cross-service tasks that belong to no single tool</strong> — "which regimes am I in scope for?", a combined compliance calendar, cross-regime notifications.</li>
         <li><strong>"Your services" clutter</strong> — if the tile list stops scaling or the mental model confuses users.</li>
       </ul>
-      <p>If built, it should be a <em>thin overlay</em> on Defra ID, never a replacement for it.</p>
-      <p>Use the <strong>Account model</strong> toggle (top right) to compare the two on the Data &amp; ownership lane: <strong>Lean on Defra ID</strong> (default — Defra ID owns identity, org, roles <em>and</em> lists the waste services directly under "Your services", no extra layer) versus a <strong>Manage Waste</strong> domain layer that owns CE participation &amp; routing. "Manage Waste service" here <em>is</em> that thin overlay — the same idea as a Waste &amp; Circular home, named for what it owns rather than a dashboard screen. Start lean; switch on the layer only when a trigger above earns it.</p>
       <h3>Fact vs hypothesis · open questions</h3>
       <p><strong>Fact:</strong> the landing page, "Your services" and admin-driven role assignment exist today; the service is redirected back after account creation. <strong>Hypothesis (needs UR):</strong> that "Your services" is a sufficient home for producers / schemes; that no cross-regime aggregation is needed at MVP. <strong>Open:</strong> does Defra ID's "Give service access" support the compliance-scheme "acting-for-member, legal accountability retained" model, or only simple roles? What claims can the handover carry? What is the return journey after a service task?</p>
     </div>
