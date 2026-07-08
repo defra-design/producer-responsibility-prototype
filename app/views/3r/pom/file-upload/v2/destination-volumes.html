@@ -31,7 +31,7 @@
       id: "england-volume",
       name: "england-volume",
       label: {
-        text: "Amount of packaging"
+        text: "Proportion of packaging"
       },
       classes: "govuk-input--width-3 destination-weight-input",
       suffix: { text: "%" },
@@ -55,7 +55,7 @@
       id: "northern-ireland-volume",
       name: "northern-ireland-volume",
       label: {
-        text: "Amount of packaging"
+        text: "Proportion of packaging"
       },
       classes: "govuk-input--width-3 destination-weight-input",
       suffix: { text: "%" },
@@ -79,7 +79,7 @@
       id: "scotland-volume",
       name: "scotland-volume",
       label: {
-        text: "Amount of packaging"
+        text: "Proportion of packaging"
       },
       classes: "govuk-input--width-3 destination-weight-input",
       suffix: { text: "%" },
@@ -103,7 +103,7 @@
       id: "wales-volume",
       name: "wales-volume",
       label: {
-        text: "Amount of packaging"
+        text: "Proportion of packaging"
       },
       classes: "govuk-input--width-3 destination-weight-input",
       suffix: { text: "%" },
@@ -151,6 +151,9 @@
     {% endif %}
 
     <form method="post" action="/3r/pom/file-upload/v2/{{ pageSlug }}-answer" novalidate data-reported-weight="{{ reportedWeight or 0 }}">
+      {% if fromChange %}
+        <input type="hidden" name="change" value="1">
+      {% endif %}
 
       {{ govukCheckboxes({
         name: "destination-nations",
@@ -276,7 +279,7 @@
       var kgAmount = reportedWeight * (Math.abs(percentDelta) / TOTAL_PERCENT)
       var kgText = ' (' + formatKg(kgAmount) + ' kg)'
       if (isOver) {
-        return typedPercent + '% over' + kgText + '. The amounts entered add up to more than 100%.'
+        return typedPercent + '% over' + kgText + '. The proportions entered add up to more than 100%.'
       }
       return typedPercent + '% left' + kgText + '.'
     }

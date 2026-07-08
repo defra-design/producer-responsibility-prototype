@@ -2465,7 +2465,7 @@ function destinationReportedInsetHtml (step) {
   if (!weight) return ''
   return 'From the <strong>' + formatDestinationWeight(weight) + ' kg</strong> of ' +
     step.summaryGroup.toLowerCase() + ' ' + step.materialLabel.toLowerCase() +
-    ' reported, enter the amount that ended up in each UK nation.'
+    ' reported, enter the proportion that ended up in each UK nation.'
 }
 
 function destinationQuestionHeading (summaryGroup, materialLabel) {
@@ -2551,7 +2551,7 @@ function buildDestinationSummary (sessionData) {
       value: { html: formatDestinationValue(sessionData, step.slug) },
       actions: {
         items: [{
-          href: `/${fileUploadV2Base}/${step.slug}`,
+          href: `/${fileUploadV2Base}/${step.slug}?change=1`,
           text: 'Change',
           visuallyHiddenText: step.materialLabel + ' for ' + step.summaryGroup
         }]
@@ -2569,7 +2569,14 @@ function buildDestinationSummary (sessionData) {
   })
 }
 
-function getDestinationNextPath (currentSlug) {
+function isDestinationChangeRequest (request) {
+  return request.query.change === '1' || request.body.change === '1'
+}
+
+function getDestinationNextPath (currentSlug, fromChange) {
+  if (fromChange) {
+    return `/${fileUploadV2Base}/destination-check-answers`
+  }
   var currentIndex = destinationVolumeSteps.findIndex(function (step) {
     return step.slug === currentSlug
   })
@@ -2583,6 +2590,8 @@ destinationVolumeSteps.forEach(function (step, stepIndex) {
   router.get('/pom/file-upload/v2/' + step.slug, function (request, response) {
     var errorKey = 'error-' + step.slug
     var hasTotalError = !!request.session.data[errorKey]
+    var fromChange = isDestinationChangeRequest(request)
+
     response.render('3r/pom/file-upload/v2/destination-volumes', {
       pageSlug: step.slug,
       sessionPrefix: step.slug,
@@ -2595,22 +2604,25 @@ destinationVolumeSteps.forEach(function (step, stepIndex) {
       progressCurrent: stepIndex + 1,
       progressTotal: destinationVolumeSteps.length,
       hasTotalError: hasTotalError,
-      totalErrorMessage: hasTotalError ? 'The amounts entered must add up to 100% or less' : null
+      totalErrorMessage: hasTotalError ? 'The proportions entered must add up to 100% or less' : null,
+      fromChange: fromChange
     })
   })
 
   router.post('/pom/file-upload/v2/' + step.slug + '-answer', function (request, response) {
     var errorKey = 'error-' + step.slug
+    var fromChange = isDestinationChangeRequest(request)
     var allocated = getDestinationAllocatedPercent(request)
     saveDestinationVolumes(request, step.slug)
 
     if (allocated > 100) {
       request.session.data[errorKey] = true
-      return response.redirect(`/${fileUploadV2Base}/${step.slug}`)
+      return response.redirect(`/${fileUploadV2Base}/${step.slug}` + (fromChange ? '?change=1' : ''))
     }
 
     delete request.session.data[errorKey]
-    return response.redirect(getDestinationNextPath(step.slug))
+    delete request.session.data.change
+    return response.redirect(getDestinationNextPath(step.slug, fromChange))
   })
 })
 
