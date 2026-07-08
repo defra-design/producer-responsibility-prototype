@@ -37,7 +37,7 @@
  table.grid thead th{position:sticky;top:0;background:#fff;}
 </style></head><body>
 <h1>EPR packaging analysis</h1>
-<nav class="pagenav"><button type="button" data-target="summary" class="active">Summary</button><button type="button" data-target="length">Median length</button><button type="button" data-target="c7">Lines per report</button><button type="button" data-target="c8">By route</button><button type="button" data-target="c9">By size</button><button type="button" data-target="c10">Complexity</button><button type="button" data-target="cc">Country flows</button><button type="button" data-target="lc">Activity × material</button><button type="button" data-target="c1">Material share</button><button type="button" data-target="c2">Material shift (full)</button><button type="button" data-target="c5">Material shift (recent)</button><button type="button" data-target="c3">Producer change</button><button type="button" data-target="c4">Change bands</button></nav>
+<nav class="pagenav"><button type="button" id="tab-summary" data-target="summary" class="active">Summary</button><button type="button" id="tab-length" data-target="length">Median length</button><button type="button" id="tab-c7" data-target="c7">Lines per report</button><button type="button" id="tab-c8" data-target="c8">By route</button><button type="button" id="tab-c9" data-target="c9">By size</button><button type="button" id="tab-c10" data-target="c10">Complexity</button><button type="button" id="tab-cc" data-target="cc">Country flows</button><button type="button" id="tab-lc" data-target="lc">Activity × material</button><button type="button" id="tab-c1" data-target="c1">Material share</button><button type="button" id="tab-c2" data-target="c2">Material shift (full)</button><button type="button" id="tab-c5" data-target="c5">Material shift (recent)</button><button type="button" id="tab-c3" data-target="c3">Producer change</button><button type="button" id="tab-c4" data-target="c4">Change bands</button></nav>
 <section id="page-summary" class="page active">
 <h2>Executive summary</h2>
 <table class='exec'><thead><tr><th>Metric</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th>Unique organisations</th><td>6,062</td><td>7,878</td><td>7,640</td></tr><tr class="sub"><th>— Large</th><td>6,061</td><td>7,210</td><td>7,012</td></tr><tr class="sub"><th>— Small</th><td>1</td><td>674</td><td>634</td></tr><tr><th>Submissions</th><td>717</td><td>1,186</td><td>885</td></tr><tr class="sub"><th>— by CSO</th><td>48</td><td>38</td><td>34</td></tr><tr class="sub"><th>— by Direct producers</th><td>669</td><td>1,148</td><td>851</td></tr><tr><th>Individual reports</th><td>11,789</td><td>15,078</td><td>14,250</td></tr><tr><th>Rows of data</th><td>152,372</td><td>205,036</td><td>207,596</td></tr></tbody></table>
@@ -349,16 +349,24 @@ if(YOY && D.bandLabels.length){
 
 // tab switching — resize each chart when its page is first shown, because
 // Chart.js builds canvases at zero size inside hidden (display:none) sections.
-function showPage(key){
+function showPage(key, setHash){
+ if(!document.getElementById('page-'+key)) return;
  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active', s.id==='page-'+key));
  document.querySelectorAll('nav.pagenav button').forEach(b=>b.classList.toggle('active', b.dataset.target===key));
+ if(setHash!==false){ try{ history.replaceState(null,'','#'+key); }catch(e){ location.hash=key; } }
  requestAnimationFrame(()=>{
   document.querySelectorAll('#page-'+key+' canvas').forEach(cv=>{
    const ch = Chart.getChart(cv); if(ch) ch.resize();
   });
  });
 }
+function keyFromHash(){ return (location.hash||'').replace(/^#(page-|tab-)?/,''); }
 document.querySelectorAll('nav.pagenav button').forEach(
   b => b.addEventListener('click', () => showPage(b.dataset.target)));
+window.addEventListener('hashchange', () => {
+  var k = keyFromHash(); if(document.getElementById('page-'+k)) showPage(k, false);
+});
+// honour a deep-link hash on load (e.g. epr_analysis.html#cc), else keep first tab
+(function(){ var k = keyFromHash(); if(k && document.getElementById('page-'+k)) showPage(k, false); })();
 
 </script></body></html>
