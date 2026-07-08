@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Destination volumes – {{ serviceName }} – GOV.UK
+  {% if hasTotalError %}Error: {% endif %}Destination volumes – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -25,78 +25,190 @@
 
 {% block content %}
 
+{% set englandHtml %}
+  <div class="destination-weight-row">
+    {{ govukInput({
+      id: "england-volume",
+      name: "england-volume",
+      label: {
+        text: "Amount of packaging"
+      },
+      classes: "govuk-input--width-3 destination-weight-input",
+      suffix: { text: "%" },
+      inputmode: "numeric",
+      spellcheck: false,
+      attributes: {
+        "data-destination-weight-input": "true",
+        "aria-describedby": "england-volume-remaining"
+      },
+      value: data[sessionPrefix + '-england'] if data[sessionPrefix + '-england'] else ''
+    }) }}
+    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="england-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
+      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
+    </p>
+  </div>
+{% endset %}
+
+{% set northernIrelandHtml %}
+  <div class="destination-weight-row">
+    {{ govukInput({
+      id: "northern-ireland-volume",
+      name: "northern-ireland-volume",
+      label: {
+        text: "Amount of packaging"
+      },
+      classes: "govuk-input--width-3 destination-weight-input",
+      suffix: { text: "%" },
+      inputmode: "numeric",
+      spellcheck: false,
+      attributes: {
+        "data-destination-weight-input": "true",
+        "aria-describedby": "northern-ireland-volume-remaining"
+      },
+      value: data[sessionPrefix + '-northern-ireland'] if data[sessionPrefix + '-northern-ireland'] else ''
+    }) }}
+    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="northern-ireland-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
+      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
+    </p>
+  </div>
+{% endset %}
+
+{% set scotlandHtml %}
+  <div class="destination-weight-row">
+    {{ govukInput({
+      id: "scotland-volume",
+      name: "scotland-volume",
+      label: {
+        text: "Amount of packaging"
+      },
+      classes: "govuk-input--width-3 destination-weight-input",
+      suffix: { text: "%" },
+      inputmode: "numeric",
+      spellcheck: false,
+      attributes: {
+        "data-destination-weight-input": "true",
+        "aria-describedby": "scotland-volume-remaining"
+      },
+      value: data[sessionPrefix + '-scotland'] if data[sessionPrefix + '-scotland'] else ''
+    }) }}
+    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="scotland-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
+      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
+    </p>
+  </div>
+{% endset %}
+
+{% set walesHtml %}
+  <div class="destination-weight-row">
+    {{ govukInput({
+      id: "wales-volume",
+      name: "wales-volume",
+      label: {
+        text: "Amount of packaging"
+      },
+      classes: "govuk-input--width-3 destination-weight-input",
+      suffix: { text: "%" },
+      inputmode: "numeric",
+      spellcheck: false,
+      attributes: {
+        "data-destination-weight-input": "true",
+        "aria-describedby": "wales-volume-remaining"
+      },
+      value: data[sessionPrefix + '-wales'] if data[sessionPrefix + '-wales'] else ''
+    }) }}
+    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="wales-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
+      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
+    </p>
+  </div>
+{% endset %}
+
+{% set selectedNations = data[sessionPrefix + '-nations'] if data[sessionPrefix + '-nations'] else [] %}
+{% if selectedNations and selectedNations is string %}
+  {% set selectedNations = [selectedNations] %}
+{% endif %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l govuk-!-display-block govuk-!-margin-bottom-4">Question {{ progressCurrent }} of {{ progressTotal }}: {{ summaryGroup }} {{ materialLabel | lower }} packaging</span>
-
-    <form method="post" action="{{ pageSlug }}-answer" novalidate>
-
-      <fieldset class="govuk-fieldset">
-        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-          <h1 class="govuk-fieldset__heading">{{ questionHeading }}</h1>
-        </legend>
-        <div class="govuk-hint">
-          {{ pageHint }}
-        </div>
-
-      {{ govukInput({
-        id: "england-volume",
-        name: "england-volume",
-        label: {
-          text: "England",
-          classes: "govuk-label--m"
-        },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data[sessionPrefix + '-england'] if data[sessionPrefix + '-england'] else ''
+    {% if hasTotalError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: totalErrorMessage,
+            href: "#destination-nations"
+          }
+        ]
       }) }}
+    {% endif %}
 
-      {{ govukInput({
-        id: "northern-ireland-volume",
-        name: "northern-ireland-volume",
-        label: {
-          text: "Northern Ireland",
-          classes: "govuk-label--m"
+    <span class="govuk-caption-l govuk-!-display-block govuk-!-margin-bottom-2">Question {{ progressCurrent }} of {{ progressTotal }}: {{ summaryGroup }} {{ materialLabel | lower }} packaging</span>
+    <h1 class="govuk-heading-l">{{ questionHeading }}</h1>
+
+    {% if reportedAmountInsetHtml %}
+    <p class="govuk-body-l">
+      {{ reportedAmountInsetHtml | safe }}
+    </p>
+    {% endif %}
+
+    <form method="post" action="/3r/pom/file-upload/v2/{{ pageSlug }}-answer" novalidate data-reported-weight="{{ reportedWeight or 0 }}">
+
+      {{ govukCheckboxes({
+        name: "destination-nations",
+        idPrefix: "destination-nations",
+        fieldset: {
+          legend: {
+            text: questionHeading,
+            classes: "govuk-visually-hidden"
+          }
         },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data[sessionPrefix + '-northern-ireland'] if data[sessionPrefix + '-northern-ireland'] else ''
-      }) }}
-
-      {{ govukInput({
-        id: "scotland-volume",
-        name: "scotland-volume",
-        label: {
-          text: "Scotland",
-          classes: "govuk-label--m"
+        hint: {
+          text: "Select all that apply."
         },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data[sessionPrefix + '-scotland'] if data[sessionPrefix + '-scotland'] else ''
+        errorMessage: { text: totalErrorMessage } if hasTotalError,
+        items: [
+          {
+            value: "england",
+            text: "England",
+            checked: "england" in selectedNations or data[sessionPrefix + '-england'],
+            conditional: {
+              html: englandHtml
+            }
+          },
+          {
+            value: "northern-ireland",
+            text: "Northern Ireland",
+            checked: "northern-ireland" in selectedNations or data[sessionPrefix + '-northern-ireland'],
+            conditional: {
+              html: northernIrelandHtml
+            }
+          },
+          {
+            value: "scotland",
+            text: "Scotland",
+            checked: "scotland" in selectedNations or data[sessionPrefix + '-scotland'],
+            conditional: {
+              html: scotlandHtml
+            }
+          },
+          {
+            value: "wales",
+            text: "Wales",
+            checked: "wales" in selectedNations or data[sessionPrefix + '-wales'],
+            conditional: {
+              html: walesHtml
+            }
+          },
+          {
+            divider: "or"
+          },
+          {
+            value: "do-not-know",
+            text: "I don't know",
+            behaviour: "exclusive",
+            checked: data[sessionPrefix + '-do-not-know'] == 'yes' or "do-not-know" in selectedNations
+          }
+        ]
       }) }}
-
-      {{ govukInput({
-        id: "wales-volume",
-        name: "wales-volume",
-        label: {
-          text: "Wales",
-          classes: "govuk-label--m"
-        },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data[sessionPrefix + '-wales'] if data[sessionPrefix + '-wales'] else ''
-      }) }}
-
-      </fieldset>
 
       {{ govukButton({
         text: "Save and continue"
@@ -106,5 +218,119 @@
 
   </div>
 </div>
+
+<style>
+  .destination-weight-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+  }
+
+  .destination-weight-row .govuk-form-group {
+    margin-bottom: 0;
+  }
+
+  .destination-weight-remaining {
+    margin-bottom: 0;
+    padding-bottom: 7px;
+    white-space: nowrap;
+  }
+
+  .destination-weight-remaining--over {
+    color: #d4351c;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.querySelector('form[data-reported-weight]')
+    if (!form) return
+
+    var TOTAL_PERCENT = 100
+    var reportedWeight = parseInt(form.getAttribute('data-reported-weight'), 10) || 0
+
+    function parsePercent (value) {
+      var cleaned = String(value || '').replace(/%/g, '').replace(/,/g, '').trim()
+      if (!cleaned) return 0
+      var amount = parseFloat(cleaned)
+      return isNaN(amount) ? 0 : amount
+    }
+
+    function formatPercent (amount) {
+      if (Number.isInteger(amount)) return String(amount)
+      return String(Math.round(amount * 10) / 10)
+    }
+
+    function formatKg (amount) {
+      return Math.round(Math.abs(amount)).toLocaleString('en-GB')
+    }
+
+    function getInputs () {
+      return Array.prototype.slice.call(form.querySelectorAll('[data-destination-weight-input="true"]'))
+    }
+
+    function getStatusMessage (percentDelta, isOver) {
+      var typedPercent = formatPercent(Math.abs(percentDelta))
+      var kgAmount = reportedWeight * (Math.abs(percentDelta) / TOTAL_PERCENT)
+      var kgText = ' (' + formatKg(kgAmount) + ' kg)'
+      if (isOver) {
+        return typedPercent + '% over' + kgText + '. The amounts entered add up to more than 100%.'
+      }
+      return typedPercent + '% left' + kgText + '.'
+    }
+
+    function updateRemaining (focusedInput) {
+      var inputs = getInputs()
+      var allocated = inputs.reduce(function (total, input) {
+        return total + parsePercent(input.value)
+      }, 0)
+      var left = TOTAL_PERCENT - allocated
+      var isOver = allocated > TOTAL_PERCENT
+      var message = getStatusMessage(left, isOver)
+
+      inputs.forEach(function (input) {
+        var row = input.closest('.destination-weight-row')
+        var remainingEl = row && row.querySelector('.destination-weight-remaining')
+        if (!remainingEl) return
+
+        var textEl = remainingEl.querySelector('.destination-weight-remaining__text')
+        if (textEl) textEl.textContent = message
+
+        remainingEl.setAttribute('aria-live', isOver ? 'assertive' : 'polite')
+        remainingEl.classList.toggle('destination-weight-remaining--over', isOver)
+        input.setAttribute('aria-invalid', isOver ? 'true' : 'false')
+
+        if (input === focusedInput) {
+          remainingEl.classList.remove('govuk-visually-hidden')
+        } else {
+          remainingEl.classList.add('govuk-visually-hidden')
+        }
+      })
+    }
+
+    form.addEventListener('focusin', function (event) {
+      if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
+      updateRemaining(event.target)
+    })
+
+    form.addEventListener('input', function (event) {
+      if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
+      updateRemaining(event.target)
+    })
+
+    form.addEventListener('focusout', function (event) {
+      if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
+      var row = event.target.closest('.destination-weight-row')
+      var remainingEl = row && row.querySelector('.destination-weight-remaining')
+      if (remainingEl) {
+        remainingEl.classList.add('govuk-visually-hidden')
+        remainingEl.classList.remove('destination-weight-remaining--over')
+        remainingEl.setAttribute('aria-live', 'polite')
+      }
+    })
+  })
+</script>
 
 {% endblock %}
