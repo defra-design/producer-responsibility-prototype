@@ -44,6 +44,8 @@ h2.section { font-size:14px; font-weight:700; text-transform:uppercase; letter-s
 .b-cond { background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; }
 .b-src  { background:#ccfbf1; color:#115e59; border:1px solid #5eead4; }
 .b-inf  { background:#ffe4e6; color:#9f1239; border:1px solid #fda4af; }
+.b-scr  { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+.b-inh  { background:#cffafe; color:#155e75; border:1px solid #67e8f9; }
 .req-dot { width:7px; height:7px; border-radius:50%; background:#0e7490; display:inline-block; }
 .prov { justify-self:end; align-self:start; }
 
@@ -77,6 +79,7 @@ h2.section { font-size:14px; font-weight:700; text-transform:uppercase; letter-s
 .e-org  { --ec:#6d28d9; --et:#f5f3ff; }
 .e-join { --ec:#b45309; --et:#fffbeb; }
 .e-svc  { --ec:#166534; --et:#f0fdf4; }
+.e-reex { --ec:#0f766e; --et:#f0fdfa; }
 
 /* tables */
 .tbl { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden; font-size:13px; }
@@ -130,6 +133,8 @@ code { font-family:var(--mono); background:#e0f2fe; color:#0c4a6e; padding:1px 4
     <span class="legend-label">Provenance</span>
     <span class="legend-item"><span class="badge b-src">Sourced</span> described in <code>data.md</code></span>
     <span class="legend-item"><span class="badge b-inf">Inferred</span> modelling addition (mine)</span>
+    <span class="legend-item"><span class="badge b-scr">Screen</span> confirmed in the registration screens</span>
+    <span class="legend-item"><span class="badge b-inh">Inherited</span> pulled by ReEx via CustomerSync</span>
     <span class="legend-label" style="margin-left:8px">Key</span>
     <span class="legend-item"><span class="badge b-pk">PK</span> primary key</span>
     <span class="legend-item"><span class="badge b-fk">FK</span> foreign key</span>
@@ -137,7 +142,7 @@ code { font-family:var(--mono); background:#e0f2fe; color:#0c4a6e; padding:1px 4
     <span class="legend-item"><span class="badge b-cond">Cond</span> conditional on org type</span>
     <span class="legend-item"><span class="req-dot"></span> required</span>
   </div>
-  <div class="caveat"><strong>Read the provenance, not just the fields.</strong> Field <em>names</em> and <em>constraints</em> are <span class="badge b-src">Sourced</span> from <code>data.md</code> (itself desk-derived, not validated with Defra ID). Surrogate keys, foreign keys and the two join entities are <span class="badge b-inf">Inferred</span>. <strong>Data types (<code>uuid</code>/<code>enum</code>/<code>string</code>) and all cardinalities are inferred throughout</strong> — see the “To validate” checklist below.</div>
+  <div class="caveat"><strong>Read the provenance, not just the fields.</strong> Field <em>names</em> and <em>constraints</em> are <span class="badge b-src">Sourced</span> from <code>data.md</code> (itself desk-derived, not validated with Defra ID). Surrogate keys, foreign keys and the two join entities are <span class="badge b-inf">Inferred</span>. <strong>Data types (<code>uuid</code>/<code>enum</code>/<code>string</code>) and all cardinalities are inferred throughout</strong> — see the “To validate” checklist below. The registration <strong>screens</strong> (<code>insights/screens/</code>) now corroborate the Defra ID fields, and the model is extended below with the <strong>ReEx “Register new organisation / individual”</strong> submission — showing which fields it <span class="badge b-inh">inherits</span> vs captures.</div>
 
   <!-- ER OVERVIEW -->
   <h2 class="section">Entity–relationship overview</h2>
@@ -153,6 +158,9 @@ erDiagram
   PERSON ||--o{ SERVICE_ACCESS : granted
   ORGANISATION ||--o{ SERVICE_ACCESS : scopes
   SERVICE ||--o{ SERVICE_ACCESS : via
+  PERSON ||--o{ REEX_REGISTRATION : submits
+  ORGANISATION ||--o{ REEX_REGISTRATION : registers
+  REEX_REGISTRATION ||--o{ REEX_PARTNER : has
   IDENTITY_CREDENTIAL {
     string email PK
     string full_name
@@ -203,6 +211,26 @@ erDiagram
     uuid organisation_id FK
     uuid service_id FK
     string service_role
+  }
+  REEX_REGISTRATION {
+    uuid registration_id PK
+    uuid organisation_id FK
+    uuid submitter_person_id FK
+    enum regulator
+    enum activity
+    string reprocessing_site_nations
+    enum partnership_type
+    boolean is_registered_charity
+    boolean on_companies_house
+    string submitter_job_title
+    string confirmation_email
+    enum status
+  }
+  REEX_PARTNER {
+    uuid partner_id PK
+    uuid registration_id FK
+    string partner_name
+    enum partner_type
   }
       </pre>
     </div>
@@ -341,7 +369,59 @@ erDiagram
   <p class="diagram-note" style="padding:8px 2px 0">* the relationship is grounded in <code>data.md</code> (a reusable address, roles per organisation, service access) — but <strong>every cardinality shown is inferred</strong>, and the two join entities are a modelling choice.</p>
 
   <div class="note-box">
-    <strong>Why this matters for handover.</strong> On the OIDC handover, Packaging EPR inherits the <strong>PERSON</strong> (identity), the acting <strong>ORGANISATION</strong> (via <code>ORG_MEMBERSHIP</code>) and the relevant <strong>SERVICE_ACCESS</strong> role — so it never re-collects identity, organisation or address data, and asks only for what is genuinely service-specific.
+    <strong>Why this matters for handover.</strong> On the OIDC handover a service inherits the <strong>PERSON</strong> (identity), the acting <strong>ORGANISATION</strong> (via <code>ORG_MEMBERSHIP</code>) and the relevant <strong>SERVICE_ACCESS</strong> role — and pulls the full organisation + person record via <strong>CustomerSync</strong> — so it never re-collects identity, organisation or address, and asks only for what is genuinely service-specific. <strong>ReEx</strong> below shows exactly that split.
+  </div>
+
+  <!-- REEX -->
+  <h2 class="section">ReEx — Register new organisation / individual</h2>
+  <p class="intro">The Re:Ex "submit your organisation details" form. In TO-BE it <span class="badge b-inh">inherits</span> the <strong>PERSON</strong> and <strong>ORGANISATION</strong> from Defra ID via <strong>CustomerSync</strong> (pre-filled to confirm) and captures only its own <span class="badge b-scr">Screen</span>-validated fields. Today (AS-IS) it re-asks the inherited fields — field-by-field in <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse</a>.</p>
+  <div class="ent-grid">
+
+    <!-- REEX_REGISTRATION -->
+    <div class="ent e-reex">
+      <div class="ent-head"><span class="ent-name">REEX_REGISTRATION</span><span class="ent-tag">ReEx</span></div>
+      <div class="ent-sub">A reprocessor / exporter organisation-details submission, pending regulator approval</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">registration_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ ORGANISATION · name, CRN &amp; registered address pulled via CustomerSync (AS-IS re-asks all three)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">submitter_person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ PERSON · name, email &amp; telephone pulled via CustomerSync (AS-IS re-asks)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">regulator</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">EA · NIEA · SEPA · NRW — derivable from the registered-address nation</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">activity</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Reprocessing · Exporting · Both (neither → not required to register)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">reprocessing_site_nations</span><span class="f-type">set</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">England · Scotland · Wales · NI (tick all that apply)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partnership_type</span><span class="f-type">enum</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Limited partnership · LLP · None → drives REEX_PARTNER</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">submitter_job_title</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">The one genuinely new personal field — not held by Defra ID</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">confirmation_email</span><span class="f-type">string</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Optional — sends a copy of the answers</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">is_registered_charity</span><span class="f-type">boolean</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; derivable from <code>ORGANISATION.organisation_type</code> (charity → exempt exit)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">on_companies_house</span><span class="f-type">boolean</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; known from ORGANISATION (CRN present)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">status</span><span class="f-type">enum</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Pending · Approved — the regulator signs in (Entra) to approve</div></div>
+      </div>
+    </div>
+
+    <!-- REEX_PARTNER -->
+    <div class="ent e-reex">
+      <div class="ent-head"><span class="ent-name">REEX_PARTNER</span><span class="ent-tag">ReEx</span></div>
+      <div class="ent-sub">A named partner in a partnership registration · one row per partner (add another)</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">partner_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">registration_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ REEX_REGISTRATION</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partner_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Full name of the company or individual partner</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partner_type</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Company partner · Individual partner</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section" style="font-size:16px;margin-top:20px">Inherited vs captured by ReEx</h2>
+  <table class="tbl">
+    <thead><tr><th>Inherited from Defra ID <span class="badge b-inh">via CustomerSync</span> — confirm, don't re-enter</th><th>Captured by ReEx <span class="badge b-scr">Screen</span> — genuinely new</th></tr></thead>
+    <tbody>
+      <tr><td>Organisation / company name · trading name · CRN · registered address · organisation type (charity / Companies-House-registered)</td><td>Regulator / nation · reprocessing vs exporting · reprocessing-site nations</td></tr>
+      <tr><td>Submitter name · email · telephone</td><td>Partnership type + partner names · submitter job title · confirmation email</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box" style="border-left:4px solid #0891b2;background:#ecfeff">
+    <strong>Update · Tech Arch proposal (July 2026, draft).</strong> <code>insights/TA-proposal.md</code> ("W&amp;CE Manage Account") splits this model across two systems, phased. <strong>Defra ID</strong> keeps the <strong>identity</strong> half — <code>PERSON</code>, <code>IDENTITY_CREDENTIAL</code>, identity proofing and Companies House validation. The <strong>authorisation</strong> half — <code>ORG_MEMBERSHIP</code>, <code>SERVICE_ACCESS</code> and the organisation store (incl. <strong>org↔org relationships</strong>, lifecycle &amp; audit) — moves to a central <strong>Manage Account</strong> service from <strong>Phase 2</strong> (Phase 1 keeps roles in Defra ID / CIDM). Manage Account becomes the <strong>authorisation source of truth</strong> and <em>references</em> identifiers from Defra ID + Entra without re-proving them; services then read effective roles from it (<strong>API / extended JWT / hybrid — TBC</strong>), datastore likely relational (ADR pending; MongoDB is the CDP default). <strong>Regulators</strong> authenticate via <strong>Microsoft Entra ID</strong>, per-service — not modelled here (Defra ID = organisation users only). Several checklist items below now have TA direction (the role split, multi-org acting, delegation, and which claims carry).
   </div>
 
   <!-- TO VALIDATE -->
@@ -357,6 +437,8 @@ erDiagram
     <label class="v-item"><input type="checkbox"><span class="v-txt">Does Defra ID support <strong>delegation / intermediary</strong> access where a compliance scheme acts for a producer with <strong>legal accountability retained</strong> by the producer? (ties to the CSO model)</span></label>
     <label class="v-item"><input type="checkbox"><span class="v-txt">Which of these fields are exposed as <strong>claims on the OIDC handover</strong> to a service?</span></label>
     <label class="v-item"><input type="checkbox"><span class="v-txt">Is the model <strong>missing</strong> anything Defra ID holds — audit trail, verification flags, status, timestamps, soft-delete?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt"><strong>ReEx / CustomerSync:</strong> does CustomerSync expose the full <strong>organisation record</strong> (name, CRN, registered address) to a service, or only identity claims? (Determines whether the <span class="badge b-inh">inherited</span> fields above can really be pre-filled.)</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt"><strong>ReEx:</strong> should <strong>partnership structure + partners</strong> and <strong>reprocessing-site nations</strong> live in ReEx, or move to the central account (Manage Account org↔org relationships / a shared sites entity)?</span></label>
   </div>
 
   <footer>

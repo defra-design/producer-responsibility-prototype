@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account-to-service — screen by screen (One Login · Defra ID · ReEx)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--font:'GDS Transport',Arial,system-ui,sans-serif;--ink:#0b0c0c;--muted:#505a5f;--line:#dbe1e7;
+  --auth:#4c2c92;--defra:#00703c;--reex:#0f766e;
+  --cap:#1d70b8;--surf:#00703c;--reask:#b3600b;--pre:#00703c;
+  --col:220px;--lbl:150px}
+body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.shell{position:sticky;top:0;z-index:60;background:#0b0c0c;color:#fff}
+.hd{padding:15px 22px 9px}.hd h1{font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.hd p{font-size:12px;color:rgba(255,255,255,0.7);margin-top:3px;max-width:1050px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:0 22px 13px}
+.tg{display:flex;align-items:center;gap:7px}
+.tg-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.5)}
+.seg{display:inline-flex;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:2px}
+.seg button{font-family:var(--font);font-size:12px;font-weight:700;padding:5px 12px;border:none;background:transparent;color:rgba(255,255,255,0.8);cursor:pointer;border-radius:999px}
+.seg button.on{background:#fff;color:#0b0c0c}
+.note{background:#fff3cd;border-left:4px solid #946b00;color:#5c4a00;font-size:12px;padding:8px 22px;line-height:1.5}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 0 40px}
+.board{display:inline-block;min-width:100%}
+.pband{display:flex}
+.pband .sp{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:5;background:#eceef0}
+.pseg{color:#fff;padding:9px 14px;border-right:2px solid #eceef0;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.pseg small{font-weight:400;opacity:0.85;font-size:11px}
+.pseg.auth{background:var(--auth)}.pseg.defra{background:var(--defra)}.pseg.reex{background:var(--reex)}
+.lane{display:flex;align-items:stretch}
+.lbl{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:4;background:#f6f8fa;border-right:2px solid #cfd6dd;border-bottom:1px solid var(--line);padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;display:flex;align-items:center}
+.cell{flex:0 0 var(--col);width:var(--col);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;background:#fff}
+.cell.auth{background:#faf8ff}.cell.defra{background:#f5fbf7}.cell.reex{background:#f3faf9}
+/* step header */
+.sh .cell{padding:8px 10px}
+.sh .n{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#334155;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.sh.auth .n{background:var(--auth)}.sh.defra .n{background:var(--defra)}.sh.reex .n{background:var(--reex)}
+.sh .t{font-size:12.5px;font-weight:700;line-height:1.25;color:#0b0c0c}
+/* screenshot */
+.shot .cell{padding:6px;display:flex;align-items:flex-start;justify-content:center}
+.shot a{display:block;width:100%;border:1px solid #cfd6dd;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,0.12)}
+.shot img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+.shot a:hover{border-color:#0f766e;box-shadow:0 3px 10px rgba(15,23,42,0.22)}
+/* data lane */
+.data .cell{display:flex;flex-direction:column;gap:4px;min-height:70px}
+.chip{font-size:11px;font-weight:600;line-height:1.25;padding:3px 7px;border-radius:4px;display:inline-flex;gap:5px;align-items:flex-start}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;margin-top:4px;flex:0 0 auto;background:currentColor;opacity:0.8}
+.c-cap{background:#e8f1fb;color:var(--cap)}
+.c-surf{background:#e4f2ea;color:var(--surf)}
+.c-reask{background:#fbeeda;color:var(--reask)}
+.c-pre{background:#e4f2ea;color:var(--pre)}
+.c-align{background:#efe7fb;color:#5b21b6}
+.empty{color:#c3c9cf;font-size:16px;align-self:center;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:2px 22px 0;font-size:12px;color:var(--muted);align-items:center}
+.legend .chip{cursor:default}
+.foot{padding:16px 22px 30px;font-size:11.5px;color:var(--muted);line-height:1.6;max-width:1100px}
+.foot code{background:#eef2f6;padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hd">
+    <h1>Account-to-service — screen by screen</h1>
+    <p>The primary journey walked screen-by-screen across <strong>GOV.UK One Login</strong> (auth), <strong>Defra ID</strong> (account) and <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. Screenshots are thumbnails — click to open full size.</p>
+  </div>
+  <div class="bar">
+    <div class="tg"><span class="tg-l">One Login phase</span>
+      <span class="seg"><button id="ol-on" class="on" onclick="setOL(true)">Show</button><button id="ol-off" onclick="setOL(false)">Hide</button></span>
+    </div>
+    <div class="tg"><span class="tg-l">ReEx data</span>
+      <span class="seg"><button id="v-asis" class="on" onclick="setView('asis')">AS-IS · re-asked</button><button id="v-tobe" onclick="setView('tobe')">TO-BE · CustomerSync</button></span>
+    </div>
+  </div>
+</div>
+<div class="note" id="note"></div>
+<div class="legend" id="legend"></div>
+
+<div class="scroll"><div class="board" id="board"></div></div>
+
+<div class="foot">
+  <p><strong>Phases &amp; ownership.</strong> One Login captures <em>only</em> email · password · MFA/mobile (no name, org or address). Defra ID captures identity + organisation once, validating the company against Companies House. ReEx is the service — in <strong>TO-BE</strong> it pulls the held person + organisation record via <span style="color:var(--pre);font-weight:700">CustomerSync</span> and only asks what's genuinely new.</p>
+  <p style="margin-top:8px"><strong>Alignment opportunities (<span style="color:#5b21b6">⇄</span>).</strong> Beyond straight re-asks, some fields are captured in <em>slightly different shapes</em> — Defra ID stores <strong>first + last name</strong> but ReEx asks a single <strong>full name</strong>; ReEx asks a <strong>trading name</strong> the Defra ID Companies House record doesn't hold; and ReEx's single <strong>email / telephone</strong> is ambiguous against Defra ID's login-email vs business-email and personal vs business phone. Aligning these formats (or agreeing mapping rules) removes re-keying and mismatch <em>even where the data is inherited</em>.</p>
+  <p style="margin-top:8px"><strong>Branches not shown as columns:</strong> Defra ID — “no CRN” routes to <em>charity / sole trader → business name → postcode → address</em> instead of the Companies House lookup. ReEx exits — <em>registered charity → exempt</em>, and <em>not reprocessing/exporting → not required to register</em>. Partnership adds a “partner names” loop.</p>
+  <p style="margin-top:8px">Built from the screen sets in <code>insights/screens/</code>. Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>.</p>
+</div>
+
+<script>
+const OL='01 - GOV ONE LOGIN', DID='02 - Defra ID - Register new org:indiv', REEX='03 - Re:Ex - Organisation details (AS IS)';
+const src = (folder,k)=> encodeURI('insights/screens/'+folder+'/image ('+k+').png');
+
+// ph: auth|defra|reex · cap/surf/reask = data chips
+const SCREENS = [
+  {ph:'auth', t:'Create or sign in', f:OL,k:3, surf:['GOV.UK One Login start']},
+  {ph:'auth', t:'Enter email', f:OL,k:4, cap:['email address']},
+  {ph:'auth', t:'Verify email', f:OL,k:5, cap:['email verified (6-digit code)']},
+  {ph:'auth', t:'Create password', f:OL,k:6, cap:['password']},
+  {ph:'auth', t:'Security code method', f:OL,k:7, cap:['MFA method (SMS / app)']},
+  {ph:'auth', t:'Enter mobile', f:OL,k:8, cap:['mobile — for MFA, not contact']},
+  {ph:'auth', t:'Verify phone', f:OL,k:9, cap:['phone verified (code)']},
+  {ph:'auth', t:'One Login created', f:OL,k:10, surf:['→ handover to Defra ID (email only)']},
+
+  {ph:'defra', t:'Register a Defra account', f:DID,k:3, surf:['signed in via One Login / Gateway']},
+  {ph:'defra', t:'Terms & conditions', f:DID,k:4, cap:['T&Cs accepted']},
+  {ph:'defra', t:'What we need from you', f:DID,k:5, surf:['what will be asked']},
+  {ph:'defra', t:'Business or individual?', f:DID,k:6, cap:['account type']},
+  {ph:'defra', t:'Registered to trade in UK?', f:DID,k:7, cap:['UK trade (Y/N)']},
+  {ph:'defra', t:'Have a company reg number?', f:DID,k:8, cap:['has CRN? (Y/N)']},
+  {ph:'defra', t:'Company registration number', f:DID,k:13, cap:['CRN'], surf:['→ Companies House lookup']},
+  {ph:'defra', t:'Business phone & email', f:DID,k:14, cap:['business telephone','business email'], align:['business contact — keep distinct from the person’s ReEx “submitter” contact']},
+  {ph:'defra', t:'Your name', f:DID,k:15, cap:['first name','last name'], align:['stored as first + last — ReEx asks a single “full name”']},
+  {ph:'defra', t:'Your telephone', f:DID,k:16, cap:['personal telephone']},
+  {ph:'defra', t:'Memorable word + hint', f:DID,k:17, cap:['memorable word','hint question']},
+  {ph:'defra', t:'Check your answers', f:DID,k:18, surf:['organisation name & address (from Companies House)','all captured data']},
+
+  {ph:'reex', t:'Which UK regulator?', f:REEX,k:3, cap:['regulator (EA/NIEA/SEPA/NRW)']},
+  {ph:'reex', t:'Form guidance', f:REEX,k:5, surf:['guidance (~15 min)']},
+  {ph:'reex', t:'Registered charity?', f:REEX,k:6, reask:['charity status'], tobe:['derive from org type']},
+  {ph:'reex', t:'Reprocessing or exporting?', f:REEX,k:8, cap:['activity type']},
+  {ph:'reex', t:'Nations with reprocessing sites', f:REEX,k:10, cap:['reprocessing-site nations']},
+  {ph:'reex', t:'Registered with Companies House?', f:REEX,k:11, reask:['CH registered?'], tobe:['known from CRN']},
+  {ph:'reex', t:'UK main address?', f:REEX,k:12, reask:['UK address?'], tobe:['address held']},
+  {ph:'reex', t:'Companies House details', f:REEX,k:15, reask:['company name','CRN','registered address'], align:['asks company name + trading name; Defra ID CH record holds the registered name only']},
+  {ph:'reex', t:'Partnership?', f:REEX,k:16, cap:['partnership type']},
+  {ph:'reex', t:'Partner names', f:REEX,k:17, cap:['partner name','partner type']},
+  {ph:'reex', t:'Your contact details', f:REEX,k:19, cap:['job title'], reask:['name','email','telephone'], align:['“full name” vs Defra ID first + last — align the name format','which email? One Login (login) vs Defra ID business email — define the source','which phone? Defra ID holds personal + business — map one to submitter']},
+  {ph:'reex', t:'Check your answers', f:REEX,k:20, surf:['submission → pending regulator approval']},
+];
+const PH = {auth:{n:'1 · GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
+
+let showOL=true, view='asis';
+const visible = ()=> SCREENS.filter(s=> showOL || s.ph!=='auth');
+
+function chips(s){
+  let out='';
+  (s.cap||[]).forEach(x=> out+=`<span class="chip c-cap">${x}</span>`);
+  (s.align||[]).forEach(x=> out+=`<span class="chip c-align">⇄ ${x}</span>`);
+  if(s.reask){
+    if(view==='asis') s.reask.forEach(x=> out+=`<span class="chip c-reask">⚠ ${x} — re-asked (held by Defra ID)</span>`);
+    else { s.reask.forEach(x=> out+=`<span class="chip c-pre">${x} — pre-filled · CustomerSync</span>`); (s.tobe||[]).forEach(x=> out+=`<span class="chip c-pre">${x}</span>`); }
+  }
+  (s.surf||[]).forEach(x=> out+=`<span class="chip c-surf">${x}</span>`);
+  return out || '<span class="empty">—</span>';
+}
+
+function render(){
+  const list = visible();
+  // phase band
+  const order = showOL ? ['auth','defra','reex'] : ['defra','reex'];
+  let band = `<div class="pband"><div class="sp"></div>`;
+  order.forEach(p=>{ const w = list.filter(s=>s.ph===p).length; band += `<div class="pseg ${PH[p].cls}" style="flex:0 0 calc(var(--col) * ${w});width:calc(var(--col) * ${w})">${PH[p].n} <small>· ${PH[p].d}</small></div>`; });
+  band += `</div>`;
+  // step header
+  let sh = `<div class="lane sh"><div class="lbl">Step</div>`;
+  list.forEach((s,i)=> sh += `<div class="cell ${s.ph}"><span class="n">${i+1}</span><div class="t">${s.t}</div></div>`);
+  sh += `</div>`;
+  // screenshots
+  let shot = `<div class="lane shot"><div class="lbl">Screen</div>`;
+  list.forEach(s=>{ const u=src(s.f,s.k); shot += `<div class="cell ${s.ph}"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a></div>`; });
+  shot += `</div>`;
+  // data
+  let data = `<div class="lane data"><div class="lbl">Data captured / surfaced</div>`;
+  list.forEach(s=> data += `<div class="cell ${s.ph}">${chips(s)}</div>`);
+  data += `</div>`;
+
+  document.getElementById('board').innerHTML = band + sh + shot + data;
+
+  const reasks = SCREENS.filter(s=>s.reask).reduce((a,s)=>a+s.reask.length,0);
+  document.getElementById('note').innerHTML = view==='asis'
+    ? `<strong>AS-IS.</strong> ReEx re-asks <strong>${reasks}</strong> fields the account already holds and Companies House already validated (amber ⚠). Flip <em>ReEx data</em> to <strong>TO-BE</strong> to see them pre-filled via CustomerSync.`
+    : `<strong>TO-BE.</strong> ReEx pulls the held organisation + person record via <strong>CustomerSync</strong> and shows it to confirm — the ${reasks} amber re-asks turn green. ReEx then only asks its genuinely new fields (regulator, activity, sites, partnership, job title).`;
+  document.getElementById('v-asis').classList.toggle('on',view==='asis');
+  document.getElementById('v-tobe').classList.toggle('on',view==='tobe');
+  document.getElementById('ol-on').classList.toggle('on',showOL);
+  document.getElementById('ol-off').classList.toggle('on',!showOL);
+}
+function setOL(b){ showOL=b; render(); }
+function setView(v){ view=v; render(); }
+document.getElementById('legend').innerHTML = '<span class="tg-l" style="color:var(--muted)">Key</span>'
+  + '<span class="chip c-cap">captured (new)</span><span class="chip c-surf">surfaced / shown</span>'
+  + '<span class="chip c-reask">⚠ re-asked (already held)</span><span class="chip c-pre">pre-filled · CustomerSync</span>'
+  + '<span class="chip c-align">⇄ alignment opportunity (reduce re-keying)</span>';
+render();
+</script>
+</body>
+</html>

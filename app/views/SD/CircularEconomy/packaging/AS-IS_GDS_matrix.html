@@ -335,6 +335,7 @@ footer strong { color:var(--g-black); }
       <button id="btnGds" type="button" aria-pressed="false">GDS assessment<span class="vt-sub">high-level verdict</span></button>
       <button id="btnMay" type="button" aria-pressed="false">Nov 2025<span class="vt-sub">benchmark · inherited</span></button>
       <button id="btnJune" type="button" aria-pressed="true">June 2026<span class="vt-sub">current · improved</span></button>
+      <button id="btnJuly" type="button" aria-pressed="false">July 2026<span class="vt-sub">roadmap view · same as June</span></button>
     </div>
     <div class="view-caption" id="viewCaption"></div>
   </div>
@@ -645,6 +646,31 @@ const IMPROVE_CELL_RAG = {
   '14-2': { may:'a', june:'a' },
   '14-3': { may:'a', june:'a' }
 };
+/* ── JULY 2026 · roadmap deliveries completed by end of July ──────────────────
+   June 2026 stays the fixed baseline. Only the cells below move on the July view;
+   everything else falls through to the June value. This is a PROJECTION of the
+   roadmap's influence, not a formal re-assessment. Key = 'std-phase' (producer
+   cells) resolving to the new RAG; JULY_REG lifts the regulator column per standard. */
+const JULY_CELL_RAG = {
+  // Std 4 · POM submission (3b): amber → green. RREPW "Improve Summary Log · Release 1"
+  // shipped — operators now get more focussed error messages, addressing the flagship
+  // "error messages don't explain what's wrong" pain point (Reporting R1 also shipped).
+  '4-3': 'g'
+};
+const JULY_REG = {
+  // Regulator · Std 10: red → amber. Interim regulator data access (RREPW) shipped —
+  // regulators have in-service access to and monitoring of Reg/Acc & PRN/PERN data.
+  10: 'a'
+  // Std 2 held at amber: single producer view & case allocation are still in discovery (see note).
+};
+/* Drawer notes explaining each July delivery (key: 'std-phase' or 'reg-<std>'). */
+const JULY_NOTE = {
+  '4-3': 'July delivery — RREPW “Improve Summary Log” Release 1 shipped: operators now receive more focussed error messages, directly addressing the “error messages don’t explain what’s wrong” pain point. “Improve Reporting” Release 1 also shipped (file for closed periods; block where data is incomplete).',
+  '2-3': 'July delivery — Closed Loop Recycling data reporting (Submit Data · STRTGC-5) shipped on CDP, reinforcing the whole-problem view for POM submission. Rating already Green from the June CCTS check-in.',
+  '4-4': 'July delivery — the Modulation release (Manage Liabilities, ~15 July) shipped: modulated fee scenarios (Red/Amber/Green) with governance control, strengthening fee transparency. Held at amber pending query-ability of the calculation.',
+  'reg-2': 'July delivery — interim regulator data access (RREPW) and the Closed Loop Recycling regulator view (Regulator Tooling) shipped: regulators can access Reg/Acc, PRN/PERN and CLR data in-service rather than via grey IT. Held at amber — single producer view and integrated case allocation remain in discovery.',
+  'reg-10': 'July delivery — interim regulator data access shipped: regulators now have in-service access to, and monitoring of, registration, accreditation and PRN/PERN data — off the “no data access” red.'
+};
 /* Submit Data CCTS assurance check-in (June 2026) — per-cell narrative for the submit area
    (Registration 3a + POM submission 3b). One rationale per standard, applied to both submit phases.
    Source: insights/team-updates — June 2026 Submit Data GDS Service Standard assessment. */
@@ -766,6 +792,7 @@ const D_BETA     = 'GDS beta assessment · May 2024';
 const D_REASSESS = 'Reassessment · July 2024';
 const D_MAY      = 'Benchmark · Nov 2025';
 const D_JUNE     = 'Current · June 2026';
+const D_JULY     = 'Projected · July 2026';
 
 /* High-level official GDS verdict for a standard (reassessed value where it exists). */
 function gdsRAG(std){ return std.reoff || std.off; }
@@ -799,11 +826,18 @@ function june2026RAG(std, i){
 /* Per-column focus: click a team name to isolate one phase column and toggle it between benchmark and current. */
 let focusPhase = null;
 let focusView = 'june2026';
+/* July 2026 = June 2026 + roadmap deliveries completed by end of July (JULY_CELL_RAG / JULY_REG).
+   dataView still maps july→june for chrome that has no July-specific variant (focus/stats). */
+const DATA_ALIAS = { july2026: 'june2026' };
+const dataView = v => DATA_ALIAS[v] || v;
+const isCurrent = v => v==='june2026' || v==='july2026';
 function colView(i){ return focusPhase===i ? focusView : viewMode; }
 function cellRAG(std, i){
   const view = colView(i);
-  return view==='gds' ? gdsRAG(std) : view==='june2026' ? june2026RAG(std, i) : may2025RAG(std, i);
+  return view==='gds' ? gdsRAG(std) : view==='july2026' ? july2026RAG(std, i) : view==='june2026' ? june2026RAG(std, i) : may2025RAG(std, i);
 }
+/* July = June with the JULY_CELL_RAG deltas applied; all other cells inherit June. */
+function july2026RAG(std, i){ return JULY_CELL_RAG[std.n+'-'+i] || june2026RAG(std, i); }
 /* Per-column benchmark↔current toggle shown in a focused phase header. */
 function colToggle(i){
   return `<span class="col-toggle">`
@@ -814,9 +848,10 @@ function colToggle(i){
 }
 /* True where June 2026 is a better rating than the Nov 2025 benchmark for this cell. */
 function improvedSince(std, i){
-  const m = may2025RAG(std, i), j = june2026RAG(std, i);
-  if (m==='z' || j==='z') return false;
-  return SEV[j] > SEV[m];
+  const m = may2025RAG(std, i);
+  const c = colView(i)==='july2026' ? july2026RAG(std, i) : june2026RAG(std, i);
+  if (m==='z' || c==='z') return false;
+  return SEV[c] > SEV[m];
 }
 /* Benchmark pain-point themes that challenge a given standard (AS-IS blueprint & workshops). */
 function themesForStd(n){ return THEMES.filter(t => t.std.includes(n)); }
@@ -843,7 +878,7 @@ function buildMatrix(){
   // Team labels per column: GDS none; benchmark shows the old DG structure; June the current line-up. Clickable to focus the column.
   const headerTeams = (p,i) => {
     if (isGds) return '';
-    const teams = colView(i)==='june2026' ? teamTags(p.team) : benchTeamTag(p.bteam);
+    const teams = isCurrent(colView(i)) ? teamTags(p.team) : benchTeamTag(p.bteam);
     return teams + (focusPhase===i ? colToggle(i) : '');
   };
   const colCls = i => focusPhase==null ? '' : (i===focusPhase ? 'colfocus' : 'coldim');
@@ -884,7 +919,7 @@ function buildMatrix(){
         const cls = rag==='p' ? 'z' : rag;
         rt[cls]++; colT[i][cls]++;
         const ev = EV[std.n+'-'+i];
-        const improved = colView(i)==='june2026' && improvedSince(std, i);
+        const improved = isCurrent(colView(i)) && improvedSince(std, i);
         let title;
         if (rag==='p') title = 'Pending — Submit Data CCTS has not yet rated this (open panel)';
         else if (rag==='z') title = 'No per-phase insight recorded — not rated (open panel)';
@@ -904,7 +939,7 @@ function buildMatrix(){
         // No regulator team at the Nov 2025 benchmark — blank placeholder, not counted in any total.
         regCell = `<td${dimAttr}><button class="cell blank" data-reg="${std.n}" title="No regulator team at the Nov 2025 benchmark — the regulator service did not exist yet" aria-label="Standard ${std.n}, regulator service: not assessed at the Nov 2025 benchmark (team not yet formed)"></button></td>`;
       } else {
-        const reg = std.reg;
+        const reg = (viewMode==='july2026' && JULY_REG[std.n]) || std.reg;
         regT[reg]++;
         const rc = reg==='p' ? 'z' : reg;
         rt[rc]++;  // fold the regulator cell into this standard's row total
@@ -942,7 +977,7 @@ function stdName(n){ const s = STANDARDS.find(x=>x.n===n); return s ? s.name : '
 /* Update the top stat strip to reflect the active view. */
 function updateStats(tot){
   const nVis = PHASES.filter(p=>!p.hidden).length;
-  const total = viewMode==='gds' ? STANDARDS.length : STANDARDS.length * nVis + (viewMode==='june2026' ? STANDARDS.length : 0);
+  const total = viewMode==='gds' ? STANDARDS.length : STANDARDS.length * nVis + (dataView(viewMode)==='june2026' ? STANDARDS.length : 0);
   const pct = n => Math.round(n/total*100);
   document.getElementById('statGreen').innerHTML = `${tot.g} <span class="stat-pct">(${pct(tot.g)}%)</span>`;
   document.getElementById('statAmber').innerHTML = `${tot.a} <span class="stat-pct">(${pct(tot.a)}%)</span>`;
@@ -965,6 +1000,10 @@ const VIEW_SUMMARY = {
   may2025: {
     short: 'The inherited Nov 2025 benchmark — the baseline the service must beat.',
     full: `Showing the <strong>Nov 2025 benchmark</strong> — every recorded pain point was inherited, present when the team took on the service. This is the baseline the service must beat. Each cell <strong>defaults to the standard's high-level GDS verdict</strong> and only differs where a per-phase pain point was recorded. There was no regulator team yet, so the <strong>regulator column is shown blank</strong> — the service did not exist at the benchmark (switch to June 2026 to see its first CCTS check-in). The gap still surfaces in the producer columns on the standards it affects (e.g. Standard 1, audit &amp; compliance). <strong>Click any tile</strong> for its pain points and the benchmark themes it touches.`
+  },
+  july2026: {
+    short: 'July 2026 — June 2026 projected forward with the roadmap deliveries completed by end of July.',
+    full: `Showing <strong>July 2026</strong> — the June 2026 baseline with the <strong>roadmap deliveries completed by end of July</strong> applied. This is a <strong>projection</strong> of the roadmap's influence, not a formal re-assessment. Two cells move: <strong>Std 4 × POM submission</strong> (amber → green) as RREPW's Summary Log & Reporting Release 1 ship more focussed error messages and closed-period filing; and the <strong>Regulator column · Std 10</strong> (red → amber) as interim regulator data access gives in-service access to registration, accreditation and PRN/PERN data. Other July deliveries — CLR reporting on CDP, the Modulation release, and the regulator data/CLR views — are noted on their cells but held at their June rating where the work is only partly delivered (e.g. single producer view still in discovery). <strong>June stays the fixed baseline</strong>; click any moved cell for its July delivery note. Most other July work is discovery/design that sets up August onward.`
   }
 };
 
@@ -975,8 +1014,8 @@ function updateCaption(){
 }
 
 /* URL hash ↔ view — lets #gds / #day1 / #june26 deep-link to (and reflect) the selected view. */
-const VIEW_HASH = { gds:'gds', may2025:'day1', june2026:'june26' };
-const HASH_VIEW = { gds:'gds', day1:'may2025', benchmark:'may2025', nov2025:'may2025', may2025:'may2025', june26:'june2026', june2026:'june2026', current:'june2026', latest:'june2026' };
+const VIEW_HASH = { gds:'gds', may2025:'day1', june2026:'june26', july2026:'july26' };
+const HASH_VIEW = { gds:'gds', day1:'may2025', benchmark:'may2025', nov2025:'may2025', may2025:'may2025', june26:'june2026', june2026:'june2026', current:'june2026', latest:'june2026', july26:'july2026', july:'july2026', july2026:'july2026' };
 function viewFromHash(){ return HASH_VIEW[(location.hash||'').replace('#','').toLowerCase()] || null; }
 
 function setView(v){
@@ -985,6 +1024,8 @@ function setView(v){
   document.getElementById('btnGds').setAttribute('aria-pressed', String(v==='gds'));
   document.getElementById('btnMay').setAttribute('aria-pressed', String(v==='may2025'));
   document.getElementById('btnJune').setAttribute('aria-pressed', String(v==='june2026'));
+  document.getElementById('btnJuly').setAttribute('aria-pressed', String(v==='july2026'));
+  const ed = document.querySelector('.hdr-edition'); if (ed) ed.textContent = EDITION[v] || 'June 2026';
   if (drawer.classList.contains('open')) closeDrawer();
   buildMatrix();
   updateCaption();
@@ -1017,16 +1058,18 @@ function drawerThemes(stdN){
         + `<div class="dtheme-d">${esc(t.d)}</div></div>`).join('');
 }
 
-const VIEW_LABEL = { gds:'high-level GDS assessment', may2025:'Nov 2025 benchmark', june2026:'June 2026' };
+const VIEW_LABEL = { gds:'high-level GDS assessment', may2025:'Nov 2025 benchmark', june2026:'June 2026', july2026:'July 2026' };
+const EDITION = { gds:'GDS assessment', may2025:'Nov 2025', june2026:'June 2026', july2026:'July 2026' };
 
 function openDrawer(std, phase){
   const standard = STANDARDS.find(s => s.n === std);
   const isReg = (phase === 'reg');
-  const cview = isReg ? viewMode : colView(phase);  // respect a focused column's own benchmark/current view
+  const cview = isReg ? viewMode : colView(phase);  // respect a focused column's own benchmark/current view (data)
+  const cviewLabel = isReg ? viewMode : (focusPhase===phase ? focusView : viewMode);  // display label (July shows "July 2026" though its data mirrors June)
   const rag = isReg ? standard.reg : cellRAG(standard, phase);
   const ev = isReg ? null : EV[std+'-'+phase];
   const v = isReg ? null : PHASES[phase].val;
-  const improved = !isReg && cview==='june2026' && improvedSince(standard, phase);
+  const improved = !isReg && isCurrent(cview) && improvedSince(standard, phase);
 
   document.getElementById('drawerEyebrow').textContent = isReg
     ? `Standard ${std} · Regulator service`
@@ -1035,8 +1078,8 @@ function openDrawer(std, phase){
   document.getElementById('drawerPhase').textContent = isReg
     ? 'Regulator-facing tooling service · CCTS assurance check-in'
     : cview==='gds' ? 'High-level official verdict · same across all phases'
-    : standard.programme ? `Programme-level · ${VIEW_LABEL[cview]}`
-    : `${PHASES[phase].name} · ${VIEW_LABEL[cview]}`;
+    : standard.programme ? `Programme-level · ${VIEW_LABEL[cviewLabel]}`
+    : `${PHASES[phase].name} · ${VIEW_LABEL[cviewLabel]}`;
 
   const regMay = isReg && viewMode==='may2025';
   const badge = document.getElementById('drawerBadge');
@@ -1057,8 +1100,9 @@ function openDrawer(std, phase){
       setDate(esc(D_MAY));
     } else {
       body.innerHTML = `<h4>Regulator tooling service</h4><p class="drawer-lede">${esc(REG_NOTE[std])}</p>`
+        + (viewMode==='july2026' && JULY_NOTE['reg-'+std] ? `<div class="origin-tag improved">July delivery</div><p class="drawer-lede">${esc(JULY_NOTE['reg-'+std])}</p>` : '')
         + `<div class="drawer-foot">The recently-formed Regulator Tooling team (case allocation, single producer views, grey-IT reduction) is assessed separately from the producer service — ratings come from a June 2026 assurance check-in by the CCTS assurance team, not a formal GDS Service Standard assessment.</div>`;
-      setDate(viewMode==='gds' ? esc(baseDate) : esc(D_JUNE));
+      setDate(viewMode==='gds' ? esc(baseDate) : viewMode==='july2026' ? esc(D_JULY) : esc(D_JUNE));
     }
   } else if (cview==='gds') {
     // high-level official verdict
@@ -1072,13 +1116,16 @@ function openDrawer(std, phase){
     // dated per-phase view (Nov 2025 benchmark / June 2026)
     let html = '';
     // Submit Data CCTS check-in note for this cell (submit area only), shown whether the cell improved, held or moved to pending.
-    const ccts = cview==='june2026' ? CCTS_NOTE[std+'-'+phase] : null;
+    const ccts = isCurrent(cview) ? CCTS_NOTE[std+'-'+phase] : null;
     if (improved) html += `<div class="origin-tag improved">Improved since the Nov 2025 benchmark</div>`
       + `<p class="drawer-lede">${esc(ccts || IMPROVE_NOTE_CELL[std+'-'+phase] || IMPROVE_NOTE[std] || 'This rating has improved since the benchmark.')}</p>`;
     else if (ccts) html += `<div class="origin-tag pre">Submit Data CCTS check-in · June 2026</div>`
       + `<p class="drawer-lede">${esc(ccts)}</p>`;
-    if (cview==='june2026' && INITIATIVE_NOTE[std]) html += `<div class="origin-tag pre">Initiative in progress</div>`
+    if (isCurrent(cview) && INITIATIVE_NOTE[std]) html += `<div class="origin-tag pre">Initiative in progress</div>`
       + `<p class="drawer-lede">${esc(INITIATIVE_NOTE[std])}</p>`;
+    // July delivery note — a roadmap delivery completed by end of July that touches this cell.
+    if (cview==='july2026' && JULY_NOTE[std+'-'+phase]) html += `<div class="origin-tag improved">July delivery</div>`
+      + `<p class="drawer-lede">${esc(JULY_NOTE[std+'-'+phase])}</p>`;
 
     if (ev && rag !== 'z') {
       html += `<h4>Driven by ${ev.length} sub-stage${ev.length>1?'s':''}</h4>`;
@@ -1098,7 +1145,7 @@ function openDrawer(std, phase){
     if (ccts) html += `<div class="drawer-foot">Source: Submit Data CCTS — June 2026 assurance check-in (Registration &amp; POM submission).</div>`;
     html += themes;
     body.innerHTML = html;
-    setDate(improved ? esc(D_JUNE) : cview==='june2026' ? esc(D_JUNE) : (v ? `Screen-validated · ${esc(v)}` : esc(D_MAY)));
+    setDate(cview==='july2026' ? esc(D_JULY) : improved ? esc(D_JUNE) : cview==='june2026' ? esc(D_JUNE) : (v ? `Screen-validated · ${esc(v)}` : esc(D_MAY)));
   }
 
   lastFocus = document.activeElement;
@@ -1121,6 +1168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btnGds').addEventListener('click', () => setView('gds'));
   document.getElementById('btnMay').addEventListener('click', () => setView('may2025'));
   document.getElementById('btnJune').addEventListener('click', () => setView('june2026'));
+  document.getElementById('btnJuly').addEventListener('click', () => setView('july2026'));
   document.getElementById('matrix').addEventListener('click', e => {
     if (e.target.closest('[data-colclear]')) { focusPhase = null; buildMatrix(); return; }
     const cv = e.target.closest('[data-colview]');
@@ -1135,7 +1183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (foc) {
       const i = +foc.dataset.focus;
       if (focusPhase===i) focusPhase = null;          // click the focused phase again → revert
-      else { focusPhase = i; focusView = viewMode; }   // focus this vertical; compare time via the in-header toggle
+      else { focusPhase = i; focusView = dataView(viewMode); }   // focus this vertical; compare time via the in-header toggle
       buildMatrix();
       return;
     }
