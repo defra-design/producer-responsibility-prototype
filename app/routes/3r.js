@@ -1,4 +1,5 @@
 const path = require('path')
+const fs = require('fs')
 const version = '3r'
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
@@ -2370,83 +2371,171 @@ var destinationVolumeSteps = [
   {
     slug: 'destination-im-plastic',
     activityCode: 'IM',
+    materialCode: 'PL',
     summaryGroup: 'Imported',
     materialLabel: 'Plastic',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-im-paper-card',
     activityCode: 'IM',
+    materialCode: 'PC',
     summaryGroup: 'Imported',
     materialLabel: 'Paper and card',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-im-wood',
     activityCode: 'IM',
+    materialCode: 'WD',
     summaryGroup: 'Imported',
     materialLabel: 'Wood',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-so-plastic',
     activityCode: 'SO',
+    materialCode: 'PL',
     summaryGroup: 'Supplied under own brand',
     materialLabel: 'Plastic',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-so-paper-card',
     activityCode: 'SO',
+    materialCode: 'PC',
     summaryGroup: 'Supplied under own brand',
     materialLabel: 'Paper and card',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-pf-plastic',
     activityCode: 'PF',
+    materialCode: 'PL',
     summaryGroup: 'Packer or filler',
     materialLabel: 'Plastic',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-pf-paper-card',
     activityCode: 'PF',
+    materialCode: 'PC',
     summaryGroup: 'Packer or filler',
     materialLabel: 'Paper and card',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   },
   {
     slug: 'destination-pf-wood',
     activityCode: 'PF',
+    materialCode: 'WD',
     summaryGroup: 'Packer or filler',
     materialLabel: 'Wood',
-    pageHint: 'Enter the total weight in kilograms. Enter 0 if none applies.'
+    pageHint: 'Select all that apply.'
   }
 ]
+
+function loadDestinationReportedWeights () {
+  var csvPath = path.join(__dirname, '..', 'data', 'packaging_data_example_file_with_destination_nation.csv')
+  var weights = {}
+  try {
+    var lines = fs.readFileSync(csvPath, 'utf8').trim().split(/\r?\n/)
+    for (var i = 1; i < lines.length; i++) {
+      var cols = lines[i].split(',')
+      if (cols.length < 12) continue
+      var activityCode = String(cols[4] || '').trim().toUpperCase()
+      var materialCode = String(cols[7] || '').trim().toUpperCase()
+      var weight = parseInt(String(cols[11] || '').trim(), 10)
+      if (!activityCode || !materialCode || isNaN(weight)) continue
+      var key = activityCode + '|' + materialCode
+      weights[key] = (weights[key] || 0) + weight
+    }
+  } catch (e) {}
+  return weights
+}
+
+var destinationReportedWeights = loadDestinationReportedWeights()
+
+function formatDestinationWeight (weight) {
+  return Number(weight).toLocaleString('en-GB')
+}
+
+function destinationReportedInsetHtml (step) {
+  var key = step.activityCode + '|' + step.materialCode
+  var weight = destinationReportedWeights[key]
+  if (!weight) return ''
+  return 'From the <strong>' + formatDestinationWeight(weight) + ' kg</strong> of ' +
+    step.summaryGroup.toLowerCase() + ' ' + step.materialLabel.toLowerCase() +
+    ' reported, enter the proportion that ended up in each UK nation.'
+}
 
 function destinationQuestionHeading (summaryGroup, materialLabel) {
   return 'How much ' + summaryGroup.toLowerCase() + ' ' + materialLabel.toLowerCase() + ' packaging ended up in each UK nation?'
 }
 
+function normaliseSelectedNations (value) {
+  if (!value) return []
+  if (Array.isArray(value)) return value
+  return [value]
+}
+
+function parseDestinationPercent (value) {
+  var cleaned = String(value || '').replace(/%/g, '').replace(/,/g, '').trim()
+  if (!cleaned) return 0
+  var amount = parseFloat(cleaned)
+  return isNaN(amount) ? 0 : amount
+}
+
 function saveDestinationVolumes (request, prefix) {
-  request.session.data[prefix + '-england'] = request.body['england-volume'] || ''
-  request.session.data[prefix + '-northern-ireland'] = request.body['northern-ireland-volume'] || ''
-  request.session.data[prefix + '-wales'] = request.body['wales-volume'] || ''
-  request.session.data[prefix + '-scotland'] = request.body['scotland-volume'] || ''
+  var selectedNations = normaliseSelectedNations(request.body['destination-nations'] || request.session.data['destination-nations'])
+  var doesNotKnow = selectedNations.indexOf('do-not-know') !== -1
+
+  request.session.data[prefix + '-nations'] = selectedNations
+  request.session.data[prefix + '-do-not-know'] = doesNotKnow ? 'yes' : 'no'
+
+  var nationKeys = ['england', 'northern-ireland', 'scotland', 'wales']
+  nationKeys.forEach(function (nationKey) {
+    if (doesNotKnow || selectedNations.indexOf(nationKey) === -1) {
+      request.session.data[prefix + '-' + nationKey] = ''
+      return
+    }
+    request.session.data[prefix + '-' + nationKey] = request.body[nationKey + '-volume'] || ''
+  })
+
+  delete request.session.data['destination-nations']
+}
+
+function getDestinationAllocatedPercent (request) {
+  var source = Object.assign({}, request.session.data || {}, request.body || {})
+  var selectedNations = normaliseSelectedNations(source['destination-nations'])
+  if (selectedNations.indexOf('do-not-know') !== -1) return 0
+
+  var nationKeys = ['england', 'northern-ireland', 'scotland', 'wales']
+  return nationKeys.reduce(function (total, nationKey) {
+    if (selectedNations.length && selectedNations.indexOf(nationKey) === -1) return total
+    return total + parseDestinationPercent(source[nationKey + '-volume'])
+  }, 0)
 }
 
 function formatDestinationValue (sessionData, prefix) {
+  if (sessionData[prefix + '-do-not-know'] === 'yes') {
+    return "I don't know"
+  }
+
   var nations = [
     { key: 'england', label: 'England' },
     { key: 'northern-ireland', label: 'Northern Ireland' },
     { key: 'scotland', label: 'Scotland' },
     { key: 'wales', label: 'Wales' }
   ]
-  return nations.map(function (nation) {
+  var selectedNations = normaliseSelectedNations(sessionData[prefix + '-nations'])
+  var rows = nations.filter(function (nation) {
+    return selectedNations.indexOf(nation.key) !== -1
+  }).map(function (nation) {
     var value = sessionData[prefix + '-' + nation.key]
-    return nation.label + ': ' + (value ? value + ' kg' : '0 kg')
-  }).join('<br>')
+    return nation.label + ': ' + (value ? value + '%' : 'Not provided')
+  })
+
+  return rows.length ? rows.join('<br>') : 'Not provided'
 }
 
 function buildDestinationSummary (sessionData) {
@@ -2462,7 +2551,7 @@ function buildDestinationSummary (sessionData) {
       value: { html: formatDestinationValue(sessionData, step.slug) },
       actions: {
         items: [{
-          href: `/${fileUploadV2Base}/${step.slug}`,
+          href: `/${fileUploadV2Base}/${step.slug}?change=1`,
           text: 'Change',
           visuallyHiddenText: step.materialLabel + ' for ' + step.summaryGroup
         }]
@@ -2480,7 +2569,14 @@ function buildDestinationSummary (sessionData) {
   })
 }
 
-function getDestinationNextPath (currentSlug) {
+function isDestinationChangeRequest (request) {
+  return request.query.change === '1' || request.body.change === '1'
+}
+
+function getDestinationNextPath (currentSlug, fromChange) {
+  if (fromChange) {
+    return `/${fileUploadV2Base}/destination-check-answers`
+  }
   var currentIndex = destinationVolumeSteps.findIndex(function (step) {
     return step.slug === currentSlug
   })
@@ -2492,21 +2588,41 @@ function getDestinationNextPath (currentSlug) {
 
 destinationVolumeSteps.forEach(function (step, stepIndex) {
   router.get('/pom/file-upload/v2/' + step.slug, function (request, response) {
+    var errorKey = 'error-' + step.slug
+    var hasTotalError = !!request.session.data[errorKey]
+    var fromChange = isDestinationChangeRequest(request)
+
     response.render('3r/pom/file-upload/v2/destination-volumes', {
       pageSlug: step.slug,
       sessionPrefix: step.slug,
       questionHeading: destinationQuestionHeading(step.summaryGroup, step.materialLabel),
       pageHint: step.pageHint,
+      reportedAmountInsetHtml: destinationReportedInsetHtml(step),
+      reportedWeight: destinationReportedWeights[step.activityCode + '|' + step.materialCode] || 0,
       summaryGroup: step.summaryGroup,
       materialLabel: step.materialLabel,
       progressCurrent: stepIndex + 1,
-      progressTotal: destinationVolumeSteps.length
+      progressTotal: destinationVolumeSteps.length,
+      hasTotalError: hasTotalError,
+      totalErrorMessage: hasTotalError ? 'The proportions entered must add up to 100% or less' : null,
+      fromChange: fromChange
     })
   })
 
   router.post('/pom/file-upload/v2/' + step.slug + '-answer', function (request, response) {
+    var errorKey = 'error-' + step.slug
+    var fromChange = isDestinationChangeRequest(request)
+    var allocated = getDestinationAllocatedPercent(request)
     saveDestinationVolumes(request, step.slug)
-    return response.redirect(getDestinationNextPath(step.slug))
+
+    if (allocated > 100) {
+      request.session.data[errorKey] = true
+      return response.redirect(`/${fileUploadV2Base}/${step.slug}` + (fromChange ? '?change=1' : ''))
+    }
+
+    delete request.session.data[errorKey]
+    delete request.session.data.change
+    return response.redirect(getDestinationNextPath(step.slug, fromChange))
   })
 })
 

@@ -315,7 +315,7 @@
           
           // Sync localStorage setting to session on page load
           if (savedSetting) {
-            fetch('/prototype-settings/error-validation', {
+            fetch('/3r/prototype-settings/error-validation', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json'
@@ -330,7 +330,7 @@
               localStorage.setItem('errorValidation', newValue);
               
               // Save to session then clear other session data and reload
-              fetch('/prototype-settings/error-validation', {
+              fetch('/3r/prototype-settings/error-validation', {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json'
@@ -345,7 +345,7 @@
                 });
               }).then(function() {
                 // Re-save the setting after clearing (since clear-data wipes everything)
-                return fetch('/prototype-settings/error-validation', {
+                return fetch('/3r/prototype-settings/error-validation', {
                   method: 'POST',
                   headers: {
                     'Content-Type': 'application/json'
