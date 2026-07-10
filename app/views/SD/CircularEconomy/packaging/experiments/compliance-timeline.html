@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packaging EPR — compliance timeline 2026–2028</title>
+<style>
+  /* ── GOV.UK / DWP-ish base ── */
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --blue:#1d70b8; --black:#0b0c0c; --grey-1:#f3f2f1; --grey-3:#505a5f; --grey-2:#b1b4b6;
+    --focus:#ffdd00; --link:#1d70b8; --link-hover:#003078; --border:#b1b4b6;
+    --font:"GDS Transport", arial, sans-serif;
+  }
+  html { font-size:100%; }
+  body { font-family:var(--font); background:#fff; color:var(--black); line-height:1.4; -webkit-font-smoothing:antialiased; }
+
+  /* Phase banner (GOV.UK) */
+  .phase-banner { border-bottom:1px solid var(--border); padding:10px 0; }
+  .phase-tag { display:inline-block; background:var(--blue); color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; margin-right:10px; }
+  .phase-text { font-size:15px; color:var(--grey-3); }
+
+  .wrap { max-width:840px; margin:0 auto; padding:0 20px; }
+  .lede { padding:36px 0 8px; }
+  h1 { font-size:36px; font-weight:700; line-height:1.1; letter-spacing:-0.01em; margin-bottom:8px; }
+  .caption { font-size:19px; color:var(--grey-3); font-weight:400; display:block; margin-bottom:6px; }
+  .intro { font-size:19px; line-height:1.5; margin:14px 0 6px; max-width:38em; }
+  .meta-note { font-size:16px; color:var(--grey-3); line-height:1.5; margin:10px 0 4px; max-width:40em; }
+  .meta-note code { font-family:ui-monospace,monospace; background:var(--grey-1); padding:1px 5px; border-radius:2px; font-size:14px; }
+
+  /* ── Controls ── */
+  .controls { display:flex; flex-wrap:wrap; gap:18px 32px; align-items:flex-start; padding:20px 0 6px; border-top:1px solid #e5e7eb; margin-top:22px; }
+  .control-group-label { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--grey-3); margin-bottom:8px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+  .fbtn { font-family:var(--font); font-size:16px; font-weight:400; padding:6px 12px; border:2px solid var(--grey-2); background:#fff; color:var(--black); cursor:pointer; border-radius:0; }
+  .fbtn:hover { background:var(--grey-1); border-color:var(--grey-3); }
+  .fbtn:focus-visible { outline:3px solid transparent; background:var(--focus); border-color:var(--black); box-shadow:0 -2px var(--focus),0 4px var(--black); }
+  .fbtn.on { background:var(--black); border-color:var(--black); color:#fff; font-weight:700; }
+  .count { font-size:16px; color:var(--grey-3); align-self:center; }
+
+  /* ── Key ── */
+  .key { display:flex; flex-wrap:wrap; gap:10px 18px; padding:14px 0 0; }
+  .key-item { display:flex; align-items:center; gap:7px; font-size:15px; color:var(--black); }
+
+  /* ── govuk-tag ── */
+  .govuk-tag { display:inline-block; font-size:13px; font-weight:700; line-height:1; letter-spacing:.05em; text-transform:uppercase; padding:5px 8px 4px; color:#144e81; background:#d2e2f1; white-space:nowrap; }
+  .govuk-tag--green  { color:#005a30; background:#cce2d8; }
+  .govuk-tag--blue   { color:#144e81; background:#d2e2f1; }
+  .govuk-tag--grey   { color:#383f43; background:#eeefef; }
+  .govuk-tag--orange { color:#6e3619; background:#fcd6c3; }
+  .govuk-tag--red    { color:#942514; background:#f6d7d2; }
+  .govuk-tag--yellow { color:#594d00; background:#fff7bf; }
+  .govuk-tag--purple { color:#3d2375; background:#dbd5f0; }
+
+  /* ── DWP timeline component ── */
+  .dwp-timeline { margin:14px 0 10px; }
+  .dwp-timeline__list { list-style:none; margin:0; padding:0; position:relative; }
+  /* vertical spine */
+  .dwp-timeline__list::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:4px; background:var(--blue); border-radius:2px; }
+
+  /* year marker */
+  .dwp-timeline__year { position:relative; padding:0 0 20px 30px; list-style:none; }
+  .dwp-timeline__year::before { content:""; position:absolute; left:-6px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--blue); border:3px solid #fff; box-shadow:0 0 0 2px var(--blue); }
+  .dwp-timeline__year h2 { font-size:24px; font-weight:700; letter-spacing:-0.01em; }
+  .dwp-timeline__year .yr-sub { font-size:15px; color:var(--grey-3); font-weight:400; margin-top:2px; }
+
+  /* event entry */
+  .dwp-timeline__entry { position:relative; padding:0 0 34px 30px; list-style:none; }
+  .dwp-timeline__entry::before { content:""; position:absolute; left:0; top:12px; width:18px; height:4px; background:var(--blue); border-radius:2px; }
+  .dwp-timeline__date  { font-size:16px; color:var(--grey-3); margin:0 0 4px; }
+  .dwp-timeline__title { font-size:20px; font-weight:700; color:var(--black); line-height:1.3; margin:0 0 8px; }
+  .dwp-timeline__meta  { margin:0 0 8px; display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
+  .dwp-timeline__meta .obl { font-size:15px; color:var(--grey-3); }
+  .dwp-timeline__body  { font-size:16px; color:var(--black); line-height:1.45; margin:0 0 8px; max-width:44em; }
+  .dwp-timeline__link  { font-size:16px; }
+  .dwp-timeline__link a { color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+  .dwp-timeline__link a:hover { color:var(--link-hover); text-decoration-thickness:3px; }
+  .dwp-timeline__link a:focus-visible { outline:3px solid transparent; color:var(--black); background:var(--focus); box-shadow:0 -2px var(--focus),0 4px var(--black); text-decoration:none; }
+
+  /* passed / anchor state */
+  .dwp-timeline__entry.is-passed { opacity:0.62; }
+  .dwp-timeline__entry.is-passed::before { background:var(--grey-2); }
+
+  /* filtered-out */
+  .dwp-timeline__entry.hidden { display:none; }
+
+  footer { border-top:1px solid var(--border); margin-top:30px; padding:22px 0 60px; font-size:15px; color:var(--grey-3); line-height:1.55; }
+  footer h2 { font-size:16px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--grey-3); margin-bottom:8px; }
+  footer ul { list-style:none; padding:0; }
+  footer li { padding:3px 0; }
+  footer a { color:var(--link); }
+  .exp-tag { display:inline-block; background:#3d2375; color:#fff; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:3px 8px; }
+
+  @media (max-width:480px){ h1{font-size:28px;} .dwp-timeline__title{font-size:18px;} }
+  @media print { .controls,.phase-banner{display:none;} .dwp-timeline__entry.hidden{display:block;} }
+</style>
+</head>
+<body>
+
+<div class="phase-banner">
+  <div class="wrap"><span class="phase-tag">Experiment</span><span class="phase-text">Standalone visual · DWP Design System timeline pattern · not part of the prototype</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="lede">
+    <h1><span class="caption">Packaging EPR</span>Compliance timeline 2026–2028</h1>
+    <p class="intro">The statutory obligations a packaging producer must meet across the current three-year cycle, shown as an event timeline. Read top-to-bottom — <strong>earliest deadline first</strong>.</p>
+    <p class="meta-note">Statutory dates (1 April, 1 October, 31 January) are fixed. Invoice timing and correction windows shift each cycle — verify with PackUK. Source: <code>insights/compliance-events.md</code>.</p>
+
+    <div class="controls">
+      <div>
+        <div class="control-group-label">Show obligations for</div>
+        <div class="btn-row" id="filters">
+          <button class="fbtn on" data-who="all"   onclick="setFilter('all',this)">All producers</button>
+          <button class="fbtn"    data-who="large" onclick="setFilter('large',this)">Large producers</button>
+          <button class="fbtn"    data-who="small" onclick="setFilter('small',this)">Small producers</button>
+        </div>
+      </div>
+      <div>
+        <div class="control-group-label">Key</div>
+        <div class="key">
+          <span class="key-item"><span class="govuk-tag govuk-tag--green">Large</span> full obligations · 6-monthly</span>
+          <span class="key-item"><span class="govuk-tag govuk-tag--blue">Small</span> register + report yearly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TIMELINE (DWP pattern) ══ -->
+  <div class="dwp-timeline">
+    <ol class="dwp-timeline__list" id="timeline">
+
+      <!-- Anchor -->
+      <li class="dwp-timeline__entry is-passed" data-who="large">
+        <p class="dwp-timeline__date">1 October 2025</p>
+        <h3 class="dwp-timeline__title">Register for the 2026 compliance year</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--grey">Registration</span><span class="govuk-tag govuk-tag--grey">Passed</span></p>
+        <p class="dwp-timeline__body">Cycle anchor. Large producers register by 1 October of the preceding year.</p>
+      </li>
+
+      <!-- 2026 -->
+      <li class="dwp-timeline__year"><h2>2026</h2><span class="yr-sub">Year 2 fees fall due on 2025 data</span></li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 April 2026</p>
+        <h3 class="dwp-timeline__title">Submit H2 2025 packaging data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission · 6-monthly</span></p>
+        <p class="dwp-timeline__body">July–December 2025 data, including self-managed waste, plus the annual nation-of-sale and England plastic/paper bag data.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="small">
+        <p class="dwp-timeline__date">1 April 2026</p>
+        <h3 class="dwp-timeline__title">Register and submit full-year 2025 data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--blue">Small producer</span><span class="obl">Registration + data · annual</span></p>
+        <p class="dwp-timeline__body">Small producers register and report on the same date. No disposal fees, no PRNs/PERNs, no recycling obligations.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/epr-for-packaging-what-you-must-do-as-a-small-producer" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 September 2026</p>
+        <h3 class="dwp-timeline__title">Resubmission deadline for 2025 data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--orange">Correction window</span></p>
+        <p class="dwp-timeline__body">Last date to resubmit or correct 2025 data so it still affects Year 2 (26/27) fees and Notices of Liability. Charge: £807 direct / £512 via a scheme (2026).</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/government/news/new-resubmission-deadline-for-2025-packaging-data" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 October 2026</p>
+        <h3 class="dwp-timeline__title">Submit H1 2026 data and register for 2027</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission + registration</span></p>
+        <p class="dwp-timeline__body">Dual deadline — January–June 2026 data (incl. self-managed waste) and registration for the 2027 compliance year.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">Later in 2026</p>
+        <h3 class="dwp-timeline__title">Year 2 Notice of Liability issued</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--red">Fee invoice</span></p>
+        <p class="dwp-timeline__body">Confirmed 26/27 disposal fees, based on 2025 data. 50 calendar days to pay; instalments available. Non-payment is an offence 50 days past the due date.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/government/news/preparing-for-pepr-year-1-invoicing-key-information-for-liable-producers" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <!-- 2027 -->
+      <li class="dwp-timeline__year"><h2>2027</h2><span class="yr-sub">First recycling-evidence deadline of the cycle</span></li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">31 January 2027</p>
+        <h3 class="dwp-timeline__title">Acquire PRNs/PERNs for 2026 obligations</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--purple">Recycling evidence</span></p>
+        <p class="dwp-timeline__body">Buy recycling evidence to meet the 2026 recycling obligations (year ending 31 December 2026).</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 April 2027</p>
+        <h3 class="dwp-timeline__title">Submit H2 2026 packaging data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission · 6-monthly</span></p>
+        <p class="dwp-timeline__body">July–December 2026 data incl. self-managed waste, plus annual nation-of-sale and bag data.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="small">
+        <p class="dwp-timeline__date">1 April 2027</p>
+        <h3 class="dwp-timeline__title">Register and submit full-year 2026 data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--blue">Small producer</span><span class="obl">Registration + data · annual</span></p>
+        <p class="dwp-timeline__body">Annual register-and-report for small producers.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/epr-for-packaging-what-you-must-do-as-a-small-producer" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 September 2027 <span style="color:var(--grey-2)">(expected)</span></p>
+        <h3 class="dwp-timeline__title">Resubmission deadline for 2026 data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--orange">Correction window</span><span class="govuk-tag govuk-tag--yellow">To confirm</span></p>
+        <p class="dwp-timeline__body">Expected correction-window close for 2026 data, following the 2026 pattern. The date is not yet fixed in regulation — verify each cycle with PackUK.</p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 October 2027</p>
+        <h3 class="dwp-timeline__title">Submit H1 2027 data and register for 2028</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission + registration</span></p>
+        <p class="dwp-timeline__body">January–June 2027 data and registration for the 2028 compliance year.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">Later in 2027</p>
+        <h3 class="dwp-timeline__title">Year 3 Notice of Liability issued</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--red">Fee invoice</span></p>
+        <p class="dwp-timeline__body">Disposal fees based on 2026 data. RAM 2027 governs recyclability / eco-modulation from the 2027 reporting year.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/government/publications/assess-packaging-recyclability-recyclability-assessment-methodology-ram-2027/ram-2027-overview" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <!-- 2028 -->
+      <li class="dwp-timeline__year"><h2>2028</h2><span class="yr-sub">Cycle continues; obligations roll into 2029</span></li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">31 January 2028</p>
+        <h3 class="dwp-timeline__title">Acquire PRNs/PERNs for 2027 obligations</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--purple">Recycling evidence</span></p>
+        <p class="dwp-timeline__body">Recycling evidence for the year ending 31 December 2027.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 April 2028</p>
+        <h3 class="dwp-timeline__title">Submit H2 2027 packaging data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission · 6-monthly</span></p>
+        <p class="dwp-timeline__body">July–December 2027 data incl. self-managed waste, plus annual nation-of-sale and bag data.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="small">
+        <p class="dwp-timeline__date">1 April 2028</p>
+        <h3 class="dwp-timeline__title">Register and submit full-year 2027 data</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--blue">Small producer</span><span class="obl">Registration + data · annual</span></p>
+        <p class="dwp-timeline__body">Annual register-and-report for small producers.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/epr-for-packaging-what-you-must-do-as-a-small-producer" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">1 October 2028</p>
+        <h3 class="dwp-timeline__title">Submit H1 2028 data and register for 2029</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="obl">Data submission + registration</span></p>
+        <p class="dwp-timeline__body">January–June 2028 data and registration for the 2029 compliance year.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">Later in 2028</p>
+        <h3 class="dwp-timeline__title">Year 4 Notice of Liability issued</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--red">Fee invoice</span></p>
+        <p class="dwp-timeline__body">Disposal fees based on 2027 data. 50 calendar days to pay; instalments available.</p>
+      </li>
+
+      <!-- 2029 spillover -->
+      <li class="dwp-timeline__year"><h2>2029</h2><span class="yr-sub">Recycling evidence for the final in-scope year</span></li>
+
+      <li class="dwp-timeline__entry" data-who="large">
+        <p class="dwp-timeline__date">31 January 2029</p>
+        <h3 class="dwp-timeline__title">Acquire PRNs/PERNs for 2028 obligations</h3>
+        <p class="dwp-timeline__meta"><span class="govuk-tag govuk-tag--green">Large producer</span><span class="govuk-tag govuk-tag--purple">Recycling evidence</span></p>
+        <p class="dwp-timeline__body">Recycling evidence for the year ending 31 December 2028.</p>
+        <p class="dwp-timeline__link"><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener">View guidance →</a></p>
+      </li>
+
+    </ol>
+  </div>
+
+  <footer>
+    <p style="margin-bottom:14px"><span class="exp-tag">Experiment</span></p>
+    <h2>About this visual</h2>
+    <p style="margin-bottom:6px">Recreates the <a href="https://design-system.dwp.gov.uk/components/timeline" target="_blank" rel="noopener">DWP Design System timeline</a> pattern. Content transcribed from the pEPR compliance deadline tracker (<code style="font-family:ui-monospace,monospace">insights/compliance-events.md</code>). "Large" and "Small" reflect the producer thresholds; "below threshold" producers have no obligation and are not shown.</p>
+    <p style="margin-bottom:14px">Threshold review (50t→25t, £2m→£1m) has been consulted on but is not yet law. Dates and charges shift each cycle — always verify with PackUK before relying on them.</p>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">Packaging data: reporting periods &amp; submission deadlines</a></li>
+      <li><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener">Recycling obligations and waste disposal fees</a></li>
+      <li><a href="https://www.gov.uk/guidance/epr-for-packaging-what-you-must-do-as-a-small-producer" target="_blank" rel="noopener">What you must do as a small producer</a></li>
+      <li><a href="https://www.gov.uk/government/news/preparing-for-pepr-year-1-invoicing-key-information-for-liable-producers" target="_blank" rel="noopener">Preparing for pEPR Year 1 invoicing</a></li>
+      <li><a href="https://www.gov.uk/government/news/new-resubmission-deadline-for-2025-packaging-data" target="_blank" rel="noopener">New resubmission deadline for 2025 packaging data</a></li>
+      <li><a href="https://www.gov.uk/government/publications/assess-packaging-recyclability-recyclability-assessment-methodology-ram-2027/ram-2027-overview" target="_blank" rel="noopener">RAM 2027 overview</a></li>
+    </ul>
+  </footer>
+
+</div>
+
+<script>
+  function setFilter(who, btn){
+    document.querySelectorAll('#filters .fbtn').forEach(function(b){ b.classList.toggle('on', b===btn); });
+    var shown = 0;
+    document.querySelectorAll('#timeline .dwp-timeline__entry').forEach(function(e){
+      var match = (who==='all') || (e.getAttribute('data-who')===who);
+      e.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    // hide a year marker if it has no visible entries after it (before the next year marker)
+    var items = Array.prototype.slice.call(document.querySelectorAll('#timeline > li'));
+    items.forEach(function(li, i){
+      if(!li.classList.contains('dwp-timeline__year')) return;
+      var hasVisible = false;
+      for(var j=i+1; j<items.length; j++){
+        if(items[j].classList.contains('dwp-timeline__year')) break;
+        if(!items[j].classList.contains('hidden')){ hasVisible = true; break; }
+      }
+      li.classList.toggle('hidden', !hasVisible);
+    });
+    var c = document.getElementById('count'); if(c) c.textContent = shown + ' deadlines';
+  }
+</script>
+
+</body>
+</html>
