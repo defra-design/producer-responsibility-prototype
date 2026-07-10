@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS-IS Stage 3 · Registration &amp; Data Submission — Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#0F6E56; --stage-dark:#0a4d3c; --stage-tint:#ecfdf5;
+  --col-min:256px; --label-w:176px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:15px; font-weight:700; letter-spacing:0.02em; }
+.asis-pill { font-size:9px; font-weight:700; letter-spacing:0.06em; background:rgba(255,255,255,0.28); padding:1px 5px; border-radius:3px; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── VIEW TOGGLE (Direct producer / Compliance scheme) ─── */
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 15px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+
+/* Show/hide content by selected actor view */
+body.view-direct [data-view="scheme"] { display:none !important; }
+body.view-scheme [data-view="direct"] { display:none !important; }
+
+/* ─── PHASE NAV ─── */
+.phase-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 11px; align-items:center; }
+.phase-nav-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:4px; }
+.pn { font-size:11px; font-weight:700; border:1.5px solid #d1d5db; background:#fff; color:#9ca3af; border-radius:6px; padding:4px 9px; text-decoration:none; cursor:not-allowed; }
+.pn.current { background:var(--stage); border-color:var(--stage); color:#fff; cursor:default; }
+.pn .soon { font-size:8px; font-weight:700; opacity:0.7; margin-left:3px; }
+
+/* ─── MENTAL-MODEL DISCLOSURE ─── */
+.mm { margin-top:12px; max-width:1040px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; -webkit-tap-highlight-color:transparent; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm > summary:focus-visible { outline:3px solid #ffdd00; outline-offset:2px; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#7f1d1d; background:#fef2f2; border:1px solid #fecaca; padding:1px 6px; border-radius:3px; }
+.mm-body { background:#fff7f7; border:1px solid #fecaca; border-left:4px solid var(--g-red); border-radius:6px; padding:12px 16px; margin-top:8px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:#7f1d1d; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px; }
+.mm-body p { font-size:13px; color:#7f1d1d; line-height:1.6; max-width:none; }
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 18px; }
+.mm-wrap .mm { margin-top:0; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + 9 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); background:var(--stage); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.78); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+.sh-track { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:3px; margin-top:6px; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 9 * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-action   { background:#fffbf0; } .lane-action   .lane-lbl { border-right-color:#fcd34d; } .lane-action   .lane-lbl-t { color:#92400e; }
+.lane-cs       { background:#f5f2ff; } .lane-cs       .lane-lbl { border-right-color:#c4b5fd; } .lane-cs       .lane-lbl-t { color:#5b21b6; }
+.lane-lp       { background:#fffaf0; } .lane-lp       .lane-lbl { border-right-color:#fbbf24; } .lane-lp       .lane-lbl-t { color:#92400e; }
+.lane-front    { background:#f0f6ff; } .lane-front    .lane-lbl { border-right-color:#60a5fa; } .lane-front    .lane-lbl-t { color:#1e3a5f; }
+.lane-back     { background:#f4f0fa; } .lane-back     .lane-lbl { border-right-color:#a78bfa; } .lane-back     .lane-lbl-t { color:#3b0764; }
+.lane-packuk   { background:#fff8f0; } .lane-packuk   .lane-lbl { border-right-color:#fdba74; } .lane-packuk   .lane-lbl-t { color:#7c2d12; }
+.lane-reg      { background:#fffbeb; } .lane-reg      .lane-lbl { border-right-color:#fbbf24; } .lane-reg      .lane-lbl-t { color:#713f12; }
+.lane-sys      { background:#f8f9fa; } .lane-sys      .lane-lbl { border-right-color:#9ca3af; } .lane-sys      .lane-lbl-t { color:#374151; }
+.lane-pain     { background:#fff5f5; } .lane-pain     .lane-lbl { border-right-color:#fca5a5; } .lane-pain     .lane-lbl-t { color:#7f1d1d; }
+.lane-opp      { background:#f0fdf4; } .lane-opp      .lane-lbl { border-right-color:#6ee7b7; } .lane-opp      .lane-lbl-t { color:#14532d; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + 9 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.lane-action .chip { border-left:3px solid #d97706; }
+.lane-cs     .chip { border-left:3px solid #7c3aed; }
+.lane-lp     .chip { border-left:3px solid #d97706; font-style:italic; }
+.lane-front  .chip { border-left:3px solid #2563eb; }
+.lane-back   .chip { border-left:3px solid #7c3aed; }
+.lane-packuk .chip { border-left:3px solid #c05621; }
+.lane-reg    .chip { border-left:3px solid #d97706; }
+.lane-sys    .chip { border-left:3px solid #6b7280; }
+.lane-pain   .chip { border-left:3px solid #dc2626; color:#7f1d1d; }
+.lane-opp    .chip { border-left:3px solid #16a34a; color:#14532d; }
+.chip.grey-it { background:#fef3c7; border:1px dashed #d97706; border-left:3px dashed #d97706; color:#7c2d12; }
+.chip.moment { background:#fffbeb; border-left:3px solid #d97706; font-style:italic; color:#92400e; }
+.chip.na-chip { background:#f3f4f6; color:#9ca3af; font-style:italic; border:1px dashed #d1d5db; border-left:1px dashed #d1d5db; }
+
+.badge-dr { display:inline-block; background:#0e7490; color:#e0f7ff; font-size:8.5px; font-weight:700; padding:0 4px; border-radius:2px; margin-left:5px; letter-spacing:0.03em; text-transform:uppercase; vertical-align:1px; }
+.badge-greyit { display:inline-block; background:#92400e; color:#fff7ed; font-size:8.5px; font-weight:700; padding:0 4px; border-radius:2px; margin-left:5px; letter-spacing:0.03em; text-transform:uppercase; vertical-align:1px; }
+.to-be-link { display:inline-block; margin-top:4px; font-size:10.5px; font-weight:700; color:#14532d; text-decoration:none; border-bottom:1px dotted #16a34a; }
+.to-be-link:hover { color:#0a3d20; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── COPY ROW (export a lane to clipboard, left→right order, for Mural etc.) ─── */
+.copy-row { margin-top:9px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; font-family:var(--font); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#475569; background:#fff; border:1.5px solid #cbd5e1; border-radius:999px; padding:4px 9px; cursor:pointer; transition:all 0.12s; }
+.copy-row:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.copy-row:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.copy-row.copied { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+.copy-row svg { width:11px; height:11px; flex-shrink:0; }
+.copy-toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px); background:#0f172a; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.18s, transform 0.18s; z-index:1000; }
+.copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@page { size:1300mm 580mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .phase-nav, .copy-row, .copy-toast { display:none !important; } }
+</style>
+</head>
+<body class="view-direct">
+
+<!-- ══ SHELL ══ -->
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">03 <span class="asis-pill">AS-IS</span></span>
+      <div>
+        <h1>Registration &amp; Data Submission — detailed blueprint</h1>
+        <p>AS-IS · EPR for Packaging · Stage 3 detail · the full breakdown of how it works today</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span class="vt-label">View as</span>
+      <div class="view-toggle" role="group" aria-label="Choose actor view">
+        <button id="vt-direct" class="on" onclick="setActorView('direct')" aria-pressed="true">Direct producer</button>
+        <button id="vt-scheme" onclick="setActorView('scheme')" aria-pressed="false">Compliance scheme</button>
+      </div>
+      <a class="back-link" href="../epr_packaging_blueprint.html#blueprint">← Back to full blueprint</a>
+    </div>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">AS-IS phases</span>
+    <span class="pn">1 · Awareness<span class="soon">soon</span></span>
+    <span class="pn">2 · Account &amp; enrolment<span class="soon">soon</span></span>
+    <span class="pn current">3 · Registration &amp; data</span>
+    <span class="pn">4 · Financial obligation<span class="soon">soon</span></span>
+    <span class="pn">5 · Recycling obligation<span class="soon">soon</span></span>
+    <span class="pn">6 · Audit &amp; compliance<span class="soon">soon</span></span>
+  </div>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="canvas">
+
+  <!-- Step headers -->
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">3a.1</div><div class="sh-name">Gather registration info</div><span class="sh-track">Registration</span></div>
+    <div class="sh"><div class="sh-num">3a.2</div><div class="sh-name">Pay registration fee</div><span class="sh-track">Registration</span></div>
+    <div class="sh"><div class="sh-num">3a.3</div><div class="sh-name">Submit registration</div><span class="sh-track">Registration</span></div>
+    <div class="sh"><div class="sh-num">3a.4</div><div class="sh-name">Await regulator review</div><span class="sh-track">Registration</span></div>
+    <div class="sh"><div class="sh-num">3a.5</div><div class="sh-name">On register / liability triggered</div><span class="sh-track">Registration</span></div>
+    <div class="sh"><div class="sh-num">3b.1</div><div class="sh-name">Prepare POM CSVs</div><span class="sh-track">POM data</span></div>
+    <div class="sh"><div class="sh-num">3b.2</div><div class="sh-name">Upload POM data to RPD</div><span class="sh-track">POM data</span></div>
+    <div class="sh"><div class="sh-num">3b.3</div><div class="sh-name">Review feedback &amp; fix errors</div><span class="sh-track">POM data</span></div>
+    <div class="sh"><div class="sh-num">3.7</div><div class="sh-name">Mid-year change (MYC)</div><span class="sh-track">Change</span></div>
+  </div>
+
+  <!-- LANE: Producer action (DIRECT view) -->
+  <div class="lane lane-action" data-view="direct">
+    <div class="lane-lbl"><div class="lane-lbl-t">Producer action</div><div class="lane-lbl-s">direct producer · self-serve via RPD</div></div>
+    <div class="cell"><div class="chip">Gather organisation details and packaging-activity information for registration</div></div>
+    <div class="cell"><div class="chip">Pay the registration fee — GOV.UK Pay (EA) or Stripe (devolved)</div></div>
+    <div class="cell"><div class="chip">Submit registration through RPD</div></div>
+    <div class="cell"><div class="chip">Await regulator review; check dashboard status (Registered / Action required)</div></div>
+    <div class="cell"><div class="chip">Appear on the public register on approval; large producers — disposal-fee liability triggered</div></div>
+    <div class="cell"><div class="chip">Prepare up to 3 POM CSV files depending on organisation structure</div><div class="chip">Small producer: data submission only — no PRN obligation applies</div></div>
+    <div class="cell"><div class="chip">Upload POM data (CSVs) to RPD (H1 — January; H2 — October)</div></div>
+    <div class="cell"><div class="chip">Review validation feedback, download the error report, fix and re-submit the whole file</div></div>
+    <div class="cell"><div class="chip">Submit mid-year changes — organisational or data-driven — as a separate task</div></div>
+  </div>
+
+  <!-- LANE: Compliance scheme (SCHEME view — primary actor) -->
+  <div class="lane lane-cs" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">Compliance scheme</div><div class="lane-lbl-s">CSO · reports POM on behalf of members</div></div>
+    <div class="cell"><div class="chip">Advise the member on registration — but the member registers itself; CSOs hold no delegated registration in the AS-IS</div></div>
+    <div class="cell"><div class="chip na-chip">Member pays its own registration fee — the CSO does not pay it</div></div>
+    <div class="cell"><div class="chip na-chip">Member submits its own registration</div></div>
+    <div class="cell"><div class="chip">Track which members are registered — often in the CSO's own spreadsheets</div></div>
+    <div class="cell"><div class="chip">Link approved members to the scheme; record membership</div></div>
+    <div class="cell"><div class="chip">Compile POM data for all members — collected from members, often by spreadsheet</div></div>
+    <div class="cell"><div class="chip">Submit POM data for all members via API or bulk upload to RPD</div></div>
+    <div class="cell"><div class="chip">Resolve validation errors for members; re-submit corrected data</div></div>
+    <div class="cell"><div class="chip">Maintain the member list and joiner / leaver records; handle MYC for members</div></div>
+  </div>
+
+  <!-- LANE: Member producer → CSO (SCHEME view) -->
+  <div class="lane lane-lp" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">Member producer → CSO</div><div class="lane-lbl-s">what the member still does itself</div></div>
+    <div class="cell"><div class="chip">Registers itself with the regulator — the CSO can't do this on its behalf in the AS-IS</div></div>
+    <div class="cell"><div class="chip">Pays its own registration fee</div></div>
+    <div class="cell"><div class="chip">Submits its own registration</div></div>
+    <div class="cell"><div class="chip">Awaits its own approval; shares its registration number with the CSO</div></div>
+    <div class="cell"><div class="chip">Confirms scheme membership with the CSO</div></div>
+    <div class="cell"><div class="chip">Sends its packaging data to the CSO — typically by spreadsheet / email</div></div>
+    <div class="cell"><div class="chip">Relies on the CSO to upload POM on its behalf</div></div>
+    <div class="cell"><div class="chip">Provides corrections to the CSO when data fails validation</div></div>
+    <div class="cell"><div class="chip">Notifies the CSO of mid-year changes — joining, leaving, data changes</div></div>
+  </div>
+
+  <!-- LANE: Front stage -->
+  <div class="lane lane-front">
+    <div class="lane-lbl"><div class="lane-lbl-t">Front stage</div><div class="lane-lbl-s">what the producer sees</div></div>
+    <div class="cell"><div class="chip" data-view="direct">RPD — Report Packaging Data portal (registration + POM upload)</div><div class="chip" data-view="direct">RPD registration form — organisation details, packaging activities</div><div class="chip" data-view="scheme">CSO's own intake software; RPD for the member's own self-registration</div></div>
+    <div class="cell"><div class="chip">GOV.UK Pay — registration fee (EA); Stripe (devolved)</div></div>
+    <div class="cell"><div class="chip">RPD 'Submit registration' flow</div></div>
+    <div class="cell"><div class="chip">Registration dashboard with status indicator (Registered / Action required / Pending)</div></div>
+    <div class="cell"><div class="chip">Confirmation screen with registration number; public register entry</div><div class="chip">GOV.UK Notify — approval email</div></div>
+    <div class="cell"><div class="chip" data-view="direct">CSV templates — up to 3 files (organisation, activities, materials)</div><div class="chip" data-view="scheme">CSO bulk-upload / API — no producer UI for members</div></div>
+    <div class="cell"><div class="chip" data-view="direct">CSV drag-and-drop upload interface in RPD</div><div class="chip" data-view="direct">'Data Submitted' confirmation banner</div><div class="chip" data-view="direct">Submission history view</div><div class="chip" data-view="scheme">API or bulk upload to RPD</div></div>
+    <div class="cell"><div class="chip">'Check Your Answers' page — error rows highlighted</div><div class="chip">Downloadable error diagnostic report</div></div>
+    <div class="cell"><div class="chip">MYC (Mid-Year Change) form — business details / packaging data / scheme membership</div></div>
+  </div>
+
+  <!-- LINE OF VISIBILITY -->
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body" data-view="direct">Above: the RPD registration form, CSV upload, validation feedback, dashboard and registration number. Below: antivirus scanning, the validation engine, Companies House cross-checks, regulator review and PackUK notification.</div>
+    <div class="lov-body" data-view="scheme">Above: the CSO's own software and bulk / API submission to RPD — members register themselves but report through the scheme. Below: the same validation engine, regulator review and PackUK notification — plus the CSO's own member-tracking spreadsheets.</div>
+  </div>
+
+  <!-- LANE: Behind the scenes -->
+  <div class="lane lane-back">
+    <div class="lane-lbl"><div class="lane-lbl-t">Behind the scenes</div><div class="lane-lbl-s">processing invisible to producers</div></div>
+    <div class="cell"><div class="chip">Companies House API cross-check on org details</div></div>
+    <div class="cell"><div class="chip">Registration fee recorded; '0' logged on RPD when paid on gov.uk</div></div>
+    <div class="cell"><div class="chip">Application routed to correct regulator (EA / SEPA / NRW / NIEA) by geography</div></div>
+    <div class="cell"><div class="chip">Defra Policy Rules Engine applies registration + fee logic</div><div class="chip">Statutory timeframe tracking begins on receipt; regulator review queue populated</div><div class="chip grey-it">Regulator runs casework outside RPD in hand-built spreadsheets (assignee, comments, status, flag, decision)<span class="badge-greyit">Grey IT</span></div><div class="chip grey-it">EA "Raw data dump" (R-script → SharePoint); NIEA curated "Master spreadsheet" — two sources, neither live<span class="badge-greyit">Grey IT</span></div><div class="chip grey-it">FAME (Companies House) report downloaded from a 3rd-party tool and imported manually — RPD doesn't fully integrate the CH API<span class="badge-greyit">Grey IT</span></div><div class="chip grey-it">No single producer view in RPD — regulators rebuild it in spreadsheets<span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">Registration number auto-assigned on approval; public register updated</div><div class="chip">PackUK Data Warehouse stores validated registration data</div><div class="chip">PackUK notified — disposal-fee liability triggered (LP)</div></div>
+    <div class="cell"><div class="chip na-chip">Producer assembles CSVs offline — no in-service data entry</div></div>
+    <div class="cell"><div class="chip">Antivirus scans applied to uploaded CSVs before processing</div><div class="chip">RPD parses CSV immediately on upload</div></div>
+    <div class="cell"><div class="chip">Validation engine runs rules: material totals, weight constraints, taxonomy match</div><div class="chip">Row-level error reports generated (Code 89/99 common)</div><div class="chip">Anomaly flags raised for regulator monitoring</div><div class="chip grey-it">Re-submissions overwrite previous data in RPD — no audit trail; grey-IT "Resubmission Checker" keeps before/after<span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">MYC flagged as ObligationChange / LiabilityChange / CombinedChange; sent to PayCal for recalculation</div></div>
+  </div>
+
+  <!-- LANE: PackUK -->
+  <div class="lane lane-packuk">
+    <div class="lane-lbl"><div class="lane-lbl-t">PackUK</div><div class="lane-lbl-s">scheme administrator</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip na-chip">Awaits regulator approval before its workflow begins</div></div>
+    <div class="cell"><div class="chip">Receives regulator notification — disposal-fee liability triggered (LP)</div><div class="chip">Updates internal system with producer registration details</div><div class="chip">Initiates fee-calculation workflow for the new registrant</div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip">Issues deadline reminders to producers yet to submit</div></div>
+    <div class="cell"><div class="chip">Supports producers with CSV formatting errors</div><div class="chip">Flags data anomalies to the regulator</div></div>
+    <div class="cell"><div class="chip">Handles MYC events: forwards the delta to PayCal; determines full-year liability owner (Reg 46 / Sch 9)</div></div>
+  </div>
+
+  <!-- LANE: Regulator -->
+  <div class="lane lane-reg">
+    <div class="lane-lbl"><div class="lane-lbl-t">Regulator</div><div class="lane-lbl-s">EA / SEPA / NRW / NIEA</div></div>
+    <div class="cell"><div class="chip">Maintain registration requirements; cross-check Companies House data</div></div>
+    <div class="cell"><div class="chip">Check the registration fee is paid → chase by email / calls → log on RPD ("0" = paid on gov.uk)<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">Receive the submitted registration (registration + POM in one submission)</div></div>
+    <div class="cell"><div class="chip">Assess application eligibility &amp; completeness; cross-check company / packaging info vs Companies House and previous submissions</div><div class="chip">Allocate to a caseworker — four divergent models: EA central (64 officers), NI postcode self-pick, SEPA by speciality (manual post-cyber-attack), NRW 2-officer ad-hoc<span class="badge-dr">DR UR</span></div><div class="chip">Monitor for drop-offs (producers who cease trading) — manual</div><div class="chip">No automated free-rider detection — monitoring is manual</div><div class="chip">No integrated analytical view — RPD and PowerBI separate; master producer list (CSV) kept outside RPD</div><div class="chip grey-it">Masterscript + blob file + grey-IT tracker are the real system of record; RPD used narrowly (accept / reject / manage)<span class="badge-dr">DR UR</span><span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">Issue approval or rejection within statutory timeframe; assign registration number</div><div class="chip">Notify PackUK of new registration; update public register; signal disposal-fee liability</div><div class="chip">Query before rejecting (email first); confirm via letter + registration number (manual) + service notification<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip na-chip">— producer prepares data offline</div></div>
+    <div class="cell"><div class="chip">Monitor data streams for anomalies and macro-trends; spot-check vs POM</div><div class="chip">Nudge non-submitters via escalating email chasers (detailed → urgency → "not yet submitted")<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">Download and review submitted CSVs; validate accuracy and completeness</div><div class="chip">Compare Reg/H1, H1/H2 &amp; year-on-year — the central manual checking activity (NI threshold 20%, household 10%)<span class="badge-dr">DR UR</span></div><div class="chip grey-it">Resubmissions can't be distinguished from new — RPD shows only "pending"; manual duplicate-sorting (all four regulators)<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">Process MYC submissions and audit overlapping liability periods</div></div>
+  </div>
+
+  <!-- LANE: Systems & tools -->
+  <div class="lane lane-sys">
+    <div class="lane-lbl"><div class="lane-lbl-t">Systems &amp; tools</div><div class="lane-lbl-s">incl. grey IT</div></div>
+    <div class="cell"><div class="chip">RPD — Report Packaging Data portal</div><div class="chip">Companies House API — organisation verification</div></div>
+    <div class="cell"><div class="chip">GOV.UK Pay (EA) / Stripe (devolved) — registration fee</div></div>
+    <div class="cell"><div class="chip">RPD — registration + POM submission portal</div></div>
+    <div class="cell"><div class="chip">Defra Policy Rules Engine — registration + fee logic</div><div class="chip">Regulator portals (EA, SEPA, NRW, NIEA) — review and approval</div><div class="chip">Data Lake &amp; PowerBI — analytics and reporting</div><div class="chip grey-it">EA "Raw data dump" (R-script pipeline) + NIEA "Master spreadsheet" on SharePoint<span class="badge-greyit">Grey IT</span></div><div class="chip grey-it">FAME data report — Companies House cross-check, manual 3rd-party download<span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">PackUK Data Warehouse — validated registration data</div><div class="chip">Public register of registered producers (GOV.UK)</div><div class="chip">GOV.UK Notify — decision and confirmation emails</div></div>
+    <div class="cell"><div class="chip">CSV templates — up to 3 files</div></div>
+    <div class="cell"><div class="chip">Antivirus scanning system</div></div>
+    <div class="cell"><div class="chip">Validation engine (CSV rules checker, Code 89/99)</div><div class="chip">Helpdesk / CRM (e.g. Zendesk)</div><div class="chip grey-it">Registration / packaging-data accuracy checkers, Resubmission checkers, Resubmission Fee Calculator (spreadsheets)<span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">RPD MYC handling; PayCal recalculation</div></div>
+  </div>
+
+  <!-- LANE: Pain points -->
+  <div class="lane lane-pain">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">friction &amp; moments</div></div>
+    <div class="cell"><div class="chip">Confusion over templates and what data needs to be added</div><div class="chip">No mandatory requirement for suppliers to provide packaging data — must chase details and run weighing exercises</div><div class="chip">Confusion over early registration for future years (e.g. 2026 before 2025 ends)</div></div>
+    <div class="cell"><div class="chip">Inability to pay registration fees via credit card</div><div class="chip">Late fee disputes; payment links previously redirected to sandbox / test environments</div><div class="chip">Rejection results in resubmission of registration data AND fee</div><div class="chip">Payment-vs-allocation tension — EA wants allocate-after-pay; NRW must start before fees (short window, 2 officers)<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip na-chip">—</div></div>
+    <div class="cell"><div class="chip">Statutory timeframe for review not always met; holding emails without resolution</div><div class="chip">RPD and PowerBI separate — no integrated regulator view; master producer list kept outside RPD</div><div class="chip">Power BI distrusted / underused — slow, single-line data, unclear naming, data delays → blob downloads<span class="badge-dr">DR UR</span></div><div class="chip grey-it"><em>"Everyone is working on different copies of data. There's copies everywhere."</em><span class="badge-greyit">Grey IT</span></div><div class="chip grey-it"><em>"Ask one person a question, they give a different answer to the next — no single source of truth."</em><span class="badge-greyit">Grey IT</span></div><div class="chip grey-it"><em>"There is no support for our casework on RPD. We have had to build our own spreadsheets."</em><span class="badge-greyit">Grey IT</span></div><div class="chip grey-it"><em>"There is no single view of a producer on RPD. I need this to work efficiently."</em><span class="badge-greyit">Grey IT</span></div><div class="chip grey-it">Grey-IT stack is modular — regulators mix &amp; match sheets per task (resubmission · registration · packaging data · allocation)<span class="badge-greyit">Grey IT</span></div></div>
+    <div class="cell"><div class="chip">Reg + Packaging tracked separately / asynchronously — only ~50% submit together; H1 case notes don't carry to H2<span class="badge-dr">DR UR</span></div><div class="chip moment">Moment: "Am I officially registered AND submitted?" — relief when the registration number arrives</div></div>
+    <div class="cell"><div class="chip">"Why can't we input data online? CSVs feel archaic"</div><div class="chip">Data manually entered on CSV is cumbersome and error-prone (up to 3 files depending on org structure)</div><div class="chip">Horizontal templates unreadable</div></div>
+    <div class="cell"><div class="chip">Long delay for CSV upload — browser time-outs</div><div class="chip">No API submission for direct reporters — manual CSV only</div><div class="chip">No alerts / reminders; unclear submission status; no confirmation emails; lack of audit trails</div><div class="chip">H1/H2 cadence — no in-year visibility for regulators; delay in data coming through</div></div>
+    <div class="cell"><div class="chip">Code 89/99 errors, formatting mismatches, missing headers, blank rows</div><div class="chip">Validation messages unclear — expert interpretation required; reports cite only cell refs and don't match actual issues</div><div class="chip">Resubmission required for minor data errors — no in-line correction</div><div class="chip">Comparison / change-detection is the #1 capability gap — "Need comparison tool!" (SEPA); "what's-changed report" (NI)<span class="badge-dr">DR UR</span></div><div class="chip grey-it"><em>"RPD lacks critical audit trails, data is overwritten, which undermines our compliance work."</em><span class="badge-greyit">Grey IT</span></div><div class="chip">Resubmissions can't be told apart from new — manual duplicate-sorting (#1 universal pain, all four regulators)<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">MYC overlapping-liability periods — ownership of full-year liability unclear (Reg 46 / Sch 9)</div></div>
+  </div>
+
+  <!-- LANE: Opportunities → TO-BE -->
+  <div class="lane lane-opp">
+    <div class="lane-lbl"><div class="lane-lbl-t">Opportunities → TO-BE</div><div class="lane-lbl-s">how the future fixes it</div></div>
+    <div class="cell"><div class="chip">Pre-fill org details from Companies House; carry account memory across years<a class="to-be-link" href="stage6.html">TO-BE 6.2 →</a></div></div>
+    <div class="cell"><div class="chip">Credit-card / modern payment channels; don't re-charge the fee on resubmission<a class="to-be-link" href="stage6.html">TO-BE 6.7 →</a></div></div>
+    <div class="cell"><div class="chip">Clear guidance on registration timing and compliance-year scope</div></div>
+    <div class="cell"><div class="chip">Built-in case management for regulators — assignee, comments, status, flag, decision native to the service (retire grey-IT sheets)<span class="badge-greyit">Grey IT</span></div><div class="chip">Single producer view in-service; single source of truth — one live producer record for every regulator<span class="badge-greyit">Grey IT</span></div><div class="chip">Full Companies House API integration — kill the manual FAME download / import loop<span class="badge-greyit">Grey IT</span></div><div class="chip">Embed analytics into the service — remove the PowerBI split</div><div class="chip">Automated free-rider detection via Companies House cross-reference</div><div class="chip">Flexible caseworker allocation across the four models (central / postcode / speciality / ad-hoc), 2–64 officers<span class="badge-dr">DR UR</span></div><div class="chip">Notifications when new submissions / resubmissions / registrations arrive — replace daily manual checking<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">Auto-assign registration number on approval; real-time public register update</div><div class="chip">Unified Reg + Packaging case view — stop tracking separately; carry H1 notes through to H2<span class="badge-dr">DR UR</span><a class="to-be-link" href="stage6.html">TO-BE 6.9 →</a></div></div>
+    <div class="cell"><div class="chip">Replace CSV upload with in-service data entry; API submission for large producers and CSOs<a class="to-be-link" href="stage6.html">TO-BE 6.1 / 6.3 →</a></div></div>
+    <div class="cell"><div class="chip">Confirmation + audit trail per submission; status alerts and reminders; in-year submission for earlier visibility<a class="to-be-link" href="stage6.html">TO-BE 6.6 / 6.9 →</a></div></div>
+    <div class="cell"><div class="chip">In-line error correction — fix row-by-row; plain-language validation messages (not just cell refs / Code 89/99)<a class="to-be-link" href="stage6.html">TO-BE 6.4 →</a></div><div class="chip">Versioned submission history with diff view; distinguish new vs resubmission; indefinite data retention<span class="badge-dr">DR UR</span><a class="to-be-link" href="stage6.html">TO-BE 6.8 →</a></div><div class="chip">Comparison / change-detection tool — visual, trusted, batch-capable (Reg/H1, H1/H2, YoY); most-requested capability<span class="badge-dr">DR UR</span></div></div>
+    <div class="cell"><div class="chip">Bring MYC into the same journey — joiner / leaver / data changes with one form</div></div>
+  </div>
+
+</div>
+
+<!-- ══ MENTAL MODEL (below the blueprint) ══ -->
+<div class="mm-wrap">
+  <details class="mm">
+    <summary><span class="mm-tag">Mental model</span> Why Stage 3 is the hardest part of the AS-IS</summary>
+    <div class="mm-body">
+      <h3>Two separate tasks, CSV-based, no single source of truth</h3>
+      <p>Registration and POM submission are <strong>two separate, often asynchronous tasks</strong> — only around half of producers do them together — both routed through RPD as <strong>CSV uploads</strong>. Validation happens <em>after</em> upload (Code 89/99 error files, fix offline, re-upload the whole file), re-submissions <strong>overwrite</strong> previous data with no audit trail, and regulators can't tell a resubmission from a new submission. Because RPD gives no single producer view and no casework tooling, all four regulators rebuild the real system of record in <strong>"grey IT" spreadsheets</strong>. This is the densest, most painful stage today — and the one the TO-BE reference-data and real-time-validation model is designed to fix. See the <a href="stage6.html">TO-BE Stage 6 detail</a> for the future-state equivalent.</p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>EPR for Packaging · AS-IS Stage 3 detailed blueprint.</strong>
+  This view is the <em>full</em> breakdown of the Registration &amp; Data Submission phase — a superset of the Stage 3 column in the <a href="../epr_packaging_blueprint.html#blueprint">end-to-end blueprint</a>, mapped step by step. Use the <strong>View as</strong> toggle to switch between the direct-producer journey and the compliance-scheme route. Chips tagged <span class="badge-dr">DR UR</span> come from cross-regulator user research (EA, SEPA, NRW, NIEA); <span class="badge-greyit">Grey IT</span> marks workarounds running outside the core systems. Opportunities link across to the <a href="stage6.html">TO-BE Stage 6 detail</a>.
+</footer>
+
+<script>
+/* ─── Actor view toggle (Direct producer / Compliance scheme) ─── */
+function setActorView(view) {
+  const isScheme = view === 'scheme';
+  document.body.classList.toggle('view-direct', !isScheme);
+  document.body.classList.toggle('view-scheme', isScheme);
+  const d = document.getElementById('vt-direct');
+  const s = document.getElementById('vt-scheme');
+  d.classList.toggle('on', !isScheme); d.setAttribute('aria-pressed', String(!isScheme));
+  s.classList.toggle('on', isScheme);  s.setAttribute('aria-pressed', String(isScheme));
+  if (window.location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+}
+/* Respect hash on load (#scheme opens the compliance-scheme view directly) */
+if (window.location.hash === '#scheme') setActorView('scheme');
+</script>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+<script>
+/* ─── Copy a lane's steps to the clipboard in left→right order ───
+   The lanes are flex rows with a sticky label inside a horizontally-scrolling canvas,
+   so a manual select-and-copy can land in the wrong order when pasted into Mural.
+   This writes clean text — one line per step, in step order — so paste keeps the sequence. */
+(function () {
+  const stepNums = [...document.querySelectorAll('.step-hdr .sh .sh-num')].map(n => n.textContent.trim());
+  const range = stepNums.length ? `${stepNums[0]} → ${stepNums[stepNums.length - 1]}` : 'left → right';
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  // Only chips actually visible in the current actor view (hidden ones have display:none → no offsetParent).
+  const visibleChips = cell => [...cell.querySelectorAll('.chip')].filter(c => c.offsetParent !== null);
+
+  function laneSteps(lane) {
+    const cells = [...lane.querySelectorAll(':scope > .cell')];
+    const out = [];
+    cells.forEach((cell, i) => {
+      const chips = visibleChips(cell);
+      if (!chips.length) return;                 // empty cell for this view — skip, keep step numbers aligned
+      const text = chips.map(c => c.textContent.replace(/\s+/g, ' ').trim()).join(' — ');
+      out.push({ n: stepNums[i] || String(i + 1), text });
+    });
+    return out;
+  }
+
+  function flash(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(flash._t); flash._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  async function writeClip(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall back below (e.g. file:// or denied) */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+
+  function onCopy(lane, btn) {
+    const steps = laneSteps(lane);
+    if (!steps.length) { flash('Nothing to copy in this row'); return; }
+    const text = steps.map(s => `${s.n}  ${s.text}`).join('\n');   // one step per line, in order
+    writeClip(text).then(ok => {
+      const name = (lane.querySelector('.lane-lbl-t') || {}).textContent || 'Row';
+      if (ok) {
+        flash(`Copied ${steps.length} steps · ${name.trim()} · left → right`);
+        btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1400);
+      } else { flash('Copy failed — select the row and copy manually'); }
+    });
+  }
+
+  document.querySelectorAll('.lane').forEach(lane => {
+    const lbl = lane.querySelector('.lane-lbl');
+    if (!lbl) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-row';
+    btn.innerHTML = ICON + '<span>Copy row</span>';
+    btn.title = `Copy this row’s steps in order (${range}) — paste into Mural as ordered sticky notes`;
+    btn.addEventListener('click', () => onCopy(lane, btn));
+    lbl.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>

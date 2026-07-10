@@ -9,13 +9,24 @@
     </div>
     <div class="chatbot-widget__messages" id="chatbot-messages">
       <div class="chatbot-widget__message chatbot-widget__message--bot">
-        <p>Hello. I can help with questions about packaging EPR, reporting data and registration. Type a message or choose a topic below.</p>
+        <p>Hello. Type a message or choose a question below.</p>
       </div>
     </div>
     <div class="chatbot-widget__suggestions" id="chatbot-suggestions">
-      <button type="button" class="chatbot-widget__suggestion" data-query="How do I report packaging data?">How do I report packaging data?</button>
-      <button type="button" class="chatbot-widget__suggestion" data-query="Who needs to register?">Who needs to register?</button>
-      <button type="button" class="chatbot-widget__suggestion" data-query="What is the packaging data file format?">What is the packaging data file format?</button>
+      {% if packagingErrors %}
+        {% for error in packagingErrors %}
+          {% set suggestion = 'How do I fix ' ~ error.message ~ '?' %}
+          <button type="button" class="chatbot-widget__suggestion" data-query="{{ suggestion }}"{% if error.answer %} data-answer="{{ error.answer }}"{% endif %}>{{ suggestion }}</button>
+        {% endfor %}
+      {% elif chatbotSuggestions %}
+        {% for suggestion in chatbotSuggestions %}
+          <button type="button" class="chatbot-widget__suggestion" data-query="{{ suggestion }}">{{ suggestion }}</button>
+        {% endfor %}
+      {% else %}
+        <button type="button" class="chatbot-widget__suggestion" data-query="How do I report packaging data?">How do I report packaging data?</button>
+        <button type="button" class="chatbot-widget__suggestion" data-query="Who needs to register?">Who needs to register?</button>
+        <button type="button" class="chatbot-widget__suggestion" data-query="What is the packaging data file format?">What is the packaging data file format?</button>
+      {% endif %}
     </div>
     <form class="chatbot-widget__form" id="chatbot-form">
       <label for="chatbot-input" class="govuk-visually-hidden">Your message</label>

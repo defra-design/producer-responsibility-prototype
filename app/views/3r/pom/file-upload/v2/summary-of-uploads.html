@@ -1,0 +1,85 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Confirm packaging data file – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-3"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l">
+      Confirm packaging data file
+    </h1>
+
+    <dl class="govuk-summary-list govuk-!-margin-bottom-9">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value">packaging_report_2026.csv</dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+
+    <form action="summary-of-uploads-answer" method="post" class="govuk-!-display-inline-block govuk-!-margin-right-4">
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+    {{ govukButton({
+      text: "Change file",
+      classes: "govuk-button--secondary",
+      href: "/3r/pom/file-upload/v2/packaging-report-upload"
+    }) }}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var now = new Date()
+    var day = now.getDate()
+    var month = now.toLocaleString('en-GB', { month: 'long' })
+    var year = now.getFullYear()
+    var hours = now.getHours()
+    var minutes = now.getMinutes()
+    var period = hours >= 12 ? 'pm' : 'am'
+    hours = hours % 12
+    if (hours === 0) hours = 12
+    var minutesStr = minutes < 10 ? '0' + minutes : String(minutes)
+    var formatted = day + ' ' + month + ' ' + year + ', ' + hours + ':' + minutesStr + period
+
+    document.querySelectorAll('.dynamic-upload-timestamp').forEach(function (el) {
+      el.textContent = formatted
+      el.setAttribute('datetime', now.toISOString())
+    })
+  })
+</script>
+{% endblock %}

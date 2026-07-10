@@ -8,6 +8,17 @@
   var DEFAULT_ORG_ID = '120478'
   var DEFAULT_CSV_PATH = '/3r/pom/default-packaging-data.csv'
 
+  function getPomJourneyBase () {
+    var path = window.location.pathname || ''
+    if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
+      return '/3r/pom/file-upload/v2'
+    }
+    if (path.indexOf('/3r/pom/file-upload') === 0) {
+      return '/3r/pom/file-upload'
+    }
+    return '/3r/pom'
+  }
+
   /**
    * Parse CSV text into { headers: string[], rows: string[][] }
    * Handles \n and \r\n, simple comma split (no quoted commas).
@@ -96,7 +107,7 @@
         } catch (e) {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '' }))
         }
-        window.location.href = '/3r/pom/loading-pom'
+        window.location.href = getPomJourneyBase() + '/loading-pom'
       }
 
       if (!file) {
@@ -132,7 +143,7 @@
         useCsvText(text, file.name || '')
       }
       reader.onerror = function () {
-        window.location.href = '/3r/pom/loading-pom'
+        window.location.href = getPomJourneyBase() + '/loading-pom'
       }
       reader.readAsText(file, 'UTF-8')
     })
@@ -173,8 +184,9 @@
     }
 
     if (headers.length === 0 && rows.length === 0) {
-      if (container) container.innerHTML = '<p class="govuk-body">No data to display. <a class="govuk-link" href="/3r/pom/packaging-report-upload">Upload a CSV file</a> to see your packaging data here.</p>'
-      if (transposedContainer) transposedContainer.innerHTML = '<p class="govuk-body">No data to display. <a class="govuk-link" href="/3r/pom/packaging-report-upload">Upload a CSV file</a> to see your packaging data here.</p>'
+      var uploadHref = getPomJourneyBase() + '/packaging-report-upload'
+      if (container) container.innerHTML = '<p class="govuk-body">No data to display. <a class="govuk-link" href="' + uploadHref + '">Upload a CSV file</a> to see your packaging data here.</p>'
+      if (transposedContainer) transposedContainer.innerHTML = '<p class="govuk-body">No data to display. <a class="govuk-link" href="' + uploadHref + '">Upload a CSV file</a> to see your packaging data here.</p>'
       return
     }
 

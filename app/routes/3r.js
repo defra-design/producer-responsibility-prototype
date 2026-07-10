@@ -1,4 +1,5 @@
 const path = require('path')
+const fs = require('fs')
 const version = '3r'
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
@@ -2219,16 +2220,16 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
     var packagingReportMethod = request.session.data['packaging-report-method']
     
     if (packagingReportMethod === 'upload-csv') {
-        return response.redirect(`/${version}/pom/packaging-report-upload`)
+        return response.redirect(`/${version}/pom/file-upload/v2/packaging-report-upload`)
     }
     
     if (packagingReportMethod === 'update-last') {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator v2
+    // Create a new packaging report – go to report creator v3
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/v3/producer-status`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
@@ -2264,6 +2265,385 @@ router.post('/pom/check-packaging-data-error-answer', function(request, response
         return response.redirect(`/${version}/pom/fix-packaging-data/1`)
     }
     return response.redirect(`/${version}/pom/check-packaging-data-error`)
+})
+
+// =====================================================
+// POM file-upload journey (versioned copy under /pom/file-upload)
+// =====================================================
+
+var fileUploadBase = version + '/pom/file-upload'
+
+router.post('/pom/file-upload/packaging-report-method-answer', function (request, response) {
+  var packagingReportMethod = request.session.data['packaging-report-method']
+
+  if (packagingReportMethod === 'upload-csv') {
+    return response.redirect(`/${fileUploadBase}/packaging-report-upload`)
+  }
+
+  if (packagingReportMethod === 'update-last') {
+    return response.redirect(`/${version}/pom/pom`)
+  }
+
+  if (packagingReportMethod === 'create-new') {
+    return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+  }
+
+  return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+router.post('/pom/file-upload/packaging-report-upload-answer', function (request, response) {
+  return response.redirect(`/${fileUploadBase}/loading-pom`)
+})
+
+router.post('/pom/file-upload/check-packaging-data-error-answer', function (request, response) {
+  var choice = request.body['check-packaging-data-error-choice']
+  if (choice === 'upload-again') {
+    return response.redirect(`/${fileUploadBase}/packaging-report-upload?uploadAgain=1`)
+  }
+  if (choice === 'fix-one-by-one') {
+    return response.redirect(`/${fileUploadBase}/fix-packaging-data/1`)
+  }
+  return response.redirect(`/${fileUploadBase}/check-packaging-data-error`)
+})
+
+router.post('/pom/file-upload/summary-of-uploads-answer', function (request, response) {
+  return response.redirect(`/${fileUploadBase}/confirmation`)
+})
+
+router.post('/pom/file-upload/confirmation-answer', function (request, response) {
+  request.session.data['packaging-data-submitted'] = true
+  var now = new Date()
+  var day = now.getDate()
+  var month = now.toLocaleString('en-GB', { month: 'long' })
+  var year = now.getFullYear()
+  request.session.data['packaging-data-submitted-date'] = day + ' ' + month + ' ' + year
+  return response.redirect(`/${version}/dashboard-producer-3`)
+})
+
+// =====================================================
+// POM file-upload journey v2 (under /pom/file-upload/v2)
+// =====================================================
+
+var fileUploadV2Base = version + '/pom/file-upload/v2'
+
+router.post('/pom/file-upload/v2/packaging-report-method-answer', function (request, response) {
+  var packagingReportMethod = request.session.data['packaging-report-method']
+
+  if (packagingReportMethod === 'upload-csv') {
+    return response.redirect(`/${fileUploadV2Base}/packaging-report-upload`)
+  }
+
+  if (packagingReportMethod === 'update-last') {
+    return response.redirect(`/${version}/pom/pom`)
+  }
+
+  if (packagingReportMethod === 'create-new') {
+    return response.redirect(`/${version}/pom/report-creator/v2/producer-status`)
+  }
+
+  return response.redirect(`/${version}/registration/re-registration/pom`)
+})
+
+router.post('/pom/file-upload/v2/packaging-report-upload-answer', function (request, response) {
+  return response.redirect(`/${fileUploadV2Base}/loading-pom`)
+})
+
+router.post('/pom/file-upload/v2/check-packaging-data-error-answer', function (request, response) {
+  var choice = request.body['check-packaging-data-error-choice']
+  if (choice === 'upload-again') {
+    return response.redirect(`/${fileUploadV2Base}/packaging-report-upload?uploadAgain=1`)
+  }
+  if (choice === 'fix-one-by-one') {
+    return response.redirect(`/${fileUploadV2Base}/fix-packaging-data/1`)
+  }
+  return response.redirect(`/${fileUploadV2Base}/check-packaging-data-error`)
+})
+
+router.post('/pom/file-upload/v2/summary-of-uploads-answer', function (request, response) {
+  return response.redirect(`/${fileUploadV2Base}/upload-success`)
+})
+
+router.post('/pom/file-upload/v2/upload-success-answer', function (request, response) {
+  return response.redirect(`/${fileUploadV2Base}/destination-im-plastic`)
+})
+
+var destinationVolumeSteps = [
+  {
+    slug: 'destination-im-plastic',
+    activityCode: 'IM',
+    materialCode: 'PL',
+    summaryGroup: 'Imported',
+    materialLabel: 'Plastic',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-im-paper-card',
+    activityCode: 'IM',
+    materialCode: 'PC',
+    summaryGroup: 'Imported',
+    materialLabel: 'Paper and card',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-im-wood',
+    activityCode: 'IM',
+    materialCode: 'WD',
+    summaryGroup: 'Imported',
+    materialLabel: 'Wood',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-so-plastic',
+    activityCode: 'SO',
+    materialCode: 'PL',
+    summaryGroup: 'Supplied under own brand',
+    materialLabel: 'Plastic',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-so-paper-card',
+    activityCode: 'SO',
+    materialCode: 'PC',
+    summaryGroup: 'Supplied under own brand',
+    materialLabel: 'Paper and card',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-pf-plastic',
+    activityCode: 'PF',
+    materialCode: 'PL',
+    summaryGroup: 'Packer or filler',
+    materialLabel: 'Plastic',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-pf-paper-card',
+    activityCode: 'PF',
+    materialCode: 'PC',
+    summaryGroup: 'Packer or filler',
+    materialLabel: 'Paper and card',
+    pageHint: 'Select all that apply.'
+  },
+  {
+    slug: 'destination-pf-wood',
+    activityCode: 'PF',
+    materialCode: 'WD',
+    summaryGroup: 'Packer or filler',
+    materialLabel: 'Wood',
+    pageHint: 'Select all that apply.'
+  }
+]
+
+function loadDestinationReportedWeights () {
+  var csvPath = path.join(__dirname, '..', 'data', 'packaging_data_example_file_with_destination_nation.csv')
+  var weights = {}
+  try {
+    var lines = fs.readFileSync(csvPath, 'utf8').trim().split(/\r?\n/)
+    for (var i = 1; i < lines.length; i++) {
+      var cols = lines[i].split(',')
+      if (cols.length < 12) continue
+      var activityCode = String(cols[4] || '').trim().toUpperCase()
+      var materialCode = String(cols[7] || '').trim().toUpperCase()
+      var weight = parseInt(String(cols[11] || '').trim(), 10)
+      if (!activityCode || !materialCode || isNaN(weight)) continue
+      var key = activityCode + '|' + materialCode
+      weights[key] = (weights[key] || 0) + weight
+    }
+  } catch (e) {}
+  return weights
+}
+
+var destinationReportedWeights = loadDestinationReportedWeights()
+
+function formatDestinationWeight (weight) {
+  return Number(weight).toLocaleString('en-GB')
+}
+
+function destinationReportedInsetHtml (step) {
+  var key = step.activityCode + '|' + step.materialCode
+  var weight = destinationReportedWeights[key]
+  if (!weight) return ''
+  return 'From the <strong>' + formatDestinationWeight(weight) + ' kg</strong> of ' +
+    step.summaryGroup.toLowerCase() + ' ' + step.materialLabel.toLowerCase() +
+    ' reported, enter the proportion that ended up in each UK nation.'
+}
+
+function destinationQuestionHeading (summaryGroup, materialLabel) {
+  return 'How much ' + summaryGroup.toLowerCase() + ' ' + materialLabel.toLowerCase() + ' packaging ended up in each UK nation?'
+}
+
+function normaliseSelectedNations (value) {
+  if (!value) return []
+  if (Array.isArray(value)) return value
+  return [value]
+}
+
+function parseDestinationPercent (value) {
+  var cleaned = String(value || '').replace(/%/g, '').replace(/,/g, '').trim()
+  if (!cleaned) return 0
+  var amount = parseFloat(cleaned)
+  return isNaN(amount) ? 0 : amount
+}
+
+function saveDestinationVolumes (request, prefix) {
+  var selectedNations = normaliseSelectedNations(request.body['destination-nations'] || request.session.data['destination-nations'])
+  var doesNotKnow = selectedNations.indexOf('do-not-know') !== -1
+
+  request.session.data[prefix + '-nations'] = selectedNations
+  request.session.data[prefix + '-do-not-know'] = doesNotKnow ? 'yes' : 'no'
+
+  var nationKeys = ['england', 'northern-ireland', 'scotland', 'wales']
+  nationKeys.forEach(function (nationKey) {
+    if (doesNotKnow || selectedNations.indexOf(nationKey) === -1) {
+      request.session.data[prefix + '-' + nationKey] = ''
+      return
+    }
+    request.session.data[prefix + '-' + nationKey] = request.body[nationKey + '-volume'] || ''
+  })
+
+  delete request.session.data['destination-nations']
+}
+
+function getDestinationAllocatedPercent (request) {
+  var source = Object.assign({}, request.session.data || {}, request.body || {})
+  var selectedNations = normaliseSelectedNations(source['destination-nations'])
+  if (selectedNations.indexOf('do-not-know') !== -1) return 0
+
+  var nationKeys = ['england', 'northern-ireland', 'scotland', 'wales']
+  return nationKeys.reduce(function (total, nationKey) {
+    if (selectedNations.length && selectedNations.indexOf(nationKey) === -1) return total
+    return total + parseDestinationPercent(source[nationKey + '-volume'])
+  }, 0)
+}
+
+function formatDestinationValue (sessionData, prefix) {
+  if (sessionData[prefix + '-do-not-know'] === 'yes') {
+    return "I don't know"
+  }
+
+  var nations = [
+    { key: 'england', label: 'England' },
+    { key: 'northern-ireland', label: 'Northern Ireland' },
+    { key: 'scotland', label: 'Scotland' },
+    { key: 'wales', label: 'Wales' }
+  ]
+  var selectedNations = normaliseSelectedNations(sessionData[prefix + '-nations'])
+  var rows = nations.filter(function (nation) {
+    return selectedNations.indexOf(nation.key) !== -1
+  }).map(function (nation) {
+    var value = sessionData[prefix + '-' + nation.key]
+    return nation.label + ': ' + (value ? value + '%' : 'Not provided')
+  })
+
+  return rows.length ? rows.join('<br>') : 'Not provided'
+}
+
+function buildDestinationSummary (sessionData) {
+  var summaryGroupOrder = ['Imported', 'Supplied under own brand', 'Packer or filler']
+  var groups = {}
+
+  destinationVolumeSteps.forEach(function (step) {
+    if (!groups[step.summaryGroup]) {
+      groups[step.summaryGroup] = []
+    }
+    groups[step.summaryGroup].push({
+      key: { text: step.materialLabel },
+      value: { html: formatDestinationValue(sessionData, step.slug) },
+      actions: {
+        items: [{
+          href: `/${fileUploadV2Base}/${step.slug}?change=1`,
+          text: 'Change',
+          visuallyHiddenText: step.materialLabel + ' for ' + step.summaryGroup
+        }]
+      }
+    })
+  })
+
+  return summaryGroupOrder.map(function (heading) {
+    return {
+      heading: heading,
+      rows: groups[heading] || []
+    }
+  }).filter(function (section) {
+    return section.rows.length
+  })
+}
+
+function isDestinationChangeRequest (request) {
+  return request.query.change === '1' || request.body.change === '1'
+}
+
+function getDestinationNextPath (currentSlug, fromChange) {
+  if (fromChange) {
+    return `/${fileUploadV2Base}/destination-check-answers`
+  }
+  var currentIndex = destinationVolumeSteps.findIndex(function (step) {
+    return step.slug === currentSlug
+  })
+  if (currentIndex === -1 || currentIndex === destinationVolumeSteps.length - 1) {
+    return `/${fileUploadV2Base}/destination-check-answers`
+  }
+  return `/${fileUploadV2Base}/${destinationVolumeSteps[currentIndex + 1].slug}`
+}
+
+destinationVolumeSteps.forEach(function (step, stepIndex) {
+  router.get('/pom/file-upload/v2/' + step.slug, function (request, response) {
+    var errorKey = 'error-' + step.slug
+    var hasTotalError = !!request.session.data[errorKey]
+    var fromChange = isDestinationChangeRequest(request)
+
+    response.render('3r/pom/file-upload/v2/destination-volumes', {
+      pageSlug: step.slug,
+      sessionPrefix: step.slug,
+      questionHeading: destinationQuestionHeading(step.summaryGroup, step.materialLabel),
+      pageHint: step.pageHint,
+      reportedAmountInsetHtml: destinationReportedInsetHtml(step),
+      reportedWeight: destinationReportedWeights[step.activityCode + '|' + step.materialCode] || 0,
+      summaryGroup: step.summaryGroup,
+      materialLabel: step.materialLabel,
+      progressCurrent: stepIndex + 1,
+      progressTotal: destinationVolumeSteps.length,
+      hasTotalError: hasTotalError,
+      totalErrorMessage: hasTotalError ? 'The proportions entered must add up to 100% or less' : null,
+      fromChange: fromChange
+    })
+  })
+
+  router.post('/pom/file-upload/v2/' + step.slug + '-answer', function (request, response) {
+    var errorKey = 'error-' + step.slug
+    var fromChange = isDestinationChangeRequest(request)
+    var allocated = getDestinationAllocatedPercent(request)
+    saveDestinationVolumes(request, step.slug)
+
+    if (allocated > 100) {
+      request.session.data[errorKey] = true
+      return response.redirect(`/${fileUploadV2Base}/${step.slug}` + (fromChange ? '?change=1' : ''))
+    }
+
+    delete request.session.data[errorKey]
+    delete request.session.data.change
+    return response.redirect(getDestinationNextPath(step.slug, fromChange))
+  })
+})
+
+router.get('/pom/file-upload/v2/destination-check-answers', function (request, response) {
+  response.render('3r/pom/file-upload/v2/destination-check-answers', {
+    destinationSummary: buildDestinationSummary(request.session.data)
+  })
+})
+
+router.post('/pom/file-upload/v2/destination-check-answers-answer', function (request, response) {
+  return response.redirect(`/${fileUploadV2Base}/destination-complete`)
+})
+
+router.post('/pom/file-upload/v2/destination-complete-answer', function (request, response) {
+  request.session.data['packaging-data-submitted'] = true
+  var now = new Date()
+  var day = now.getDate()
+  var month = now.toLocaleString('en-GB', { month: 'long' })
+  var year = now.getFullYear()
+  request.session.data['packaging-data-submitted-date'] = day + ' ' + month + ' ' + year
+  return response.redirect(`/${version}/dashboard-producer-3`)
 })
 
 // =====================================================
@@ -2419,6 +2799,11 @@ router.get('/pom/remove-row', function(request, response) {
 // Confirm submit – go to confirmation
 router.post('/pom/confirm', function(request, response) {
     return response.redirect(`/${version}/pom/confirmation`)
+})
+
+router.post('/pom/confirmation-answer', function (request, response) {
+  request.session.data['packaging-data-submitted'] = true
+  return response.redirect(`/${version}/dashboard-producer-3`)
 })
 
 module.exports = router

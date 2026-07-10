@@ -1,0 +1,56 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your packaging data</h1>
+    <p class="govuk-body">Your packaging data from <strong id="pom-csv-filename-placeholder">your file</strong> including any corrections made.</p> 
+</div>
+</div>
+<div class="govuk-grid-row" id="pom-check-confirm-page">
+<div class="govuk-grid-column-full">
+    <div id="pom-uploaded-data-transposed-container">
+      <p class="govuk-body">Loading…</p>
+    </div>
+
+    <form method="get" action="loading-confirmation" class="govuk-!-margin-top-6">
+      <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Confirm and continue",
+        preventDoubleClick: true
+      }) }}
+      <a class="govuk-link" href="/3r/pom/file-upload/packaging-report-upload">Upload a different file</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('check-packaging-data-heading')
+      if (heading) heading.textContent = 'Check packaging data'
+    }
+  })
+</script>
+
+{% endblock %}

@@ -103,16 +103,27 @@
     } catch (e) {}
   }
 
+  function getPomJourneyBase () {
+    var path = window.location.pathname || ''
+    if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
+      return '/3r/pom/file-upload/v2'
+    }
+    if (path.indexOf('/3r/pom/file-upload') === 0) {
+      return '/3r/pom/file-upload'
+    }
+    return '/3r/pom'
+  }
+
   function getBasePath () {
     var path = (window.location.pathname || '').replace(/\/$/, '')
-    return path.replace(/\/[1-3]$/, '') || '/3r/pom/fix-packaging-data'
+    return path.replace(/\/[1-3]$/, '') || getPomJourneyBase() + '/fix-packaging-data'
   }
 
   function renderForm (container, step) {
     var errors = getStoredFixErrors()
     var error = errors[step - 1]
     if (!error) {
-      container.innerHTML = '<p class="govuk-body">No error to fix for this step. <a class="govuk-link" href="/3r/pom/check-packaging-data">Return to check your packaging data</a>.</p>'
+      container.innerHTML = '<p class="govuk-body">No error to fix for this step. <a class="govuk-link" href="' + getPomJourneyBase() + '/check-packaging-data">Return to check your packaging data</a>.</p>'
       return
     }
     // Always show kg for weight field (never tonnes). Use "weight in kg" without brackets for GOV.UK style.
@@ -125,7 +136,7 @@
     var legend = 'Correct ' + error.headerLabel + ' for ' + error.typeLabel
     var currentVal = (error.currentValue || '').trim()
     var nextStep = step < 3 ? step + 1 : null
-    var action = nextStep ? basePath + '/' + nextStep : '/3r/pom/check-packaging-data'
+    var action = nextStep ? basePath + '/' + nextStep : getPomJourneyBase() + '/check-packaging-data'
 
     if (error.headerKey === 'packaging_material_weight') {
       var weightInputId = 'pom-fix-weight'
@@ -147,7 +158,7 @@
     } else {
       var options = POM_FIX_OPTIONS[error.headerKey]
       if (!options || options.length === 0) {
-        container.innerHTML = '<p class="govuk-body">This field cannot be corrected here. <a class="govuk-link" href="/3r/pom/check-packaging-data">Return to check your packaging data</a>.</p>'
+        container.innerHTML = '<p class="govuk-body">This field cannot be corrected here. <a class="govuk-link" href="' + getPomJourneyBase() + '/check-packaging-data">Return to check your packaging data</a>.</p>'
         return
       }
       var radios = options.map(function (opt) {
@@ -196,7 +207,7 @@
         if (nextStep) {
           window.location.href = basePath + '/' + nextStep
         } else {
-          window.location.href = '/3r/pom/check-packaging-data'
+          window.location.href = getPomJourneyBase() + '/check-packaging-data'
         }
       })
     }
@@ -217,7 +228,7 @@
     if (!container) return
     var step = parseInt(container.getAttribute('data-step'), 10)
     if (step < 1 || step > 3) {
-      container.innerHTML = '<p class="govuk-body"><a class="govuk-link" href="/3r/pom/check-packaging-data">Return to check your packaging data</a>.</p>'
+      container.innerHTML = '<p class="govuk-body"><a class="govuk-link" href="' + getPomJourneyBase() + '/check-packaging-data">Return to check your packaging data</a>.</p>'
       return
     }
     renderForm(container, step)

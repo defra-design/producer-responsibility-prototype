@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPR packaging analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:#1a1a1a;}
+ h1{font-size:21px;font-weight:600;} h2{font-size:16px;font-weight:600;margin-top:2.6rem;}
+ h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#777;margin-top:1rem;}
+ p.note{color:#555;font-size:13px;line-height:1.5;}
+ nav.pagenav{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0 1.6rem;border-bottom:1px solid #e5e5e5;}
+ nav.pagenav button{font-size:13px;color:#555;padding:7px 14px;border:1px solid #e5e5e5;border-bottom:none;border-radius:6px 6px 0 0;background:#fafafa;margin-bottom:-1px;cursor:pointer;font-family:inherit;}
+ nav.pagenav button:hover{background:#f0f0f0;}
+ nav.pagenav button.active{color:#1a1a1a;font-weight:600;background:#fff;border-color:#ccc;}
+ .page{display:none;}
+ .page.active{display:block;}
+ .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#555;margin:8px 0;}
+ .legend span{display:flex;align-items:center;gap:5px;}
+ .sw{width:11px;height:11px;border-radius:2px;display:inline-block;}
+ .wrap{position:relative;width:100%;height:330px;}
+ .wrap.tall{height:480px;}
+ .duo{display:flex;gap:28px;flex-wrap:wrap;}
+ .duo>div{flex:1 1 340px;min-width:280px;}
+ .miss{color:#999;font-size:13px;font-style:italic;}
+ .callout{background:#fff6f2;border-left:3px solid #D85A30;padding:8px 12px;font-size:12px;color:#7a3a1e;border-radius:4px;margin-top:10px;}
+ .callout.none{background:#f1faf6;border-left-color:#1D9E75;color:#215c46;}
+ table.exec{border-collapse:collapse;font-size:13px;margin:10px 0 4px;}
+ table.exec th,table.exec td{padding:5px 16px;text-align:right;border-bottom:1px solid #eee;}
+ table.exec thead th{border-bottom:2px solid #ddd;color:#777;font-weight:600;}
+ table.exec tbody th{text-align:left;font-weight:400;color:#333;}
+ table.exec tr.sub th{padding-left:26px;color:#777;font-size:12px;}
+ table.exec tr.sub td{color:#777;font-size:12px;}
+ table.reg span.ref{color:#999;font-size:11px;}
+ table.reg tr.gt th,table.reg tr.gt td{font-weight:600;border-top:2px solid #ddd;}
+ .tablewrap{max-height:460px;overflow:auto;margin-top:6px;border:1px solid #eee;border-radius:4px;}
+ table.grid td.l,table.grid th.l{text-align:left;}
+ table.grid thead th{position:sticky;top:0;background:#fff;}
+</style></head><body>
+<h1>EPR packaging analysis</h1>
+<nav class="pagenav"><button type="button" id="tab-summary" data-target="summary" class="active">Summary</button><button type="button" id="tab-length" data-target="length">Median length</button><button type="button" id="tab-c7" data-target="c7">Lines per report</button><button type="button" id="tab-c8" data-target="c8">By route</button><button type="button" id="tab-c9" data-target="c9">By size</button><button type="button" id="tab-c10" data-target="c10">Complexity</button><button type="button" id="tab-cc" data-target="cc">Country flows</button><button type="button" id="tab-lc" data-target="lc">Activity × material</button><button type="button" id="tab-c1" data-target="c1">Material share</button><button type="button" id="tab-c2" data-target="c2">Material shift (full)</button><button type="button" id="tab-c5" data-target="c5">Material shift (recent)</button><button type="button" id="tab-c3" data-target="c3">Producer change</button><button type="button" id="tab-c4" data-target="c4">Change bands</button></nav>
+<section id="page-summary" class="page active">
+<h2>Executive summary</h2>
+<table class='exec'><thead><tr><th>Metric</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><th>Unique organisations</th><td>6,062</td><td>7,878</td><td>7,640</td></tr><tr class="sub"><th>— Large</th><td>6,061</td><td>7,210</td><td>7,012</td></tr><tr class="sub"><th>— Small</th><td>1</td><td>674</td><td>634</td></tr><tr><th>Submissions</th><td>717</td><td>1,186</td><td>885</td></tr><tr class="sub"><th>— by CSO</th><td>48</td><td>38</td><td>34</td></tr><tr class="sub"><th>— by Direct producers</th><td>669</td><td>1,148</td><td>851</td></tr><tr><th>Individual reports</th><td>11,789</td><td>15,078</td><td>14,250</td></tr><tr><th>Rows of data</th><td>152,372</td><td>205,036</td><td>207,596</td></tr></tbody></table>
+<p class="note" style="margin-top:1.4rem">Producer registration — our unique organisations (distinct organisation IDs, subsidiaries grouped) by route and size, against the published register's equivalent counts ("reg").</p>
+<table class='exec reg'><thead><tr><th>Registration type (2025)</th><th>Large producers</th><th>Small producers</th><th>Total producers</th></tr></thead><tbody><tr><th>Direct (no scheme)</th><td>381<br><span class='ref'>reg 389 &middot; -2%</span></td><td>134<br><span class='ref'>reg 140 &middot; -4%</span></td><td>515<br><span class='ref'>reg 529 &middot; -3%</span></td></tr><tr><th>Indirect (with scheme)</th><td>6,630<br><span class='ref'>reg 6,620 &middot; +0%</span></td><td>495<br><span class='ref'>reg 498 &middot; -1%</span></td><td>7,125<br><span class='ref'>reg 7,118 &middot; +0%</span></td></tr><tr class='gt'><th>Grand total</th><td>7,011<br><span class='ref'>reg 7,009 &middot; +0%</span></td><td>629<br><span class='ref'>reg 638 &middot; -1%</span></td><td>7,640<br><span class='ref'>reg 7,647 &middot; -0%</span></td></tr></tbody></table>
+
+<h2>Direct vs indirect (2025)</h2>
+<p class="note">Indirect = registered through a compliance scheme (CSO); Direct = registered directly. Both views use the latest year.</p>
+<div class="duo">
+ <div>
+  <p class="note">Proportion of data rows by route.</p>
+  <div class="wrap" id="wRows"><canvas id="cRows"></canvas></div>
+  <div class="legend" id="legRows"></div>
+ </div>
+ <div>
+  <p class="note">Number of submissions by route.</p>
+  <div class="wrap" id="wSubs"><canvas id="cSubs"></canvas></div>
+  <div class="legend" id="legSubs"></div>
+ </div>
+</div>
+</section><section id="page-length" class="page">
+<h2>Median report length by cohort (lines per report)</h2>
+<p class="note">The middle report in each size &times; route cohort, measured by number of data lines. Reports whose rows carry more than one size or route are excluded. n = reports in the cohort.</p>
+<table class='exec reg'><thead><tr><th>Median lines per report (2025)</th><th>Direct</th><th>CSO</th></tr></thead><tbody><tr><th>Large</th><td>9<br><span class='ref'>n=715</span></td><td>11<br><span class='ref'>n=12,900</span></td></tr><tr><th>Small</th><td>5<br><span class='ref'>n=135</span></td><td>7<br><span class='ref'>n=499</span></td></tr></tbody></table>
+</section><section id="page-c7" class="page">
+<h2>Lines per report — share of reports vs share of total data lines</h2>
+<div class="legend" id="leg7"></div>
+<div class="wrap" id="w7"><canvas id="c7"></canvas></div>
+</section><section id="page-c8" class="page">
+<h2>Each route's report-size distribution (normalised within route)</h2>
+<p class="note">For each registration route, the spread of its reports across the line-count bands, as a percentage of that route's reports — so each route sums to 100%.</p>
+<div class="legend" id="leg8"></div>
+<div class="wrap" id="w8"><canvas id="c8"></canvas></div>
+</section><section id="page-c9" class="page">
+<h2>Each organisation size's report-size distribution (normalised within size)</h2>
+<p class="note">The same view split by organisation size; each size sums to 100%.</p>
+<div class="legend" id="leg9"></div>
+<div class="wrap" id="w9"><canvas id="c9"></canvas></div>
+</section><section id="page-c10" class="page">
+<h2>Report complexity — breadth measures across all reports (mean &amp; max)</h2>
+<p class="note">How many distinct values each report carries for each breadth measure — the typical (mean) and worst case (max) distinct materials, activities, types, classes and country flows per report.</p>
+<div class="legend" id="leg10"></div>
+<div class="wrap" id="w10"><canvas id="c10"></canvas></div>
+</section><section id="page-cc" class="page">
+<h2>Reports with from_country / to_country data (2025)</h2>
+<p class="note">Each report flagged by whether it has any from_country and/or to_country data across its rows — the two fields do not need to appear on the same row. "Both from &amp; to" / "Pair" means the report contains from_country somewhere and to_country somewhere. Country is a conditional field, so "Neither" usually means a wholly domestic report.</p>
+<div class="duo">
+ <div>
+  <p class="note">By presence category — each report in exactly one bucket.</p>
+  <div class="wrap" id="wCC"><canvas id="cCC"></canvas></div>
+ </div>
+ <div>
+  <p class="note">Report totals (overlapping): any from_country, any to_country, and a pair (both present).</p>
+  <div class="wrap" id="wCC2"><canvas id="cCC2"></canvas></div>
+ </div>
+</div>
+
+<h2>Reports with country data — year on year</h2>
+<p class="note">Report counts with from_country, to_country, or a pair (both present), compared across the loaded years.</p>
+<div class="legend" id="legCC3"></div>
+<div class="wrap" id="wCC3"><canvas id="cCC3"></canvas></div>
+</section><section id="page-lc" class="page">
+<h2>Activity &times; material combinations (2023 → 2024 → 2025)</h2>
+<p class="note">All producers (Large and Small) pooled, across all loaded years. Row count for every packaging_activity &times; packaging_material combination, including pairings that occur in no rows (0), with each shown as a percentage of overall reported rows. Full list in the workbook.</p>
+<div class="wrap" id="wLC"><canvas id="cLC"></canvas></div>
+
+<h2>Materials within each activity (2023 → 2024 → 2025)</h2>
+<p class="note">Each packaging_activity as a stacked bar of its constituent packaging_material row counts. Pairings with no rows are listed below.</p>
+<div class="legend" id="legAM"></div>
+<div class="wrap" id="wAM"><canvas id="cAM"></canvas></div>
+<p class="callout" id="amZero"></p>
+
+<h2>Activities within each material (2023 → 2024 → 2025)</h2>
+<p class="note">Each packaging_material as a stacked bar of its constituent packaging_activity row counts.</p>
+<div class="legend" id="legMA"></div>
+<div class="wrap" id="wMA"><canvas id="cMA"></canvas></div>
+
+<h2>Data table</h2>
+<p class="note">The full activity &times; material grid behind the charts, including pairings with zero rows.</p>
+<div class='tablewrap'><table class='exec grid'><thead><tr><th>Activity</th><th class='l'>Material</th><th>Rows</th><th>Reports</th><th>% of rows</th></tr></thead><tbody><tr><th>IM</th><td class='l'>Plastic (PL)</td><td>61,469</td><td>27,387</td><td>10.9%</td></tr><tr><th>SO</th><td class='l'>Paper/Card (PC)</td><td>59,487</td><td>25,926</td><td>10.5%</td></tr><tr><th>SO</th><td class='l'>Plastic (PL)</td><td>57,505</td><td>24,716</td><td>10.2%</td></tr><tr><th>PF</th><td class='l'>Plastic (PL)</td><td>55,636</td><td>27,485</td><td>9.8%</td></tr><tr><th>IM</th><td class='l'>Paper/Card (PC)</td><td>55,455</td><td>25,533</td><td>9.8%</td></tr><tr><th>PF</th><td class='l'>Paper/Card (PC)</td><td>45,413</td><td>23,895</td><td>8.0%</td></tr><tr><th>IM</th><td class='l'>Wood (WD)</td><td>39,084</td><td>22,456</td><td>6.9%</td></tr><tr><th>(none)</th><td class='l'>Paper/Card (PC)</td><td>19,472</td><td>15,025</td><td>3.4%</td></tr><tr><th>PF</th><td class='l'>Wood (WD)</td><td>18,926</td><td>11,587</td><td>3.3%</td></tr><tr><th>(none)</th><td class='l'>Plastic (PL)</td><td>16,763</td><td>12,787</td><td>3.0%</td></tr><tr><th>IM</th><td class='l'>Steel (ST)</td><td>12,996</td><td>8,862</td><td>2.3%</td></tr><tr><th>SO</th><td class='l'>Steel (ST)</td><td>11,673</td><td>8,141</td><td>2.1%</td></tr><tr><th>SO</th><td class='l'>Aluminium (AL)</td><td>11,139</td><td>7,264</td><td>2.0%</td></tr><tr><th>(none)</th><td class='l'>Wood (WD)</td><td>9,572</td><td>7,539</td><td>1.7%</td></tr><tr><th>SO</th><td class='l'>Other (OT)</td><td>9,466</td><td>4,408</td><td>1.7%</td></tr><tr><th>(none)</th><td class='l'>Other (OT)</td><td>9,094</td><td>2,923</td><td>1.6%</td></tr><tr><th>SO</th><td class='l'>Glass (GL)</td><td>7,725</td><td>5,180</td><td>1.4%</td></tr><tr><th>SO</th><td class='l'>Wood (WD)</td><td>7,365</td><td>5,190</td><td>1.3%</td></tr><tr><th>PF</th><td class='l'>Steel (ST)</td><td>7,030</td><td>5,213</td><td>1.2%</td></tr><tr><th>IM</th><td class='l'>Aluminium (AL)</td><td>6,114</td><td>3,992</td><td>1.1%</td></tr><tr><th>IM</th><td class='l'>Other (OT)</td><td>5,054</td><td>2,692</td><td>0.9%</td></tr><tr><th>IM</th><td class='l'>Glass (GL)</td><td>4,683</td><td>2,903</td><td>0.8%</td></tr><tr><th>(none)</th><td class='l'>Steel (ST)</td><td>4,675</td><td>3,579</td><td>0.8%</td></tr><tr><th>SE</th><td class='l'>Plastic (PL)</td><td>4,389</td><td>2,625</td><td>0.8%</td></tr><tr><th>SE</th><td class='l'>Paper/Card (PC)</td><td>4,170</td><td>2,422</td><td>0.7%</td></tr><tr><th>SO</th><td class='l'>Fibre-based composite (FC)</td><td>3,753</td><td>2,215</td><td>0.7%</td></tr><tr><th>PF</th><td class='l'>Other (OT)</td><td>2,658</td><td>1,838</td><td>0.5%</td></tr><tr><th>(none)</th><td class='l'>Glass (GL)</td><td>2,074</td><td>1,448</td><td>0.4%</td></tr><tr><th>PF</th><td class='l'>Aluminium (AL)</td><td>1,943</td><td>1,493</td><td>0.3%</td></tr><tr><th>(none)</th><td class='l'>Aluminium (AL)</td><td>1,818</td><td>1,289</td><td>0.3%</td></tr><tr><th>IM</th><td class='l'>Fibre-based composite (FC)</td><td>1,607</td><td>1,058</td><td>0.3%</td></tr><tr><th>PF</th><td class='l'>Fibre-based composite (FC)</td><td>1,505</td><td>918</td><td>0.3%</td></tr><tr><th>SE</th><td class='l'>Other (OT)</td><td>901</td><td>439</td><td>0.2%</td></tr><tr><th>SE</th><td class='l'>Steel (ST)</td><td>758</td><td>612</td><td>0.1%</td></tr><tr><th>SE</th><td class='l'>Wood (WD)</td><td>712</td><td>572</td><td>0.1%</td></tr><tr><th>PF</th><td class='l'>Glass (GL)</td><td>599</td><td>473</td><td>0.1%</td></tr><tr><th>(none)</th><td class='l'>Fibre-based composite (FC)</td><td>499</td><td>306</td><td>0.1%</td></tr><tr><th>SE</th><td class='l'>Aluminium (AL)</td><td>441</td><td>354</td><td>0.1%</td></tr><tr><th>SE</th><td class='l'>Fibre-based composite (FC)</td><td>430</td><td>330</td><td>0.1%</td></tr><tr><th>SE</th><td class='l'>Glass (GL)</td><td>256</td><td>175</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Plastic (PL)</td><td>167</td><td>104</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Wood (WD)</td><td>116</td><td>85</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Steel (ST)</td><td>103</td><td>62</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Paper/Card (PC)</td><td>58</td><td>55</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Plastic (PL)</td><td>58</td><td>46</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Other (OT)</td><td>35</td><td>25</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Other (OT)</td><td>26</td><td>12</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Glass (GL)</td><td>24</td><td>24</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Paper/Card (PC)</td><td>24</td><td>18</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Steel (ST)</td><td>24</td><td>24</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Wood (WD)</td><td>21</td><td>21</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Aluminium (AL)</td><td>18</td><td>18</td><td>0.0%</td></tr><tr><th>OM</th><td class='l'>Fibre-based composite (FC)</td><td>9</td><td>9</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Aluminium (AL)</td><td>8</td><td>4</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Glass (GL)</td><td>4</td><td>2</td><td>0.0%</td></tr><tr><th>HL</th><td class='l'>Fibre-based composite (FC)</td><td>0</td><td>0</td><td>0.0%</td></tr></tbody></table></div>
+</section><section id="page-c1" class="page">
+<h2>Packaging material — weight share by year</h2>
+<div class="legend" id="leg1"></div>
+<div class="wrap" id="w1"><canvas id="c1"></canvas></div>
+</section><section id="page-c2" class="page">
+<h2>Shift in material weight share, 2023 → 2025 (percentage points)</h2>
+<p class="note">Change in each material's share of total weight between 2023 → 2025. Above zero gained share; below zero lost share. A point shift is the straight gap between the two years' shares, not a relative % growth.</p>
+<div class="wrap" id="w2"><canvas id="c2"></canvas></div>
+</section><section id="page-c5" class="page">
+<h2>Shift in material weight share, 2024 → 2025 (percentage points)</h2>
+<p class="note">The same view limited to the two most recent years, 2024 → 2025. Above zero gained share; below zero lost share.</p>
+<div class="wrap" id="w5"><canvas id="c5"></canvas></div>
+</section><section id="page-c3" class="page">
+<h2>Combination changes per producer (2024 &rarr; 2025)</h2>
+<p class="note">Compares the two most recent years. Each producer counted by how many of its combinations changed (added or removed); 0 = identical across the two years. The x-axis is bounded at the 99th percentile of producers so a few extreme-churn outliers don't stretch it.</p>
+<div class="wrap" id="w3"><canvas id="c3"></canvas></div>
+</section><section id="page-c4" class="page">
+<h2>Combination change band per producer (2024 &rarr; 2025)</h2>
+<p class="note">Compares the two most recent years. Producers grouped by how many combinations changed: 0, 1&ndash;2, 3&ndash;5, 6+. Shown as the percentage of producers within each cohort, so Small and Large each sum to 100%.</p>
+<div class="legend" id="leg4"></div>
+<div class="wrap" id="w4"><canvas id="c4"></canvas></div>
+</section>
+<script>
+const D = {"ya": "2024", "yb": "2025", "yearsLabel": "2023 \u2192 2024 \u2192 2025", "shiftSpan": "2023 \u2192 2025", "shiftSpanRecent": "2024 \u2192 2025", "hasRecentShift": true, "ccLabels": ["Both from & to", "From only", "To only", "Neither"], "ccVals": [257, 6184, 0, 7809], "ccPct": [1.8, 43.4, 0.0, 54.8], "ccColours": ["#1D9E75", "#378ADD", "#D85A30", "#B0B0B0"], "ccTotLabels": ["from_country", "to_country", "Pair (both)"], "ccTotVals": [6441, 257, 257], "ccTotPct": [45.2, 1.8, 1.8], "ccTotColours": ["#378ADD", "#D85A30", "#1D9E75"], "ccYears": ["2023", "2024", "2025"], "ccYoyFrom": [4213, 7308, 6441], "ccYoyTo": [206, 289, 257], "ccYoyPair": [206, 289, 257], "ccYoyColours": ["#9CC3EA", "#378ADD", "#1D9E75"], "hasCCYoy": true, "lcLabels": ["IM \u00d7 Plastic (PL)", "SO \u00d7 Paper/Card (PC)", "SO \u00d7 Plastic (PL)", "PF \u00d7 Plastic (PL)", "IM \u00d7 Paper/Card (PC)", "PF \u00d7 Paper/Card (PC)", "IM \u00d7 Wood (WD)", "(none) \u00d7 Paper/Card (PC)", "PF \u00d7 Wood (WD)", "(none) \u00d7 Plastic (PL)", "IM \u00d7 Steel (ST)", "SO \u00d7 Steel (ST)", "SO \u00d7 Aluminium (AL)", "(none) \u00d7 Wood (WD)", "SO \u00d7 Other (OT)", "(none) \u00d7 Other (OT)", "SO \u00d7 Glass (GL)", "SO \u00d7 Wood (WD)", "PF \u00d7 Steel (ST)", "IM \u00d7 Aluminium (AL)", "IM \u00d7 Other (OT)", "IM \u00d7 Glass (GL)", "(none) \u00d7 Steel (ST)", "SE \u00d7 Plastic (PL)", "SE \u00d7 Paper/Card (PC)", "SO \u00d7 Fibre-based composite (FC)", "PF \u00d7 Other (OT)", "(none) \u00d7 Glass (GL)", "PF \u00d7 Aluminium (AL)", "(none) \u00d7 Aluminium (AL)", "IM \u00d7 Fibre-based composite (FC)", "PF \u00d7 Fibre-based composite (FC)", "SE \u00d7 Other (OT)", "SE \u00d7 Steel (ST)", "SE \u00d7 Wood (WD)", "PF \u00d7 Glass (GL)", "(none) \u00d7 Fibre-based composite (FC)", "SE \u00d7 Aluminium (AL)", "SE \u00d7 Fibre-based composite (FC)", "SE \u00d7 Glass (GL)", "HL \u00d7 Plastic (PL)", "HL \u00d7 Wood (WD)", "HL \u00d7 Steel (ST)", "OM \u00d7 Paper/Card (PC)", "OM \u00d7 Plastic (PL)", "OM \u00d7 Other (OT)", "HL \u00d7 Other (OT)", "OM \u00d7 Glass (GL)", "HL \u00d7 Paper/Card (PC)", "OM \u00d7 Steel (ST)", "OM \u00d7 Wood (WD)", "OM \u00d7 Aluminium (AL)", "OM \u00d7 Fibre-based composite (FC)", "HL \u00d7 Aluminium (AL)", "HL \u00d7 Glass (GL)", "HL \u00d7 Fibre-based composite (FC)"], "lcRows": [61469, 59487, 57505, 55636, 55455, 45413, 39084, 19472, 18926, 16763, 12996, 11673, 11139, 9572, 9466, 9094, 7725, 7365, 7030, 6114, 5054, 4683, 4675, 4389, 4170, 3753, 2658, 2074, 1943, 1818, 1607, 1505, 901, 758, 712, 599, 499, 441, 430, 256, 167, 116, 103, 58, 58, 35, 26, 24, 24, 24, 21, 18, 9, 8, 4, 0], "lcPct": [10.9, 10.5, 10.2, 9.8, 9.8, 8.0, 6.9, 3.4, 3.3, 3.0, 2.3, 2.1, 2.0, 1.7, 1.7, 1.6, 1.4, 1.3, 1.2, 1.1, 0.9, 0.8, 0.8, 0.8, 0.7, 0.7, 0.5, 0.4, 0.3, 0.3, 0.3, 0.3, 0.2, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "lcReports": [27387, 25926, 24716, 27485, 25533, 23895, 22456, 15025, 11587, 12787, 8862, 8141, 7264, 7539, 4408, 2923, 5180, 5190, 5213, 3992, 2692, 2903, 3579, 2625, 2422, 2215, 1838, 1448, 1493, 1289, 1058, 918, 439, 612, 572, 473, 306, 354, 330, 175, 104, 85, 62, 55, 46, 25, 12, 24, 18, 24, 21, 18, 9, 4, 2, 0], "amActivities": ["IM", "SO", "PF", "(none)", "SE", "HL", "OM"], "amMaterials": ["Plastic (PL)", "Paper/Card (PC)", "Wood (WD)", "Steel (ST)", "Other (OT)", "Aluminium (AL)", "Glass (GL)", "Fibre-based composite (FC)"], "amMatColours": ["#378ADD", "#1D9E75", "#D85A30", "#7F77DD", "#B7B2E3", "#4A429E", "#8FD0B6", "#9CC3EA"], "amCounts": [[61469, 57505, 55636, 16763, 4389, 167, 58], [55455, 59487, 45413, 19472, 4170, 24, 58], [39084, 7365, 18926, 9572, 712, 116, 21], [12996, 11673, 7030, 4675, 758, 103, 24], [5054, 9466, 2658, 9094, 901, 26, 35], [6114, 11139, 1943, 1818, 441, 8, 18], [4683, 7725, 599, 2074, 256, 4, 24], [1607, 3753, 1505, 499, 430, 0, 9]], "amZero": ["HL \u00d7 Fibre-based composite (FC)"], "maMaterials": ["Plastic (PL)", "Paper/Card (PC)", "Wood (WD)", "Steel (ST)", "Other (OT)", "Aluminium (AL)", "Glass (GL)", "Fibre-based composite (FC)"], "maActivities": ["IM", "SO", "PF", "(none)", "SE", "HL", "OM"], "maActColours": ["#378ADD", "#1D9E75", "#D85A30", "#7F77DD", "#B7B2E3", "#4A429E", "#8FD0B6"], "maCounts": [[61469, 55455, 39084, 12996, 5054, 6114, 4683, 1607], [57505, 59487, 7365, 11673, 9466, 11139, 7725, 3753], [55636, 45413, 18926, 7030, 2658, 1943, 599, 1505], [16763, 19472, 9572, 4675, 9094, 1818, 2074, 499], [4389, 4170, 712, 758, 901, 441, 256, 430], [167, 24, 116, 103, 26, 8, 4, 0], [58, 58, 21, 24, 35, 18, 24, 9]], "tlLabels": [], "tlReg": [], "tlPkg": [], "hasTimeline": false, "subRouteYear": "2025", "rowsDirect": 11660, "rowsIndirect": 195936, "subDirect": 851, "subIndirect": 34, "matYears": ["2023", "2024", "2025"], "matLabels": ["Paper/Card (PC)", "Plastic (PL)", "Glass (GL)", "Wood (WD)", "Steel (ST)", "Aluminium (AL)", "Fibre-based composite (FC)", "Other (OT)"], "matSeries": [[44.45, 19.46, 16.27, 12.79, 4.48, 1.67, 0.72, 0.16], [45.28, 16.69, 17.02, 14.38, 3.8, 1.69, 0.98, 0.17], [45.15, 17.55, 16.24, 14.28, 3.82, 1.77, 0.94, 0.23]], "matColours": ["#9CC3EA", "#378ADD", "#1D9E75"], "matShift": [0.7, -1.91, -0.03, 1.49, -0.66, 0.1, 0.22, 0.07], "matShiftRecent": [-0.13, 0.86, -0.78, -0.1, 0.02, 0.08, -0.04, 0.06], "distX": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], "distSmall": [139, 61, 48, 32, 33, 36, 26, 6, 9, 8, 11, 6, 4, 4, 1, 3, 2, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "distLarge": [616, 324, 563, 478, 507, 532, 492, 420, 400, 332, 305, 252, 213, 187, 183, 127, 103, 113, 73, 80, 59, 42, 33, 37, 38, 23, 15, 29, 19, 11, 7, 15, 13], "distLimit": 32, "bandLabels": ["0", "1\u20132", "3\u20135", "6+"], "bandSmall": [32.0, 25.1, 23.3, 19.6], "bandLarge": [9.2, 13.2, 22.6, 54.9], "rbLabels": ["1", "2\u20134", "5\u201310", "11\u201350", "51\u2013250", ">250"], "rbReportsPct": [1.47, 10.77, 35.19, 50.47, 2.06, 0.04], "rbLinesPct": [0.1, 2.39, 18.23, 64.84, 12.24, 2.19], "rbReportsN": [209, 1535, 5015, 7192, 293, 6], "rbLinesN": [209, 4968, 37853, 134614, 25402, 4550], "routeBands": [{"label": "CSO", "data": [1.37, 10.11, 34.95, 51.39, 2.14, 0.03], "colour": "#378ADD"}, {"label": "Direct", "data": [2.94, 21.18, 39.06, 35.88, 0.71, 0.24], "colour": "#1D9E75"}], "sizeBands": [{"label": "L", "data": [1.48, 9.98, 34.48, 51.86, 2.15, 0.04], "colour": "#378ADD"}, {"label": "S", "data": [1.1, 27.76, 50.47, 20.66, 0.0, 0.0], "colour": "#1D9E75"}], "cxLabels": ["packaging materials", "packaging activities", "packaging types", "packaging classes", "country flows"], "cxMean": [3.87, 2.24, 2.49, 3.48, 0.02], "cxMax": [8.0, 5.0, 8.0, 8.0, 4.0]}; const YOY = true;
+function legend(el, items){if(!el)return; el.innerHTML = items.map(i =>
+  '<span><span class="sw" style="background:'+i.c+'"></span>'+i.t+'</span>').join('');}
+function miss(id, msg){const e=document.getElementById(id); if(e) e.innerHTML='<p class="miss">'+msg+'</p>';}
+
+// 7. lines per report
+if(D.rbLabels.length){
+ new Chart(document.getElementById('c7'),{type:'bar',
+  data:{labels:D.rbLabels,datasets:[
+    {label:'Share of reports',data:D.rbReportsPct,backgroundColor:'#378ADD',_raw:D.rbReportsN,_u:'reports'},
+    {label:'Share of total lines',data:D.rbLinesPct,backgroundColor:'#1D9E75',_raw:D.rbLinesN,_u:'lines'}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'},title:{display:true,text:'share (%)'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+'% ('+c.dataset._raw[c.dataIndex].toLocaleString()+' '+c.dataset._u+')'}}}}});
+ legend(document.getElementById('leg7'),[{c:'#378ADD',t:'Share of reports'},{c:'#1D9E75',t:'Share of total lines'}]);
+} else { miss('w7','No report data.'); }
+
+// 8 & 9. report-size distribution normalised within route / size
+function groupBands(canvasId, legId, wrapId, groups, ytext){
+ if(groups && groups.length){
+  new Chart(document.getElementById(canvasId),{type:'bar',
+   data:{labels:D.rbLabels,datasets:groups.map(g=>({label:g.label,data:g.data,backgroundColor:g.colour}))},
+   options:{responsive:true,maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'},title:{display:true,text:ytext}}},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}}}});
+  legend(document.getElementById(legId),groups.map(g=>({c:g.colour,t:g.label})));
+ } else { miss(wrapId,'No data.'); }
+}
+groupBands('c8','leg8','w8',D.routeBands,"% of route's reports");
+groupBands('c9','leg9','w9',D.sizeBands,"% of size's reports");
+
+// 10. report complexity — breadth measures (mean & max)
+if(D.cxLabels.length){
+ new Chart(document.getElementById('c10'),{type:'bar',
+  data:{labels:D.cxLabels,datasets:[
+    {label:'mean',data:D.cxMean,backgroundColor:'#B7B2E3'},
+    {label:'max',data:D.cxMax,backgroundColor:'#4A429E'}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{ticks:{autoSkip:false,maxRotation:45,minRotation:45}},
+           y:{beginAtZero:true,title:{display:true,text:'distinct values per report'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y}}}}});
+ legend(document.getElementById('leg10'),[{c:'#B7B2E3',t:'mean'},{c:'#4A429E',t:'max'}]);
+} else { miss('w10','No complexity data.'); }
+
+// summary: proportion of data rows, direct vs indirect (latest year)
+if(D.rowsDirect + D.rowsIndirect > 0){
+ const tot = D.rowsDirect + D.rowsIndirect;
+ new Chart(document.getElementById('cRows'),{type:'doughnut',
+  data:{labels:['Direct','Indirect'],datasets:[{data:[D.rowsDirect,D.rowsIndirect],
+    backgroundColor:['#D85A30','#7F77DD']}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+c.parsed.toLocaleString()+' rows ('+(c.parsed/tot*100).toFixed(1)+'%)'}}}}});
+ legend(document.getElementById('legRows'),[{c:'#D85A30',t:'Direct'},{c:'#7F77DD',t:'Indirect (CSO)'}]);
+} else { miss('wRows','No row data.'); }
+
+// summary: number of submissions, direct vs indirect (latest year)
+if(D.subDirect + D.subIndirect > 0){
+ new Chart(document.getElementById('cSubs'),{type:'bar',
+  data:{labels:['Direct','Indirect'],datasets:[{data:[D.subDirect,D.subIndirect],
+    backgroundColor:['#D85A30','#7F77DD']}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{y:{beginAtZero:true,title:{display:true,text:'submissions ('+D.subRouteYear+')'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' submissions'}}}}});
+ legend(document.getElementById('legSubs'),[{c:'#D85A30',t:'Direct'},{c:'#7F77DD',t:'Indirect (CSO)'}]);
+} else { miss('wSubs','No submission data.'); }
+
+// weekly unique submissions over the year (registration + packaging)
+if(D.hasTimeline){
+ new Chart(document.getElementById('cTL'),{type:'line',
+  data:{labels:D.tlLabels,datasets:[
+    {label:'Registration',data:D.tlReg,borderColor:'#378ADD',backgroundColor:'#378ADD',tension:.2,pointRadius:0,borderWidth:2,fill:false,spanGaps:true},
+    {label:'Packaging',data:D.tlPkg,borderColor:'#1D9E75',backgroundColor:'#1D9E75',tension:.2,pointRadius:0,borderWidth:2,fill:false,spanGaps:true}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{ticks:{autoSkip:false,maxRotation:0},grid:{display:false}},
+           y:{beginAtZero:true,title:{display:true,text:'unique submissions per week'}}},
+   plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,
+     callbacks:{title:items=>'Week '+(items[0].dataIndex+1),label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()}}}}});
+ legend(document.getElementById('legTL'),[{c:'#378ADD',t:'Registration'},{c:'#1D9E75',t:'Packaging'}]);
+} else { miss('wTL','Add registration.xlsx and packaging.xlsx to see weekly submissions.'); }
+
+// reports by country-field presence (latest year)
+if(D.ccLabels.length){
+ new Chart(document.getElementById('cCC'),{type:'bar',
+  data:{labels:D.ccLabels,datasets:[{data:D.ccVals,backgroundColor:D.ccColours}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{ticks:{autoSkip:false}},y:{beginAtZero:true,title:{display:true,text:'reports'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' reports ('+D.ccPct[c.dataIndex].toFixed(1)+'%)'}}}}});
+} else { miss('wCC','No from_country / to_country fields present.'); }
+
+// overlapping report totals: from_country, to_country, a pair (both)
+if(D.ccTotLabels.length){
+ new Chart(document.getElementById('cCC2'),{type:'bar',
+  data:{labels:D.ccTotLabels,datasets:[{data:D.ccTotVals,backgroundColor:D.ccTotColours}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{ticks:{autoSkip:false}},y:{beginAtZero:true,title:{display:true,text:'reports'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString()+' reports ('+D.ccTotPct[c.dataIndex].toFixed(1)+'%)'}}}}});
+} else { miss('wCC2','No from_country / to_country fields present.'); }
+
+// year-on-year: report counts with from_country / to_country / a pair
+if(D.hasCCYoy){
+ new Chart(document.getElementById('cCC3'),{type:'bar',
+  data:{labels:['from_country','to_country','Pair (both)'],
+    datasets:D.ccYears.map((y,i)=>({label:y,
+      data:[D.ccYoyFrom[i],D.ccYoyTo[i],D.ccYoyPair[i]],backgroundColor:D.ccYoyColours[i]}))},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{ticks:{autoSkip:false}},y:{beginAtZero:true,title:{display:true,text:'reports'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+' reports'}}}}});
+ legend(document.getElementById('legCC3'),D.ccYears.map((y,i)=>({c:D.ccYoyColours[i],t:y})));
+} else { miss('wCC3','Year-on-year needs at least two files with country fields.'); }
+
+// activity x material grid (full, incl. zeros): row count + % of overall rows
+if(D.lcLabels.length){
+ var wl=document.getElementById('wLC');
+ if(wl) wl.style.height=Math.max(300, D.lcLabels.length*24 + 90)+'px';
+ new Chart(document.getElementById('cLC'),{type:'bar',
+  data:{labels:D.lcLabels,datasets:[{data:D.lcRows,backgroundColor:'#378ADD'}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+   scales:{x:{beginAtZero:true,title:{display:true,text:'rows reported'}},y:{ticks:{autoSkip:false}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>D.lcRows[c.dataIndex].toLocaleString()+' rows — '+D.lcPct[c.dataIndex].toFixed(1)+'% of overall reported rows ('+D.lcReports[c.dataIndex].toLocaleString()+' reports)'}}}}});
+} else { miss('wLC','No packaging_activity / packaging_material data.'); }
+
+// materials within each activity (stacked bar) + zero-count call-out
+if(D.amActivities.length){
+ new Chart(document.getElementById('cAM'),{type:'bar',
+  data:{labels:D.amActivities,datasets:D.amMaterials.map((m,i)=>(
+    {label:m,data:D.amCounts[i],backgroundColor:D.amMatColours[i]}))},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{stacked:true,title:{display:true,text:'packaging_activity'}},
+           y:{stacked:true,beginAtZero:true,title:{display:true,text:'rows reported'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+' rows'}}}}});
+ legend(document.getElementById('legAM'),D.amMaterials.map((m,i)=>({c:D.amMatColours[i],t:m})));
+ var z=document.getElementById('amZero');
+ if(z){
+  if(D.amZero.length){ z.className='callout'; z.innerHTML='<strong>'+D.amZero.length+' activity &times; material pairing'+(D.amZero.length>1?'s':'')+' with no rows:</strong> '+D.amZero.join(', ')+'.'; }
+  else { z.className='callout none'; z.textContent='Every activity \u00d7 material pairing has at least one row.'; }
+ }
+} else { miss('wAM','No packaging_activity / packaging_material data.'); }
+
+// activities within each material (stacked bar)
+if(D.maMaterials.length){
+ new Chart(document.getElementById('cMA'),{type:'bar',
+  data:{labels:D.maMaterials,datasets:D.maActivities.map((a,i)=>(
+    {label:a,data:D.maCounts[i],backgroundColor:D.maActColours[i]}))},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{stacked:true,ticks:{autoSkip:false,maxRotation:45,minRotation:0},title:{display:true,text:'packaging_material'}},
+           y:{stacked:true,beginAtZero:true,title:{display:true,text:'rows reported'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+' rows'}}}}});
+ legend(document.getElementById('legMA'),D.maActivities.map((a,i)=>({c:D.maActColours[i],t:a})));
+} else { miss('wMA','No packaging_activity / packaging_material data.'); }
+
+// 1. material share by year
+if(YOY && D.matLabels.length){
+ new Chart(document.getElementById('c1'),{type:'bar',
+  data:{labels:D.matLabels,datasets:D.matYears.map((y,i)=>(
+    {label:y,data:D.matSeries[i],backgroundColor:D.matColours[i]}))},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'},title:{display:true,text:'weight share (%)'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+'%'}}}}});
+ legend(document.getElementById('leg1'),D.matYears.map((y,i)=>({c:D.matColours[i],t:y+' share'})));
+} else { miss('w1', YOY?'No material data.':'Change chart needs at least two files.'); }
+
+// 2. ppt shift
+if(YOY && D.matLabels.length){
+ new Chart(document.getElementById('c2'),{type:'bar',
+  data:{labels:D.matLabels,datasets:[{data:D.matShift,
+    backgroundColor:D.matShift.map(v=>v>=0?'#1D9E75':'#D85A30')}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{y:{title:{display:true,text:'change in share (ppt)'},grid:{color:c=>c.tick.value===0?'#888':'#e5e5e5'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(2)+' ppt'}}}}});
+} else { miss('w2', YOY?'No material data.':'Year-on-year chart needs two files.'); }
+
+// 2b. ppt shift, two most recent years
+if(YOY && D.hasRecentShift && D.matShiftRecent.length){
+ new Chart(document.getElementById('c5'),{type:'bar',
+  data:{labels:D.matLabels,datasets:[{data:D.matShiftRecent,
+    backgroundColor:D.matShiftRecent.map(v=>v>=0?'#1D9E75':'#D85A30')}]},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{y:{title:{display:true,text:'change in share (ppt)'},grid:{color:c=>c.tick.value===0?'#888':'#e5e5e5'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(2)+' ppt'}}}}});
+} else { miss('w5', YOY?'Shown when three or more years are loaded.':'Year-on-year chart needs two files.'); }
+
+// 3. per-producer change distribution
+if(YOY && D.distX.length){
+ const ds=[];
+ if(D.distSmall.length) ds.push({label:'Small',data:D.distSmall,borderColor:'#378ADD',backgroundColor:'#378ADD',tension:.1,pointRadius:2,fill:false});
+ if(D.distLarge.length) ds.push({label:'Large',data:D.distLarge,borderColor:'#1D9E75',backgroundColor:'#1D9E75',tension:.1,pointRadius:2,fill:false});
+ new Chart(document.getElementById('c3'),{type:'line',data:{labels:D.distX,datasets:ds},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{title:{display:true,text:'number of combinations changed (0 = no change)'}},
+           y:{beginAtZero:true,title:{display:true,text:'number of producers'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y+' producers'}}}}});
+} else { miss('w3', YOY?'No per-producer change data.':'Year-on-year chart needs two files.'); }
+
+// 4. change bands (% within cohort)
+if(YOY && D.bandLabels.length){
+ const ds=[];
+ if(D.bandSmall.length) ds.push({label:'Small',data:D.bandSmall,backgroundColor:'#378ADD'});
+ if(D.bandLarge.length) ds.push({label:'Large',data:D.bandLarge,backgroundColor:'#1D9E75'});
+ new Chart(document.getElementById('c4'),{type:'bar',data:{labels:D.bandLabels,datasets:ds},
+  options:{responsive:true,maintainAspectRatio:false,
+   scales:{x:{title:{display:true,text:'combinations changed'}},
+           y:{beginAtZero:true,ticks:{callback:v=>v+'%'},title:{display:true,text:'% of producers (within cohort)'}}},
+   plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}}}});
+ legend(document.getElementById('leg4'),[{c:'#378ADD',t:'Small'},{c:'#1D9E75',t:'Large'}]);
+} else { miss('w4', YOY?'No banded change data.':'Year-on-year chart needs two files.'); }
+
+// tab switching — resize each chart when its page is first shown, because
+// Chart.js builds canvases at zero size inside hidden (display:none) sections.
+function showPage(key, setHash){
+ if(!document.getElementById('page-'+key)) return;
+ document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active', s.id==='page-'+key));
+ document.querySelectorAll('nav.pagenav button').forEach(b=>b.classList.toggle('active', b.dataset.target===key));
+ if(setHash!==false){ try{ history.replaceState(null,'','#'+key); }catch(e){ location.hash=key; } }
+ requestAnimationFrame(()=>{
+  document.querySelectorAll('#page-'+key+' canvas').forEach(cv=>{
+   const ch = Chart.getChart(cv); if(ch) ch.resize();
+  });
+ });
+}
+function keyFromHash(){ return (location.hash||'').replace(/^#(page-|tab-)?/,''); }
+document.querySelectorAll('nav.pagenav button').forEach(
+  b => b.addEventListener('click', () => showPage(b.dataset.target)));
+window.addEventListener('hashchange', () => {
+  var k = keyFromHash(); if(document.getElementById('page-'+k)) showPage(k, false);
+});
+// honour a deep-link hash on load (e.g. epr_analysis.html#cc), else keep first tab
+(function(){ var k = keyFromHash(); if(k && document.getElementById('page-'+k)) showPage(k, false); })();
+
+</script></body></html>
