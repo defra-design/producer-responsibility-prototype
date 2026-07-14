@@ -7,7 +7,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--font:'GDS Transport',Arial,system-ui,sans-serif;--ink:#0b0c0c;--muted:#505a5f;--line:#dbe1e7;
-  --auth:#4c2c92;--defra:#00703c;--reex:#0f766e;
+  --gov:#1d3b53;--auth:#4c2c92;--defra:#00703c;--reex:#0f766e;
   --cap:#1d70b8;--surf:#00703c;--reask:#b3600b;--pre:#00703c;
   --col:220px;--lbl:150px}
 body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
@@ -27,20 +27,21 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 .pband .sp{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:5;background:#eceef0}
 .pseg{color:#fff;padding:9px 14px;border-right:2px solid #eceef0;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
 .pseg small{font-weight:400;opacity:0.85;font-size:11px}
-.pseg.auth{background:var(--auth)}.pseg.defra{background:var(--defra)}.pseg.reex{background:var(--reex)}
+.pseg.gov{background:var(--gov)}.pseg.auth{background:var(--auth)}.pseg.defra{background:var(--defra)}.pseg.reex{background:var(--reex)}
 .lane{display:flex;align-items:stretch}
 .lbl{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:4;background:#f6f8fa;border-right:2px solid #cfd6dd;border-bottom:1px solid var(--line);padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;display:flex;align-items:center}
 .cell{flex:0 0 var(--col);width:var(--col);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;background:#fff}
-.cell.auth{background:#faf8ff}.cell.defra{background:#f5fbf7}.cell.reex{background:#f3faf9}
+.cell.gov{background:#f4f7fa}.cell.auth{background:#faf8ff}.cell.defra{background:#f5fbf7}.cell.reex{background:#f3faf9}
 /* step header */
 .sh .cell{padding:8px 10px}
 .sh .n{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#334155;border-radius:4px;padding:1px 6px;margin-bottom:4px}
-.sh.auth .n{background:var(--auth)}.sh.defra .n{background:var(--defra)}.sh.reex .n{background:var(--reex)}
+.sh.gov .n{background:var(--gov)}.sh.auth .n{background:var(--auth)}.sh.defra .n{background:var(--defra)}.sh.reex .n{background:var(--reex)}
 .sh .t{font-size:12.5px;font-weight:700;line-height:1.25;color:#0b0c0c}
 /* screenshot */
 .shot .cell{padding:6px;display:flex;align-items:flex-start;justify-content:center}
 .shot a{display:block;width:100%;border:1px solid #cfd6dd;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,0.12)}
 .shot img{display:block;width:100%;height:150px;object-fit:cover;object-position:top}
+.shot .cell.wide img{object-fit:contain;height:132px;background:#f4f0fb;padding:4px}
 .shot a:hover{border-color:#0f766e;box-shadow:0 3px 10px rgba(15,23,42,0.22)}
 /* data lane */
 .data .cell{display:flex;flex-direction:column;gap:4px;min-height:70px}
@@ -62,7 +63,7 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 <div class="shell">
   <div class="hd">
     <h1>Account-to-service — screen by screen</h1>
-    <p>The primary journey walked screen-by-screen across <strong>GOV.UK One Login</strong> (auth), <strong>Defra ID</strong> (account) and <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. Screenshots are thumbnails — click to open full size.</p>
+    <p>The primary journey walked screen-by-screen — from the <strong>GOV.UK service start page</strong> and the <strong>“how do you want to sign in?”</strong> chooser, through <strong>GOV.UK One Login</strong> (auth), into <strong>Defra ID</strong> (account, amended screens) and on to <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. Screenshots are thumbnails — click to open full size.</p>
   </div>
   <div class="bar">
     <div class="tg"><span class="tg-l">One Login phase</span>
@@ -79,18 +80,25 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 <div class="scroll"><div class="board" id="board"></div></div>
 
 <div class="foot">
-  <p><strong>Phases &amp; ownership.</strong> One Login captures <em>only</em> email · password · MFA/mobile (no name, org or address). Defra ID captures identity + organisation once, validating the company against Companies House. ReEx is the service — in <strong>TO-BE</strong> it pulls the held person + organisation record via <span style="color:var(--pre);font-weight:700">CustomerSync</span> and only asks what's genuinely new.</p>
+  <p><strong>Phases &amp; ownership.</strong> The journey starts on a <strong>GOV.UK service start page</strong> and a Defra <strong>“how do you want to sign in?”</strong> chooser (One Login / Government Gateway) — both sit <em>before</em> One Login. <strong>One Login</strong> then captures <em>only</em> email · password · MFA/mobile (no name, org or address). <strong>Defra ID</strong> (amended screens) captures identity + organisation once — the person’s name (One Login holds only the email), personal address, account type, the organisation via <strong>Companies House</strong> (name &amp; registered address pulled, not typed), and a separate <strong>organisation contact</strong>. <strong>ReEx</strong> is the service — in <strong>TO-BE</strong> it pulls the held person + organisation record via <span style="color:var(--pre);font-weight:700">CustomerSync</span> and only asks what's genuinely new. The account layer maps to the real <code>insights/customer-sync.md</code> schema (Contact · Organisation · Address).</p>
   <p style="margin-top:8px"><strong>Alignment opportunities (<span style="color:#5b21b6">⇄</span>).</strong> Beyond straight re-asks, some fields are captured in <em>slightly different shapes</em> — Defra ID stores <strong>first + last name</strong> but ReEx asks a single <strong>full name</strong>; ReEx asks a <strong>trading name</strong> the Defra ID Companies House record doesn't hold; and ReEx's single <strong>email / telephone</strong> is ambiguous against Defra ID's login-email vs business-email and personal vs business phone. Aligning these formats (or agreeing mapping rules) removes re-keying and mismatch <em>even where the data is inherited</em>.</p>
   <p style="margin-top:8px"><strong>Branches not shown as columns:</strong> Defra ID — “no CRN” routes to <em>charity / sole trader → business name → postcode → address</em> instead of the Companies House lookup. ReEx exits — <em>registered charity → exempt</em>, and <em>not reprocessing/exporting → not required to register</em>. Partnership adds a “partner names” loop.</p>
   <p style="margin-top:8px">Built from the screen sets in <code>insights/screens/</code>. Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>.</p>
 </div>
 
 <script>
-const OL='01 - GOV ONE LOGIN', DID='02 - Defra ID - Register new org:indiv', REEX='03 - Re:Ex - Organisation details (AS IS)';
+const OL='01 - GOV ONE LOGIN', REEX='03 - Re:Ex - Organisation details (AS IS)';
+const AM='02 - Defra ID - Register new org:indiv/amended';  // amended Defra ID screen set
 const src = (folder,k)=> encodeURI('insights/screens/'+folder+'/image ('+k+').png');
+const img = p => encodeURI('insights/screens/'+p);
 
-// ph: auth|defra|reex · cap/surf/reask = data chips
+// ph: gov|auth|defra|reex · cap/surf/reask/tobe/align = data chips
 const SCREENS = [
+  // ── GOV.UK: find the service & choose how to sign in ──
+  {ph:'gov', t:'GOV.UK service start page', im:AM+'/01-www.gov.uk_guidance_import-of-products-animals-food-and-feed-system 1.png', surf:['service guidance · “Start now” · sign in or create sign-in details']},
+  {ph:'gov', t:'How do you want to sign in?', im:AM+'/02 - Sign in.png', cap:['sign-in method — GOV.UK One Login / Government Gateway'], surf:['for work → One Login with a work email · creating takes ~15 min']},
+
+  // ── GOV.UK One Login: authentication only ──
   {ph:'auth', t:'Create or sign in', f:OL,k:3, surf:['GOV.UK One Login start']},
   {ph:'auth', t:'Enter email', f:OL,k:4, cap:['email address']},
   {ph:'auth', t:'Verify email', f:OL,k:5, cap:['email verified (6-digit code)']},
@@ -100,18 +108,18 @@ const SCREENS = [
   {ph:'auth', t:'Verify phone', f:OL,k:9, cap:['phone verified (code)']},
   {ph:'auth', t:'One Login created', f:OL,k:10, surf:['→ handover to Defra ID (email only)']},
 
-  {ph:'defra', t:'Register a Defra account', f:DID,k:3, surf:['signed in via One Login / Gateway']},
-  {ph:'defra', t:'Terms & conditions', f:DID,k:4, cap:['T&Cs accepted']},
-  {ph:'defra', t:'What we need from you', f:DID,k:5, surf:['what will be asked']},
-  {ph:'defra', t:'Business or individual?', f:DID,k:6, cap:['account type']},
-  {ph:'defra', t:'Registered to trade in UK?', f:DID,k:7, cap:['UK trade (Y/N)']},
-  {ph:'defra', t:'Have a company reg number?', f:DID,k:8, cap:['has CRN? (Y/N)']},
-  {ph:'defra', t:'Company registration number', f:DID,k:13, cap:['CRN'], surf:['→ Companies House lookup']},
-  {ph:'defra', t:'Business phone & email', f:DID,k:14, cap:['business telephone','business email'], align:['business contact — keep distinct from the person’s ReEx “submitter” contact']},
-  {ph:'defra', t:'Your name', f:DID,k:15, cap:['first name','last name'], align:['stored as first + last — ReEx asks a single “full name”']},
-  {ph:'defra', t:'Your telephone', f:DID,k:16, cap:['personal telephone']},
-  {ph:'defra', t:'Memorable word + hint', f:DID,k:17, cap:['memorable word','hint question']},
-  {ph:'defra', t:'Check your answers', f:DID,k:18, surf:['organisation name & address (from Companies House)','all captured data']},
+  // ── Defra ID: identity + organisation, captured once (amended screens) ──
+  {ph:'defra', t:'We need more information', im:AM+'/04 - Org.png', cap:['account type — personal / business / professional representative'], surf:['“provide once, then re-used across other Defra services”']},
+  {ph:'defra', t:'What we need + T&Cs', im:AM+'/05 - Register.png', cap:['T&Cs accepted'], surf:['will ask: name · contact number · CRN / charity no. · registered address · business contact']},
+  {ph:'defra', t:'What is your name?', im:AM+'/06 - personal-details/06.1 Details for OL route.png', cap:['first name','last name'], align:['One Login holds email only, so Defra ID captures the person’s name here — ReEx later asks a single “full name”']},
+  {ph:'defra', t:'Do you live in the UK?', im:AM+'/06 - personal-details/06.2 Org (1).png', cap:['UK resident (Y/N)']},
+  {ph:'defra', t:'Your postcode & address', im:AM+'/06 - personal-details/06.3 Org (2).png', cap:['personal address (postcode lookup)']},
+  {ph:'defra', t:'Registered with?', im:AM+'/07 -organisation/07.1 Org (1).png', cap:['registration body — Companies House / Charity Commission / Neither']},
+  {ph:'defra', t:'Company registration number', im:AM+'/07 -organisation/07.2 Org (2).png', cap:['CRN (8-char)'], surf:['→ Companies House lookup']},
+  {ph:'defra', t:'Confirm Companies House details', im:AM+'/07 -organisation/07.3 Org (3).png', surf:['business name + registered address (from Companies House) — confirm, not typed']},
+  {ph:'defra', t:'Organisation contact details', im:AM+'/07 -organisation/07.7 Org (7).png', cap:['organisation phone','organisation email'], align:['business contact (“a way to reach the org if you leave”) — distinct from the login email & personal phone; map carefully to ReEx’s single “submitter” contact']},
+  {ph:'defra', t:'Check your answers', im:AM+'/07 -organisation/07.8 Confirmation - new org.png', surf:['full account — email · name · personal phone · account type · CRN · business name · registered address · business email · business phone']},
+  {ph:'defra', t:'Defra account created', im:AM+'/08 - Confirmation - new org (1).png', surf:['account created + confirmation email → continue to the service']},
 
   {ph:'reex', t:'Which UK regulator?', f:REEX,k:3, cap:['regulator (EA/NIEA/SEPA/NRW)']},
   {ph:'reex', t:'Form guidance', f:REEX,k:5, surf:['guidance (~15 min)']},
@@ -126,10 +134,17 @@ const SCREENS = [
   {ph:'reex', t:'Your contact details', f:REEX,k:19, cap:['job title'], reask:['name','email','telephone'], align:['“full name” vs Defra ID first + last — align the name format','which email? One Login (login) vs Defra ID business email — define the source','which phone? Defra ID holds personal + business — map one to submitter']},
   {ph:'reex', t:'Check your answers', f:REEX,k:20, surf:['submission → pending regulator approval']},
 ];
-const PH = {auth:{n:'1 · GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
+const PH = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
 
 let showOL=true, view='asis';
-const visible = ()=> SCREENS.filter(s=> showOL || s.ph!=='auth');
+// When One Login is HIDDEN, collapse its 8 screens into one summarised diagram (03 - ONE LOGIN.png)
+const OL_SUMMARY = {ph:'auth', t:'GOV.UK One Login — summary', im:AM+'/03 - ONE LOGIN.png', wide:true, surf:['summarised create / sign-in — email → code → password → MFA → mobile → created','click to open the full flow']};
+const visible = ()=>{
+  if(showOL) return SCREENS;
+  const out=[]; let done=false;
+  for(const s of SCREENS){ if(s.ph==='auth'){ if(!done){ out.push(OL_SUMMARY); done=true; } } else out.push(s); }
+  return out;
+};
 
 function chips(s){
   let out='';
@@ -146,7 +161,7 @@ function chips(s){
 function render(){
   const list = visible();
   // phase band
-  const order = showOL ? ['auth','defra','reex'] : ['defra','reex'];
+  const order = ['gov','auth','defra','reex'].filter(p=>list.some(s=>s.ph===p));
   let band = `<div class="pband"><div class="sp"></div>`;
   order.forEach(p=>{ const w = list.filter(s=>s.ph===p).length; band += `<div class="pseg ${PH[p].cls}" style="flex:0 0 calc(var(--col) * ${w});width:calc(var(--col) * ${w})">${PH[p].n} <small>· ${PH[p].d}</small></div>`; });
   band += `</div>`;
@@ -156,7 +171,7 @@ function render(){
   sh += `</div>`;
   // screenshots
   let shot = `<div class="lane shot"><div class="lbl">Screen</div>`;
-  list.forEach(s=>{ const u=src(s.f,s.k); shot += `<div class="cell ${s.ph}"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a></div>`; });
+  list.forEach(s=>{ const u=s.im?img(s.im):src(s.f,s.k); shot += `<div class="cell ${s.ph}${s.wide?' wide':''}"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a></div>`; });
   shot += `</div>`;
   // data
   let data = `<div class="lane data"><div class="lbl">Data captured / surfaced</div>`;

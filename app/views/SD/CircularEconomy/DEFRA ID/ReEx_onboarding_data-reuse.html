@@ -85,7 +85,7 @@ th.colhead{position:sticky;top:0;z-index:2}
 
   <div class="foot">
     <p><strong>Phases</strong> — <span style="color:var(--auth);font-weight:700">One Login</span> authenticates (email · password · MFA — strategic; Government Gateway today, hide the phase to see today's shape). <span style="color:var(--defra);font-weight:700">Defra ID</span> is the account: it captures identity + organisation <em>once</em>, validating the company against Companies House. <span style="color:var(--reex);font-weight:700">ReEx</span> is the service.</p>
-    <p style="margin-top:8px"><span class="cs">CustomerSync</span> In TO-BE, ReEx reads the held person + organisation record via <strong>CustomerSync</strong> (the Defra ID data-sync mechanism) and shows it to <em>confirm</em>, rather than re-asking. <em>Assumption to validate: CustomerSync exposes org name, CRN and registered address, not just identity.</em></p>
+    <p style="margin-top:8px"><span class="cs">CustomerSync</span> In TO-BE, ReEx reads the held person + organisation record via <strong>CustomerSync</strong> (the Defra ID data-sync mechanism) and shows it to <em>confirm</em>, rather than re-asking. <strong>Now corroborated by the real schema</strong> (<code>insights/customer-sync.md</code>): the <em>Organisation</em> entity holds name, company number (<code>defra_cmcrn</code>), registered address and org email/phone, and <em>Contact</em> holds first/last name, email and phone — so the organisation record (not just identity) is exposed.</p>
     <p style="margin-top:8px">Draft · built from the screen sets in <code>insights/screens/</code> (One Login, Defra ID, Re:Ex). Companion to <code>insights/reex-onboarding-journey.md</code>. Not a system spec.</p>
   </div>
 </div>
@@ -111,18 +111,18 @@ const DATA = [
     {label:'Full name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
     {label:'Contact email', note:'Inherited from sign-in at Defra ID.', auth:'na', defra:'pre', asis:'reask', tobe:'pre'},
     {label:'Contact telephone', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
-    {label:'Memorable word + hint', note:'Helpdesk security check — likely redundant once One Login provides MFA + account recovery.', auth:'na', defra:'cap', asis:'na', tobe:'redun'},
+    {label:'Memorable word + hint', note:'Gateway-era helpdesk check — dropped in the amended Defra ID screens now One Login provides MFA + account recovery.', auth:'na', defra:'na', asis:'na', tobe:'redun'},
     {label:'Job title', note:'Genuinely new — not held by any layer.', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
   ]},
   {cat:'Organisation', rows:[
-    {label:'Account type (business / individual)', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
+    {label:'Account type (personal / business / professional rep)', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
     {label:'Charity / organisation type', note:'AS-IS re-asks “Registered charity?”; it is known from the account (and drives the exempt exit).', auth:'na', defra:'cap', asis:'reask', tobe:'derive'},
-    {label:'Registered with Companies House?', auth:'na', defra:'cap', asis:'reask', tobe:'derive'},
+    {label:'Registered with Companies House / Charity / neither?', auth:'na', defra:'cap', asis:'reask', tobe:'derive'},
     {label:'Company registration number (CRN)', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
     {label:'Organisation / company name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
     {label:'Trading name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
     {label:'Registered / business address', note:'Companies House–validated at Defra ID.', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
-    {label:'Business telephone + email', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
+    {label:'Business telephone + email', note:'Amended screens capture an organisation contact (“a way to reach the org if you leave”), with an option to reuse the personal details.', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
   ]},
   {cat:'ReEx activity (service-specific)', rows:[
     {label:'UK regulator / nation', note:'New — or derive from the registered-address nation.', auth:'na', defra:'na', asis:'ask', tobe:'ask'},

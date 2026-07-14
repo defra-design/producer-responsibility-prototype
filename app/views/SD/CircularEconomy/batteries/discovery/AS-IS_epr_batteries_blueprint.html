@@ -551,6 +551,8 @@ body.pain-filter-validated .chip.c-pain:not([data-validated="true"]) {
   opacity: 0.12;
   transition: opacity 0.2s var(--ease);
 }
+/* Pain points filter with the actor toggle — hide pains not relevant to the selected actor */
+.chip.c-pain.actor-pain-off { display: none; }
 
 /* ─── FOOTER ─────────────────────────────────────────── */
 .bp-footer {
@@ -1891,62 +1893,62 @@ body { background: #faf9f7; }
 <div class="sw sw-pain" id="sw-pain">
   <div class="sw-lbl" style="background:var(--r-pain);border-right-color:#fca5a5"><div class="sw-lbl-inner"><div class="sw-lbl-title">Pain points</div><div class="sw-lbl-sub">themed summary · drill into Activities / Backstage chips for detail</div></div></div>
   <div class="sw-cell" data-s="1"><div class="chips">
-    <div class="chip c-pain" data-validated="true">No interactive eligibility / classification tool — producers self-classify from static guidance with regulatory contradictions (e.g. portable VRLA)</div>
-    <div class="chip c-pain" data-validated="true">Emerging battery types (LMT, EV, BESS) and EU 2023/1542 obligations for NI invisible on GOV.UK</div>
-    <div class="chip c-pain" data-validated="true">BCS selection entirely off-system — no comparison, no NPWD visibility of this critical handoff</div>
-    <div class="chip c-pain" data-validated="true">OPSS / EA jurisdictional split for industrial / automotive not co-signposted — producers misdirected</div>
-    <div class="chip c-pain" data-validated="true">Consumer disposal route is broken at the front end — no kerbside collection, HWRCs refuse large lithium, cross-product retailer take-back inconsistent, illegal e-bike enforcement gap<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai">No interactive eligibility / classification tool — producers self-classify from static guidance with regulatory contradictions (e.g. portable VRLA)</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai">Emerging battery types (LMT, EV, BESS) and EU 2023/1542 obligations for NI invisible on GOV.UK</div>
+    <div class="chip c-pain" data-validated="true" data-actors="lp bcs">BCS selection entirely off-system — no comparison, no NPWD visibility of this critical handoff</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ai ea">OPSS / EA jurisdictional split for industrial / automotive not co-signposted — producers misdirected</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai ea">Consumer disposal route is broken at the front end — no kerbside collection, HWRCs refuse large lithium, cross-product retailer take-back inconsistent, illegal e-bike enforcement gap<span class="val-badge-new">New UR May 2026</span></div>
   </div></div>
   <div class="sw-cell" data-s="2"><div class="chips">
-    <div class="chip c-pain" data-validated="true">No modern identity layer — no GOV.UK One Login, static PIN, no MFA; identity fragmented across BCS portals and NPWD; no cross-EPR identity</div>
-    <div class="chip c-pain" data-validated="true">No upfront validation — Companies House not API-verified; SPs self-assert tonnage with no check; threshold crossings caught only by an annual regulator-run report<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Delegation off-system — DP setup is a Word doc emailed for authorisation; no audit trail; no time-bound expiry</div>
-    <div class="chip c-pain" data-validated="true">Single points of failure — SuperUser + Signatory + DP often held by one person; consultant-as-DP relationship invisible to the regulator<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">LP producers structurally invisible — no NPWD account by default; compliance identity held entirely in BCS systems</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs">No modern identity layer — no GOV.UK One Login, static PIN, no MFA; identity fragmented across BCS portals and NPWD; no cross-EPR identity</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp ai ea">No upfront validation — Companies House not API-verified; SPs self-assert tonnage with no check; threshold crossings caught only by an annual regulator-run report<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai ea">Delegation off-system — DP setup is a Word doc emailed for authorisation; no audit trail; no time-bound expiry</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai ea">Single points of failure — SuperUser + Signatory + DP often held by one person; consultant-as-DP relationship invisible to the regulator<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="lp bcs">LP producers structurally invisible — no NPWD account by default; compliance identity held entirely in BCS systems</div>
   </div></div>
   <div class="sw-cell" data-s="3"><div class="chips">
-    <div class="chip c-pain" data-validated="true">Producer-side invisibility — LPs cannot see or verify their own registration data submitted by BCS; no live Companies House verification; NI country is a data field, not a routing trigger</div>
-    <div class="chip c-pain" data-validated="true">Brittle MDS submission — one error fails an entire 176-member file; member changes overnight (not immediate); duplicate-registration risk on bad timing; mid-year BCS switching opens a compliance gap</div>
-    <div class="chip c-pain" data-validated="true">Off-system regulator workflow — tick-box (SP) or Word form (LP) emailed in; ~20 min per case chasing missing data; no payment reconciliation in NPWD; 8-step ABTO/ABE approval queried entirely by email<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">No cross-EPR identity — BPRN is batteries-only; producers re-register per regime; delegation in an Excel tracker outside the system</div>
-    <div class="chip c-pain" data-validated="true">Sector economic fragility — £90–100k scheme registration fee vs ~£13k WEEE/packaging equivalent; free-rider problem unenforced; only 4 BCS left, no industry forum, regs unrevised since 2009<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="lp bcs ea">Producer-side invisibility — LPs cannot see or verify their own registration data submitted by BCS; no live Companies House verification; NI country is a data field, not a routing trigger</div>
+    <div class="chip c-pain" data-validated="true" data-actors="bcs lp">Brittle MDS submission — one error fails an entire 176-member file; member changes overnight (not immediate); duplicate-registration risk on bad timing; mid-year BCS switching opens a compliance gap</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea sp lp oe">Off-system regulator workflow — tick-box (SP) or Word form (LP) emailed in; ~20 min per case chasing missing data; no payment reconciliation in NPWD; 8-step ABTO/ABE approval queried entirely by email<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai">No cross-EPR identity — BPRN is batteries-only; producers re-register per regime; delegation in an Excel tracker outside the system</div>
+    <div class="chip c-pain" data-validated="true" data-actors="bcs lp ea">Sector economic fragility — £90–100k scheme registration fee vs ~£13k WEEE/packaging equivalent; free-rider problem unenforced; only 4 BCS left, no industry forum, regs unrevised since 2009<span class="val-badge-new">New UR May 2026</span></div>
   </div></div>
   <div class="sw-cell" data-s="4"><div class="chips">
-    <div class="chip c-pain" data-validated="true">Producer invisibility — LPs cannot see or verify their own POM data; BCS is sole data entry point; I/A POM sits with OPSS so EA batteries team has no view</div>
-    <div class="chip c-pain" data-validated="true">Obligation-timing flaw — based on 3-year POM <em>including current year</em> but discharge deadline 31 Jan; schemes don't know target until January, driving over-collection and stockpiling<span class="val-badge-new">New UR May 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Sequential bottleneck — Q1 lockdown blocks Q2/Q3/Q4; quarterly cycle sharply spiky; submission lockdown blocks corrections within 28-day window</div>
-    <div class="chip c-pain" data-validated="true">CSV-only ingestion — no API endpoint; chemistry template excludes EV/LMT/SLI; rejection forces full resubmission with no amendment pathway</div>
-    <div class="chip c-pain" data-validated="true">EPR regimes don't speak to each other — three different ingestion mechanisms (XML for electricals, CSV for packaging, template for batteries); schemes absorb data-quality burden upstream; no shared producer identity<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="lp bcs ai ea">Producer invisibility — LPs cannot see or verify their own POM data; BCS is sole data entry point; I/A POM sits with OPSS so EA batteries team has no view</div>
+    <div class="chip c-pain" data-validated="true" data-actors="bcs lp ea">Obligation-timing flaw — based on 3-year POM <em>including current year</em> but discharge deadline 31 Jan; schemes don't know target until January, driving over-collection and stockpiling<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="bcs lp">Sequential bottleneck — Q1 lockdown blocks Q2/Q3/Q4; quarterly cycle sharply spiky; submission lockdown blocks corrections within 28-day window</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs">CSV-only ingestion — no API endpoint; chemistry template excludes EV/LMT/SLI; rejection forces full resubmission with no amendment pathway</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs">EPR regimes don't speak to each other — three different ingestion mechanisms (XML for electricals, CSV for packaging, template for batteries); schemes absorb data-quality burden upstream; no shared producer identity<span class="val-badge-new">New UR May 2026</span></div>
   </div></div>
   <div class="sw-cell" data-s="5"><div class="chips">
-    <div class="chip c-pain" data-validated="true">Reconciliation lives in grey IT — "Desktop Monitoring" Excel workbook outside NPWD; Reg 66 cross-checks done by export-to-spreadsheet; discrepancies chased via SharePoint and email<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Cross-UK devolved blind spot — when an ABTO sits in another nation, regulators cannot access the submission; discrepancies require regulator-to-regulator phone calls<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Reporting silently understates — only Submitted/Accepted data shown; scheme tonnage lumped with no ABTO breakdown; no pre-upload validation so errors surface late</div>
-    <div class="chip c-pain" data-validated="true">Element-level data (Li/Co/Ni/Pb) not captured — required by EU 2025/606 from July 2025; no link between compliance data and operational fire/incident risk</div>
-    <div class="chip c-pain" data-validated="true">I/A waste data is a complete blind spot for EA — structural OPSS boundary; market and waste data coupled in one file so single rejection affects both</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea oe">Reconciliation lives in grey IT — "Desktop Monitoring" Excel workbook outside NPWD; Reg 66 cross-checks done by export-to-spreadsheet; discrepancies chased via SharePoint and email<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea oe">Cross-UK devolved blind spot — when an ABTO sits in another nation, regulators cannot access the submission; discrepancies require regulator-to-regulator phone calls<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea bcs oe">Reporting silently understates — only Submitted/Accepted data shown; scheme tonnage lumped with no ABTO breakdown; no pre-upload validation so errors surface late</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea oe">Element-level data (Li/Co/Ni/Pb) not captured — required by EU 2025/606 from July 2025; no link between compliance data and operational fire/incident risk</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea ai">I/A waste data is a complete blind spot for EA — structural OPSS boundary; market and waste data coupled in one file so single rejection affects both</div>
   </div></div>
   <div class="sw-cell" data-s="6"><div class="chips">
-    <div class="chip c-pain" data-validated="true"><strong>Lead-acid distortion is the structural failure</strong> — confirmed across all 4 BCS: ~3–4% of POM but ~23% of evidence (£5,600/t vs £1,200/t for genuine collection); real portable rate ~20–22% behind the 45% headline; cheap paper crowds out lithium recycling investment<span class="val-badge-new">New UR May 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Evidence integrity is weak — carouseling possible (same batteries, multiple notes); storage / timing flaw lets material sit in limbo unreported; stockpiling systemic; "magic-up" gap (lead-acid evidence exceeds POM); no system reconciliation of evidence vs physical material<span class="val-badge-new">New UR May 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Evidence note schema too thin — no acceptance date or acceptor identity; rejected notes can't be amended, rejection reason invisible; not machine-readable; not exportable for audit<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">ABTO/ABE oversight thin — 12-week assessment overlaps quarterly peak; no fit-and-proper-person test; docs auto-carry-forward; site-to-site material movement bypasses inspection; BCS-as-ABTO ambiguity unenforced; Reg 67 record-keeping not a Condition of Approval</div>
-    <div class="chip c-pain" data-validated="true">No real-time compliance view — obligation is scheme aggregate only; off-system email queries (5+ month stalls); no automated alerts for Due-for-Determination, BEN attention, or declining POM; manual reconciliation via spreadsheet</div>
-    <div class="chip c-pain" data-validated="true">Structural barriers to chemistry-specific recycling — categories unchanged for 18 years; no battery-specific appropriate-measures guidance; NI has zero ABTOs/ABEs domestically; Reg 33 free-collection loophole; EV pack onward route doesn't work in practice<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="bcs oe ea"><strong>Lead-acid distortion is the structural failure</strong> — confirmed across all 4 BCS: ~3–4% of POM but ~23% of evidence (£5,600/t vs £1,200/t for genuine collection); real portable rate ~20–22% behind the 45% headline; cheap paper crowds out lithium recycling investment<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="oe bcs ea">Evidence integrity is weak — carouseling possible (same batteries, multiple notes); storage / timing flaw lets material sit in limbo unreported; stockpiling systemic; "magic-up" gap (lead-acid evidence exceeds POM); no system reconciliation of evidence vs physical material<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="oe ea">Evidence note schema too thin — no acceptance date or acceptor identity; rejected notes can't be amended, rejection reason invisible; not machine-readable; not exportable for audit<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="oe ea bcs">ABTO/ABE oversight thin — 12-week assessment overlaps quarterly peak; no fit-and-proper-person test; docs auto-carry-forward; site-to-site material movement bypasses inspection; BCS-as-ABTO ambiguity unenforced; Reg 67 record-keeping not a Condition of Approval</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea bcs">No real-time compliance view — obligation is scheme aggregate only; off-system email queries (5+ month stalls); no automated alerts for Due-for-Determination, BEN attention, or declining POM; manual reconciliation via spreadsheet</div>
+    <div class="chip c-pain" data-validated="true" data-actors="oe ea ai">Structural barriers to chemistry-specific recycling — categories unchanged for 18 years; no battery-specific appropriate-measures guidance; NI has zero ABTOs/ABEs domestically; Reg 33 free-collection loophole; EV pack onward route doesn't work in practice<span class="val-badge-new">New UR May 2026</span></div>
   </div></div>
   <div class="sw-cell" data-s="7"><div class="chips">
-    <div class="chip c-pain" data-validated="true">Enforcement is reactive and manual — no automated triggers; no pre-prosecution notice stage; Reg 67 record-keeping not a Condition of Approval; SmartView analytics plugin at migration risk under NPWD decommission</div>
-    <div class="chip c-pain" data-validated="true">Reports are PDF-only and stale — 13 PDFs with cryptic titles; UK data summary manually compiled outside NPWD; report builder cannot answer FOI/EIR — each new request is a manual exercise<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Devolved regulators are second-class users — bilateral data sharing by email; informal peer-to-peer support; infrequent-user friction; muscle memory lost between sessions; no direct NPWD access</div>
-    <div class="chip c-pain" data-validated="true">Policy team starved of data — relies on quarterly PDFs; can't see live trends or red flags; no direct data interrogation; RPD/PowerBI shows that bolted-on analytics fails</div>
-    <div class="chip c-pain" data-validated="true">Fire and incident data structurally weak — Schedule 5 duty vague; large operators don't report; Li-ion over-attributed by default; charger-mismatch as fire cause invisible; data soft at both ends (branded vs illegal tier blurred)<span class="val-badge-new">New UR May 2026</span></div>
-    <div class="chip c-pain" data-validated="true">UK sector design suppresses outcomes — fragmented scheme market vs centralised PRO models abroad; no national awareness campaign; producer-ownership culture absent; no rebate relationship<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea oe">Enforcement is reactive and manual — no automated triggers; no pre-prosecution notice stage; Reg 67 record-keeping not a Condition of Approval; SmartView analytics plugin at migration risk under NPWD decommission</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea">Reports are PDF-only and stale — 13 PDFs with cryptic titles; UK data summary manually compiled outside NPWD; report builder cannot answer FOI/EIR — each new request is a manual exercise<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea">Devolved regulators are second-class users — bilateral data sharing by email; informal peer-to-peer support; infrequent-user friction; muscle memory lost between sessions; no direct NPWD access</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea">Policy team starved of data — relies on quarterly PDFs; can't see live trends or red flags; no direct data interrogation; RPD/PowerBI shows that bolted-on analytics fails</div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea oe">Fire and incident data structurally weak — Schedule 5 duty vague; large operators don't report; Li-ion over-attributed by default; charger-mismatch as fire cause invisible; data soft at both ends (branded vs illegal tier blurred)<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs ea">UK sector design suppresses outcomes — fragmented scheme market vs centralised PRO models abroad; no national awareness campaign; producer-ownership culture absent; no rebate relationship<span class="val-badge-new">New UR May 2026</span></div>
   </div></div>
   <div class="sw-cell" data-s="8"><div class="chips">
-    <div class="chip c-pain" data-validated="true">Payments fragmented across SSCL and NPWD — manual reconciliation at scale (~50 of ~1,000 producer/BCS + ~50 ABTO/ABE per cycle); stale fee tables (supplier change request to update); multi-regime BCS payments hard to split; refunds entirely manual<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Cross-regime and devolved gaps — no cross-EPR identity; no multi-regulator access model (devolved depend on EA email); NI/GB divergence invisible; Windsor Framework dual obligation unresolved</div>
-    <div class="chip c-pain" data-validated="true">No API foundation — Excel-as-interface (11-year-old template); PDF-only throughout; EU Art. 77 battery passport (Feb 2027) requires API-accessible register with no current path</div>
-    <div class="chip c-pain" data-validated="true">Build risk on the replacement — RPD packaging digital rollout cited as cautionary tale; NPWD decommission March 2028 with no migration / transition design; the fourth scheme says NPWD itself isn't the problem — the binding constraints are policy not interface<span class="val-badge-new">New UR May 2026</span></div>
-    <div class="chip c-pain" data-validated="true">Policy and regulatory data needs not distinguished — same PDF outputs serve "is this good policy?" and "are people complying?"; neither served well; no permissioned policy / compliance separation</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs oe ea">Payments fragmented across SSCL and NPWD — manual reconciliation at scale (~50 of ~1,000 producer/BCS + ~50 ABTO/ABE per cycle); stale fee tables (supplier change request to update); multi-regime BCS payments hard to split; refunds entirely manual<span class="val-badge-stake">Stakeholder Jun 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs ea">Cross-regime and devolved gaps — no cross-EPR identity; no multi-regulator access model (devolved depend on EA email); NI/GB divergence invisible; Windsor Framework dual obligation unresolved</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs oe ea">No API foundation — Excel-as-interface (11-year-old template); PDF-only throughout; EU Art. 77 battery passport (Feb 2027) requires API-accessible register with no current path</div>
+    <div class="chip c-pain" data-validated="true" data-actors="sp lp ai bcs oe ea">Build risk on the replacement — RPD packaging digital rollout cited as cautionary tale; NPWD decommission March 2028 with no migration / transition design; the fourth scheme says NPWD itself isn't the problem — the binding constraints are policy not interface<span class="val-badge-new">New UR May 2026</span></div>
+    <div class="chip c-pain" data-validated="true" data-actors="ea">Policy and regulatory data needs not distinguished — same PDF outputs serve "is this good policy?" and "are people complying?"; neither served well; no permissioned policy / compliance separation</div>
     <div class="chip c-gap">⚠ RQ: What direct NPWD access do OPSS / SEPA / NRW / NIEA actually have today? — determines scope of any multi-regulator access capability</div>
   </div></div>
 </div>
@@ -2287,6 +2289,7 @@ function setActor(actor, btn) {
       if (row) row.classList.remove('actor-dimmed');
     });
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('actor-chip-dim'));
+    document.querySelectorAll('.sw-pain .chip.c-pain').forEach(c => c.classList.remove('actor-pain-off'));
     return;
   }
 
@@ -2308,6 +2311,13 @@ function setActor(actor, btn) {
       chip.classList.toggle('actor-chip-dim', !visible);
     });
   }
+
+  // Show only pain points relevant to this actor (a pain with no data-actors always shows)
+  document.querySelectorAll('.sw-pain .chip.c-pain').forEach(chip => {
+    const tagged = chip.dataset.actors;
+    const match  = !tagged || tagged.split(/\s+/).includes(actor);
+    chip.classList.toggle('actor-pain-off', !match);
+  });
 }
 
 /* ─── EXPORT ─────────────────────────────────────── */

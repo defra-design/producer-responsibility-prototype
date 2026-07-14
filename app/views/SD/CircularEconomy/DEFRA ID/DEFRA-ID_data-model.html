@@ -46,6 +46,7 @@ h2.section { font-size:14px; font-weight:700; text-transform:uppercase; letter-s
 .b-inf  { background:#ffe4e6; color:#9f1239; border:1px solid #fda4af; }
 .b-scr  { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
 .b-inh  { background:#cffafe; color:#155e75; border:1px solid #67e8f9; }
+.b-cds  { background:#dcfce7; color:#166534; border:1px solid #4ade80; }
 .ph { display:inline-flex; align-items:center; font-size:9px; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.03em; text-transform:uppercase; white-space:nowrap; }
 .ph-1  { background:#e0f2fe; color:#075985; border:1px solid #7dd3fc; }
 .ph-2  { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
@@ -139,6 +140,7 @@ code { font-family:var(--mono); background:#e0f2fe; color:#0c4a6e; padding:1px 4
     <span class="legend-item"><span class="badge b-inf">Inferred</span> modelling addition (mine)</span>
     <span class="legend-item"><span class="badge b-scr">Screen</span> confirmed in the registration screens</span>
     <span class="legend-item"><span class="badge b-inh">Inherited</span> reused by ReEx, not re-asked</span>
+    <span class="legend-item"><span class="badge b-cds">CDS</span> real CustomerSync field (<code>customer-sync.md</code>)</span>
     <span class="legend-label" style="margin-left:8px">Key</span>
     <span class="legend-item"><span class="badge b-pk">PK</span> primary key</span>
     <span class="legend-item"><span class="badge b-fk">FK</span> foreign key</span>
@@ -441,6 +443,20 @@ erDiagram
   </div>
 
   <!-- TO VALIDATE -->
+  <!-- REAL CDS SCHEMA -->
+  <h2 class="section">Real CustomerSync schema (CDS) — the model, corroborated</h2>
+  <p class="intro">The Defra ID team shared the actual <strong>CustomerSync</strong> data dictionary (<code>insights/customer-sync.md</code>) — the Dynamics / CDS entities the sync exposes. It <strong>confirms the inferred model</strong>: identity, person, organisation and a reusable address all exist as real entities, and the organisation record (name, company number, registered address, contact) is exposed — not just identity. Real logical names below (<span class="badge b-cds">CDS</span>).</p>
+  <table class="tbl" style="margin-top:12px">
+    <thead><tr><th>Modelled entity</th><th>CDS entity</th><th>Key real fields (logical names)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">IDENTITY_CREDENTIAL + PERSON</td><td class="mono">contact</td><td><code>firstname</code> · <code>lastname</code> · <code>middlename</code> · <code>emailaddress1</code> (Principal Email) · <code>telephone1</code> · <code>defra_title</code> · <code>defra_ggcredentialid</code> (Gateway) · <code>defra_b2cobjectid</code> (One Login / B2C) · <code>defra_uniquereference</code> (Support Id) · <code>defra_cmcreationsource</code> (Identity / Import / Manual) · T&amp;Cs / privacy / cookies acceptance</td></tr>
+      <tr><td class="mono">ORGANISATION</td><td class="mono">account</td><td><code>name</code> · <code>defra_cmcrn</code> (Company Number, 8-char) · <code>defra_type</code> (MultiSelect: Charity · PLC · LTD · LLP · Competent Authority · Government · Not-for-Profit · Sole Trader) · <code>defra_charitynumber</code> / <code>…ni</code> / <code>…scot</code> · <code>defra_validatedwithcompanyhouse</code> · <code>defra_isuk</code> · <code>defra_dateofincorporation</code> · <code>defra_hierarchylevel</code> (BIP/DPE · Branch · Child · Subsidiary) · <code>emailaddress1</code> · <code>telephone1</code></td></tr>
+      <tr><td class="mono">ADDRESS</td><td class="mono">defra_address</td><td><code>defra_buildingname</code> · <code>defra_premises</code> (building number) · <code>defra_subbuildingname</code> · <code>defra_street</code> · <code>defra_locality</code> / <code>defra_dependentlocality</code> · <code>defra_towntext</code> · <code>defra_county</code> · <code>defra_postcode</code> / <code>defra_internationalpostalcode</code> · <code>defra_country</code> · <code>defra_uprn</code> · <code>defra_fromcompanieshouse</code></td></tr>
+      <tr><td class="mono">ADDRESS ↔ entity link</td><td class="mono">defra_addressdetails</td><td>Typed link (<code>defra_addresstype</code>: Registered · Business Activity · Correspondence · Billing · Email · Phone · Mobile · Landline) joining a <em>customer</em> (account / contact) to a Defra Address — the account can hold <strong>four</strong> address roles, each flagged <code>…fromcompanieshouse</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note-box" style="margin-top:10px"><strong>What the real schema settles.</strong> The organisation record <em>is</em> exposed by CustomerSync (so ReEx can pre-fill name, CRN and registered address — not just identity); the address is a <strong>typed, reusable</strong> object with a Companies-House flag; the account distinguishes <strong>registered / business-activity / correspondence / billing</strong> addresses; and <strong>account type</strong> is a proper option-set (<code>defra_type</code>). It also shows the model’s <code>memorable_word</code> / <code>hint_question</code> are <em>not</em> CustomerSync fields — consistent with the amended screens dropping them.</div>
+
   <h2 class="section">To validate with Defra ID</h2>
   <p class="intro">The <span class="badge b-inf">Inferred</span> elements above are assumptions. These are the questions to put to the Defra ID team to turn this into a validated schema.</p>
   <div class="validate" style="margin-top:12px">
