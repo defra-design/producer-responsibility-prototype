@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packaging EPR — compliance timeline (horizontal) 2026–2028</title>
+<style>
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --blue:#1d70b8; --black:#0b0c0c; --grey-1:#f3f2f1; --grey-3:#505a5f; --grey-2:#b1b4b6;
+    --focus:#ffdd00; --link:#1d70b8; --link-hover:#003078; --border:#b1b4b6;
+    --font:"GDS Transport", arial, sans-serif;
+  }
+  body { font-family:var(--font); background:#fff; color:var(--black); line-height:1.4; -webkit-font-smoothing:antialiased; }
+
+  .phase-banner { border-bottom:1px solid var(--border); padding:10px 0; }
+  .phase-tag { display:inline-block; background:var(--blue); color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; margin-right:10px; }
+  .phase-text { font-size:15px; color:var(--grey-3); }
+
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  .lede { padding:32px 0 4px; }
+  h1 { font-size:34px; font-weight:700; line-height:1.1; letter-spacing:-0.01em; margin-bottom:8px; }
+  .caption { font-size:19px; color:var(--grey-3); font-weight:400; display:block; margin-bottom:4px; }
+  .intro { font-size:19px; line-height:1.5; margin:12px 0 6px; max-width:44em; }
+  .meta-note { font-size:16px; color:var(--grey-3); line-height:1.5; margin:8px 0 4px; max-width:46em; }
+  .meta-note code { font-family:ui-monospace,monospace; background:var(--grey-1); padding:1px 5px; border-radius:2px; font-size:14px; }
+
+  .controls { display:flex; flex-wrap:wrap; gap:18px 32px; align-items:flex-start; padding:18px 0 8px; border-top:1px solid #e5e7eb; margin-top:20px; }
+  .control-group-label { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--grey-3); margin-bottom:8px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+  .fbtn { font-family:var(--font); font-size:16px; padding:6px 12px; border:2px solid var(--grey-2); background:#fff; color:var(--black); cursor:pointer; }
+  .fbtn:hover { background:var(--grey-1); border-color:var(--grey-3); }
+  .fbtn:focus-visible { outline:3px solid transparent; background:var(--focus); border-color:var(--black); box-shadow:0 -2px var(--focus),0 4px var(--black); }
+  .fbtn.on { background:var(--black); border-color:var(--black); color:#fff; font-weight:700; }
+  .key { display:flex; flex-wrap:wrap; gap:10px 16px; }
+  .key-item { display:flex; align-items:center; gap:7px; font-size:15px; }
+  .scroll-hint { font-size:14px; color:var(--grey-3); padding:6px 0 0; }
+  .scroll-hint strong { color:var(--black); }
+
+  .govuk-tag { display:inline-block; font-size:12px; font-weight:700; line-height:1; letter-spacing:.04em; text-transform:uppercase; padding:4px 6px 3px; color:#144e81; background:#d2e2f1; white-space:nowrap; }
+  .govuk-tag--green  { color:#005a30; background:#cce2d8; }
+  .govuk-tag--blue   { color:#144e81; background:#d2e2f1; }
+  .govuk-tag--grey   { color:#383f43; background:#eeefef; }
+  .govuk-tag--orange { color:#6e3619; background:#fcd6c3; }
+  .govuk-tag--red    { color:#942514; background:#f6d7d2; }
+  .govuk-tag--yellow { color:#594d00; background:#fff7bf; }
+  .govuk-tag--purple { color:#3d2375; background:#dbd5f0; }
+
+  /* ── Horizontal timeline ── */
+  .htl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; padding:10px 0 22px; margin-top:10px; border-top:1px solid #e5e7eb; }
+  .htl-dir { display:flex; justify-content:space-between; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--grey-3); min-width:1400px; padding:8px 4px 0; }
+  .htl-track { display:flex; align-items:stretch; position:relative; height:540px; min-width:max-content; padding:0 10px; }
+  .htl-track::before { content:""; position:absolute; left:0; right:0; top:50%; height:4px; background:var(--blue); border-radius:2px; transform:translateY(-50%); }
+
+  /* year pillar */
+  .htl-year { flex:0 0 66px; position:relative; display:flex; align-items:center; justify-content:center; }
+  .htl-year::before { content:""; position:absolute; top:14px; bottom:14px; left:50%; width:2px; background:#cbd5e1; transform:translateX(-50%); }
+  .htl-year span { writing-mode:vertical-rl; transform:rotate(180deg); font-size:22px; font-weight:700; color:var(--blue); letter-spacing:.06em; background:#fff; padding:6px 0; z-index:1; }
+
+  /* today marker */
+  .htl-today { flex:0 0 40px; position:relative; }
+  .htl-today::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:0; border-left:2px dashed #d4351c; transform:translateX(-50%); }
+  .htl-today span { position:absolute; top:6px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#d4351c; color:#fff; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:3px 7px; z-index:3; }
+
+  /* event item */
+  .htl-item { flex:0 0 262px; position:relative; }
+  .htl-item.hidden { display:none; }
+  .htl-node { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:18px; height:18px; border-radius:50%; background:var(--blue); border:3px solid #fff; box-shadow:0 0 0 2px var(--blue); z-index:2; }
+  .htl-conn { position:absolute; left:50%; width:2px; background:var(--blue); transform:translateX(-50%); z-index:1; }
+  .htl-item.up   .htl-conn { bottom:50%; height:30px; }
+  .htl-item.down .htl-conn { top:50%; height:30px; }
+  .htl-card { position:absolute; left:16px; right:16px; background:#fff; border:1px solid #e5e7eb; border-top:4px solid var(--accent,var(--blue)); border-radius:6px; padding:11px 13px 12px; box-shadow:0 1px 3px rgba(11,12,12,.08); }
+  .htl-item.up   .htl-card { bottom:calc(50% + 30px); }
+  .htl-item.down .htl-card { top:calc(50% + 30px); }
+  .htl-date { font-size:15px; font-weight:700; color:var(--black); margin-bottom:6px; }
+  .htl-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px; }
+  .htl-title { font-size:16px; font-weight:700; line-height:1.3; color:var(--black); margin-bottom:6px; }
+  .htl-body { font-size:13.5px; color:var(--grey-3); line-height:1.45; }
+
+  .htl-item.is-passed { opacity:.6; }
+  .htl-item.is-passed .htl-node { background:var(--grey-2); box-shadow:0 0 0 2px var(--grey-2); }
+  .htl-item.is-passed .htl-conn { background:var(--grey-2); }
+
+  footer { border-top:1px solid var(--border); margin-top:14px; padding:22px 0 60px; font-size:15px; color:var(--grey-3); line-height:1.55; }
+  footer h2 { font-size:16px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--grey-3); margin-bottom:8px; }
+  footer ul { list-style:none; padding:0; } footer li { padding:3px 0; }
+  footer a { color:var(--link); }
+  .exp-tag { display:inline-block; background:#3d2375; color:#fff; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:3px 8px; }
+
+  @media print { .controls,.phase-banner,.scroll-hint{display:none;} .htl-scroll{overflow:visible;} }
+</style>
+</head>
+<body>
+
+<div class="phase-banner">
+  <div class="wrap"><span class="phase-tag">Experiment</span><span class="phase-text">Standalone visual · horizontal milestone timeline · not part of the prototype</span></div>
+</div>
+
+<div class="wrap">
+  <div class="lede">
+    <h1><span class="caption">Packaging EPR</span>Compliance timeline 2026–2028 — horizontal</h1>
+    <p class="intro">The statutory obligations across the current three-year cycle on a single left-to-right axis — <strong>soonest on the left, latest on the right</strong>. Cards alternate above and below the line; the red marker shows where we are now.</p>
+    <p class="meta-note">Statutory dates (1 April, 1 October, 31 January) are fixed. Invoice timing and correction windows shift each cycle — verify with PackUK. Source: <code>insights/compliance-events.md</code>.</p>
+
+    <div class="controls">
+      <div>
+        <div class="control-group-label">Show obligations for</div>
+        <div class="btn-row" id="filters">
+          <button class="fbtn on" data-who="all"   onclick="setFilter('all',this)">All producers</button>
+          <button class="fbtn"    data-who="large" onclick="setFilter('large',this)">Large producers</button>
+          <button class="fbtn"    data-who="small" onclick="setFilter('small',this)">Small producers</button>
+        </div>
+      </div>
+      <div>
+        <div class="control-group-label">Key</div>
+        <div class="key">
+          <span class="key-item"><span class="govuk-tag govuk-tag--green">Large</span> full obligations · 6-monthly</span>
+          <span class="key-item"><span class="govuk-tag govuk-tag--blue">Small</span> register + report yearly</span>
+        </div>
+      </div>
+    </div>
+    <p class="scroll-hint">↔ <strong>Scroll sideways</strong> to move through the cycle.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="htl-scroll">
+    <div class="htl-dir"><span>← Soonest</span><span>Latest →</span></div>
+    <div class="htl-track" id="track"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p style="margin-bottom:14px"><span class="exp-tag">Experiment</span></p>
+    <h2>About this visual</h2>
+    <p style="margin-bottom:6px">A horizontal companion to the <a href="compliance-timeline.html">vertical DWP-pattern timeline</a>. Same content, transcribed from the pEPR compliance deadline tracker (<code style="font-family:ui-monospace,monospace">insights/compliance-events.md</code>). "Below threshold" producers have no obligation and are not shown.</p>
+    <p style="margin-bottom:14px">Threshold review (50t→25t, £2m→£1m) has been consulted on but is not yet law. Dates and charges shift each cycle — always verify with PackUK before relying on them.</p>
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://www.gov.uk/guidance/packaging-data-check-reporting-periods-and-submission-deadlines" target="_blank" rel="noopener">Packaging data: reporting periods &amp; submission deadlines</a></li>
+      <li><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener">Recycling obligations and waste disposal fees</a></li>
+      <li><a href="https://www.gov.uk/guidance/epr-for-packaging-what-you-must-do-as-a-small-producer" target="_blank" rel="noopener">What you must do as a small producer</a></li>
+      <li><a href="https://www.gov.uk/government/news/preparing-for-pepr-year-1-invoicing-key-information-for-liable-producers" target="_blank" rel="noopener">Preparing for pEPR Year 1 invoicing</a></li>
+      <li><a href="https://www.gov.uk/government/news/new-resubmission-deadline-for-2025-packaging-data" target="_blank" rel="noopener">New resubmission deadline for 2025 packaging data</a></li>
+      <li><a href="https://www.gov.uk/government/publications/assess-packaging-recyclability-recyclability-assessment-methodology-ram-2027/ram-2027-overview" target="_blank" rel="noopener">RAM 2027 overview</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+  var ACCENT = { green:'#00703c', blue:'#1d70b8', orange:'#f47738', red:'#d4351c', purple:'#6f2da8', grey:'#505a5f' };
+  var EVENTS = [
+    { marker:'year', y:'2025' },
+    { date:'1 Oct 2025', who:'large', tag:'green', tagText:'Large', obl:'Registration', oblTag:'grey', passed:true, title:'Register for the 2026 compliance year', body:'Cycle anchor — large producers register by 1 Oct of the preceding year.' },
+    { marker:'year', y:'2026' },
+    { date:'1 Apr 2026', who:'large', tag:'green', tagText:'Large', obl:'Data submission', oblTag:'grey', title:'Submit H2 2025 data', body:'Jul–Dec 2025 incl. self-managed waste, plus annual nation-of-sale & England bag data.' },
+    { date:'1 Apr 2026', who:'small', tag:'blue', tagText:'Small', obl:'Register + report', oblTag:'grey', title:'Register & submit full-year 2025 data', body:'Small producers: no disposal fees, no PRNs, no recycling obligations.' },
+    { marker:'today', label:'As at Jul 2026' },
+    { date:'1 Sep 2026', who:'large', tag:'green', tagText:'Large', obl:'Correction window', oblTag:'orange', title:'Resubmission deadline for 2025 data', body:'Last date a fix still changes Year 2 fees & Notices of Liability. £807 direct / £512 via scheme.' },
+    { date:'1 Oct 2026', who:'large', tag:'green', tagText:'Large', obl:'Data + registration', oblTag:'grey', title:'Submit H1 2026 data & register for 2027', body:'Dual deadline — Jan–Jun 2026 data plus next-year registration.' },
+    { date:'Later 2026', who:'large', tag:'green', tagText:'Large', obl:'Fee invoice', oblTag:'red', title:'Year 2 Notice of Liability issued', body:'Confirmed 26/27 disposal fees on 2025 data. 50 calendar days to pay; instalments available.' },
+    { marker:'year', y:'2027' },
+    { date:'31 Jan 2027', who:'large', tag:'green', tagText:'Large', obl:'Recycling evidence', oblTag:'purple', title:'Acquire PRNs/PERNs for 2026 obligations', body:'Recycling evidence for the year ending 31 Dec 2026.' },
+    { date:'1 Apr 2027', who:'large', tag:'green', tagText:'Large', obl:'Data submission', oblTag:'grey', title:'Submit H2 2026 data', body:'Incl. self-managed waste + annual nation-of-sale & bag data.' },
+    { date:'1 Apr 2027', who:'small', tag:'blue', tagText:'Small', obl:'Register + report', oblTag:'grey', title:'Register & submit full-year 2026 data', body:'Annual register-and-report for small producers.' },
+    { date:'1 Sep 2027', who:'large', tag:'green', tagText:'Large', obl:'Correction window', oblTag:'orange', tbc:true, title:'Resubmission deadline for 2026 data', body:'Expected from the 2026 pattern; date not yet fixed in regulation — confirm with PackUK.' },
+    { date:'1 Oct 2027', who:'large', tag:'green', tagText:'Large', obl:'Data + registration', oblTag:'grey', title:'Submit H1 2027 data & register for 2028', body:'Jan–Jun 2027 data plus 2028 registration.' },
+    { date:'Later 2027', who:'large', tag:'green', tagText:'Large', obl:'Fee invoice', oblTag:'red', title:'Year 3 Notice of Liability issued', body:'Fees on 2026 data. RAM 2027 governs eco-modulation from the 2027 reporting year.' },
+    { marker:'year', y:'2028' },
+    { date:'31 Jan 2028', who:'large', tag:'green', tagText:'Large', obl:'Recycling evidence', oblTag:'purple', title:'Acquire PRNs/PERNs for 2027 obligations', body:'Recycling evidence for the year ending 31 Dec 2027.' },
+    { date:'1 Apr 2028', who:'large', tag:'green', tagText:'Large', obl:'Data submission', oblTag:'grey', title:'Submit H2 2027 data', body:'Incl. self-managed waste + annual nation-of-sale & bag data.' },
+    { date:'1 Apr 2028', who:'small', tag:'blue', tagText:'Small', obl:'Register + report', oblTag:'grey', title:'Register & submit full-year 2027 data', body:'Annual register-and-report for small producers.' },
+    { date:'1 Oct 2028', who:'large', tag:'green', tagText:'Large', obl:'Data + registration', oblTag:'grey', title:'Submit H1 2028 data & register for 2029', body:'Jan–Jun 2028 data plus 2029 registration.' },
+    { date:'Later 2028', who:'large', tag:'green', tagText:'Large', obl:'Fee invoice', oblTag:'red', title:'Year 4 Notice of Liability issued', body:'Fees on 2027 data. 50 calendar days to pay; instalments available.' },
+    { marker:'year', y:'2029' },
+    { date:'31 Jan 2029', who:'large', tag:'green', tagText:'Large', obl:'Recycling evidence', oblTag:'purple', title:'Acquire PRNs/PERNs for 2028 obligations', body:'Recycling evidence for the year ending 31 Dec 2028.' }
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  (function render(){
+    var track = document.getElementById('track');
+    var html = '', evIndex = 0;
+    EVENTS.forEach(function(e){
+      if(e.marker==='year'){ html += '<div class="htl-year"><span>'+e.y+'</span></div>'; return; }
+      if(e.marker==='today'){ html += '<div class="htl-today"><span>'+esc(e.label)+'</span></div>'; return; }
+      var up = (evIndex % 2 === 0); evIndex++;
+      var accent = ACCENT[e.tag] || ACCENT.blue;
+      var tags = '<span class="govuk-tag govuk-tag--'+e.tag+'">'+esc(e.tagText)+'</span>';
+      if(e.obl){ tags += '<span class="govuk-tag govuk-tag--'+(e.oblTag||'grey')+'">'+esc(e.obl)+'</span>'; }
+      if(e.tbc){ tags += '<span class="govuk-tag govuk-tag--yellow">To confirm</span>'; }
+      html += '<div class="htl-item '+(up?'up':'down')+(e.passed?' is-passed':'')+'" data-who="'+e.who+'">'
+        + '<div class="htl-conn"></div><div class="htl-node"></div>'
+        + '<div class="htl-card" style="--accent:'+accent+'">'
+        +   '<p class="htl-date">'+esc(e.date)+'</p>'
+        +   '<div class="htl-tags">'+tags+'</div>'
+        +   '<h3 class="htl-title">'+esc(e.title)+'</h3>'
+        +   '<p class="htl-body">'+esc(e.body)+'</p>'
+        + '</div></div>';
+    });
+    track.innerHTML = html;
+  })();
+
+  function setFilter(who, btn){
+    document.querySelectorAll('#filters .fbtn').forEach(function(b){ b.classList.toggle('on', b===btn); });
+    document.querySelectorAll('#track .htl-item').forEach(function(e){
+      var match = (who==='all') || (e.getAttribute('data-who')===who);
+      e.classList.toggle('hidden', !match);
+    });
+  }
+</script>
+
+</body>
+</html>
