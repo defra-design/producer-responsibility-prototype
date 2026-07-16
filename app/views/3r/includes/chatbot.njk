@@ -16,7 +16,7 @@
       {% if packagingErrors %}
         {% for error in packagingErrors %}
           {% set suggestion = 'How do I fix ' ~ error.message ~ '?' %}
-          <button type="button" class="chatbot-widget__suggestion" data-query="{{ suggestion }}"{% if error.answer %} data-answer="{{ error.answer }}"{% endif %}>{{ suggestion }}</button>
+          <button type="button" class="chatbot-widget__suggestion" data-query="{{ suggestion }}"{% if error.summary and error.answer %} data-answer="{{ error.summary }} {{ error.answer }}"{% elif error.answer %} data-answer="{{ error.answer }}"{% endif %}>{{ suggestion }}</button>
         {% endfor %}
       {% elif chatbotSuggestions %}
         {% for suggestion in chatbotSuggestions %}

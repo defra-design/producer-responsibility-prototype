@@ -82,9 +82,13 @@
     return labels[key] || key.replace(/_/g, ' ')
   }
 
+  function getFileInput (form) {
+    return form.querySelector('input[type="file"][name="packaging-report-file"]')
+  }
+
   function initUploadForm () {
     var form = document.getElementById('packaging-report-upload-form')
-    var fileInput = document.getElementById('packaging-report-file')
+    var fileInput = form && getFileInput(form)
     if (!form || !fileInput) return
 
     if (window.location.search.indexOf('uploadAgain=1') !== -1) {
@@ -97,7 +101,7 @@
       e.preventDefault()
       var file = fileInput.files && fileInput.files[0]
       var formGroup = fileInput.closest('.govuk-form-group')
-      var err = document.getElementById('packaging-report-upload-error')
+      var err = formGroup && formGroup.querySelector('#packaging-report-file-error')
 
       function useCsvText (text, filename) {
         var parsed = parseCsv(text)
@@ -125,10 +129,10 @@
               err.style.display = 'block'
             } else if (formGroup) {
               var p = document.createElement('p')
-              p.id = 'packaging-report-upload-error'
+              p.id = 'packaging-report-file-error'
               p.className = 'govuk-error-message'
               p.setAttribute('role', 'alert')
-              p.textContent = 'Select a CSV file to upload'
+              p.innerHTML = '<span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload'
               fileInput.parentNode.insertBefore(p, fileInput)
             }
           })

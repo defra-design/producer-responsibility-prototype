@@ -26,7 +26,7 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+    <!--<div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
       <div class="govuk-notification-banner__header">
         <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
           Success
@@ -37,18 +37,39 @@
           Your 2026 packaging data has uploaded
         </h3>
       </div>
-    </div>
+    </div>-->
 
     <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <h1 class="govuk-heading-l">
-      What happens next
+      Packaging data uploaded successfully
     </h1>
-    <p class="govuk-body">You must answer questions about the UK destination country for each packaging activity and material combination you have uploaded.</p>
+    <p class="govuk-body">Based on the data you've uploaded, you must provide UK destination country information for <strong>8 packaging activities and materials</strong>.</p>
 
-   <form method="post" action="upload-success-answer">
+    <form method="post" action="upload-success-answer">
+      {{ govukRadios({
+        name: "upload-success-next",
+        fieldset: {
+          legend: {
+            text: "Do you want to complete UK destination information now?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "complete-destination",
+            text: "Yes",
+            checked: data['upload-success-next'] == "complete-destination"
+          },
+          {
+            value: "save-and-finish",
+            text: "No, save and finish later",
+            checked: data['upload-success-next'] == "save-and-finish"
+          }
+        ]
+      }) }}
+
       {{ govukButton({
-        text: "Continue",
-        classes: "govuk-!-margin-top-6"
+        text: "Continue"
       }) }}
     </form>
 
