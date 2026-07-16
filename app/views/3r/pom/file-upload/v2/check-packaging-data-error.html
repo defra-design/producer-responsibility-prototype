@@ -5,19 +5,22 @@
     message: 'Packaging material is required',
     row: 3,
     column: 'packaging_material',
-    answer: 'Enter a material code in the packaging_material column. Allowed values are: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
   },
   {
     message: 'Packaging weight must be a number',
     row: 5,
     column: 'packaging_material_weight',
-    answer: 'Enter a whole number in kilograms in the packaging_material_weight column. Do not include units, commas or letters – for example, enter 1000 for 1,000 kg.'
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
   },
   {
     message: 'Packaging activity is required',
     row: 7,
     column: 'packaging_activity',
-    answer: 'Enter an activity code in the packaging_activity column. Allowed values are: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
   }
 ] %}
 
@@ -27,6 +30,7 @@
 
 {% block beforeContent %}
   {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
   {{ govukBreadcrumbs({
     items: [
       { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
@@ -39,8 +43,11 @@
 
 {% block content %}
 
+{% from "3r/includes/ai-alert.njk" import aiAlert %}
+
 {% set errorCount = packagingErrors | length %}
-{% set csvFilename = data['pom-csv-filename'] or '2025-packaging-data.csv' %}
+{% set rowCount = 12060 %}
+{% set csvFilename = '2026-packaging-data.csv' %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -53,9 +60,9 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-<div class="govuk-inset-text">
-  <p class="govuk-body">{{ errorCount }} errors found in {{ csvFilename }}</p>
-</div>
+    <div class="govuk-inset-text">
+      <p class="govuk-body-l">{{ errorCount }} errors found in {{ csvFilename }}</p>
+    </div>
 
     <table class="govuk-table">
       <thead class="govuk-table__head">
@@ -63,6 +70,7 @@
           <th scope="col" class="govuk-table__header">Error</th>
           <th scope="col" class="govuk-table__header">Row</th>
           <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
@@ -71,6 +79,9 @@
           <td class="govuk-table__cell">{{ error.message }}</td>
           <td class="govuk-table__cell">{{ error.row }}</td>
           <td class="govuk-table__cell">{{ error.column }}</td>
+          <td class="govuk-table__cell">
+            {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
+          </td>
         </tr>
         {% endfor %}
       </tbody>
@@ -87,14 +98,24 @@
 
     <h2 class="govuk-heading-m govuk-!-margin-top-6">Fix the errors and upload again</h2>
     <form method="get" action="loading-pom" id="packaging-report-error-upload-form">
-      <div class="govuk-form-group {% if data.packagingReportUploadError %}govuk-form-group--error{% endif %}">
-        {% if data.packagingReportUploadError %}
-          <p id="packaging-report-upload-error" class="govuk-error-message">
-            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
-          </p>
-        {% endif %}
-        <input class="govuk-file-upload {% if data.packagingReportUploadError %}govuk-file-upload--error{% endif %}" id="packaging-report-file" name="packaging-report-file" type="file" accept=".csv" aria-describedby="{% if data.packagingReportUploadError %}packaging-report-upload-error{% endif %}">
-      </div>
+      {{ govukFileUpload({
+        id: "packaging-report-file",
+        name: "packaging-report-file",
+        label: {
+          text: "Select packaging data file"
+        },
+        hint: {
+          html: 'The file you upload must use the same <a class="govuk-link" href="#">.csv template</a>.'
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: { text: "Select a CSV file to upload" } if data.packagingReportUploadError
+      }) }}
+
       {{ govukButton({
         text: "Upload"
       }) }}

@@ -14,6 +14,8 @@ $(document).ready(function () {
         path = basePath + '/check-packaging-data'
     } else if (redirectTarget === 'summary-of-uploads') {
         path = basePath + '/summary-of-uploads'
+    } else if (redirectTarget === 'packaging-report-template-error') {
+        path = basePath + '/packaging-report-template-error'
     } else {
         path = basePath + '/check-packaging-data-error'
     }

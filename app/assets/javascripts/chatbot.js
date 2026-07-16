@@ -43,6 +43,7 @@
       if (!error || !error.message) continue
       var suggestion = ('How do I fix ' + error.message + '?').toLowerCase()
       if (query === suggestion || query.indexOf(error.message.toLowerCase()) !== -1) {
+        if (error.summary && error.answer) return error.summary + ' ' + error.answer
         return error.answer || null
       }
     }
@@ -89,7 +90,8 @@
       btn.type = 'button'
       btn.className = 'chatbot-widget__suggestion'
       btn.setAttribute('data-query', query)
-      if (error.answer) btn.setAttribute('data-answer', error.answer)
+      if (error.summary && error.answer) btn.setAttribute('data-answer', error.summary + ' ' + error.answer)
+      else if (error.answer) btn.setAttribute('data-answer', error.answer)
       btn.textContent = query
       suggestions.appendChild(btn)
     })

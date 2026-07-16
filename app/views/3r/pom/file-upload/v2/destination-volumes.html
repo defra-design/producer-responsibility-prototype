@@ -25,100 +25,35 @@
 
 {% block content %}
 
-{% set englandHtml %}
-  <div class="destination-weight-row">
-    {{ govukInput({
-      id: "england-volume",
-      name: "england-volume",
-      label: {
-        text: "Proportion of packaging"
-      },
-      classes: "govuk-input--width-3 destination-weight-input",
-      suffix: { text: "%" },
-      inputmode: "numeric",
-      spellcheck: false,
-      attributes: {
-        "data-destination-weight-input": "true",
-        "aria-describedby": "england-volume-remaining"
-      },
-      value: data[sessionPrefix + '-england'] if data[sessionPrefix + '-england'] else ''
-    }) }}
-    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="england-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
-      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
-    </p>
+{% macro destinationNationInput(id, name, value) %}
+  <div class="destination-weight-field">
+    <label class="govuk-label" for="{{ id }}">Percentage of packaging ending up in this country</label>
+    <div class="destination-weight-input-row">
+      <div class="govuk-input__wrapper">
+        <input class="govuk-input govuk-input--width-3" id="{{ id }}" name="{{ name }}" type="text" inputmode="numeric" spellcheck="false" data-destination-weight-input="true" aria-describedby="{{ id }}-remaining" value="{{ value }}">
+        <div class="govuk-input__suffix" aria-hidden="true">%</div>
+      </div>
+      <p class="govuk-body destination-weight-remaining{% if not value %} govuk-visually-hidden{% endif %}" id="{{ id }}-remaining" role="status" aria-live="polite" aria-atomic="true">
+        <span class="destination-weight-remaining__text">0 kg</span>
+      </p>
+    </div>
   </div>
+{% endmacro %}
+
+{% set englandHtml %}
+  {{ destinationNationInput("england-volume", "england-volume", data[sessionPrefix + '-england'] if data[sessionPrefix + '-england'] else '') }}
 {% endset %}
 
 {% set northernIrelandHtml %}
-  <div class="destination-weight-row">
-    {{ govukInput({
-      id: "northern-ireland-volume",
-      name: "northern-ireland-volume",
-      label: {
-        text: "Proportion of packaging"
-      },
-      classes: "govuk-input--width-3 destination-weight-input",
-      suffix: { text: "%" },
-      inputmode: "numeric",
-      spellcheck: false,
-      attributes: {
-        "data-destination-weight-input": "true",
-        "aria-describedby": "northern-ireland-volume-remaining"
-      },
-      value: data[sessionPrefix + '-northern-ireland'] if data[sessionPrefix + '-northern-ireland'] else ''
-    }) }}
-    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="northern-ireland-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
-      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
-    </p>
-  </div>
+  {{ destinationNationInput("northern-ireland-volume", "northern-ireland-volume", data[sessionPrefix + '-northern-ireland'] if data[sessionPrefix + '-northern-ireland'] else '') }}
 {% endset %}
 
 {% set scotlandHtml %}
-  <div class="destination-weight-row">
-    {{ govukInput({
-      id: "scotland-volume",
-      name: "scotland-volume",
-      label: {
-        text: "Proportion of packaging"
-      },
-      classes: "govuk-input--width-3 destination-weight-input",
-      suffix: { text: "%" },
-      inputmode: "numeric",
-      spellcheck: false,
-      attributes: {
-        "data-destination-weight-input": "true",
-        "aria-describedby": "scotland-volume-remaining"
-      },
-      value: data[sessionPrefix + '-scotland'] if data[sessionPrefix + '-scotland'] else ''
-    }) }}
-    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="scotland-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
-      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
-    </p>
-  </div>
+  {{ destinationNationInput("scotland-volume", "scotland-volume", data[sessionPrefix + '-scotland'] if data[sessionPrefix + '-scotland'] else '') }}
 {% endset %}
 
 {% set walesHtml %}
-  <div class="destination-weight-row">
-    {{ govukInput({
-      id: "wales-volume",
-      name: "wales-volume",
-      label: {
-        text: "Proportion of packaging"
-      },
-      classes: "govuk-input--width-3 destination-weight-input",
-      suffix: { text: "%" },
-      inputmode: "numeric",
-      spellcheck: false,
-      attributes: {
-        "data-destination-weight-input": "true",
-        "aria-describedby": "wales-volume-remaining"
-      },
-      value: data[sessionPrefix + '-wales'] if data[sessionPrefix + '-wales'] else ''
-    }) }}
-    <p class="govuk-body destination-weight-remaining govuk-visually-hidden" id="wales-volume-remaining" role="status" aria-live="polite" aria-atomic="true">
-      <span class="destination-weight-remaining__text">100% left (0 kg)</span>
-    </p>
-  </div>
+  {{ destinationNationInput("wales-volume", "wales-volume", data[sessionPrefix + '-wales'] if data[sessionPrefix + '-wales'] else '') }}
 {% endset %}
 
 {% set selectedNations = data[sessionPrefix + '-nations'] if data[sessionPrefix + '-nations'] else [] %}
@@ -223,20 +158,19 @@
 </div>
 
 <style>
-  .destination-weight-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 15px;
+  .destination-weight-field {
+    margin-bottom: 0;
   }
 
-  .destination-weight-row .govuk-form-group {
-    margin-bottom: 0;
+  .destination-weight-input-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
   }
 
   .destination-weight-remaining {
     margin-bottom: 0;
-    padding-bottom: 7px;
     white-space: nowrap;
   }
 
@@ -274,64 +208,48 @@
       return Array.prototype.slice.call(form.querySelectorAll('[data-destination-weight-input="true"]'))
     }
 
-    function getStatusMessage (percentDelta, isOver) {
-      var typedPercent = formatPercent(Math.abs(percentDelta))
-      var kgAmount = reportedWeight * (Math.abs(percentDelta) / TOTAL_PERCENT)
-      var kgText = ' (' + formatKg(kgAmount) + ' kg)'
-      if (isOver) {
-        return typedPercent + '% over' + kgText + '. The proportions entered add up to more than 100%.'
+    function getWeightMessage (inputPercent, overPercent) {
+      if (overPercent > 0) {
+        var kgOver = reportedWeight * (overPercent / TOTAL_PERCENT)
+        return formatPercent(overPercent) + '% over (' + formatKg(kgOver) + ' kg)'
       }
-      return typedPercent + '% left' + kgText + '.'
+      var kgAmount = reportedWeight * (inputPercent / TOTAL_PERCENT)
+      return formatKg(kgAmount) + ' kg'
     }
 
-    function updateRemaining (focusedInput) {
+    function updateWeights () {
       var inputs = getInputs()
       var allocated = inputs.reduce(function (total, input) {
         return total + parsePercent(input.value)
       }, 0)
-      var left = TOTAL_PERCENT - allocated
       var isOver = allocated > TOTAL_PERCENT
-      var message = getStatusMessage(left, isOver)
+      var overPercent = isOver ? allocated - TOTAL_PERCENT : 0
 
       inputs.forEach(function (input) {
-        var row = input.closest('.destination-weight-row')
+        var row = input.closest('.destination-weight-input-row')
         var remainingEl = row && row.querySelector('.destination-weight-remaining')
         if (!remainingEl) return
 
+        var inputPercent = parsePercent(input.value)
+        var hasValue = String(input.value || '').trim() !== ''
         var textEl = remainingEl.querySelector('.destination-weight-remaining__text')
-        if (textEl) textEl.textContent = message
 
-        remainingEl.setAttribute('aria-live', isOver ? 'assertive' : 'polite')
-        remainingEl.classList.toggle('destination-weight-remaining--over', isOver)
-        input.setAttribute('aria-invalid', isOver ? 'true' : 'false')
-
-        if (input === focusedInput) {
-          remainingEl.classList.remove('govuk-visually-hidden')
-        } else {
-          remainingEl.classList.add('govuk-visually-hidden')
+        if (textEl) {
+          textEl.textContent = getWeightMessage(inputPercent, isOver && hasValue ? overPercent : 0)
         }
+
+        remainingEl.setAttribute('aria-live', isOver && hasValue ? 'assertive' : 'polite')
+        remainingEl.classList.toggle('destination-weight-remaining--over', isOver && hasValue)
+        remainingEl.classList.toggle('govuk-visually-hidden', !hasValue)
+        input.setAttribute('aria-invalid', isOver && hasValue ? 'true' : 'false')
       })
     }
 
-    form.addEventListener('focusin', function (event) {
-      if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
-      updateRemaining(event.target)
-    })
+    updateWeights()
 
     form.addEventListener('input', function (event) {
       if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
-      updateRemaining(event.target)
-    })
-
-    form.addEventListener('focusout', function (event) {
-      if (!event.target || !event.target.matches('[data-destination-weight-input="true"]')) return
-      var row = event.target.closest('.destination-weight-row')
-      var remainingEl = row && row.querySelector('.destination-weight-remaining')
-      if (remainingEl) {
-        remainingEl.classList.add('govuk-visually-hidden')
-        remainingEl.classList.remove('destination-weight-remaining--over')
-        remainingEl.setAttribute('aria-live', 'polite')
-      }
+      updateWeights()
     })
   })
 </script>

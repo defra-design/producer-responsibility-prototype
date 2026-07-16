@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Packaging report complete – {{ serviceName }} – GOV.UK
+  Packaging data submitted – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -24,25 +24,45 @@
 {% endblock %}
 
 {% block content %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Your 2026 packaging report and nation data has submitted to the regulator
+        </h3>
+      </div>
+    </div>
 
-    {{ govukPanel({
-      titleText: "Packaging report complete",
-      html: "Your 2026 packaging data and destination information have been submitted"
-    }) }}
-
+    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <h1 class="govuk-heading-l" id="org-name-heading">
+      Material Matters Ltd
+    </h1>
     <h2 class="govuk-heading-m">What happens next</h2>
-    <p class="govuk-body">You can return to your dashboard to view your compliance tasks and packaging obligations.</p>
+    <p class="govuk-body">You will recieve an update once it has been reviewed.</p> 
 
     <form method="post" action="destination-complete-answer">
       {{ govukButton({
-        text: "Continue to dashboard"
+        text: "Continue",
+        classes: "govuk-!-margin-top-6"
       }) }}
     </form>
 
   </div>
 </div>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('org-name-heading')
+      if (heading) heading.textContent = 'Material Compliance'
+    }
+  })
+</script>
 {% endblock %}

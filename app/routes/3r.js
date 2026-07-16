@@ -2364,6 +2364,10 @@ router.post('/pom/file-upload/v2/summary-of-uploads-answer', function (request, 
 })
 
 router.post('/pom/file-upload/v2/upload-success-answer', function (request, response) {
+  var nextStep = request.session.data['upload-success-next']
+  if (nextStep === 'save-and-finish') {
+    return response.redirect(`/${version}/dashboard-producer-3`)
+  }
   return response.redirect(`/${fileUploadV2Base}/destination-im-plastic`)
 })
 
@@ -2465,7 +2469,7 @@ function destinationReportedInsetHtml (step) {
   if (!weight) return ''
   return 'From the <strong>' + formatDestinationWeight(weight) + ' kg</strong> of ' +
     step.summaryGroup.toLowerCase() + ' ' + step.materialLabel.toLowerCase() +
-    ' reported, enter the proportion that ended up in each UK nation.'
+    ' reported, enter the percentage that ended up in each UK nation.'
 }
 
 function destinationQuestionHeading (summaryGroup, materialLabel) {
@@ -2604,7 +2608,7 @@ destinationVolumeSteps.forEach(function (step, stepIndex) {
       progressCurrent: stepIndex + 1,
       progressTotal: destinationVolumeSteps.length,
       hasTotalError: hasTotalError,
-      totalErrorMessage: hasTotalError ? 'The proportions entered must add up to 100% or less' : null,
+      totalErrorMessage: hasTotalError ? 'The percentages entered must add up to 100% or less' : null,
       fromChange: fromChange
     })
   })
