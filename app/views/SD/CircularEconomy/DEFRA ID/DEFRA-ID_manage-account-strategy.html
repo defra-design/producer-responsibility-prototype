@@ -75,27 +75,12 @@ th,td{ text-align:left; padding:11px 20px 11px 0; border-bottom:1px solid var(--
 thead th{ border-bottom:2px solid var(--black); font-weight:700; }
 .t-num{ white-space:nowrap; }
 
-/* ── journey cards ── */
-.journeys{ display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:22px; margin:28px 0 10px; }
-.jcard{ border:1px solid var(--grey2); border-top:8px solid var(--blue); padding:22px 22px 8px; background:var(--white); }
-.jcard--2{ border-top-color:var(--green); }
-.jcard h3{ margin:0 0 4px; font-size:22px; }
-.jcard__when{ font-size:16px; color:var(--grey3); margin-bottom:16px; }
-.steps{ list-style:none; margin:0; counter-reset:s; }
-.steps li{ position:relative; padding:0 0 16px 44px; counter-increment:s; font-size:17px; line-height:1.4; }
-.steps li::before{ content:counter(s); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%;
-  background:var(--blue); color:var(--white); font-weight:700; font-size:16px; line-height:30px; text-align:center; }
-.jcard--2 .steps li::before{ background:var(--green); }
-.steps li:last-child{ padding-bottom:12px; }
-.outcome{ background:var(--grey1); border-left:5px solid var(--grey3); padding:12px 15px; margin:6px 0 18px; font-size:17px; line-height:1.4; }
-.outcome--good{ background:#e8f5ee; border-left-color:var(--green); }
-
-/* ── key/legend ── */
-.owners{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin:26px 0 30px; }
-.owner{ border:1px solid var(--grey2); padding:18px; }
-.owner__badge{ display:inline-block; color:#fff; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:3px 8px; margin-bottom:10px; }
-.owner p{ font-size:17px; line-height:1.4; margin:0; }
-.o-id{ background:#0e7490; } .o-ma{ background:#6d28d9; } .o-svc{ background:#166534; }
+/* ── GDS design principle callout ── */
+.principle{ font-size:16px; line-height:1.45; background:#f0f4f8; border-left:5px solid var(--blue);
+  padding:11px 15px; margin:0 0 22px; border-radius:0 4px 4px 0; }
+.principle span{ display:block; font-size:12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--dark-blue); margin-bottom:2px; }
+.principle b{ font-weight:700; }
 
 /* ══ INFOGRAPHICS ══ */
 figure.ig{ margin:30px 0 36px; }
@@ -232,6 +217,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>This is the test we apply to everything below. If a change makes the account layer more visible without making the person's job easier, it fails.</p>
 
+    <div class="principle">
+      <span>GDS design principle 1</span>
+      <b>Start with user needs.</b> The need is "register my organisation for a waste service", not "manage my Defra account". Everything the account layer does has to serve that, or get out of the way.
+    </div>
+
     <h2>The first time: we build the layer, they never see it</h2>
 
     <p>When someone registers for ReEx, we quietly create a <strong>Waste and Circular Economy organisation record</strong>. It holds their organisation details: name, company number, registered address.</p>
@@ -240,43 +230,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h3>Why build something nobody can see</h3>
 
-    <p>The alternative carries a higher cost. If ReEx holds organisation data privately, moving to a shared model later becomes a <strong>data migration project</strong>. Building the record now, while nothing is reading it, reduces that future step to a configuration change rather than a delivery project.</p>
-
-    <p>The cost of maintaining the record while it remains invisible is low, which is what makes the sequencing defensible.</p>
+    <p>The alternative costs more. If ReEx holds organisation data privately, moving to a shared model later becomes a <strong>data migration project</strong>. Building the record now, while nothing is reading it, reduces that to a configuration change. It is cheap while it stays invisible, which is what makes the sequencing worth arguing for.</p>
 
     <h2>The second time: the layer pays off</h2>
 
     <p>Months later, the same person comes back to register for <strong>EPR Packaging</strong>. This is where the work we did quietly starts to show.</p>
-
-    <div class="journeys">
-      <div class="jcard">
-        <h3>Registering for ReEx</h3>
-        <p class="jcard__when">The first service: nothing exists yet</p>
-        <ol class="steps">
-          <li>Find the service on GOV.UK</li>
-          <li>Create a GOV.UK One Login</li>
-          <li>Create a Defra ID</li>
-          <li>Add their organisation</li>
-          <li>Add ReEx to their account</li>
-          <li>Register: confirm what we know, answer what we do not</li>
-        </ol>
-        <p class="outcome">Behind the scenes we create the organisation record. <strong>They see no difference at all.</strong></p>
-      </div>
-
-      <div class="jcard jcard--2">
-        <h3>Registering for EPR Packaging</h3>
-        <p class="jcard__when">The second service: the record already exists</p>
-        <ol class="steps">
-          <li>Find the service on GOV.UK</li>
-          <li><strong>Sign straight in to Defra ID</strong>. No GOV.UK One Login to set up, that was done the first time</li>
-          <li><strong>Enrol for the service</strong>. Their organisation details are already filled in, so they check them and accept a declaration</li>
-          <li>They land in their <strong>service account</strong>, the home for that regime</li>
-        </ol>
-        <p class="outcome outcome--good">Now they have two services, so a <strong>cross-service view</strong> above them starts to earn its place, reached <em>from</em> the service.</p>
-      </div>
-    </div>
-
-    <p>Two things happened here that could not have happened without the invisible first step. Their details were already there. And there is now something worth putting on a dashboard.</p>
 
     <figure class="ig">
       <div class="ig-title">What drops away the second time</div>
@@ -309,44 +267,24 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <span><i style="background:#00703c"></i> Easier the second time</span>
         <span><i style="background:#b1b4b6"></i> Gone entirely</span>
       </div>
-      <figcaption>Three whole steps disappear, and two of the three that remain get easier. Nothing here is packaging-specific; the same shape applies to any second service.</figcaption>
+      <figcaption>Three whole steps disappear and the two that remain get easier. Their details are already there, and there is finally something worth putting on a cross-service view. Neither could have happened without the invisible first step.</figcaption>
     </figure>
 
-    <p><strong>EPR Packaging is an example here</strong>, not a special case. The same shape applies to Batteries EPR, Digital Waste Tracking, or any other waste service. Nothing below is packaging-specific.</p>
+    <p><strong>EPR Packaging is an example</strong>, not a special case. The same shape applies to Batteries EPR, Digital Waste Tracking, or any other waste service.</p>
 
-    <p>Notice what is <em>missing</em> from the second journey. There is no GOV.UK One Login to create; the person signs straight in to Defra ID. There is no organisation to set up and no Companies House check. What remains is one step they did not have before: <strong>enrolling for the new service</strong>.</p>
+    <div class="principle">
+      <span>GDS design principle 4</span>
+      <b>Do the hard work to make it simple.</b> The work that makes the second journey short is work nobody sees, done during the first one. Simple for the user is rarely simple to build.
+    </div>
 
     <div class="inset">
       <p><strong class="tag tag--grey">Scope</strong></p>
       <p>This journey covers <strong>enrolment only</strong>. What comes after (the registration application itself, reporting packaging data, obligations and fees) belongs to the service and is deliberately left out. Enrolment is where the shared layer does its work; everything past it is the service's own.</p>
     </div>
 
-    <h2>Two levels: the service account, and the view above it</h2>
-
-    <p>Enrolment has a destination: the <strong>service account</strong>. The W&amp;CE layer sits <em>above</em> it as a cross-service view.</p>
-
-    <table>
-      <caption>What lives where</caption>
-      <thead>
-        <tr><th scope="col">Level</th><th scope="col">What it is</th><th scope="col">What it holds</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="t-num"><strong>Service account</strong><br>e.g. Packaging EPR</td><td>Where enrolment lands, and where the person works</td><td>Compliance tasks, packaging data, obligations, invoices, all the service's own</td></tr>
-        <tr><td class="t-num"><strong>W&amp;CE layer</strong></td><td>The cross-service view above it</td><td>Which services the organisation has, and the shared organisation record</td></tr>
-      </tbody>
-    </table>
-
-    <p><strong>People reach the W&amp;CE view <em>from</em> the service, not the other way round.</strong> The service screens carry a breadcrumb reading <em>Waste and Circular Economy › Packaging EPR</em>, so the route up exists from wherever they happen to be working.</p>
-
-    <p>That direction matters. It keeps the whole premise intact: people came for the service, so the service is where they land. The cross-service view is <em>available</em>, not imposed.</p>
-
     <h2>When do we show the dashboard?</h2>
 
-    <p>It would be easy to say "on the second registration". That is too brittle. It strands the person who only ever needs one service, and it gets confusing if someone later drops back to one.</p>
-
-    <div class="inset">
-      <p>The organisation record <strong>always exists</strong>. We show the dashboard only when it has something to bring together: when the organisation has <strong>more than one</strong> service.</p>
-    </div>
+    <p>It would be easy to say "on the second registration". That is too brittle. It strands the person who only ever needs one service, and it gets confusing if someone later drops back to one. The rule is that the record <strong>always exists</strong>, and the view appears only when it has something to bring together.</p>
 
     <figure class="ig">
       <div class="ig-title">The record always exists; the view arrives later</div>
@@ -383,11 +321,16 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <p>There are indicative W&amp;CE screens in <code>insights/screens/05 - WCE/</code> that show a dashboard listing every service as <em>Added</em> or <em>Not added</em> with an <em>Add</em> link. Treat those as <strong>a sketch of what is possible, not the proposed design</strong>. People are expected to arrive through a <strong>GOV.UK start page</strong> for the service they want, so the dashboard is not the way in. Whether a dashboard with <em>add a service</em> also earns its place at <strong>one</strong> service is worth revisiting later, but it is not needed to make this work.</p>
     </div>
 
-    <p>There is a related question we have not settled: after someone registers for their second service, do we <em>take</em> them to the dashboard, or just offer a link to it? Taking them there says the account matters more than the service they came for, which cuts against our own principle. <strong>We suggest a link, not a landing page</strong>, but this needs testing with real people.</p>
+    <p>One related question is unsettled: after a second registration, do we <em>take</em> someone to the dashboard, or just offer a link? Taking them there says the account matters more than the service they came for. <strong>We suggest a link, not a landing page</strong>, but it needs testing.</p>
+
+    <div class="principle">
+      <span>GDS design principle 2</span>
+      <b>Do less.</b> A dashboard for someone with one service is a page that aggregates nothing. Not building it until it has a job is cheaper to build, cheaper to maintain, and one less thing between people and what they came for.
+    </div>
 
     <h2>Who owns what</h2>
 
-    <p>Three layers, three jobs. Keeping them separate is what makes the rest work.</p>
+    <p>Enrolment has a destination: the <strong>service account</strong>, which is where the person actually works. Everything else sits below it, doing a job they never have to think about.</p>
 
     <figure class="ig">
       <div class="ig-title">Three layers, from the ground up</div>
@@ -413,8 +356,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
           <div class="tier__d"><strong>Master for proved details.</strong> Name, number and registered address are owned here. Everything above <em>displays and refreshes</em> them; nothing edits them.</div>
         </div>
       </div>
-      <figcaption>Keeping the layers separate is what makes the rest work. The bottom two answer "who are you and which organisation", so every service above can stop asking.</figcaption>
+      <figcaption>The bottom layers answer "who are you, and which organisation", so every service above them can stop asking. The service screens carry a breadcrumb reading <em>Waste and Circular Economy › Packaging EPR</em>, so the route up exists from wherever someone is working. The cross-service view is available, not imposed.</figcaption>
     </figure>
+
+    <div class="principle">
+      <span>GDS design principle 9</span>
+      <b>Be consistent, not uniform.</b> Every service shares the same identity and organisation details, so people are asked once. Each service keeps its own operational data, because packaging obligations and reprocessor accreditation are genuinely different things.
+    </div>
 
     <h2>Two rules we need everywhere</h2>
 
@@ -480,7 +428,12 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h2>What we know, and what we are guessing</h2>
 
-    <p>This matters. Some of the above is settled and some of it is a bet we have not yet tested.</p>
+    <p>Some of the above is settled. Some of it is a bet we have not tested.</p>
+
+    <div class="principle">
+      <span>GDS design principle 10</span>
+      <b>Make things open: it makes things better.</b> Separating what we have evidenced from what we have assumed is what lets other people challenge it. The unproven row below is the one most likely to change this document.
+    </div>
 
     <table>
       <caption>Confidence in each claim</caption>
@@ -495,121 +448,93 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </tbody>
     </table>
 
-    <div class="warning">
-      <span class="warning__icon" aria-hidden="true">!</span>
-      <strong class="warning__text">
-        The write-back question is the one that could undermine this.
-        <span style="font-weight:400; display:block; margin-top:8px;">We have not confirmed that a service can update the shared organisation record, or what CustomerSync actually passes across beyond identity. If Phase 1 turns out to be read-only, services will diverge from the record and we will need a different approach to reconcile them. This is worth settling with the Defra ID team early, because a lot rests on it. See <a href="#tech-questions">question 4</a>.</span>
-      </strong>
-    </div>
+    <p>That last row is the one to settle first. If a service cannot write back, services will drift apart from the shared record and rule 2 needs rethinking. It is a question for the Defra ID team, and it is <a href="#tech-questions">question 4</a> below.</p>
 
     <hr>
 
-    <h2 id="tech-questions">Questions for technical architecture</h2>
+    <h2 id="tech-questions">What we need from technical architecture</h2>
 
-    <p>Everything above rests on assumptions about what the platform can actually do. Each block below states the assumption in the service-design language we have been using, says why it matters, and lists what we need answered. <strong>None of these are rhetorical</strong>; the answers will change the design.</p>
+    <p>Everything above assumes the platform can do certain things. It might not. Below is each assumption in service-design terms, what breaks if it is wrong, and the sharpest question it raises. The full question list, in a form you can paste into a ticket, is in <a href="insights/manage-account-strategy.md">the strategy note</a>.</p>
 
     <div class="qgroup">
       <h3>1. Enrolment happens at the domain level</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"In Defra ID, a W&amp;CE account has been added. By adding ReEx, W&amp;CE enrolment has happened, and enrolment is at the domain level, and ReEx is a registration <em>within</em> it."</p>
-      <p class="why"><strong>Why it matters:</strong> this needs a two-level model: a domain the organisation belongs to, and services inside it. Defra ID today enrols per service, flat. If it cannot represent the nesting, "domain-level enrolment" is a Manage Account concept only, and Defra ID never knows about W&amp;CE at all.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>Adding ReEx also enrols the organisation in W&amp;CE, so W&amp;CE is something the organisation belongs to and services sit inside it.</p>
+      <p class="why"><strong>If that is wrong:</strong> Defra ID enrols per service, flat. If it cannot represent the nesting, domain-level enrolment is a Manage Account idea that Defra ID never sees.</p>
       <ul class="q">
-        <li>Can Defra ID represent a <strong>hierarchy</strong> of entitlement (domain → service), or is enrolment flat and per-service only?</li>
-        <li>What object <em>is</em> a "W&amp;CE enrolment": a Defra ID service entitlement, a Manage Account record, or both kept in step?</li>
-        <li>What does the <strong>OIDC token</strong> carry: domain entitlement, per-service entitlement, or both? What is the claim shape, and does it change between P1 and P2?</li>
-        <li>Is "enrolled in W&amp;CE with zero services" a <strong>valid state</strong>? It will occur if enrolment and registration are not atomic.</li>
-        <li>The TA proposal keeps <strong>per-service Defra ID onboarding in P1</strong>. Does that mean domain-level enrolment is impossible until Manage Account holds the single connection in P2, and if so, is our P1 description wrong?</li>
+        <li>Can Defra ID represent a <strong>hierarchy</strong> of entitlement, or is enrolment flat and per-service only?</li>
+        <li>The proposal keeps per-service onboarding in Phase 1. Does that make domain-level enrolment impossible until Phase 2, and if so, is our Phase 1 story wrong?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <span class="risk-flag">Biggest risk</span>
       <h3>2. There is one organisation record, but two places already hold one</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"A W&amp;CE organisation record is created, and <em>this is where organisation data lives</em>."</p>
-      <p class="why"><strong>Why it matters:</strong> the architecture proposal gives Defra ID "org affiliation and Companies House validation" <em>and</em> gives Manage Account an "organisation store and API". That is <strong>two stores holding organisation data</strong>. Our whole single-source-of-truth rule assumes one. Until this is settled, "the record" is ambiguous, and a wrong guess here is expensive to unpick.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE organisation record is where organisation details live.</p>
+      <p class="why"><strong>If that is wrong:</strong> the architecture proposal gives Defra ID the Companies House validation <em>and</em> gives Manage Account an organisation store. That is two stores holding the same thing, and the whole "one place only" rule assumes one.</p>
       <ul class="q">
-        <li>Which store is <strong>master</strong> for organisation data: Defra ID / CRM, or the Manage Account organisation store?</li>
-        <li>The proposal says Manage Account is the <em>authorisation</em> source of truth. Is it also the <em>organisation data</em> source of truth, or does Defra ID keep that because it does the Companies House proofing?</li>
-        <li>If both hold it: what is the <strong>sync direction and cadence</strong>, and what happens when they disagree?</li>
-        <li>If someone edits their organisation in "Your Defra account", does Manage Account see it? And the reverse?</li>
-        <li>Does mastership <strong>transfer</strong> at P2, and if so, what is the cutover?</li>
+        <li>Which is <strong>master</strong> for organisation details: Defra ID, or the Manage Account store?</li>
+        <li>If both hold it, what keeps them in step, and what happens when they disagree?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>3. The record is created as a side effect of registering</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"By registering at least one sub-system (the ReEx registration), a W&amp;CE organisation record is created."</p>
-      <p class="why"><strong>Why it matters:</strong> an implicit write into a store the writing service does not own. Ownership, transactionality and identity all need answers, or we get orphans and duplicates.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>Registering the first service quietly creates the shared record.</p>
+      <p class="why"><strong>If that is wrong:</strong> this is a write into a store the writing service does not own, so ownership and timing need answers or we get orphans and duplicates.</p>
       <ul class="q">
-        <li><strong>Who performs the write</strong>: ReEx, Manage Account, or Defra ID? If ReEx, it needs write access to a store it does not own.</li>
-        <li>Is creation <strong>transactional</strong> with the registration? If registration fails or is abandoned part-way, is there an orphan record?</li>
-        <li>What is the <strong>identity key</strong>: the Defra ID organisation ID, the CRN, or a Manage Account identifier of its own?</li>
-        <li><strong>Idempotency:</strong> two people from the same organisation registering at the same time: one record or two? What deduplicates them?</li>
-        <li>What is the key for organisations with <strong>no CRN</strong>: sole traders, charities, non-UK organisations?</li>
-        <li>Can an organisation exist in W&amp;CE with <strong>no</strong> service registration (e.g. created, then abandoned)?</li>
+        <li><strong>Who performs the write</strong>, and does it happen atomically with the registration?</li>
+        <li>Two people from the same organisation registering at once: one record or two? And what identifies an organisation with no company number?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <span class="risk-flag">Unproven</span>
       <h3>4. A service can write back to the record</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"Any change to organisation data from the ReEx service <strong>updates</strong> the W&amp;CE organisation record."</p>
-      <p class="why"><strong>Why it matters:</strong> this is the mechanism behind the whole single-source-of-truth rule. <code>customer-sync.md</code> is a data dictionary; it documents the organisation and contact <em>schema</em> but says nothing about direction. If sync is read-only replication out of CRM, services will diverge from the record and rule 2 cannot be built as written.</p>
-      <p class="why"><strong class="tag tag--green">New evidence</strong> The W&amp;CE <em>Organisation details</em> screen is <strong>read-only</strong>. It says "to update the information in this section, go to your <strong>Companies House account</strong>" and offers a <strong>Refresh details</strong> button. And the enrolment check-answers screen says "if the address is wrong, you'll need to <strong>change it on Companies House</strong>". So for Companies-House-derived fields the pattern is already <strong>re-pull from source</strong>, not write-back, which answers part of this question and sharpens the rest.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>A correction someone makes in a service updates the shared record, so it reaches every other service.</p>
+      <p class="why"><strong>What we now know:</strong> the W&amp;CE screens show Companies House details are read-only and refreshed from source. So this is settled for proved fields, and still open for everything else.</p>
       <ul class="q">
-        <li>Is <strong>CustomerSync</strong> read-only replication, or does it support write-back? From which phase?</li>
-        <li>What does it actually expose: organisation name, CRN and registered address, or identity only?</li>
-        <li>If P1 is read-only, what is the fallback: services hold a local delta and reconcile later, or corrections get pushed to Defra ID instead?</li>
-        <li>Which fields are <strong>Companies-House-proofed and therefore not user-writable</strong> at all?</li>
-        <li>How is a write <strong>attributed and audited</strong>: who changed it, in which service, and what was the previous value?</li>
-        <li>If two services change the same field, what resolves it? Do we need a <strong>freeze</strong> on fields tied to a submission under regulator assessment?</li>
+        <li>Does <strong>CustomerSync</strong> support write-back at all, and from which phase?</li>
+        <li>For the fields Companies House does <em>not</em> hold, such as trading name and contact details, where does a correction actually go?</li>
       </ul>
     </div>
 
     <div class="qgroup">
-      <h3>5. Services read the record at the point they need it</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"The organisation data is pre-populated, based on the W&amp;CE organisation record."</p>
-      <p class="why"><strong>Why it matters:</strong> reading live is what keeps services consistent, but it makes Manage Account a <strong>runtime dependency of every registration journey</strong>. That is a significant availability and latency commitment for a service that is not currently in the critical path.</p>
+      <h3>5. Services read the record when they need it</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Services read the record live, so a change made in one is visible in the next.</p>
+      <p class="why"><strong>If that is wrong:</strong> reading live makes Manage Account a runtime dependency of every registration journey, which is a big commitment for something described as not being in the critical path.</p>
       <ul class="q">
-        <li>Live read per use, or cached at registration and refreshed on an event? (Live read is cleanest for consistency, worst for coupling.)</li>
-        <li>What are the <strong>availability and latency</strong> expectations for the organisation API, given a user is sitting in a form waiting for it?</li>
-        <li>If Manage Account is <strong>unavailable</strong>, can someone still complete a registration by typing their details, and how do we reconcile afterwards?</li>
-        <li>If we cache, how does a change <strong>propagate</strong> to services that already registered: events, polling, or not at all?</li>
+        <li>Live read, or cached and refreshed? What availability can we expect while someone is sitting in a form waiting?</li>
+        <li>If Manage Account is unavailable, can someone still finish registering by typing their details?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>6. "Invisible" is a presentation decision, not a data one</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"When only one sub-system is registered, the layer is invisible, all backend." And the dashboard appears once there is more than one.</p>
-      <p class="why"><strong>Why it matters:</strong> if invisibility is only about UI, then the dashboard is a new front end over an API that already exists, which is cheap. If the API does not exist until P2, the dashboard is a much bigger piece of work than this paper implies.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>The record and its API exist in Phase 1, and only the interface is withheld.</p>
+      <p class="why"><strong>If that is wrong:</strong> if there is nothing to read until Phase 2, the cross-service view is a far bigger piece of work than this document implies.</p>
       <ul class="q">
-        <li>Does the organisation API exist and return the same data in P1, with only the UI withheld, or is there genuinely nothing to read until P2?</li>
-        <li>Where does the <strong>count of registered services</strong> live, and is it cheap to query on every page load?</li>
-        <li>The dashboard is meant to <em>read</em> obligations and deadlines from each service. Does that require <strong>every sub-service to expose an API</strong>, and who defines that contract?</li>
-        <li>What does the dashboard show if one sub-service is down or slow?</li>
+        <li>Does the organisation API exist and return the same data in Phase 1, with only the UI held back?</li>
+        <li>The view is meant to show obligations and deadlines from each service. Does that require every service to expose an API, and who defines that contract?</li>
       </ul>
     </div>
 
     <div class="qgroup">
-      <h3>7. Moving from Phase 1 to Phase 2 is a switch-on, not a migration</h3>
-      <p class="assume"><span class="lbl">Assumption</span>"Building the record now, even with nothing reading it, turns that future step into a switch we flip rather than a project we run."</p>
-      <p class="why"><strong>Why it matters:</strong> this claim is the main justification for doing work in P1 that delivers nothing visible. If it is not true, the argument for building the record early gets much weaker.</p>
+      <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
+      <p class="why"><strong>Why it matters:</strong> this is the main justification for doing invisible work in Phase 1. If it is not true, the argument for building early gets much weaker.</p>
       <ul class="q">
-        <li>P1 has services connecting to Defra ID directly; P2 routes them through Manage Account. What is the <strong>migration for ReEx's existing Defra ID client</strong>, and for DWT and others that already have their own?</li>
-        <li>Roles sit in <strong>CIDM in P1</strong> and Manage Account in P2. Are P1 role grants migrated, re-derived, or re-granted?</li>
-        <li>Will the P1 record be written in the <strong>shape</strong> the P2 store needs, or is a data transform unavoidable?</li>
-        <li>The datastore choice is <strong>still an open ADR</strong> (relational likely; MongoDB is the CDP default). Does P1 have to commit to a shape before that is decided?</li>
+        <li>What is the migration for ReEx&rsquo;s existing Defra ID connection, and for services that already have their own?</li>
+        <li>Will the Phase 1 record be in the shape Phase 2 needs, or is a transform unavoidable?</li>
       </ul>
     </div>
 
     <div class="qgroup">
-      <h3>8. Regulators are outside this model</h3>
-      <p class="assume"><span class="lbl">Assumption</span>Implicit throughout: the paper describes organisation users only. Regulators sign in with Microsoft Entra ID, per service, in every phase.</p>
-      <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation data, but they do not authenticate through Defra ID and are not part of the enrolment model above.</p>
+      <h3>8. Regulators sit outside all of this</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Implicitly, throughout. This paper describes organisation users. Regulators sign in with Microsoft Entra ID, per service.</p>
+      <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation details, but they are not part of the model above at all.</p>
       <ul class="q">
-        <li>Do regulators need to read the <strong>W&amp;CE organisation record</strong>, and if so how do they authorise against Manage Account without a Defra ID identity?</li>
-        <li>If a producer changes organisation details <strong>while a registration is under assessment</strong>, what does the regulator see: the value they assessed, or the current one?</li>
-        <li>Does a regulator ever need a <strong>cross-regime view</strong> of one organisation, and does that change what the record has to hold?</li>
+        <li>How do regulators read the shared record when they do not have a Defra ID identity?</li>
+        <li>If someone changes their details while a registration is under assessment, does the regulator see what they assessed or what is current?</li>
       </ul>
     </div>
 
