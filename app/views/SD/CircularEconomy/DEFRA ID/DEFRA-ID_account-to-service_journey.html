@@ -31,20 +31,50 @@ body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-s
 .back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
 .back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
 
-/* ─── IDP TOGGLE (Government Gateway / GOV.UK One Login) ─── */
+/* ─── TOGGLE CHROME ─── */
 .vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
 .view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
 .view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 15px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
 .view-toggle button + button { border-left:1.5px solid #cbd5e1; }
 .view-toggle button.on { background:var(--stage); color:#fff; }
 .view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
-body.idp-gg [data-idp="onelogin"] { display:none !important; }
-body.idp-onelogin [data-idp="gg"] { display:none !important; }
 
-/* ─── ACCOUNT-MODEL TOGGLE (Lean on Defra ID / Manage Waste layer) ─── */
-body.hub-defraid [data-hub="managewaste"] { display:none !important; }
-body.hub-managewaste [data-hub="defraid"] { display:none !important; }
-body.hub-managewaste { --cols:7; } /* the Manage Waste dashboard adds a phase column */
+/* ─── DELIVERY-PHASE TOGGLE (Tactical P1 / Strategic P2) ─── */
+/* P1 = ReEx owns delivery, roles stay in Defra ID, W&CE record populated but invisible.
+   P2 = Manage Account owns the org store, registrations & roles; 2nd sub-system + dashboard.
+   See insights/manage-account-tactical.md and insights/manage-account-strategy.md. */
+body.phase-tactical [data-phase="strategic"] { display:none !important; }
+body.phase-strategic [data-phase="tactical"] { display:none !important; }
+
+/* ─── USER-TYPE TOGGLE (first-time ReEx / additional service) ─── */
+/* Only meaningful in P2 — a 2nd sub-system doesn't exist in tactical scope,
+   so the toggle is hidden and the user type is forced back to "first". */
+body.phase-tactical .user-toggle-group { display:none !important; }
+body.user-first  [data-user="additional"] { display:none !important; }
+/* In the additional-service journey, show ONLY the cells authored for it. */
+body.user-additional .sh:not([data-user="additional"]),
+body.user-additional .cell:not([data-user="additional"]) { display:none !important; }
+
+body.phase-tactical  { --cols:6; }
+body.phase-strategic.user-first      { --cols:6; }
+body.phase-strategic.user-additional { --cols:4; } /* shorter returning-user journey */
+
+/* ─── SCREENSHOT STRIP (Screen lane) ─── */
+.shots { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.shot { flex:0 0 auto; width:80px; border:1px solid #cfd6dd; border-radius:4px; overflow:hidden; background:#fff;
+  text-decoration:none; display:block; box-shadow:0 1px 2px rgba(15,23,42,0.12); transition:box-shadow .12s, border-color .12s; }
+.shot img { display:block; width:100%; height:58px; object-fit:cover; object-position:top center; background:#f6f8fa; }
+.shot span { display:block; font-size:8.5px; line-height:1.25; font-weight:600; color:#475569; padding:3px 4px; border-top:1px solid #eef2f7; }
+.shot:hover { border-color:var(--stage); box-shadow:0 3px 10px rgba(15,23,42,0.22); }
+.shot:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.shots-note { font-size:10px; color:var(--g-grey-3); font-style:italic; margin-bottom:7px; }
+body.shots-off .shots, body.shots-off .shots-note { display:none !important; }
+
+/* Placeholder for a screen that hasn't been designed yet */
+.todo { border:2px dashed var(--g-grey-2); border-radius:5px; padding:10px 11px; font-size:11.5px; font-weight:700;
+  color:var(--g-grey-3); background:repeating-linear-gradient(45deg,#fafafa,#fafafa 7px,#f1f1f1 7px,#f1f1f1 14px);
+  text-align:center; line-height:1.35; margin-bottom:5px; }
+.todo span { display:block; font-weight:400; font-size:11px; margin-top:3px; }
 
 /* ─── KEY TAKEAWAY ─── */
 .takeaway { background:linear-gradient(180deg,#f0fdff,#fff); border-bottom:1px solid #e5e7eb; padding:14px 20px 15px; }
@@ -165,7 +195,7 @@ footer a { color:var(--g-blue); }
 @media print { body { background:#fff; } .shell, .copy-row, .copy-toast { display:none !important; } }
 </style>
 </head>
-<body class="idp-gg hub-defraid">
+<body class="phase-tactical user-first shots-on">
 
 <!-- ══ SHELL ══ -->
 <div class="shell">
@@ -174,19 +204,24 @@ footer a { color:var(--g-blue); }
       <span class="stage-badge">Defra&nbsp;ID</span>
       <div>
         <h1>Account-to-service journey — creating an account → enrolling &amp; landing on ReEx</h1>
-        <p><strong>TA proposal Phase 1</strong> · ReEx registration · Defra ID identity &amp; account hub · Circular Economy</p>
+        <p><strong>Tactical (P1)</strong> vs <strong>Strategic (P2)</strong> · ReEx registration · Defra ID identity &amp; Manage Account · Circular Economy</p>
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-      <span class="vt-label">Identity provider</span>
-      <div class="view-toggle" role="group" aria-label="Choose identity provider">
-        <button id="idp-gg" class="on" onclick="setIdp('gg')" aria-pressed="true">Government Gateway</button>
-        <button id="idp-onelogin" onclick="setIdp('onelogin')" aria-pressed="false">GOV.UK One Login</button>
+      <span class="vt-label">Screenshots</span>
+      <div class="view-toggle" role="group" aria-label="Show or hide screenshots">
+        <button id="shots-on" class="on" onclick="setShots(true)" aria-pressed="true">Show</button>
+        <button id="shots-off" onclick="setShots(false)" aria-pressed="false">Hide</button>
       </div>
-      <span class="vt-label">Account model</span>
-      <div class="view-toggle" role="group" aria-label="Choose account model">
-        <button id="hub-defraid" class="on" onclick="setHub('defraid')" aria-pressed="true">Lean on Defra ID</button>
-        <button id="hub-managewaste" onclick="setHub('managewaste')" aria-pressed="false">Manage Waste layer</button>
+      <span class="vt-label">Delivery phase</span>
+      <div class="view-toggle" role="group" aria-label="Choose delivery phase">
+        <button id="phase-tactical" class="on" onclick="setPhase('tactical')" aria-pressed="true">Tactical · Phase 1</button>
+        <button id="phase-strategic" onclick="setPhase('strategic')" aria-pressed="false">Strategic · Phase 2</button>
+      </div>
+      <span class="vt-label user-toggle-group">Registering</span>
+      <div class="view-toggle user-toggle-group" role="group" aria-label="Choose who is registering">
+        <button id="user-first" class="on" onclick="setUser('first')" aria-pressed="true">First time · ReEx</button>
+        <button id="user-additional" onclick="setUser('additional')" aria-pressed="false">Additional service · EPR Packaging</button>
       </div>
       <a class="back-link" href="../../index.html">← SD index</a>
     </div>
@@ -199,7 +234,7 @@ footer a { color:var(--g-blue); }
     <div class="takeaway-icon">★</div>
     <details class="takeaway-details">
       <summary><strong>Defra ID captures the foundational identity, organisation and role data once.</strong> On handover the service inherits it and asks only for its own delta.<span class="ta-more">Read more</span></summary>
-      <p>This is <strong>TA proposal Phase 1</strong> — the <strong>ReEx</strong> (reprocessor / exporter) registration journey. On enrolment, ReEx <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles (roles stay in Defra ID in Phase 1) — and asks only for what is genuinely service-specific. Today the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool; whether a dedicated Waste &amp; Circular dashboard is needed on top is an <strong>open question to test</strong> (compare the two via the Account model toggle). <strong>ReEx does no work until the person has a Defra account and has <em>enrolled</em> ReEx</strong> — so its lane stays empty until it is enrolled — directly in the Lean-on-Defra-ID model, or once added from the Manage Waste dashboard in the Manage Waste model. The same foundation will hand over into other CE services (batteries, packaging) as they come, each a separate relying party inheriting the same identity, organisation and roles.</p>
+      <p>This is <strong>TA proposal Phase 1</strong> — the <strong>ReEx</strong> (reprocessor / exporter) registration journey. On enrolment, ReEx <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles (roles stay in Defra ID in Phase 1) — and asks only for what is genuinely service-specific. Today the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool. Use the <strong>Delivery phase</strong> toggle to compare <strong>Tactical (P1)</strong> — what gets built now: ReEx registration, per-service enrolment, roles in Defra ID, and the W&amp;CE organisation record quietly populated — with <strong>Strategic (P2)</strong>, where Manage Account owns the organisation store and the layer finally surfaces as a dashboard once the organisation has a <strong>second</strong> sub-system. <strong>ReEx does no work until the person has a Defra account and has <em>enrolled</em> ReEx</strong> — so its lane stays empty until it is enrolled at Step 5 — the same in both account models. The same foundation will hand over into other CE services (batteries, packaging) as they come, each a separate relying party inheriting the same identity, organisation and roles.</p>
     </details>
   </div>
 </div>
@@ -215,7 +250,7 @@ footer a { color:var(--g-blue); }
   <span class="legend-item"><span class="db db-svc">Service-specific</span> asked by the service only</span>
   <span class="legend-label" style="margin-left:10px">Data owner</span>
   <span class="legend-item"><span class="own own-id">Defra ID</span> identity · org · roles</span>
-  <span class="legend-item" data-hub="managewaste"><span class="own own-mw">Manage Waste</span> CE participation &amp; routing</span>
+  <span class="legend-item" data-phase="strategic"><span class="own own-mw">Manage Account</span> W&amp;CE organisation record</span>
   <span class="legend-item"><span class="own own-svc">Service</span> operational data (ReEx)</span>
 </div>
 
@@ -226,56 +261,112 @@ footer a { color:var(--g-blue); }
   <div class="step-hdr">
     <div class="step-hdr-label"><span>Step →</span></div>
     <div class="sh" style="background:#334155"><div class="sh-num">STEP 1</div><div class="sh-name">Find the service</div><span class="sh-route">GOV.UK</span></div>
-    <div class="sh" style="background:#0e7490"><div class="sh-num">STEP 2</div><div class="sh-name">Authenticate</div><span class="sh-route" data-idp="gg">Government Gateway</span><span class="sh-route" data-idp="onelogin">GOV.UK One Login</span></div>
+    <div class="sh" style="background:#0e7490"><div class="sh-num">STEP 2</div><div class="sh-name">Authenticate</div><span class="sh-route">GOV.UK One Login</span></div>
     <div class="sh" style="background:#0f766e"><div class="sh-num">STEP 3</div><div class="sh-name">Set up Your Defra account</div><span class="sh-route">Personal</span></div>
     <div class="sh" style="background:#6d28d9"><div class="sh-num">STEP 4</div><div class="sh-name">Add your organisation</div><span class="sh-route">Business path</span></div>
-    <div class="sh" data-hub="defraid" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Add ReEx &amp; hand over</div><span class="sh-route">Enrolment + claims</span></div>
-    <div class="sh" data-hub="managewaste" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Add Waste &amp; Circular Economy service</div><span class="sh-route">Enrolment</span></div>
-    <div class="sh" data-hub="managewaste" style="background:#6d28d9"><div class="sh-num">STEP 6</div><div class="sh-name">Manage Waste dashboard</div><span class="sh-route">Choose services · extra hop</span></div>
-    <div class="sh" style="background:#166534"><div class="sh-num" data-hub="defraid">STEP 6</div><div class="sh-num" data-hub="managewaste">STEP 7</div><div class="sh-name">ReEx — org registration</div><span class="sh-route">Confirm + register</span></div>
+    <div class="sh" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Add ReEx &amp; hand over</div><span class="sh-route">Enrolment + claims</span></div>
+    <div class="sh" style="background:#166534"><div class="sh-num">STEP 6</div><div class="sh-name">ReEx — org registration</div><span class="sh-route">Confirm + register</span></div>
+    <div class="sh" data-user="additional" style="background:#334155"><div class="sh-num">STEP 1</div><div class="sh-name">Find the service</div><span class="sh-route">GOV.UK · EPR Packaging</span></div>
+    <div class="sh" data-user="additional" style="background:#0e7490"><div class="sh-num">STEP 2</div><div class="sh-name">Sign in</div><span class="sh-route">Account already exists</span></div>
+    <div class="sh" data-user="additional" style="background:#166534"><div class="sh-num">STEP 3</div><div class="sh-name">EPR Packaging — org registration</div><span class="sh-route">Pre-filled · confirm</span></div>
+    <div class="sh" data-user="additional" style="background:#6d28d9"><div class="sh-num">STEP 4</div><div class="sh-name">The W&amp;CE dashboard appears</div><span class="sh-route">Two services · something to aggregate</span></div>
   </div>
 
   <!-- LANE: User action -->
   <div class="lane lane-user">
     <div class="lane-lbl"><div class="lane-lbl-t">User action</div><div class="lane-lbl-s">what the person does</div></div>
     <div class="cell"><div class="chip">Search GOV.UK for the service (e.g. <strong>Record reprocessed or exported packaging waste</strong> / ReEx); read the guidance; click <strong>Start now</strong></div></div>
-    <div class="cell"><div class="chip"><strong>Choose how to sign in</strong> — a Defra "How do you want to sign in?" page offers <strong>GOV.UK One Login</strong> (for work, use a work email) or <strong>Government Gateway</strong></div><div class="chip" data-idp="gg"><strong>New:</strong> Create sign-in details — email, verify with a 6-character activation code, full name, password (10+ chars). <strong>Returning:</strong> sign in with existing credentials</div><div class="chip" data-idp="onelogin"><strong>New:</strong> Create a GOV.UK One Login — enter email → <strong>verify by 6-digit code</strong> → create password → choose MFA (SMS / authenticator) → add mobile → <strong>verify by code</strong>. <strong>Returning:</strong> sign in + MFA</div></div>
+    <div class="cell"><div class="chip"><strong>Sign in with GOV.UK One Login</strong> — for work, use a work email address</div><div class="chip"><strong>New:</strong> Create a GOV.UK One Login — enter email → <strong>verify by 6-digit code</strong> → create password → choose MFA (SMS / authenticator) → add mobile → <strong>verify by code</strong>. <strong>Returning:</strong> sign in + MFA</div></div>
     <div class="cell"><div class="chip">Accept the <strong>Defra account T&amp;Cs</strong> → choose <strong>who you're using the service for</strong> (yourself · a business / organisation · a professional representative) → give <strong>your name</strong>, whether you <strong>live in the UK</strong>, and your <strong>address</strong> (postcode lookup) → <strong>Check your answers</strong> → Create account <em>(amended flow — no memorable word; One Login now provides MFA &amp; recovery)</em></div></div>
     <div class="cell"><div class="chip">(Business path) Is the organisation registered with <strong>Companies House</strong>, a <strong>Charity Commission</strong>, or <strong>neither?</strong> Companies House → enter the <strong>CRN</strong> → <strong>confirm</strong> the name &amp; registered address it pulls in; charity / neither → give the name &amp; look up the address → add <strong>organisation contact</strong> (phone &amp; email, or reuse your personal details)</div></div>
-    <div class="cell" data-hub="defraid"><div class="chip">From your Defra account, <strong>add ReEx</strong> under "Your services" (<strong>enrolment</strong>) → you're taken straight into ReEx — no second sign-in</div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">From your Defra account, <strong>add the Waste &amp; Circular Economy service</strong> under "Your services" (<strong>enrolment</strong>) → you land on the <strong>Manage Waste dashboard</strong></div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">On the <strong>Manage Waste dashboard</strong>, <strong>choose a service to add</strong> — <strong>ReEx</strong>, <strong>EPR Packaging</strong> or <strong>EPR Batteries</strong> — select <strong>ReEx</strong> to start its registration</div></div>
+    <div class="cell"><div class="chip">From your Defra account, <strong>add ReEx</strong> under "Your services" (<strong>enrolment</strong>) → you're taken straight into ReEx — no second sign-in</div></div>
     <div class="cell"><div class="chip">Land in the service (e.g. <strong>ReEx</strong>). <strong>Confirm</strong> the details pulled through — name, organisation, registered address — then answer only the <strong>service-specific questions</strong> (ReEx: regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title) → Check your answers → submit</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Search GOV.UK for <strong>EPR Packaging</strong>; read the guidance; click <strong>Start now</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip"><strong>Sign in</strong> with the account they already have. <strong>No account to create, no organisation to set up, no Companies House check</strong> — all of that was done the first time</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Land in EPR Packaging. The <strong>organisation details are already there</strong> — name, company number, registered address — so they just <strong>confirm</strong> them, then answer only the <strong>EPR-specific questions</strong> (producer size, packaging activity, nation)</div></div>
+    <div class="cell" data-user="additional"><div class="chip">They now hold <strong>two services</strong>, so the <strong>W&amp;CE dashboard</strong> appears — both services in one place, where they can update organisation details once and add further services</div></div>
   </div>
 
   <!-- LANE: Screen / touchpoint -->
   <div class="lane lane-screen">
     <div class="lane-lbl"><div class="lane-lbl-t">Screen</div><div class="lane-lbl-s">what the user sees</div></div>
-    <div class="cell"><div class="chip">GOV.UK service start page with a <strong>Start now</strong> button</div></div>
-    <div class="cell"><div class="chip" data-idp="gg">Government Gateway sign-in / create-account screens <em>(the identity layer today)</em></div><div class="chip" data-idp="onelogin">GOV.UK One Login create/sign-in — <strong>email → email code → password → MFA method (SMS / authenticator) → mobile → phone code</strong> <em>(strategic direction; screen-validated)</em></div></div>
-    <div class="cell"><div class="chip">"Create a Defra account" journey — T&amp;Cs, <strong>who you're using the service for</strong>, name, UK residence, address, and a <strong>Check your answers</strong> screen <em>(amended screens)</em></div></div>
-    <div class="cell"><div class="chip">Organisation set-up screens, with a <strong>Companies House</strong> company lookup</div></div>
-    <div class="cell" data-hub="defraid"><div class="chip">Brief redirect → the service's own entry screen</div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">"Add a service" enrolment screen → the <strong>Manage Waste dashboard</strong></div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip"><strong>Manage Waste dashboard</strong> — "Your waste services" tiles + <strong>"Add a service"</strong> (ReEx · EPR Packaging · EPR Batteries), cross-regime obligations &amp; deadlines, unified notifications</div></div>
-    <div class="cell"><div class="chip">ReEx interface — <strong>organisation registration details</strong> (confirm inherited + service-specific screens)</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/01-www.gov.uk_guidance_import-of-products-animals-food-and-feed-system%201.png"><img loading="lazy" alt="GOV.UK service start page" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/01-www.gov.uk_guidance_import-of-products-animals-food-and-feed-system%201.png"><span>Start page</span></a>
+      </div>
+      <div class="chip">GOV.UK service start page with a <strong>Start now</strong> button</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><img loading="lazy" alt="Create or sign in to GOV.UK One Login" src="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><span>Create / sign in</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(4).png"><img loading="lazy" alt="Enter your email address" src="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(4).png"><span>Enter email</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(7).png"><img loading="lazy" alt="Choose how to get security codes" src="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(7).png"><span>MFA method</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(10).png"><img loading="lazy" alt="One Login created" src="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(10).png"><span>Created</span></a>
+      </div>
+      <div class="chip">GOV.UK One Login create/sign-in — <strong>email → email code → password → MFA method (SMS / authenticator) → mobile → phone code</strong> <em>(screen-validated)</em></div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/04%20-%20Org.png"><img loading="lazy" alt="We need more information — account type" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/04%20-%20Org.png"><span>Account type</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/05%20-%20Register.png"><img loading="lazy" alt="What we need and terms and conditions" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/05%20-%20Register.png"><span>What we need</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png"><img loading="lazy" alt="What is your name?" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png"><span>Your name</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.3%20Org%20(2).png"><img loading="lazy" alt="Your postcode and address" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.3%20Org%20(2).png"><span>Address</span></a>
+      </div>
+      <div class="chip">"Create a Defra account" journey — T&amp;Cs, <strong>who you're using the service for</strong>, name, UK residence, address, and a <strong>Check your answers</strong> screen <em>(amended screens)</em></div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.1%20Org%20(1).png"><img loading="lazy" alt="Who is the organisation registered with?" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.1%20Org%20(1).png"><span>Registered with?</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.2%20Org%20(2).png"><img loading="lazy" alt="Company registration number" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.2%20Org%20(2).png"><span>CRN</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.3%20Org%20(3).png"><img loading="lazy" alt="Confirm Companies House details" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.3%20Org%20(3).png"><span>Confirm CH</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.7%20Org%20(7).png"><img loading="lazy" alt="Organisation contact details" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.7%20Org%20(7).png"><span>Org contact</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.8%20Confirmation%20-%20new%20org.png"><img loading="lazy" alt="Check your answers" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.8%20Confirmation%20-%20new%20org.png"><span>Check answers</span></a>
+      </div>
+      <div class="chip">Organisation set-up screens, with a <strong>Companies House</strong> company lookup</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/08%20-%20Confirmation%20-%20new%20org%20(1).png"><img loading="lazy" alt="Defra account created — continue to the service" src="insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/08%20-%20Confirmation%20-%20new%20org%20(1).png"><span>Account created</span></a>
+      </div>
+      <div class="shots-note">No screenshot captured of the "Your services" enrolment step itself.</div>
+      <div class="chip">Brief redirect → the service's own entry screen</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><img loading="lazy" alt="Which UK regulator?" src="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><span>Regulator</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><img loading="lazy" alt="Companies House details — re-asked today" src="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><span>CH details ⚠</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><img loading="lazy" alt="Your contact details — re-asked today" src="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><span>Contact ⚠</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(20).png"><img loading="lazy" alt="Check your answers" src="insights/screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(20).png"><span>Check answers</span></a>
+      </div>
+      <div class="shots-note">⚠ = AS-IS screens that re-ask data the account already holds.</div>
+      <div class="chip">ReEx interface — <strong>organisation registration details</strong> (confirm inherited + service-specific screens)</div></div>
+    <div class="cell" data-user="additional"><div class="todo">Screen not yet designed<span>GOV.UK EPR Packaging start page</span></div><div class="chip">Assumed to follow the same start-page pattern as ReEx</div></div>
+    <div class="cell" data-user="additional">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><img loading="lazy" alt="Sign in to GOV.UK One Login" src="insights/screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><span>Sign in</span></a>
+      </div>
+      <div class="chip">Existing <strong>GOV.UK One Login</strong> sign-in — these screens exist today</div></div>
+    <div class="cell" data-user="additional"><div class="todo">Screen not yet designed<span>EPR Packaging — organisation details, pre-filled to confirm</span></div><div class="chip">Should follow the same <strong>confirm-don't-retype</strong> pattern as ReEx</div></div>
+    <div class="cell" data-user="additional"><div class="todo">Screen not yet designed<span>W&amp;CE dashboard — your services, organisation details, add a service</span></div><div class="chip">The one genuinely <strong>new</strong> screen this journey needs</div></div>
   </div>
 
   <!-- LANE: Data & ownership -->
   <div class="lane lane-data">
     <div class="lane-lbl"><div class="lane-lbl-t">Data &amp; ownership</div><div class="lane-lbl-s">captured · surfaced · who owns it</div></div>
     <div class="cell"><div class="chip"><span class="db db-svc">None</span> Anonymous browsing — <strong>no data owned yet</strong>; the chosen service is set as the return target</div></div>
-    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> Full name (middle names optional) · Email = <strong>unique account identifier</strong> (also receives activation codes) · Password (10+ chars)</div><div class="chip" data-idp="gg"><span class="db db-id">Identity</span> → <strong>Government Gateway user ID</strong> (up to 12 characters)</div><div class="chip" data-idp="onelogin"><span class="db db-id">Identity</span> → One Login owns <strong>email + password + MFA/mobile only</strong> (subject identifier issued) — <em>no name, org or address</em></div></div>
-    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-personal">Personal</span> <strong>Account type</strong> (personal · business / organisation · professional representative) · First &amp; last name · Telephone · Address via <strong>postcode lookup</strong> or manual (sub-building, building number/name, street, town/city, county, postcode or intl. zip, country)</div><div class="chip"><span class="db db-personal">Personal</span> <em>(Gateway-era — dropped in the amended screens)</em> <strong>Memorable word</strong> (8–32 alphanumeric) <em>or</em> security word (6–12 chars) + <strong>Hint question</strong> (≤100 chars) · <strong>Contact Support ID</strong> (in the completion email)</div></div>
+    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> Full name (middle names optional) · Email = <strong>unique account identifier</strong> (also receives activation codes) · Password (10+ chars)</div><div class="chip"><span class="db db-id">Identity</span> → One Login owns <strong>email + password + MFA/mobile only</strong> (subject identifier issued) — <em>no name, org or address</em></div></div>
+    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-personal">Personal</span> <strong>Account type</strong> (personal · business / organisation · professional representative) · First &amp; last name · Telephone · Address via <strong>postcode lookup</strong> or manual (sub-building, building number/name, street, town/city, county, postcode or intl. zip, country)</div><div class="chip"><span class="db db-personal">Personal</span> <em>(legacy — dropped in the amended screens)</em> <strong>Memorable word</strong> (8–32 alphanumeric) <em>or</em> security word (6–12 chars) + <strong>Hint question</strong> (≤100 chars) · <strong>Contact Support ID</strong> (in the completion email)</div></div>
     <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-org">Organisation</span> Type sets the path — <strong>Sole trader</strong> · <strong>Companies House company</strong> · <strong>Non-UK org</strong> · <strong>Charity</strong> — each with its own fields</div><div class="chip"><span class="db db-org">Organisation</span> Company: <strong>Company Registration Number</strong> (8-char alphanumeric, e.g. <code>AC012345</code>) → name, type &amp; registered address pulled from <strong>Companies House</strong> (manual address only if CH holds none). Charity: nation (E&amp;W / Scotland / NI) + charity number + name</div><div class="chip"><span class="db db-org">Organisation</span> Main business contact (telephone + email) · a reusable <strong>Address object</strong> across personal / business / charity · <em>surfaced &amp; reused</em> by every service the org uses</div></div>
     <div class="cell">
       <div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-role">Roles</span> <strong>Account role</strong> (Admin / Standard) · <strong>Service entitlement</strong> granted (e.g. ReEx, UK REACH, IPAFFS) · <strong>Service role</strong> (e.g. Reprocessor, Exporter, Approved Person)</div>
-      <div class="chip" data-hub="defraid"><span class="own own-id">Defra ID owns</span> <span class="db db-svc">Routing</span> Waste services appear directly under <strong>"Your services"</strong> on Your Defra account, routing straight to each sub-service — <strong>no separate Manage Waste layer</strong> in this model</div>
-      <div class="chip" data-hub="managewaste"><span class="own own-mw">Manage Waste owns</span> <span class="db db-svc">CE participation</span> Which producer-responsibility regimes / services the org is in scope for / enrolled in (ReEx · batteries · packaging), scheme membership, and the <strong>"Your waste services"</strong> routing — the CE domain layer, <em>not</em> operational data</div>
-      <div class="chip"><span class="db db-inherit">Handover payload</span> The minimal claims to route the user into <strong>any</strong> sub-service: <strong>authenticated identity + acting organisation + roles / entitlement</strong>. <strong>No sub-service data needed</strong> — the account layer (Defra ID<span data-hub="managewaste"> + Manage Waste</span>) needs nothing about ReEx, Batteries or POM to hand over successfully</div>
+      <div class="chip" data-phase="tactical"><span class="own own-id">Defra ID owns</span> <span class="db db-svc">Per-service enrolment</span> Adding ReEx adds a <strong>ReEx service enrolment</strong> — there is <strong>no W&amp;CE enrolment object yet</strong>. Per-service Defra ID onboarding as today, and <strong>roles stay in Defra ID / CIDM</strong></div>
+      <div class="chip" data-phase="strategic"><span class="own own-mw">Manage Account owns</span> <span class="db db-svc">W&amp;CE enrolment</span> Adding ReEx <strong>also enrols the organisation in W&amp;CE</strong> — domain-level enrolment happens <em>behind</em> the service the user actually asked for. <strong>The user is never asked to "add W&amp;CE"</strong>. Manage Account now holds the <strong>single Defra ID connection</strong>; services stop connecting directly</div>
+      <div class="chip"><span class="db db-inherit">Handover payload</span> The minimal claims to route the user into <strong>any</strong> sub-service: <strong>authenticated identity + acting organisation + roles / entitlement</strong>. <strong>No sub-service data needed</strong> — the account layer (Defra ID<span data-phase="strategic"> + Manage Account</span>) needs nothing about ReEx, Batteries or POM to hand over successfully</div>
     </div>
-    <div class="cell" data-hub="managewaste"><div class="chip"><span class="own own-mw">Manage Waste owns</span> <span class="db db-svc">Service selection</span> Records which sub-services the org <strong>adds</strong> here — <strong>ReEx · EPR Packaging · EPR Batteries</strong> — and provides the <strong>common W&amp;CE data</strong> (identity · organisation · roles) each inherits. Surfaces the cross-regime view — participation, obligations, deadlines — which it <strong>reads</strong> from each sub-service; it does <em>not</em> own operational data</div></div>
-    <div class="cell"><div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Service-specific</span> Only the delta the account layer (Defra ID<span data-hub="managewaste"> / Manage Waste</span>) doesn't hold — for ReEx: <strong>reprocessor / exporter accreditation, sites, material categories, PRN / PERN</strong>. Captured, stored &amp; surfaced <strong>inside the service</strong></div></div>
+    <div class="cell">
+      <div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Service-specific</span> Only the delta the account layer (Defra ID<span data-phase="strategic"> / Manage Account</span>) doesn't hold — for ReEx: <strong>reprocessor / exporter accreditation, sites, material categories, PRN / PERN</strong>. Captured, stored &amp; surfaced <strong>inside the service</strong></div>
+      <div class="chip" data-phase="tactical"><span class="own own-mw">Manage Account (being built)</span> <span class="db db-svc">Organisation record</span> ReEx stores its registration &amp; regulator details, <strong>and</strong> organisation data is written to the <strong>W&amp;CE organisation record</strong> — so the layer exists and is populated from day one. <strong>Entirely invisible</strong>: no dashboard, no second sub-system in tactical scope. <em>Open: can ReEx write back, or is it read-only?</em></div>
+      <div class="chip" data-phase="strategic"><span class="own own-mw">Manage Account owns</span> <span class="db db-svc">Organisation record</span> Registering the <strong>first</strong> sub-system creates the <strong>W&amp;CE organisation record</strong> — the single source of truth for shared org data. Organisation edits made in ReEx <strong>write through</strong> to it. <strong>Invisible at this point</strong>: one sub-system, nothing to aggregate, so no dashboard</div>
+    </div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="db db-svc">None</span> Anonymous browsing — <strong>no data owned yet</strong>; EPR Packaging is set as the return target</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> Authenticates the returning user — <strong>nothing new captured</strong></div><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-org">Organisation</span> The <strong>W&amp;CE organisation record</strong> already exists, and already knows which services this organisation holds</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-inherit">Pre-populate</span> The record <strong>pre-fills EPR Packaging's registration</strong> — name, CRN, registered address confirmed, <strong>not re-asked</strong>. This is the payoff the invisible layer was built for</div><div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Service-specific</span> Only EPR Packaging's own delta — producer size, packaging activity, tonnage obligations</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-svc">Surfacing rule</span> The record <strong>always existed</strong>; the <strong>dashboard</strong> is surfaced only now, because the org holds <strong>more than one</strong> sub-system — something to aggregate</div><div class="chip"><span class="own own-svc">Sub-services own</span> <span class="db db-svc">Operational data</span> ReEx and EPR Packaging each keep their own. The dashboard <strong>reads</strong> it to show obligations &amp; deadlines — it does <em>not</em> own it</div></div>
   </div>
 
   <!-- LINE OF VISIBILITY -->
@@ -288,13 +379,15 @@ footer a { color:var(--g-blue); }
   <div class="lane lane-sys">
     <div class="lane-lbl"><div class="lane-lbl-t">Defra ID</div><div class="lane-lbl-s">backstage · the account hub</div></div>
     <div class="cell"><div class="chip">The service is a registered relying party; the <strong>return URL</strong> is set for after sign-in</div></div>
-    <div class="cell"><div class="chip">The identity provider authenticates the user and <strong>federates the verified identity</strong> into Defra ID<span data-idp="onelogin"> · MFA enforced</span></div></div>
+    <div class="cell"><div class="chip"><strong>GOV.UK One Login</strong> authenticates the user and <strong>federates the verified identity</strong> into Defra ID · MFA enforced</div></div>
     <div class="cell"><div class="chip">Creates the canonical <strong>person record</strong>; links it to the authenticated identity; issues the Contact Support ID</div></div>
     <div class="cell"><div class="chip">Creates / links the canonical <strong>organisation record</strong>; validates against <strong>Companies House</strong>; sets this user as <strong>Account Administrator</strong></div></div>
-    <div class="cell" data-hub="defraid"><div class="chip">Issues the <strong>ReEx service entitlement</strong> and assembles the identity + organisation + role <strong>claims</strong> for handover</div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">Issues the <strong>Waste &amp; Circular Economy entitlement</strong> and assembles the identity + organisation + role <strong>claims</strong> for handover to the Manage Waste layer</div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">Issues the <strong>ReEx entitlement</strong> when it is added; identity, organisation and role claims already exist — the dashboard <strong>trusts</strong> them, no re-authentication</div></div>
-    <div class="cell"><div class="chip">Not involved in service-specific data — remains the <strong>source of truth</strong> for identity, organisation and roles</div></div>
+    <div class="cell"><div class="chip">Issues the <strong>ReEx service entitlement</strong> and assembles the identity + organisation + role <strong>claims</strong> for handover<span data-phase="tactical">. ReEx has its <strong>own Defra ID connection</strong> — per-service onboarding, as today</span><span data-phase="strategic">. The <strong>W&amp;CE enrolment</strong> is recorded at the same time — backstage, no extra user step</span></div></div>
+    <div class="cell"><div class="chip">Not involved in service-specific data — remains the <strong>source of truth</strong> for <strong>identity</strong> and proofing<span data-phase="tactical">, organisation and roles</span><span data-phase="strategic">. From Phase 2, <strong>Manage Account</strong> becomes the source of truth for organisation and authorisation</span></div></div>
+    <div class="cell" data-user="additional"><div class="chip">EPR Packaging is a registered relying party; the <strong>return URL</strong> is set for after sign-in</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Authenticates the returning user. <strong>No new person or organisation record</strong>, and <strong>no Companies House re-check</strong> — the same person ↔ organisation link is reused</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Not involved in service-specific data — still the <strong>source of truth for identity</strong> and proofing</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Not involved — the dashboard is a <strong>Manage Account</strong> surface, not a Defra ID one</div></div>
   </div>
 
   <!-- LANE: Handover & access -->
@@ -304,10 +397,12 @@ footer a { color:var(--g-blue); }
     <div class="cell"><div class="chip">Authenticated session established; an identity token is issued to Defra ID</div></div>
     <div class="cell"><div class="chip">The person profile is now <strong>reusable across every Defra service</strong> — captured once, never re-keyed</div></div>
     <div class="cell"><div class="chip">Person ↔ organisation link set; the Admin can later <strong>invite members</strong> and use <strong>"Give service access"</strong> to assign roles</div></div>
-    <div class="cell" data-hub="defraid"><div class="chip">On <strong>enrolment</strong>, an <strong>OIDC redirect</strong> carries identity + acting-organisation + roles to <strong>ReEx</strong>; the service now appears under <strong>"Your services"</strong></div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip">On <strong>enrolment</strong>, an <strong>OIDC redirect</strong> carries identity + acting-organisation + roles to the <strong>Manage Waste (W&amp;CE) layer</strong>; it now appears under <strong>"Your services"</strong></div></div>
-    <div class="cell" data-hub="managewaste"><div class="chip"><strong>Second hop</strong> — adding a sub-service (e.g. <strong>ReEx</strong>) from a dashboard tile carries the same identity + acting-organisation + role claims on into the chosen sub-service</div></div>
-    <div class="cell"><div class="chip" data-hub="defraid">Ongoing access via <strong>"Your services"</strong> on the Defra ID landing page — <strong>no separate Waste &amp; Circular dashboard in this model</strong></div><div class="chip" data-hub="managewaste">Ongoing access via the <strong>Manage Waste dashboard</strong> — the CE domain home that aggregates your waste services, obligations and deadlines</div></div>
+    <div class="cell"><div class="chip">On <strong>enrolment</strong>, an <strong>OIDC redirect</strong> carries identity + acting-organisation + roles to <strong>ReEx</strong>; the service now appears under <strong>"Your services"</strong>. <strong>No extra hop</strong> — the user goes straight to what they came for<span data-phase="strategic">. The connection now runs <strong>via Manage Account</strong>, not service-to-Defra-ID</span></div></div>
+    <div class="cell"><div class="chip" data-phase="tactical">Ongoing access via <strong>"Your services"</strong> on the Defra ID landing page — the <strong>dashboard is out of scope for Phase 1</strong></div><div class="chip" data-phase="strategic">Ongoing access still via <strong>"Your services"</strong> — with one sub-system there is <strong>no dashboard yet</strong>, so nothing changes for the user</div></div>
+    <div class="cell" data-user="additional"><div class="chip">OIDC client config — EPR Packaging is the redirect target</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Authenticated session established via <strong>Manage Account's single Defra ID connection</strong> — <strong>no second sign-in</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip">On <strong>enrolment</strong>, an <strong>OIDC redirect</strong> carries identity + acting-organisation + roles into <strong>EPR Packaging</strong> — the same handover ReEx got</div></div>
+    <div class="cell" data-user="additional"><div class="chip">From now on the <strong>W&amp;CE dashboard</strong> is available as an <em>additional</em> entry point alongside "Your services". <em>Open: link, not landing page — see the strategy note</em></div></div>
   </div>
 
   <!-- LANE: ReEx service inherits -->
@@ -317,10 +412,12 @@ footer a { color:var(--g-blue); }
     <div class="cell na">—</div>
     <div class="cell na">—</div>
     <div class="cell na">—</div>
-    <div class="cell" data-hub="defraid"><div class="chip"><span class="db db-inherit">Enrolment + handover</span> — the user <strong>adds ReEx</strong> to their Defra account ("Your services"). Now a <strong>registered relying party</strong>, ReEx receives its own OIDC handover and pulls <strong>identity + organisation (name, CRN, registered address) + role</strong> (e.g. Reprocessor / Exporter / Approved Person) via <strong>CustomerSync</strong> — all at once, pre-filled to confirm, nothing re-keyed</div></div>
-    <div class="cell na" data-hub="managewaste">—</div>
-    <div class="cell" data-hub="managewaste"><div class="chip"><span class="db db-inherit">Enrolment + handover</span> — the user <strong>adds ReEx</strong> from the <strong>Manage Waste dashboard</strong>. Now a <strong>registered relying party</strong>, ReEx receives its OIDC handover and pulls <strong>identity + organisation (name, CRN, registered address) + role</strong> via <strong>CustomerSync</strong>, plus the <strong>common W&amp;CE data</strong> the dashboard layer already holds — pre-filled to confirm, nothing re-keyed</div></div>
-    <div class="cell"><div class="chip"><strong>ReEx — organisation registration details.</strong> <strong>Confirm</strong> the inherited details<span data-hub="managewaste"> (common W&amp;CE data leveraged from the Manage Waste dashboard layer)</span>, then answer <strong>only</strong> the ReEx-specific delta — <strong>regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title</strong> — then accreditation, sites, evidence &amp; <strong>PRN/PERN</strong></div></div>
+    <div class="cell"><div class="chip"><span class="db db-inherit">Enrolment + handover</span> — the user <strong>adds ReEx</strong> to their Defra account ("Your services"). Now a <strong>registered relying party</strong>, ReEx receives its own OIDC handover and pulls <strong>identity + organisation (name, CRN, registered address) + role</strong> (e.g. Reprocessor / Exporter / Approved Person) via <strong>CustomerSync</strong> — all at once, pre-filled to confirm, nothing re-keyed</div></div>
+    <div class="cell"><div class="chip"><strong>ReEx — organisation registration details.</strong> <strong>Confirm</strong> the inherited details, then answer <strong>only</strong> the ReEx-specific delta — <strong>regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title</strong> — then accreditation, sites, evidence &amp; <strong>PRN/PERN</strong><span data-phase="tactical">. Registration &amp; regulator details are <strong>stored in ReEx pending approval</strong>; org data also lands in the W&amp;CE record</span><span data-phase="strategic">. Completing this registration is what <strong>creates the W&amp;CE organisation record</strong> — invisibly, as a by-product</span></div></div>
+    <div class="cell na" data-user="additional">—</div>
+    <div class="cell na" data-user="additional">—</div>
+    <div class="cell" data-user="additional"><div class="chip"><strong>ReEx is not involved in this journey</strong> — but it is affected. Both services now read the <strong>same organisation record</strong>, so a change made in either is reflected in the other: <strong>one source of truth, no divergence</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip">ReEx appears on the dashboard alongside EPR Packaging — each still owns its own accreditation, sites and PRN/PERN</div></div>
   </div>
 
 </div>
@@ -331,13 +428,17 @@ footer a { color:var(--g-blue); }
     <summary><span class="mm-tag">Model</span> Three layers — and why "Your Defra account" is the hub</summary>
     <div class="mm-body">
       <h3>Don't conflate the three layers</h3>
-      <p><strong>Identity</strong> (GOV.UK One Login, strategic / Government Gateway, today) authenticates the <em>person</em>. <strong>Defra ID — "Your Defra account"</strong> is the <em>account hub</em>: it links person ↔ organisation ↔ service access, roles and delegation. The <strong>service</strong> (ReEx, and other CE tools later) is a standalone app that trusts Defra ID for who-you-are, which-org and what-role.</p>
+      <p><strong>Identity</strong> (GOV.UK One Login) authenticates the <em>person</em>. <strong>Defra ID — "Your Defra account"</strong> is the <em>account hub</em>: it links person ↔ organisation ↔ service access, roles and delegation. The <strong>service</strong> (ReEx, and other CE tools later) is a standalone app that trusts Defra ID for who-you-are, which-org and what-role.</p>
       <p>A "Waste &amp; Circular dashboard" and the "Your Defra account" page sit at <em>different</em> layers. Defra ID <em>is</em> the hub — so the real question isn't "hub vs no hub", it's "do we need a domain-level home on top of it <em>yet</em>?"</p>
-      <h3>Open question — lean on Defra ID vs a Manage Waste layer</h3>
-      <p>Two options, shown side by side via the <strong>Account model</strong> toggle (top right) — <em>not</em> a recommendation. <strong>Lean on Defra ID</strong> — Defra ID owns identity, org and roles and lists the waste services directly under "Your services", so handover goes straight into the sub-service, no extra layer. <strong>Manage Waste layer</strong> — a CE domain service that owns participation &amp; routing and adds a <strong>Manage Waste dashboard phase</strong> (an <em>extra hop</em>) between handover and the sub-service; it would be a thin overlay on Defra ID, not a replacement.</p>
+      <h3>Tactical (P1) vs Strategic (P2) — the layer is invisible first</h3>
+      <p>Two <em>delivery phases</em>, shown side by side via the <strong>Delivery phase</strong> toggle (top right) — not two competing options. <strong>Tactical (P1)</strong> — ReEx owns the delivery, enrolment is per-service, roles stay in Defra ID / CIDM, and the <strong>W&amp;CE organisation record is populated but entirely invisible</strong>. No dashboard, no second sub-system. <strong>Strategic (P2)</strong> — Manage Account owns the organisation store, service registrations and roles behind a single Defra ID connection; the second sub-system is pre-populated and the dashboard appears.</p>
+      <p><strong>Why build an invisible layer in P1?</strong> Because the alternative — ReEx storing organisation data privately and migrating later — turns P2 into a data-migration problem instead of a switch-on. The layer costs little while invisible and de-risks the strategic step.</p>
+      <p><strong>Note the first-run journey is identical in both models.</strong> That is the point. The user came to register for ReEx; the account layer must never become a task they complete <em>before</em> reaching it. So in the Manage Account model the layer is built <strong>backstage</strong> at Steps 5–6 and the user is <em>never</em> asked to "add W&amp;CE" — the two toggles diverge only below the line of visibility, and then in the <strong>later, second sub-system</strong> column.</p>
+      <p>In <strong>Phase 2</strong> a second toggle appears — <strong>Registering</strong> — switching between the <strong>first-time</strong> journey (6 steps, ReEx) and the <strong>additional-service</strong> journey (4 steps, EPR Packaging). The second journey is much shorter because nothing about identity or the organisation needs doing again. It is hidden in Phase 1 because a second sub-system is explicitly out of tactical scope. Most of its screens <em>have not been designed yet</em> and are marked as such.</p>
+      <p><strong>Surfacing rule:</strong> the organisation record <em>always exists</em>; the <strong>dashboard</strong> is surfaced only when it has something to aggregate — i.e. when the organisation holds <strong>more than one</strong> sub-system registration. A single-service user never sees it and loses nothing. <em>(An earlier version of this artefact showed an up-front "add Waste &amp; Circular Economy service" step and a dashboard hop before ReEx — that has been retired: it put the account layer in front of the user's actual goal.)</em></p>
       <p style="background:#ecfeff;border:1px solid #67e8f9;border-left:4px solid #0891b2;border-radius:6px;padding:10px 13px;line-height:1.55">
-        <strong>Update · Tech Arch proposal (July 2026, draft).</strong> The programme is building the layer — a central <strong>Manage Account</strong> capability, delivered in phases: <strong>P1</strong> ReEx registration journey (roles stay in Defra ID / CIDM) → <strong>P2</strong> Manage Account owns the organisation store, service registrations and roles, with a <strong>single Defra ID connection via Manage Account</strong> (services stop connecting to Defra ID directly) → <strong>P3</strong> an identity broker. The split becomes <strong>Defra ID = identity &amp; proofing (Companies House); Manage Account = authorisation source of truth</strong>. So the backend "is there a layer?" question is answered — <em>yes</em> — and the <strong>Manage Waste layer</strong> toggle option is that layer's data-ownership shape. The <em>cross-regime dashboard</em> question below is still open and separate. Regulators sign in via <strong>Microsoft Entra ID</strong> (per-service, all phases), not Defra ID. Source: <code>insights/TA-proposal.md</code>.</p>
-      <p><strong>Hypothesis to test:</strong> that "Your services" on Defra ID is a sufficient home and no Manage Waste layer is needed at MVP. Signals that would challenge it — to explore in research, not decide here:</p>
+        <strong>Update · Tech Arch proposal (July 2026, draft).</strong> The programme is building the layer — a central <strong>Manage Account</strong> capability, delivered in phases: <strong>P1</strong> ReEx registration journey (roles stay in Defra ID / CIDM) → <strong>P2</strong> Manage Account owns the organisation store, service registrations and roles, with a <strong>single Defra ID connection via Manage Account</strong> (services stop connecting to Defra ID directly) → <strong>P3</strong> an identity broker. The split becomes <strong>Defra ID = identity &amp; proofing (Companies House); Manage Account = authorisation source of truth</strong>. So the backend "is there a layer?" question is answered — <em>yes</em> — and the <strong>Manage Account layer</strong> toggle option is that layer's data-ownership shape. What remains open is not <em>whether</em> the layer exists but <em>when it becomes visible</em> — answered here by the surfacing rule (second sub-system), and still to be tested with users. Regulators sign in via <strong>Microsoft Entra ID</strong> (per-service, all phases), not Defra ID. Source: <code>insights/TA-proposal.md</code>.</p>
+      <p><strong>Hypothesis to test:</strong> that "Your services" on Defra ID is a sufficient home for a <em>single</em>-sub-system organisation, and the dashboard is only earned at the second. Signals that would challenge it — to explore in research, not decide here:</p>
       <ul>
         <li><strong>Cross-regime aggregation</strong> — a user obligated under packaging <em>and</em> batteries wants one combined view of obligations, deadlines and status. Defra ID lists services; it doesn't aggregate their content.</li>
         <li><strong>Cross-service tasks that belong to no single tool</strong> — "which regimes am I in scope for?", a combined compliance calendar, cross-regime notifications.</li>
@@ -362,8 +463,8 @@ footer a { color:var(--g-blue); }
   <details class="mm">
     <summary><span class="mm-tag">Data</span> What Defra ID captures once — the schema the service inherits</summary>
     <div class="mm-body">
-      <h3>1 · Identity (Government Gateway / One Login)</h3>
-      <p>Email (unique identifier; receives activation codes) · Full name (middle names optional) · Password (10+ chars) · Government Gateway user ID (up to 12 characters).</p>
+      <h3>1 · Identity (GOV.UK One Login)</h3>
+      <p>Email (unique identifier; receives verification codes) · Password · MFA method and mobile. One Login issues a subject identifier — it holds <em>no</em> name, organisation or address.</p>
       <h3>2 · Personal — "About you"</h3>
       <p>Account type (Individual / Business) · First &amp; last name · Telephone · a <strong>Memorable word</strong> (8–32 alphanumeric) <em>or</em> security word (6–12 chars) with a Hint question (≤100 chars).</p>
       <h3>3 · Address object (reusable — personal, business &amp; charity)</h3>
@@ -379,34 +480,45 @@ footer a { color:var(--g-blue); }
 
 <footer>
   <strong>Defra ID · account-to-service journey · exploration.</strong>
-  Maps an end-to-end user journey from creating an account to enrolling &amp; landing on <strong>ReEx</strong> (TA proposal Phase 1), using Defra ID's existing architecture. Built from <code>insights/initialflow.md</code> and <code>insights/data.md</code>. Toggle the <strong>identity provider</strong> to compare Government Gateway (today) with GOV.UK One Login (strategic direction) — Defra ID abstracts the choice, so the service is unaffected.
+  Maps an end-to-end user journey from creating an account to enrolling &amp; landing on <strong>ReEx</strong> (TA proposal Phase 1), using Defra ID's existing architecture. Built from <code>insights/initialflow.md</code> and <code>insights/data.md</code>. Identity is <strong>GOV.UK One Login</strong> throughout — Defra ID abstracts the identity provider, so the service is unaffected by that choice.
   This is a discovery artefact, not a system spec; the TO-BE service blueprints are intentionally <em>not</em> updated here. User needs are assumptions pending direct UR.
 </footer>
 
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 <script>
-/* ─── Identity-provider toggle (Government Gateway / GOV.UK One Login) ─── */
-function setIdp(idp) {
-  const isOne = idp === 'onelogin';
-  document.body.classList.toggle('idp-onelogin', isOne);
-  document.body.classList.toggle('idp-gg', !isOne);
-  const g = document.getElementById('idp-gg');
-  const o = document.getElementById('idp-onelogin');
-  g.classList.toggle('on', !isOne); g.setAttribute('aria-pressed', String(!isOne));
-  o.classList.toggle('on', isOne);  o.setAttribute('aria-pressed', String(isOne));
-  if (window.location.hash !== '#' + idp) history.replaceState(null, '', '#' + idp);
+/* ─── Screenshot toggle (Screen lane thumbnails) ─── */
+function setShots(show) {
+  document.body.classList.toggle('shots-on', show);
+  document.body.classList.toggle('shots-off', !show);
+  const on = document.getElementById('shots-on');
+  const off = document.getElementById('shots-off');
+  on.classList.toggle('on', show);   on.setAttribute('aria-pressed', String(show));
+  off.classList.toggle('on', !show); off.setAttribute('aria-pressed', String(!show));
 }
-if (window.location.hash === '#onelogin') setIdp('onelogin');
 
-/* ─── Account-model toggle (Lean on Defra ID / Manage Waste layer) ─── */
-function setHub(mode) {
-  const isMW = mode === 'managewaste';
-  document.body.classList.toggle('hub-managewaste', isMW);
-  document.body.classList.toggle('hub-defraid', !isMW);
-  const d = document.getElementById('hub-defraid');
-  const m = document.getElementById('hub-managewaste');
-  d.classList.toggle('on', !isMW); d.setAttribute('aria-pressed', String(!isMW));
-  m.classList.toggle('on', isMW);  m.setAttribute('aria-pressed', String(isMW));
+/* ─── Delivery-phase toggle (Tactical P1 / Strategic P2) ─── */
+function setPhase(mode) {
+  const isStrategic = mode === 'strategic';
+  document.body.classList.toggle('phase-strategic', isStrategic);
+  document.body.classList.toggle('phase-tactical', !isStrategic);
+  const t = document.getElementById('phase-tactical');
+  const s = document.getElementById('phase-strategic');
+  t.classList.toggle('on', !isStrategic); t.setAttribute('aria-pressed', String(!isStrategic));
+  s.classList.toggle('on', isStrategic);  s.setAttribute('aria-pressed', String(isStrategic));
+  // A 2nd sub-system only exists in P2 — dropping back to tactical resets the user type,
+  // otherwise the canvas would be left showing a journey this phase doesn't deliver.
+  if (!isStrategic) setUser('first');
+}
+
+/* ─── User-type toggle (first-time ReEx / additional service) — P2 only ─── */
+function setUser(type) {
+  const isAdditional = type === 'additional';
+  document.body.classList.toggle('user-additional', isAdditional);
+  document.body.classList.toggle('user-first', !isAdditional);
+  const f = document.getElementById('user-first');
+  const a = document.getElementById('user-additional');
+  f.classList.toggle('on', !isAdditional); f.setAttribute('aria-pressed', String(!isAdditional));
+  a.classList.toggle('on', isAdditional);  a.setAttribute('aria-pressed', String(isAdditional));
 }
 
 /* ─── Copy a lane's steps to the clipboard in left→right order (for Mural etc.) ─── */

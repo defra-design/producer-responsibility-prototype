@@ -7,7 +7,7 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--font:'GDS Transport',Arial,system-ui,sans-serif;--ink:#0b0c0c;--muted:#505a5f;--line:#dbe1e7;
-  --gov:#1d3b53;--auth:#4c2c92;--defra:#00703c;--reex:#0f766e;
+  --gov:#1d3b53;--auth:#4c2c92;--defra:#00703c;--reex:#0f766e;--dash:#6d28d9;
   --cap:#1d70b8;--surf:#00703c;--reask:#b3600b;--pre:#00703c;
   --col:220px;--lbl:150px}
 body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
@@ -27,11 +27,16 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 .pband .sp{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:5;background:#eceef0}
 .pseg{color:#fff;padding:9px 14px;border-right:2px solid #eceef0;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
 .pseg small{font-weight:400;opacity:0.85;font-size:11px}
-.pseg.gov{background:var(--gov)}.pseg.auth{background:var(--auth)}.pseg.defra{background:var(--defra)}.pseg.reex{background:var(--reex)}
+.pseg.gov{background:var(--gov)}.pseg.auth{background:var(--auth)}.pseg.defra{background:var(--defra)}.pseg.reex{background:var(--reex)}.pseg.dash{background:var(--dash)}
 .lane{display:flex;align-items:stretch}
 .lbl{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:4;background:#f6f8fa;border-right:2px solid #cfd6dd;border-bottom:1px solid var(--line);padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;display:flex;align-items:center}
 .cell{flex:0 0 var(--col);width:var(--col);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;background:#fff}
-.cell.gov{background:#f4f7fa}.cell.auth{background:#faf8ff}.cell.defra{background:#f5fbf7}.cell.reex{background:#f3faf9}
+.cell.gov{background:#f4f7fa}.cell.auth{background:#faf8ff}.cell.defra{background:#f5fbf7}.cell.reex{background:#f3faf9}.cell.dash{background:#f7f4ff}
+/* placeholder for a screen that has not been designed yet */
+.missing{width:100%;height:150px;border:2px dashed var(--grey2,#b1b4b6);border-radius:5px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;gap:5px;padding:10px;font-size:11.5px;font-weight:700;color:#6b7280;
+  background:repeating-linear-gradient(45deg,#fafafa,#fafafa 7px,#f1f1f1 7px,#f1f1f1 14px)}
+.missing span{font-weight:400;font-size:10.5px;line-height:1.3;color:#7b828a}
 /* step header */
 .sh .cell{padding:8px 10px}
 .sh .n{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#334155;border-radius:4px;padding:1px 6px;margin-bottom:4px}
@@ -52,6 +57,8 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 .c-reask{background:#fbeeda;color:var(--reask)}
 .c-pre{background:#e4f2ea;color:var(--pre)}
 .c-align{background:#efe7fb;color:#5b21b6}
+.c-tact{background:#e0f2fe;color:#075985}
+.c-strat{background:#f3e8ff;color:#6b21a8}
 .empty{color:#c3c9cf;font-size:16px;align-self:center;margin:auto}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:2px 22px 0;font-size:12px;color:var(--muted);align-items:center}
 .legend .chip{cursor:default}
@@ -66,11 +73,14 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
     <p>The primary journey walked screen-by-screen — from the <strong>GOV.UK service start page</strong> and the <strong>“how do you want to sign in?”</strong> chooser, through <strong>GOV.UK One Login</strong> (auth), into <strong>Defra ID</strong> (account, amended screens) and on to <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. Screenshots are thumbnails — click to open full size.</p>
   </div>
   <div class="bar">
-    <div class="tg"><span class="tg-l">One Login phase</span>
+    <div class="tg" id="ol-group"><span class="tg-l">One Login phase</span>
       <span class="seg"><button id="ol-on" class="on" onclick="setOL(true)">Show</button><button id="ol-off" onclick="setOL(false)">Hide</button></span>
     </div>
-    <div class="tg"><span class="tg-l">ReEx data</span>
-      <span class="seg"><button id="v-asis" class="on" onclick="setView('asis')">AS-IS · re-asked</button><button id="v-tobe" onclick="setView('tobe')">TO-BE · CustomerSync</button></span>
+    <div class="tg"><span class="tg-l">Phase</span>
+      <span class="seg"><button id="v-nocs" class="on" onclick="setView('nocs')">Tactical P1 · No CS</button><button id="v-tactical" onclick="setView('tactical')">Tactical P1 · CustomerSync</button><button id="v-strategic" onclick="setView('strategic')">Strategic P2 · W&amp;CE record</button></span>
+    </div>
+    <div class="tg" id="ut-group"><span class="tg-l">Registering</span>
+      <span class="seg"><button id="u-first" class="on" onclick="setUser('first')">First time · ReEx</button><button id="u-additional" onclick="setUser('additional')">Additional service · EPR Packaging</button></span>
     </div>
   </div>
 </div>
@@ -80,10 +90,11 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 <div class="scroll"><div class="board" id="board"></div></div>
 
 <div class="foot">
-  <p><strong>Phases &amp; ownership.</strong> The journey starts on a <strong>GOV.UK service start page</strong> and a Defra <strong>“how do you want to sign in?”</strong> chooser (One Login / Government Gateway) — both sit <em>before</em> One Login. <strong>One Login</strong> then captures <em>only</em> email · password · MFA/mobile (no name, org or address). <strong>Defra ID</strong> (amended screens) captures identity + organisation once — the person’s name (One Login holds only the email), personal address, account type, the organisation via <strong>Companies House</strong> (name &amp; registered address pulled, not typed), and a separate <strong>organisation contact</strong>. <strong>ReEx</strong> is the service — in <strong>TO-BE</strong> it pulls the held person + organisation record via <span style="color:var(--pre);font-weight:700">CustomerSync</span> and only asks what's genuinely new. The account layer maps to the real <code>insights/customer-sync.md</code> schema (Contact · Organisation · Address).</p>
+  <p><strong>Phases &amp; ownership.</strong> The journey starts on a <strong>GOV.UK service start page</strong> and a Defra <strong>“how do you want to sign in?”</strong> chooser (One Login / Government Gateway) — both sit <em>before</em> One Login. <strong>One Login</strong> then captures <em>only</em> email · password · MFA/mobile (no name, org or address). <strong>Defra ID</strong> (amended screens) captures identity + organisation once — the person’s name (One Login holds only the email), personal address, account type, the organisation via <strong>Companies House</strong> (name &amp; registered address pulled, not typed), and a separate <strong>organisation contact</strong>. <strong>ReEx</strong> is the service — with <span style="color:var(--pre);font-weight:700">CustomerSync</span> it pulls the held person + organisation record and only asks what's genuinely new; <strong>without it</strong> (the <em>No CS</em> view) it re-asks what the account already holds, as the form does today. The account layer maps to the real <code>insights/customer-sync.md</code> schema (Contact · Organisation · Address).</p>
   <p style="margin-top:8px"><strong>Alignment opportunities (<span style="color:#5b21b6">⇄</span>).</strong> Beyond straight re-asks, some fields are captured in <em>slightly different shapes</em> — Defra ID stores <strong>first + last name</strong> but ReEx asks a single <strong>full name</strong>; ReEx asks a <strong>trading name</strong> the Defra ID Companies House record doesn't hold; and ReEx's single <strong>email / telephone</strong> is ambiguous against Defra ID's login-email vs business-email and personal vs business phone. Aligning these formats (or agreeing mapping rules) removes re-keying and mismatch <em>even where the data is inherited</em>.</p>
   <p style="margin-top:8px"><strong>Branches not shown as columns:</strong> Defra ID — “no CRN” routes to <em>charity / sole trader → business name → postcode → address</em> instead of the Companies House lookup. ReEx exits — <em>registered charity → exempt</em>, and <em>not reprocessing/exporting → not required to register</em>. Partnership adds a “partner names” loop.</p>
-  <p style="margin-top:8px">Built from the screen sets in <code>insights/screens/</code>. Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>.</p>
+  <p style="margin-top:8px"><strong>Tactical vs strategic.</strong> <strong>P1</strong> is what gets built now — ReEx owns the registration journey, enrolment is per-service, roles stay in Defra ID / CIDM, and organisation data lands in the W&amp;CE organisation record where <em>nothing yet reads it</em>. <strong>P2</strong> is where that record earns its keep: Manage Account owns it, a second sub-system inherits it, and the dashboard appears. Building the record in P1 is what stops P2 becoming a data-migration problem.</p>
+  <p style="margin-top:8px">Built from the screen sets in <code>insights/screens/</code>. Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> and the <a href="DEFRA-ID_manage-account-strategy.html">Manage Account strategy</a>.</p>
 </div>
 
 <script>
@@ -119,7 +130,9 @@ const SCREENS = [
   {ph:'defra', t:'Confirm Companies House details', im:AM+'/07 -organisation/07.3 Org (3).png', surf:['business name + registered address (from Companies House) — confirm, not typed']},
   {ph:'defra', t:'Organisation contact details', im:AM+'/07 -organisation/07.7 Org (7).png', cap:['organisation phone','organisation email'], align:['business contact (“a way to reach the org if you leave”) — distinct from the login email & personal phone; map carefully to ReEx’s single “submitter” contact']},
   {ph:'defra', t:'Check your answers', im:AM+'/07 -organisation/07.8 Confirmation - new org.png', surf:['full account — email · name · personal phone · account type · CRN · business name · registered address · business email · business phone']},
-  {ph:'defra', t:'Defra account created', im:AM+'/08 - Confirmation - new org (1).png', surf:['account created + confirmation email → continue to the service']},
+  {ph:'defra', t:'Defra account created', im:AM+'/08 - Confirmation - new org (1).png', surf:['account created + confirmation email → continue to the service'],
+    tact:['per-service enrolment — a ReEx enrolment is added; roles stay in Defra ID / CIDM'],
+    strat:['adding ReEx also enrols the org in W&CE — domain-level, behind the scenes; the user is never asked to “add W&CE”']},
 
   {ph:'reex', t:'Which UK regulator?', f:REEX,k:3, cap:['regulator (EA/NIEA/SEPA/NRW)']},
   {ph:'reex', t:'Form guidance', f:REEX,k:5, surf:['guidance (~15 min)']},
@@ -132,14 +145,40 @@ const SCREENS = [
   {ph:'reex', t:'Partnership?', f:REEX,k:16, cap:['partnership type']},
   {ph:'reex', t:'Partner names', f:REEX,k:17, cap:['partner name','partner type']},
   {ph:'reex', t:'Your contact details', f:REEX,k:19, cap:['job title'], reask:['name','email','telephone'], align:['“full name” vs Defra ID first + last — align the name format','which email? One Login (login) vs Defra ID business email — define the source','which phone? Defra ID holds personal + business — map one to submitter']},
-  {ph:'reex', t:'Check your answers', f:REEX,k:20, surf:['submission → pending regulator approval']},
+  {ph:'reex', t:'Check your answers', f:REEX,k:20, surf:['submission → pending regulator approval'],
+    tact:['registration & regulator details stored in ReEx pending approval','org data also written to the W&CE organisation record — invisible, nothing surfaced to the user'],
+    strat:['the W&CE organisation record is now the single source of truth — edits here write through','a 2nd sub-system (EPR Packaging) inherits this data, and only then does the W&CE dashboard appear']},
 ];
-const PH = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
+// ── Additional-service journey (P2 only): someone who already has an account
+//    coming back to register a SECOND service. Most screens don't exist yet.
+const ADDITIONAL = [
+  {ph:'gov', t:'GOV.UK — EPR Packaging start page', missing:true, surf:['service guidance · “Start now”'],
+    strat:['assumed to follow the same start-page pattern as ReEx']},
+  {ph:'auth', t:'Sign in', f:OL,k:3, surf:['existing GOV.UK One Login — sign in + MFA'],
+    strat:['no account to create — this is a returning user']},
+  {ph:'defra', t:'Defra ID — nothing new needed', missing:true,
+    surf:['no new person or organisation record','no Companies House re-check'],
+    strat:['the person ↔ organisation link made the first time is reused']},
+  {ph:'reex', t:'EPR Packaging — organisation details', missing:true,
+    reask:['organisation name','company number (CRN)','registered address','organisation contact'],
+    strat:['pre-filled from the W&CE organisation record — confirm, don’t retype']},
+  {ph:'reex', t:'EPR Packaging — service questions', missing:true,
+    cap:['producer size','packaging activity','nation','tonnage obligations'],
+    strat:['the genuine delta — only what EPR Packaging needs and nobody else holds']},
+  {ph:'reex', t:'Check your answers', missing:true, surf:['submission → EPR Packaging registration']},
+  {ph:'dash', t:'W&CE dashboard', missing:true,
+    surf:['your services · organisation details · add a service'],
+    strat:['appears only now — two services means there is something to bring together','the one genuinely new screen this journey needs']},
+];
 
-let showOL=true, view='asis';
+const PH_FIRST = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
+const PH_ADD   = {gov:{n:'GOV.UK — find the service', d:'start page', cls:'gov'}, auth:{n:'Sign in', d:'account already exists', cls:'auth'}, defra:{n:'Defra ID / Manage Account', d:'nothing new needed', cls:'defra'}, reex:{n:'EPR Packaging — registration', d:'the second service', cls:'reex'}, dash:{n:'W&amp;CE dashboard', d:'appears at two services', cls:'dash'}};
+
+let showOL=true, view='nocs', user='first';
 // When One Login is HIDDEN, collapse its 8 screens into one summarised diagram (03 - ONE LOGIN.png)
 const OL_SUMMARY = {ph:'auth', t:'GOV.UK One Login — summary', im:AM+'/03 - ONE LOGIN.png', wide:true, surf:['summarised create / sign-in — email → code → password → MFA → mobile → created','click to open the full flow']};
 const visible = ()=>{
+  if(user==='additional') return ADDITIONAL;   // returning user — single sign-in screen, no collapse
   if(showOL) return SCREENS;
   const out=[]; let done=false;
   for(const s of SCREENS){ if(s.ph==='auth'){ if(!done){ out.push(OL_SUMMARY); done=true; } } else out.push(s); }
@@ -151,17 +190,25 @@ function chips(s){
   (s.cap||[]).forEach(x=> out+=`<span class="chip c-cap">${x}</span>`);
   (s.align||[]).forEach(x=> out+=`<span class="chip c-align">⇄ ${x}</span>`);
   if(s.reask){
-    if(view==='asis') s.reask.forEach(x=> out+=`<span class="chip c-reask">⚠ ${x} — re-asked (held by Defra ID)</span>`);
-    else { s.reask.forEach(x=> out+=`<span class="chip c-pre">${x} — pre-filled · CustomerSync</span>`); (s.tobe||[]).forEach(x=> out+=`<span class="chip c-pre">${x}</span>`); }
+    if(view==='nocs') s.reask.forEach(x=> out+=`<span class="chip c-reask">⚠ ${x} — re-asked (held by Defra ID)</span>`);
+    else {
+      // P1 pre-fills straight from Defra ID via CustomerSync; P2 reads the W&CE organisation record
+      const from = view==='tactical' ? 'pre-filled · CustomerSync' : 'pre-filled · W&CE record';
+      s.reask.forEach(x=> out+=`<span class="chip c-pre">${x} — ${from}</span>`);
+      (s.tobe||[]).forEach(x=> out+=`<span class="chip c-pre">${x}</span>`);
+    }
   }
   (s.surf||[]).forEach(x=> out+=`<span class="chip c-surf">${x}</span>`);
+  if(view==='tactical') (s.tact||[]).forEach(x=> out+=`<span class="chip c-tact">◆ ${x}</span>`);
+  if(view==='strategic') (s.strat||[]).forEach(x=> out+=`<span class="chip c-strat">◆ ${x}</span>`);
   return out || '<span class="empty">—</span>';
 }
 
 function render(){
   const list = visible();
+  const PH = user==='additional' ? PH_ADD : PH_FIRST;
   // phase band
-  const order = ['gov','auth','defra','reex'].filter(p=>list.some(s=>s.ph===p));
+  const order = ['gov','auth','defra','reex','dash'].filter(p=>list.some(s=>s.ph===p));
   let band = `<div class="pband"><div class="sp"></div>`;
   order.forEach(p=>{ const w = list.filter(s=>s.ph===p).length; band += `<div class="pseg ${PH[p].cls}" style="flex:0 0 calc(var(--col) * ${w});width:calc(var(--col) * ${w})">${PH[p].n} <small>· ${PH[p].d}</small></div>`; });
   band += `</div>`;
@@ -171,7 +218,11 @@ function render(){
   sh += `</div>`;
   // screenshots
   let shot = `<div class="lane shot"><div class="lbl">Screen</div>`;
-  list.forEach(s=>{ const u=s.im?img(s.im):src(s.f,s.k); shot += `<div class="cell ${s.ph}${s.wide?' wide':''}"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a></div>`; });
+  list.forEach(s=>{
+    if(s.missing){ shot += `<div class="cell ${s.ph}"><div class="missing">Screen not yet designed<span>${s.t}</span></div></div>`; return; }
+    const u=s.im?img(s.im):src(s.f,s.k);
+    shot += `<div class="cell ${s.ph}${s.wide?' wide':''}"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a></div>`;
+  });
   shot += `</div>`;
   // data
   let data = `<div class="lane data"><div class="lbl">Data captured / surfaced</div>`;
@@ -181,20 +232,35 @@ function render(){
   document.getElementById('board').innerHTML = band + sh + shot + data;
 
   const reasks = SCREENS.filter(s=>s.reask).reduce((a,s)=>a+s.reask.length,0);
-  document.getElementById('note').innerHTML = view==='asis'
-    ? `<strong>AS-IS.</strong> ReEx re-asks <strong>${reasks}</strong> fields the account already holds and Companies House already validated (amber ⚠). Flip <em>ReEx data</em> to <strong>TO-BE</strong> to see them pre-filled via CustomerSync.`
-    : `<strong>TO-BE.</strong> ReEx pulls the held organisation + person record via <strong>CustomerSync</strong> and shows it to confirm — the ${reasks} amber re-asks turn green. ReEx then only asks its genuinely new fields (regulator, activity, sites, partnership, job title).`;
-  document.getElementById('v-asis').classList.toggle('on',view==='asis');
-  document.getElementById('v-tobe').classList.toggle('on',view==='tobe');
+  const NOTE = {
+    nocs: `<strong>Tactical · Phase 1 — without CustomerSync.</strong> If ReEx cannot read the held record, it has to <strong>re-ask ${reasks}</strong> fields the account already holds and Companies House already validated (amber ⚠) — which is also exactly what the form does <em>today</em>. This is the fallback if CustomerSync turns out not to expose organisation data. Flip to <strong>Tactical P1 · CustomerSync</strong> to see them pre-filled.`,
+    tactical: `<strong>Tactical · Phase 1 — with CustomerSync.</strong> ReEx pulls the held organisation + person record via <strong>CustomerSync</strong> and shows it to confirm — the ${reasks} amber re-asks turn green. ReEx then only asks its genuinely new fields (regulator, activity, sites, partnership, job title). Organisation data is <em>also</em> written to the <strong>W&CE organisation record</strong> — entirely invisible: no dashboard, no second sub-system.`,
+    strategic: `<strong>Strategic · Phase 2 — where it goes.</strong> <strong>Manage Account</strong> owns the W&CE organisation record, so the same fields are pre-filled <em>from the record</em> rather than service-by-service. The payoff is the <strong>second</strong> sub-system: EPR Packaging inherits the same organisation data, and only then does the <strong>W&CE dashboard</strong> appear. Screens below are still ReEx — EPR Packaging is not yet designed.`
+  };
+  const missing = list.filter(s=>s.missing).length;
+  document.getElementById('note').innerHTML = user==='additional'
+    ? `<strong>Additional service · Phase 2 only.</strong> Someone who <em>already</em> has an account coming back to register a <strong>second</strong> service. No account to create, no organisation to set up, no Companies House re-check — their organisation details are pre-filled from the <strong>W&CE organisation record</strong>, and the dashboard appears because they now have two services. <strong>${missing} of ${list.length} screens have not been designed yet</strong> and are shown as placeholders.`
+    : NOTE[view];
+  document.getElementById('v-nocs').classList.toggle('on',view==='nocs');
+  document.getElementById('v-tactical').classList.toggle('on',view==='tactical');
+  document.getElementById('v-strategic').classList.toggle('on',view==='strategic');
   document.getElementById('ol-on').classList.toggle('on',showOL);
   document.getElementById('ol-off').classList.toggle('on',!showOL);
+  document.getElementById('u-first').classList.toggle('on',user==='first');
+  document.getElementById('u-additional').classList.toggle('on',user==='additional');
+  // The additional-service journey only exists in P2; the One Login detail is
+  // irrelevant to a returning user, so that toggle steps aside.
+  document.getElementById('ut-group').style.display = view==='strategic' ? '' : 'none';
+  document.getElementById('ol-group').style.display = user==='additional' ? 'none' : '';
 }
 function setOL(b){ showOL=b; render(); }
-function setView(v){ view=v; render(); }
+function setView(v){ view=v; if(v!=='strategic') user='first'; render(); }
+function setUser(u){ user=u; render(); }
 document.getElementById('legend').innerHTML = '<span class="tg-l" style="color:var(--muted)">Key</span>'
   + '<span class="chip c-cap">captured (new)</span><span class="chip c-surf">surfaced / shown</span>'
-  + '<span class="chip c-reask">⚠ re-asked (already held)</span><span class="chip c-pre">pre-filled · CustomerSync</span>'
-  + '<span class="chip c-align">⇄ alignment opportunity (reduce re-keying)</span>';
+  + '<span class="chip c-reask">⚠ re-asked (already held)</span><span class="chip c-pre">pre-filled (P1 CustomerSync · P2 W&CE record)</span>'
+  + '<span class="chip c-align">⇄ alignment opportunity (reduce re-keying)</span>'
+  + '<span class="chip c-tact">◆ tactical (P1) only</span><span class="chip c-strat">◆ strategic (P2) only</span>';
 render();
 </script>
 </body>
