@@ -99,7 +99,7 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
   </div>
   <div class="bar">
     <div class="tg" id="ut-group"><span class="tg-l">Registering</span>
-      <span class="seg"><button id="u-first" class="on" onclick="setUser('first')">First time · ReEx</button><button id="u-additional" onclick="setUser('additional')">Additional service · EPR Packaging</button></span>
+      <span class="seg"><button id="u-first" class="on" onclick="setUser('first')">New operator · ReEx</button><button id="u-additional" onclick="setUser('additional')">Additional service · EPR Packaging</button></span>
     </div>
   </div>
 </div>
@@ -175,6 +175,12 @@ const SCREENS = [
   {ph:'reex', t:'Partner names', f:REEX,k:17, cap:['partner name','partner type']},
   {ph:'reex', t:'Your contact details', f:REEX,k:19, cap:['job title'], reask:['name','email','telephone'], align:['“full name” vs Defra ID first + last — align the name format','which email? One Login (login) vs Defra ID business email — define the source','which phone? Defra ID holds personal + business — map one to submitter'],
     warn:['Companies House does NOT hold these — so if the user corrects one here, can the service WRITE BACK to the held record, or does it diverge?','This is where the single-source-of-truth rule actually bites — unresolved']},
+  {ph:'reex', t:'Approved person', missing:true, plabel:'On the registration — not captured here',
+    cap:['approved person — name & role (the person legally accountable for the registration)'],
+    strat:['a people-shaped registration field — see “the delta is not only operational” in the strategy note','open: held once at the account layer and reused across services, or captured per service?']},
+  {ph:'reex', t:'Delegated person', missing:true, plabel:'On the registration — not captured here',
+    cap:['delegate — name & the permissions they are granted to act for the approved person'],
+    strat:['who may act on the approved person’s behalf (e.g. submit, or sign PRNs/PERNs)','same open question: an account-layer role reused across services, or per-service?']},
   {ph:'reex', t:'Check your answers', f:REEX,k:20, surf:['submission → pending regulator approval'],
     strat:['registration & regulator details stored in ReEx pending approval','org data also lands in the W&CE organisation record — invisible, nothing surfaced to the user','a 2nd service inherits that record, and only then is the W&CE view worth surfacing']},
 ];
@@ -215,7 +221,7 @@ const ADDITIONAL = [
     strat:['⚠ design indicative','Companies House is master — the layer displays and re-pulls, it does not edit. The proofing chain is preserved','so write-back is only a live question for fields Companies House does NOT hold — trading name, contacts, activities']},
 ];
 
-const PH_FIRST = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'ReEx — organisation registration details', d:'service', cls:'reex'}};
+const PH_FIRST = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'Record reprocessed or exported packaging waste', d:'new operator · registration details', cls:'reex'}};
 // No 'auth' phase here: a returning user signs straight in to Defra ID — the
 // GOV.UK One Login create flow belongs to the first-time journey only.
 // W&CE appears twice (add a service, then manage) so it needs two keys to keep
@@ -271,7 +277,7 @@ function render(){
   // screenshots
   let shot = `<div class="lane shot"><div class="lbl">Screen</div>`;
   list.forEach(s=>{
-    if(s.missing){ shot += `<div class="cell ${s.ph}"><div class="missing">Screen not yet designed<span>${s.t}</span></div></div>`; return; }
+    if(s.missing){ shot += `<div class="cell ${s.ph}"><div class="missing">${s.plabel||'Screen not yet designed'}<span>${s.t}</span></div></div>`; return; }
     const u=s.im?img(s.im):src(s.f,s.k);
     // a screen with `modal` opens the detail overlay instead of the raw image
     const a = s.modal
@@ -291,7 +297,7 @@ function render(){
   const missing = list.filter(s=>s.missing).length;
   document.getElementById('note').innerHTML = user==='additional'
     ? `<strong>Additional service.</strong> Someone who <em>already</em> has an account coming back to enrol for a <strong>second</strong> service — <strong>EPR Packaging as an example</strong>; the same shape fits Batteries EPR, DWT or any other. They enter via a <strong>GOV.UK start page</strong>, sign straight in to Defra ID with <strong>no One Login step</strong>, and their organisation details are shown to <strong>confirm, not re-key</strong>. It ends when they land in their <strong>service account</strong>; the annual registration is not drawn here, though the shared layer keeps working — that yearly registration (org/registration data + POM data + fee) <strong>reuses the W&CE organisation record</strong> each year. The <strong>W&CE screens are indicative, not the proposed design</strong>. <strong>${missing} of ${list.length} screens still missing</strong> (placeholders).`
-    : `<strong>First-time registration · ReEx.</strong> The full journey, screen by screen. <strong>CustomerSync is assumed to work</strong> — anything the account already holds is shown <strong>pre-filled to confirm</strong> rather than re-asked, which is ${reasks} fields on the ReEx form. What is <em>not</em> assumed is <strong>write-back</strong>: see the red <strong>?</strong> notes in the data lane. <strong>GOV.UK One Login is one column</strong> — click it to open all 8 of its screens.`;
+    : `<strong>New operator · Record reprocessed or exported packaging waste.</strong> A reprocessor or exporter registering for the first time, screen by screen. <strong>CustomerSync is assumed to work</strong> — anything the account already holds is shown <strong>pre-filled to confirm</strong> rather than re-asked, which is ${reasks} fields on the ReEx form. What is <em>not</em> assumed is <strong>write-back</strong>: see the red <strong>?</strong> notes in the data lane. <strong>GOV.UK One Login is one column</strong> — click it to open all 8 of its screens.`;
   document.getElementById('u-first').classList.toggle('on',user==='first');
   document.getElementById('u-additional').classList.toggle('on',user==='additional');
 }
