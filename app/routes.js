@@ -31,5 +31,8 @@ router.use('/v2', require("./routes/v2.js"));
 router.use('/testing', require("./routes/testing.js"));
 router.use('/3r', require("./routes/3r.js"));
 
+// DEFRA ID — ReEx registration prototype (registration details + approved person)
+router.use('/defra-id', require("./routes/defra-id.js"));
+
 
 require("./routes/csoc.js");

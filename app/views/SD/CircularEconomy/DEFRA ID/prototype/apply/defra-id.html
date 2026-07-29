@@ -1,0 +1,40 @@
+{% extends "SD/CircularEconomy/DEFRA ID/prototype/_layout.html" %}
+{% set heading = "Create your Defra account" %}
+{% set back = "/defra-id/apply/one-login" %}
+{% set imgBase = "/SD/CircularEconomy/DEFRA%20ID/insights/screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/" %}
+
+{% block content %}
+<style>
+  .oos{ background:#f3f2f1; border-left:5px solid #505a5f; padding:12px 16px; margin-bottom:20px; font-size:16px; }
+  .montage{ display:flex; gap:12px; overflow-x:auto; padding:6px 2px 14px; margin-bottom:10px; }
+  .montage figure{ flex:0 0 200px; margin:0; }
+  .montage a{ display:block; border:1px solid #b1b4b6; border-radius:4px; overflow:hidden; background:#fff; }
+  .montage a:hover{ border-color:#1d70b8; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .montage img{ display:block; width:100%; height:150px; object-fit:cover; object-position:top; }
+  .montage figcaption{ font-size:13px; color:#505a5f; padding:6px 4px 0; }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <div class="govuk-grid-column-two-thirds govuk-!-padding-left-0">
+      <p class="govuk-body">As it is their first Defra service, the user creates a Defra account: their personal details, then the organisation, validated against Companies House. This happens once and is reused for every future service.</p>
+      <div class="oos"><strong>Out of scope for this prototype.</strong> These screens already exist (the amended Defra ID account journey). Skip to continue to the service.</div>
+    </div>
+
+    <div class="montage">
+      <figure><a href="{{ imgBase }}04%20-%20Org.png" target="_blank"><img loading="lazy" src="{{ imgBase }}04%20-%20Org.png" alt="Account type"></a><figcaption>Account type</figcaption></figure>
+      <figure><a href="{{ imgBase }}05%20-%20Register.png" target="_blank"><img loading="lazy" src="{{ imgBase }}05%20-%20Register.png" alt="What we need"></a><figcaption>What we need + T&amp;Cs</figcaption></figure>
+      <figure><a href="{{ imgBase }}06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png" target="_blank"><img loading="lazy" src="{{ imgBase }}06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png" alt="Your name"></a><figcaption>Your name</figcaption></figure>
+      <figure><a href="{{ imgBase }}06%20-%20personal-details/06.3%20Org%20(2).png" target="_blank"><img loading="lazy" src="{{ imgBase }}06%20-%20personal-details/06.3%20Org%20(2).png" alt="Your address"></a><figcaption>Your address</figcaption></figure>
+      <figure><a href="{{ imgBase }}07%20-organisation/07.1%20Org%20(1).png" target="_blank"><img loading="lazy" src="{{ imgBase }}07%20-organisation/07.1%20Org%20(1).png" alt="Registered with?"></a><figcaption>Registered with?</figcaption></figure>
+      <figure><a href="{{ imgBase }}07%20-organisation/07.3%20Org%20(3).png" target="_blank"><img loading="lazy" src="{{ imgBase }}07%20-organisation/07.3%20Org%20(3).png" alt="Confirm Companies House"></a><figcaption>Confirm Companies House</figcaption></figure>
+      <figure><a href="{{ imgBase }}07%20-organisation/07.8%20Confirmation%20-%20new%20org.png" target="_blank"><img loading="lazy" src="{{ imgBase }}07%20-organisation/07.8%20Confirmation%20-%20new%20org.png" alt="Check your answers"></a><figcaption>Check your answers</figcaption></figure>
+      <figure><a href="{{ imgBase }}08%20-%20Confirmation%20-%20new%20org%20(1).png" target="_blank"><img loading="lazy" src="{{ imgBase }}08%20-%20Confirmation%20-%20new%20org%20(1).png" alt="Account created"></a><figcaption>Account created</figcaption></figure>
+    </div>
+
+    {{ govukButton({ text: "Skip Defra account and continue to the service", href: "/defra-id/apply/registered-charity" }) }}
+
+  </div>
+</div>
+{% endblock %}

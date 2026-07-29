@@ -1,0 +1,48 @@
+{% extends "SD/CircularEconomy/DEFRA ID/prototype/_layout.html" %}
+{% set pulled = data['defra-data'] == 'yes' %}
+{% set heading = "Confirm your organisation details" if pulled else "Your organisation's Companies House details" %}
+{% set back = ("/defra-id/apply/activity" if data['activity'] == 'exporter' else "/defra-id/apply/site-nations") if pulled else "/defra-id/apply/companies-house" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% if pulled %}
+      <p class="govuk-body">These come from your DEFRA ID account. Check they are right, then confirm.</p>
+
+      {% set rows = [
+        { key: { text: "Organisation name" }, value: { text: "Direct Producer Ltd" } },
+        { key: { text: "Companies House number" }, value: { text: "12345678" } },
+        { key: { text: "Registered address" }, value: { html: "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" } }
+      ] %}
+      {% if data['partnership-known'] == 'yes' %}
+        {% set rows = rows.concat([{ key: { text: "Partnership" }, value: { text: "Not a partnership" } }]) %}
+      {% endif %}
+      {{ govukSummaryList({ rows: rows }) }}
+
+      {{ govukInsetText({ text: "These come from DEFRA ID and cannot be changed here. To change them, update them in your DEFRA ID account." }) }}
+
+      <form method="POST" action="/defra-id/apply/organisation-details">
+        {{ govukInput({ label: { text: "Trading name (if different)", classes: "govuk-label--s" }, id: "trading-name", name: "trading-name", value: data['trading-name'], classes: "govuk-!-width-two-thirds" }) }}
+        {{ govukButton({ text: "Confirm and continue" }) }}
+      </form>
+
+      <p class="govuk-body"><a class="govuk-link" href="/defra-id/apply/details-wrong">One of these details is wrong</a></p>
+
+    {% else %}
+      <p class="govuk-body">Enter your Companies House number and we will look up your organisation's name and registered address.</p>
+
+      <form method="POST" action="/defra-id/apply/organisation-details">
+        {{ govukInput({ label: { text: "Companies House number", classes: "govuk-label--s" }, id: "org-crn", name: "org-crn", value: data['org-crn'], classes: "govuk-!-width-one-half" }) }}
+        {{ govukInput({ label: { text: "Organisation name", classes: "govuk-label--s" }, id: "org-name", name: "org-name", value: data['org-name'] }) }}
+        {{ govukTextarea({ label: { text: "Registered address", classes: "govuk-label--s" }, id: "org-address", name: "org-address", value: data['org-address'], rows: 4 }) }}
+        {{ govukInput({ label: { text: "Trading name (if different)", classes: "govuk-label--s" }, id: "trading-name", name: "trading-name", value: data['trading-name'], classes: "govuk-!-width-two-thirds" }) }}
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
