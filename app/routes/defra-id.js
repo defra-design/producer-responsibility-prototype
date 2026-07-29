@@ -40,7 +40,27 @@ router.post('/apply/set-up', (req, res) => go(res, '/apply/start'))
 
 router.get('/apply/start', (req, res) => res.render(V + 'apply/start'))
 router.get('/apply/one-login', (req, res) => res.render(V + 'apply/one-login'))
-router.get('/apply/defra-id', (req, res) => res.render(V + 'apply/defra-id'))
+
+// Defra account creation - the out-of-scope screens rebuilt as prototype pages,
+// stepped through one at a time (no validation, just a click-through). Each has
+// Continue and a secondary "Skip" that jumps past the whole process.
+const DEFRA_ACCOUNT_STEPS = ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'confirm-company', 'check-answers', 'account-created']
+router.get('/apply/defra-id', (req, res) => go(res, '/apply/defra-id/1'))
+router.get('/apply/defra-id/:step', (req, res) => {
+  const total = DEFRA_ACCOUNT_STEPS.length
+  let step = parseInt(req.params.step, 10)
+  if (isNaN(step) || step < 1) step = 1
+  if (step > total) return go(res, '/apply/registered-charity')
+  const isLast = step === total
+  res.render(V + 'apply/defra-account/' + DEFRA_ACCOUNT_STEPS[step - 1], {
+    step,
+    total,
+    isLast,
+    back: step === 1 ? '/defra-id/apply/one-login' : '/defra-id/apply/defra-id/' + (step - 1),
+    nextHref: isLast ? '/defra-id/apply/registered-charity' : '/defra-id/apply/defra-id/' + (step + 1),
+    skipHref: '/defra-id/apply/registered-charity'
+  })
+})
 
 // In-scope service: the ReEx registration questions (screen map 15 on).
 // Several steps branch, so routing is explicit. GET renders, POST decides.
