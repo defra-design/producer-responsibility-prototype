@@ -44,6 +44,7 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 .sh .n{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:#334155;border-radius:4px;padding:1px 6px;margin-bottom:4px}
 .sh.gov .n{background:var(--gov)}.sh.auth .n{background:var(--auth)}.sh.defra .n{background:var(--defra)}.sh.reex .n{background:var(--reex)}
 .sh .t{font-size:12.5px;font-weight:700;line-height:1.25;color:#0b0c0c}
+.sh .nd{margin-top:5px;font-size:9.5px;font-weight:700;color:#6b7280;border:1px dashed #b1b4b6;border-radius:3px;padding:2px 5px;display:inline-block;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 5px,#f1f1f1 5px,#f1f1f1 10px)}
 /* screenshot */
 .shot .cell{padding:6px;display:flex;align-items:flex-start;justify-content:center}
 .shot a{display:block;width:100%;border:1px solid #cfd6dd;border-radius:5px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,0.12)}
@@ -95,7 +96,7 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 <div class="shell">
   <div class="hd">
     <h1>Account-to-service — screen by screen</h1>
-    <p>The primary journey walked screen-by-screen — from the <strong>GOV.UK service start page</strong> and the <strong>“how do you want to sign in?”</strong> chooser, through <strong>GOV.UK One Login</strong> (auth), into <strong>Defra ID</strong> (account, amended screens) and on to <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. Screenshots are thumbnails — click to open full size, or click <strong>One Login</strong> to open its eight screens in detail.</p>
+    <p>The primary journey walked screen-by-screen — from the <strong>GOV.UK service start page</strong>, through <strong>GOV.UK One Login</strong> (authentication), into the <strong>Defra account</strong> (identity + organisation) and on to <strong>ReEx</strong> (organisation registration details). Each screen is a step; the <strong>data</strong> lane shows what's <em>captured</em> or <em>surfaced</em>. This blueprint mirrors the interactive prototype.</p>
   </div>
   <div class="bar">
     <div class="tg" id="ut-group"><span class="tg-l">Registering</span>
@@ -123,11 +124,11 @@ body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;
 </div>
 
 <div class="foot">
-  <p><strong>Phases &amp; ownership.</strong> The journey starts on a <strong>GOV.UK service start page</strong> and a Defra <strong>“how do you want to sign in?”</strong> chooser (One Login / Government Gateway) — both sit <em>before</em> One Login. <strong>One Login</strong> then captures <em>only</em> email · password · MFA/mobile (no name, org or address). <strong>Defra ID</strong> (amended screens) captures identity + organisation once — the person’s name (One Login holds only the email), personal address, account type, the organisation via <strong>Companies House</strong> (name &amp; registered address pulled, not typed), and a separate <strong>organisation contact</strong>. <strong>ReEx</strong> is the service — with <span style="color:var(--pre);font-weight:700">CustomerSync</span> it pulls the held person + organisation record and only asks what's genuinely new; <strong>without it</strong> (the <em>No CS</em> view) it re-asks what the account already holds, as the form does today. The account layer maps to the real <code>insights/customer-sync.md</code> schema (Contact · Organisation · Address).</p>
+  <p><strong>Phases &amp; ownership.</strong> The journey starts on a <strong>GOV.UK service start page</strong>, then <strong>GOV.UK One Login</strong> — the only sign-in route, so there is no “how do you want to sign in?” chooser. One Login captures <em>only</em> email · password · MFA/mobile (no name, org or address). <strong>Defra ID</strong> (amended screens) captures identity + organisation once — the person’s name (One Login holds only the email), personal address, account type, the organisation via <strong>Companies House</strong> (name &amp; registered address pulled, not typed), and a separate <strong>organisation contact</strong>. <strong>ReEx</strong> is the service — with <span style="color:var(--pre);font-weight:700">CustomerSync</span> it pulls the held person + organisation record and only asks what's genuinely new; <strong>without it</strong> (the <em>No CS</em> view) it re-asks what the account already holds, as the form does today. The account layer maps to the real <code>insights/customer-sync.md</code> schema (Contact · Organisation · Address).</p>
   <p style="margin-top:8px"><strong>Alignment opportunities (<span style="color:#5b21b6">⇄</span>).</strong> Beyond straight re-asks, some fields are captured in <em>slightly different shapes</em> — Defra ID stores <strong>first + last name</strong> but ReEx asks a single <strong>full name</strong>; ReEx asks a <strong>trading name</strong> the Defra ID Companies House record doesn't hold; and ReEx's single <strong>email / telephone</strong> is ambiguous against Defra ID's login-email vs business-email and personal vs business phone. Aligning these formats (or agreeing mapping rules) removes re-keying and mismatch <em>even where the data is inherited</em>.</p>
   <p style="margin-top:8px"><strong>Branches not shown as columns:</strong> Defra ID — “no CRN” routes to <em>charity / sole trader → business name → postcode → address</em> instead of the Companies House lookup. ReEx exits — <em>registered charity → exempt</em>, and <em>not reprocessing/exporting → not required to register</em>. Partnership adds a “partner names” loop.</p>
   <p style="margin-top:8px"><strong>Tactical vs strategic.</strong> <strong>P1</strong> is what gets built now — ReEx owns the registration journey, enrolment is per-service, roles stay in Defra ID / CIDM, and organisation data lands in the W&amp;CE organisation record where <em>nothing yet reads it</em>. <strong>P2</strong> is where that record earns its keep: Manage Account owns it, a second sub-system inherits it, and the dashboard appears. Building the record in P1 is what stops P2 becoming a data-migration problem.</p>
-  <p style="margin-top:8px">Built from the screen sets in <code>insights/screens/</code>. Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> and the <a href="DEFRA-ID_manage-account-strategy.html">Manage Account strategy</a>.</p>
+  <p style="margin-top:8px">Mirrors the interactive prototype (Scenario 1 · new operator). Companion to the conceptual <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> and the <a href="DEFRA-ID_manage-account-strategy.html">Manage Account strategy</a>.</p>
 </div>
 
 <script>
@@ -148,17 +149,14 @@ const SCREENS = [
     surf:['email → code → password → MFA → mobile → created','→ handover to Defra ID (email only — no name, org or address)']},
 
   // ── Defra ID: identity + organisation, captured once (amended screens) ──
-  {ph:'defra', t:'We need more information', im:AM+'/04 - Org.png', cap:['account type — personal / business / professional representative'], surf:['“provide once, then re-used across other Defra services”']},
-  {ph:'defra', t:'What we need + T&Cs', im:AM+'/05 - Register.png', cap:['T&Cs accepted'], surf:['will ask: name · contact number · CRN / charity no. · registered address · business contact']},
-  {ph:'defra', t:'What is your name?', im:AM+'/06 - personal-details/06.1 Details for OL route.png', cap:['first name','last name'], align:['One Login holds email only, so Defra ID captures the person’s name here — ReEx later asks a single “full name”']},
-  {ph:'defra', t:'Do you live in the UK?', im:AM+'/06 - personal-details/06.2 Org (1).png', cap:['UK resident (Y/N)']},
-  {ph:'defra', t:'Your postcode & address', im:AM+'/06 - personal-details/06.3 Org (2).png', cap:['personal address (postcode lookup)']},
-  {ph:'defra', t:'Registered with?', im:AM+'/07 -organisation/07.1 Org (1).png', cap:['registration body — Companies House / Charity Commission / Neither']},
-  {ph:'defra', t:'Company registration number', im:AM+'/07 -organisation/07.2 Org (2).png', cap:['CRN (8-char)'], surf:['→ Companies House lookup']},
-  {ph:'defra', t:'Confirm Companies House details', im:AM+'/07 -organisation/07.3 Org (3).png', surf:['business name + registered address (from Companies House) — confirm, not typed']},
-  {ph:'defra', t:'Organisation contact details', im:AM+'/07 -organisation/07.7 Org (7).png', cap:['organisation phone','organisation email'], align:['business contact (“a way to reach the org if you leave”) — distinct from the login email & personal phone; map carefully to ReEx’s single “submitter” contact']},
-  {ph:'defra', t:'Check your answers', im:AM+'/07 -organisation/07.8 Confirmation - new org.png', surf:['full account — email · name · personal phone · account type · CRN · business name · registered address · business email · business phone']},
-  {ph:'defra', t:'Defra account created', im:AM+'/08 - Confirmation - new org (1).png', surf:['account created + confirmation email → continue to the service'],
+  {ph:'defra', t:'We need more information from you', cap:['account type — personal / business / professional representative'], surf:['“provide once, then re-used across other Defra services”']},
+  {ph:'defra', t:'What we need + T&Cs', cap:['T&Cs accepted'], surf:['lists what will be asked: name · contact number · CRN / charity no. · registered address · business contact']},
+  {ph:'defra', t:'What is your name?', cap:['first name','last name'], align:['One Login holds email only, so the Defra account captures the person’s name here — ReEx later asks a single “full name”']},
+  {ph:'defra', t:'What is your postcode?', cap:['personal address (postcode lookup)']},
+  {ph:'defra', t:'Registered with?', cap:['registration body — Companies House / Charity Commission / Neither']},
+  {ph:'defra', t:'Is this your organisation?', surf:['business name + registered address (from Companies House) — confirm, not typed','details are correct? go to Companies House to change']},
+  {ph:'defra', t:'Check your answers', surf:['full account — email · name · personal phone · account type · CRN · business name · registered address · business email · business phone']},
+  {ph:'defra', t:'Defra account created', surf:['account created + confirmation email → continue to the service'],
     strat:['adding ReEx also enrols the org in W&CE — domain-level, behind the scenes; the user is never asked to “add W&CE”']},
 
   {ph:'reex', t:'Registered charity?', f:REEX,k:6, cap:['charity status'],
@@ -184,7 +182,8 @@ const SCREENS = [
     strat:['when pulled from DEFRA ID: read-only, “change in DEFRA ID”']},
   {ph:'reex', t:'Partnership?', f:REEX,k:16, cap:['partnership type'],
     strat:['partnership status is partly in Companies House (LLP/LP), not for ordinary partnerships','skipped if pulled data already includes the partnership status']},
-  {ph:'reex', t:'Partner names', f:REEX,k:17, cap:['partner name','partner type']},
+  {ph:'reex', t:'Partner names', f:REEX,k:17, cap:['partner name','partner type'],
+    strat:['add-another pattern: partners are added one at a time, then listed with change / remove and an “add another partner?” choice']},
   // Approved person — asked BEFORE contact details, so that if the applicant is
   // the approved person their name/email/telephone can be reused as the contact
   // (ask-once). The person legally accountable for the registration (AP1–AP3).
@@ -245,7 +244,7 @@ const ADDITIONAL = [
     strat:['⚠ design indicative','Companies House is master — the layer displays and re-pulls, it does not edit. The proofing chain is preserved','so write-back is only a live question for fields Companies House does NOT hold — trading name, contacts, activities']},
 ];
 
-const PH_FIRST = {gov:{n:'GOV.UK — find &amp; sign in', d:'service start + sign-in choice', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra ID account', d:'identity + organisation', cls:'defra'}, reex:{n:'Record reprocessed or exported packaging waste', d:'new operator · registration details', cls:'reex'}};
+const PH_FIRST = {gov:{n:'GOV.UK — find the service', d:'the entry point', cls:'gov'}, auth:{n:'GOV.UK One Login', d:'authentication', cls:'auth'}, defra:{n:'Defra account', d:'identity + organisation', cls:'defra'}, reex:{n:'Record reprocessed or exported packaging waste', d:'new operator · registration details', cls:'reex'}};
 // No 'auth' phase here: a returning user signs straight in to Defra ID — the
 // GOV.UK One Login create flow belongs to the first-time journey only.
 // W&CE appears twice (add a service, then manage) so it needs two keys to keep
@@ -296,32 +295,20 @@ function render(){
   band += `</div>`;
   // step header
   let sh = `<div class="lane sh"><div class="lbl">Step</div>`;
-  list.forEach((s,i)=> sh += `<div class="cell ${s.ph}"><span class="n">${i+1}</span><div class="t">${s.t}</div></div>`);
+  list.forEach((s,i)=> sh += `<div class="cell ${s.ph}"><span class="n">${i+1}</span><div class="t">${s.t}</div>${s.missing?'<div class="nd">Not yet designed</div>':''}</div>`);
   sh += `</div>`;
-  // screenshots
-  let shot = `<div class="lane shot"><div class="lbl">Screen</div>`;
-  list.forEach(s=>{
-    if(s.missing){ shot += `<div class="cell ${s.ph}"><div class="missing">${s.plabel||'Screen not yet designed'}<span>${s.t}</span></div></div>`; return; }
-    const u=s.im?img(s.im):src(s.f,s.k);
-    // a screen with `modal` opens the detail overlay instead of the raw image
-    const a = s.modal
-      ? `<a class="hasmodal" href="#" role="button" aria-haspopup="dialog" onclick="openModal('${s.modal}');return false;"><img loading="lazy" src="${u}" alt="${s.t} — open the detailed flow"><span class="zoom">View all 8 screens</span></a>`
-      : `<a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${s.t}"></a>`;
-    shot += `<div class="cell ${s.ph}${s.wide?' wide':''}">${a}</div>`;
-  });
-  shot += `</div>`;
   // data
   let data = `<div class="lane data"><div class="lbl">Data captured / surfaced</div>`;
   list.forEach(s=> data += `<div class="cell ${s.ph}">${chips(s)}</div>`);
   data += `</div>`;
 
-  document.getElementById('board').innerHTML = band + sh + shot + data;
+  document.getElementById('board').innerHTML = band + sh + data;
 
   const reasks = SCREENS.filter(s=>s.reask).reduce((a,s)=>a+s.reask.length,0);
   const missing = list.filter(s=>s.missing).length;
   document.getElementById('note').innerHTML = user==='additional'
-    ? `<strong>Additional service.</strong> Someone who <em>already</em> has an account coming back to enrol for a <strong>second</strong> service — <strong>EPR Packaging as an example</strong>; the same shape fits Batteries EPR, DWT or any other. They enter via a <strong>GOV.UK start page</strong>, sign straight in to Defra ID with <strong>no One Login step</strong>, and their organisation details are shown to <strong>confirm, not re-key</strong>. It ends when they land in their <strong>service account</strong>; the annual registration is not drawn here, though the shared layer keeps working — that yearly registration (org/registration data + POM data + fee) <strong>reuses the W&CE organisation record</strong> each year. The <strong>W&CE screens are indicative, not the proposed design</strong>. <strong>${missing} of ${list.length} screens still missing</strong> (placeholders).`
-    : `<strong>New operator · Record reprocessed or exported packaging waste.</strong> A reprocessor or exporter registering for the first time, screen by screen. <strong>CustomerSync is assumed to work</strong> — anything the account already holds is shown <strong>pre-filled to confirm</strong> rather than re-asked, which is ${reasks} fields on the ReEx form. What is <em>not</em> assumed is <strong>write-back</strong>: see the red <strong>?</strong> notes in the data lane. <strong>GOV.UK One Login is one column</strong> — click it to open all 8 of its screens.`;
+    ? `<strong>Additional service.</strong> Someone who <em>already</em> has an account coming back to enrol for a <strong>second</strong> service — <strong>EPR Packaging as an example</strong>; the same shape fits Batteries EPR, DWT or any other. They enter via a <strong>GOV.UK start page</strong>, sign straight in to Defra ID with <strong>no One Login step</strong>, and their organisation details are shown to <strong>confirm, not re-key</strong>. It ends when they land in their <strong>service account</strong>; the annual registration is not drawn here, though the shared layer keeps working — that yearly registration (org/registration data + POM data + fee) <strong>reuses the W&CE organisation record</strong> each year. The <strong>W&CE screens are indicative, not the proposed design</strong>. <strong>${missing} of ${list.length} screens still to be designed</strong> (marked in the step lane).`
+    : `<strong>New operator · Record reprocessed or exported packaging waste.</strong> A reprocessor or exporter registering for the first time, screen by screen — mirroring the interactive prototype. <strong>CustomerSync is assumed to work</strong> — anything the account already holds is shown <strong>pre-filled to confirm</strong> rather than re-asked, which is ${reasks} fields on the ReEx form. What is <em>not</em> assumed is <strong>write-back</strong>: see the red <strong>?</strong> notes in the data lane. <strong>GOV.UK One Login</strong> is authentication only (email · password · MFA).`;
   document.getElementById('u-first').classList.toggle('on',user==='first');
   document.getElementById('u-additional').classList.toggle('on',user==='additional');
 }

@@ -7,23 +7,38 @@
  * Views: app/views/SD/CircularEconomy/DEFRA ID/prototype/
  */
 const express = require('express')
-const router = express.Router()
 
-const V = 'SD/CircularEconomy/DEFRA ID/prototype/'
-const go = (res, path) => res.redirect('/defra-id' + path)
+// ── Versioning ──
+// Each prototype version lives in its own view folder (prototype/<ver>/) and is
+// served under /defra-id/<ver>/. To start a new version when there are significant
+// changes: copy the view folder (e.g. cp -r prototype/v1-0-0 prototype/v2-0-0),
+// update its internal links to the new version prefix, then add the id to VERSIONS
+// and bump LATEST. /defra-id redirects to LATEST.
+const BASE = 'SD/CircularEconomy/DEFRA ID/prototype/'
+const VERSIONS = ['v1-0-0']
+const LATEST = 'v1-0-0'
 
-// ── Scenario chooser ──
+const outer = express.Router()
+outer.get('/', (req, res) => res.redirect('/defra-id/' + LATEST))
+VERSIONS.forEach((ver) => { const vr = express.Router(); mountVersion(vr, ver); outer.use('/' + ver, vr) })
+
+// All routes for one version. `router` is that version's sub-router; `VER` is its id.
+function mountVersion (router, VER) {
+const V = BASE + VER + '/'
+const go = (res, path) => res.redirect('/defra-id/' + VER + path)
+
+// ── Scenario chooser (this version's index) ──
 router.get('/', (req, res) => res.render(V + 'index'))
 
 // ── Shared account-creation steps, rendered per scenario ──
 function account (mount, afterCreate) {
   router.get(mount + '/sign-in', (req, res) => res.render(V + 'shared/sign-in', {
-    action: '/defra-id' + mount + '/sign-in', back: '/defra-id' + mount + (mount === '/apply' ? '/start' : '/email')
+    action: '/defra-id/' + VER + mount + '/sign-in', back: '/defra-id/' + VER + mount + (mount === '/apply' ? '/start' : '/email')
   }))
   router.post(mount + '/sign-in', (req, res) => go(res, mount + '/create-defra-id'))
 
   router.get(mount + '/create-defra-id', (req, res) => res.render(V + 'shared/create-defra-id', {
-    action: '/defra-id' + mount + '/create-defra-id', back: '/defra-id' + mount + '/sign-in'
+    action: '/defra-id/' + VER + mount + '/create-defra-id', back: '/defra-id/' + VER + mount + '/sign-in'
   }))
   router.post(mount + '/create-defra-id', (req, res) => go(res, mount + afterCreate))
 }
@@ -56,9 +71,9 @@ router.get('/apply/defra-id/:step', (req, res) => {
     step,
     total,
     isLast,
-    back: step === 1 ? '/defra-id/apply/one-login' : '/defra-id/apply/defra-id/' + (step - 1),
-    nextHref: isLast ? '/defra-id/apply/registered-charity' : '/defra-id/apply/defra-id/' + (step + 1),
-    skipHref: '/defra-id/apply/registered-charity'
+    back: step === 1 ? '/defra-id/' + VER + '/apply/one-login' : '/defra-id/' + VER + '/apply/defra-id/' + (step - 1),
+    nextHref: isLast ? '/defra-id/' + VER + '/apply/registered-charity' : '/defra-id/' + VER + '/apply/defra-id/' + (step + 1),
+    skipHref: '/defra-id/' + VER + '/apply/registered-charity'
   })
 })
 
@@ -106,17 +121,28 @@ router.get('/apply/site-nations', view('site-nations'))
 router.post('/apply/site-nations', orgGate)
 
 // 4. Registered with Companies House? (only asked when no data pulled)
-//    Yes → Companies House details; No → UK main address.
+//    Yes → enter the CH number; No → UK main address.
 router.get('/apply/companies-house', view('companies-house'))
 router.post('/apply/companies-house', (req, res) => {
-  go(res, req.session.data['companies-house'] === 'yes' ? '/apply/organisation-details' : '/apply/uk-main-address')
+  go(res, req.session.data['companies-house'] === 'yes' ? '/apply/companies-house-number' : '/apply/uk-main-address')
+})
+
+// 5. Companies House number - enter it, then we "look up" the organisation. The
+//    lookup is simulated: name and registered address are populated so the next
+//    screen confirms them read-only, the same as when data is pulled from DEFRA ID.
+router.get('/apply/companies-house-number', view('companies-house-number'))
+router.post('/apply/companies-house-number', (req, res) => {
+  const d = req.session.data
+  d['org-name'] = 'Direct Producer Ltd'
+  d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
+  go(res, '/apply/organisation-details')
 })
 
 // "One of these is wrong" on a confirm page pauses the application and sends them to DEFRA ID.
 router.get('/apply/details-wrong', view('details-wrong'))
 
-// 6. Organisation details - pulled: confirm read-only; not pulled: enter Companies
-//    House details, or answer the UK / non-UK address question.
+// 6. Organisation details - a confirm screen either way: pulled from DEFRA ID, or
+//    looked up from Companies House. Only trading name is entered here.
 router.get('/apply/organisation-details', view('organisation-details'))
 router.post('/apply/organisation-details', afterOrg)
 
@@ -182,8 +208,8 @@ router.get('/apply/partners-list', (req, res) => {
     key: { text: p.name },
     value: { text: PARTNER_TYPES[p.type] || 'Partner' },
     actions: { items: [
-      { href: '/defra-id/apply/partners/' + i + '/edit', text: 'Change', visuallyHiddenText: p.name },
-      { href: '/defra-id/apply/partners/' + i + '/remove', text: 'Remove', visuallyHiddenText: p.name }
+      { href: '/defra-id/' + VER + '/apply/partners/' + i + '/edit', text: 'Change', visuallyHiddenText: p.name },
+      { href: '/defra-id/' + VER + '/apply/partners/' + i + '/remove', text: 'Remove', visuallyHiddenText: p.name }
     ] }
   }))
   res.render(V + 'apply/partners-list', { rows: rows, count: partners.length })
@@ -227,7 +253,7 @@ function row (key, value, page) {
   return {
     key: { text: key },
     value: { html: value || 'Not provided' },
-    actions: { items: [{ href: '/defra-id/apply/' + page, text: 'Change', visuallyHiddenText: key }] }
+    actions: { items: [{ href: '/defra-id/' + VER + '/apply/' + page, text: 'Change', visuallyHiddenText: key }] }
   }
 }
 // A held value from DEFRA ID: shown, but not changeable here (no change link).
@@ -267,20 +293,33 @@ router.get('/apply/check-answers', (req, res) => {
     registration.push(row('Reprocessing site nations', arr(d['site-nations']).map(n => NATIONS[n]).join('<br>'), 'site-nations'))
   }
 
-  // Organisation - pulled values are held (no change link); partnership lives here
-  const organisation = pulled
-    ? [
-        held('Organisation name', 'Direct Producer Ltd'),
-        held('Companies House number', '12345678'),
-        held('Registered address', '123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA')
-      ]
-    : [
-        row('Organisation name', d['org-name'], orgEntryPage),
-        ...(d['companies-house'] !== 'no' ? [row('Companies House number', d['org-crn'], orgEntryPage)] : []),
-        row(d['companies-house'] === 'no' && d['uk-main-address'] === 'no' ? 'Address' : 'Registered address', address, orgEntryPage)
-      ]
-  // Trading name is an additional field - always changeable, shown before partnership
-  organisation.push(row('Trading name', d['trading-name'], pulled ? 'organisation-details' : orgEntryPage))
+  // Organisation - values from DEFRA ID (pulled) or looked up from Companies House
+  // are held (no change link); only manually-entered UK / non-UK details are editable.
+  let organisation
+  if (pulled) {
+    organisation = [
+      held('Organisation name', 'Direct Producer Ltd'),
+      held('Companies House number', '12345678'),
+      held('Registered address', '123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA')
+    ]
+  } else if (d['companies-house'] === 'yes') {
+    // Looked up from Companies House - held, the same as pulled
+    organisation = [
+      held('Organisation name', d['org-name'] || 'Direct Producer Ltd'),
+      held('Companies House number', d['org-crn'] || '12345678'),
+      held('Registered address', (d['org-address'] || '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA').replace(/\n/g, '<br>'))
+    ]
+  } else {
+    // Manually entered (non-Companies-House organisation)
+    organisation = [
+      row('Organisation name', d['org-name'], orgEntryPage),
+      row(d['uk-main-address'] === 'no' ? 'Address' : 'Registered address', address, orgEntryPage)
+    ]
+  }
+  // Trading name is an additional field - always changeable, shown before partnership.
+  // It lives on the confirm page (organisation-details) for pulled and CH-lookup, or
+  // on the UK / non-UK address form when the org is not on Companies House.
+  organisation.push(row('Trading name', d['trading-name'], (pulled || d['companies-house'] === 'yes') ? 'organisation-details' : orgEntryPage))
   // Partnership (moved into Organisation): known from Companies House when pulled, else asked
   organisation.push(pulled && d['partnership-known'] === 'yes'
     ? held('Partnership', 'Not a partnership')
@@ -333,7 +372,7 @@ router.get('/apply/check-answers', (req, res) => {
 
   res.render(V + 'apply/check-answers', {
     registration, organisation, contact, approvedPerson, pulled,
-    backLink: isAp ? '/defra-id/apply/approved-person-confirm' : '/defra-id/apply/contact-details'
+    backLink: isAp ? '/defra-id/' + VER + '/apply/approved-person-confirm' : '/defra-id/' + VER + '/apply/contact-details'
   })
 })
 router.post('/apply/check-answers', (req, res) => {
@@ -399,7 +438,7 @@ router.get('/wce/organisation-details', (req, res) => {
   const sections = Object.keys(WCE_SECTIONS).map((id) => ({
     id,
     title: WCE_SECTIONS[id].title,
-    changeHref: '/defra-id/wce/section/' + id,
+    changeHref: '/defra-id/' + VER + '/wce/section/' + id,
     rows: WCE_SECTIONS[id].fields.map((f) => ({ key: { text: f.label }, value: { html: nl2br(wceVal(d, f)) } }))
   }))
   const updated = d['wce-updated']
@@ -415,7 +454,7 @@ router.get('/wce/section/:section', (req, res) => {
   const rows = s.fields.map((f) => ({
     key: { text: f.label },
     value: { html: nl2br(wceVal(d, f)) },
-    actions: { items: [{ href: '/defra-id/wce/section/' + req.params.section + '/edit/' + f.key, text: 'Change', visuallyHiddenText: f.label.toLowerCase() }] }
+    actions: { items: [{ href: '/defra-id/' + VER + '/wce/section/' + req.params.section + '/edit/' + f.key, text: 'Change', visuallyHiddenText: f.label.toLowerCase() }] }
   }))
   res.render(V + 'wce/section', { section: req.params.section, title: s.title, rows })
 })
@@ -439,4 +478,6 @@ router.get('/wce/section/:section/edit/:field', (req, res) => {
 // The posted input is named after the field key, so the kit persists it for us.
 router.post('/wce/section/:section/edit/:field', (req, res) => go(res, '/wce/section/' + req.params.section))
 
-module.exports = router
+} // end mountVersion
+
+module.exports = outer
