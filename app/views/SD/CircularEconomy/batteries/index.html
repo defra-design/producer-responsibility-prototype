@@ -1,149 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="govuk-template">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Batteries EPR — Discovery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <title>Batteries EPR — service design</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0c">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ---- GOV.UK Frontend essentials (self-contained subset) ---- */
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:#0b0c0c;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:"GDS Transport",arial,sans-serif;font-weight:400;color:#0b0c0c;background:#fff;font-size:16px;line-height:1.25;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    @media(min-width:40.0625em){body{font-size:19px;line-height:1.3157894737}}
+    a{font-family:inherit}
+    .govuk-width-container{max-width:960px;margin:0 15px}
+    @media(min-width:40.0625em){.govuk-width-container{margin:0 30px}}
+    @media(min-width:1020px){.govuk-width-container{margin:0 auto}}
 
-    :root {
-      --font:   'DM Sans', 'Helvetica Neue', sans-serif;
-      --black:  #0b0c0c;
-      --navy:   #1c2b3a;
-      --blue:   #1d70b8;
-      --grey-1: #f3f2f1;
-      --grey-2: #b1b4b6;
-      --grey-3: #505a5f;
-      --border: #e5e7eb;
-    }
+    /* header — repo default bar (Defra | Waste & Circular Economy) */
+    .gv-header{background:#0b0c0c;border-bottom:10px solid #1d70b8;padding:10px 0}
+    .gv-header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .gv-logo{color:#fff;font-size:22px;font-weight:700;line-height:1;text-decoration:none;letter-spacing:.02em}
+    @media(min-width:40.0625em){.gv-logo{font-size:26px}}
+    .gv-logo span{font-weight:400}
+    .gv-logo:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+    .gv-logo:focus{outline:3px solid #fd0;color:#0b0c0c;background:#fd0;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+    .gv-header__link{color:#fff;font-size:16px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+    .gv-header__link:hover{border-bottom-width:3px}
 
-    body { font-family: var(--font); background: var(--grey-1); color: var(--black); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    /* phase banner */
+    .govuk-phase-banner{padding:10px 0;border-bottom:1px solid #b1b4b6}
+    .govuk-phase-banner__content{margin:0;font-size:16px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-phase-banner__content{font-size:19px}}
+    .govuk-tag{display:inline-block;margin-right:10px;padding:2px 8px;font-size:14px;font-weight:700;line-height:1;letter-spacing:1px;text-transform:uppercase;color:#144e81;background:#d2e2f1}
+    @media(min-width:40.0625em){.govuk-tag{font-size:16px}}
+    .govuk-phase-banner__text{color:#505a5f}
 
-    /* ── Header ── */
-    .header { background: var(--navy); border-bottom: 3px solid var(--blue); padding: 36px 40px 40px; }
-    .header-inner { max-width: 980px; margin: 0 auto; }
-    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 10px; }
-    .breadcrumb { color: rgba(255,255,255,0.45); text-decoration: none; }
-    .breadcrumb:hover { color: rgba(255,255,255,0.8); }
-    h1 { font-size: 40px; font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.01em; }
-    .header-desc { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.6; }
+    /* breadcrumbs */
+    .govuk-breadcrumbs{margin-top:15px;color:#0b0c0c;font-size:14px;line-height:1.14}
+    @media(min-width:40.0625em){.govuk-breadcrumbs{font-size:16px}}
+    .govuk-breadcrumbs__list{margin:0;padding:0;list-style:none}
+    .govuk-breadcrumbs__list::after{content:"";display:block;clear:both}
+    .govuk-breadcrumbs__list-item{display:inline-block;position:relative;margin-bottom:5px;margin-left:.9em;padding-left:.9em;float:left}
+    .govuk-breadcrumbs__list-item:first-child{margin-left:0;padding-left:0}
+    .govuk-breadcrumbs__list-item::before{content:"";display:block;position:absolute;top:.4em;left:-.4em;width:.4em;height:.4em;border:solid;border-width:1px 1px 0 0;border-color:#505a5f;transform:rotate(45deg)}
+    .govuk-breadcrumbs__list-item:first-child::before{display:none}
+    .govuk-breadcrumbs__link{color:#0b0c0c;text-decoration:underline;text-underline-offset:.15em}
+    .govuk-breadcrumbs__link:hover{text-decoration-thickness:3px}
 
-    main { max-width: 980px; margin: 0 auto; padding: 44px 40px 88px; }
+    /* main + typography */
+    .govuk-main-wrapper{display:block;padding:20px 0 40px}
+    @media(min-width:40.0625em){.govuk-main-wrapper{padding:40px 0 60px}}
+    .govuk-caption-xl{display:block;margin-bottom:5px;font-size:21px;font-weight:400;color:#505a5f}
+    @media(min-width:40.0625em){.govuk-caption-xl{font-size:27px}}
+    .govuk-heading-xl{margin:0 0 30px;font-weight:700;font-size:32px;line-height:1.09}
+    @media(min-width:40.0625em){.govuk-heading-xl{font-size:48px;line-height:1.04;margin-bottom:40px}}
+    .govuk-heading-l{margin:0 0 20px;font-weight:700;font-size:24px;line-height:1.04}
+    @media(min-width:40.0625em){.govuk-heading-l{font-size:36px;line-height:1.11;margin-bottom:20px}}
+    .govuk-body-l{margin:0 0 20px;font-size:19px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-body-l{font-size:24px}}
+    .govuk-body{margin:0 0 15px;font-size:16px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-body{font-size:19px;line-height:1.32;margin-bottom:20px}}
+    .govuk-link{color:#1d70b8;text-decoration:underline;text-decoration-thickness:max(1px,.0625rem);text-underline-offset:.15em}
+    .govuk-link:hover{text-decoration-thickness:max(3px,.1875rem,.12em);color:#003078}
+    .govuk-link:visited{color:#4c2c92}
+    .govuk-link:focus{outline:3px solid transparent;color:#0b0c0c;background:#fd0;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+    .govuk-section-break{margin:0;border:0}
+    .govuk-section-break--m{margin-top:20px;margin-bottom:20px}
+    .govuk-section-break--visible{border-bottom:1px solid #b1b4b6}
 
-    /* ── Section groups ── */
-    .group { margin-bottom: 44px; }
-    .group-label { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-3); margin-bottom: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    /* grid */
+    .govuk-grid-row{margin:0 -15px}
+    .govuk-grid-row::after{content:"";display:block;clear:both}
+    .govuk-grid-column-one-half{box-sizing:border-box;padding:0 15px;width:100%}
+    @media(min-width:40.0625em){.govuk-grid-column-one-half{width:50%;float:left}}
 
-    /* ── Card ── */
-    .card { background: #fff; border-radius: 4px; border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.05); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s; }
-    .card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.1); border-color: var(--card-accent, var(--grey-2)); transform: translateY(-2px); }
-    .card-header { padding: 12px 18px 11px; display: flex; align-items: center; gap: 9px; border-top: 3px solid var(--card-accent, var(--grey-2)); background: var(--card-tint, #f8f9fa); }
-    .card-icon { width: 18px; height: 18px; flex-shrink: 0; color: var(--card-accent, var(--grey-3)); }
-    .card-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-    .card-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--card-accent, var(--grey-3)); }
-    .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
-    .card-title { font-size: 18px; font-weight: 700; color: var(--black); line-height: 1.3; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .card-desc { font-size: 15px; color: var(--grey-3); line-height: 1.6; flex: 1; }
-    .card-footer { padding: 9px 18px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--card-accent, var(--grey-3)); display: flex; align-items: center; justify-content: space-between; }
-    .card-footer .arrow { font-size: 16px; transition: transform 0.15s; }
-    .card:hover .arrow { transform: translateX(3px); }
+    /* artefact card (GDS-consistent: one link, whole card clickable) */
+    .app-section{margin-bottom:40px}
+    .app-section__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+    .app-cards{margin-top:10px}
+    .app-card{position:relative;height:100%;margin-bottom:20px;padding:20px;background:#fff;border:1px solid #b1b4b6;border-top:5px solid var(--accent,#1d70b8)}
+    .app-card:hover{background:#f3f2f1}
+    .app-card__eyebrow{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#505a5f}
+    .app-card__title{margin:0 0 8px;font-size:19px;font-weight:700;line-height:1.25}
+    .app-card__title .govuk-link::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0}
+    .app-card__desc{margin:0;font-size:16px;line-height:1.3;color:#505a5f}
 
-    /* ── Per-artefact accent + tint ── */
-    .blueprint  { --card-accent: #14532d; --card-tint: #dcfce7; }
-    .screenflow { --card-accent: #1e3a5f; --card-tint: #dbeafe; }
-    .datamodel  { --card-accent: #3b0764; --card-tint: #ede9fe; }
-
-    /* ── Phase placeholder ── */
-    .group-muted { color: var(--grey-2); }
-    .group-soon { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey-3); background: var(--grey-1); padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: 1px; }
-    .placeholder { background: #fafafa; border: 1px dashed var(--grey-2); border-radius: 4px; padding: 22px 20px; color: var(--grey-3); font-size: 15px; line-height: 1.6; }
-
-    footer { text-align: center; font-size: 14px; color: var(--grey-3); padding: 22px 40px; border-top: 1px solid var(--border); letter-spacing: 0.02em; }
-  
-
-</style>
+    /* footer */
+    .govuk-footer{padding:25px 0 15px;border-top:1px solid #b1b4b6;color:#0b0c0c;background:#f3f2f1;font-size:14px;line-height:1.14}
+    @media(min-width:40.0625em){.govuk-footer{font-size:16px;line-height:1.25}}
+    .govuk-footer__meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+    .govuk-footer__meta-item{margin-bottom:25px}
+    .govuk-footer__meta-item--grow{flex:1 1 320px}
+    .govuk-footer__licence-logo{display:inline-block;margin-right:10px;vertical-align:top;fill:currentColor}
+    .govuk-footer__licence-description{display:inline-block;max-width:32em;color:#0b0c0c}
+    .govuk-footer__copyright-logo{display:inline-block;min-width:125px;padding-top:112px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 125 102' height='102' width='125' fill='%230b0c0c'%3E%3Cpath d='M79 37c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m22 0c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m-11 6c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m-8 8c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m16 0c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3'/%3E%3C/svg%3E") no-repeat 50% 0;background-size:125px 102px;color:#0b0c0c;text-decoration:none}
+    .govuk-footer__link{color:#0b0c0c}
+    .govuk-visually-hidden{position:absolute!important;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
+  </style>
 </head>
-<body>
+<body class="govuk-template__body">
 
-<!-- SVG icon sprite -->
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <!-- layers: service blueprint -->
-    <symbol id="icon-layers" viewBox="0 0 24 24">
-      <polygon points="12,2 22,7.5 12,13 2,7.5"/>
-      <polyline points="2,12 12,17.5 22,12"/>
-      <polyline points="2,16.5 12,22 22,16.5"/>
-    </symbol>
-    <!-- monitor: screen flow -->
-    <symbol id="icon-monitor" viewBox="0 0 24 24">
-      <rect x="2" y="3" width="20" height="14" rx="2"/>
-      <path d="M8 21h8M12 17v4"/>
-    </symbol>
-    <!-- database: data model -->
-    <symbol id="icon-database" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="5" rx="9" ry="3"/>
-      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-    </symbol>
-  </defs>
-</svg>
-
-<div class="header">
-  <div class="header-inner">
-    <p class="eyebrow">DEFRA · Extended Producer Responsibility</p>
-    <h1>Batteries EPR</h1>
-    <p class="header-desc">Service-design artefacts for the EPR for Batteries service and its NPWD replacement, organised by phase.</p>
+<header class="gv-header" role="banner">
+  <div class="gv-header__inner govuk-width-container">
+    <a class="gv-logo" href="/SD/index.html">Defra <span>| Waste &amp; Circular Economy</span></a>
   </div>
+</header>
+
+<div class="govuk-width-container">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content"><strong class="govuk-tag">Discovery</strong> <span class="govuk-phase-banner__text">A working area for the Circular Economy and Waste Tracking Delivery Group. Artefacts are exploratory, not final designs.</span></p>
+  </div>
+
+  <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+    <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="/SD/index.html">Circular Economy</a></li>
+        <li class="govuk-breadcrumbs__list-item">Batteries EPR</li>
+    </ol>
+  </nav>
+
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+    <span class="govuk-caption-xl">Circular Economy</span>
+    <h1 class="govuk-heading-xl">Batteries EPR</h1>
+    <p class="govuk-body-l">Service-design artefacts for the EPR for Batteries service and its NPWD replacement, organised by phase.</p>
+
+    <section class="app-section">
+      <div class="app-section__head govuk-section-break--visible" style="padding-bottom:10px;margin-bottom:10px"><h2 class="govuk-heading-l" style="margin:0">Discovery</h2></div>
+      <div class="govuk-grid-row app-cards">
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#00703c">
+            <p class="app-card__eyebrow">Batteries EPR</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="discovery/AS-IS_epr_batteries_blueprint.html">AS-IS service blueprint</a></h3>
+            <p class="app-card__desc">The end-to-end service today — 8 stages from awareness to oversight, all actors and data flows, with route filters and per-stage detail.</p>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#00703c">
+            <p class="app-card__eyebrow">Batteries EPR</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="batteries-npwd-data-model.html">NPWD data model</a></h3>
+            <p class="app-card__desc">What data NPWD holds today — 37 verified physical entities, producer identity and POM submissions, with the gaps against EU 2023/1542.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 </div>
 
-<main>
-
-  <!-- Discovery -->
-  <div class="group">
-    <h2 class="group-label">Discovery</h2>
-    <div class="grid">
-
-      <a class="card blueprint" href="discovery/AS-IS_epr_batteries_blueprint.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-layers"/></svg></div>
-          <div class="card-label">Batteries EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">AS-IS service blueprint</div>
-          <div class="card-desc">The end-to-end service today — 8 stages from awareness to oversight, all actors and data flows, with route filters and per-stage detail views.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-      <a class="card datamodel" href="batteries-npwd-data-model.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-database"/></svg></div>
-          <div class="card-label">Batteries EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">NPWD data model</div>
-          <div class="card-desc">What data NPWD holds today — 37 verified physical entities, producer identity and POM submissions, with the gaps against EU 2023/1542.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
+<footer class="govuk-footer" role="contentinfo">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41"><path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-53.9 0-97.6 43.7-97.6 97.6s43.7 97.6 97.6 97.6c35.9 0 67.1-19.4 84-48.2zM50.7 138.4l-50.7 32.3v-161.1h112.4V.1H50.7z"/></svg>
+        <span class="govuk-footer__licence-description">All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated</span>
+      </div>
+      <div class="govuk-footer__meta-item">
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+      </div>
     </div>
   </div>
-
-  <!-- Alpha -->
-  <div class="group">
-    <h2 class="group-label group-muted">Alpha <span class="group-soon">Coming soon</span></h2>
-    <div class="placeholder">Alpha-phase artefacts — prototypes and TO-BE designs — will appear here.</div>
-  </div>
-
-</main>
-
-<footer>DEFRA · Extended Producer Responsibility · Discovery 2026</footer>
+</footer>
 
 </body>
 </html>

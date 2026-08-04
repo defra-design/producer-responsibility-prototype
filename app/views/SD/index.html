@@ -1,447 +1,224 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="govuk-template">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EPR Service Design Playground</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <title>Circular Economy — service design artefacts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0c">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ---- GOV.UK Frontend essentials (self-contained subset) ---- */
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:#0b0c0c;-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:"GDS Transport",arial,sans-serif;font-weight:400;color:#0b0c0c;background:#fff;font-size:16px;line-height:1.25;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    @media(min-width:40.0625em){body{font-size:19px;line-height:1.3157894737}}
+    a{font-family:inherit}
+    .govuk-width-container{max-width:960px;margin:0 15px}
+    @media(min-width:40.0625em){.govuk-width-container{margin:0 30px}}
+    @media(min-width:1020px){.govuk-width-container{margin:0 auto}}
 
-    :root {
-      --font:     'DM Sans', 'Helvetica Neue', sans-serif;
-      --black:    #0b0c0c;
-      --navy:     #1c2b3a;
-      --blue:     #1d70b8;
-      --grey-1:   #f3f2f1;
-      --grey-2:   #b1b4b6;
-      --grey-3:   #505a5f;
-      --border:   #e5e7eb;
-    }
+    /* header — repo default bar (Defra | Waste & Circular Economy) */
+    .gv-header{background:#0b0c0c;border-bottom:10px solid #1d70b8;padding:10px 0}
+    .gv-header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .gv-logo{color:#fff;font-size:22px;font-weight:700;line-height:1;text-decoration:none;letter-spacing:.02em}
+    @media(min-width:40.0625em){.gv-logo{font-size:26px}}
+    .gv-logo span{font-weight:400}
+    .gv-logo:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+    .gv-logo:focus{outline:3px solid #fd0;color:#0b0c0c;background:#fd0;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+    .gv-header__link{color:#fff;font-size:16px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+    .gv-header__link:hover{border-bottom-width:3px}
 
-    body {
-      font-family: var(--font);
-      background: var(--grey-1);
-      color: var(--black);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
+    /* phase banner */
+    .govuk-phase-banner{padding:10px 0;border-bottom:1px solid #b1b4b6}
+    .govuk-phase-banner__content{margin:0;font-size:16px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-phase-banner__content{font-size:19px}}
+    .govuk-tag{display:inline-block;margin-right:10px;padding:2px 8px;font-size:14px;font-weight:700;line-height:1;letter-spacing:1px;text-transform:uppercase;color:#144e81;background:#d2e2f1}
+    @media(min-width:40.0625em){.govuk-tag{font-size:16px}}
+    .govuk-phase-banner__text{color:#505a5f}
 
-    /* ── Header ── */
-    .header {
-      background: var(--navy);
-      border-bottom: 3px solid var(--blue);
-      padding: 36px 40px 40px;
-    }
+    /* breadcrumbs */
+    .govuk-breadcrumbs{margin-top:15px;color:#0b0c0c;font-size:14px;line-height:1.14}
+    @media(min-width:40.0625em){.govuk-breadcrumbs{font-size:16px}}
+    .govuk-breadcrumbs__list{margin:0;padding:0;list-style:none}
+    .govuk-breadcrumbs__list::after{content:"";display:block;clear:both}
+    .govuk-breadcrumbs__list-item{display:inline-block;position:relative;margin-bottom:5px;margin-left:.9em;padding-left:.9em;float:left}
+    .govuk-breadcrumbs__list-item:first-child{margin-left:0;padding-left:0}
+    .govuk-breadcrumbs__list-item::before{content:"";display:block;position:absolute;top:.4em;left:-.4em;width:.4em;height:.4em;border:solid;border-width:1px 1px 0 0;border-color:#505a5f;transform:rotate(45deg)}
+    .govuk-breadcrumbs__list-item:first-child::before{display:none}
+    .govuk-breadcrumbs__link{color:#0b0c0c;text-decoration:underline;text-underline-offset:.15em}
+    .govuk-breadcrumbs__link:hover{text-decoration-thickness:3px}
 
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    /* main + typography */
+    .govuk-main-wrapper{display:block;padding:20px 0 40px}
+    @media(min-width:40.0625em){.govuk-main-wrapper{padding:40px 0 60px}}
+    .govuk-caption-xl{display:block;margin-bottom:5px;font-size:21px;font-weight:400;color:#505a5f}
+    @media(min-width:40.0625em){.govuk-caption-xl{font-size:27px}}
+    .govuk-heading-xl{margin:0 0 30px;font-weight:700;font-size:32px;line-height:1.09}
+    @media(min-width:40.0625em){.govuk-heading-xl{font-size:48px;line-height:1.04;margin-bottom:40px}}
+    .govuk-heading-l{margin:0 0 20px;font-weight:700;font-size:24px;line-height:1.04}
+    @media(min-width:40.0625em){.govuk-heading-l{font-size:36px;line-height:1.11;margin-bottom:20px}}
+    .govuk-body-l{margin:0 0 20px;font-size:19px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-body-l{font-size:24px}}
+    .govuk-body{margin:0 0 15px;font-size:16px;line-height:1.25}
+    @media(min-width:40.0625em){.govuk-body{font-size:19px;line-height:1.32;margin-bottom:20px}}
+    .govuk-link{color:#1d70b8;text-decoration:underline;text-decoration-thickness:max(1px,.0625rem);text-underline-offset:.15em}
+    .govuk-link:hover{text-decoration-thickness:max(3px,.1875rem,.12em);color:#003078}
+    .govuk-link:visited{color:#4c2c92}
+    .govuk-link:focus{outline:3px solid transparent;color:#0b0c0c;background:#fd0;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+    .govuk-section-break{margin:0;border:0}
+    .govuk-section-break--m{margin-top:20px;margin-bottom:20px}
+    .govuk-section-break--visible{border-bottom:1px solid #b1b4b6}
 
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
-      margin-bottom: 10px;
-    }
+    /* grid */
+    .govuk-grid-row{margin:0 -15px}
+    .govuk-grid-row::after{content:"";display:block;clear:both}
+    .govuk-grid-column-one-half{box-sizing:border-box;padding:0 15px;width:100%}
+    @media(min-width:40.0625em){.govuk-grid-column-one-half{width:50%;float:left}}
 
-    h1 {
-      font-size: 40px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
-    }
+    /* artefact card (GDS-consistent: one link, whole card clickable) */
+    .app-section{margin-bottom:40px}
+    .app-section__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+    .app-cards{margin-top:10px}
+    .app-card{position:relative;height:100%;margin-bottom:20px;padding:20px;background:#fff;border:1px solid #b1b4b6;border-top:5px solid var(--accent,#1d70b8)}
+    .app-card:hover{background:#f3f2f1}
+    .app-card__eyebrow{margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#505a5f}
+    .app-card__title{margin:0 0 8px;font-size:19px;font-weight:700;line-height:1.25}
+    .app-card__title .govuk-link::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0}
+    .app-card__desc{margin:0;font-size:16px;line-height:1.3;color:#505a5f}
 
-    .header-desc {
-      font-size: 17px;
-      color: rgba(255,255,255,0.6);
-      max-width: 520px;
-      line-height: 1.6;
-    }
-
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 44px 40px 88px;
-    }
-
-    /* ── Section groups ── */
-    .group { margin-bottom: 44px; }
-
-    .group-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--grey-3);
-      margin-bottom: 16px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    /* ── Card ── */
-    .card {
-      background: #fff;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-      border-color: var(--card-accent, var(--grey-2));
-      transform: translateY(-2px);
-    }
-
-    .card-header {
-      padding: 12px 18px 11px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      border-top: 3px solid var(--card-accent, var(--grey-2));
-      background: var(--card-tint, #f8f9fa);
-    }
-
-    .card-icon {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      color: var(--card-accent, var(--grey-3));
-    }
-
-    .card-icon svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .card-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--card-accent, var(--grey-3));
-    }
-
-    .card-body {
-      padding: 16px 18px 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--black);
-      line-height: 1.3;
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .card-desc {
-      font-size: 15px;
-      color: var(--grey-3);
-      line-height: 1.6;
-      flex: 1;
-    }
-
-    .card-footer {
-      padding: 9px 18px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--card-accent, var(--grey-3));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .card-footer .arrow {
-      font-size: 16px;
-      transition: transform 0.15s;
-    }
-
-    .card:hover .arrow { transform: translateX(3px); }
-
-    /* ── Per-category accent + tint ── */
-    .cross-epr           { --card-accent: #1a2332; --card-tint: #f5f3ff; }
-    .epr-blueprint       { --card-accent: #1e3a5f; --card-tint: #dbeafe; }
-    .gds-alignment       { --card-accent: #b45309; --card-tint: #fef3c7; }
-    .batteries-blueprint { --card-accent: #14532d; --card-tint: #dcfce7; }
-    .batteries-policy    { --card-accent: #3b0764; --card-tint: #ede9fe; }
-    .modulation          { --card-accent: #78350f; --card-tint: #fef3c7; }
-    .regulator           { --card-accent: #500724; --card-tint: #fce7f3; }
-    .defra-id            { --card-accent: #0e7490; --card-tint: #ecfeff; }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      font-size: 14px;
-      color: var(--grey-3);
-      padding: 22px 40px;
-      border-top: 1px solid var(--border);
-      letter-spacing: 0.02em;
-    }
+    /* footer */
+    .govuk-footer{padding:25px 0 15px;border-top:1px solid #b1b4b6;color:#0b0c0c;background:#f3f2f1;font-size:14px;line-height:1.14}
+    @media(min-width:40.0625em){.govuk-footer{font-size:16px;line-height:1.25}}
+    .govuk-footer__meta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center}
+    .govuk-footer__meta-item{margin-bottom:25px}
+    .govuk-footer__meta-item--grow{flex:1 1 320px}
+    .govuk-footer__licence-logo{display:inline-block;margin-right:10px;vertical-align:top;fill:currentColor}
+    .govuk-footer__licence-description{display:inline-block;max-width:32em;color:#0b0c0c}
+    .govuk-footer__copyright-logo{display:inline-block;min-width:125px;padding-top:112px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 125 102' height='102' width='125' fill='%230b0c0c'%3E%3Cpath d='M79 37c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m22 0c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m-11 6c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m-8 8c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3m16 0c1.6 0 3-1.4 3-3s-1.4-3-3-3-3 1.4-3 3 1.4 3 3 3'/%3E%3C/svg%3E") no-repeat 50% 0;background-size:125px 102px;color:#0b0c0c;text-decoration:none}
+    .govuk-footer__link{color:#0b0c0c}
+    .govuk-visually-hidden{position:absolute!important;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0;white-space:nowrap}
   </style>
 </head>
-<body>
+<body class="govuk-template__body">
 
-<!-- SVG icon sprite -->
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-
-    <!-- network: cross-EPR capability -->
-    <symbol id="icon-network" viewBox="0 0 24 24">
-      <circle cx="12" cy="4.5" r="2.5"/>
-      <circle cx="4" cy="19.5" r="2.5"/>
-      <circle cx="20" cy="19.5" r="2.5"/>
-      <path d="M12 7v5.5M12 12.5l-6.8 4.5M12 12.5l6.8 4.5"/>
-    </symbol>
-
-    <!-- layers: packaging EPR service blueprint -->
-    <symbol id="icon-layers" viewBox="0 0 24 24">
-      <polygon points="12,2 22,7.5 12,13 2,7.5"/>
-      <polyline points="2,12 12,17.5 22,12"/>
-      <polyline points="2,16.5 12,22 22,16.5"/>
-    </symbol>
-
-    <!-- milestone: service stages flow -->
-    <symbol id="icon-stages" viewBox="0 0 24 24">
-      <circle cx="5" cy="12" r="2.2"/>
-      <circle cx="12" cy="12" r="2.2"/>
-      <circle cx="19" cy="12" r="2.2"/>
-      <line x1="7.2" y1="12" x2="9.8" y2="12"/>
-      <line x1="14.2" y1="12" x2="16.8" y2="12"/>
-      <path d="M5 8v-2M12 8v-2M19 8v-2M5 16v2M12 16v2M19 16v2"/>
-    </symbol>
-
-    <!-- grid: interactive swimlane blueprint -->
-    <symbol id="icon-grid" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="18" rx="1.5"/>
-      <line x1="3" y1="9" x2="21" y2="9"/>
-      <line x1="3" y1="15" x2="21" y2="15"/>
-      <line x1="9" y1="9" x2="9" y2="21"/>
-    </symbol>
-
-    <!-- database: data model -->
-    <symbol id="icon-database" viewBox="0 0 24 24">
-      <ellipse cx="12" cy="5" rx="9" ry="3"/>
-      <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-      <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-    </symbol>
-
-    <!-- table: gap matrix -->
-    <symbol id="icon-table" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="18" rx="1.5"/>
-      <line x1="3" y1="9" x2="21" y2="9"/>
-      <line x1="3" y1="15" x2="21" y2="15"/>
-      <line x1="9" y1="3" x2="9" y2="21"/>
-    </symbol>
-
-    <!-- monitor: screen flow -->
-    <symbol id="icon-monitor" viewBox="0 0 24 24">
-      <rect x="2" y="3" width="20" height="14" rx="2"/>
-      <path d="M8 21h8M12 17v4"/>
-    </symbol>
-
-    <!-- route: key journeys -->
-    <symbol id="icon-route" viewBox="0 0 24 24">
-      <circle cx="6" cy="19" r="2.5"/>
-      <circle cx="18" cy="5" r="2.5"/>
-      <path d="M6 16.5V11a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1.5"/>
-    </symbol>
-
-    <!-- sliders: modulated fees -->
-    <symbol id="icon-sliders" viewBox="0 0 24 24">
-      <line x1="4" y1="21" x2="4" y2="14"/>
-      <line x1="4" y1="10" x2="4" y2="3"/>
-      <line x1="12" y1="21" x2="12" y2="12"/>
-      <line x1="12" y1="8" x2="12" y2="3"/>
-      <line x1="20" y1="21" x2="20" y2="16"/>
-      <line x1="20" y1="12" x2="20" y2="3"/>
-      <line x1="1" y1="14" x2="7" y2="14"/>
-      <line x1="9" y1="8" x2="15" y2="8"/>
-      <line x1="17" y1="16" x2="23" y2="16"/>
-    </symbol>
-
-    <!-- shield: regulator -->
-    <symbol id="icon-shield" viewBox="0 0 24 24">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-    </symbol>
-
-
-  </defs>
-</svg>
-
-<div class="header">
-  <div class="header-inner">
-    <p class="eyebrow">DEFRA · Extended Producer Responsibility · Discovery 2026</p>
-    <h1>EPR Design Playground</h1>
-    <p class="header-desc">Service design artefacts across batteries, packaging and cross-EPR streams.</p>
+<header class="gv-header" role="banner">
+  <div class="gv-header__inner govuk-width-container">
+    <a class="gv-logo" href="/SD/index.html">Defra <span>| Waste &amp; Circular Economy</span></a>
   </div>
+</header>
+
+<div class="govuk-width-container">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content"><strong class="govuk-tag">Discovery</strong> <span class="govuk-phase-banner__text">A working area for the Circular Economy and Waste Tracking Delivery Group. Artefacts are exploratory, not final designs.</span></p>
+  </div>
+
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+
+    <span class="govuk-caption-xl">Circular Economy and Waste Tracking</span>
+    <h1 class="govuk-heading-xl">Service design artefacts</h1>
+    <p class="govuk-body-l">Prototypes and interactive artefacts across the delivery group — batteries, packaging, reprocessors and exporters (ReEx), and the cross-cutting identity, account and capability work.</p>
+
+    <!-- Cross-regime — hidden for now; moving to the circular-economy repo. Restore by removing this comment wrapper.
+    <section class="app-section">
+      <div class="app-section__head"><h2 class="govuk-heading-l govuk-section-break--visible" style="width:100%;padding-bottom:10px">Cross-regime</h2></div>
+      <div class="govuk-grid-row app-cards">
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#4c2c92">
+            <p class="app-card__eyebrow">Cross-regime</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/shared/service-patterns.html">Service patterns</a></h3>
+            <p class="app-card__desc">Universal patterns, service composites (incl. ReEx and DWT-by-actor) and regulator patterns — what can be built once and reused across regimes.</p>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#4c2c92">
+            <p class="app-card__eyebrow">Cross-regime</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/shared/capabilities.html">Capabilities</a></h3>
+            <p class="app-card__desc">37 regulator capabilities mapped across batteries (NPWD), packaging, ReEx and DWT — what each system supports today, and where the gaps sit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- Packaging EPR -->
+    <section class="app-section">
+      <div class="app-section__head govuk-section-break--visible" style="padding-bottom:10px;margin-bottom:10px"><h2 class="govuk-heading-l" style="margin:0">Packaging EPR</h2><a class="govuk-link" href="CircularEconomy/packaging/index.html">All packaging artefacts</a></div>
+      <div class="govuk-grid-row app-cards">
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#1d70b8">
+            <p class="app-card__eyebrow">Packaging EPR</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/packaging/epr_packaging_blueprint.html">Packaging service blueprint</a></h3>
+            <p class="app-card__desc">How the packaging EPR service works today and how it could work — AS-IS and TO-BE across all stages.</p>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#1d70b8">
+            <p class="app-card__eyebrow">Packaging EPR · Regulator</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/packaging/AS-IS_regulator_direct-registrants_blueprint.html">Direct registrants — regulator activity</a></h3>
+            <p class="app-card__desc">Cross-regulator (EA · NI · SEPA · NRW) AS-IS blueprint of how regulators handle direct-registrant registration and packaging data. One spine, four operating models.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Batteries EPR -->
+    <section class="app-section">
+      <div class="app-section__head govuk-section-break--visible" style="padding-bottom:10px;margin-bottom:10px"><h2 class="govuk-heading-l" style="margin:0">Batteries EPR</h2><a class="govuk-link" href="CircularEconomy/batteries/index.html">All batteries artefacts</a></div>
+      <div class="govuk-grid-row app-cards">
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#00703c">
+            <p class="app-card__eyebrow">Batteries EPR</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/batteries/discovery/AS-IS_epr_batteries_blueprint.html">Batteries service blueprint</a></h3>
+            <p class="app-card__desc">How the batteries EPR service works today — 8 stages from registration to oversight, with all actors and data flows.</p>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#00703c">
+            <p class="app-card__eyebrow">Batteries EPR</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/batteries/batteries-npwd-data-model.html">Batteries NPWD data model</a></h3>
+            <p class="app-card__desc">What data NPWD holds today — producer identity, POM submissions, and the gaps against EU 2023/1542 requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Defra ID — hidden for now; moving to the circular-economy repo. Restore by removing this comment wrapper.
+    <section class="app-section">
+      <div class="app-section__head govuk-section-break--visible" style="padding-bottom:10px;margin-bottom:10px"><h2 class="govuk-heading-l" style="margin:0">Defra ID</h2><a class="govuk-link" href="CircularEconomy/DEFRA%20ID/index.html">All Defra ID artefacts</a></div>
+      <div class="govuk-grid-row app-cards">
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#28a197">
+            <p class="app-card__eyebrow">Defra ID · Identity</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/DEFRA%20ID/DEFRA-ID_account-to-service_journey.html">Account-to-service journey</a></h3>
+            <p class="app-card__desc">How a reprocessor or exporter authenticates via GOV.UK One Login, creates a Defra account and enrols ReEx — the conceptual TO-BE journey, phased to the Manage Account proposal.</p>
+          </div>
+        </div>
+        <div class="govuk-grid-column-one-half">
+          <div class="app-card" style="--accent:#28a197">
+            <p class="app-card__eyebrow">Defra ID · Data</p>
+            <h3 class="app-card__title"><a class="govuk-link" href="CircularEconomy/DEFRA%20ID/DEFRA-ID_data-model.html">Defra ID / ReEx data model</a></h3>
+            <p class="app-card__desc">Logical model of what Defra ID captures once — identity, person, address, organisation, roles — and what ReEx inherits versus captures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    -->
+
+  </main>
 </div>
 
-<main>
-
-  <!-- Cross-EPR -->
-  <div class="group">
-    <h2 class="group-label">Cross-EPR</h2>
-    <div class="grid">
-
-      <a class="card cross-epr" href="CircularEconomy/shared/service-patterns.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-network"/></svg></div>
-          <div class="card-label">Cross-EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Service patterns</div>
-          <div class="card-desc">Two lenses on cross-regime reuse — 13 EPR service composites (packaging, batteries, WEEE) and 12 regulator patterns across EPR, permitting, waste carriers and DWT.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-      <a class="card cross-epr" href="CircularEconomy/shared/capabilities.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-table"/></svg></div>
-          <div class="card-label">Cross-EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Capabilities</div>
-          <div class="card-desc">37 regulator capabilities mapped across batteries (NPWD), packaging, ReEx and DWT — what each system supports today, where gaps and manual workarounds sit.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
+<footer class="govuk-footer" role="contentinfo">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483.2 195.7" height="17" width="41"><path fill="currentColor" d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-53.9 0-97.6 43.7-97.6 97.6s43.7 97.6 97.6 97.6c35.9 0 67.1-19.4 84-48.2zM50.7 138.4l-50.7 32.3v-161.1h112.4V.1H50.7z"/></svg>
+        <span class="govuk-footer__licence-description">All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated</span>
+      </div>
+      <div class="govuk-footer__meta-item">
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+      </div>
     </div>
   </div>
-
-  <!-- Packaging EPR -->
-  <div class="group">
-    <h2 class="group-label" style="display:flex; align-items:center; justify-content:space-between;">Packaging EPR <a href="CircularEconomy/packaging/index.html" style="font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--blue); text-decoration:none;">Packaging landing&nbsp;→</a></h2>
-    <div class="grid">
-
-      <a class="card epr-blueprint" href="CircularEconomy/packaging/epr_packaging_blueprint.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-layers"/></svg></div>
-          <div class="card-label">Packaging EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Packaging service blueprint</div>
-          <div class="card-desc">How the packaging EPR service works today and how it could work — AS-IS and TO-BE views across all stages.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-      <a class="card regulator" href="CircularEconomy/packaging/AS-IS_regulator_direct-registrants_blueprint.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-table"/></svg></div>
-          <div class="card-label">Packaging EPR · Regulator</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Direct registrants — regulator activity</div>
-          <div class="card-desc">Cross-regulator (EA · NI · SEPA · NRW) AS-IS service blueprint of how regulators handle direct-registrant registration &amp; packaging data — validated UR. One common spine, four operating models; filter by regulator.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-    </div>
-  </div>
-
-  <!-- Batteries EPR -->
-  <div class="group">
-    <h2 class="group-label" style="display:flex; align-items:center; justify-content:space-between;">Batteries EPR <a href="CircularEconomy/batteries/index.html" style="font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--blue); text-decoration:none;">Batteries landing&nbsp;→</a></h2>
-    <div class="grid">
-
-      <a class="card batteries-blueprint" href="CircularEconomy/batteries/discovery/AS-IS_epr_batteries_blueprint.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-layers"/></svg></div>
-          <div class="card-label">Batteries EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Batteries service blueprint</div>
-          <div class="card-desc">How the batteries EPR service works today — 8 stages from registration to oversight, with all actors and data flows.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-      <a class="card batteries-policy" href="CircularEconomy/batteries/batteries-npwd-data-model.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-database"/></svg></div>
-          <div class="card-label">Batteries EPR</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Batteries NPWD data model</div>
-          <div class="card-desc">What data NPWD holds today — producer identity, POM submissions, and the gaps against EU 2023/1542 requirements.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-    </div>
-  </div>
-
-
-  <!-- Defra ID -->
-  <div class="group">
-    <h2 class="group-label" style="display:flex; align-items:center; justify-content:space-between;">Defra ID <a href="CircularEconomy/DEFRA%20ID/index.html" style="font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--blue); text-decoration:none;">Defra ID landing&nbsp;→</a></h2>
-    <div class="grid">
-
-      <a class="card defra-id" href="CircularEconomy/DEFRA%20ID/DEFRA-ID_account-to-service_journey.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-route"/></svg></div>
-          <div class="card-label">Defra ID · Identity</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Account-to-service journey</div>
-          <div class="card-desc">How a reprocessor/exporter authenticates via GOV.UK One Login, creates a Defra ID and enrols ReEx — the conceptual TO-BE journey, phased to the Manage Account proposal. Screen-by-screen flow and data-reuse matrix on the landing.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-      <a class="card defra-id" href="CircularEconomy/DEFRA%20ID/DEFRA-ID_data-model.html">
-        <div class="card-header">
-          <div class="card-icon"><svg><use href="#icon-database"/></svg></div>
-          <div class="card-label">Defra ID · Data</div>
-        </div>
-        <div class="card-body">
-          <div class="card-title">Defra ID / ReEx data model</div>
-          <div class="card-desc">Logical model of what Defra ID captures once — identity, person, address, organisation, roles — and what ReEx inherits vs captures, phased against the Manage Account proposal.</div>
-        </div>
-        <div class="card-footer">Open artefact <span class="arrow">→</span></div>
-      </a>
-
-    </div>
-  </div>
-
-
-  <!-- Tools -->
-
-</main>
-
-<footer>DEFRA · Extended Producer Responsibility · Discovery 2026</footer>
+</footer>
 
 </body>
 </html>
