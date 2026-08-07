@@ -52,7 +52,7 @@
       {% set thresholdInsetHtml %}
         <p class="govuk-body">Your total reported packaging weight is <strong>{{ totalPackagingWeightTonnes }} tonnes</strong>.</p>
         <p class="govuk-body">If your total packaging weight is  <strong>over 50 tonnes</strong> and your turnover is <strong>more than £2m</strong> you need to register as a large producer.</p>
-        <p class="govuk-body">You'll also need to answer some more questions about your packaging.</p>
+        <p class="govuk-body">We’ll update your registration details and you’ll need to answer some more questions about your packaging.</p>
         <!--{{ govukButton({
           text: "Save where I am and update my registration details",
           classes: "govuk-button--secondary",
@@ -63,12 +63,9 @@
     {% endif %}
 
     <dl class="govuk-summary-list govuk-!-margin-bottom-9">
-      <div class="govuk-summary-list__row">
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
         <dt class="govuk-summary-list__key">Producer size</dt>
-        <dd class="govuk-summary-list__value">Small producer</dd>
-        <dd class="govuk-summary-list__actions">
-          <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> producer size</span></a>
-        </dd>
+        <dd class="govuk-summary-list__value">{{ "Large producer" if exceedsSmallProducerThreshold else "Small producer" }}</dd>
       </div>
     </dl>
 
@@ -179,7 +176,7 @@
 
     <div class="govuk-button-group govuk-!-margin-top-6">
       {{ govukButton({
-        text: "Confirm packaging data",
+        text: "Continue to additional questions" if exceedsSmallProducerThreshold else "Confirm packaging data",
         href: "confirmation"
       }) }}
     </div>
