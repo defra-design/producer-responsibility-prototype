@@ -1,0 +1,89 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your packaging items and components – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Your packaging items and components</h1>
+    <p class="govuk-hint">Check this looks right before you continue.</p>
+
+    {% set useCards = items and items.length > 1 %}
+    {% for item in items %}
+      {% set itemIndex = loop.index0 %}
+      {% if useCards %}
+        <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
+          <div class="govuk-summary-card__title-wrapper">
+            <h2 class="govuk-summary-card__title">{{ item.name }}</h2>
+            <ul class="govuk-summary-card__actions">
+              <li class="govuk-summary-card__action">
+                <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+              </li>
+              <li class="govuk-summary-card__action">
+                <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove?index={{ itemIndex }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="govuk-summary-card__content">
+      {% else %}
+        <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-2">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ item.name }}</h2>
+            </dt>
+            <dd class="govuk-summary-list__actions">
+              <ul class="govuk-summary-list__actions-list">
+                <li class="govuk-summary-list__actions-list-item">
+                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+                </li>
+                <li class="govuk-summary-list__actions-list-item">
+                  <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove?index={{ itemIndex }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+                </li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      {% endif %}
+
+        {% if item.hasComponents and item.components and item.components.length %}
+          <dl class="govuk-summary-list">
+            {% for component in item.components %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
+                <dd class="govuk-summary-list__value"></dd>
+                <dd class="govuk-summary-list__actions">
+                  <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove-component?item={{ itemIndex }}&comp={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ component.name if component.name else component }}</span></a>
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <p class="govuk-body">No components – reported as a single material or composite item.</p>
+        {% endif %}
+
+      {% if useCards %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/items-summary-answer">
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

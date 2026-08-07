@@ -1,0 +1,57 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do any of your items have separate components? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/separate-components-answer">
+      {{ govukCheckboxes({
+        name: "separate-items",
+        idPrefix: "separate-items",
+        fieldset: {
+          legend: {
+            text: "Do any of your items have separate components?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">A part counts as a separate component if it\'s a different material to the main body, and either does not touch it, or has to be removed to use the product and cannot be put back.</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>include parts like a cork, a battery blister, or a pump that has to come off to use the product</li>
+              <li>do not include parts that are small (under 40mm) and can be reattached, like a bottle cap, or parts that only come apart with tools</li>
+            </ul>
+            <p class="govuk-hint">Select all that apply.</p>'
+        },
+        items: separateItems
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "Understanding components",
+        html: '
+          <p class="govuk-body"><strong>Separate components</strong> are assessed and reported by their own material. For example, a wine cork must be removed to use the product and cannot be put back, so it\'s reported separately from the bottle.</p>
+          <p class="govuk-body"><strong>Integrated components</strong> are assessed as part of the whole item, using its greatest material by weight. This includes parts that only separate using tools, are not intended to be removed, or are small (under 40mm in at least 2 dimensions) but can be reattached – like a bottle cap.</p>
+          <p class="govuk-body">For example, a label that\'s not meant to come off a glass jar is reported as glass, not as paper.</p>
+        '
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

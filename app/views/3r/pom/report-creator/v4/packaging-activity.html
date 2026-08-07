@@ -1,0 +1,81 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which activity describes how you supply ‘{{ itemName }}’? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+
+    {% set activityHeading = "Which activity describes how you supply ‘" ~ itemName ~ "’?" %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-activity-answer">
+      {{ govukRadios({
+        name: "packaging-activity",
+        idPrefix: "packaging-activity",
+        fieldset: {
+          legend: {
+            text: activityHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select the activity that applies to this specific packaging item." },
+        items: [
+          {
+            value: "brand",
+            text: "Supply under your brand",
+            hint: { text: "You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'brand'
+          },
+          {
+            value: "pack",
+            text: "Pack or fill",
+            hint: { text: "You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'pack'
+          },
+          {
+            value: "import",
+            text: "Import",
+            hint: { text: "You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'import'
+          },
+          {
+            value: "empty",
+            text: "Supply as empty",
+            hint: { text: "You manufacture or import empty packaging and supply it to a business that is not a large producer" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'empty'
+          },
+          {
+            value: "hire",
+            text: "Hire or loan",
+            hint: { text: "You hire or loan out reusable packaging (report on first supply only)" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'hire'
+          },
+          {
+            value: "marketplace",
+            text: "Supply through an online marketplace",
+            hint: { text: "You operate a website allowing non-UK businesses to sell goods into the UK" },
+            checked: progressTotal == 1 and data['packaging-activity'] == 'marketplace'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

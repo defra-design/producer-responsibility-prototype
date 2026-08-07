@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What material is ‘{{ componentName }}’ made of? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}, component {{ componentCurrent }} of {{ componentTotal }}</span>
+
+    {% set materialHeading = "What material is ‘" ~ componentName ~ "’ made of?" %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/component-material-answer">
+      {{ govukRadios({
+        name: "component-material",
+        idPrefix: "component-material",
+        fieldset: {
+          legend: {
+            text: materialHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "aluminium", text: "Aluminium", checked: data['component-material'] == 'aluminium' },
+          { value: "fibre", text: "Fibre-based composite", checked: data['component-material'] == 'fibre' },
+          { value: "glass", text: "Glass", checked: data['component-material'] == 'glass' },
+          { value: "paper", text: "Paper or cardboard", checked: data['component-material'] == 'paper' },
+          {
+            value: "plastic-flexible",
+            text: "Plastic - flexible",
+            hint: { text: "Soft plastic that can be easily bent or scrunched, such as bags, films, and pouches." },
+            checked: data['component-material'] == 'plastic-flexible'
+          },
+          {
+            value: "plastic-rigid",
+            text: "Plastic - rigid",
+            hint: { text: "Hard plastic that holds its shape, such as bottles, tubs, and trays." },
+            checked: data['component-material'] == 'plastic-rigid'
+          },
+          { value: "steel", text: "Steel", checked: data['component-material'] == 'steel' },
+          { value: "wood", text: "Wood", checked: data['component-material'] == 'wood' },
+          { value: "other", text: "Other", checked: data['component-material'] == 'other' }
+        ]
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "What is a packaging component?",
+        text: "A packaging component is a part of a whole packaging item that can be separated by hand."
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

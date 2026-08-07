@@ -1,0 +1,105 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What’s the weight of ‘{{ itemName }}’ you have sold in this reporting period? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
+    ]
+  }) }}
+  {% set showBackLink = true %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+
+    {% set weightTotalHtml %}
+      {{ govukInput({
+        id: "weight-total",
+        name: "weight-total",
+        label: { text: "Total weight" },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "decimal",
+        spellcheck: false,
+        value: data['weight-total']
+      }) }}
+    {% endset %}
+
+    {% set weightUnitHtml %}
+      {{ govukInput({
+        id: "weight-per-unit",
+        name: "weight-per-unit",
+        label: { text: "Weight per item" },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "decimal",
+        spellcheck: false,
+        value: data['weight-per-unit']
+      }) }}
+      {{ govukInput({
+        id: "weight-units-count",
+        name: "weight-units-count",
+        label: { text: "Number of items" },
+        classes: "govuk-input--width-10",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data['weight-units-count']
+      }) }}
+    {% endset %}
+
+    {% set weightHeading = "What’s the weight of ‘" ~ itemName ~ "’ you have sold in this reporting period?" %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/item-weight-answer">
+      {{ govukRadios({
+        name: "weight-mode",
+        idPrefix: "weight-mode",
+        fieldset: {
+          legend: {
+            text: weightHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Choose how you want to give the weight." },
+        items: [
+          {
+            value: "total",
+            text: "Total weight",
+            checked: data['weight-mode'] != 'unit',
+            conditional: { html: weightTotalHtml }
+          },
+          {
+            value: "unit",
+            text: "Weight per item and number of items",
+            checked: data['weight-mode'] == 'unit',
+            conditional: { html: weightUnitHtml }
+          }
+        ]
+      }) }}
+
+      {% if isDrinksContainer %}
+        {{ govukInput({
+          id: "drinks-units",
+          name: "drinks-units",
+          label: { text: "Enter the total number of drinks container items you supply" },
+          classes: "govuk-input--width-10",
+          inputmode: "numeric",
+          spellcheck: false,
+          value: data['drinks-units']
+        }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
