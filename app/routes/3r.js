@@ -3258,7 +3258,7 @@ v4Post('task-list-answer', function (req, res) {
       break
     }
   }
-  if (idx < 0) return res.redirect(`/${reportCreatorV4Base}/check-submission`)
+  if (idx < 0) return res.redirect(`/${reportCreatorV4Base}/confirmation`)
   return v4StartWeightForItem(req, res, idx)
 })
 
@@ -3408,22 +3408,6 @@ function v4TotalPackagingWeight (items) {
     return sum + (parseFloat(item.weight) || 0)
   }, 0)
 }
-
-router.get('/pom/report-creator/v4/check-submission', function (req, res) {
-  var items = v4EnsureItems(req)
-  if (!items.length) return res.redirect(`/${reportCreatorV4Base}/task-list`)
-  var totalPackagingWeight = v4TotalPackagingWeight(items)
-  res.render(reportCreatorV4View + '/check-submission', {
-    items: items,
-    totalPackagingWeight: totalPackagingWeight,
-    totalPackagingWeightTonnes: (totalPackagingWeight / 1000).toFixed(2),
-    exceedsSmallProducerThreshold: totalPackagingWeight > 50000
-  })
-})
-
-v4Post('check-submission-answer', function (req, res) {
-  return res.redirect(`/${reportCreatorV4Base}/confirmation`)
-})
 
 v4Get('confirmation')
 

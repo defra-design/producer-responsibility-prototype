@@ -19,18 +19,18 @@
 {% block content %}
 {% set item = currentItem %}
 {% set activityLabels = {
-  'brand': 'Supply under your brand',
-  'pack': 'Pack or fill',
-  'import': 'Import',
-  'empty': 'Supply as empty',
-  'hire': 'Hire or loan',
-  'marketplace': 'Supply through an online marketplace'
+  'brand': 'Supply under your brand (BO)',
+  'pack': 'Pack or fill (PF)',
+  'import': 'Import (IM)',
+  'empty': 'Supply as empty (SE)',
+  'hire': 'Hire or loan (HL)',
+  'marketplace': 'Supply through an online marketplace (OM)'
 } %}
 {% set functionLabels = {
-  'primary': 'Primary',
-  'secondary': 'Secondary',
-  'tertiary': 'Tertiary',
-  'shipment': 'Shipment'
+  'primary': 'Primary (P1)',
+  'secondary': 'Secondary (P2)',
+  'tertiary': 'Tertiary (P4)',
+  'shipment': 'Shipment (P3)'
 } %}
 {% set materialLabels = {
   'aluminium': 'Aluminium',
@@ -89,6 +89,19 @@
           <dd class="govuk-summary-list__value">{{ functionLabels[item.packagingFunction or item.function] or item.packagingFunction or item.function or "—" }}</dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> packaging class</span></a>
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Special category</dt>
+          <dd class="govuk-summary-list__value">
+            {% if item.isDrinksContainer %}
+              Household drinks container (HDC)
+            {% else %}
+              Small organisation packaging - all (SP)
+            {% endif %}
+          </dd>
+          <dd class="govuk-summary-list__actions">
+            <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> special category</span></a>
           </dd>
         </div>
         {% if not (item.hasComponents and item.components and item.components.length) %}
