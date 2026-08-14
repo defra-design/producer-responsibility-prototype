@@ -32,7 +32,7 @@
 
     <h1 class="govuk-heading-xl">Packaging report creator – decision tree</h1>
 
-    <p class="govuk-body-l">This diagram shows the flow of questions in the packaging report creator. Choose a view for the full integrated flow, individual producer paths, or the self-managed packaging waste section.</p>
+    <p class="govuk-body-l">This diagram shows the flow of questions in the packaging report creator. Choose a view for the full integrated flow, individual producer paths, or the self-managed packaging waste section. Below the diagram, the reference section shows how each question — or combination of questions — determines the reporting values used in the packaging data submission.</p>
 
     {% set currentTab = tab or 'full' %}
 
@@ -496,46 +496,272 @@ flowchart TD
     {# ============================================================
        REFERENCE SUMMARY (all tabs)
        ============================================================ #}
-    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">Flow summary (reference)</h2>
+    <h2 class="govuk-heading-l govuk-!-margin-top-8" id="flow-summary">How reporting values are determined</h2>
+    <p class="govuk-body">Each question maps to a reporting code, or combines with earlier answers to derive a value. Codes are written to the packaging data CSV columns listed below (2025 large producer submission schema).</p>
 
     <h3 class="govuk-heading-m">Part 1: Producer status</h3>
     <p class="govuk-body">Determines whether you are a large or small producer based on turnover and packaging tonnage.</p>
 
+    {{ govukTable({
+      caption: "Reporting values from this question",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Answer" },
+        { text: "Reporting value" },
+        { text: "CSV column" },
+        { text: "Effect on the journey" }
+      ],
+      rows: [
+        [{ text: "Large producer" }, { text: "L" }, { text: "organisation_size" }, { text: "Asks packaging type, reusable, recyclability (RAM), and self-managed waste" }],
+        [{ text: "Small producer" }, { text: "S" }, { text: "organisation_size" }, { text: "Skips packaging type, reusable, recyclability, and self-managed waste" }]
+      ]
+    }) }}
+
     <h3 class="govuk-heading-m">Part 2: Reference and packaging activity</h3>
-    <p class="govuk-body">First asks whether you want to add a custom reference for the packaging item; if not, a default reference is created. Then identifies how you supply this packaging — for example supply under your brand, pack or fill, import, supply as empty, hire or loan, or supply through an online marketplace.</p>
+    <p class="govuk-body">First asks whether you want to add a custom reference for the packaging item; if not, a default reference is created. Then identifies how you supply this packaging. The reference is for the user’s own records and is not a CSV column.</p>
+
+    {{ govukTable({
+      caption: "Packaging activity → reporting code",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question answer" },
+        { text: "Reporting code" },
+        { text: "CSV column" },
+        { text: "Label used in results" }
+      ],
+      rows: [
+        [{ text: "Supply under your brand" }, { text: "BO" }, { text: "packaging_activity" }, { text: "Brand owner (BO)" }],
+        [{ text: "Pack or fill" }, { text: "PF" }, { text: "packaging_activity" }, { text: "Packer/filler (PF)" }],
+        [{ text: "Import" }, { text: "IM" }, { text: "packaging_activity" }, { text: "Importer (IM)" }],
+        [{ text: "Supply as empty" }, { text: "SE" }, { text: "packaging_activity" }, { text: "Seller of empty packaging (SE)" }],
+        [{ text: "Hire or loan" }, { text: "HL" }, { text: "packaging_activity" }, { text: "Hirer/loaner (HL)" }],
+        [{ text: "Supply through an online marketplace" }, { text: "OM" }, { text: "packaging_activity" }, { text: "Online marketplace (OM)" }]
+      ]
+    }) }}
 
     <h3 class="govuk-heading-m">Part 3: Packaging class</h3>
     <p class="govuk-body">Classifies packaging as primary, secondary, shipment, or tertiary.</p>
 
+    {{ govukTable({
+      caption: "Packaging class → reporting code",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question answer" },
+        { text: "Reporting code" },
+        { text: "CSV column" },
+        { text: "Combination rule" }
+      ],
+      rows: [
+        [{ text: "Primary" }, { text: "P1" }, { text: "packaging_class" }, { text: "Large producers go to the packaging type question" }],
+        [{ text: "Secondary" }, { text: "P2" }, { text: "packaging_class" }, { text: "Large producers: packaging type set automatically to NH (non-household); packaging type question skipped" }],
+        [{ text: "Shipment" }, { text: "P3" }, { text: "packaging_class" }, { text: "Large producers go to the packaging type question" }],
+        [{ text: "Tertiary" }, { text: "P4" }, { text: "packaging_class" }, { text: "Large producers: packaging type set automatically to NH (non-household); packaging type question skipped" }]
+      ]
+    }) }}
+
     {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 4: Packaging type (Large producers only)</h3>
     <p class="govuk-body">One question: Household (HH), Non-household (NH), or Packaging commonly ending up in public bins (PB). Secondary and tertiary packaging is automatically non-household and skips this question.</p>
+
+    {{ govukTable({
+      caption: "How packaging type is determined",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question or combination" },
+        { text: "Reporting code" },
+        { text: "CSV column" }
+      ],
+      rows: [
+        [{ text: "Class is secondary (P2) or tertiary (P4)" }, { text: "NH (set automatically)" }, { text: "packaging_type" }],
+        [{ text: "User selects Household" }, { text: "HH" }, { text: "packaging_type" }],
+        [{ text: "User selects Non-household" }, { text: "NH" }, { text: "packaging_type" }],
+        [{ text: "User selects Packaging commonly ending up in public bins" }, { text: "PB" }, { text: "packaging_type" }]
+      ]
+    }) }}
     {% endif %}
 
-    <h3 class="govuk-heading-m">Part 5: Special categories</h3>
+    <h3 class="govuk-heading-m">Part 5: Special categories, material and weight</h3>
     <p class="govuk-body">Captures drinks container status, material type, and weight. Reusability is only asked for large producers.</p>
+
+    {{ govukTable({
+      caption: "Special category from drinks container + producer size / packaging type",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Combination" },
+        { text: "Reporting code" },
+        { text: "CSV column" }
+      ],
+      rows: [
+        [{ text: "Drinks container = yes, and small producer" }, { text: "HDC (Household drinks container)" }, { text: "packaging_type" }],
+        [{ text: "Drinks container = yes, large producer, and packaging type = NH" }, { text: "NHDC / NDC (Non-household drinks container)" }, { text: "packaging_type" }],
+        [{ text: "Drinks container = yes, large producer, and packaging type = HH or PB" }, { text: "HDC (Household drinks container)" }, { text: "packaging_type" }],
+        [{ text: "Drinks container = no" }, { text: "No special category (HH / NH / PB from Part 4 still apply for large producers)" }, { text: "packaging_type" }]
+      ]
+    }) }}
+
+    <p class="govuk-body">When drinks container is yes, <strong>HDC</strong> or <strong>NHDC</strong> replaces HH, NH or PB in the <code class="govuk-!-font-size-16">packaging_type</code> CSV column.</p>
+
+    {% if currentTab == 'full' or currentTab == 'large' %}
+    {{ govukTable({
+      caption: "Reusable packaging (large producers only)",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Combination" },
+        { text: "Reporting code" },
+        { text: "CSV column" }
+      ],
+      rows: [
+        [{ text: "Reusable = yes, and class = primary (P1)" }, { text: "RU (Reusable packaging); class remains P1" }, { text: "packaging_type (and packaging_class stays P1)" }],
+        [{ text: "Reusable = yes, and class is not primary (RNP)" }, { text: "P5 (Non-primary reusable packaging)" }, { text: "packaging_class" }],
+        [{ text: "Reusable = no" }, { text: "Not reported as reusable" }, { text: "—" }]
+      ]
+    }) }}
+    {% endif %}
+
+    {{ govukTable({
+      caption: "Material type → reporting code",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question answer" },
+        { text: "Reporting code" },
+        { text: "CSV column" },
+        { text: "Subtype CSV column (packaging_material_subtype)" }
+      ],
+      rows: [
+        [{ text: "Aluminium" }, { text: "AL" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Fibre-based composite" }, { text: "FC" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Glass" }, { text: "GL" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Paper or cardboard" }, { text: "PC" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Plastic – rigid" }, { text: "PL" }, { text: "packaging_material" }, { text: "Rigid" }],
+        [{ text: "Plastic – flexible" }, { text: "PL" }, { text: "packaging_material" }, { text: "Flexible" }],
+        [{ text: "Steel" }, { text: "ST" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Wood" }, { text: "WD" }, { text: "packaging_material" }, { text: "—" }],
+        [{ text: "Other" }, { text: "OT" }, { text: "packaging_material" }, { text: "—" }]
+      ]
+    }) }}
+
+    {{ govukTable({
+      caption: "Weight and units",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question answer" },
+        { text: "Reporting value" },
+        { text: "CSV column" }
+      ],
+      rows: [
+        [{ text: "Packaging weight (kg)" }, { text: "Numeric weight in kilograms" }, { text: "packaging_material_weight" }],
+        [{ text: "Drinks container units (only if drinks container = yes)" }, { text: "Number of units" }, { text: "packaging_material_units" }]
+      ]
+    }) }}
 
     {% if currentTab == 'full' or currentTab == 'large' %}
     <h3 class="govuk-heading-m">Part 6: Recyclability assessment (Large producers only)</h3>
-    <p class="govuk-body">Determines the recyclability rating (green, amber, or red) using the Recyclability Assessment Methodology (RAM).</p>
+    <p class="govuk-body">Determines the recyclability rating (green, amber, or red) using the Recyclability Assessment Methodology (RAM). Medical packaging can add a medical suffix to the rating. The final code is written to <code class="govuk-!-font-size-16">ram_rag_rating</code>.</p>
 
     {{ govukTable({
-      caption: "Recyclability outcomes",
+      caption: "How recyclability (RAM) is determined",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Question or combination" },
+        { text: "Reporting code" },
+        { text: "CSV column" },
+        { text: "What happens next" }
+      ],
+      rows: [
+        [{ text: "Medical product = yes, and required to be red = yes" }, { text: "A-M (Amber – medical)" }, { text: "ram_rag_rating" }, { text: "Self-managed waste skipped; go to result summary" }],
+        [{ text: "Automatic red item = yes (and medical = yes)" }, { text: "R-M (Red – medical)" }, { text: "ram_rag_rating" }, { text: "Self-managed waste skipped; go to result summary" }],
+        [{ text: "Automatic red item = yes (and medical = no)" }, { text: "R (Red)" }, { text: "ram_rag_rating" }, { text: "Self-managed waste skipped; go to result summary" }],
+        [{ text: "Collection route = neither (and medical = yes)" }, { text: "R-M" }, { text: "ram_rag_rating" }, { text: "Self-managed waste skipped; go to result summary" }],
+        [{ text: "Collection route = neither (and medical = no)" }, { text: "R" }, { text: "ram_rag_rating" }, { text: "Self-managed waste skipped; go to result summary" }],
+        [{ text: "Collection route = widely collected at kerbside" }, { text: "Maximum possible = Green" }, { text: "ram_rag_rating (finalised later)" }, { text: "Ask sorted and reprocessed question" }],
+        [{ text: "Collection route = only via take-back" }, { text: "Maximum possible = Amber" }, { text: "ram_rag_rating (finalised later)" }, { text: "Ask sorted and reprocessed question" }],
+        [{ text: "Sorted/reprocessed = no issues" }, { text: "G or A (or G-M / A-M if medical) — uses the maximum from collection route" }, { text: "ram_rag_rating" }, { text: "Continue to self-managed waste" }],
+        [{ text: "Sorted/reprocessed = minor contaminants" }, { text: "A or A-M" }, { text: "ram_rag_rating" }, { text: "Continue to self-managed waste" }],
+        [{ text: "Sorted/reprocessed = significant contaminants" }, { text: "R or R-M" }, { text: "ram_rag_rating" }, { text: "Continue to self-managed waste" }]
+      ]
+    }) }}
+
+    {{ govukTable({
+      caption: "Recyclability outcomes (summary)",
       captionClasses: "govuk-table__caption--s",
       head: [
         { text: "Rating" },
+        { text: "CSV value (ram_rag_rating)" },
         { text: "Criteria" }
       ],
       rows: [
-        [{ html: "<strong class='govuk-tag govuk-tag--green'>Green</strong>" }, { text: "Widely collected, can be sorted and reprocessed with no issues" }],
-        [{ html: "<strong class='govuk-tag govuk-tag--yellow'>Amber</strong>" }, { text: "Has take-back scheme OR minor contaminants affect recycling" }],
-        [{ html: "<strong class='govuk-tag govuk-tag--red'>Red</strong>" }, { text: "Contains automatic red items, not widely collected with no take-back, or significant contaminants" }]
+        [{ html: "<strong class='govuk-tag govuk-tag--green'>Green</strong>" }, { text: "G or G-M" }, { text: "Widely collected, can be sorted and reprocessed with no issues" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--yellow'>Amber</strong>" }, { text: "A or A-M" }, { text: "Has take-back scheme OR minor contaminants affect recycling" }],
+        [{ html: "<strong class='govuk-tag govuk-tag--red'>Red</strong>" }, { text: "R or R-M" }, { text: "Contains automatic red items, not widely collected with no take-back, or significant contaminants" }]
       ]
     }) }}
     {% endif %}
 
     <h3 class="govuk-heading-m">Self-managed packaging waste (Large producers only)</h3>
-    <p class="govuk-body">Applies to large producers only, and only where packaging is not a medical product or automatic red item. Completed before the result summary. Covers collection type (from consumers or on-site), whether waste was recycled, and which UK nation packaging was collected from and sent to for recycling. Results in a CM (consumer) or OM (organisation) classification, after which the flow reaches the result summary.</p>
+    <p class="govuk-body">Applies to large producers only, and only where packaging is not a medical product required to be red, an automatic red item, or collection route “neither”. Completed before the result summary. Nation answers map to <code class="govuk-!-font-size-16">from_country</code> (collected from) and <code class="govuk-!-font-size-16">to_country</code> (sent for recycling).</p>
+
+    {{ govukTable({
+      caption: "How self-managed waste type is determined",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Combination" },
+        { text: "Reporting outcome" },
+        { text: "CSV column" }
+      ],
+      rows: [
+        [{ text: "Collect at own cost = no" }, { text: "Section does not apply — no CM/OM value" }, { text: "—" }],
+        [{ text: "Collect at own cost = yes, and packaging type = NH" }, { text: "Organisation waste (OW)" }, { text: "packaging_type" }],
+        [{ text: "Collection type = on-site (workplace)" }, { text: "Organisation waste (OW)" }, { text: "packaging_type" }],
+        [{ text: "Collection type = from consumers, recycled = no" }, { text: "Do not report this waste" }, { text: "—" }],
+        [{ text: "From consumers, recycled = yes, and earlier collection was kerbside" }, { text: "Organisation waste (OW)" }, { text: "packaging_type" }],
+        [{ text: "From consumers, recycled = yes, and earlier collection was not kerbside" }, { text: "Consumer waste (CW)" }, { text: "packaging_type" }]
+      ]
+    }) }}
+
+    {{ govukTable({
+      caption: "Self-managed waste outcome codes",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "Code" },
+        { text: "CSV column" },
+        { text: "Description" },
+        { text: "Route" }
+      ],
+      rows: [
+        [{ text: "CW" }, { text: "packaging_type" }, { text: "Self-managed consumer waste" }, { text: "Consumer-facing product collected from consumers or the public (not kerbside from Part 6)" }],
+        [{ text: "OW" }, { text: "packaging_type" }, { text: "Self-managed organisation waste" }, { text: "On-site disposal, NH packaging, or kerbside-collected packaging from business or institution use" }]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">CSV columns overview</h3>
+    <p class="govuk-body">How each packaging data CSV heading is filled from the journey:</p>
+
+    {{ govukTable({
+      caption: "Packaging data CSV headings",
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: "CSV column" },
+        { text: "Example values" },
+        { text: "Determined by" }
+      ],
+      rows: [
+        [{ text: "organisation_id" }, { text: "Organisation identifier" }, { text: "Account / organisation data (not from this journey)" }],
+        [{ text: "subsidiary_id" }, { text: "Subsidiary identifier" }, { text: "Account / organisation data (not from this journey)" }],
+        [{ text: "organisation_size" }, { text: "L, S" }, { text: "Producer status question" }],
+        [{ text: "submission_period" }, { text: "2025-H1, 2025-H2, 2025-P0" }, { text: "Reporting period (not from this journey)" }],
+        [{ text: "packaging_activity" }, { text: "BO, PF, IM, SE, HL, OM" }, { text: "Packaging activity question" }],
+        [{ text: "packaging_type" }, { text: "HH, NH, PB, HDC, NDC, RU, CW, OW, SP" }, { text: "Class shortcut + packaging type; drinks can override with HDC/NDC; reusable primary uses RU; self-managed uses CW/OW" }],
+        [{ text: "packaging_class" }, { text: "P1, P2, P3, P4, P5" }, { text: "Packaging class question; reusable non-primary (RNP) uses P5" }],
+        [{ text: "packaging_material" }, { text: "AL, FC, GL, PC, PL, ST, WD, OT" }, { text: "Material type question" }],
+        [{ text: "packaging_material_subtype" }, { text: "Rigid, Flexible" }, { text: "Plastic rigid or plastic flexible answers" }],
+        [{ text: "from_country" }, { text: "EN, SC, WS, NI" }, { text: "Self-managed: nation packaging is collected from" }],
+        [{ text: "to_country" }, { text: "EN, SC, WS, NI" }, { text: "Self-managed: nation packaging is sent to for recycling" }],
+        [{ text: "packaging_material_weight" }, { text: "Weight in kg" }, { text: "Weight question" }],
+        [{ text: "packaging_material_units" }, { text: "Number of units" }, { text: "Drinks container units (only if drinks container = yes)" }],
+        [{ text: "transitional_packaging_units" }, { text: "Number of units" }, { text: "Not collected in this journey" }],
+        [{ text: "ram_rag_rating" }, { text: "G, A, R, G-M, A-M, R-M" }, { text: "Medical, automatic red, collection route, and sorted/reprocessed (large only)" }]
+      ]
+    }) }}
 
     <div class="govuk-button-group govuk-!-margin-top-6">
       {{ govukButton({

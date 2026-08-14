@@ -5,15 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -25,16 +18,14 @@
     {% set useCards = items and items.length > 1 %}
     {% for item in items %}
       {% set itemIndex = loop.index0 %}
+      {% set changeHref = ("/3r/pom/report-creator/v4/add-components?item=" ~ itemIndex) if item.hasComponents else ("/3r/pom/report-creator/v4/list-items#item-" ~ itemIndex) %}
       {% if useCards %}
         <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
           <div class="govuk-summary-card__title-wrapper">
             <h2 class="govuk-summary-card__title">{{ item.name }}</h2>
             <ul class="govuk-summary-card__actions">
               <li class="govuk-summary-card__action">
-                <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
-              </li>
-              <li class="govuk-summary-card__action">
-                <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove?index={{ itemIndex }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+                <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
               </li>
             </ul>
           </div>
@@ -46,14 +37,7 @@
               <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ item.name }}</h2>
             </dt>
             <dd class="govuk-summary-list__actions">
-              <ul class="govuk-summary-list__actions-list">
-                <li class="govuk-summary-list__actions-list-item">
-                  <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
-                </li>
-                <li class="govuk-summary-list__actions-list-item">
-                  <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove?index={{ itemIndex }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
-                </li>
-              </ul>
+              <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
             </dd>
           </div>
         </dl>
@@ -62,12 +46,9 @@
         {% if item.hasComponents and item.components and item.components.length %}
           <dl class="govuk-summary-list">
             {% for component in item.components %}
-              <div class="govuk-summary-list__row">
+              <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
                 <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
                 <dd class="govuk-summary-list__value"></dd>
-                <dd class="govuk-summary-list__actions">
-                  <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary-remove-component?item={{ itemIndex }}&comp={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ component.name if component.name else component }}</span></a>
-                </dd>
               </div>
             {% endfor %}
           </dl>
@@ -82,7 +63,7 @@
     {% endfor %}
 
     <form method="POST" action="/3r/pom/report-creator/v4/items-summary-answer">
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

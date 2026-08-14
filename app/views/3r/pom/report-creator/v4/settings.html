@@ -1,0 +1,102 @@
+{% extends "govuk-prototype-kit/layouts/unbranded.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% block pageTitle %}
+  Report creator v4 settings
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if settingsSaved %}
+      {{ govukNotificationBanner({
+        type: "success",
+        text: "Settings saved. These apply to the v4 packaging journey in this session."
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Prototype only</span>
+    <h1 class="govuk-heading-l">Report creator v4 settings</h1>
+    <p class="govuk-body">These settings are not part of the user journey. Use them to change producer size and which regulated activities are already on the organisation’s registration.</p>
+
+    <form method="POST" action="/3r/pom/report-creator/v4/settings-answer">
+      {{ govukRadios({
+        name: "v4-producer-size",
+        fieldset: {
+          legend: {
+            text: "Producer size",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "large",
+            text: "Large",
+            checked: (data['v4-producer-size'] or 'large') == 'large'
+          },
+          {
+            value: "small",
+            text: "Small",
+            checked: data['v4-producer-size'] == 'small'
+          }
+        ]
+      }) }}
+
+      {{ govukCheckboxes({
+        name: "v4-registered-activities",
+        fieldset: {
+          legend: {
+            text: "Registered regulated activities",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "Activities not selected appear under ‘Other activities’ on the packaging activity question."
+        },
+        items: [
+          {
+            value: "brand",
+            text: "Supply under your brand",
+            checked: "brand" in (data['v4-registered-activities'] or [])
+          },
+          {
+            value: "marketplace",
+            text: "Supply through an online marketplace",
+            checked: "marketplace" in (data['v4-registered-activities'] or [])
+          },
+          {
+            value: "import",
+            text: "Import",
+            checked: "import" in (data['v4-registered-activities'] or [])
+          },
+          {
+            value: "empty",
+            text: "Supply as empty",
+            checked: "empty" in (data['v4-registered-activities'] or [])
+          },
+          {
+            value: "hire",
+            text: "Hire or loan",
+            checked: "hire" in (data['v4-registered-activities'] or [])
+          },
+          {
+            value: "pack",
+            text: "Pack or fill",
+            checked: "pack" in (data['v4-registered-activities'] or [])
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Save settings" }) }}
+    </form>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/pom/report-creator/v4/start">Go to report creator v4 start</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

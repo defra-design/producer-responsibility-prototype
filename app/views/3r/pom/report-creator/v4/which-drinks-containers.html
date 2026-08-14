@@ -1,0 +1,78 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your items are drink containers? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-drinks-containers-answer">
+      {% set allDrinksUnitsHtml %}
+        {% for item in items %}
+          {{ govukInput({
+            id: "drinks-units-all-" + loop.index0,
+            name: "drinks-units-" + loop.index0,
+            label: { text: "Total number of ‘" + item.name + "’ you supply" },
+            classes: "govuk-input--width-10",
+            inputmode: "numeric",
+            spellcheck: false,
+            value: item.drinksUnits
+          }) }}
+        {% endfor %}
+      {% endset %}
+
+      {% set checkboxItems = [] %}
+      {% set checkboxItems = (checkboxItems.push({
+        value: "all",
+        text: "All of them",
+        behaviour: "exclusive",
+        checked: allSelected,
+        conditional: { html: allDrinksUnitsHtml }
+      }), checkboxItems) %}
+      {% set checkboxItems = (checkboxItems.push({ divider: "or" }), checkboxItems) %}
+
+      {% for item in items %}
+        {% set itemIndex = loop.index0 %}
+        {% set itemDrinksUnitsHtml %}
+          {{ govukInput({
+            id: "drinks-units-" + itemIndex,
+            name: "drinks-units-" + itemIndex,
+            label: { text: "Total number you supply" },
+            classes: "govuk-input--width-10",
+            inputmode: "numeric",
+            spellcheck: false,
+            value: item.drinksUnits
+          }) }}
+        {% endset %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "" + itemIndex,
+          text: item.name,
+          checked: (not allSelected) and item.isDrinksContainer,
+          conditional: { html: itemDrinksUnitsHtml }
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "drinks-items",
+        idPrefix: "drinks-items",
+        fieldset: {
+          legend: {
+            text: "Which of your items are drink containers?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select all that apply." },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

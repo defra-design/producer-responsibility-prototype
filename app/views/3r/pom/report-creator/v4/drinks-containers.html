@@ -1,19 +1,12 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Are any of your items drinks containers? – {{ serviceName }} – GOV.UK
+  Are any of your items drink containers? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -25,13 +18,13 @@
         idPrefix: "drinks-items",
         fieldset: {
           legend: {
-            text: "Are any of your items drinks containers?",
+            text: "Are any of your items drink containers?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
         hint: {
-          html: '<p class="govuk-hint">A drinks container is a bottle or can that:</p>
+          html: '<p class="govuk-hint">A drink container is a bottle or can that:</p>
             <ul class="govuk-list govuk-list--bullet">
               <li>is made of PET plastic, glass, steel, or aluminium</li>
               <li>holds between 150ml and 3 litres</li>
@@ -41,7 +34,7 @@
         },
         items: drinksItems
       }) }}
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

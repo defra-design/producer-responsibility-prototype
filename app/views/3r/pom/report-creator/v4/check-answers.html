@@ -5,15 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -50,7 +43,6 @@
 
     {% if exceedsSmallProducerThreshold %}
       {% set thresholdInsetHtml %}
-        <p class="govuk-body">You are currently registered as a small producer.</p>
         <p class="govuk-body">Your total packaging weight has exceeded the small producer threshold.</p>
         <p class="govuk-body govuk-!-margin-bottom-0">If your turnover is over £2m and total packaging exceeds 50 tonnes you must register as a large producer.</p>
       {% endset %}
@@ -84,6 +76,15 @@
             <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> activity</span></a>
           </dd>
         </div>
+        {% if item.activity == 'marketplace' %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">Website address</dt>
+            <dd class="govuk-summary-list__value">{{ item.websiteAddress or "—" }}</dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> website address</span></a>
+            </dd>
+          </div>
+        {% endif %}
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Packaging class</dt>
           <dd class="govuk-summary-list__value">{{ functionLabels[item.packagingFunction or item.function] or item.packagingFunction or item.function or "—" }}</dd>

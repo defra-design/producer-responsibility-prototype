@@ -1,0 +1,53 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if isSingleItem %}Is ‘{{ itemName }}’ a drink container?{% else %}Are any of your items drink containers?{% endif %} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% set drinksHeading = "Is ‘" ~ itemName ~ "’ a drink container?" if isSingleItem else "Are any of your items drink containers?" %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/drinks-containers-v2-answer">
+      {{ govukRadios({
+        name: "drinks-containers-any",
+        idPrefix: "drinks-containers-any",
+        fieldset: {
+          legend: {
+            text: drinksHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">A drink container is a bottle or can that:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>is made of PET plastic, glass, steel, or aluminium</li>
+              <li>holds between 150ml and 3 litres</li>
+              <li>is designed to contain a drink</li>
+            </ul>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['drinks-containers-any'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['drinks-containers-any'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

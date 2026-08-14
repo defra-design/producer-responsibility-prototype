@@ -2227,9 +2227,9 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator v3
+    // Create a new packaging report – go to report creator v4
     if (packagingReportMethod === 'create-new') {
-        return response.redirect(`/${version}/pom/report-creator/v3/producer-status`)
+        return response.redirect(`/${version}/pom/report-creator/v4/start`)
     }
     
     return response.redirect(`/${version}/registration/re-registration/pom`)
@@ -2834,6 +2834,67 @@ function v4EnsureItems (req) {
   return req.session.data['v4-items']
 }
 
+var v4DefaultRegisteredActivities = ['brand', 'marketplace', 'import', 'pack']
+
+var v4AllActivities = [
+  {
+    value: 'brand',
+    text: 'Supply under your brand',
+    hint: 'You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import'
+  },
+  {
+    value: 'marketplace',
+    text: 'Supply through an online marketplace',
+    hint: 'You operate a website allowing non-UK businesses to sell goods into the UK'
+  },
+  {
+    value: 'import',
+    text: 'Import',
+    hint: 'You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner'
+  },
+  {
+    value: 'empty',
+    text: 'Supply as empty',
+    hint: 'You manufacture or import empty packaging and supply it to a business that is not a large producer'
+  },
+  {
+    value: 'hire',
+    text: 'Hire or loan',
+    hint: 'You hire or loan out reusable packaging (report on first supply only)'
+  },
+  {
+    value: 'pack',
+    text: 'Pack or fill',
+    hint: 'You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)'
+  }
+]
+
+function v4EnsureSettings (req) {
+  if (!req.session.data['v4-producer-size']) {
+    req.session.data['v4-producer-size'] = 'large'
+  }
+  if (!Array.isArray(req.session.data['v4-registered-activities'])) {
+    req.session.data['v4-registered-activities'] = v4DefaultRegisteredActivities.slice()
+  }
+  return {
+    producerSize: req.session.data['v4-producer-size'],
+    registeredActivities: req.session.data['v4-registered-activities']
+  }
+}
+
+function v4SplitActivities (registeredActivities) {
+  var registered = []
+  var other = []
+  v4AllActivities.forEach(function (activity) {
+    if (registeredActivities.indexOf(activity.value) !== -1) {
+      registered.push(activity)
+    } else {
+      other.push(activity)
+    }
+  })
+  return { registered: registered, other: other }
+}
+
 function v4NormaliseSelectedIndexes (value) {
   if (!value) return []
   var list = Array.isArray(value) ? value : [value]
@@ -2866,9 +2927,12 @@ function v4ClearWeightFields (req) {
   delete req.session.data['weight-total']
   delete req.session.data['weight-per-unit']
   delete req.session.data['weight-units-count']
+  delete req.session.data['weight-unit']
   delete req.session.data['drinks-units']
   delete req.session.data['packaging-activity']
+  delete req.session.data['website-address']
   delete req.session.data['packaging-function']
+  delete req.session.data['apply-function-to-all']
   delete req.session.data['material-type']
   delete req.session.data['component-material']
 }
@@ -2883,25 +2947,77 @@ function v4RenderActivityPage (req, res) {
   // With multiple items, never pre-select — each item needs a fresh answer
   if (items.length > 1) {
     delete req.session.data['packaging-activity']
+    delete req.session.data['website-address']
   } else if (items[idx].activity) {
     req.session.data['packaging-activity'] = items[idx].activity
+    if (items[idx].activity === 'marketplace' && items[idx].websiteAddress) {
+      req.session.data['website-address'] = items[idx].websiteAddress
+    }
   }
+  var settings = v4EnsureSettings(req)
+  var activities = v4SplitActivities(settings.registeredActivities)
+  var selectedActivity = req.session.data['packaging-activity']
+  var preselect = items.length === 1
+  var otherActivitiesOpen = preselect && activities.other.some(function (activity) {
+    return activity.value === selectedActivity
+  })
+
+  function toRadioItem (activity) {
+    var item = {
+      value: activity.value,
+      text: activity.text,
+      hint: { text: activity.hint },
+      checked: preselect && selectedActivity === activity.value
+    }
+    if (activity.value === 'marketplace') {
+      item.conditional = { html: 'marketplace' }
+    }
+    return item
+  }
+
   return res.render(reportCreatorV4View + '/packaging-activity', {
     items: items,
     itemName: items[idx].name,
     progressCurrent: idx + 1,
-    progressTotal: items.length
+    progressTotal: items.length,
+    registeredActivityItems: activities.registered.map(toRadioItem),
+    otherActivityItems: activities.other.map(toRadioItem),
+    otherActivitiesOpen: otherActivitiesOpen
   })
 }
 
 function v4AdvanceAfterMaterial (req, res) {
-  var items = v4EnsureItems(req)
-  var idx = parseInt(req.session.data['v4-activity-index'], 10) + 1
-  req.session.data['v4-activity-index'] = idx
-  if (idx < items.length) {
-    return res.redirect(`/${reportCreatorV4Base}/packaging-activity`)
+  var idx = parseInt(req.session.data['v4-activity-index'], 10)
+  return v4StartWeightForItem(req, res, idx)
+}
+
+function v4ItemStatus (item) {
+  if (item.done) return 'completed'
+  if (item.activity || item.packagingFunction || item.material || item.weight ||
+      (item.components && item.components.some(function (component) {
+        return component.material || component.weight
+      }))) {
+    return 'in-progress'
   }
-  return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  return 'not-started'
+}
+
+function v4StartItemReporting (req, res, idx) {
+  var items = v4EnsureItems(req)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  req.session.data['v4-activity-index'] = idx
+  req.session.data['v4-current-item-index'] = idx
+  v4ClearWeightFields(req)
+  if (items[idx].isDrinksContainer) {
+    req.session.data['drinks-containers-any'] = 'yes'
+  } else if (items[idx].isDrinksContainer === false) {
+    req.session.data['drinks-containers-any'] = 'no'
+  } else {
+    delete req.session.data['drinks-containers-any']
+  }
+  return res.redirect(`/${reportCreatorV4Base}/drinks-containers-v2`)
 }
 
 function v4StartWeightForItem (req, res, idx) {
@@ -2911,15 +3027,108 @@ function v4StartWeightForItem (req, res, idx) {
   v4ClearWeightFields(req)
   if (item.hasComponents && item.components && item.components.length) {
     req.session.data['v4-weight-comp-index'] = 0
-    return res.redirect(`/${reportCreatorV4Base}/component-weight`)
+    return res.redirect(`/${reportCreatorV4Base}/component-weight-v2`)
   }
   return res.redirect(`/${reportCreatorV4Base}/item-weight`)
+}
+
+function v4HandleComponentWeightAnswer (req, res, nextPath) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
+  var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  var comps = items[idx].components || []
+  var weightUnit = String(req.session.data['weight-unit'] || (nextPath === 'component-weight-v2' ? 'g' : 'kg'))
+  if (weightUnit !== 'g') weightUnit = 'kg'
+  var weight
+  if (req.session.data['weight-mode'] === 'unit' && weightUnit === 'g') {
+    var enteredPerUnit = parseFloat(String(req.session.data['weight-per-unit'] || '').replace(/,/g, '')) || 0
+    var unitsCount = parseFloat(String(req.session.data['weight-units-count'] || '').replace(/,/g, '')) || 0
+    var totalKg = Math.round((enteredPerUnit / 1000) * unitsCount * 1000000) / 1000000
+    weight = {
+      weight: String(totalKg),
+      weightPerUnit: String(req.session.data['weight-per-unit'] || '').trim(),
+      weightUnits: String(req.session.data['weight-units-count'] || '').trim(),
+      weightMode: 'unit'
+    }
+  } else {
+    weight = v4ReadWeight(req.session.data)
+  }
+  if (!isNaN(cIdx) && cIdx >= 0 && cIdx < comps.length) {
+    comps[cIdx].weight = weight.weight
+    comps[cIdx].weightPerUnit = weight.weightPerUnit
+    comps[cIdx].weightUnits = weight.weightUnits
+    comps[cIdx].weightMode = weight.weightMode
+    if (nextPath === 'component-weight-v2') {
+      comps[cIdx].weightUnit = weightUnit
+    }
+    items[idx].components = comps
+  }
+  req.session.data['v4-items'] = items
+  cIdx = cIdx + 1
+  if (cIdx < comps.length) {
+    req.session.data['v4-weight-comp-index'] = cIdx
+    v4ClearWeightFields(req)
+    return res.redirect(`/${reportCreatorV4Base}/` + nextPath)
+  }
+  var donePath = nextPath === 'component-weight-v2' ? 'medical-products' : 'check-answers'
+  return res.redirect(`/${reportCreatorV4Base}/` + donePath)
+}
+
+function v4ItemHasMaterials (item) {
+  if (item.hasComponents && item.components && item.components.length) {
+    return item.components.every(function (component) { return !!component.material })
+  }
+  return !!item.material
+}
+
+function v4ContinueAfterFunction (req, res, idx) {
+  var items = v4EnsureItems(req)
+  var item = items[idx]
+  if (v4ItemHasMaterials(item)) {
+    return v4StartWeightForItem(req, res, idx)
+  }
+  if (item.hasComponents && item.components && item.components.length) {
+    req.session.data['v4-material-comp-index'] = 0
+    return res.redirect(`/${reportCreatorV4Base}/component-material`)
+  }
+  return res.redirect(`/${reportCreatorV4Base}/material-type`)
 }
 
 v4Get('start')
 
 v4Post('start-answer', function (req, res) {
+  v4EnsureSettings(req)
   return res.redirect(`/${reportCreatorV4Base}/list-items`)
+})
+
+router.get('/pom/report-creator/v4/settings', function (req, res) {
+  v4EnsureSettings(req)
+  var settingsSaved = !!req.session.data['v4-settings-saved']
+  delete req.session.data['v4-settings-saved']
+  res.render(reportCreatorV4View + '/settings', {
+    settingsSaved: settingsSaved
+  })
+})
+
+v4Post('settings-answer', function (req, res) {
+  var size = req.body['v4-producer-size'] === 'small' ? 'small' : 'large'
+  var activities = req.body['v4-registered-activities']
+  if (!activities) {
+    activities = []
+  } else if (!Array.isArray(activities)) {
+    activities = [activities]
+  }
+  var allowed = v4AllActivities.map(function (activity) { return activity.value })
+  activities = activities.filter(function (value) {
+    return allowed.indexOf(value) !== -1
+  })
+  req.session.data['v4-producer-size'] = size
+  req.session.data['v4-registered-activities'] = activities
+  req.session.data['v4-settings-saved'] = true
+  return res.redirect(`/${reportCreatorV4Base}/settings`)
 })
 
 router.get('/pom/report-creator/v4/list-items', function (req, res) {
@@ -2965,7 +3174,7 @@ v4Post('list-items-answer', function (req, res) {
     req.session.data['error-item-name'] = true
     return res.redirect(`/${reportCreatorV4Base}/list-items`)
   }
-  return res.redirect(`/${reportCreatorV4Base}/drinks-containers`)
+  return res.redirect(`/${reportCreatorV4Base}/any-separate-components`)
 })
 
 router.get('/pom/report-creator/v4/drinks-containers', function (req, res) {
@@ -2993,53 +3202,183 @@ v4Post('drinks-containers-answer', function (req, res) {
   return res.redirect(`/${reportCreatorV4Base}/separate-components`)
 })
 
+router.get('/pom/report-creator/v4/drinks-containers-v2', function (req, res) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    idx = parseInt(req.session.data['v4-activity-index'], 10)
+  }
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  req.session.data['v4-current-item-index'] = idx
+  var isSingleItem = items.length === 1
+  res.render(reportCreatorV4View + '/drinks-containers-v2', {
+    items: items,
+    isSingleItem: isSingleItem,
+    itemName: items[idx].name,
+    progressCurrent: idx + 1,
+    progressTotal: items.length
+  })
+})
+
+v4Post('drinks-containers-v2-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  var isYes = req.session.data['drinks-containers-any'] === 'yes'
+  if (isYes) {
+    if (items.length === 1) {
+      items[0].isDrinksContainer = true
+      req.session.data['v4-items'] = items
+    }
+    return res.redirect(`/${reportCreatorV4Base}/which-drinks-containers`)
+  }
+  if (items.length === 1) {
+    items[0].isDrinksContainer = false
+  } else {
+    items.forEach(function (item) {
+      item.isDrinksContainer = false
+    })
+  }
+  req.session.data['v4-items'] = items
+  return v4StartWeightForItem(req, res, idx)
+})
+
+router.get('/pom/report-creator/v4/which-drinks-containers', function (req, res) {
+  var items = v4EnsureItems(req)
+  if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  var allSelected = items.length > 0 && items.every(function (item) { return item.isDrinksContainer })
+  res.render(reportCreatorV4View + '/which-drinks-containers', {
+    items: items,
+    allSelected: allSelected
+  })
+})
+
+v4Post('which-drinks-containers-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var raw = req.body['drinks-items']
+  var list = !raw ? [] : (Array.isArray(raw) ? raw : [raw])
+  var all = list.indexOf('all') !== -1
+  var selected = v4NormaliseSelectedIndexes(raw)
+  items.forEach(function (item, i) {
+    var isDrinks = all || selected.indexOf(i) !== -1
+    item.isDrinksContainer = isDrinks
+    if (isDrinks) {
+      item.drinksUnits = String(req.body['drinks-units-' + i] || '').trim()
+    } else {
+      delete item.drinksUnits
+    }
+  })
+  req.session.data['v4-items'] = items
+  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    idx = 0
+  }
+  return v4StartWeightForItem(req, res, idx)
+})
+
 router.get('/pom/report-creator/v4/separate-components', function (req, res) {
   var items = v4EnsureItems(req)
-  var separateItems = items.map(function (item, i) {
+  var allSelected = items.length > 0 && items.every(function (item) { return item.hasComponents })
+  var checkboxItems = [
+    {
+      value: 'all',
+      text: 'All of them',
+      behaviour: 'exclusive',
+      checked: allSelected
+    },
+    { divider: 'Or, select all that apply' }
+  ].concat(items.map(function (item, i) {
     return {
       value: String(i),
       text: item.name,
-      checked: !!item.hasComponents
+      checked: !allSelected && !!item.hasComponents
     }
-  })
+  }))
   res.render(reportCreatorV4View + '/separate-components', {
-    items: items,
-    separateItems: separateItems
+    checkboxItems: checkboxItems
   })
 })
 
 v4Post('separate-components-answer', function (req, res) {
   var items = v4EnsureItems(req)
-  var selected = v4NormaliseSelectedIndexes(req.body['separate-items'])
+  var raw = req.body['separate-items']
+  var list = !raw ? [] : (Array.isArray(raw) ? raw : [raw])
+  var all = list.indexOf('all') !== -1
+  var selected = v4NormaliseSelectedIndexes(raw)
   items.forEach(function (item, i) {
-    var has = selected.indexOf(i) !== -1
+    var has = all || selected.indexOf(i) !== -1
     item.hasComponents = has
     if (!has) item.components = []
   })
   req.session.data['v4-items'] = items
   var any = items.some(function (item) { return item.hasComponents })
   if (!any) return res.redirect(`/${reportCreatorV4Base}/items-summary`)
+  var firstWithComponents = items.findIndex(function (item) { return item.hasComponents })
+  req.session.data['v4-add-components-index'] = firstWithComponents
   return res.redirect(`/${reportCreatorV4Base}/add-components`)
+})
+
+router.get('/pom/report-creator/v4/any-separate-components', function (req, res) {
+  v4EnsureItems(req)
+  res.render(reportCreatorV4View + '/any-separate-components')
+})
+
+v4Post('any-separate-components-answer', function (req, res) {
+  var answer = req.session.data['any-separate-components']
+  var items = v4EnsureItems(req)
+  if (answer === 'yes') {
+    if (items.length === 1) {
+      items[0].hasComponents = true
+      req.session.data['v4-items'] = items
+      req.session.data['v4-add-components-index'] = 0
+      return res.redirect(`/${reportCreatorV4Base}/add-components`)
+    }
+    return res.redirect(`/${reportCreatorV4Base}/separate-components`)
+  }
+  items.forEach(function (item) {
+    item.hasComponents = false
+    item.components = []
+  })
+  req.session.data['v4-items'] = items
+  return res.redirect(`/${reportCreatorV4Base}/items-summary`)
 })
 
 router.get('/pom/report-creator/v4/add-components', function (req, res) {
   var items = v4EnsureItems(req)
-  var componentItems = []
+  var componentIndexes = []
   items.forEach(function (item, i) {
-    if (item.hasComponents) {
-      componentItems.push({
-        index: i,
-        name: item.name,
-        components: item.components || []
-      })
-    }
+    if (item.hasComponents) componentIndexes.push(i)
   })
-  if (!componentItems.length) {
+  if (!componentIndexes.length) {
+    delete req.session.data['v4-add-components-index']
     return res.redirect(`/${reportCreatorV4Base}/items-summary`)
   }
+
+  var requested = parseInt(req.query.item, 10)
+  var currentIndex
+  if (!isNaN(requested) && componentIndexes.indexOf(requested) !== -1) {
+    currentIndex = requested
+  } else {
+    currentIndex = parseInt(req.session.data['v4-add-components-index'], 10)
+    if (isNaN(currentIndex) || componentIndexes.indexOf(currentIndex) === -1) {
+      currentIndex = componentIndexes[0]
+    }
+  }
+  req.session.data['v4-add-components-index'] = currentIndex
+
+  var progressCurrent = componentIndexes.indexOf(currentIndex) + 1
   res.render(reportCreatorV4View + '/add-components', {
-    items: items,
-    componentItems: componentItems
+    currentItem: {
+      index: currentIndex,
+      name: items[currentIndex].name,
+      components: items[currentIndex].components || []
+    },
+    progressCurrent: progressCurrent,
+    progressTotal: componentIndexes.length
   })
 })
 
@@ -3052,6 +3391,7 @@ v4Post('add-components-add', function (req, res) {
     items[index].components.push({ name: name })
     items[index].hasComponents = true
     req.session.data['v4-items'] = items
+    req.session.data['v4-add-components-index'] = index
   }
   delete req.session.data['component-name']
   return res.redirect(`/${reportCreatorV4Base}/add-components`)
@@ -3065,6 +3405,16 @@ router.get('/pom/report-creator/v4/add-components-remove-item', function (req, r
     items[index].components = []
     req.session.data['v4-items'] = items
   }
+  var componentIndexes = []
+  items.forEach(function (item, i) {
+    if (item.hasComponents) componentIndexes.push(i)
+  })
+  if (!componentIndexes.length) {
+    delete req.session.data['v4-add-components-index']
+    return res.redirect(`/${reportCreatorV4Base}/items-summary`)
+  }
+  var next = componentIndexes.find(function (i) { return i > index })
+  req.session.data['v4-add-components-index'] = next !== undefined ? next : componentIndexes[0]
   return res.redirect(`/${reportCreatorV4Base}/add-components`)
 })
 
@@ -3077,14 +3427,26 @@ router.get('/pom/report-creator/v4/add-components-remove', function (req, res) {
     if (!isNaN(compIndex) && compIndex >= 0 && compIndex < comps.length) {
       comps.splice(compIndex, 1)
       items[itemIndex].components = comps
-      if (!comps.length) items[itemIndex].hasComponents = false
       req.session.data['v4-items'] = items
     }
+    req.session.data['v4-add-components-index'] = itemIndex
   }
   return res.redirect(`/${reportCreatorV4Base}/add-components`)
 })
 
 v4Post('add-components-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var currentIndex = parseInt(req.session.data['v4-add-components-index'], 10)
+  var componentIndexes = []
+  items.forEach(function (item, i) {
+    if (item.hasComponents) componentIndexes.push(i)
+  })
+  var pos = componentIndexes.indexOf(currentIndex)
+  if (pos !== -1 && pos < componentIndexes.length - 1) {
+    req.session.data['v4-add-components-index'] = componentIndexes[pos + 1]
+    return res.redirect(`/${reportCreatorV4Base}/add-components`)
+  }
+  delete req.session.data['v4-add-components-index']
   return res.redirect(`/${reportCreatorV4Base}/items-summary`)
 })
 
@@ -3123,8 +3485,53 @@ router.get('/pom/report-creator/v4/items-summary-remove-component', function (re
 v4Post('items-summary-answer', function (req, res) {
   var items = v4EnsureItems(req)
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
-  req.session.data['v4-activity-index'] = 0
-  return res.redirect(`/${reportCreatorV4Base}/packaging-activity`)
+  return res.redirect(`/${reportCreatorV4Base}/task-list`)
+})
+
+router.get('/pom/report-creator/v4/materials', function (req, res) {
+  var items = v4EnsureItems(req)
+  if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  res.render(reportCreatorV4View + '/materials', {
+    items: items
+  })
+})
+
+v4Post('materials-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var allowed = {
+    aluminium: true,
+    fibre: true,
+    glass: true,
+    paper: true,
+    'plastic-flexible': true,
+    'plastic-rigid': true,
+    steel: true,
+    wood: true,
+    other: true
+  }
+  items.forEach(function (item, i) {
+    if (item.hasComponents && item.components && item.components.length) {
+      item.components = item.components.map(function (component, c) {
+        var value = String(req.body['material-item-' + i + '-comp-' + c] || '').trim()
+        if (allowed[value]) {
+          component.material = value
+        } else {
+          delete component.material
+        }
+        return component
+      })
+      delete item.material
+    } else {
+      var value = String(req.body['material-item-' + i] || '').trim()
+      if (allowed[value]) {
+        item.material = value
+      } else {
+        delete item.material
+      }
+    }
+  })
+  req.session.data['v4-items'] = items
+  return res.redirect(`/${reportCreatorV4Base}/reusable`)
 })
 
 router.get('/pom/report-creator/v4/packaging-activity', v4RenderActivityPage)
@@ -3136,8 +3543,13 @@ v4Post('packaging-activity-answer', function (req, res) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
   items[idx].activity = req.session.data['packaging-activity']
+  if (items[idx].activity === 'marketplace') {
+    items[idx].websiteAddress = String(req.session.data['website-address'] || '').trim()
+  } else {
+    delete items[idx].websiteAddress
+  }
   req.session.data['v4-items'] = items
-  return res.redirect(`/${reportCreatorV4Base}/packaging-function`)
+  return res.redirect(`/${reportCreatorV4Base}/packaging-function-v2`)
 })
 
 router.get('/pom/report-creator/v4/packaging-function', function (req, res) {
@@ -3161,11 +3573,51 @@ v4Post('packaging-function-answer', function (req, res) {
   }
   items[idx].packagingFunction = req.session.data['packaging-function']
   req.session.data['v4-items'] = items
-  if (items[idx].hasComponents && items[idx].components && items[idx].components.length) {
-    req.session.data['v4-material-comp-index'] = 0
-    return res.redirect(`/${reportCreatorV4Base}/component-material`)
+  return v4ContinueAfterFunction(req, res, idx)
+})
+
+router.get('/pom/report-creator/v4/packaging-function-v2', function (req, res) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-activity-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
-  return res.redirect(`/${reportCreatorV4Base}/material-type`)
+  // Later items already set via "Apply function to all my items"
+  if (idx > 0 && items[idx].packagingFunction) {
+    return v4ContinueAfterFunction(req, res, idx)
+  }
+  if (items[idx].packagingFunction) {
+    req.session.data['packaging-function'] = items[idx].packagingFunction
+  } else {
+    delete req.session.data['packaging-function']
+  }
+  delete req.session.data['apply-function-to-all']
+  res.render(reportCreatorV4View + '/packaging-function-v2', {
+    itemName: items[idx].name,
+    progressCurrent: idx + 1,
+    progressTotal: items.length,
+    showApplyToAll: items.length > 1
+  })
+})
+
+v4Post('packaging-function-v2-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-activity-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  var packagingFunction = req.session.data['packaging-function']
+  var applyToAll = req.session.data['apply-function-to-all'] === 'yes'
+  if (applyToAll) {
+    items.forEach(function (item) {
+      item.packagingFunction = packagingFunction
+    })
+  } else {
+    items[idx].packagingFunction = packagingFunction
+  }
+  req.session.data['v4-items'] = items
+  delete req.session.data['apply-function-to-all']
+  return v4ContinueAfterFunction(req, res, idx)
 })
 
 router.get('/pom/report-creator/v4/material-type', function (req, res) {
@@ -3242,24 +3694,28 @@ v4Post('component-material-answer', function (req, res) {
 
 router.get('/pom/report-creator/v4/task-list', function (req, res) {
   var items = v4EnsureItems(req)
-  var doneCount = items.filter(function (item) { return item.done }).length
+  var taskItems = items.map(function (item) {
+    return Object.assign({}, item, { status: v4ItemStatus(item) })
+  })
+  var doneCount = taskItems.filter(function (item) { return item.status === 'completed' }).length
   res.render(reportCreatorV4View + '/task-list', {
-    items: items,
+    items: taskItems,
     doneCount: doneCount
   })
 })
 
+router.get('/pom/report-creator/v4/task-list-start', function (req, res) {
+  var idx = parseInt(req.query.item, 10)
+  return v4StartItemReporting(req, res, idx)
+})
+
 v4Post('task-list-answer', function (req, res) {
   var items = v4EnsureItems(req)
-  var idx = -1
-  for (var i = 0; i < items.length; i++) {
-    if (!items[i].done) {
-      idx = i
-      break
-    }
-  }
-  if (idx < 0) return res.redirect(`/${reportCreatorV4Base}/confirmation`)
-  return v4StartWeightForItem(req, res, idx)
+  var allDone = items.length > 0 && items.every(function (item) {
+    return v4ItemStatus(item) === 'completed'
+  })
+  if (allDone) return res.redirect(`/${reportCreatorV4Base}/confirmation`)
+  return res.redirect(`/${reportCreatorV4Base}/materials`)
 })
 
 router.get('/pom/report-creator/v4/item-weight', function (req, res) {
@@ -3311,12 +3767,15 @@ router.get('/pom/report-creator/v4/component-weight', function (req, res) {
     progressCurrent: idx + 1,
     progressTotal: items.length,
     componentCurrent: cIdx + 1,
-    componentTotal: comps.length,
-    isDrinksContainer: !!items[idx].isDrinksContainer
+    componentTotal: comps.length
   })
 })
 
 v4Post('component-weight-answer', function (req, res) {
+  return v4HandleComponentWeightAnswer(req, res, 'component-weight')
+})
+
+router.get('/pom/report-creator/v4/component-weight-v2', function (req, res) {
   var items = v4EnsureItems(req)
   var idx = parseInt(req.session.data['v4-current-item-index'], 10)
   var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
@@ -3324,25 +3783,31 @@ v4Post('component-weight-answer', function (req, res) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
   var comps = items[idx].components || []
-  var weight = v4ReadWeight(req.session.data)
-  if (!isNaN(cIdx) && cIdx >= 0 && cIdx < comps.length) {
-    comps[cIdx].weight = weight.weight
-    comps[cIdx].weightPerUnit = weight.weightPerUnit
-    comps[cIdx].weightUnits = weight.weightUnits
-    comps[cIdx].weightMode = weight.weightMode
-    items[idx].components = comps
+  if (isNaN(cIdx) || cIdx < 0 || cIdx >= comps.length) {
+    return res.redirect(`/${reportCreatorV4Base}/item-weight`)
   }
-  if (items[idx].isDrinksContainer) {
-    items[idx].drinksUnits = String(req.session.data['drinks-units'] || '').trim()
+  req.session.data['weight-mode'] = 'unit'
+  req.session.data['weight-unit'] = comps[cIdx].weightUnit || 'g'
+  if (comps[cIdx].weightPerUnit && !req.session.data['weight-per-unit']) {
+    req.session.data['weight-per-unit'] = comps[cIdx].weightPerUnit
   }
-  req.session.data['v4-items'] = items
-  cIdx = cIdx + 1
-  if (cIdx < comps.length) {
-    req.session.data['v4-weight-comp-index'] = cIdx
-    v4ClearWeightFields(req)
-    return res.redirect(`/${reportCreatorV4Base}/component-weight`)
+  if (comps[cIdx].weightUnits && !req.session.data['weight-units-count']) {
+    req.session.data['weight-units-count'] = comps[cIdx].weightUnits
   }
-  return res.redirect(`/${reportCreatorV4Base}/check-answers`)
+  res.render(reportCreatorV4View + '/component-weight-v2', {
+    itemName: items[idx].name,
+    componentName: comps[cIdx].name,
+    progressCurrent: idx + 1,
+    progressTotal: items.length,
+    componentCurrent: cIdx + 1,
+    componentTotal: comps.length,
+    weightUnit: comps[cIdx].weightUnit || 'g'
+  })
+})
+
+v4Post('component-weight-v2-answer', function (req, res) {
+  req.session.data['weight-mode'] = 'unit'
+  return v4HandleComponentWeightAnswer(req, res, 'component-weight-v2')
 })
 
 router.get('/pom/report-creator/v4/check-answers', function (req, res) {
@@ -3410,5 +3875,110 @@ function v4TotalPackagingWeight (items) {
 }
 
 v4Get('confirmation')
+
+v4Get('medical-products')
+
+v4Post('medical-products-answer', function (req, res) {
+  if (req.session.data['medical-products'] === 'yes') {
+    req.session.data['is-medical'] = true
+    return res.redirect(`/${reportCreatorV4Base}/medical-required-red`)
+  }
+  req.session.data['is-medical'] = false
+  var items = v4EnsureItems(req)
+  items.forEach(function (item) {
+    item.isMedical = false
+    item.medicalRequiredRed = false
+  })
+  req.session.data['v4-items'] = items
+  return res.redirect(`/${reportCreatorV4Base}/check-answers`)
+})
+
+router.get('/pom/report-creator/v4/which-items-medical', function (req, res) {
+  var items = v4EnsureItems(req)
+  if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  var allSelected = items.length > 0 && items.every(function (item) { return item.medicalRequiredRed })
+  res.render(reportCreatorV4View + '/which-items-medical', {
+    items: items,
+    allSelected: allSelected
+  })
+})
+
+v4Post('which-items-medical-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var raw = req.body['medical-items']
+  var list = !raw ? [] : (Array.isArray(raw) ? raw : [raw])
+  var all = list.indexOf('all') !== -1
+  var selected = v4NormaliseSelectedIndexes(raw)
+  items.forEach(function (item, i) {
+    item.medicalRequiredRed = all || selected.indexOf(i) !== -1
+  })
+  req.session.data['v4-items'] = items
+  return res.redirect(`/${reportCreatorV4Base}/check-answers`)
+})
+
+v4Get('medical-required-red')
+
+v4Post('medical-required-red-answer', function (req, res) {
+  if (req.session.data['medical-required-red'] === 'yes') {
+    req.session.data['recyclability-result'] = 'amber-medical'
+    return res.redirect(`/${reportCreatorV4Base}/which-items-medical`)
+  }
+  var items = v4EnsureItems(req)
+  items.forEach(function (item) {
+    item.medicalRequiredRed = false
+  })
+  req.session.data['v4-items'] = items
+  return res.redirect(`/${reportCreatorV4Base}/check-answers`)
+})
+
+v4Get('reusable')
+
+function v4ContinueAfterReusable (req, res) {
+  var items = v4EnsureItems(req)
+  var idx = -1
+  for (var i = 0; i < items.length; i++) {
+    if (v4ItemStatus(items[i]) !== 'completed') {
+      idx = i
+      break
+    }
+  }
+  if (idx < 0) return res.redirect(`/${reportCreatorV4Base}/confirmation`)
+  return v4StartItemReporting(req, res, idx)
+}
+
+v4Post('reusable-answer', function (req, res) {
+  if (req.session.data['reusable'] === 'yes') {
+    return res.redirect(`/${reportCreatorV4Base}/which-items-reusable`)
+  }
+  var items = v4EnsureItems(req)
+  items.forEach(function (item) {
+    item.isReusable = false
+  })
+  req.session.data['v4-items'] = items
+  return v4ContinueAfterReusable(req, res)
+})
+
+router.get('/pom/report-creator/v4/which-items-reusable', function (req, res) {
+  var items = v4EnsureItems(req)
+  if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  var allSelected = items.length > 0 && items.every(function (item) { return item.isReusable })
+  res.render(reportCreatorV4View + '/which-items-reusable', {
+    items: items,
+    allSelected: allSelected
+  })
+})
+
+v4Post('which-items-reusable-answer', function (req, res) {
+  var items = v4EnsureItems(req)
+  var raw = req.body['reusable-items']
+  var list = !raw ? [] : (Array.isArray(raw) ? raw : [raw])
+  var all = list.indexOf('all') !== -1
+  var selected = v4NormaliseSelectedIndexes(raw)
+  items.forEach(function (item, i) {
+    item.isReusable = all || selected.indexOf(i) !== -1
+  })
+  req.session.data['v4-items'] = items
+  return v4ContinueAfterReusable(req, res)
+})
 
 module.exports = router

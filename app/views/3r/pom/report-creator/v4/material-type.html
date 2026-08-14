@@ -5,15 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -24,14 +17,20 @@
     {% set materialHeading = "What is the main material ‘" ~ itemName ~ "’ is made of?" %}
 
     <form method="POST" action="/3r/pom/report-creator/v4/material-type-answer">
+      <h1 class="govuk-heading-l">{{ materialHeading }}</h1>
+
+      {{ govukDetails({
+        summaryText: "What is composite or single material packaging?",
+        text: "Composite and single material items are reported as one material, whichever the main material is by weight."
+      }) }}
+
       {{ govukRadios({
         name: "material-type",
         idPrefix: "material-type",
         fieldset: {
           legend: {
             text: materialHeading,
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
+            classes: "govuk-visually-hidden"
           }
         },
         items: [
@@ -57,12 +56,7 @@
         ]
       }) }}
 
-      {{ govukDetails({
-        summaryText: "What is composite or single material packaging?",
-        text: "Composite and single material items are reported as one material, whichever the main material is by weight."
-      }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

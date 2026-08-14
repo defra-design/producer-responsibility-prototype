@@ -1,0 +1,57 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your items have packaging that is non-recyclable by law or regulation? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-items-medical-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-items-medical-answer">
+      {% set checkboxItems = [] %}
+      {% set checkboxItems = (checkboxItems.push({
+        value: "all",
+        text: "All of them",
+        behaviour: "exclusive",
+        checked: allSelected
+      }), checkboxItems) %}
+      {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
+
+      {% for item in items %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "" + loop.index0,
+          text: item.name,
+          checked: (not allSelected) and item.medicalRequiredRed
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "medical-items",
+        idPrefix: "medical-items",
+        formGroup: {
+          classes: "app-which-items-medical-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your items have packaging that is non-recyclable by law or regulation?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

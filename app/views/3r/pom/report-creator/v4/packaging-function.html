@@ -5,15 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -38,31 +31,27 @@
         items: [
           {
             value: "primary",
-            text: "Primary",
-            hint: { text: "It contains the single sales item sold to the user (for example, a crisp packet or a tin of peas)." },
+            text: "It contains the single sales item sold to the user (for example, a crisp packet or a tin of peas) (Primary)",
             checked: data['packaging-function'] == 'primary'
           },
           {
             value: "secondary",
-            text: "Secondary",
-            hint: { text: "It groups several sales items for purchase or shelf replenishment (for example, a cardboard box containing 12 bags of crisps)." },
+            text: "It groups several sales items for purchase or shelf replenishment (for example, a cardboard box containing 12 bags of crisps) (Secondary)",
             checked: data['packaging-function'] == 'secondary'
           },
           {
             value: "tertiary",
-            text: "Tertiary",
-            hint: { text: "It is used to transport grouped sales items or secondary packaging (for example, a pallet or pallet wrap), but it is not shipment packaging." },
+            text: "It is used to transport grouped sales items or secondary packaging (for example, a pallet or pallet wrap), but it is not shipment packaging (Tertiary)",
             checked: data['packaging-function'] == 'tertiary'
           },
           {
             value: "shipment",
-            text: "Shipment",
-            hint: { text: "It is added to primary packaging for delivery directly to a consumer (for example, a mail-order box or bubble wrap)." },
+            text: "It is added to primary packaging for delivery directly to a consumer (for example, a mail-order box or bubble wrap) (Shipment)",
             checked: data['packaging-function'] == 'shipment'
           }
         ]
       }) }}
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

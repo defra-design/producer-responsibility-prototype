@@ -1,93 +1,57 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Tell us the components that make up these items – {{ serviceName }} – GOV.UK
+  Tell us the components that make up ‘{{ currentItem.name }}’ – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">Tell us the components that make up these items</h1>
-    <p class="govuk-hint">These are the items you told us have separate components. Add each component, such as a cork or a blister pack. If an item does not belong here, remove it.</p>
+    {% if progressTotal > 1 %}
+      <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+    {% endif %}
+    <h1 class="govuk-heading-l">Tell us the components that make up ‘{{ currentItem.name }}’</h1>
+    <p class="govuk-hint">Add each component, such as a cork or a blister pack. If this item does not belong here, remove it.</p>
 
-    {% if componentItems and componentItems.length %}
-      {% set useCards = componentItems.length > 1 %}
-      {% for item in componentItems %}
-        {% if useCards %}
-          <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
-            <div class="govuk-summary-card__title-wrapper">
-              <h2 class="govuk-summary-card__title">{{ item.name }}</h2>
-              <ul class="govuk-summary-card__actions">
-                <li class="govuk-summary-card__action">
-                  <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove-item?index={{ item.index }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
-                </li>
-              </ul>
-            </div>
-            <div class="govuk-summary-card__content">
-        {% else %}
-          <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-2">
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">
-                <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ item.name }}</h2>
-              </dt>
-              <dd class="govuk-summary-list__actions">
-                <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove-item?index={{ item.index }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
-              </dd>
-            </div>
-          </dl>
-        {% endif %}
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove-item?index={{ currentItem.index }}">Remove {{ currentItem.name }}</a>
+    </p>
 
-          <form method="POST" action="/3r/pom/report-creator/v4/add-components-add">
-            <input type="hidden" name="item-index" value="{{ item.index }}">
-            {{ govukInput({
-              id: "component-name-" + item.index,
-              name: "component-name",
-              label: { text: "Component name" },
-              classes: "govuk-input--width-20"
-            }) }}
-            {{ govukButton({
-              text: "Add component",
-              classes: "govuk-button--secondary"
-            }) }}
-          </form>
+    <form method="POST" action="/3r/pom/report-creator/v4/add-components-add">
+      <input type="hidden" name="item-index" value="{{ currentItem.index }}">
+      {{ govukInput({
+        id: "component-name",
+        name: "component-name",
+        label: { text: "Component name" },
+        classes: "govuk-input--width-20"
+      }) }}
+      {{ govukButton({
+        text: "Add component",
+        classes: "govuk-button--secondary"
+      }) }}
+    </form>
 
-          {% if item.components and item.components.length %}
-            <dl class="govuk-summary-list">
-              {% for component in item.components %}
-                <div class="govuk-summary-list__row">
-                  <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
-                  <dd class="govuk-summary-list__value"></dd>
-                  <dd class="govuk-summary-list__actions">
-                    <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove?item={{ item.index }}&comp={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ component.name if component.name else component }}</span></a>
-                  </dd>
-                </div>
-              {% endfor %}
-            </dl>
-          {% endif %}
-
-        {% if useCards %}
-            </div>
+    {% if currentItem.components and currentItem.components.length %}
+      <dl class="govuk-summary-list">
+        {% for component in currentItem.components %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
+            <dd class="govuk-summary-list__value"></dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove?item={{ currentItem.index }}&comp={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ component.name if component.name else component }}</span></a>
+            </dd>
           </div>
-        {% endif %}
-      {% endfor %}
-    {% else %}
-      <p class="govuk-hint">No items were marked as having separate components.</p>
+        {% endfor %}
+      </dl>
     {% endif %}
 
     <form method="POST" action="/3r/pom/report-creator/v4/add-components-answer">
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

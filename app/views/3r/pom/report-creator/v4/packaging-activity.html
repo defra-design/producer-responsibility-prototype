@@ -5,15 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -23,58 +16,99 @@
 
     {% set activityHeading = "Which activity describes how you supply ‘" ~ itemName ~ "’?" %}
 
-    <form method="POST" action="/3r/pom/report-creator/v4/packaging-activity-answer">
+    {% set marketplaceWebsiteHtml %}
+      {{ govukInput({
+        id: "website-address",
+        name: "website-address",
+        type: "url",
+        spellcheck: false,
+        autocomplete: "url",
+        label: { text: "Website address" },
+        value: data['website-address']
+      }) }}
+    {% endset %}
+
+    {% set registeredItems = [] %}
+    {% for activity in registeredActivityItems %}
+      {% if activity.conditional %}
+        {% set registeredItems = (registeredItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked,
+          conditional: { html: marketplaceWebsiteHtml }
+        }), registeredItems) %}
+      {% else %}
+        {% set registeredItems = (registeredItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked
+        }), registeredItems) %}
+      {% endif %}
+    {% endfor %}
+
+    {% set otherItems = [] %}
+    {% for activity in otherActivityItems %}
+      {% if activity.conditional %}
+        {% set otherItems = (otherItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked,
+          conditional: { html: marketplaceWebsiteHtml }
+        }), otherItems) %}
+      {% else %}
+        {% set otherItems = (otherItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked
+        }), otherItems) %}
+      {% endif %}
+    {% endfor %}
+
+    {% set otherActivitiesHtml %}
+      <p class="govuk-body">You have not selected these regulated activities in your registration details. If you select them now, we will update your registration details before submitting them to the regulator.</p>
       {{ govukRadios({
         name: "packaging-activity",
-        idPrefix: "packaging-activity",
-        fieldset: {
-          legend: {
-            text: activityHeading,
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
-          }
+        idPrefix: "packaging-activity-other",
+        formGroup: {
+          classes: "govuk-!-margin-bottom-0"
         },
-        hint: { text: "Select the activity that applies to this specific packaging item." },
-        items: [
-          {
-            value: "brand",
-            text: "Supply under your brand",
-            hint: { text: "You supply packaged goods under your own brand, or you are a UK brand owner responsible for an import" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'brand'
-          },
-          {
-            value: "pack",
-            text: "Pack or fill",
-            hint: { text: "You place goods into unbranded packaging (or branded packaging where the brand owner is not a large producer)" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'pack'
-          },
-          {
-            value: "import",
-            text: "Import",
-            hint: { text: "You import packaging (filled or unfilled) and supply or discard it in the UK, and you are not the brand owner" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'import'
-          },
-          {
-            value: "empty",
-            text: "Supply as empty",
-            hint: { text: "You manufacture or import empty packaging and supply it to a business that is not a large producer" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'empty'
-          },
-          {
-            value: "hire",
-            text: "Hire or loan",
-            hint: { text: "You hire or loan out reusable packaging (report on first supply only)" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'hire'
-          },
-          {
-            value: "marketplace",
-            text: "Supply through an online marketplace",
-            hint: { text: "You operate a website allowing non-UK businesses to sell goods into the UK" },
-            checked: progressTotal == 1 and data['packaging-activity'] == 'marketplace'
-          }
-        ]
+        items: otherItems
       }) }}
-      {{ govukButton({ text: "Continue" }) }}
+    {% endset %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-activity-answer">
+      {% if registeredItems.length %}
+        {{ govukRadios({
+          name: "packaging-activity",
+          idPrefix: "packaging-activity",
+          fieldset: {
+            legend: {
+              text: activityHeading,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: { text: "Select the activity that applies to this specific packaging item." },
+          items: registeredItems
+        }) }}
+      {% else %}
+        <h1 class="govuk-heading-l">{{ activityHeading }}</h1>
+        <p class="govuk-body">Select the activity that applies to this specific packaging item.</p>
+      {% endif %}
+
+      {% if otherItems.length %}
+        {{ govukDetails({
+          summaryText: "Other activities",
+          html: otherActivitiesHtml,
+          open: otherActivitiesOpen or not registeredItems.length
+        }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>
