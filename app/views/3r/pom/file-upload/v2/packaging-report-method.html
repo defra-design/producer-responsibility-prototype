@@ -5,20 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 
-   {{ govukBreadcrumbs({
-    items: [
-      {
-        text: "Waste and Circular Economy",
-        href: "/3r/circular-economy"
-      },
-      {
-        text: "Packaging EPR",
-        href: "/3r/dashboard-producer-3"
-      }
-    ]
-  }) }}
+   {% include "3r/pom/file-upload/v2/includes/before-content.njk" %}
   {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -29,7 +17,6 @@
   <div class="govuk-grid-column-two-thirds">
 
     <form class="form" action="packaging-report-method-answer" method="post">
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
       {{ govukRadios({
         name: "packaging-report-method",
         fieldset: {

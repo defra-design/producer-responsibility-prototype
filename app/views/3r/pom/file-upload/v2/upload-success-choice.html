@@ -1,0 +1,63 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Packaging data submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+
+  {% include "3r/pom/file-upload/v2/includes/before-content.njk" %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">
+      Packaging data uploaded successfully
+    </h1>
+    <p class="govuk-body">Based on the data you've uploaded, you must provide UK destination country information for <strong>8 packaging activities and materials</strong>.</p>
+
+    <form method="post" action="upload-success-answer">
+      {{ govukRadios({
+        name: "upload-success-next",
+        fieldset: {
+          legend: {
+            text: "Do you want to complete UK destination information now?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "complete-destination",
+            text: "Yes",
+            checked: data['upload-success-next'] == "complete-destination"
+          },
+          {
+            value: "save-and-finish",
+            text: "No, save and finish later",
+            checked: data['upload-success-next'] == "save-and-finish"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('org-name-heading')
+      if (heading) heading.textContent = 'Material Compliance'
+    }
+  })
+</script>
+{% endblock %}
