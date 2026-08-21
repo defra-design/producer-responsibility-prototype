@@ -12,7 +12,7 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">What materials are your packaging items made of?</h1>
+    <h1 class="govuk-heading-l">What materials is your packaging made of?</h1>
     <p class="govuk-hint">Assign a material to each component, or to the whole item if it is reported as a single material or composite.</p>
 
     {{ govukDetails({
@@ -38,11 +38,16 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
             {% for component in item.components %}
               {% set compIndex = loop.index0 %}
               {% set selected = component.material %}
+              {% set otherId = "material-item-" + itemIndex + "-comp-" + compIndex + "-other" %}
+              {% set selectId = "material-item-" + itemIndex + "-comp-" + compIndex %}
               {{ govukSelect({
-                id: "material-item-" + itemIndex + "-comp-" + compIndex,
-                name: "material-item-" + itemIndex + "-comp-" + compIndex,
+                id: selectId,
+                name: selectId,
                 label: {
                   text: "Material for ‘" + (component.name if component.name else ("Component " + loop.index)) + "’"
+                },
+                attributes: {
+                  "data-other-target": otherId
                 },
                 items: [
                   { value: "", text: "Select a material", selected: not selected },
@@ -57,17 +62,31 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
                   { value: "other", text: "Other", selected: selected == "other" }
                 ]
               }) }}
+              <div id="{{ otherId }}-wrap"{% if selected != "other" %} hidden{% endif %}>
+                {{ govukInput({
+                  id: otherId,
+                  name: otherId,
+                  label: { text: "Describe the material" },
+                  classes: "govuk-input--width-20",
+                  value: component.materialOther
+                }) }}
+              </div>
             {% endfor %}
           {% else %}
             {% set selected = item.material %}
+            {% set otherId = "material-item-" + itemIndex + "-other" %}
+            {% set selectId = "material-item-" + itemIndex %}
             {{ govukSelect({
-              id: "material-item-" + itemIndex,
-              name: "material-item-" + itemIndex,
+              id: selectId,
+              name: selectId,
               label: {
                 text: "Main material for ‘" + item.name + "’"
               },
               hint: {
                 text: "Choose the main material by weight for this single material or composite item."
+              },
+              attributes: {
+                "data-other-target": otherId
               },
               items: [
                 { value: "", text: "Select a material", selected: not selected },
@@ -82,6 +101,15 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
                 { value: "other", text: "Other", selected: selected == "other" }
               ]
             }) }}
+            <div id="{{ otherId }}-wrap"{% if selected != "other" %} hidden{% endif %}>
+              {{ govukInput({
+                id: otherId,
+                name: otherId,
+                label: { text: "Describe the material" },
+                classes: "govuk-input--width-20",
+                value: item.materialOther
+              }) }}
+            </div>
           {% endif %}
 
         {% if useCards %}
@@ -94,4 +122,30 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
     </form>
   </div>
 </div>
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  (function () {
+    function toggleOther (select) {
+      var targetId = select.getAttribute('data-other-target')
+      if (!targetId) return
+      var wrap = document.getElementById(targetId + '-wrap')
+      if (!wrap) return
+      var show = select.value === 'other'
+      wrap.hidden = !show
+      if (!show) {
+        var input = document.getElementById(targetId)
+        if (input) input.value = ''
+      }
+    }
+
+    document.querySelectorAll('select[data-other-target]').forEach(function (select) {
+      select.addEventListener('change', function () {
+        toggleOther(select)
+      })
+      toggleOther(select)
+    })
+  })()
+</script>
 {% endblock %}

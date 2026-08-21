@@ -16,12 +16,6 @@
       <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
     {% endif %}
     <h1 class="govuk-heading-l">Tell us the components that make up ‘{{ currentItem.name }}’</h1>
-    <p class="govuk-hint">Add each component, such as a cork or a blister pack. If this item does not belong here, remove it.</p>
-
-    <p class="govuk-body">
-      <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove-item?index={{ currentItem.index }}">Remove {{ currentItem.name }}</a>
-    </p>
-
     <form method="POST" action="/3r/pom/report-creator/v4/add-components-add">
       <input type="hidden" name="item-index" value="{{ currentItem.index }}">
       {{ govukInput({

@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Which of your items have packaging that is non-recyclable by law or regulation? – {{ serviceName }} – GOV.UK
+  Which of your items contain medical products? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -31,7 +31,7 @@
         {% set checkboxItems = (checkboxItems.push({
           value: "" + loop.index0,
           text: item.name,
-          checked: (not allSelected) and item.medicalRequiredRed
+          checked: (not allSelected) and item.isMedical
         }), checkboxItems) %}
       {% endfor %}
 
@@ -43,7 +43,7 @@
         },
         fieldset: {
           legend: {
-            text: "Which of your items have packaging that is non-recyclable by law or regulation?",
+            text: "Which of your items contain medical products?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

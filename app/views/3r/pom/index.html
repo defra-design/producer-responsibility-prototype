@@ -1,48 +1,69 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Report packaging data – {{ serviceName }} – GOV.UK
+  Report your packaging data – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-1" }
-    ]
-  }) }}
   {% set showBackLink = true %}
-  {% include version ~ "/includes/before-content.njk" %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
+{% set reportingPeriod = "July to December 2025" if (data['v4-producer-size'] or 'large') == 'large' else "2025" %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
+    <span class="govuk-caption-l">Extended producer responsibility (EPR) for packaging</span>
     <h1 class="govuk-heading-l">Report your packaging data</h1>
-    <p class="govuk-body">Enter the same data you would put in your packaging data CSV. Each entry creates one row. You can add multiple rows for different activities, materials and packaging types.</p>
-    <p class="govuk-body">Data is based on the <a class="govuk-link" href="https://www.gov.uk/government/publications/packaging-data-how-to-create-your-file-for-extended-producer-responsibility/packaging-data-file-specification-for-extended-producer-responsibility" target="_blank" rel="noopener">2025 packaging data file specification (opens in new tab)</a>.</p>
 
-    {% set rowCount = (data['pom-rows'] or []) | length %}
-    {% if rowCount > 0 %}
-      {% set rowLabel = "rows" if rowCount != 1 else "row" %}
-      {{ govukInsetText({
-        html: "You have <strong>" + rowCount + " " + rowLabel + "</strong> of packaging data. Add more or check your answers."
-      }) }}
-    {% endif %}
+    <p class="govuk-body">Use this form to report all the packaging for the products you supplied or sold in the UK during {{ reportingPeriod }}.</p>
+    <p class="govuk-body">The form will help you to provide the information the environmental regulator needs to assess your packaging data submission.</p>
 
-      {% set addRowButtonText = "Add your first packaging data row" if rowCount == 0 else "Add packaging data row" %}
-      {{ govukButton({
-        text: addRowButtonText,
-        href: "report-creator/start"
-      }) }}
+    <h2 class="govuk-heading-m">Who the form is for</h2>
+    <p class="govuk-body">The form is for organisations that:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>are large or small producers, reporting packaging data directly for the first time</li>
+      <li>have a small number of packaging products to report, for example fewer than 15 packaged products</li>
+    </ul>
 
-    {% if rowCount > 0 %}
-      <p class="govuk-body govuk-!-margin-top-6">
-        <a class="govuk-link" href="check-answers">Check your answers and submit</a>
-      </p>
-    {% endif %}
+    <h2 class="govuk-heading-m">Who the form is not for</h2>
+    <p class="govuk-body">It may be more appropriate to report <a class="govuk-link" href="/3r/pom/file-upload/v2/packaging-report-upload">using a CSV</a> if your organisation has:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>previously reported packaging data using a CSV</li>
+      <li>a large or complex packaging report</li>
+    </ul>
+    <p class="govuk-body">You can use the <a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data-create-your-reporting-file" rel="noreferrer noopener" target="_blank">file generator for packaging data (opens in a new tab)</a> whilst following the guidance on how to prepare a packaging data file to guide you through this approach.</p>
+
+    <h2 class="govuk-heading-m">How the form works</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Make a list of all the packaging you want to report, giving the packaging a name you’ll recognise (we call these your items). These names are for your reference only, they will not be seen by the regulator.</li>
+      <li>From your list, tell us which packaging is made up of different parts and materials (called components) and which ones you are reporting as a single material.</li>
+      <li>For the items on your list, you’ll answer questions about what it is and how it is used.</li>
+      <li>For everything on your list, tell us the weight and volumes sold.</li>
+      <li>Check and confirm the information you’ve provided and continue until your list is complete.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Information you’ll need to use the form</h2>
+    <p class="govuk-body">Large and small producers tell us:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>all the packaging you need to report and what material it is made of</li>
+      <li>how the packaging is used, for example, if it contains a single sales item, or is used for shipping goods</li>
+      <li>the weight of your packaging, this can be combined weight of all the packaging or the weight of a single unit</li>
+    </ul>
+    <p class="govuk-body">In addition, large producers only will need to tell us:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the packaging is most likely to end up, for example, in household or commercial waste</li>
+      <li>how recyclable the packaging is</li>
+      <li>if any of the packaging has been recycled</li>
+    </ul>
+
+    <form method="POST" action="/3r/pom">
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+    <p class="govuk-body govuk-!-margin-top-6">
+      <a class="govuk-link" href="/3r/pom/report-creator/v4/settings">Prototype settings</a>
+    </p>
   </div>
 </div>
 {% endblock %}
