@@ -1,0 +1,44 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is any of your packaging reusable packaging supplied for the first time? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/reusable-packaging-class-answer">
+      {{ govukRadios({
+        name: "v4-reusable-packaging-class-any",
+        idPrefix: "v4-reusable-packaging-class-any",
+        fieldset: {
+          legend: {
+            text: "Is any of your packaging reusable packaging supplied for the first time?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "This is sometimes called reusable packaging. For example, returnable crates, pallets and refillable bottles." },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-reusable-packaging-class-any'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-reusable-packaging-class-any'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

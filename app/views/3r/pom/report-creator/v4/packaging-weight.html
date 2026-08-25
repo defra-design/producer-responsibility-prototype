@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  What’s the weight of ‘{{ itemName }}’ you have sold in this reporting period? – {{ serviceName }} – GOV.UK
+  How much ‘{{ itemName }}’ have you sold in {{ reportingPeriod }}? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -10,9 +10,14 @@
 {% endblock %}
 
 {% block content %}
+{% set selectedUnit = data['weight-unit'] or weightUnit or 'g' %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+    <span class="govuk-caption-l">
+      Packaging {{ progressCurrent }} of {{ progressTotal }}{% if componentCurrent and componentTotal %}, component {{ componentCurrent }} of {{ componentTotal }}{% endif %}
+    </span>
+
+    {% set weightHeading = "How much ‘" ~ itemName ~ "’ have you sold in " ~ reportingPeriod ~ "?" %}
 
     {% set weightTotalHtml %}
       {{ govukInput({
@@ -28,20 +33,42 @@
     {% endset %}
 
     {% set weightUnitHtml %}
-      {{ govukInput({
-        id: "weight-per-unit",
-        name: "weight-per-unit",
-        label: { text: "Weight per item" },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "decimal",
-        spellcheck: false,
-        value: data['weight-per-unit']
-      }) }}
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="weight-per-unit">
+          Weight per ‘{{ itemName }}’
+        </label>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <input class="govuk-input govuk-input--width-5" id="weight-per-unit" name="weight-per-unit" type="text" spellcheck="false" inputmode="decimal" value="{{ data['weight-per-unit'] }}">
+          {{ govukRadios({
+            name: "weight-unit",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "Unit",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              {
+                value: "g",
+                text: "g",
+                checked: selectedUnit != 'kg'
+              },
+              {
+                value: "kg",
+                text: "kg",
+                checked: selectedUnit == 'kg'
+              }
+            ]
+          }) }}
+        </div>
+      </div>
+
       {{ govukInput({
         id: "weight-units-count",
         name: "weight-units-count",
-        label: { text: "Number of items" },
+        label: { text: "Total number of ‘" ~ itemName ~ "’" },
         classes: "govuk-input--width-10",
         inputmode: "numeric",
         spellcheck: false,
@@ -49,9 +76,7 @@
       }) }}
     {% endset %}
 
-    {% set weightHeading = "What’s the weight of ‘" ~ itemName ~ "’ you have sold in this reporting period?" %}
-
-    <form method="POST" action="/3r/pom/report-creator/v4/item-weight-answer">
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-weight-answer">
       {{ govukRadios({
         name: "weight-mode",
         idPrefix: "weight-mode",
@@ -78,18 +103,6 @@
           }
         ]
       }) }}
-
-      {% if isDrinksContainer %}
-        {{ govukInput({
-          id: "drinks-units",
-          name: "drinks-units",
-          label: { text: "Enter the total number of drinks container items you supply" },
-          classes: "govuk-input--width-10",
-          inputmode: "numeric",
-          spellcheck: false,
-          value: data['drinks-units']
-        }) }}
-      {% endif %}
 
       {{ govukButton({ text: "Save and continue" }) }}
     </form>

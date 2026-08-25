@@ -1,0 +1,44 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Does any of your packaging group several sales items together for purchase or shelf replenishment? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/secondary-packaging-answer">
+      {{ govukRadios({
+        name: "v4-secondary-packaging-any",
+        idPrefix: "v4-secondary-packaging-any",
+        fieldset: {
+          legend: {
+            text: "Does any of your packaging group several sales items together for purchase or shelf replenishment?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "This is sometimes called secondary packaging. For example, a cardboard box containing 12 packets of crisps." },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-secondary-packaging-any'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-secondary-packaging-any'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

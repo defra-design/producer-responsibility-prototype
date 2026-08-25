@@ -23,7 +23,20 @@
   'primary': 'Primary (P1)',
   'secondary': 'Secondary (P2)',
   'tertiary': 'Tertiary (P4)',
-  'shipment': 'Shipment (P3)'
+  'shipment': 'Shipment (P3)',
+  'reusable': 'Reusable (P5)'
+} %}
+{% set packagingClassLabels = {
+  'P1': 'Primary (P1)',
+  'P2': 'Secondary (P2)',
+  'P3': 'Shipment (P3)',
+  'P4': 'Tertiary (P4)',
+  'P5': 'Reusable (P5)',
+  'P6': 'Online marketplace (P6)',
+  'O1': 'Self-managed consumer waste (O1)',
+  'O2': 'Self-managed organisation waste (O2)',
+  'B1': 'Public bins (B1)',
+  'BLANK': 'Not applicable'
 } %}
 {% set materialLabels = {
   'aluminium': 'Aluminium',
@@ -87,7 +100,13 @@
         {% endif %}
         <div class="govuk-summary-list__row">
           <dt class="govuk-summary-list__key">Packaging class</dt>
-          <dd class="govuk-summary-list__value">{{ functionLabels[item.packagingFunction or item.function] or item.packagingFunction or item.function or "—" }}</dd>
+          <dd class="govuk-summary-list__value">
+            {% if item.packagingClass %}
+              {{ packagingClassLabels[item.packagingClass] or item.packagingClass }}
+            {% else %}
+              {{ functionLabels[item.packagingFunction or item.function] or item.packagingFunction or item.function or "—" }}
+            {% endif %}
+          </dd>
           <dd class="govuk-summary-list__actions">
             <a class="govuk-link" href="#">Change<span class="govuk-visually-hidden"> packaging class</span></a>
           </dd>

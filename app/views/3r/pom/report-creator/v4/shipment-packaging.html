@@ -1,0 +1,54 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is any of your packaging added to primary packaging for delivery directly to the consumer? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Is any of your packaging added to primary packaging for delivery directly to the consumer?</h1>
+
+    {{ govukDetails({
+      summaryText: "Primary and shipment packaging explained",
+      html: '
+        <p class="govuk-body"><strong>Primary packaging</strong> contains the single sales unit sold to the end user. For example, a crisp packet or a tin of peas.</p>
+      <p class="govuk-body"><strong>Shipment packaging</strong> is added to primary packaging for delivery directly to the consumer. For example, a mail-order box or bubble wrap.</p>
+      <p class="govuk-body">Shipment packaging is not tertiary packaging, which is used to group sales items or secondary packaging for transport but is not used for delivery directly to the consumer.</p>
+      '
+    }) }}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/shipment-packaging-answer">
+      {{ govukRadios({
+        name: "v4-shipment-packaging-any",
+        idPrefix: "v4-shipment-packaging-any",
+        fieldset: {
+          legend: {
+            text: "Is any of your packaging added to primary packaging for delivery directly to the consumer?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        hint: { text: "This is sometimes called shipment packaging. For example, a mail-order box or bubble wrap." },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-shipment-packaging-any'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-shipment-packaging-any'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

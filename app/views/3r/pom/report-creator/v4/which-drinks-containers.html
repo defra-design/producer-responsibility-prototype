@@ -10,6 +10,11 @@
 {% endblock %}
 
 {% block content %}
+<style>
+  .app-which-drinks-containers-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <form method="POST" action="/3r/pom/report-creator/v4/which-drinks-containers-answer">
@@ -30,12 +35,12 @@
       {% set checkboxItems = [] %}
       {% set checkboxItems = (checkboxItems.push({
         value: "all",
-        text: "All of them",
+        text: "All of it",
         behaviour: "exclusive",
         checked: allSelected,
         conditional: { html: allDrinksUnitsHtml }
       }), checkboxItems) %}
-      {% set checkboxItems = (checkboxItems.push({ divider: "or" }), checkboxItems) %}
+      {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
 
       {% for item in items %}
         {% set itemIndex = loop.index0 %}
@@ -61,6 +66,9 @@
       {{ govukCheckboxes({
         name: "drinks-items",
         idPrefix: "drinks-items",
+        formGroup: {
+          classes: "app-which-drinks-containers-checkboxes"
+        },
         fieldset: {
           legend: {
             text: "Which of your packaging is a drink container?",
@@ -68,7 +76,6 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
-        hint: { text: "Select all that apply." },
         items: checkboxItems
       }) }}
       {{ govukButton({ text: "Save and continue" }) }}

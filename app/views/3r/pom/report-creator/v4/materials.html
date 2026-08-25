@@ -1,7 +1,11 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-What materials are your packaging items made of? – {{ serviceName }} – GOV.UK
+  {% if item.hasComponents and item.components and item.components.length > 1 %}
+  What materials is ‘{{ item.name }}’ made of? – {{ serviceName }} – GOV.UK
+  {% else %}
+  What material is ‘{{ item.name }}’ made of? – {{ serviceName }} – GOV.UK
+  {% endif %}
 {% endblock %}
 
 {% block beforeContent %}
@@ -10,113 +14,141 @@ What materials are your packaging items made of? – {{ serviceName }} – GOV.U
 {% endblock %}
 
 {% block content %}
+<style>
+  .app-material-with-other {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .app-material-with-other__select,
+  .app-material-with-other__other {
+    flex: 0 0 auto;
+  }
+  .app-material-with-other__select .govuk-select {
+    width: max-content;
+    max-width: 100%;
+  }
+</style>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">What materials is your packaging made of?</h1>
-    <p class="govuk-hint">Assign a material to each component, or to the whole item if it is reported as a single material or composite.</p>
+    <span class="govuk-caption-l">Packaging {{ progressCurrent }} of {{ progressTotal }}</span>
+    {% if item.hasComponents and item.components and item.components.length > 1 %}
+    <h1 class="govuk-heading-l">What materials is ‘{{ item.name }}’ made of?</h1>
+    {% else %}
+    <h1 class="govuk-heading-l">What material is ‘{{ item.name }}’ made of?</h1>
+    {% endif %}
+    <p class="govuk-hint">Select a material for each component or whole item.</p>
 
-    {{ govukDetails({
-      summaryText: "What is composite or single material packaging?",
-      text: "Composite and single material items are reported as one material, whichever the main material is by weight. Separate components are each reported as their own material."
-    }) }}
+    {% set restrictDrinkMaterials = item.isDrinksContainer and not (item.hasComponents and item.components and item.components.length) %}
+    {% set materialOptions = [
+      { value: "aluminium", text: "Aluminium" },
+      { value: "fibre", text: "Fibre-based composite" },
+      { value: "glass", text: "Glass" },
+      { value: "paper", text: "Paper or cardboard" },
+      { value: "plastic-flexible", text: "Plastic - flexible" },
+      { value: "plastic-rigid", text: "Plastic - rigid" },
+      { value: "steel", text: "Steel" },
+      { value: "wood", text: "Wood" },
+      { value: "other", text: "Other" }
+    ] %}
 
     <form method="POST" action="/3r/pom/report-creator/v4/materials-answer">
-      {% set useCards = items and items.length > 1 %}
-      {% for item in items %}
-        {% set itemIndex = loop.index0 %}
-        {% if useCards %}
-          <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
-            <div class="govuk-summary-card__title-wrapper">
-              <h2 class="govuk-summary-card__title">{{ item.name }}</h2>
-            </div>
-            <div class="govuk-summary-card__content">
-        {% else %}
-          <h2 class="govuk-heading-m">{{ item.name }}</h2>
-        {% endif %}
-
-          {% if item.hasComponents and item.components and item.components.length %}
-            {% for component in item.components %}
-              {% set compIndex = loop.index0 %}
-              {% set selected = component.material %}
-              {% set otherId = "material-item-" + itemIndex + "-comp-" + compIndex + "-other" %}
-              {% set selectId = "material-item-" + itemIndex + "-comp-" + compIndex %}
-              {{ govukSelect({
-                id: selectId,
-                name: selectId,
-                label: {
-                  text: "Material for ‘" + (component.name if component.name else ("Component " + loop.index)) + "’"
-                },
-                attributes: {
-                  "data-other-target": otherId
-                },
-                items: [
-                  { value: "", text: "Select a material", selected: not selected },
-                  { value: "aluminium", text: "Aluminium", selected: selected == "aluminium" },
-                  { value: "fibre", text: "Fibre-based composite", selected: selected == "fibre" },
-                  { value: "glass", text: "Glass", selected: selected == "glass" },
-                  { value: "paper", text: "Paper or cardboard", selected: selected == "paper" },
-                  { value: "plastic-flexible", text: "Plastic - flexible", selected: selected == "plastic-flexible" },
-                  { value: "plastic-rigid", text: "Plastic - rigid", selected: selected == "plastic-rigid" },
-                  { value: "steel", text: "Steel", selected: selected == "steel" },
-                  { value: "wood", text: "Wood", selected: selected == "wood" },
-                  { value: "other", text: "Other", selected: selected == "other" }
-                ]
-              }) }}
-              <div id="{{ otherId }}-wrap"{% if selected != "other" %} hidden{% endif %}>
-                {{ govukInput({
-                  id: otherId,
-                  name: otherId,
-                  label: { text: "Describe the material" },
-                  classes: "govuk-input--width-20",
-                  value: component.materialOther
-                }) }}
+      {% if item.hasComponents and item.components and item.components.length %}
+        {% for component in item.components %}
+          {% set compIndex = loop.index0 %}
+          {% set selected = component.material %}
+          {% set otherId = "material-item-" + itemIndex + "-comp-" + compIndex + "-other" %}
+          {% set selectId = "material-item-" + itemIndex + "-comp-" + compIndex %}
+          {% set componentLabel = component.name if component.name else ("Component " + loop.index) %}
+          <div class="govuk-form-group">
+            <div class="app-material-with-other">
+              <div class="app-material-with-other__select">
+                <label class="govuk-label" for="{{ selectId }}">
+                  Material for ‘{{ componentLabel }}’
+                </label>
+                <select class="govuk-select" id="{{ selectId }}" name="{{ selectId }}" data-other-target="{{ otherId }}">
+                  <option value=""{% if not selected %} selected{% endif %}>Select a material</option>
+                  {% for option in materialOptions %}
+                    <option value="{{ option.value }}"{% if selected == option.value %} selected{% endif %}>{{ option.text }}</option>
+                  {% endfor %}
+                </select>
               </div>
-            {% endfor %}
-          {% else %}
-            {% set selected = item.material %}
-            {% set otherId = "material-item-" + itemIndex + "-other" %}
-            {% set selectId = "material-item-" + itemIndex %}
-            {{ govukSelect({
-              id: selectId,
-              name: selectId,
-              label: {
-                text: "Main material for ‘" + item.name + "’"
-              },
-              hint: {
-                text: "Choose the main material by weight for this single material or composite item."
-              },
-              attributes: {
-                "data-other-target": otherId
-              },
-              items: [
-                { value: "", text: "Select a material", selected: not selected },
-                { value: "aluminium", text: "Aluminium", selected: selected == "aluminium" },
-                { value: "fibre", text: "Fibre-based composite", selected: selected == "fibre" },
-                { value: "glass", text: "Glass", selected: selected == "glass" },
-                { value: "paper", text: "Paper or cardboard", selected: selected == "paper" },
-                { value: "plastic-flexible", text: "Plastic - flexible", selected: selected == "plastic-flexible" },
-                { value: "plastic-rigid", text: "Plastic - rigid", selected: selected == "plastic-rigid" },
-                { value: "steel", text: "Steel", selected: selected == "steel" },
-                { value: "wood", text: "Wood", selected: selected == "wood" },
-                { value: "other", text: "Other", selected: selected == "other" }
-              ]
-            }) }}
-            <div id="{{ otherId }}-wrap"{% if selected != "other" %} hidden{% endif %}>
-              {{ govukInput({
-                id: otherId,
-                name: otherId,
-                label: { text: "Describe the material" },
-                classes: "govuk-input--width-20",
-                value: item.materialOther
-              }) }}
-            </div>
-          {% endif %}
-
-        {% if useCards %}
+              <div class="app-material-with-other__other" id="{{ otherId }}-wrap"{% if selected != "other" %} hidden{% endif %}>
+                <label class="govuk-label" for="{{ otherId }}">
+                  Describe the material
+                </label>
+                <input class="govuk-input govuk-input--width-20" id="{{ otherId }}" name="{{ otherId }}" type="text" value="{{ component.materialOther }}">
+              </div>
             </div>
           </div>
+        {% endfor %}
+      {% else %}
+        {% set selected = item.material %}
+        {% set fieldName = "material-item-" + itemIndex %}
+        {% set otherId = fieldName + "-other" %}
+
+        {% set otherHtml %}
+          {{ govukInput({
+            id: otherId,
+            name: otherId,
+            label: { text: "Describe the material" },
+            classes: "govuk-input--width-20",
+            value: item.materialOther
+          }) }}
+        {% endset %}
+
+        {% if restrictDrinkMaterials %}
+          {% set radioItems = [
+            { value: "aluminium", text: "Aluminium", checked: selected == "aluminium" },
+            { value: "glass", text: "Glass", checked: selected == "glass" },
+            { value: "plastic", text: "Plastic", checked: selected == "plastic" },
+            { value: "steel", text: "Steel", checked: selected == "steel" }
+          ] %}
+        {% else %}
+          {% set radioItems = [
+            { value: "aluminium", text: "Aluminium", checked: selected == "aluminium" },
+            { value: "fibre", text: "Fibre-based composite", checked: selected == "fibre" },
+            { value: "glass", text: "Glass", checked: selected == "glass" },
+            { value: "paper", text: "Paper or cardboard", checked: selected == "paper" },
+            {
+              value: "plastic-flexible",
+              text: "Plastic - flexible",
+              hint: { text: "Soft plastic that can be easily bent or scrunched, such as bags, films, and pouches." },
+              checked: selected == "plastic-flexible"
+            },
+            {
+              value: "plastic-rigid",
+              text: "Plastic - rigid",
+              hint: { text: "Hard plastic that holds its shape, such as bottles, tubs, and trays." },
+              checked: selected == "plastic-rigid"
+            },
+            { value: "steel", text: "Steel", checked: selected == "steel" },
+            { value: "wood", text: "Wood", checked: selected == "wood" },
+            {
+              value: "other",
+              text: "Other",
+              checked: selected == "other",
+              conditional: { html: otherHtml }
+            }
+          ] %}
         {% endif %}
-      {% endfor %}
+
+        {{ govukRadios({
+          name: fieldName,
+          idPrefix: fieldName,
+          fieldset: {
+            legend: {
+              text: "Main material for ‘" + item.name + "’",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: {
+            text: "Choose the main material by weight for this single material or composite item."
+          },
+          items: radioItems
+        }) }}
+      {% endif %}
 
       {{ govukButton({ text: "Save and continue" }) }}
     </form>
