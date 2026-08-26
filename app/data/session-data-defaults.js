@@ -62,7 +62,7 @@ module.exports = {
   'liable-for-disposal-costs-flag': 'no',
   'meet-reporting-requirements-flag': 'yes',
 
-  // --- Report creator v4 prototype settings ---
+  // --- Report creator v4 defaults (overridden by confirm your business information) ---
   'v4-producer-size': 'large',
   'v4-registered-activities': ['brand', 'marketplace', 'import', 'pack'],
 

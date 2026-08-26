@@ -16,6 +16,23 @@
       text: "Your packaging report has been updated"
     }) }}
 
+    {% set isSmallProducer = (data['v4-producer-size'] or 'large') == 'small' %}
+    {% set confirmationNextItems = [] %}
+    {% if not isSmallProducer %}
+      {% set confirmationNextItems = (confirmationNextItems.push({
+        value: "review-estimated-obligations",
+        text: "Review your estimated obligations"
+      }), confirmationNextItems) %}
+    {% endif %}
+    {% set confirmationNextItems = (confirmationNextItems.push({
+      value: "save-and-add-more",
+      text: "Save and come back later"
+    }), confirmationNextItems) %}
+    {% set confirmationNextItems = (confirmationNextItems.push({
+      value: "submit-to-regulator",
+      text: "Check your answers, then submit your report"
+    }), confirmationNextItems) %}
+
     <form method="POST" action="/3r/pom/report-creator/v4/confirmation-answer">
       {{ govukRadios({
         name: "confirmation-next",
@@ -27,20 +44,7 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
-        items: [
-          {
-            value: "review-estimated-obligations",
-            text: "Review your estimated obligations"
-          },
-          {
-            value: "save-and-add-more",
-            text: "Save and come back later"
-          },
-          {
-            value: "submit-to-regulator",
-            text: "Check your answers, then submit your report"
-          }
-        ]
+        items: confirmationNextItems
       }) }}
       {{ govukButton({ text: "Continue" }) }}
     </form>

@@ -3646,6 +3646,7 @@ function v4RecyclabilityRequired (req) {
 }
 
 function v4AssessmentRequired (req) {
+  if (v4IsSmallProducer(req)) return false
   return v4HasSelfManagedItems(req) || v4RecyclabilityRequired(req)
 }
 
@@ -3886,11 +3887,15 @@ function v4BuildIdentifiedValues (req) {
   }
 
   var typeRows = []
-  v4PushIdentifiedRow(typeRows, 'Reusable packaging', v4YesNoLabel(data['reusable']))
-  v4PushIdentifiedRow(typeRows, 'Drinks containers', v4YesNoLabel(data['drinks-containers-any']))
-  v4PushIdentifiedRow(typeRows, 'Own-cost recycling', v4YesNoLabel(data['own-cost-recycling']))
-  v4PushIdentifiedRow(typeRows, 'Commercial waste', v4YesNoLabel(data['commercial-waste']))
-  v4PushIdentifiedRow(typeRows, 'Public bins', v4YesNoLabel(data['public-bins']))
+  if (settings.producerSize === 'small') {
+    v4PushIdentifiedRow(typeRows, 'Drinks containers', v4YesNoLabel(data['drinks-containers-any']))
+  } else {
+    v4PushIdentifiedRow(typeRows, 'Reusable packaging', v4YesNoLabel(data['reusable']))
+    v4PushIdentifiedRow(typeRows, 'Drinks containers', v4YesNoLabel(data['drinks-containers-any']))
+    v4PushIdentifiedRow(typeRows, 'Own-cost recycling', v4YesNoLabel(data['own-cost-recycling']))
+    v4PushIdentifiedRow(typeRows, 'Commercial waste', v4YesNoLabel(data['commercial-waste']))
+    v4PushIdentifiedRow(typeRows, 'Public bins', v4YesNoLabel(data['public-bins']))
+  }
   if (typeRows.length) {
     sections.push({ title: 'Packaging type answers', rows: typeRows })
   }
@@ -4026,6 +4031,15 @@ router.use('/pom/report-creator/v4', function (req, res, next) {
     res.locals.v4IdentifiedValues = v4BuildIdentifiedValues(req)
   } catch (err) {
     res.locals.v4IdentifiedValues = []
+  }
+  if (v4IsSmallProducer(req)) {
+    var routeSlug = v4RouteSlugFromReq(req)
+    if (routeSlug && v4SmallProducerBlockedPackagingTypeSlugs.indexOf(routeSlug) !== -1) {
+      return res.redirect('/3r/pom/report-creator/v4/drinks-containers-v2')
+    }
+    if (routeSlug && v4SmallProducerBlockedRecyclingSlugs().indexOf(routeSlug) !== -1) {
+      return res.redirect('/3r/pom/report-creator/v4/task-list')
+    }
   }
   next()
 })
@@ -4194,6 +4208,83 @@ function v4EnsureSettings (req) {
     producerSize: req.session.data['v4-producer-size'],
     registeredActivities: req.session.data['v4-registered-activities']
   }
+}
+
+function v4IsSmallProducer (req) {
+  return v4EnsureSettings(req).producerSize === 'small'
+}
+
+var v4SmallProducerBlockedPackagingTypeSlugs = [
+  'reusable',
+  'which-items-reusable',
+  'own-cost-recycling',
+  'which-own-cost-recycling',
+  'commercial-waste',
+  'which-commercial-waste',
+  'public-bins',
+  'which-public-bins'
+]
+
+function v4SmallProducerBlockedRecyclingSlugs () {
+  var slugs = [
+    'self-managed-collection-source',
+    'self-managed-nation-collected',
+    'self-managed-stayed-in-nation',
+    'self-managed-nation-sent',
+    'medical-products',
+    'which-items-medical',
+    'medical-required-red',
+    'which-items-medical-required-red'
+  ]
+  v4RamAssessmentSteps.forEach(function (step) {
+    slugs.push(step.slug, step.whichSlug)
+  })
+  return slugs
+}
+
+function v4RouteSlugFromReq (req) {
+  var path = (req.originalUrl || req.url || '').split('?')[0]
+  var prefix = '/3r/pom/report-creator/v4/'
+  if (path.indexOf(prefix) !== 0) return ''
+  return path.slice(prefix.length).replace(/-answer$/, '')
+}
+
+function v4PackagingTypeDone (req) {
+  if (v4IsSmallProducer(req)) {
+    var drinksAny = req.session.data['drinks-containers-any']
+    if (drinksAny !== 'yes' && drinksAny !== 'no') return false
+    if (drinksAny === 'no') return true
+    var items = v4EnsureItems(req)
+    return items.length > 0 && items.every(function (item) {
+      return item.isDrinksContainer === true || item.isDrinksContainer === false
+    })
+  }
+  return (
+    (req.session.data['reusable'] === 'yes' || req.session.data['reusable'] === 'no') &&
+    (req.session.data['drinks-containers-any'] === 'yes' || req.session.data['drinks-containers-any'] === 'no') &&
+    (req.session.data['own-cost-recycling'] === 'yes' || req.session.data['own-cost-recycling'] === 'no') &&
+    (req.session.data['commercial-waste'] === 'yes' || req.session.data['commercial-waste'] === 'no') &&
+    (req.session.data['public-bins'] === 'yes' || req.session.data['public-bins'] === 'no')
+  )
+}
+
+function v4PackagingTypeStarted (req) {
+  if (v4IsSmallProducer(req)) {
+    return req.session.data['drinks-containers-any'] === 'yes' || req.session.data['drinks-containers-any'] === 'no'
+  }
+  return (
+    req.session.data['reusable'] === 'yes' || req.session.data['reusable'] === 'no' ||
+    req.session.data['drinks-containers-any'] === 'yes' || req.session.data['drinks-containers-any'] === 'no' ||
+    req.session.data['own-cost-recycling'] === 'yes' || req.session.data['own-cost-recycling'] === 'no' ||
+    req.session.data['commercial-waste'] === 'yes' || req.session.data['commercial-waste'] === 'no' ||
+    req.session.data['public-bins'] === 'yes' || req.session.data['public-bins'] === 'no'
+  )
+}
+
+function v4PackagingTypeHref (req) {
+  var base = '/' + reportCreatorV4Base
+  if (v4IsSmallProducer(req)) return base + '/drinks-containers-v2'
+  return base + '/reusable'
 }
 
 function v4SplitActivities (registeredActivities) {
@@ -4775,33 +4866,6 @@ router.post('/pom/report-creator/v4/start-answer', function (req, res) {
   return res.redirect(`/${reportCreatorV4Base}/how-to-classify`)
 })
 
-router.get('/pom/report-creator/v4/settings', function (req, res) {
-  v4EnsureSettings(req)
-  var settingsSaved = !!req.session.data['v4-settings-saved']
-  delete req.session.data['v4-settings-saved']
-  res.render(v4View('settings'), {
-    settingsSaved: settingsSaved
-  })
-})
-
-v4Post('settings-answer', function (req, res) {
-  var size = req.body['v4-producer-size'] === 'small' ? 'small' : 'large'
-  var activities = req.body['v4-registered-activities']
-  if (!activities) {
-    activities = []
-  } else if (!Array.isArray(activities)) {
-    activities = [activities]
-  }
-  var allowed = v4AllActivities.map(function (activity) { return activity.value })
-  activities = activities.filter(function (value) {
-    return allowed.indexOf(value) !== -1
-  })
-  req.session.data['v4-producer-size'] = size
-  req.session.data['v4-registered-activities'] = activities
-  req.session.data['v4-settings-saved'] = true
-  return res.redirect(`/${reportCreatorV4Base}/settings`)
-})
-
 router.get('/pom/report-creator/v4/list-items', function (req, res) {
   delete req.session.data['error-item-name']
   res.render(v4View('list-items'), {
@@ -4915,6 +4979,9 @@ function v4ContinueAfterReusable (req, res) {
 }
 
 function v4ContinueAfterDrinks (req, res) {
+  if (v4IsSmallProducer(req)) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
   return res.redirect(`/${reportCreatorV4Base}/own-cost-recycling`)
 }
 
@@ -5696,18 +5763,9 @@ function v4SectionTasks (req) {
   var materialWeightStarted = items.some(function (item) {
     return v4ItemHasMaterials(item) || v4ItemHasWeight(item)
   })
-  var packagingTypeDone =
-    (req.session.data['reusable'] === 'yes' || req.session.data['reusable'] === 'no') &&
-    (req.session.data['drinks-containers-any'] === 'yes' || req.session.data['drinks-containers-any'] === 'no') &&
-    (req.session.data['own-cost-recycling'] === 'yes' || req.session.data['own-cost-recycling'] === 'no') &&
-    (req.session.data['commercial-waste'] === 'yes' || req.session.data['commercial-waste'] === 'no') &&
-    (req.session.data['public-bins'] === 'yes' || req.session.data['public-bins'] === 'no')
-  var packagingTypeStarted =
-    req.session.data['reusable'] === 'yes' || req.session.data['reusable'] === 'no' ||
-    req.session.data['drinks-containers-any'] === 'yes' || req.session.data['drinks-containers-any'] === 'no' ||
-    req.session.data['own-cost-recycling'] === 'yes' || req.session.data['own-cost-recycling'] === 'no' ||
-    req.session.data['commercial-waste'] === 'yes' || req.session.data['commercial-waste'] === 'no' ||
-    req.session.data['public-bins'] === 'yes' || req.session.data['public-bins'] === 'no'
+  var isSmallProducer = v4IsSmallProducer(req)
+  var packagingTypeDone = v4PackagingTypeDone(req)
+  var packagingTypeStarted = v4PackagingTypeStarted(req)
   var supplyUseStarted =
     items.some(function (item) { return !!item.activity }) ||
     items.some(function (item) {
@@ -5755,7 +5813,7 @@ function v4SectionTasks (req) {
     {
       id: 'packaging-type',
       name: 'Packaging type',
-      href: packagingListDone ? base + '/reusable' : null,
+      href: packagingListDone ? v4PackagingTypeHref(req) : null,
       status: status(packagingTypeDone, packagingTypeStarted, packagingListDone)
     },
     {
@@ -5776,7 +5834,9 @@ function v4SectionTasks (req) {
       href: materialWeightDone && assessmentRequired ? v4RecyclabilityHref(req) : null,
       status: recyclabilityStatus
     }
-  ]
+  ].filter(function (task) {
+    return !(isSmallProducer && task.id === 'recyclability')
+  })
 }
 
 function v4TaskListDoneCount (tasks) {
