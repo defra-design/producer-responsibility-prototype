@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Which of your packaging is added to primary packaging for delivery directly to the consumer? – {{ serviceName }} – GOV.UK
+  Which of your packaging is used to group sales items or secondary packaging, but it is not shipment packaging? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -10,14 +10,9 @@
 {% endblock %}
 
 {% block content %}
-<style>
-  .app-which-packaging-class-checkboxes .govuk-checkboxes__divider {
-    white-space: nowrap;
-  }
-</style>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <form method="POST" action="/3r/pom/report-creator/v4/which-shipment-packaging-answer">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-tertiary-packaging-answer">
       {% set checkboxItems = [] %}
       {% set checkboxItems = (checkboxItems.push({
         value: "all",
@@ -31,19 +26,19 @@
         {% set checkboxItems = (checkboxItems.push({
           value: "" + entry.index,
           text: entry.item.name,
-          checked: (not allSelected) and entry.item.packagingClass == 'P3'
+          checked: (not allSelected) and entry.item.packagingClass == 'P4'
         }), checkboxItems) %}
       {% endfor %}
 
       {{ govukCheckboxes({
-        name: "shipment-packaging-items",
-        idPrefix: "shipment-packaging-items",
+        name: "tertiary-packaging-items",
+        idPrefix: "tertiary-packaging-items",
         formGroup: {
           classes: "app-which-packaging-class-checkboxes"
         },
         fieldset: {
           legend: {
-            text: "Which of your packaging is added to primary packaging for delivery directly to the consumer?",
+            text: "Which of your packaging is used to group sales items or secondary packaging, but it is not shipment packaging?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

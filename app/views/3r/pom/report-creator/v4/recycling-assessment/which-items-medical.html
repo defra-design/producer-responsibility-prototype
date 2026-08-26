@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Which of your packaging is reusable packaging supplied for the first time? – {{ serviceName }} – GOV.UK
+  Which of your items contain medical products? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -11,13 +11,13 @@
 
 {% block content %}
 <style>
-  .app-which-packaging-class-checkboxes .govuk-checkboxes__divider {
+  .app-which-items-medical-checkboxes .govuk-checkboxes__divider {
     white-space: nowrap;
   }
 </style>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <form method="POST" action="/3r/pom/report-creator/v4/which-reusable-packaging-class-answer">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-items-medical-answer">
       {% set checkboxItems = [] %}
       {% set checkboxItems = (checkboxItems.push({
         value: "all",
@@ -27,23 +27,23 @@
       }), checkboxItems) %}
       {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
 
-      {% for entry in eligibleItems %}
+      {% for entry in selectableItems %}
         {% set checkboxItems = (checkboxItems.push({
           value: "" + entry.index,
           text: entry.item.name,
-          checked: (not allSelected) and entry.item.packagingClass == 'P5'
+          checked: (not allSelected) and entry.item.isMedical
         }), checkboxItems) %}
       {% endfor %}
 
       {{ govukCheckboxes({
-        name: "reusable-packaging-class-items",
-        idPrefix: "reusable-packaging-class-items",
+        name: "medical-items",
+        idPrefix: "medical-items",
         formGroup: {
-          classes: "app-which-packaging-class-checkboxes"
+          classes: "app-which-items-medical-checkboxes"
         },
         fieldset: {
           legend: {
-            text: "Which of your packaging is reusable packaging supplied for the first time?",
+            text: "Which of your items contain medical products?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

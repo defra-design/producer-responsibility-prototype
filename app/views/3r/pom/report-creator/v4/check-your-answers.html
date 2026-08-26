@@ -1,0 +1,187 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set activityLabels = {
+  'brand': 'Supply under your brand (BO)',
+  'pack': 'Pack or fill (PF)',
+  'import': 'Import (IM)',
+  'empty': 'Supply as empty (SE)',
+  'hire': 'Hire or loan (HL)',
+  'marketplace': 'Supply through an online marketplace (OM)'
+} %}
+{% set packagingClassLabels = {
+  'P1': 'Primary (P1)',
+  'P2': 'Secondary (P2)',
+  'P3': 'Shipment (P3)',
+  'P4': 'Tertiary (P4)',
+  'P5': 'Reusable (P5)',
+  'P6': 'Online marketplace (P6)',
+  'O1': 'Self-managed consumer waste (O1)',
+  'O2': 'Self-managed organisation waste (O2)',
+  'B1': 'Public bins (B1)',
+  'BLANK': 'Not applicable'
+} %}
+{% set packagingTypeLabels = {
+  'OM': 'Online marketplace (OM)',
+  'HH': 'Household (HH)',
+  'NH': 'Non-household (NH)',
+  'SP': 'Small organisation (SP)',
+  'RU': 'Reusable (RU)',
+  'CW': 'Consumer waste (CW)',
+  'CLR': 'Closed loop (CLR)',
+  'OW': 'Organisation waste (OW)',
+  'PB': 'Public bins (PB)',
+  'HDC': 'Household drinks container (HDC)',
+  'NDC': 'Non-household drinks container (NDC)',
+  'NHDC': 'Non-household drinks container (NHDC)'
+} %}
+{% set materialLabels = {
+  'aluminium': 'Aluminium',
+  'fibre': 'Fibre-based composite',
+  'glass': 'Glass',
+  'paper': 'Paper or cardboard',
+  'plastic-flexible': 'Plastic - flexible',
+  'plastic-rigid': 'Plastic - rigid',
+  'steel': 'Steel',
+  'wood': 'Wood',
+  'other': 'Other'
+} %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Check your answers</h1>
+    <p class="govuk-body">Check your packaging data before you submit it to the regulator.</p>
+
+    <h2 class="govuk-heading-m">Report details</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-7">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Reporting period</dt>
+        <dd class="govuk-summary-list__value">{{ reportingPeriod or 'July to December 2025' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v4/confirm-your-business-information">Change<span class="govuk-visually-hidden"> reporting period</span></a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Producer size</dt>
+        <dd class="govuk-summary-list__value">{{ producerSizeLabel or 'Large' }}</dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/3r/pom/report-creator/v4/settings">Change<span class="govuk-visually-hidden"> producer size</span></a>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">Packaging items</h2>
+    {% if items and items.length %}
+      {% for item in items %}
+        <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
+          <div class="govuk-summary-card__title-wrapper">
+            <h3 class="govuk-summary-card__title">{{ item.name }}</h3>
+            <ul class="govuk-summary-card__actions">
+              <li class="govuk-summary-card__action">
+                <a class="govuk-link" href="/3r/pom/report-creator/v4/task-list">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="govuk-summary-card__content">
+            <dl class="govuk-summary-list">
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Activity</dt>
+                <dd class="govuk-summary-list__value">{{ activityLabels[item.activity] if item.activity else '—' }}</dd>
+              </div>
+              {% if item.activity == 'marketplace' and item.websiteAddress %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Website address</dt>
+                  <dd class="govuk-summary-list__value">{{ item.websiteAddress }}</dd>
+                </div>
+              {% endif %}
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Packaging type</dt>
+                <dd class="govuk-summary-list__value">{{ packagingTypeLabels[item.packagingType] if item.packagingType else '—' }}</dd>
+              </div>
+              <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">Packaging class</dt>
+                <dd class="govuk-summary-list__value">{{ packagingClassLabels[item.packagingClass] if item.packagingClass else '—' }}</dd>
+              </div>
+              {% if item.hasComponents and item.components and item.components.length %}
+                {% for component in item.components %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">{{ component.name if component.name else ('Component ' + loop.index) }}</dt>
+                    <dd class="govuk-summary-list__value">
+                      {{ materialLabels[component.material] if component.material else '—' }}{% if component.weight %}, {{ component.weight }} kg{% endif %}
+                    </dd>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Material</dt>
+                  <dd class="govuk-summary-list__value">{{ materialLabels[item.material] if item.material else '—' }}</dd>
+                </div>
+                {% if item.materialSubtype %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Material subtype</dt>
+                    <dd class="govuk-summary-list__value">{{ item.materialSubtype }}</dd>
+                  </div>
+                {% endif %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Weight</dt>
+                  <dd class="govuk-summary-list__value">{% if item.weight %}{{ item.weight }} kg{% else %}—{% endif %}</dd>
+                </div>
+              {% endif %}
+              {% if item.unitsDisplay %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Units</dt>
+                  <dd class="govuk-summary-list__value">{{ item.unitsDisplay }}</dd>
+                </div>
+              {% endif %}
+              {% if item.selfManagedDisplay and item.selfManagedDisplay.applicable %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">Self-managed waste</dt>
+                  <dd class="govuk-summary-list__value">{{ item.selfManagedDisplay.value }}</dd>
+                </div>
+                {% if item.fromCountryLabel %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">From nation</dt>
+                    <dd class="govuk-summary-list__value">{{ item.fromCountryLabel }}</dd>
+                  </div>
+                {% endif %}
+                {% if item.toCountryLabel %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">To nation</dt>
+                    <dd class="govuk-summary-list__value">{{ item.toCountryLabel }}</dd>
+                  </div>
+                {% endif %}
+              {% endif %}
+              {% if item.ramDisplay and item.ramDisplay.applicable %}
+                <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">RAM rating</dt>
+                  <dd class="govuk-summary-list__value">{{ item.ramDisplay.value }}</dd>
+                </div>
+              {% endif %}
+            </dl>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      {{ govukInsetText({
+        text: "You have not added any packaging items yet."
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/check-your-answers-answer" class="govuk-!-margin-top-8">
+      {{ govukInsetText({
+        text: "By submitting this packaging report you are confirming that, to the best of your knowledge, the details you are providing are correct."
+      }) }}
+      {{ govukButton({ text: "Submit packaging report to regulator" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

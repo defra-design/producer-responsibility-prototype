@@ -1,0 +1,44 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is any of your packaging widely collected for recycling at the kerbside? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/widely-collected-kerbside-answer">
+      {{ govukRadios({
+        name: "widely-collected-kerbside",
+        idPrefix: "widely-collected-kerbside",
+        fieldset: {
+          legend: {
+            text: "Is any of your packaging widely collected for recycling at the kerbside?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Widely collected means collected by at least 75% of local authorities for recycling."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

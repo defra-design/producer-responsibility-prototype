@@ -1,0 +1,59 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your packaging is only collected for recycling through a dedicated take-back scheme? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-take-back-scheme-only-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-take-back-scheme-only-answer">
+      {% set checkboxItems = [] %}
+      {% if showAllOption %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "all",
+          text: "All of it",
+          behaviour: "exclusive",
+          checked: allSelected
+        }), checkboxItems) %}
+        {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
+      {% endif %}
+
+      {% for entry in selectableItems %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "" + entry.index,
+          text: entry.item.name,
+          checked: (not allSelected) and entry.item.takeBackSchemeOnly
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "take-back-scheme-only-items",
+        idPrefix: "take-back-scheme-only-items",
+        formGroup: {
+          classes: "app-which-take-back-scheme-only-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your packaging is only collected for recycling through a dedicated take-back scheme?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

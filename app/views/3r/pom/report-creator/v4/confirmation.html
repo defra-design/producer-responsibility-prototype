@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Your packaging data has been confirmed – {{ serviceName }} – GOV.UK
+  Your packaging report has been updated – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -13,23 +13,37 @@
   <div class="govuk-grid-column-two-thirds">
     {{ govukNotificationBanner({
       type: "success",
-      text: "Your packaging data has been confirmed"
+      text: "Your packaging report has been updated"
     }) }}
 
-    <h1 class="govuk-heading-l">Direct Producer Ltd</h1>
-
-    <h2 class="govuk-heading-m">What happens next</h2>
-    <p class="govuk-body">You have completed section 2 of 4 of your registration application.</p>
-    <p class="govuk-body">You now need to:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>Pay your registration fee</li>
-      <li>Submit your application</li>
-    </ul>
-
-    {{ govukButton({
-      text: "Continue",
-      href: "/3r/dashboard-producer-3"
-    }) }}
+    <form method="POST" action="/3r/pom/report-creator/v4/confirmation-answer">
+      {{ govukRadios({
+        name: "confirmation-next",
+        idPrefix: "confirmation-next",
+        fieldset: {
+          legend: {
+            text: "What do you want to do next?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "review-estimated-obligations",
+            text: "Review your estimated obligations"
+          },
+          {
+            value: "save-and-add-more",
+            text: "Save and come back later"
+          },
+          {
+            value: "submit-to-regulator",
+            text: "Check your answers, then submit your report"
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
   </div>
 </div>
 {% endblock %}

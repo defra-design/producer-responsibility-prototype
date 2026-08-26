@@ -46,3 +46,11 @@
   {{ super() }}
   {% include "3r/includes/chatbot.njk" %}
 {% endblock %}
+
+{% block footer %}
+  {% if v4ReportCreator %}
+    {% include "3r/pom/report-creator/v4/includes/prototype-footer.njk" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

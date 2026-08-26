@@ -1,0 +1,44 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Is any of your packaging only collected for recycling through a dedicated take-back scheme? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/take-back-scheme-only-answer">
+      {{ govukRadios({
+        name: "take-back-scheme-only",
+        idPrefix: "take-back-scheme-only",
+        fieldset: {
+          legend: {
+            text: "Is any of your packaging only collected for recycling through a dedicated take-back scheme?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "A take-back scheme allows consumers to return packaging at designated points."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
