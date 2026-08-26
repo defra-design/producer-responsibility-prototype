@@ -5,6 +5,7 @@
  */
 (function () {
   var STORAGE_KEY = 'pomUploadedCsvData'
+  var UPLOAD_TIMESTAMP_KEY = 'pomLastUploadTimestamp'
   var DEFAULT_ORG_ID = '120478'
   var DEFAULT_CSV_PATH = '/3r/pom/default-packaging-data.csv'
 
@@ -82,6 +83,56 @@
     return labels[key] || key.replace(/_/g, ' ')
   }
 
+  function formatUploadTimestamp (date) {
+    if (!date || isNaN(date.getTime())) return null
+    var day = date.getDate()
+    var month = date.toLocaleString('en-GB', { month: 'long' })
+    var year = date.getFullYear()
+    var hours = date.getHours()
+    var minutes = date.getMinutes()
+    var period = hours >= 12 ? 'pm' : 'am'
+    hours = hours % 12
+    if (hours === 0) hours = 12
+    var minutesStr = minutes < 10 ? '0' + minutes : String(minutes)
+    return {
+      text: day + ' ' + month + ' ' + year + ', ' + hours + ':' + minutesStr + period,
+      iso: date.toISOString()
+    }
+  }
+
+  function storeLastUploadTimestamp (date) {
+    var when = date || new Date()
+    try {
+      sessionStorage.setItem(UPLOAD_TIMESTAMP_KEY, when.toISOString())
+    } catch (e) {}
+    return when
+  }
+
+  function applyLastUploadTimestamps () {
+    var els = document.querySelectorAll('.dynamic-upload-timestamp')
+    if (!els.length) return
+    var raw = null
+    try {
+      raw = sessionStorage.getItem(UPLOAD_TIMESTAMP_KEY)
+    } catch (e) {}
+    if (!raw) {
+      try {
+        var stored = sessionStorage.getItem(STORAGE_KEY)
+        if (stored) {
+          var data = JSON.parse(stored)
+          raw = data && data.uploadedAt
+        }
+      } catch (e) {}
+    }
+    if (!raw) return
+    var formatted = formatUploadTimestamp(new Date(raw))
+    if (!formatted) return
+    els.forEach(function (el) {
+      el.textContent = formatted.text
+      el.setAttribute('datetime', formatted.iso)
+    })
+  }
+
   function getFileInput (form) {
     return form.querySelector('input[type="file"][name="packaging-report-file"]')
   }
@@ -96,6 +147,11 @@
         sessionStorage.setItem('pomRedirectAfterUpload', 'check-packaging-data')
       } catch (e) {}
     }
+    if (window.location.search.indexOf('fromErrors=1') !== -1) {
+      try {
+        sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
+      } catch (e) {}
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault()
@@ -105,11 +161,13 @@
 
       function useCsvText (text, filename) {
         var parsed = parseCsv(text)
+        var uploadedAt = storeLastUploadTimestamp(new Date())
         parsed.filename = filename || ''
+        parsed.uploadedAt = uploadedAt.toISOString()
         try {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(parsed))
         } catch (e) {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '' }))
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '', uploadedAt: uploadedAt.toISOString() }))
         }
         window.location.href = getPomJourneyBase() + '/loading-pom'
       }
@@ -461,6 +519,7 @@
       renderCheckPageTable()
     }
     initFlipTable()
+    applyLastUploadTimestamps()
   }
 
   if (document.readyState === 'loading') {

@@ -1,0 +1,52 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Tell us the components that make up ‘{{ currentItem.name }}’ – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if progressTotal > 1 %}
+      <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+    {% endif %}
+    <h1 class="govuk-heading-l">Tell us the components that make up ‘{{ currentItem.name }}’</h1>
+    <form method="POST" action="/3r/pom/report-creator/v4/add-components-add">
+      <input type="hidden" name="item-index" value="{{ currentItem.index }}">
+      {{ govukInput({
+        id: "component-name",
+        name: "component-name",
+        label: { text: "Component name" },
+        classes: "govuk-input--width-20"
+      }) }}
+      {{ govukButton({
+        text: "Add component",
+        classes: "govuk-button--secondary"
+      }) }}
+    </form>
+
+    {% if currentItem.components and currentItem.components.length %}
+      <dl class="govuk-summary-list">
+        {% for component in currentItem.components %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
+            <dd class="govuk-summary-list__value"></dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="/3r/pom/report-creator/v4/add-components-remove?item={{ currentItem.index }}&comp={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ component.name if component.name else component }}</span></a>
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endif %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/add-components-answer">
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

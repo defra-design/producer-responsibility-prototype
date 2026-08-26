@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your items have separate components? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-separate-components-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Which of your items have separate components?</h1>
+
+    {{ govukDetails({
+      summaryText: "Understanding components",
+      html: '
+        <p class="govuk-body"><strong>Separate components</strong> are assessed and reported by their own material. For example, a wine cork must be removed to use the product and cannot be put back, so it\'s reported separately from the bottle.</p>
+        <p class="govuk-body"><strong>Integrated components</strong> are assessed as part of the whole item, using its greatest material by weight. This includes parts that only separate using tools, are not intended to be removed, or are small (under 40mm in at least 2 dimensions) but can be reattached – like a bottle cap.</p>
+        <p class="govuk-body">For example, a label that\'s not meant to come off a glass jar is reported as glass, not as paper.</p>
+      '
+    }) }}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/separate-components-answer">
+      {{ govukCheckboxes({
+        name: "separate-items",
+        idPrefix: "separate-items",
+        formGroup: {
+          classes: "app-separate-components-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your items have separate components?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        items: checkboxItems
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

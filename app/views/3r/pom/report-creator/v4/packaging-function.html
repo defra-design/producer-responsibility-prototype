@@ -1,0 +1,58 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is the function of ‘{{ itemName }}’? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+
+    {% set functionHeading = "What is the function of ‘" ~ itemName ~ "’?" %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-function-answer">
+      {{ govukRadios({
+        name: "packaging-function",
+        idPrefix: "packaging-function",
+        fieldset: {
+          legend: {
+            text: functionHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select the packaging class that best describes this item." },
+        items: [
+          {
+            value: "primary",
+            text: "It contains the single sales item sold to the user (for example, a crisp packet or a tin of peas) (Primary)",
+            checked: data['packaging-function'] == 'primary'
+          },
+          {
+            value: "secondary",
+            text: "It groups several sales items for purchase or shelf replenishment (for example, a cardboard box containing 12 bags of crisps) (Secondary)",
+            checked: data['packaging-function'] == 'secondary'
+          },
+          {
+            value: "tertiary",
+            text: "It is used to transport grouped sales items or secondary packaging (for example, a pallet or pallet wrap), but it is not shipment packaging (Tertiary)",
+            checked: data['packaging-function'] == 'tertiary'
+          },
+          {
+            value: "shipment",
+            text: "It is added to primary packaging for delivery directly to a consumer (for example, a mail-order box or bubble wrap) (Shipment)",
+            checked: data['packaging-function'] == 'shipment'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

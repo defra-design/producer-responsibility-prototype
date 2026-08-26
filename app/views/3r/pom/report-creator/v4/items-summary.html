@@ -1,0 +1,69 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your packaging items and components – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Check your packaging list</h1>
+
+    {% set useCards = items and items.length > 1 %}
+    {% for item in items %}
+      {% set itemIndex = loop.index0 %}
+      {% set changeHref = ("/3r/pom/report-creator/v4/add-components?item=" ~ itemIndex) if item.hasComponents else ("/3r/pom/report-creator/v4/list-items#item-" ~ itemIndex) %}
+      {% if useCards %}
+        <div class="govuk-summary-card{% if not loop.first %} govuk-!-margin-top-6{% endif %}">
+          <div class="govuk-summary-card__title-wrapper">
+            <h2 class="govuk-summary-card__title">{{ item.name }}</h2>
+            <ul class="govuk-summary-card__actions">
+              <li class="govuk-summary-card__action">
+                <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="govuk-summary-card__content">
+      {% else %}
+        <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-2">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              <h2 class="govuk-heading-m govuk-!-margin-bottom-0">{{ item.name }}</h2>
+            </dt>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="{{ changeHref }}">Change<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+            </dd>
+          </div>
+        </dl>
+      {% endif %}
+
+        {% if item.hasComponents and item.components and item.components.length %}
+          <dl class="govuk-summary-list">
+            {% for component in item.components %}
+              <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+                <dt class="govuk-summary-list__key">{{ component.name if component.name else component }}</dt>
+                <dd class="govuk-summary-list__value"></dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <p class="govuk-body">No components – reported as a single material</p>
+        {% endif %}
+
+      {% if useCards %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/items-summary-answer">
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

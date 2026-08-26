@@ -764,6 +764,12 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   }
 }
 
+// POM file-upload estimated obligations stacked bar chart
+.app-obligations-chart {
+  max-width: 960px;
+  min-height: 320px;
+}
+
 // Compliance rate trend line chart (regulator v2 risk-analytics)
 .app-line-chart {
   max-width: 640px;
@@ -862,3 +868,85 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 .csoc-prototype-details .govuk-details__text {
   padding-bottom: 0;
 }
+
+/* Packaging item explanation diagrams (report-creator v4 start) */
+.app-diagram-wrap {
+  background: govuk-colour("light-grey");
+  padding: govuk-spacing(6) govuk-spacing(3);
+  margin-top: govuk-spacing(3);
+  margin-bottom: govuk-spacing(3);
+
+  img,
+  object,
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: "GDS Transport", arial, sans-serif;
+  }
+
+  text {
+    font-family: "GDS Transport", arial, sans-serif;
+  }
+}
+.app-diagram-wrap--inset {
+  padding: govuk-spacing(3) govuk-spacing(4);
+
+  img {
+    width: auto;
+    max-width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Prototype panel: identified values through the v4 POM flow
+.app-identified-values {
+  position: fixed;
+  top: 120px;
+  right: 16px;
+  z-index: 1000;
+  width: 280px;
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  padding: 16px;
+  background: #f3f2f1;
+  border: 1px solid #b1b4b6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+
+  @media (max-width: 1100px) {
+    display: none;
+  }
+}
+
+.app-identified-values__list {
+  margin: 0 0 16px;
+}
+
+.app-identified-values__row {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #b1b4b6;
+
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+.app-identified-values__key {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #505a5f;
+}
+
+.app-identified-values__value {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+  word-break: break-word;
+}
+

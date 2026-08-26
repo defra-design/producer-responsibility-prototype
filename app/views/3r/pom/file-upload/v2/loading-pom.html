@@ -5,20 +5,8 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 
-  {{ govukBreadcrumbs({
-    items: [
-      {
-        text: "Waste and Circular Economy",
-        href: "/3r/circular-economy"
-      },
-      {
-        text: "Packaging EPR",
-        href: "/3r/dashboard-producer-3"
-      }
-    ]
-  }) }}
+  {% include "3r/pom/file-upload/v2/includes/before-content.njk" %}
   {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -26,7 +14,6 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <h1 class="govuk-heading-l">Uploading packaging data</h1>
     <p class="govuk-body">This will take a few seconds.</p>
     <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>

@@ -1,0 +1,13 @@
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% set reportCrumbText = "2025 packaging report (July to December)" if (data['v4-producer-size'] or 'large') == 'large' else "2025 packaging report" %}
+{{ govukBreadcrumbs({
+  items: [
+    { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+    { text: "Packaging EPR", href: "/3r/dashboard-producer-3" },
+    { text: reportCrumbText, href: "/3r/pom" }
+  ]
+}) }}
+{% if showBackLink %}
+  {% include "3r/includes/before-content.njk" %}
+{% endif %}
+{% include "3r/pom/report-creator/v4/includes/identified-values.njk" %}

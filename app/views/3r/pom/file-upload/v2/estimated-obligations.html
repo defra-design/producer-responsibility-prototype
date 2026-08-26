@@ -1,0 +1,376 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Manage your 2026 recycling obligations – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
+      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" },
+      { text: "Obligations", href: "/3r/pom/file-upload/v2/estimated-obligations" },
+      { text: "2026" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Manage your 2026 recycling obligations</h1>
+    <h2 class="govuk-heading-l">Your draft recycling obligations so far</h2>
+    <p class="govuk-body">Your latest packaging submission has been used to calculate your estimated recycling obligations for 2026.</p>
+      <p class="govuk-body">We'll calculate your final obligations once the regulator has accepted the submission.</p>
+      <h3 class="govuk-heading-m">How to meet your recycling obligations</h3>
+      <p class="govuk-body-m">You can start acquiring and accepting packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) towards your mid-year recycling obligations. However, you must meet your final recycling obligations for all packaging materials to be compliant.</p>
+    {{ govukWarningText({
+      html: "You have until <strong>31 January 2027</strong> to meet your recycling obligations for 2026. You may face enforcement action if you miss this deadline.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    
+
+
+  </div>
+  <div class="govuk-grid-column-full">
+    <h3 class="govuk-heading-m">Estimated recycling obligations by material</h3>
+    <div class="app-obligations-chart govuk-!-margin-bottom-6" role="img" aria-labelledby="obligations-chart-desc">
+      <p class="govuk-visually-hidden" id="obligations-chart-desc">
+        Stacked bar chart for each material. PRNs accepted, PRNs awaiting acceptance, and estimated PRNs left to buy stack to the total estimated obligation.
+      </p>
+      <canvas id="obligations-chart" height="120" aria-hidden="true"></canvas>
+    </div>
+
+    {% set h1DataHtml %}
+      <table class="govuk-table" id="actual-obligations-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">1 January to 30 June 2025 (H1)</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">
+              Material<br>
+              <span class="govuk-hint">All numbers in tonnes</span>
+            </th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Obligation</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">PRNs accepted</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Awaiting acceptance</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Left to buy</th>
+            <th scope="col" class="govuk-table__header" style="white-space: nowrap;">Status</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Aluminium</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">292</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">292</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Glass</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">30</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular govuk-!-padding-left-4">Glass remelt 75% or more</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">20</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">4</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular govuk-!-padding-left-4">Other glass 25% or less</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">10</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">10</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Paper, board or fibre-based composite material</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">9,860</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">5,860</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">170</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">3,830</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Plastic</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">4,131</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">811</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">3,320</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Steel</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">687</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">587</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">50</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">50</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Wood</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Totals</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">15,000</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">7,568</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">3,548</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">3,884</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    {% endset %}
+
+    {% set h2DataHtml %}
+      <table class="govuk-table" id="estimated-obligations-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">1 January to 30 December 2025 (H1+H2)</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">
+              Material<br>
+              <span class="govuk-hint">All numbers in tonnes · cumulative (approved H1 + estimated H2)</span>
+            </th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Obligation</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">PRNs accepted</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Awaiting acceptance</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Left to buy</th>
+            <th scope="col" class="govuk-table__header" style="white-space: nowrap;">Status</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Aluminium</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">566</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">292</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">274</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Glass</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">62</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">18</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">36</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular govuk-!-padding-left-4">Glass remelt 75% or more</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">41</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">25</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header govuk-!-font-weight-regular govuk-!-padding-left-4">Other glass 25% or less</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">21</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">10</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">11</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Paper, board or fibre-based composite material</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">20,213</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">5,860</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">170</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">14,183</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Plastic</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">8,055</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">811</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">3,320</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">3,924</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Steel</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">1,415</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">587</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">50</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">778</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header"><a class="govuk-link" href="#">Wood</a></th>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">0</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--green">Met</strong></td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Totals</th>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">30,311</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">7,568</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">3,548</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">19,195</td>
+            <td class="govuk-table__cell" style="white-space: nowrap;"><strong class="govuk-tag govuk-tag--red">Not met</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    {% endset %}
+
+    {{ govukTabs({
+      items: [
+        {
+          label: "Actual obligation",
+          id: "current-obligation-h1",
+          panel: {
+            html: h1DataHtml
+          }
+        },
+        {
+          label: "Total estimated obligations",
+          id: "total-estimated-obligations",
+          panel: {
+            html: h2DataHtml
+          }
+        }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Other actions</h2>
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="#">Search PRNs and PERNs</a></li>
+      <li><a class="govuk-link" href="#">Download a list of all PRNs and PERNs (CSV) for 2026</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    (function () {
+      var labels = ['Aluminium', 'Glass', 'Paper / board', 'Plastic', 'Steel', 'Wood']
+
+      // Accepted / awaiting from H1; left to buy = estimated obligation − accepted − awaiting
+      // The three segments stack to total estimated obligation (H1 + H2)
+      var prnsAccepted = [292, 18, 5860, 811, 587, 0]
+      var prnsAwaiting = [0, 8, 170, 3320, 50, 0]
+      var prnsLeftToBuy = [274, 36, 14183, 3924, 778, 0]
+
+      // GOV.UK Design System colour palette
+      // https://design-system.service.gov.uk/styles/colour/
+      var colours = {
+        accepted: '#00703c', // green
+        awaiting: '#28a197', // turquoise
+        leftToBuy: '#f47738', // orange
+        text: '#0b0c0c' // black
+      }
+
+      var canvas = document.getElementById('obligations-chart')
+      if (!canvas || typeof Chart === 'undefined') return
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'PRNs accepted',
+              data: prnsAccepted,
+              backgroundColor: colours.accepted,
+              borderWidth: 0,
+              stack: 'obligation'
+            },
+            {
+              label: 'PRNs awaiting acceptance',
+              data: prnsAwaiting,
+              backgroundColor: colours.awaiting,
+              borderWidth: 0,
+              stack: 'obligation'
+            },
+            {
+              label: 'Estimated PRNs left to buy',
+              data: prnsLeftToBuy,
+              backgroundColor: colours.leftToBuy,
+              borderWidth: 0,
+              stack: 'obligation'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          datasets: {
+            bar: {
+              categoryPercentage: 0.6,
+              barPercentage: 0.95
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                font: { family: '"GDS Transport", arial, sans-serif', size: 16 },
+                color: colours.text
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  var value = context.parsed.y
+                  return context.dataset.label + ': ' + value.toLocaleString('en-GB') + ' tonnes'
+                },
+                footer: function (tooltipItems) {
+                  var total = tooltipItems.reduce(function (sum, item) {
+                    return sum + item.parsed.y
+                  }, 0)
+                  return 'Total estimated obligation: ' + total.toLocaleString('en-GB') + ' tonnes'
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              ticks: {
+                font: { family: '"GDS Transport", arial, sans-serif', size: 14 },
+                color: colours.text
+              },
+              grid: { display: false }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Tonnes',
+                font: { family: '"GDS Transport", arial, sans-serif', size: 14 },
+                color: colours.text
+              },
+              ticks: {
+                font: { family: '"GDS Transport", arial, sans-serif', size: 14 },
+                color: colours.text,
+                callback: function (value) {
+                  return value.toLocaleString('en-GB')
+                }
+              }
+            }
+          }
+        }
+      })
+    })()
+  </script>
+{% endblock %}

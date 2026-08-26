@@ -1,0 +1,130 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  What is the function of ‘{{ itemName }}’? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+
+    {% set functionHeading = "What is the function of ‘" ~ itemName ~ "’?" %}
+
+    {% set applyPrimaryHtml %}
+      {{ govukCheckboxes({
+        name: "apply-function-to-all",
+        idPrefix: "apply-function-primary",
+        formGroup: { classes: "govuk-!-margin-bottom-0" },
+        items: [{ value: "yes", text: "Apply function to all my items", checked: data['apply-function-to-all'] == 'yes' }]
+      }) }}
+    {% endset %}
+    {% set applySecondaryHtml %}
+      {{ govukCheckboxes({
+        name: "apply-function-to-all",
+        idPrefix: "apply-function-secondary",
+        formGroup: { classes: "govuk-!-margin-bottom-0" },
+        items: [{ value: "yes", text: "Apply function to all my items", checked: data['apply-function-to-all'] == 'yes' }]
+      }) }}
+    {% endset %}
+    {% set applyTertiaryHtml %}
+      {{ govukCheckboxes({
+        name: "apply-function-to-all",
+        idPrefix: "apply-function-tertiary",
+        formGroup: { classes: "govuk-!-margin-bottom-0" },
+        items: [{ value: "yes", text: "Apply function to all my items", checked: data['apply-function-to-all'] == 'yes' }]
+      }) }}
+    {% endset %}
+    {% set applyShipmentHtml %}
+      {{ govukCheckboxes({
+        name: "apply-function-to-all",
+        idPrefix: "apply-function-shipment",
+        formGroup: { classes: "govuk-!-margin-bottom-0" },
+        items: [{ value: "yes", text: "Apply function to all my items", checked: data['apply-function-to-all'] == 'yes' }]
+      }) }}
+    {% endset %}
+
+    {% set functionItems = [
+      {
+        value: "primary",
+        text: "It contains the single sales item sold to the user (Primary)",
+        hint: { text: "For example, a crisp packet or a tin of peas." },
+        checked: data['packaging-function'] == 'primary'
+      },
+      {
+        value: "secondary",
+        text: "It groups several sales items for purchase or shelf replenishment (Secondary)",
+        hint: { text: "For example, a cardboard box containing 12 bags of crisps." },
+        checked: data['packaging-function'] == 'secondary'
+      },
+      {
+        value: "tertiary",
+        text: "It is used to transport grouped sales items or secondary packaging, but it is not shipment packaging (Tertiary)",
+        hint: { text: "For example, a pallet or pallet wrap." },
+        checked: data['packaging-function'] == 'tertiary'
+      },
+      {
+        value: "shipment",
+        text: "It is added to primary packaging for delivery directly to a consumer (Shipment)",
+        hint: { text: "For example, a mail-order box or bubble wrap." },
+        checked: data['packaging-function'] == 'shipment'
+      }
+    ] %}
+
+    {% if showApplyToAll %}
+      {% set functionItems = [
+        {
+          value: "primary",
+          text: "It contains the single sales item sold to the user (Primary)",
+          hint: { text: "For example, a crisp packet or a tin of peas." },
+          checked: data['packaging-function'] == 'primary',
+          conditional: { html: applyPrimaryHtml }
+        },
+        {
+          value: "secondary",
+          text: "It groups several sales items for purchase or shelf replenishment (Secondary)",
+          hint: { text: "For example, a cardboard box containing 12 bags of crisps." },
+          checked: data['packaging-function'] == 'secondary',
+          conditional: { html: applySecondaryHtml }
+        },
+        {
+          value: "tertiary",
+          text: "It is used to transport grouped sales items or secondary packaging, but it is not shipment packaging (Tertiary)",
+          hint: { text: "For example, a pallet or pallet wrap." },
+          checked: data['packaging-function'] == 'tertiary',
+          conditional: { html: applyTertiaryHtml }
+        },
+        {
+          value: "shipment",
+          text: "It is added to primary packaging for delivery directly to a consumer (Shipment)",
+          hint: { text: "For example, a mail-order box or bubble wrap." },
+          checked: data['packaging-function'] == 'shipment',
+          conditional: { html: applyShipmentHtml }
+        }
+      ] %}
+    {% endif %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-function-v2-answer">
+      {{ govukRadios({
+        name: "packaging-function",
+        idPrefix: "packaging-function",
+        fieldset: {
+          legend: {
+            text: functionHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select the option that best describes this item." },
+        items: functionItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

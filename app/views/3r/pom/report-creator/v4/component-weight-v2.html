@@ -1,0 +1,68 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  How much ‘{{ componentName }}’ have you sold in this reporting period? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set selectedUnit = data['weight-unit'] or weightUnit or 'g' %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}, component {{ componentCurrent }} of {{ componentTotal }}</span>
+
+    <form method="POST" action="/3r/pom/report-creator/v4/component-weight-v2-answer">
+      <h1 class="govuk-heading-l">How much ‘{{ componentName }}’ have you supplied in this reporting period?</h1>
+      <input type="hidden" name="weight-mode" value="unit">
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="weight-per-unit">
+          Weight per ‘{{ componentName }}’
+        </label>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <input class="govuk-input govuk-input--width-5" id="weight-per-unit" name="weight-per-unit" type="text" spellcheck="false" inputmode="decimal" value="{{ data['weight-per-unit'] }}">
+          {{ govukRadios({
+            name: "weight-unit",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "Unit",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              {
+                value: "g",
+                text: "g",
+                checked: selectedUnit != 'kg'
+              },
+              {
+                value: "kg",
+                text: "kg",
+                checked: selectedUnit == 'kg'
+              }
+            ]
+          }) }}
+        </div>
+      </div>
+
+      {{ govukInput({
+        id: "weight-units-count",
+        name: "weight-units-count",
+        label: { text: "Total number of ‘" ~ componentName ~ "’" },
+        classes: "govuk-input--width-10",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data['weight-units-count']
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

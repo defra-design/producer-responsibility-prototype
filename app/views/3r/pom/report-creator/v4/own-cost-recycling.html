@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do you collect any of your packaging and send it for recycling at your own cost? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/own-cost-recycling-answer">
+      {{ govukRadios({
+        name: "own-cost-recycling",
+        idPrefix: "own-cost-recycling",
+        fieldset: {
+          legend: {
+            text: "Do you collect any of your packaging and send it for recycling at your own cost?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">This includes collecting packaging from consumers through:</p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>kerbside collection</li>
+              <li>take-back scheme</li>
+              <li>on-site at your premises</li>
+            </ul>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['own-cost-recycling'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['own-cost-recycling'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your packaging data has been confirmed – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukNotificationBanner({
+      type: "success",
+      text: "Your packaging data has been confirmed"
+    }) }}
+
+    <h1 class="govuk-heading-l">Direct Producer Ltd</h1>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">You have completed section 2 of 4 of your registration application.</p>
+    <p class="govuk-body">You now need to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Pay your registration fee</li>
+      <li>Submit your application</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "/3r/dashboard-producer-3"
+    }) }}
+  </div>
+</div>
+{% endblock %}

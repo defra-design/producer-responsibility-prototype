@@ -1,0 +1,111 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  How much ‘{{ itemName }}’ have you sold in {{ reportingPeriod }}? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set selectedUnit = data['weight-unit'] or weightUnit or 'g' %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">
+      Packaging {{ progressCurrent }} of {{ progressTotal }}{% if componentCurrent and componentTotal %}, component {{ componentCurrent }} of {{ componentTotal }}{% endif %}
+    </span>
+
+    {% set weightHeading = "How much ‘" ~ itemName ~ "’ have you sold in " ~ reportingPeriod ~ "?" %}
+
+    {% set weightTotalHtml %}
+      {{ govukInput({
+        id: "weight-total",
+        name: "weight-total",
+        label: { text: "Total weight" },
+        classes: "govuk-input--width-10",
+        suffix: { text: "kg" },
+        inputmode: "decimal",
+        spellcheck: false,
+        value: data['weight-total']
+      }) }}
+    {% endset %}
+
+    {% set weightUnitHtml %}
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="weight-per-unit">
+          Weight per ‘{{ itemName }}’
+        </label>
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <input class="govuk-input govuk-input--width-5" id="weight-per-unit" name="weight-per-unit" type="text" spellcheck="false" inputmode="decimal" value="{{ data['weight-per-unit'] }}">
+          {{ govukRadios({
+            name: "weight-unit",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "Unit",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              {
+                value: "g",
+                text: "g",
+                checked: selectedUnit != 'kg'
+              },
+              {
+                value: "kg",
+                text: "kg",
+                checked: selectedUnit == 'kg'
+              }
+            ]
+          }) }}
+        </div>
+      </div>
+
+      {{ govukInput({
+        id: "weight-units-count",
+        name: "weight-units-count",
+        label: { text: "Total number of ‘" ~ itemName ~ "’" },
+        classes: "govuk-input--width-10",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data['weight-units-count']
+      }) }}
+    {% endset %}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-weight-answer">
+      {{ govukRadios({
+        name: "weight-mode",
+        idPrefix: "weight-mode",
+        fieldset: {
+          legend: {
+            text: weightHeading,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Choose how you want to give the weight." },
+        items: [
+          {
+            value: "total",
+            text: "Total weight",
+            checked: data['weight-mode'] != 'unit',
+            conditional: { html: weightTotalHtml }
+          },
+          {
+            value: "unit",
+            text: "Weight per item and number of items",
+            checked: data['weight-mode'] == 'unit',
+            conditional: { html: weightUnitHtml }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

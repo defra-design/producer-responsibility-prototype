@@ -1,0 +1,57 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your packaging do you send for recycling at your own cost? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-own-cost-recycling-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-own-cost-recycling-answer">
+      {% set checkboxItems = [] %}
+      {% set checkboxItems = (checkboxItems.push({
+        value: "all",
+        text: "All of it",
+        behaviour: "exclusive",
+        checked: allSelected
+      }), checkboxItems) %}
+      {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
+
+      {% for item in items %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "" + loop.index0,
+          text: item.name,
+          checked: (not allSelected) and item.isOwnCostRecycling
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "own-cost-recycling-items",
+        idPrefix: "own-cost-recycling-items",
+        formGroup: {
+          classes: "app-which-own-cost-recycling-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your packaging do you send for recycling at your own cost?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

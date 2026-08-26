@@ -1,0 +1,325 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-v4-products-same-as-last'] %}Error: {% endif %}Confirm your business information – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-summary-list-radios .govuk-radios__item {
+    white-space: nowrap;
+  }
+  .app-summary-list-radios .govuk-summary-list__value {
+    white-space: nowrap;
+  }
+  .app-summary-list-radios .govuk-details {
+    font-weight: 400;
+  }
+  .app-summary-list-radios .govuk-details__summary {
+    font-weight: 700;
+  }
+  .app-summary-list-radios .govuk-details__text {
+    font-weight: 400;
+    padding-left: 0;
+    border-left: 0;
+  }
+  @media (min-width: 40.0625em) {
+    .app-summary-list-radios .govuk-summary-list__row {
+      display: flex;
+      align-items: flex-start;
+    }
+    .app-summary-list-radios .govuk-summary-list__key,
+    .app-summary-list-radios .govuk-summary-list__value {
+      width: 50%;
+      float: none;
+      box-sizing: border-box;
+    }
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if data['error-v4-products-same-as-last'] %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Select whether your packaging list has changed from your last report",
+          href: "#v4-products-same-as-last"
+        }
+      ]
+    }) }}
+    {% endif %}
+    <h1 class="govuk-heading-l">Confirm your business information</h1>
+    <p class="govuk-body">To save you time, we've included business information from your <a href="#">latest registration</a>.</p>
+    {{ govukWarningText({
+      text: "Make sure your business details are kept up to date. If any of your details change, you are legally required to inform the regulator within 28 days.",
+      iconFallbackText: "Warning"
+    }) }}
+    <h2 class="govuk-heading-m">Your organisation</h2>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Producer size" },
+          value: { text: producerSizeLabel },
+          actions: {
+            items: [{
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: "producer size"
+            }]
+          }
+        },
+        {
+          key: { text: "Reporting period" },
+          value: { text: reportingPeriod },
+          actions: {
+            items: [{
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: "reporting period"
+            }]
+          }
+        },
+        {
+          key: { text: "Reporting for subsidiaries" },
+          value: { text: subsidiariesLabel },
+          actions: {
+            items: [{
+              href: "#",
+              text: "Change",
+              visuallyHiddenText: "reporting for subsidiaries"
+            }]
+          }
+        }
+      ]
+    }) }}
+    <h2 class="govuk-heading-m">How you supply packaging</h2>
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Sell it under your own brand" },
+          value: { text: activities.brand },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "under your own brand"
+            }]
+          }
+        },
+        {
+          key: { text: "Fill or package goods made by someone else" },
+          value: { text: activities.pack },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "packed or filled for others, unbranded"
+            }]
+          }
+        },
+        {
+          key: { text: "Import it into the UK, but it is not your brand" },
+          value: { text: activities.import },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "imported already packed"
+            }]
+          }
+        },
+        {
+          key: { text: "As empty packaging to another business" },
+          value: { text: activities.empty },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "supplied empty to other businesses"
+            }]
+          }
+        },
+        {
+          key: { text: "Hire or loan it out for reuse" },
+          value: { text: activities.hire },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "hired out or loaned"
+            }]
+          }
+        },
+        {
+          key: { text: "Through an online marketplace that non-UK sellers use" },
+          value: { text: activities.marketplace },
+          actions: {
+            items: [{
+              href: "/3r/pom/report-creator/v4/change-how-you-supply-packaging?returnTo=confirm-your-business-information",
+              text: "Change",
+              visuallyHiddenText: "sold by others on a marketplace you own"
+            }]
+          }
+        }
+      ]
+    }) }}
+    <!--
+    <h2 class="govuk-heading-m">What you supply and handle</h2>
+    <dl class="govuk-summary-list app-summary-list-radios">
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">
+          {{ govukDetails({
+            summaryText: "Drinks containers",
+            text: "A drink container is a bottle or can that is made of PET plastic, glass, steel, or aluminium, holds between 150ml and 3 litres.",
+            classes: "govuk-!-margin-bottom-0"
+          }) }}
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ govukRadios({
+            name: "v4-previous-drinks",
+            idPrefix: "v4-previous-drinks",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "You supply drinks containers",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              { value: "yes", text: "Yes", checked: data['v4-previous-drinks'] == 'yes' },
+              { value: "no", text: "No", checked: data['v4-previous-drinks'] == 'no' }
+            ]
+          }) }}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">
+          {{ govukDetails({
+            summaryText: "Reusable packaging",
+            text: "Designed to be reused or refilled for the same purpose multiple times, for example, returnable crates, pallets and refillable bottles. Report only if its supplied for the first time.",
+            classes: "govuk-!-margin-bottom-0"
+          }) }}
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ govukRadios({
+            name: "v4-previous-reusable",
+            idPrefix: "v4-previous-reusable",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "You supply reusable packaging",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              { value: "yes", text: "Yes", checked: data['v4-previous-reusable'] == 'yes' },
+              { value: "no", text: "No", checked: data['v4-previous-reusable'] == 'no' }
+            ]
+          }) }}
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">
+          {{ govukDetails({
+            summaryText: "Self-managed waste",
+            text: "This includes packaging collected from consumers through kerbside collection, a take-back scheme, or on-site at your premises.",
+            classes: "govuk-!-margin-bottom-0"
+          }) }}
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ govukRadios({
+            name: "v4-previous-own-cost",
+            idPrefix: "v4-previous-own-cost",
+            classes: "govuk-radios--inline govuk-radios--small",
+            formGroup: { classes: "govuk-!-margin-bottom-0" },
+            fieldset: {
+              legend: {
+                text: "You collect packaging waste at your own cost",
+                classes: "govuk-visually-hidden"
+              }
+            },
+            items: [
+              { value: "yes", text: "Yes", checked: data['v4-previous-own-cost'] == 'yes' },
+              { value: "no", text: "No", checked: data['v4-previous-own-cost'] == 'no' }
+            ]
+          }) }}
+        </dd>
+      </div>
+    </dl>
+    -->
+    <form method="POST" action="/3r/pom/report-creator/v4/confirm-your-business-information-answer">
+      <p class="govuk-body">[<strong>Hide packaging list section</strong> if first time reporting]</p>
+      <h2 class="govuk-heading-m">Packaging list</h2>
+      <p class="govuk-body">This includes all the packaging you supply, or collect and recycle at your own cost, including any new items and components.</p>
+      {% if data['error-v4-products-same-as-last'] %}
+      {{ govukRadios({
+        name: "v4-products-same-as-last",
+        idPrefix: "v4-products-same-as-last",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Has your packaging list changed from your last report?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "If you're not sure, select yes"
+        },
+        errorMessage: {
+          text: "Select whether your packaging list has changed from your last report"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-products-same-as-last'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-products-same-as-last'] == 'no'
+          }
+        ]
+      }) }}
+      {% else %}
+      {{ govukRadios({
+        name: "v4-products-same-as-last",
+        idPrefix: "v4-products-same-as-last",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Has your packaging list changed from your last report?",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "If you're unsure, select yes"
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-products-same-as-last'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-products-same-as-last'] == 'no'
+          }
+        ]
+      }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

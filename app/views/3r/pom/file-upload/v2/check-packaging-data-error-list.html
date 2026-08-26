@@ -1,0 +1,603 @@
+{% extends "layouts/3r.html" %}
+
+{% set packagingErrors = [
+  {
+    message: 'Organisation ID is required',
+    row: 234,
+    column: 'organisation_id',
+    summary: 'Add an organisation ID',
+    answer: 'Enter the 6-digit organisation ID for your producer organisation.'
+  },
+  {
+    message: 'Organisation ID is required',
+    row: 8765,
+    column: 'organisation_id',
+    summary: 'Add an organisation ID',
+    answer: 'Enter the 6-digit organisation ID for your producer organisation.'
+  },
+  {
+    message: 'Organisation size is required',
+    row: 1203,
+    column: 'organisation_size',
+    summary: 'Add an organisation size code',
+    answer: 'Use one of: L (Large) or S (Small).'
+  },
+  {
+    message: 'Submission period is required',
+    row: 56,
+    column: 'submission_period',
+    summary: 'Add a submission period',
+    answer: 'Use the correct period code for this report, for example 2025-H2.'
+  },
+  {
+    message: 'Submission period is required',
+    row: 3421,
+    column: 'submission_period',
+    summary: 'Add a submission period',
+    answer: 'Use the correct period code for this report, for example 2025-H2.'
+  },
+  {
+    message: 'Submission period is required',
+    row: 11098,
+    column: 'submission_period',
+    summary: 'Add a submission period',
+    answer: 'Use the correct period code for this report, for example 2025-H2.'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 89,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 1240,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 2891,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 4567,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 6234,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 9012,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 11560,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  },
+  {
+    message: 'Packaging type is required',
+    row: 445,
+    column: 'packaging_type',
+    summary: 'Add a packaging type code',
+    answer: 'Enter a valid packaging type code from the CSV guidance.'
+  },
+  {
+    message: 'Packaging type is required',
+    row: 7890,
+    column: 'packaging_type',
+    summary: 'Add a packaging type code',
+    answer: 'Enter a valid packaging type code from the CSV guidance.'
+  },
+  {
+    message: 'Packaging class is required',
+    row: 2100,
+    column: 'packaging_class',
+    summary: 'Add a packaging class code',
+    answer: 'Enter a valid packaging class code from the CSV guidance.'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 78,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 456,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 1203,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 2345,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 3120,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 4890,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 5678,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 6543,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 7891,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 8902,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 10234,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material is required',
+    row: 11876,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging material subtype is required',
+    row: 1567,
+    column: 'packaging_material_subtype',
+    summary: 'Add a packaging material subtype',
+    answer: 'Enter a valid subtype code for the material, or leave blank if not required.'
+  },
+  {
+    message: 'Packaging material subtype is required',
+    row: 9234,
+    column: 'packaging_material_subtype',
+    summary: 'Add a packaging material subtype',
+    answer: 'Enter a valid subtype code for the material, or leave blank if not required.'
+  },
+  {
+    message: 'From country is required',
+    row: 334,
+    column: 'from_country',
+    summary: 'Add a from country code',
+    answer: 'Enter a valid ISO country code for where the packaging came from.'
+  },
+  {
+    message: 'From country is required',
+    row: 4567,
+    column: 'from_country',
+    summary: 'Add a from country code',
+    answer: 'Enter a valid ISO country code for where the packaging came from.'
+  },
+  {
+    message: 'From country is required',
+    row: 9876,
+    column: 'from_country',
+    summary: 'Add a from country code',
+    answer: 'Enter a valid ISO country code for where the packaging came from.'
+  },
+  {
+    message: 'To country is required',
+    row: 5432,
+    column: 'to_country',
+    summary: 'Add a to country code',
+    answer: 'Enter a valid ISO country code for where the packaging was supplied.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 112,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 890,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 2456,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 3789,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 5123,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 6789,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 8456,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 11234,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging units must be a number',
+    row: 4012,
+    column: 'packaging_material_units',
+    summary: 'Enter units as a whole number',
+    answer: 'Enter the number of units without commas or letters.'
+  },
+  {
+    message: 'RAM RAG rating is required',
+    row: 2789,
+    column: 'ram_rag_rating',
+    summary: 'Add a RAM RAG rating',
+    answer: 'Use one of: G (Green), A (Amber) or R (Red).'
+  },
+  {
+    message: 'RAM RAG rating is required',
+    row: 10456,
+    column: 'ram_rag_rating',
+    summary: 'Add a RAM RAG rating',
+    answer: 'Use one of: G (Green), A (Amber) or R (Red).'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 201,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 1890,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 3456,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 5234,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 7123,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 9567,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'England nation weight must be a number',
+    row: 11789,
+    column: 'england_nation_weight',
+    summary: 'Enter England weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Northern Ireland nation weight must be a number',
+    row: 567,
+    column: 'northern_ireland_nation_weight',
+    summary: 'Enter Northern Ireland weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Northern Ireland nation weight must be a number',
+    row: 4890,
+    column: 'northern_ireland_nation_weight',
+    summary: 'Enter Northern Ireland weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Northern Ireland nation weight must be a number',
+    row: 10123,
+    column: 'northern_ireland_nation_weight',
+    summary: 'Enter Northern Ireland weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Scotland nation weight must be a number',
+    row: 1234,
+    column: 'scotland_nation_weight',
+    summary: 'Enter Scotland weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Scotland nation weight must be a number',
+    row: 8765,
+    column: 'scotland_nation_weight',
+    summary: 'Enter Scotland weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Wales nation weight must be a number',
+    row: 2567,
+    column: 'wales_nation_weight',
+    summary: 'Enter Wales weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  },
+  {
+    message: 'Wales nation weight must be a number',
+    row: 10987,
+    column: 'wales_nation_weight',
+    summary: 'Enter Wales weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters.'
+  }
+] %}
+
+{% block pageTitle %}
+  Error: Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+  {% include "3r/pom/file-upload/v2/includes/before-content.njk" %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/3r/pom/file-upload/v2/check-packaging-data-error-bulk"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+{% from "3r/includes/ai-alert.njk" import aiAlert %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% set filterColumn = filterColumn or "" %}
+{% set filteredErrors = [] %}
+{% for error in packagingErrors %}
+  {% if not filterColumn or error.column == filterColumn %}
+    {% set filteredErrors = (filteredErrors.push(error), filteredErrors) %}
+  {% endif %}
+{% endfor %}
+
+{% set errorCount = filteredErrors | length %}
+{% set pageSize = pageSize or 20 %}
+{% set currentPage = currentPage or 1 %}
+{% set totalPages = ((errorCount + pageSize - 1) / pageSize) | round(0, 'floor') %}
+{% if totalPages < 1 %}{% set totalPages = 1 %}{% endif %}
+{% if currentPage > totalPages %}{% set currentPage = totalPages %}{% endif %}
+{% if currentPage < 1 %}{% set currentPage = 1 %}{% endif %}
+{% set startIndex = (currentPage - 1) * pageSize %}
+{% set endIndex = startIndex + pageSize %}
+{% if endIndex > errorCount %}{% set endIndex = errorCount %}{% endif %}
+{% set pageBase = pageBase or "/3r/pom/file-upload/v2/check-packaging-data-error-list" %}
+{% set pageQueryJoin = pageQueryJoin or "?" %}
+{% set csvFilename = '2026-packaging-data.csv' %}
+
+{% set paginationItems = [] %}
+{% for pageNumber in range(1, totalPages + 1) %}
+  {% set paginationItems = (paginationItems.push({
+    number: pageNumber,
+    href: pageBase + pageQueryJoin + "page=" + pageNumber,
+    current: pageNumber == currentPage
+  }), paginationItems) %}
+{% endfor %}
+
+{% set paginationConfig = { items: paginationItems } %}
+{% if currentPage > 1 and currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) },
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% elif currentPage > 1 %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) }
+  } %}
+{% elif currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your packaging data</h1>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-inset-text">
+      <h2 class="govuk-heading-m">
+        {% if filterColumn %}
+          {{ errorCount }} {{ filterColumn }} error{% if errorCount != 1 %}s{% endif %}
+        {% else %}
+          {{ errorCount }} packaging data errors
+        {% endif %}
+      </h2>
+      <p class="govuk-body">These errors must be fixed before you continue.</p>
+    </div>
+
+    {% if errorCount > pageSize %}
+      <p class="govuk-body">Showing {{ startIndex + 1 }} to {{ endIndex }} of {{ errorCount }} errors</p>
+    {% endif %}
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Error details</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Row</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for error in filteredErrors %}
+          {% if loop.index0 >= startIndex and loop.index0 < endIndex %}
+          <tr class="govuk-table__row" id="error-{{ loop.index }}">
+            <td class="govuk-table__cell">{{ error.message }}</td>
+            <td class="govuk-table__cell">{{ error.row }}</td>
+            <td class="govuk-table__cell">{{ error.column }}</td>
+            <td class="govuk-table__cell">
+              {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
+            </td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if totalPages > 1 %}
+      {{ govukPagination(paginationConfig) }}
+    {% endif %}
+
+    {{ govukButton({
+      text: "Download error file",
+      classes: "govuk-button--secondary govuk-!-margin-top-4",
+      href: "/3r/pom/default-packaging-data.csv",
+      attributes: {
+        download: ""
+      }
+    }) }}
+
+    <p class="govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Continue",
+        href: "/3r/pom/file-upload/v2/packaging-report-upload",
+        attributes: {
+          id: "continue-after-errors"
+        }
+      }) }}
+    </p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var continueLink = document.getElementById('continue-after-errors')
+    if (continueLink) {
+      continueLink.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
+        } catch (e) {}
+      })
+    }
+
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('check-packaging-data-heading')
+      if (heading) heading.textContent = 'Check packaging data'
+    }
+  })
+</script>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="application/json" id="chatbot-fix-responses">
+    {{ filteredErrors | dump | safe }}
+  </script>
+{% endblock %}

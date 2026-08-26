@@ -29,14 +29,7 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
-  {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
-  {{ govukBreadcrumbs({
-    items: [
-      { text: "Waste and Circular Economy", href: "/3r/circular-economy" },
-      { text: "Packaging EPR", href: "/3r/dashboard-producer-3" }
-    ]
-  }) }}
+  {% include "3r/pom/file-upload/v2/includes/before-content.njk" %}
   {% set showBackLink = false %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
@@ -45,19 +38,37 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-
-    <span class="govuk-caption-l">2026 EPR compliance: packaging data</span>
     <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your packaging data</h1>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
   </div>
 </div>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <div class="govuk-inset-text">
-      <p class="govuk-body-l">{{ errorCount }} errors found in {{ csvFilename }}</p>
+      <h2 class="govuk-heading-m">
+        <a class="govuk-link" href="/3r/pom/file-upload/v2/check-packaging-data-error-list">{{ errorCount }} packaging data errors</a>
+      </h2>
+      <p class="govuk-body">These errors must be fixed before you continue.</p>
     </div>
 
     <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Error summary</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
           <th scope="col" class="govuk-table__header">Column</th>
@@ -68,7 +79,9 @@
       <tbody class="govuk-table__body">
         {% for error in packagingErrorsBulk %}
         <tr class="govuk-table__row" id="error-{{ loop.index }}">
-          <td class="govuk-table__cell">{{ error.column }}</td>
+          <td class="govuk-table__cell">
+            <a class="govuk-link" href="/3r/pom/file-upload/v2/check-packaging-data-error-list?column={{ error.column }}">{{ error.column }}</a>
+          </td>
           <td class="govuk-table__cell">{{ error.rows }}</td>
           <td class="govuk-table__cell">{{ error.errorCount }}</td>
         </tr>
@@ -77,7 +90,7 @@
     </table>
 
     {{ govukButton({
-      text: "Download error file",
+      text: "Download error summary",
       classes: "govuk-button--secondary govuk-!-margin-top-4",
       href: "/3r/pom/default-packaging-data.csv",
       attributes: {
@@ -85,49 +98,30 @@
       }
     }) }}
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Fix the errors and upload again</h2>
-    <form method="get" action="loading-pom" id="packaging-report-error-upload-form">
-      {{ govukFileUpload({
-        id: "packaging-report-file",
-        name: "packaging-report-file",
-        label: {
-          text: "Select packaging data file"
-        },
-        hint: {
-          html: 'The file you upload must use the same <a class="govuk-link" href="#">.csv template</a>.'
-        },
-        javascript: true,
-        chooseFilesButtonText: "Choose CSV file",
-        dropInstructionText: "or drop CSV file",
-        attributes: {
-          accept: ".csv"
-        },
-        errorMessage: { text: "Select a CSV file to upload" } if data.packagingReportUploadError
-      }) }}
-
+    <p class="govuk-!-margin-top-6">
       {{ govukButton({
-        text: "Upload"
+        text: "Continue",
+        href: "/3r/pom/file-upload/v2/packaging-report-upload",
+        attributes: {
+          id: "continue-after-errors"
+        }
       }) }}
-    </form>
+    </p>
 
   </div>
 </div>
 
 <script>
-(function () {
-  var errorUploadForm = document.getElementById('packaging-report-error-upload-form')
-  if (errorUploadForm) {
-    errorUploadForm.addEventListener('submit', function () {
-      try {
-        sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
-      } catch (e) {}
-    })
-  }
-})()
-</script>
-
-<script>
   document.addEventListener('DOMContentLoaded', function () {
+    var continueLink = document.getElementById('continue-after-errors')
+    if (continueLink) {
+      continueLink.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
+        } catch (e) {}
+      })
+    }
+
     var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
     if (orgType === 'cso') {
       var heading = document.getElementById('check-packaging-data-heading')

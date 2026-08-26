@@ -1,0 +1,56 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  How is this packaging most commonly disposed of? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/packaging-disposal-answer">
+      {% set selected = data['packaging-disposal'] if data['packaging-disposal'] else [] %}
+      {% if selected is string %}
+        {% set selected = [selected] %}
+      {% endif %}
+
+      {{ govukCheckboxes({
+        name: "packaging-disposal",
+        idPrefix: "packaging-disposal",
+        fieldset: {
+          legend: {
+            text: "How is your packaging most commonly disposed of?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Select at least one option that applies to your packaging."
+        },
+        items: [
+          {
+            value: "household-waste",
+            text: "as household waste",
+            checked: "household-waste" in selected
+          },
+          {
+            value: "commercial-waste",
+            text: "as commercial waste",
+            checked: "commercial-waste" in selected
+          },
+          {
+            value: "public-bins",
+            text: "in public bins",
+            checked: "public-bins" in selected
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

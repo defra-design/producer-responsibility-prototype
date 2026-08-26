@@ -1,0 +1,57 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your packaging contains single sales units sold to the end user? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-packaging-class-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-primary-packaging-answer">
+      {% set checkboxItems = [] %}
+      {% set checkboxItems = (checkboxItems.push({
+        value: "all",
+        text: "All of it",
+        behaviour: "exclusive",
+        checked: allSelected
+      }), checkboxItems) %}
+      {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
+
+      {% for entry in eligibleItems %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "" + entry.index,
+          text: entry.item.name,
+          checked: (not allSelected) and entry.item.packagingClass == 'P1'
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "primary-packaging-items",
+        idPrefix: "primary-packaging-items",
+        formGroup: {
+          classes: "app-which-packaging-class-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your packaging contains single sales units sold to the end user?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

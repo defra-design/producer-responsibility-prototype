@@ -1,0 +1,44 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Does any of your packaging contain single sales items sold to the end user? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/primary-packaging-answer">
+      {{ govukRadios({
+        name: "v4-primary-packaging-any",
+        idPrefix: "v4-primary-packaging-any",
+        fieldset: {
+          legend: {
+            text: "Does any of your packaging contain single sales items sold to the end user?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "This is sometimes called primary packaging. For example, a crisp packet or a tin of peas." },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['v4-primary-packaging-any'] == 'yes'
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['v4-primary-packaging-any'] == 'no'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Does the packaging contain medical products? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/medical-products-answer">
+      {{ govukRadios({
+        name: "medical-products",
+        idPrefix: "medical-products",
+        fieldset: {
+          legend: {
+            text: "Do any of your items contain medical products?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Medical products include medicines, medical devices, and healthcare items."
+        },
+        items: [
+          { value: "yes", text: "Yes", checked: data['medical-products'] == 'yes' },
+          { value: "no", text: "No", checked: data['medical-products'] == 'no' }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -62,6 +62,10 @@ module.exports = {
   'liable-for-disposal-costs-flag': 'no',
   'meet-reporting-requirements-flag': 'yes',
 
+  // --- Report creator v4 prototype settings ---
+  'v4-producer-size': 'large',
+  'v4-registered-activities': ['brand', 'marketplace', 'import', 'pack'],
+
   // --- Brands ---
   'has-brands': 'yes',
   'brand-name-1': 'DirectPack',
