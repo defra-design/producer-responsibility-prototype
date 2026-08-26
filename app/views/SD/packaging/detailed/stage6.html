@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 6 · Registration &amp; Data Submission — Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#166534; --stage-dark:#0f4a26; --stage-tint:#f0fdf4;
+  --col-min:248px; --label-w:172px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:15px; font-weight:700; letter-spacing:0.02em; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── PHASE NAV ─── */
+.phase-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 11px; align-items:center; }
+.phase-nav-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:4px; }
+.pn { font-size:11px; font-weight:700; border:1.5px solid #d1d5db; background:#fff; color:#9ca3af; border-radius:6px; padding:4px 9px; text-decoration:none; cursor:not-allowed; }
+.pn.built { color:#334155; cursor:pointer; }
+.pn.built:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.pn.current { background:var(--stage); border-color:var(--stage); color:#fff; cursor:default; }
+.pn .soon { font-size:8px; font-weight:700; opacity:0.7; margin-left:3px; }
+
+/* ─── INTRO ─── */
+.intro { background:#fff; border-bottom:1px solid #e5e7eb; padding:18px 20px 16px; }
+.intro-meta { font-size:11px; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--stage); margin-bottom:6px; }
+.intro h2 { font-size:21px; font-weight:700; color:#0f172a; line-height:1.2; margin-bottom:8px; }
+.intro p { font-size:13.5px; color:var(--g-grey-3); max-width:1000px; line-height:1.6; }
+.intro p strong { color:#0f172a; }
+
+/* Mental-model disclosure (collapsed by default — GOV.UK details pattern) */
+.mm { margin-top:12px; max-width:1000px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; -webkit-tap-highlight-color:transparent; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm > summary:focus-visible { outline:3px solid var(--g-yellow, #ffdd00); outline-offset:2px; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--stage-dark); background:var(--stage-tint); border:1px solid #bbf7d0; padding:1px 6px; border-radius:3px; }
+.mm-body { background:var(--stage-tint); border:1px solid #bbf7d0; border-left:4px solid var(--stage); border-radius:6px; padding:12px 16px; margin-top:8px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:var(--stage-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px; }
+.mm-body p { font-size:13px; color:#14532d; line-height:1.6; max-width:none; }
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 18px; }
+.mm-wrap .mm { margin-top:0; }
+
+/* ─── LEGEND ─── */
+.legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:10px 20px; min-width:calc(var(--label-w) + 10 * var(--col-min)); }
+.legend-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; }
+.db { display:inline-block; font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; line-height:1.4; white-space:nowrap; }
+.db-ref     { background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; }
+.db-new     { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
+.db-confirm { background:#cffafe; color:#155e75; border:1px solid #67e8f9; }
+.db-none    { background:#f3f4f6; color:#6b7280; border:1px solid #d1d5db; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + 10 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); background:var(--stage); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.78); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+.sh-route { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:3px; margin-top:6px; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 10 * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-action   { background:#fffbf0; } .lane-action   .lane-lbl { border-right-color:#fcd34d; } .lane-action   .lane-lbl-t { color:#92400e; }
+.lane-need     { background:#f0fdf4; } .lane-need     .lane-lbl { border-right-color:#4ade80; } .lane-need     .lane-lbl-t { color:#14532d; }
+.lane-front    { background:#f0f6ff; } .lane-front    .lane-lbl { border-right-color:#60a5fa; } .lane-front    .lane-lbl-t { color:#1e3a5f; }
+.lane-back     { background:#fef0e7; } .lane-back     .lane-lbl { border-right-color:#fbbf24; } .lane-back     .lane-lbl-t { color:#92400e; }
+.lane-platform { background:#f8f9fa; } .lane-platform .lane-lbl { border-right-color:#9ca3af; } .lane-platform .lane-lbl-t { color:#374151; }
+.lane-data     { background:#faf7ff; } .lane-data     .lane-lbl { border-right-color:#a78bfa; } .lane-data     .lane-lbl-t { color:#3b0764; }
+.lane-cs       { background:#f5f2ff; } .lane-cs       .lane-lbl { border-right-color:#c4b5fd; } .lane-cs       .lane-lbl-t { color:#5b21b6; }
+.lane-pain     { background:#f0fdfa; } .lane-pain     .lane-lbl { border-right-color:#5eead4; } .lane-pain     .lane-lbl-t { color:#134e4a; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + 10 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.lane-action   .chip { border-left:3px solid #d97706; }
+.lane-need     .chip { border-left:3px solid #16a34a; font-style:italic; color:#14532d; }
+.lane-front    .chip { border-left:3px solid #2563eb; }
+.lane-back     .chip { border-left:3px solid #d4351c; }
+.lane-platform .chip { border-left:3px solid #6b7280; }
+.lane-data     .chip { border-left:3px solid #7c3aed; background:transparent; border:none; padding:4px 0; }
+.lane-cs       .chip { border-left:3px solid #7c3aed; }
+.lane-pain     .chip { border-left:3px solid #0d9488; }
+.cell.na { color:#9ca3af; font-style:italic; font-size:12px; }
+
+.route-tag { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:1px 5px; border-radius:2px; margin-right:6px; vertical-align:1px; }
+.route-direct { background:#dcfce7; color:#14532d; }
+.pain-was { color:#9f1239; font-weight:600; }
+.arrow { color:#0d9488; font-weight:700; }
+.outcome-tag { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; padding:1px 5px; border-radius:2px; margin-left:4px; }
+.ur-tag { display:inline-block; font-family:'DM Sans',monospace; font-size:9px; font-weight:700; color:#155e75; background:#cffafe; border:1px solid #67e8f9; padding:1px 5px; border-radius:2px; margin-left:4px; vertical-align:1px; letter-spacing:0.02em; }
+.challenged-tag { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; background:#ffe4e6; color:#9f1239; border:1px solid #fb7185; padding:1px 5px; border-radius:2px; margin-left:4px; vertical-align:1px; }
+.ur-callout { border:1px solid #67e8f9; background:#ecfeff; border-left:4px solid #0891b2; border-radius:6px; padding:9px 12px; margin-bottom:8px; font-size:11.5px; line-height:1.5; color:#0f3d47; }
+.ur-callout strong { color:#0e2a30; }
+.ur-callout .ur-callout-h { display:block; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; font-size:9.5px; color:#0891b2; margin-bottom:3px; }
+code { font-family:'DM Sans',monospace; background:#ede9fe; color:#5b21b6; padding:1px 4px; border-radius:2px; font-size:11.5px; }
+
+/* ─── VIEW TOGGLE (Direct producer / Compliance scheme) ─── */
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 15px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+
+/* Show/hide content by selected actor view */
+body.view-direct [data-view="scheme"] { display:none !important; }
+body.view-scheme [data-view="direct"] { display:none !important; }
+
+/* Large-producer-feed lane (scheme view only) */
+.lane-lp { background:#fffaf0; } .lane-lp .lane-lbl { border-right-color:#fbbf24; } .lane-lp .lane-lbl-t { color:#92400e; }
+.lane-lp .chip { border-left:3px solid #d97706; font-style:italic; }
+
+/* Scheme-artefacts lane (scheme view only) — documents the CSO shares/uploads for regulator check & approve */
+.lane-doc { background:#eef2ff; } .lane-doc .lane-lbl { border-right-color:#818cf8; } .lane-doc .lane-lbl-t { color:#3730a3; }
+.lane-doc .chip { border-left:3px solid #4f46e5; }
+.lane-doc .chip strong { color:#3730a3; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── COPY ROW (export a lane to clipboard, left→right order, for Mural etc.) ─── */
+.copy-row { margin-top:9px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; font-family:var(--font); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#475569; background:#fff; border:1.5px solid #cbd5e1; border-radius:999px; padding:4px 9px; cursor:pointer; transition:all 0.12s; }
+.copy-row:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.copy-row:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.copy-row.copied { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+.copy-row svg { width:11px; height:11px; flex-shrink:0; }
+.copy-toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px); background:#0f172a; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.18s, transform 0.18s; z-index:1000; }
+.copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@page { size:1300mm 580mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .phase-nav, .copy-row, .copy-toast { display:none !important; } }
+</style>
+</head>
+<body class="view-direct">
+
+<!-- ══ SHELL ══ -->
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">06</span>
+      <div>
+        <h1>Registration &amp; Data Submission — detailed blueprint</h1>
+        <p>TO-BE · EPR for Packaging · Stage 6 detail</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span class="vt-label">View as</span>
+      <div class="view-toggle" role="group" aria-label="Choose actor view">
+        <button id="vt-direct" class="on" onclick="setActorView('direct')" aria-pressed="true">Direct producer</button>
+        <button id="vt-scheme" onclick="setActorView('scheme')" aria-pressed="false">Compliance scheme</button>
+      </div>
+      <a class="back-link" href="../TO-BE_epr_packaging_blueprint.html#blueprint">← Back to full blueprint</a>
+    </div>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">Detailed phases</span>
+    <span class="pn">1 · Awareness<span class="soon">soon</span></span>
+    <span class="pn">2 · Eligibility<span class="soon">soon</span></span>
+    <a class="pn built" href="stage3.html">3 · Account</a>
+    <span class="pn">4 · Dashboard<span class="soon">soon</span></span>
+    <span class="pn">5 · EPR setup<span class="soon">soon</span></span>
+    <span class="pn current">6 · Registration &amp; data</span>
+    <a class="pn built" href="stage7.html">7 · Obligations</a>
+    <span class="pn">8 · Certification<span class="soon">soon</span></span>
+    <span class="pn">9 · Cross-cutting<span class="soon">soon</span></span>
+  </div>
+</div>
+
+<!-- ══ LEGEND ══ -->
+<div class="legend">
+  <span class="legend-label">Data row key</span>
+  <span class="legend-item"><span class="db db-ref">Ref read</span> existing reference data, read-only</span>
+  <span class="legend-item"><span class="db db-new">New write</span> new data for this compliance year</span>
+  <span class="legend-item"><span class="db db-confirm">Confirm</span> declaration / status recorded</span>
+  <span class="legend-item"><span class="db db-none">No change</span> no data written</span>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="canvas">
+
+  <!-- Step headers -->
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">6.1</div><div class="sh-name">Choose how to submit</div></div>
+    <div class="sh"><div class="sh-num">6.2</div><div class="sh-name">Check registration details</div><span class="sh-route" data-view="direct">Direct</span><span class="sh-route" data-view="scheme">Via CSO</span></div>
+    <div class="sh"><div class="sh-num">6.3</div><div class="sh-name">Prepare packaging (POM) data</div></div>
+    <div class="sh"><div class="sh-num">6.4</div><div class="sh-name">Review &amp; fix issues</div></div>
+    <div class="sh"><div class="sh-num">6.5</div><div class="sh-name">Confirm registration</div><span class="sh-route" data-view="direct">Direct</span><span class="sh-route" data-view="scheme">Via CSO</span></div>
+    <div class="sh"><div class="sh-num">6.6</div><div class="sh-name">Submit packaging data</div></div>
+    <div class="sh"><div class="sh-num">6.7</div><div class="sh-name">Pay registration fee</div></div>
+    <div class="sh"><div class="sh-num">6.8</div><div class="sh-name">Fix &amp; re-submit</div></div>
+    <div class="sh"><div class="sh-num">6.9</div><div class="sh-name">Application complete</div></div>
+    <div class="sh"><div class="sh-num">6.10</div><div class="sh-name">Completeness gate</div></div>
+  </div>
+
+  <!-- LANE: Producer action (DIRECT view) -->
+  <div class="lane lane-action" data-view="direct">
+    <div class="lane-lbl"><div class="lane-lbl-t">Producer action</div><div class="lane-lbl-s">direct producer · service UI</div></div>
+    <div class="cell"><div class="chip">Choose submission channel — assisted web form (for simple POM submissions) or CSV upload (if the producer would rather work from a file); or hand to a compliance scheme. A public producer API is not offered initially — a later option <span class="challenged-tag">API later</span></div></div>
+    <div class="cell"><div class="chip"><span class="route-tag route-direct">Direct</span>Review pre-filled registration details on a check-your-answers screen; confirm, or follow a Change link to Manage account</div></div>
+    <div class="cell"><div class="chip">Enter or import POM data — material × activity × nation; RAM (recyclability) per SKU. The only data entered at submission</div></div>
+    <div class="cell"><div class="chip">Resolve flagged issues inline as you go — no offline error file, no full re-upload</div></div>
+    <div class="cell"><div class="chip"><span class="route-tag route-direct">Direct</span>Make the annual declaration that registration reference data is current — confirm, don't re-key</div></div>
+    <div class="cell"><div class="chip">Submit POM data — independent of registration; one can fail without failing the other</div></div>
+    <div class="cell"><div class="chip">Pay the registration fee via GOV.UK Pay; receipt kept in-service permanently</div></div>
+    <div class="cell"><div class="chip">Amend and re-submit if needed — version history kept automatically</div></div>
+    <div class="cell"><div class="chip">Receive explicit confirmation the application is complete — no "did it go through?" doubt</div></div>
+    <div class="cell"><div class="chip">See any outstanding items before the application can enter the regulator queue</div></div>
+  </div>
+
+  <!-- LANE: Compliance scheme action (SCHEME view — primary actor) -->
+  <div class="lane lane-cs" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">Compliance scheme</div><div class="lane-lbl-s">primary actor · own software · improved CSV near-term (UR13) · API deferred</div></div>
+    <div class="cell"><div class="ur-callout">
+      <span class="ur-callout-h">Evidence update · UR13 submission-method concept testing</span>
+      Testing with 8 compliance schemes: <strong>5 of 8 preferred an improved CSV</strong>, 3 the API — limited support for API-first. Choice driven by fit with existing systems and low effort, <strong>not dissatisfaction</strong>. API seen as transport, not a functional improvement. <strong>Near-term channel: improved CSV</strong> with validation at submission; scheme API <strong>deferred</strong> until the downstream producer data API is in scope. Caveat: one qualitative interview (Beyondly) — illustrative, not representative.
+    </div><div class="chip"><strong>Submit on behalf of members via the improved CSV</strong> (validation at the point of submission) — no need to use the producer web UI; system-to-system API deferred, see evidence update <span class="ur-tag">UR13</span> <span class="challenged-tag">API deferred</span></div></div>
+    <div class="cell"><div class="chip">Hold and maintain each member's registration reference data in CSO software; sync to the platform via <code>PATCH /organisation</code></div></div>
+    <div class="cell"><div class="chip">Compile members' POM data in CSO software; submit per member, per-material, per-nation via improved CSV near-term (API deferred) <span class="ur-tag">UR13</span></div></div>
+    <div class="cell"><div class="chip">Resolve validation errors returned in the CSV error report (or API response, once available) inside CSO software <span class="ur-tag">UR13</span></div></div>
+    <div class="cell"><div class="chip">Confirm registration on behalf of each member via API — one operation across the membership</div></div>
+    <div class="cell"><div class="chip">Bulk-submit POM atomically for all members; conflict alert if another scheme submits for the same producer</div></div>
+    <div class="cell"><div class="chip">Pay via scheme-side billing or GOV.UK Pay; allocate costs to members per the commercial agreement</div></div>
+    <div class="cell"><div class="chip">Amend and re-submit via API; member-level versioning retained</div></div>
+    <div class="cell"><div class="chip">Per-member completion status returned via API / shown in the scheme dashboard</div></div>
+    <div class="cell"><div class="chip">Gate applies to scheme submissions too; incomplete members flagged back to the scheme</div></div>
+  </div>
+
+  <!-- LANE: Large producer → CSO feed (SCHEME view) -->
+  <div class="lane lane-lp" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">Large producer → CSO</div><div class="lane-lbl-s">what the producer does in the CSO's software</div></div>
+    <div class="cell"><div class="chip">Reporting route already set to compliance scheme (Stage 5); no platform submission action</div></div>
+    <div class="cell"><div class="chip">Updates its registration details in the CSO's software when they change; the CSO syncs them to the platform</div></div>
+    <div class="cell"><div class="chip">Shares its packaging (POM) data with the CSO — via the CSO's portal, template or system integration</div></div>
+    <div class="cell"><div class="chip">Responds to the CSO's data queries; corrects figures at source</div></div>
+    <div class="cell"><div class="chip">Relies on the CSO to confirm registration on its behalf</div></div>
+    <div class="cell na">No direct action — the CSO submits</div>
+    <div class="cell"><div class="chip">Pays the CSO under their commercial agreement, not GOV.UK Pay directly</div></div>
+    <div class="cell"><div class="chip">Provides corrected data to the CSO if an amendment is needed</div></div>
+    <div class="cell"><div class="chip">Sees its status via the CSO, not the platform UI</div></div>
+    <div class="cell"><div class="chip">Provides any outstanding items the CSO flags</div></div>
+  </div>
+
+  <!-- LANE: Scheme artefacts (SCHEME view) — documents the CSO shares/uploads for the regulator to check & approve -->
+  <div class="lane lane-doc" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">Scheme artefacts</div><div class="lane-lbl-s">documents shared for regulator check / approve</div></div>
+    <div class="cell na">Maintained as living scheme records — not re-created each cycle</div>
+    <div class="cell"><div class="chip"><strong>Scheme Details</strong> — constitution, member rules and enforcement procedures — held as a version-controlled artefact the regulator reviews and approves <em>in-service</em> (replaces the AS-IS offline-first approval)</div></div>
+    <div class="cell na">—</div>
+    <div class="cell na">—</div>
+    <div class="cell"><div class="chip"><strong>Operational Plan</strong> (rolling 3-year) attached to the consolidated application for the regulator to check; the platform stamps the version &amp; submission date automatically — no manual re-dating to submission day</div></div>
+    <div class="cell"><div class="chip">Consolidated application package submitted together — member POM data <strong>+ Scheme Details + current Operational Plan</strong> — via API or upload</div></div>
+    <div class="cell na">Statutory scheme charge (not per-member)</div>
+    <div class="cell"><div class="chip">Re-issue a new artefact version if governing documents change; every prior version retained and auditable</div></div>
+    <div class="cell"><div class="chip">The scheme's <strong>approved person</strong> signs off the whole package — producers don't sign; the declaration covers POM data, Scheme Details and Operational Plan</div></div>
+    <div class="cell"><div class="chip">Completeness gate checks Scheme Details and Operational Plan are present, current and regulator-approved before the package enters the queue</div></div>
+  </div>
+
+  <!-- LANE: User need -->
+  <div class="lane lane-need">
+    <div class="lane-lbl"><div class="lane-lbl-t">User need</div><div class="lane-lbl-s">assumption · producer / CSO</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Let me submit the way that fits my business — a guided web form for a simple submission, or a CSV upload if I'd rather work from a file" (a producer API may follow as a later option)</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Let me integrate once and submit for all members via API or CSV"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"I don't want to re-enter details I've already given"</div><div class="chip" data-view="scheme"><strong>Producer:</strong> "Let me keep my details current in my scheme's software, not in two places"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Let me get my packaging data in without wrestling a 9-tab spreadsheet"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Let me push bulk member data without a 9-tab spreadsheet"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Tell me exactly what to fix and where — while I'm here"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Give my system structured errors I can resolve programmatically"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Let me confirm and move on"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Let me confirm registrations for all members in one operation"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"I need a clear 'done' for my data"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "A clear per-member 'done' state"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"A consistent payment experience and a receipt I can find later"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Bill members my way and settle with the regulator cleanly"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"If I got something wrong, let me correct it cleanly with a trail"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Correct one member without disturbing the rest"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Certainty the work has landed"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Per-member status I can surface to my members"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Tell me what's still outstanding before I think I'm finished"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Tell me which members are incomplete before the deadline"</div></div>
+  </div>
+
+  <!-- LANE: Frontstage / touchpoint -->
+  <div class="lane lane-front">
+    <div class="lane-lbl"><div class="lane-lbl-t">Frontstage</div><div class="lane-lbl-s" data-view="direct">what the producer sees</div><div class="lane-lbl-s" data-view="scheme">CSO software · API · CSV</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Submission-method chooser; the preference set in EPR setup (5.5) is pre-selected</div><div class="chip" data-view="scheme">CSO's own software / API client; optional CSV upload screen on the platform</div></div>
+    <div class="cell"><div class="chip" data-view="direct">'Check your answers' registration screen — each section has a Change link; no editable registration form here</div><div class="chip" data-view="scheme">Member-record screen in CSO software; platform Organisation API for sync — no web CYA screen needed</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Structured POM web-form entry or CSV upload; per-record inline validation on both</div><div class="chip" data-view="scheme">Bulk data entry / import in CSO software; platform submission API or CSV</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Inline error messages with plain-English explanations; row-level highlighting; fix-in-place</div><div class="chip" data-view="scheme">API error response / CSV error report surfaced inside CSO software</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Declaration statement + Confirm button; clear summary of what is being declared</div><div class="chip" data-view="scheme">Bulk "confirm registrations" action in CSO software → platform API</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Submit POM; confirmation banner; submission appears in history</div><div class="chip" data-view="scheme">CSO submit action; platform returns per-record receipts via API</div></div>
+    <div class="cell"><div class="chip" data-view="direct">GOV.UK Pay flow with fee breakdown; downloadable receipt retained</div><div class="chip" data-view="scheme">Scheme-side billing system; GOV.UK Pay where used</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Amend screen showing a diff vs the previous version; re-submit</div><div class="chip" data-view="scheme">CSO amend action → atomic resubmission API</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Explicit "submitted / complete" status page with what-happens-next</div><div class="chip" data-view="scheme">CSO dashboard with per-member status (fed by platform API / webhook)</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Outstanding-items checklist surfaced before queue entry / payment</div><div class="chip" data-view="scheme">Outstanding-items list returned to CSO software via API</div></div>
+  </div>
+
+  <!-- LINE OF VISIBILITY -->
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body" data-view="direct">Above: producer-facing screens, validation feedback and payment. Below: validation engine, canonical-record assembly, version history, conflict detection, GOV.UK Pay reconciliation and queue routing.</div>
+    <div class="lov-body" data-view="scheme">Above: the CSO's own software and the platform's API / CSV ingest — the producer never touches the platform UI. Below: the same validation engine, canonical-record sync, versioning and reconciliation — the platform treats UI, API and CSV identically.</div>
+  </div>
+
+  <!-- LANE: Backstage -->
+  <div class="lane lane-back">
+    <div class="lane-lbl"><div class="lane-lbl-t">Backstage</div><div class="lane-lbl-s">system &amp; regulator processing</div></div>
+    <div class="cell"><div class="chip">Route resolved from service settings; API tokens validated if the API channel is chosen</div></div>
+    <div class="cell"><div class="chip">Canonical record assembled; Companies House last-sync timestamp checked for staleness</div><div class="chip" data-view="scheme">Regulator reviews and approves the scheme's <strong>Scheme Details</strong> (constitution, member rules, enforcement procedures) in-service — decision &amp; document version recorded against the scheme, replacing the AS-IS offline pre-approval</div></div>
+    <div class="cell"><div class="chip">Validation engine runs rules per record on ingest — material totals, taxonomy, RAM</div></div>
+    <div class="cell"><div class="chip">Validation feedback loop returns structured, explainable errors (not opaque Code 89/99)</div></div>
+    <div class="cell"><div class="chip">Registration stamped "confirmed" for the compliance year; audit entry written</div><div class="chip" data-view="scheme">Regulator checks the attached <strong>Operational Plan</strong> against the approved version; re-approval only where it has materially changed — no annual re-review of an unchanged plan</div></div>
+    <div class="cell"><div class="chip">POM submission versioned; diff retained; conflict detection if a scheme also submits</div></div>
+    <div class="cell"><div class="chip">Payment reconciled against the fee; payment status updated on the record</div></div>
+    <div class="cell"><div class="chip">New version created on amend; previous version preserved — never overwritten</div></div>
+    <div class="cell"><div class="chip">Application enters the regulator queue, or auto-decisions on completeness</div><div class="chip" data-view="scheme">Scheme-registration decision recorded against the scheme — the package (POM data + Scheme Details + Operational Plan) is approved, rejected or sent back in-service; reason captured, not emailed</div></div>
+    <div class="cell"><div class="chip">Completeness check decides auto-approval vs routing to the exception queue</div></div>
+  </div>
+
+  <!-- LANE: Platform & API -->
+  <div class="lane lane-platform">
+    <div class="lane-lbl"><div class="lane-lbl-t">Platform &amp; API</div><div class="lane-lbl-s">shared service contract</div></div>
+    <div class="cell"><div class="chip">Same data contract across every channel — each web field has an API equivalent</div></div>
+    <div class="cell"><div class="chip"><code>GET /organisation</code> returns the canonical reference record — read-only in the return</div></div>
+    <div class="cell"><div class="chip"><code>POST</code> POM records; real-time validation API</div></div>
+    <div class="cell"><div class="chip">Validation API returns structured, explainable error objects</div></div>
+    <div class="cell"><div class="chip">Confirmation event recorded against the canonical record with audit capture</div></div>
+    <div class="cell"><div class="chip">Submission history &amp; amendment trace — every version preserved with a diff</div></div>
+    <div class="cell"><div class="chip">GOV.UK Pay integration; receipts retained in the producer record permanently</div></div>
+    <div class="cell"><div class="chip">Atomic resubmission endpoint; full version history maintained</div></div>
+    <div class="cell"><div class="chip">Application-status resource with explicit submitted state; webhook to regulator systems</div></div>
+    <div class="cell"><div class="chip">Completeness gate enforces data + payment before queue entry</div></div>
+  </div>
+
+  <!-- LANE: Data lifecycle -->
+  <div class="lane lane-data">
+    <div class="lane-lbl"><div class="lane-lbl-t">Data</div><div class="lane-lbl-s">reference ↔ new</div></div>
+    <div class="cell"><div class="chip"><span class="db db-ref">Ref read</span> reporting route &amp; submission preference (set Stage 5)</div></div>
+    <div class="cell"><div class="chip"><span class="db db-ref">Ref read</span> organisation, approved person, EPR details (set 3.5 / 3.6 / 5.2; maintained 4.3)</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> POM data for the compliance period — the new data each cycle</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> in-flight POM corrections; reference data untouched</div></div>
+    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> a declaration record (pointer to current reference data + timestamp), not a copy</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> committed POM version; immutable history</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> payment record linked to the registration confirmation</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> new POM / confirmation version; prior versions preserved</div></div>
+    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> application-status record links confirmation + POM + payment</div></div>
+    <div class="cell"><div class="chip"><span class="db db-none">No change</span> reads confirmation + POM + payment states to compute completeness</div></div>
+  </div>
+
+  <!-- LANE: Pain addressed → outcome -->
+  <div class="lane lane-pain">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain → outcome</div><div class="lane-lbl-s">what this step fixes</div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> Excel-as-only-interface <span class="arrow">→</span> channel choice <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> full re-submission of details every year <span class="arrow">→</span> confirm, don't re-key <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> legacy templates, wrong categories <span class="arrow">→</span> structured, current taxonomy <span class="outcome-tag">Reduced waste</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> post-upload error XLSX cycle (E-008) <span class="arrow">→</span> explainable inline errors <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> re-keying data already held <span class="arrow">→</span> lightweight declaration <span class="outcome-tag">VFM</span></div><div class="chip" data-view="scheme"><span class="pain-was">Was:</span> scheme approved offline, then the Operational Plan re-attached and re-dated to submission day each year <span class="arrow">→</span> living, versioned artefacts approved in-service <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> overwrite with no audit trail (E-004) <span class="arrow">→</span> versioned submissions <span class="outcome-tag">Waste crime</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> WorldPay / manual invoices, inconsistent <span class="arrow">→</span> one GOV.UK Pay flow <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> grey-IT "resubmission checker" sheets <span class="arrow">→</span> built-in versioning <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> no clear done state; regulators chase (E-106) <span class="arrow">→</span> explicit confirmation <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> incomplete applications waste regulator time <span class="arrow">→</span> completeness gate <span class="outcome-tag">VFM</span></div></div>
+  </div>
+
+</div>
+
+<!-- ══ MENTAL MODEL (below the blueprint) ══ -->
+<div class="mm-wrap">
+  <details class="mm">
+    <summary><span class="mm-tag">Mental model</span> How registration data works in this phase</summary>
+    <div class="mm-body">
+      <h3>Reference-data model</h3>
+      <p>Registration details are <strong>reference data</strong> — captured once at account creation and EPR setup, maintained in Manage account. At submission a direct producer only <strong>checks the details are correct</strong> (a "check your answers" step), enters the new <strong>POM data</strong> for the period, and <strong>pays the fee</strong>. Registration is confirmed, never re-keyed. The <code>Data</code> row above shows, for every step, whether reference data is read, new data is written, or a confirmation is recorded.</p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>EPR for Packaging · Stage 6 detailed blueprint · TO-BE.</strong>
+  Companion to the <a href="../TO-BE_epr_packaging_blueprint.html#blueprint">full TO-BE service blueprint</a> and the <a href="../../CircularEconomy/shared/capabilities.html">37-capability matrix</a>.
+  Steps mirror producer activities 6.1–6.10. The reference-data model means registration is captured once (Stages 3 &amp; 5), maintained in Manage account (Stage 4), and only <em>confirmed</em> here. Use the <strong>View as</strong> toggle to switch between the direct-producer journey and the compliance-scheme (own software / API / CSV) journey. Activities are illustrative TO-BE targets, not formal requirements. Producer user needs are assumptions pending direct producer UR.
+</footer>
+
+<script>
+/* ─── Actor view toggle (Direct producer / Compliance scheme) ─── */
+function setActorView(view) {
+  const isScheme = view === 'scheme';
+  document.body.classList.toggle('view-direct', !isScheme);
+  document.body.classList.toggle('view-scheme', isScheme);
+  const d = document.getElementById('vt-direct');
+  const s = document.getElementById('vt-scheme');
+  d.classList.toggle('on', !isScheme); d.setAttribute('aria-pressed', String(!isScheme));
+  s.classList.toggle('on', isScheme);  s.setAttribute('aria-pressed', String(isScheme));
+  if (window.location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+}
+/* Respect hash on load (#scheme opens the compliance-scheme view directly) */
+if (window.location.hash === '#scheme') setActorView('scheme');
+</script>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+<script>
+/* ─── Copy a lane's steps to the clipboard in left→right order ───
+   The lanes are flex rows with a sticky label inside a horizontally-scrolling canvas,
+   so a manual select-and-copy can land in the wrong order when pasted into Mural.
+   This writes clean text — one line per step, in step order — so paste keeps the sequence. */
+(function () {
+  const stepNums = [...document.querySelectorAll('.step-hdr .sh .sh-num')].map(n => n.textContent.trim());
+  const range = stepNums.length ? `${stepNums[0]} → ${stepNums[stepNums.length - 1]}` : 'left → right';
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  // Only chips actually visible in the current actor view (hidden ones have display:none → no offsetParent).
+  const visibleChips = cell => [...cell.querySelectorAll('.chip')].filter(c => c.offsetParent !== null);
+
+  function laneSteps(lane) {
+    const cells = [...lane.querySelectorAll(':scope > .cell')];
+    const out = [];
+    cells.forEach((cell, i) => {
+      const chips = visibleChips(cell);
+      if (!chips.length) return;                 // empty cell for this view — skip, keep step numbers aligned
+      const text = chips.map(c => c.textContent.replace(/\s+/g, ' ').trim()).join(' — ');
+      out.push({ n: stepNums[i] || String(i + 1), text });
+    });
+    return out;
+  }
+
+  function flash(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(flash._t); flash._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  async function writeClip(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall back below (e.g. file:// or denied) */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+
+  function onCopy(lane, btn) {
+    const steps = laneSteps(lane);
+    if (!steps.length) { flash('Nothing to copy in this row'); return; }
+    const text = steps.map(s => `${s.n}  ${s.text}`).join('\n');   // one step per line, in order
+    writeClip(text).then(ok => {
+      const name = (lane.querySelector('.lane-lbl-t') || {}).textContent || 'Row';
+      if (ok) {
+        flash(`Copied ${steps.length} steps · ${name.trim()} · left → right`);
+        btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1400);
+      } else { flash('Copy failed — select the row and copy manually'); }
+    });
+  }
+
+  document.querySelectorAll('.lane').forEach(lane => {
+    const lbl = lane.querySelector('.lane-lbl');
+    if (!lbl) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-row';
+    btn.innerHTML = ICON + '<span>Copy row</span>';
+    btn.title = `Copy this row’s steps in order (${range}) — paste into Mural as ordered sticky notes`;
+    btn.addEventListener('click', () => onCopy(lane, btn));
+    lbl.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>
