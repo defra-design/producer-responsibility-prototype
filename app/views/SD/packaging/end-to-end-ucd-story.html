@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End-to-end UCD story — Packaging EPR (TO-BE)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0b0c0c; --muted:#505a5f; --line:#d7dde2; --bg:#eceef0; --card:#fff;
+  --blue:#1d70b8; --green:#00703c; --purple:#4c2c92; --amber:#b58840;
+  --t-acct:#1d70b8;--t-subdata:#28a197;--t-obl:#00703c;--t-regtool:#4c2c92;--t-liab:#b58840;--t-reex:#d53880;--t-bat:#85994b;
+  --col:320px; --lbl:158px;
+}
+body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+
+.gov{background:var(--blue);color:#fff;padding:12px 0}
+.gov-in{max-width:1180px;margin:0 auto;padding:0 20px}
+.gov-logo{font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none}
+.gov-logo .dot{color:#00ffe0}
+
+.hd{position:sticky;top:0;z-index:60;background:#0b0c0c;color:#fff;padding:14px 22px 12px}
+.hd h1{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.hd p{font-size:12.5px;color:rgba(255,255,255,.72);margin-top:3px;max-width:1050px;line-height:1.5}
+.hd .tag{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;margin-right:8px;vertical-align:1px}
+
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;padding:12px 20px 2px;max-width:1180px;margin:0 auto;font-size:12px;color:var(--muted);align-items:center}
+.legend b{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280}
+.tchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:#243b53}
+.tdot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 20px 40px}
+.board{display:inline-block;min-width:100%}
+
+.lane{display:flex;align-items:stretch}
+.lbl{flex:0 0 var(--lbl);width:var(--lbl);position:sticky;left:0;z-index:5;background:#f6f8fa;border-right:2px solid #cfd6dd;border-bottom:1px solid var(--line);
+  padding:12px 12px;display:flex;flex-direction:column;justify-content:center}
+.lbl .lt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#334155}
+.lbl .ls{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35;font-weight:400;text-transform:none;letter-spacing:0}
+.lbl.l-ucd{border-left:5px solid var(--blue)} .lbl.l-impact{border-left:5px solid var(--green)}
+.lbl.l-metric{border-left:5px solid var(--purple)} .lbl.l-rm{border-left:5px solid var(--amber)}
+.cell{flex:0 0 var(--col);width:var(--col);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;background:var(--card)}
+
+.head .lbl{background:#0b0c0c;border-right-color:#0b0c0c}
+.head .lbl .lt{color:#fff}.head .lbl .ls{color:rgba(255,255,255,.7)}
+.head .cell{background:#0b0c0c;color:#fff;padding:12px}
+.head .n{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;background:var(--blue);color:#fff;border-radius:3px;padding:2px 7px;margin-bottom:6px}
+.head .sn{font-size:15px;font-weight:700;line-height:1.2}
+.head .doing{font-size:12px;color:rgba(255,255,255,.75);margin-top:5px;line-height:1.4}
+
+.shot .lbl{background:#eef2f6}
+.shot .cell{padding:8px}
+.shot a{display:block;border:1px solid #cfd6dd;border-radius:5px;overflow:hidden;background:#fff}
+.shot a:hover{border-color:var(--blue);box-shadow:0 2px 10px rgba(15,23,42,.16)}
+.shot img{display:block;width:100%;height:150px;object-fit:cover;object-position:center top}
+
+.chips{display:flex;flex-direction:column;gap:6px}
+/* UCD chip: coloured by the team doing the work */
+.ucd .chip{font-size:12.5px;line-height:1.42;padding:8px 10px;border-radius:5px;background:#f7f9fb;border-left:4px solid var(--tc,var(--line));color:#243b53}
+.ucd .team{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:var(--tc,#505a5f);border-radius:3px;padding:1px 6px;margin-top:5px}
+
+.impact .cell{background:#f4faf6}
+.impact .quote{font-size:13.5px;font-style:italic;font-weight:500;color:#0b3d24;line-height:1.5}
+.impact .quote::before{content:"\201C"} .impact .quote::after{content:"\201D"}
+
+.metric .chip{font-size:12px;line-height:1.4;padding:8px 10px;border-radius:5px;background:#f7f5fc;border-left:4px solid var(--purple);color:#2b1a55}
+.metric .m-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.metric .m{font-weight:600}
+.metric .gds{flex:0 0 auto;font-size:9.5px;font-weight:700;text-transform:uppercase;color:#4c2c92;background:#e0d7f5;border-radius:3px;padding:1px 5px}
+.metric .target{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* roadmap mini timeline lane */
+.rm .cell{background:#fffdf7}
+.rm-teams{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.rm-tt{font-size:10px;font-weight:700;color:#fff;border-radius:3px;padding:1px 6px}
+.rm-mh{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;font-size:9px;color:#8a6d00;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px}
+.rm-mh span{text-align:center}
+.rm-feat{margin-bottom:7px}
+.rm-fn{font-size:11px;line-height:1.3;color:#3a2f10;margin-bottom:3px}
+.rm-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;height:13px}
+.rm-c{border-radius:2px;background:#eee6d2;position:relative}
+.rm-c.on{opacity:.92}
+.rm-c .lz{position:absolute;inset:0;font-size:11px;text-align:center;line-height:13px}
+.rm-note{font-size:12px;color:var(--muted);font-style:italic;line-height:1.45}
+
+.foot{max-width:1180px;margin:0 auto;padding:6px 20px 40px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.foot a{color:var(--blue)}
+.foot code{background:#e7edf2;padding:1px 5px;border-radius:3px;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<div class="gov"><div class="gov-in"><a class="gov-logo" href="index.html">GOV<span class="dot">.</span>UK</a></div></div>
+
+<div class="hd">
+  <h1>End-to-end UCD story — Packaging EPR</h1>
+  <p><span class="tag">Discovery</span>The user-centred design story across the whole TO-BE service, one column per stage. A stripped-back hybrid of the blueprint, storyboard, Service Standard assessment and delivery roadmap — for telling the story of what we are designing, which team is doing it, why it matters to the user, how we would measure it, and where it sits on the roadmap. Exploratory, not a final design.</p>
+</div>
+
+<div class="legend"><b>Teams</b>
+  <span class="tchip"><span class="tdot" style="background:var(--t-acct)"></span>Manage Account</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-subdata)"></span>Submit Data</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-obl)"></span>Meet Obligations</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-regtool)"></span>Regulator Tooling</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-liab)"></span>Manage Liabilities</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-reex)"></span>RREPW</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-bat)"></span>Batteries</span>
+</div>
+
+<div class="scroll"><div class="board" id="board"></div></div>
+
+<div class="foot">
+  <p><strong>How to use this.</strong> A storytelling aid for show-and-tells and workshops, not a delivery artefact. UCD work and impact are drawn from the "Vs AS-IS" lane of the <a href="TO-BE_epr_packaging_blueprint.html">TO-BE blueprint</a> (UR-anchored, <code>E-###</code> refs there); the <strong>team tags</strong> and the <strong>roadmap</strong> timelines come from the <a href="../CircularEconomy/shared/roadmaps.html">delivery-team roadmaps</a> (June–October; 🚀 = launch / release). <strong>Success measures are proposed</strong> — targets and baselines are hypotheses to agree with the teams and analytics, each mapped to a GOV.UK <a href="AS-IS_GDS_matrix.html">Service Standard</a> point.</p>
+</div>
+
+<script>
+const MONTHS=['Jun','Jul','Aug','Sep','Oct'];
+const TEAMS={acct:'Manage Account',subdata:'Submit Data',obl:'Meet Obligations',regtool:'Regulator Tooling',liab:'Manage Liabilities',reex:'RREPW',bat:'Batteries'};
+const TCOL={acct:'#1d70b8',subdata:'#28a197',obl:'#00703c',regtool:'#4c2c92',liab:'#b58840',reex:'#d53880',bat:'#85994b'};
+const IMG = n => 'images/storyboard/stage' + n + '.jpeg';
+
+const STAGES=[
+ {n:1,name:'Awareness',doing:'Understanding whether EPR applies to me',
+  ucd:[{team:'acct',t:'Focused, role-specific guidance with worked examples replaces dense static GOV.UK policy pages'},{team:'acct',t:'In-service signposting reduces avoidable helpdesk demand'}],
+  impact:'I know immediately whether I need to register',
+  measures:[{m:'Correctly self-identify obligation without contacting the helpdesk',target:'Target ≥ 80% · baseline to set',gds:'GDS 1'},{m:'Avoidable awareness-stage helpdesk contacts',target:'Down ~50% vs AS-IS',gds:'GDS 4'}],
+  teams:['acct'], roadmap:[], rmnote:'Served by guidance and content design — not a discrete epic; feeds the Eligibility Checker (Jul–Sep).'},
+
+ {n:2,name:'Eligibility',doing:'Confirming whether I am in scope',
+  ucd:[{team:'acct',t:'Interactive eligibility checker gives a definitive in-scope / out-of-scope decision with rationale'},{team:'acct',t:'Companies House check is in-service and automated — no manual lookup'}],
+  impact:'Out-of-scope outcomes are explicit — it closes the "is this even for me?" gap',
+  measures:[{m:'Eligibility-checker completion rate',target:'Target ≥ 90% of starters get a decision',gds:'GDS 4'},{m:'Scope-related support queries',target:'Down · baseline to set',gds:'GDS 2'}],
+  teams:['acct'], roadmap:[{team:'acct',name:'Eligibility Checker',start:1,end:4}]},
+
+ {n:3,name:'Authentication & account creation',doing:'Setting up an account and proving who I am',
+  ucd:[{team:'acct',t:'Defra ID replaces fragmented logins (NPWD, packaging EPR, WEEE) — one identity for life'},{team:'acct',t:'In-service delegation with an audit trail replaces the LIT-10397 paper form'},{team:'acct',t:'Approved-person legal accountability surfaced clearly'}],
+  impact:'I registered in one sitting. My details were already there',
+  measures:[{m:'Registration completed in one session; time to create an account',target:'Target ≥ 75%; under 15 min',gds:'GDS 4'},{m:'Delegations done in-service (vs paper form)',target:'Target 100% digital',gds:'GDS 13'}],
+  teams:['acct','bat'], roadmap:[{team:'acct',name:'Re/Ex registration & organisation',start:0,end:1,launch:2},{team:'acct',name:'Waste Organisation Service',start:0,end:4}]},
+
+ {n:4,name:'Waste & CE dashboard',doing:'Managing everything from one place',
+  ucd:[{team:'acct',t:'Tile-based dashboard replaces multiple separate logins and portals'},{team:'acct',t:'Reliable contact-detail sync — updates propagate immediately'},{team:'acct',t:'Design principle: the producer never enters the same data twice'}],
+  impact:'One place to manage every service — I stop juggling portals',
+  measures:[{m:'Tasks completed without leaving the dashboard',target:'Target ≥ 90%',gds:'GDS 2'},{m:'Duplicate data-entry incidents',target:'Target zero',gds:'GDS 4'}],
+  teams:['acct','subdata','bat'], roadmap:[{team:'acct',name:'Waste Organisation Service',start:0,end:4,launch:3},{team:'acct',name:'Service Enrollment',start:3,end:4}]},
+
+ {n:5,name:'EPR service setup',doing:'Adding the packaging service and choosing my route',
+  ucd:[{team:'acct',t:'Single platform for all EPR services — an "add a service" pattern, not onboarding from scratch'},{team:'acct',t:'Switching between direct and compliance-scheme routes is in-service and reversible'},{team:'subdata',t:'Scheme channel configured from day one (improved CSV first; API deferred)'}],
+  impact:'I switched compliance scheme online in five minutes',
+  measures:[{m:'Time to add a service / switch scheme',target:'Target under 10 min, self-serve',gds:'GDS 4'},{m:'Self-serve scheme switches (no support)',target:'Target ≥ 80%',gds:'GDS 9'}],
+  teams:['acct','subdata','obl','regtool','bat'], roadmap:[{team:'acct',name:'Delegates & compliance schemes',start:2,end:4},{team:'subdata',name:'Register for an obligation year (CDP)',start:0,end:4}]},
+
+ {n:6,name:'Registration & data submission',doing:'Registering and submitting my packaging data',
+  ucd:[{team:'subdata',t:'Registration pre-filled from account reference data — confirm, never re-key'},{team:'subdata',t:'Real-time validation replaces the post-upload error-XLSX cycle'},{team:'subdata',t:'Multi-channel (improved CSV and web form) replaces Excel-as-only-interface'},{team:'liab',t:'GOV.UK Pay and an explicit "application complete" confirmation'}],
+  impact:'Our ERP submits directly. No spreadsheet prep, and I know it landed',
+  measures:[{m:'First-time submission success rate',target:'Target ≥ 85% pass validation first try',gds:'GDS 4'},{m:'Validation-error resubmission rate',target:'Down vs AS-IS error cycle',gds:'GDS 11'}],
+  teams:['subdata','regtool','liab'], roadmap:[{team:'subdata',name:'Report packaging data (CDP)',start:0,end:4,launch:4},{team:'subdata',name:'Calculate registration & submission fees',start:0,end:3}]},
+
+ {n:7,name:'Meet obligations',doing:'Seeing what I owe and meeting my obligations',
+  ucd:[{team:'obl',t:'Real-time obligation position replaces year-end manual reconciliation'},{team:'liab',t:'Predicted disposal fees give a forward view — was opaque'},{team:'obl',t:'PRN / PERN reconciliation handled in-service'},{team:'liab',t:'Notice of Liability workflow is in-service with a structured audit trail'}],
+  impact:'I can see what I owe, and why, before the invoice lands',
+  measures:[{m:'Producers who view their obligation before invoicing',target:'Target ≥ 80%',gds:'GDS 2'},{m:'Year-end reconciliation disputes',target:'Down · baseline to set',gds:'GDS 2'}],
+  teams:['obl','reex','liab','regtool'], roadmap:[{team:'obl',name:'Multi-year obligations & December waste (MVP)',start:1,end:3},{team:'obl',name:'Rebuild PRN pages on CDP',start:2,end:4},{team:'liab',name:'Modulation (RAM fee scenarios)',start:0,end:1,launch:1}]},
+
+ {n:8,name:'Certification & assurance',doing:'Getting a decision and demonstrating compliance',
+  ucd:[{team:'regtool',t:'Digital determination and certificate replace email-based outcomes'},{team:'regtool',t:'Structured decision records with a full audit trail'},{team:'acct',t:'In-service messaging replaces email tennis; year-on-year comparison built in'}],
+  impact:'I got a warning two weeks before the deadline — time to upload the PRNs',
+  measures:[{m:'Decisions issued in-service (vs email)',target:'Target 100% digital determinations',gds:'GDS 13'},{m:'On-time compliance rate',target:'Up vs AS-IS baseline',gds:'GDS 2'}],
+  teams:['regtool','liab','acct'], roadmap:[{team:'regtool',name:'Certificate / Statement of Compliance',start:0,end:4,launch:4},{team:'regtool',name:'Single producer view (R3)',start:0,end:4}]},
+
+ {n:9,name:'Cross-cutting',doing:'The foundations that hold the whole service together',
+  ucd:[{team:'acct',t:'Shared producer / operator identity across regimes — no fragmented IDs'},{team:'regtool',t:'Devolved regulators get direct access with native data partitioning'},{team:'bat',t:'ESPR product passport built once as a horizontal capability'},{team:'regtool',t:'FOI / EIR / PQ handled in-service with a full audit trail'}],
+  impact:'Multi-regime obligors never re-enter the same information; devolved nations see their data directly',
+  measures:[{m:'Cross-regime data-reuse rate (information not re-entered)',target:'Target to set',gds:'GDS 13'},{m:'Devolved data-access latency',target:'Real-time vs email; more measures to define with policy & devolved partners',gds:'GDS 9'}],
+  teams:['acct','bat','regtool','subdata'], roadmap:[{team:'subdata',name:'Enable nation data reporting',start:0,end:1},{team:'reex',name:'Interim regulator data access',start:0,end:1,launch:1},{team:'acct',name:'Role-based access control (RBAC)',start:1,end:4}]},
+];
+
+function teamTag(k){return '<span class="team" style="--tc:'+TCOL[k]+'">'+TEAMS[k]+'</span>';}
+function strip(f){
+  let cells='';
+  for(let i=0;i<5;i++){
+    const on = i>=f.start && i<=f.end;
+    const lz = (f.launch===i) ? '<span class="lz">🚀</span>' : '';
+    cells += '<div class="rm-c'+(on?' on':'')+'" style="'+(on?'background:'+TCOL[f.team]:'')+'">'+lz+'</div>';
+  }
+  return '<div class="rm-feat"><div class="rm-fn">'+f.name+'</div><div class="rm-strip">'+cells+'</div></div>';
+}
+function build(){
+  const head=['<div class="lane head"><div class="lbl"><div class="lt">Stage</div><div class="ls">end-to-end journey</div></div>'];
+  const shot=['<div class="lane shot"><div class="lbl"><div class="lt">Storyboard</div><div class="ls">the moment, illustrated</div></div>'];
+  const ucd =['<div class="lane ucd"><div class="lbl l-ucd"><div class="lt">UCD work</div><div class="ls">the new design · who is doing it</div></div>'];
+  const imp =['<div class="lane impact"><div class="lbl l-impact"><div class="lt">Impact on the user</div><div class="ls">intended outcome</div></div>'];
+  const met =['<div class="lane metric"><div class="lbl l-metric"><div class="lt">Success measures</div><div class="ls">how we would know · proposed</div></div>'];
+  const rm  =['<div class="lane rm"><div class="lbl l-rm"><div class="lt">On the roadmap</div><div class="ls">who is building it · Jun–Oct</div></div>'];
+
+  STAGES.forEach(s=>{
+    head.push('<div class="cell"><span class="n">Stage '+s.n+'</span><div class="sn">'+s.name+'</div><div class="doing">'+s.doing+'</div></div>');
+    shot.push('<div class="cell"><a href="'+IMG(s.n)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+IMG(s.n)+'" alt="Storyboard: '+s.name+'"></a></div>');
+    ucd.push('<div class="cell"><div class="chips">'+s.ucd.map(u=>'<div class="chip" style="--tc:'+TCOL[u.team]+'">'+u.t+'<br>'+teamTag(u.team)+'</div>').join('')+'</div></div>');
+    imp.push('<div class="cell"><span class="quote">'+s.impact+'</span></div>');
+    met.push('<div class="cell"><div class="chips">'+s.measures.map(m=>'<div class="chip"><div class="m-top"><span class="m">'+m.m+'</span><span class="gds">'+m.gds+'</span></div><div class="target">'+m.target+'</div></div>').join('')+'</div></div>');
+    const rmbody = s.roadmap.length
+      ? '<div class="rm-teams">'+s.teams.map(k=>'<span class="rm-tt" style="background:'+TCOL[k]+'">'+TEAMS[k]+'</span>').join('')+'</div>'
+        +'<div class="rm-mh">'+MONTHS.map(m=>'<span>'+m[0]+'</span>').join('')+'</div>'+s.roadmap.map(strip).join('')
+      : '<div class="rm-teams">'+s.teams.map(k=>'<span class="rm-tt" style="background:'+TCOL[k]+'">'+TEAMS[k]+'</span>').join('')+'</div><p class="rm-note">'+(s.rmnote||'')+'</p>';
+    rm.push('<div class="cell">'+rmbody+'</div>');
+  });
+  document.getElementById('board').innerHTML =
+    head.join('')+'</div>'+shot.join('')+'</div>'+ucd.join('')+'</div>'+imp.join('')+'</div>'+met.join('')+'</div>'+rm.join('')+'</div>';
+}
+build();
+</script>
+</body>
+</html>
