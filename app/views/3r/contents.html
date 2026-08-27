@@ -349,7 +349,7 @@
 
     <h2 class="govuk-heading-l">Report packaging</h2>
 
-    <p class="govuk-body">File upload v2 journey, report creator v4, and related orphan pages.</p>
+    <p class="govuk-body">Two ways to report packaging data: upload a CSV file, or enter data using the web form.</p>
 
     {{ govukTable({
       head: [
@@ -362,28 +362,158 @@
           { text: "Entry point – report packaging task" }
         ],
         [
-          { html: '<a class="govuk-link" href="/3r/pom">Report creator v4</a>' },
-          { text: "Item-first packaging data journey" }
-        ],
-        [
-          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/packaging-report-method">Report packaging method</a>' },
-          { text: "Choose how to report packaging data" }
-        ],
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/packaging-report-method">How do you want to report?</a>' },
+          { text: "Choose file upload or web form" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">File upload</h3>
+
+    <p class="govuk-body">CSV upload journey under <code class="govuk-!-font-size-16">/3r/pom/file-upload/v2</code>.</p>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
         [
           { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/packaging-report-upload">Upload packaging data</a>' },
-          { text: "Upload CSV packaging data file" }
+          { text: "Upload CSV packaging data file" },
+          { text: "→ Loading" }
         ],
         [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/loading-pom">Loading</a>' },
+          { text: "Validating uploaded file" },
+          { text: "→ Summary or error pages" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/summary-of-uploads">Submit packaging data file</a>' },
+          { text: "Confirm upload, advisories, and optional comments" },
+          { text: "→ Upload success" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/upload-success">Upload success</a>' },
+          { text: "File accepted – choose next step" },
+          { html: 'Complete destination → Destination volumes<br>Save and finish → Dashboard' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/destination-im-plastic">Destination volumes</a>' },
+          { text: "UK destination nation splits by activity and material" },
+          { text: "→ Check answers" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/destination-check-answers">Check destination answers</a>' },
+          { text: "Review destination nation volumes" },
+          { text: "→ Destination complete" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/destination-complete">Destination complete</a>' },
+          { text: "Destination information saved" },
+          { text: "→ Dashboard or estimated obligations" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/estimated-obligations">Estimated obligations</a>' },
+          { text: "Review estimated packaging obligations" },
+          { text: "" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-s">File upload – error pages</h3>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" }
+      ],
+      rows: [
+        [
           { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/check-packaging-data-error">Check packaging data errors</a>' },
-          { text: "Orphan – row-level errors with AI suggestions" }
+          { text: "Row-level errors with AI suggestions" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/check-packaging-data-error-list">Check packaging data errors (list)</a>' },
+          { text: "Paginated list of row-level errors" }
         ],
         [
           { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/check-packaging-data-error-bulk">Check packaging data errors (bulk)</a>' },
-          { text: "Orphan – column-level error summary across a large file" }
+          { text: "Column-level error summary across a large file" }
         ],
         [
           { html: '<a class="govuk-link" href="/3r/pom/file-upload/v2/packaging-report-template-error">Template format error</a>' },
-          { text: "Orphan – upload rejected because file does not match the template" }
+          { text: "Upload rejected because file does not match the template" }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-m">Web form</h3>
+
+    <p class="govuk-body">Item-first packaging data journey under <code class="govuk-!-font-size-16">/3r/pom/report-creator/v4</code>.</p>
+
+    {{ govukTable({
+      head: [
+        { text: "Page" },
+        { text: "Description" },
+        { text: "Branches" }
+      ],
+      rows: [
+        [
+          { html: '<a class="govuk-link" href="/3r/pom">Start</a>' },
+          { text: "Introduction – who the form is for" },
+          { text: "→ Task list" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/task-list">Task list</a>' },
+          { text: "Report packaging data – section progress" },
+          { text: "→ Next incomplete section" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/confirm-your-business-information">Confirm business information</a>' },
+          { text: "Producer size, reporting period, and supply activities" },
+          { html: 'Change → <a class="govuk-link" href="/3r/pom/report-creator/v4/change-how-you-supply-packaging">Change how you supply packaging</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/list-items">Packaging list</a>' },
+          { text: "Add items, components, then review summary" },
+          { html: '→ <a class="govuk-link" href="/3r/pom/report-creator/v4/items-summary">Items summary</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/reusable">Packaging type</a>' },
+          { text: "Reusable, drinks containers, disposal routes (small: drinks only)" },
+          { text: "→ Task list" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/materials">Material and weight</a>' },
+          { text: "Material type and packaging weight per item" },
+          { text: "→ Task list" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/which-items-brand">How you supply and use packaging</a>' },
+          { text: "Activities and packaging classes" },
+          { text: "→ Task list" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/self-managed-collection-source">Recycling assessment</a>' },
+          { text: "Self-managed waste and recyclability (large producers)" },
+          { text: "Small producers – not required" }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/confirmation">What do you want to do next?</a>' },
+          { text: "Save, review obligations, or submit; download report" },
+          { html: 'Submit → <a class="govuk-link" href="/3r/pom/report-creator/v4/check-your-answers">Check your answers</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/check-your-answers">Check your answers</a>' },
+          { text: "Review all packaging data before submission" },
+          { html: '→ <a class="govuk-link" href="/3r/pom/report-creator/v4/submission-success">Submission success</a>' }
+        ],
+        [
+          { html: '<a class="govuk-link" href="/3r/pom/report-creator/v4/submission-success">Submission success</a>' },
+          { text: "Packaging report submitted confirmation" },
+          { text: "→ Dashboard" }
         ]
       ]
     }) }}
