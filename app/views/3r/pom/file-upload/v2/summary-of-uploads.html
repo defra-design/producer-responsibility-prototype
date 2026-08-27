@@ -15,6 +15,15 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% set fileUploadedBannerHtml %}
+      <p class="govuk-notification-banner__heading">Your file has 2 data advisories</p>
+      <p class="govuk-body">If you've checked your data and its correct, you can add supporting comments before you submit.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      titleText: "File uploaded",
+      html: fileUploadedBannerHtml
+    }) }}
+
     <h1 class="govuk-heading-l">
       Submit packaging data file
     </h1>
@@ -57,7 +66,7 @@
         id: "additional-information-for-regulator",
         maxlength: 500,
         label: {
-          text: "Additional information for the regulator (optional)",
+          text: "Additional comments for the regulator (optional)",
           classes: "govuk-label--m"
         },
         hint: {
