@@ -1,0 +1,228 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Packaging EPR – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-summary-list-radios .govuk-radios__item {
+    white-space: nowrap;
+  }
+  .app-summary-list-radios .govuk-summary-list__value {
+    white-space: nowrap;
+  }
+  @media (min-width: 40.0625em) {
+    .app-summary-list-radios .govuk-summary-list__row {
+      display: flex;
+      align-items: flex-start;
+    }
+    .app-summary-list-radios .govuk-summary-list__key,
+    .app-summary-list-radios .govuk-summary-list__value {
+      width: 50%;
+      float: none;
+      box-sizing: border-box;
+    }
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if activitiesSaved %}
+      {% set continueHref = "/3r/pom/report-creator/v4/" ~ returnTo %}
+      {% set activitiesSavedHtml %}
+        <p class="govuk-body">We've updated your details and will let the regulator know when you submit the application.</p>
+        {{ govukButton({
+          text: "Continue with your packaging report",
+          href: continueHref,
+          classes: "govuk-button--secondary govuk-!-margin-bottom-0"
+        }) }}
+      {% endset %}
+      {{ govukNotificationBanner({
+        type: "success",
+        titleText: "Account data saved",
+        html: activitiesSavedHtml
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Business details</span>
+    <h1 class="govuk-heading-l">Packaging EPR</h1>
+    <p class="govuk-body">Change your producer size, reporting period and select the regulated activities that apply to your organisation. These are used when you report your packaging data.</p>
+
+    {{ govukWarningText({
+      text: "If any of your details change, you are legally required to inform the regulator within 28 days.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <form method="POST" action="/3r/pom/report-creator/v4/change-how-you-supply-packaging-answer">
+      <input type="hidden" name="return-to" value="{{ returnTo }}">
+
+      <h2 class="govuk-heading-m">Your organisation</h2>
+      {% set isSmallProducer = (data['v4-producer-size'] or 'large') == 'small' %}
+      <dl class="govuk-summary-list app-summary-list-radios">
+        <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+          <dt class="govuk-summary-list__key">Producer size</dt>
+          <dd class="govuk-summary-list__value">
+            {{ govukRadios({
+              name: "v4-producer-size",
+              idPrefix: "v4-producer-size",
+              classes: "govuk-radios--inline govuk-radios--small",
+              formGroup: { classes: "govuk-!-margin-bottom-0" },
+              fieldset: {
+                legend: {
+                  text: "Producer size",
+                  classes: "govuk-visually-hidden"
+                }
+              },
+              items: [
+                {
+                  value: "large",
+                  text: "Large",
+                  checked: (data['v4-producer-size'] or 'large') == 'large'
+                },
+                {
+                  value: "small",
+                  text: "Small",
+                  checked: data['v4-producer-size'] == 'small'
+                }
+              ]
+            }) }}
+          </dd>
+        </div>
+        <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+          <dt class="govuk-summary-list__key">Reporting period</dt>
+          <dd class="govuk-summary-list__value">
+            <div class="app-reporting-period-options" id="v4-reporting-period-large"{% if isSmallProducer %} hidden{% endif %}>
+              {{ govukRadios({
+                name: "v4-reporting-period-large",
+                classes: "govuk-radios--inline govuk-radios--small",
+                formGroup: { classes: "govuk-!-margin-bottom-0" },
+                fieldset: {
+                  legend: {
+                    text: "Reporting period",
+                    classes: "govuk-visually-hidden"
+                  }
+                },
+                items: largeReportingPeriodItems
+              }) }}
+            </div>
+            <div class="app-reporting-period-options" id="v4-reporting-period-small"{% if not isSmallProducer %} hidden{% endif %}>
+              {{ govukRadios({
+                name: "v4-reporting-period-small",
+                classes: "govuk-radios--inline govuk-radios--small",
+                formGroup: { classes: "govuk-!-margin-bottom-0" },
+                fieldset: {
+                  legend: {
+                    text: "Reporting period",
+                    classes: "govuk-visually-hidden"
+                  }
+                },
+                items: smallReportingPeriodItems
+              }) }}
+            </div>
+          </dd>
+        </div>
+      </dl>
+
+      <h2 class="govuk-heading-m">How you supply packaging</h2>
+      <dl class="govuk-summary-list app-summary-list-radios">
+        {% for activity in activityQuestions %}
+          <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+            <dt class="govuk-summary-list__key">{{ activity.label }}</dt>
+            <dd class="govuk-summary-list__value">
+              {{ govukRadios({
+                name: activity.sessionKey,
+                idPrefix: activity.sessionKey,
+                classes: "govuk-radios--inline govuk-radios--small",
+                formGroup: { classes: "govuk-!-margin-bottom-0" },
+                fieldset: {
+                  legend: {
+                    text: activity.label,
+                    classes: "govuk-visually-hidden"
+                  }
+                },
+                items: [
+                  { value: "yes", text: "Yes", checked: data[activity.sessionKey] == 'yes' },
+                  { value: "no", text: "No", checked: data[activity.sessionKey] == 'no' }
+                ]
+              }) }}
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+
+      {{ govukButton({ text: "Save changes" }) }}
+    </form>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/3r/pom/report-creator/v4/{{ returnTo }}">Back to packaging report</a>
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var largeSection = document.getElementById('v4-reporting-period-large')
+    var smallSection = document.getElementById('v4-reporting-period-small')
+    var sizeRadios = document.querySelectorAll('input[name="v4-producer-size"]')
+    var crumbItem = document.querySelector('.govuk-breadcrumbs__list-item:last-child')
+    if (!largeSection || !smallSection || !sizeRadios.length) return
+
+    function buildCrumbText (period, isSmall) {
+      if (isSmall) {
+        return period + ' packaging report'
+      }
+      var match = period.match(/^(\d{4})\s+(.+?)\s+\(H[12]\)$/)
+      if (match) {
+        return match[1] + ' packaging report (' + match[2] + ')'
+      }
+      return '2025 packaging report (July to December)'
+    }
+
+    function updateBreadcrumb () {
+      if (!crumbItem) return
+      var selectedSize = document.querySelector('input[name="v4-producer-size"]:checked')
+      var isSmall = selectedSize && selectedSize.value === 'small'
+      var periodSection = isSmall ? smallSection : largeSection
+      var selectedPeriod = periodSection.querySelector('input[type="radio"]:checked')
+      crumbItem.textContent = buildCrumbText(
+        selectedPeriod ? selectedPeriod.value : '',
+        isSmall
+      )
+    }
+
+    function setSectionEnabled (section, enabled) {
+      section.querySelectorAll('input').forEach(function (input) {
+        input.disabled = !enabled
+      })
+    }
+
+    function syncReportingPeriodSections () {
+      var selectedSize = document.querySelector('input[name="v4-producer-size"]:checked')
+      var isSmall = selectedSize && selectedSize.value === 'small'
+      largeSection.hidden = isSmall
+      smallSection.hidden = !isSmall
+      setSectionEnabled(largeSection, !isSmall)
+      setSectionEnabled(smallSection, isSmall)
+      updateBreadcrumb()
+    }
+
+    sizeRadios.forEach(function (radio) {
+      radio.addEventListener('change', syncReportingPeriodSections)
+    })
+
+    largeSection.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+      radio.addEventListener('change', updateBreadcrumb)
+    })
+
+    smallSection.querySelectorAll('input[type="radio"]').forEach(function (radio) {
+      radio.addEventListener('change', updateBreadcrumb)
+    })
+
+    syncReportingPeriodSections()
+  })()
+</script>
+{% endblock %}

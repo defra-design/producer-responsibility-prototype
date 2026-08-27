@@ -1,0 +1,50 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Can any of your packaging be fully sorted and reprocessed without contaminants? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/fully-sorted-reprocessed-answer">
+      {{ govukRadios({
+        name: "fully-sorted-reprocessed",
+        idPrefix: "fully-sorted-reprocessed",
+        fieldset: {
+          legend: {
+            text: "Can any of your packaging be fully sorted and reprocessed without contaminants?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Consider contaminants such as:</p>
+            <ul class="govuk-list govuk-list--bullet govuk-hint">
+              <li>PVC in plastic packaging</li>
+              <li>double-sided lamination of paper</li>
+              <li>mixed materials that cannot be separated</li>
+              <li>coatings or adhesives that affect recyclability</li>
+            </ul>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

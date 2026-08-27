@@ -1,0 +1,59 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which of your packaging can be partially sorted and reprocessed? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-partially-sorted-reprocessed-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-partially-sorted-reprocessed-answer">
+      {% set checkboxItems = [] %}
+      {% if showAllOption %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: "all",
+          text: "All of it",
+          behaviour: "exclusive",
+          checked: allSelected
+        }), checkboxItems) %}
+        {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
+      {% endif %}
+
+      {% for unit in packagingUnits %}
+        {% set checkboxItems = (checkboxItems.push({
+          value: unit.value,
+          text: unit.label,
+          checked: (not allSelected) and unit.checked
+        }), checkboxItems) %}
+      {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "partially-sorted-reprocessed-items",
+        idPrefix: "partially-sorted-reprocessed-items",
+        formGroup: {
+          classes: "app-which-partially-sorted-reprocessed-checkboxes"
+        },
+        fieldset: {
+          legend: {
+            text: "Which of your packaging can be partially sorted and reprocessed?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: checkboxItems
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

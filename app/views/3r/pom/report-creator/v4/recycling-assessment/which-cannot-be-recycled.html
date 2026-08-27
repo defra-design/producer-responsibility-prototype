@@ -1,7 +1,7 @@
 {% extends "layouts/3r.html" %}
 
 {% block pageTitle %}
-  Which of your packaging contains single sales units sold to the end user? – {{ serviceName }} – GOV.UK
+  Which of your packaging cannot be recycled? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -11,13 +11,13 @@
 
 {% block content %}
 <style>
-  .app-which-packaging-class-checkboxes .govuk-checkboxes__divider {
+  .app-which-cannot-be-recycled-checkboxes .govuk-checkboxes__divider {
     white-space: nowrap;
   }
 </style>
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <form method="POST" action="/3r/pom/report-creator/v4/which-primary-packaging-answer">
+    <form method="POST" action="/3r/pom/report-creator/v4/which-cannot-be-recycled-answer">
       {% set checkboxItems = [] %}
       {% set checkboxItems = (checkboxItems.push({
         value: "all",
@@ -27,23 +27,23 @@
       }), checkboxItems) %}
       {% set checkboxItems = (checkboxItems.push({ divider: "Or, select all that apply" }), checkboxItems) %}
 
-      {% for entry in eligibleItems %}
+      {% for entry in selectableItems %}
         {% set checkboxItems = (checkboxItems.push({
           value: "" + entry.index,
           text: entry.item.name,
-          checked: (not allSelected) and entry.item.packagingClass == 'P1'
+          checked: (not allSelected) and entry.item.cannotBeRecycled
         }), checkboxItems) %}
       {% endfor %}
 
       {{ govukCheckboxes({
-        name: "primary-packaging-items",
-        idPrefix: "primary-packaging-items",
+        name: "cannot-be-recycled-items",
+        idPrefix: "cannot-be-recycled-items",
         formGroup: {
-          classes: "app-which-packaging-class-checkboxes"
+          classes: "app-which-cannot-be-recycled-checkboxes"
         },
         fieldset: {
           legend: {
-            text: "Which of your packaging contains single sales units sold to the end user?",
+            text: "Which of your packaging cannot be recycled?",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }

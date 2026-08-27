@@ -1,0 +1,50 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Do you supply any packaging that cannot be recycled? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v4/cannot-be-recycled-answer">
+      {{ govukRadios({
+        name: "cannot-be-recycled",
+        idPrefix: "cannot-be-recycled",
+        fieldset: {
+          legend: {
+            text: "Do you supply any packaging that cannot be recycled?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          html: '<p class="govuk-hint">Packaging that cannot be recycled includes:</p>
+            <ul class="govuk-list govuk-list--bullet govuk-hint">
+              <li>built-in electronics or batteries (for example, an LED light built into the packaging)</li>
+              <li>restricted or high-concern chemicals, as listed under UK REACH</li>
+              <li>inks that don’t meet current safety compliance standards</li>
+              <li>PFAS (‘forever chemicals’)</li>
+            </ul>'
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

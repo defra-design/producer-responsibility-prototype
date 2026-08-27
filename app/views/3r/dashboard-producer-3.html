@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-1-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -59,7 +59,7 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-3-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -72,7 +72,7 @@
           </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-2-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -85,15 +85,19 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-4-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
       </li>
       <li class="govuk-task-list__item govuk-task-list__item--with-link">
         <div class="govuk-task-list__name-and-hint">
-          {% if data['packaging-data-submitted'] %}
+          {% if data['packaging-data-submitted'] or data['v4-packaging-report-status'] == 'completed' %}
             <span id="task-report-packaging-data-h2-label">Report packaging data</span>
+          {% elif data['v4-packaging-report-status'] == 'in-progress' %}
+          <a class="govuk-link govuk-task-list__link" id="task-report-packaging-data-link" href="/3r/pom/report-creator/v4/task-list" aria-describedby="company-details-h2-status">
+            Report packaging data
+          </a>
           {% else %}
           <a class="govuk-link govuk-task-list__link" id="task-report-packaging-data-link" href="/3r/pom/packaging-report-method" aria-describedby="company-details-h2-status">
             Report packaging data
@@ -104,9 +108,13 @@
           </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-h2-status">
-          {% if data['packaging-data-submitted'] %}
-          <strong class="govuk-tag govuk-tag--blue">
+          {% if data['packaging-data-submitted'] or data['v4-packaging-report-status'] == 'completed' %}
+          <strong class="govuk-tag govuk-tag--green">
             Completed
+          </strong>
+          {% elif data['v4-packaging-report-status'] == 'in-progress' %}
+          <strong class="govuk-tag govuk-tag--blue">
+            In progress
           </strong>
           {% else %}
           <strong class="govuk-tag govuk-tag--grey">
@@ -123,7 +131,7 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-small-producer-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -136,7 +144,7 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-cso-pay-registration-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -149,7 +157,7 @@
           </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-cso-small-producer-packaging-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -162,7 +170,7 @@
             </div>
         </div>
         <div class="govuk-task-list__status" id="company-details-cso-submit-registration-status">
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
         </div>
@@ -287,7 +295,7 @@
         </div>
         <div class="govuk-task-list__status" id="company-details-2-status">
           {% if data['packaging-data-submitted'] %}
-          <strong class="govuk-tag govuk-tag--blue">
+          <strong class="govuk-tag govuk-tag--green">
             Completed
           </strong>
           {% else %}
