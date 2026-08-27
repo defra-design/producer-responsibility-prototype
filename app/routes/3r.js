@@ -4698,10 +4698,185 @@ function v4SubmissionPeriodDisplay (reportingPeriod, producerSize) {
 function v4SetReportCrumbText (req, res) {
   var settings = v4EnsureSettings(req)
   v4EnsureReportingPeriod(req.session.data, settings.producerSize)
-  res.locals.v4ReportCrumbText = v4ReportCrumbText(
+  var crumbText = v4ReportCrumbText(
     req.session.data['v4-reporting-period'],
     settings.producerSize
   )
+  res.locals.v4ReportCrumbText = crumbText
+  res.locals.v4DownloadFilename = v4CrumbTextToKebabCaseFilename(crumbText)
+}
+
+function v4CrumbTextToKebabCaseFilename (text) {
+  var kebab = String(text || 'packaging-report')
+    .replace(/[()]/g, ' ')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return kebab + '.csv'
+}
+
+function v4SubmissionPeriodCode (reportingPeriod, producerSize) {
+  var period = reportingPeriod || v4DefaultReportingPeriod(producerSize)
+  if (v4LegacyReportingPeriodMap[period]) {
+    period = v4LegacyReportingPeriodMap[period]
+  }
+  if (producerSize === 'small') {
+    return String(period).trim()
+  }
+  var match = period.match(/^(\d{4})\s+.+\((H[12])\)$/)
+  if (match) return match[1] + '-' + match[2]
+  return '2025-H2'
+}
+
+function v4SchemaActivityCode (activity) {
+  var map = {
+    brand: 'SO',
+    pack: 'PF',
+    import: 'IM',
+    empty: 'SE',
+    hire: 'HL',
+    marketplace: 'OM'
+  }
+  return map[activity] || ''
+}
+
+function v4SchemaMaterialCode (material) {
+  var map = {
+    aluminium: 'AL',
+    glass: 'GL',
+    steel: 'ST',
+    wood: 'WD',
+    paper: 'PC',
+    fibre: 'FC',
+    plastic: 'PL',
+    'plastic-rigid': 'PL',
+    'plastic-flexible': 'PL',
+    other: 'OT'
+  }
+  return map[material] || ''
+}
+
+function v4SchemaRamCode (rating) {
+  var map = {
+    green: 'G',
+    amber: 'A',
+    red: 'R',
+    'green-medical': 'G-M',
+    'amber-medical': 'A-M',
+    'red-medical': 'R-M'
+  }
+  return map[rating] || ''
+}
+
+function v4SchemaRowFromUnit (ctx, unit) {
+  var item = unit.item
+  var packagingType = item.packagingType || v4DerivePackagingType(item, ctx.producerSize)
+  var packagingClass = item.packagingClass
+  if (!packagingClass || packagingClass === 'BLANK') packagingClass = ''
+
+  var material = unit.material || ''
+  var materialCode = v4SchemaMaterialCode(material)
+  var subtype = ''
+  if (material === 'plastic-rigid') subtype = 'Rigid'
+  else if (material === 'plastic-flexible') subtype = 'Flexible'
+
+  var fromCountry = ''
+  var toCountry = ''
+  if (v4ItemIsSelfManaged(item)) {
+    fromCountry = item.fromCountry || v4NationCode(ctx.data['self-managed-nation-collected']) || ''
+    if (item.toCountry) {
+      toCountry = item.toCountry
+    } else if (ctx.data['self-managed-stayed-in-nation'] === 'yes') {
+      toCountry = fromCountry
+    } else {
+      toCountry = v4NationCode(ctx.data['self-managed-nation-sent']) || ''
+    }
+  }
+
+  var units = ''
+  if (item.isDrinksContainer) {
+    units = String(unit.drinksUnits || item.drinksUnits || unit.weightUnits || item.weightUnits || '')
+  }
+
+  var ramCode = ''
+  if (ctx.producerSize === 'large' && v4ItemRecyclabilityRequired(item, ctx.producerSize)) {
+    var rating = v4DeriveRamRatingForUnit(unit.source || item, item)
+    if (!rating && unit.source && unit.source !== item) {
+      rating = v4DeriveRamRatingForUnit(item, item)
+    }
+    if (!rating && ctx.assessmentDone) rating = 'red'
+    ramCode = v4SchemaRamCode(rating)
+  }
+
+  return [
+    ctx.organisationId,
+    ctx.subsidiaryId,
+    ctx.producerSize === 'small' ? 'S' : 'L',
+    ctx.submissionPeriod,
+    v4SchemaActivityCode(item.activity),
+    packagingType,
+    packagingClass,
+    materialCode,
+    subtype,
+    fromCountry,
+    toCountry,
+    unit.weight != null && unit.weight !== '' ? String(unit.weight) : '',
+    units,
+    '',
+    ramCode
+  ]
+}
+
+function v4BuildPackagingSchemaRows (req) {
+  v4ApplyPackagingTypes(req)
+  var settings = v4EnsureSettings(req)
+  v4EnsureReportingPeriod(req.session.data, settings.producerSize)
+  var items = v4EnsureItems(req)
+  var data = req.session.data || {}
+  var ctx = {
+    data: data,
+    producerSize: settings.producerSize,
+    organisationId: data['organisation-id'] || data['organisation_id'] || '482913',
+    subsidiaryId: data['subsidiary-id'] || data['subsidiary_id'] || '',
+    submissionPeriod: v4SubmissionPeriodCode(data['v4-reporting-period'], settings.producerSize),
+    assessmentDone: data['v4-recyclability-done'] === true
+  }
+
+  var rows = []
+  items.forEach(function (item) {
+    if (item.hasComponents && item.components && item.components.length) {
+      item.components.forEach(function (component) {
+        rows.push(v4SchemaRowFromUnit(ctx, {
+          item: item,
+          material: component.material,
+          weight: component.weight,
+          weightUnits: component.weightUnits,
+          drinksUnits: component.drinksUnits,
+          source: component
+        }))
+      })
+      return
+    }
+    rows.push(v4SchemaRowFromUnit(ctx, {
+      item: item,
+      material: item.material,
+      weight: item.weight,
+      weightUnits: item.weightUnits,
+      drinksUnits: item.drinksUnits,
+      source: item
+    }))
+  })
+  return rows
+}
+
+function v4BuildPackagingReportCsv (req) {
+  var rows = v4BuildPackagingSchemaRows(req)
+  var csvLines = [PACKAGING_DATA_SCHEMA_HEADERS.map(escapeCsvCell).join(',')]
+  rows.forEach(function (cells) {
+    csvLines.push(cells.map(escapeCsvCell).join(','))
+  })
+  return '\uFEFF' + csvLines.join('\r\n')
 }
 
 function v4PlaybackDefaults (req) {
@@ -6143,6 +6318,20 @@ function v4TotalPackagingWeight (items) {
 }
 
 v4Get('confirmation')
+
+router.get('/pom/report-creator/v4/download-packaging-report', function (req, res) {
+  var settings = v4EnsureSettings(req)
+  v4EnsureReportingPeriod(req.session.data, settings.producerSize)
+  var crumbText = v4ReportCrumbText(
+    req.session.data['v4-reporting-period'],
+    settings.producerSize
+  )
+  var filename = v4CrumbTextToKebabCaseFilename(crumbText)
+  var csv = v4BuildPackagingReportCsv(req)
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8')
+  res.setHeader('Content-Disposition', 'attachment; filename="' + filename + '"')
+  res.send(csv)
+})
 
 v4Post('confirmation-answer', function (req, res) {
   if (req.session.data['confirmation-next'] === 'review-estimated-obligations') {

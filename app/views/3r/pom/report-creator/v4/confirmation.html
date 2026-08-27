@@ -11,9 +11,20 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    {% set confirmationBannerHtml %}
+      <p class="govuk-notification-banner__heading">Your packaging report has been updated</p>
+      {{ govukButton({
+        text: "Download your packaging report",
+        href: "/3r/pom/report-creator/v4/download-packaging-report",
+        classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+        attributes: {
+          download: v4DownloadFilename or "packagingReport.csv"
+        }
+      }) }}
+    {% endset %}
     {{ govukNotificationBanner({
       type: "success",
-      text: "Your packaging report has been updated"
+      html: confirmationBannerHtml
     }) }}
 
     {% set isSmallProducer = (data['v4-producer-size'] or 'large') == 'small' %}
