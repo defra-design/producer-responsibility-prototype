@@ -11,7 +11,6 @@
 
 {% block content %}
 {% set selectedUnit = data['weight-unit'] or weightUnit or 'g' %}
-{% set drinksWeightFields = showDrinksWeightFields if showDrinksWeightFields is defined else item.isDrinksContainer %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <span class="govuk-caption-l">
@@ -19,31 +18,7 @@
     </span>
 
     {% set weightHeading = "How much ‘" ~ itemName ~ "’ have you sold in " ~ reportingPeriod ~ "?" %}
-    {% set weightTotalLabel = "Total weight and number of items" if drinksWeightFields else "Total weight" %}
 
-    {% if drinksWeightFields %}
-    {% set weightTotalHtml %}
-      {{ govukInput({
-        id: "weight-total",
-        name: "weight-total",
-        label: { text: "Total weight" },
-        classes: "govuk-input--width-10",
-        suffix: { text: "kg" },
-        inputmode: "decimal",
-        spellcheck: false,
-        value: data['weight-total']
-      }) }}
-      {{ govukInput({
-        id: "weight-units-count-total",
-        name: "weight-units-count",
-        label: { text: "Total number of ‘" ~ itemName ~ "’" },
-        classes: "govuk-input--width-10",
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data['weight-units-count']
-      }) }}
-    {% endset %}
-    {% else %}
     {% set weightTotalHtml %}
       {{ govukInput({
         id: "weight-total",
@@ -56,7 +31,6 @@
         value: data['weight-total']
       }) }}
     {% endset %}
-    {% endif %}
 
     {% set weightUnitHtml %}
       <div class="govuk-form-group">
@@ -102,12 +76,6 @@
       }) }}
     {% endset %}
 
-    {% if drinksWeightFields %}
-      {% set totalWeightChecked = data['weight-mode'] == 'total' %}
-    {% else %}
-      {% set totalWeightChecked = data['weight-mode'] != 'unit' %}
-    {% endif %}
-
     <form method="POST" action="/3r/pom/report-creator/v4/packaging-weight-answer">
       {{ govukRadios({
         name: "weight-mode",
@@ -123,8 +91,8 @@
         items: [
           {
             value: "total",
-            text: weightTotalLabel,
-            checked: totalWeightChecked,
+            text: "Total weight",
+            checked: data['weight-mode'] != 'unit',
             conditional: { html: weightTotalHtml }
           },
           {
