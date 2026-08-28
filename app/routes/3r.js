@@ -4326,6 +4326,13 @@ function v4NormaliseSelectedIndexes (value) {
   return list.map(function (v) { return parseInt(v, 10) }).filter(function (n) { return !isNaN(n) })
 }
 
+function v4ApplySingleItemAndSave (req, items, applyFn) {
+  if (items.length !== 1) return false
+  applyFn(items[0])
+  req.session.data['v4-items'] = items
+  return true
+}
+
 // Form fields can arrive as arrays when the same name appears twice (e.g. conditional
 // reveals). String(['', '5000']) becomes ',5000' — strip leading commas / pick a value.
 function v4ReadNumericField (value) {
@@ -4359,6 +4366,20 @@ function v4ReadWeight (data) {
     weightUnits: '',
     weightMode: 'total'
   }
+}
+
+function v4ReadWeightInput (req) {
+  var data = req.session.data || {}
+  var body = req.body || {}
+  var merged = {}
+  ;['weight-mode', 'weight-total', 'weight-per-unit', 'weight-units-count', 'weight-unit'].forEach(function (key) {
+    if (Object.prototype.hasOwnProperty.call(body, key)) {
+      merged[key] = body[key]
+    } else if (data[key] !== undefined) {
+      merged[key] = data[key]
+    }
+  })
+  return v4ReadWeight(merged)
 }
 
 function v4ClearWeightFields (req) {
@@ -4467,6 +4488,10 @@ function v4ItemHasComponents (item) {
   return !!(item && item.hasComponents && item.components && item.components.length)
 }
 
+function v4ShowsDrinksWeightFields (item) {
+  return !!(item && item.isDrinksContainer)
+}
+
 function v4HasWeightValue (weight) {
   if (weight === undefined || weight === null || weight === '') return false
   return true
@@ -4518,13 +4543,11 @@ function v4StartWeightForItem (req, res, idx) {
 }
 
 function v4ContinueAfterItemWeight (req, res) {
-  var items = v4EnsureItems(req)
-  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
-  var nextIdx = (isNaN(idx) ? 0 : idx) + 1
-  if (nextIdx < items.length) {
-    return v4StartMaterialForItem(req, res, nextIdx)
+  var nextIdx = v4FirstIncompletePackagingIndex(v4EnsureItems(req))
+  if (nextIdx < 0) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
-  return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  return v4StartMaterialForItem(req, res, nextIdx)
 }
 
 function v4ContinueAfterPackagingWeight (req, res) {
@@ -4545,6 +4568,12 @@ function v4ContinueAfterPackagingWeight (req, res) {
     }
   }
   delete req.session.data['v4-weight-comp-index']
+
+  if (!v4PackagingMaterialWeightComplete(item)) {
+    v4ClearWeightFields(req)
+    return res.redirect(`/${reportCreatorV4Base}/packaging-weight`)
+  }
+
   return v4ContinueAfterItemWeight(req, res)
 }
 
@@ -5217,9 +5246,10 @@ v4Post('drinks-containers-v2-answer', function (req, res) {
   var items = v4EnsureItems(req)
   var isYes = req.session.data['drinks-containers-any'] === 'yes'
   if (isYes) {
-    if (items.length === 1) {
-      items[0].isDrinksContainer = true
-      req.session.data['v4-items'] = items
+    if (v4ApplySingleItemAndSave(req, items, function (item) {
+      item.isDrinksContainer = true
+    })) {
+      return v4ContinueAfterDrinks(req, res)
     }
     return res.redirect(`/${reportCreatorV4Base}/which-drinks-containers`)
   }
@@ -5234,10 +5264,11 @@ v4Post('drinks-containers-v2-answer', function (req, res) {
 router.get('/pom/report-creator/v4/which-drinks-containers', function (req, res) {
   var items = v4EnsureItems(req)
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
-  items.forEach(function (item) {
-    if (item.drinksUnits) item.drinksUnits = v4ReadNumericField(item.drinksUnits)
-  })
-  req.session.data['v4-items'] = items
+  if (v4ApplySingleItemAndSave(req, items, function (item) {
+    item.isDrinksContainer = true
+  })) {
+    return v4ContinueAfterDrinks(req, res)
+  }
   var allSelected = items.length > 0 && items.every(function (item) { return item.isDrinksContainer })
   res.render(v4View('which-drinks-containers'), {
     items: items,
@@ -5254,12 +5285,7 @@ v4Post('which-drinks-containers-answer', function (req, res) {
   items.forEach(function (item, i) {
     var isDrinks = all || selected.indexOf(i) !== -1
     item.isDrinksContainer = isDrinks
-    if (isDrinks) {
-      var unitsField = all
-        ? (req.body['drinks-units-all-' + i] || req.body['drinks-units-' + i])
-        : (req.body['drinks-units-' + i] || req.body['drinks-units-all-' + i])
-      item.drinksUnits = v4ReadNumericField(unitsField)
-    } else {
+    if (!isDrinks) {
       delete item.drinksUnits
     }
   })
@@ -5272,6 +5298,12 @@ v4Get('own-cost-recycling')
 
 v4Post('own-cost-recycling-answer', function (req, res) {
   if (req.session.data['own-cost-recycling'] === 'yes') {
+    var items = v4EnsureItems(req)
+    if (v4ApplySingleItemAndSave(req, items, function (item) {
+      item.isOwnCostRecycling = true
+    })) {
+      return res.redirect(`/${reportCreatorV4Base}/commercial-waste`)
+    }
     return res.redirect(`/${reportCreatorV4Base}/which-own-cost-recycling`)
   }
   var items = v4EnsureItems(req)
@@ -5293,6 +5325,11 @@ v4Post('own-cost-recycling-answer', function (req, res) {
 router.get('/pom/report-creator/v4/which-own-cost-recycling', function (req, res) {
   var items = v4EnsureItems(req)
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  if (v4ApplySingleItemAndSave(req, items, function (item) {
+    item.isOwnCostRecycling = true
+  })) {
+    return res.redirect(`/${reportCreatorV4Base}/commercial-waste`)
+  }
   var allSelected = items.length > 0 && items.every(function (item) { return item.isOwnCostRecycling })
   res.render(v4View('which-own-cost-recycling'), {
     items: items,
@@ -5369,6 +5406,12 @@ v4DisposalTypeSteps.forEach(function (step, stepIndex) {
 
   v4Post(step.slug + '-answer', function (req, res) {
     if (req.session.data[step.sessionKey] === 'yes') {
+      var items = v4EnsureItems(req)
+      if (v4ApplySingleItemAndSave(req, items, function (item) {
+        item[step.itemFlag] = true
+      })) {
+        return v4RedirectAfterDisposalStep(req, res, stepIndex)
+      }
       return res.redirect(`/${reportCreatorV4Base}/` + step.whichSlug)
     }
     var items = v4EnsureItems(req)
@@ -5385,6 +5428,11 @@ v4DisposalTypeSteps.forEach(function (step, stepIndex) {
     }
     var items = v4EnsureItems(req)
     if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+    if (v4ApplySingleItemAndSave(req, items, function (item) {
+      item[step.itemFlag] = true
+    })) {
+      return v4RedirectAfterDisposalStep(req, res, stepIndex)
+    }
     var allSelected = items.length > 0 && items.every(function (item) { return !!item[step.itemFlag] })
     res.render(v4View('which-packaging-disposal'), {
       items: items,
@@ -5415,6 +5463,14 @@ v4ActivitySteps.forEach(function (step) {
     if (v4SkipUnconfirmedActivity(req, res, step)) return
     var items = v4EnsureItems(req)
     if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+    if (v4ApplySingleItemAndSave(req, items, function (item) {
+      item.activity = step.value
+      if (step.value !== 'marketplace') {
+        delete item.websiteAddress
+      }
+    })) {
+      return v4RedirectAfterActivityStep(req, res, step)
+    }
     var allSelected = items.length > 0 && items.every(function (item) {
       return item.activity === step.value
     })
@@ -5758,10 +5814,13 @@ router.get('/pom/report-creator/v4/materials', function (req, res) {
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
   var idx = v4FirstIncompletePackagingIndex(items)
   if (idx < 0) {
-    idx = 0
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
   req.session.data['v4-current-item-index'] = idx
   var item = items[idx]
+  if (v4ItemHasMaterials(item) && !v4ItemHasWeight(item)) {
+    return v4StartWeightForItem(req, res, idx)
+  }
   res.render(v4View('materials'), {
     item: item,
     itemIndex: idx,
@@ -6119,11 +6178,13 @@ router.get('/pom/report-creator/v4/packaging-weight', function (req, res) {
   }
   if (target.weightUnits && !req.session.data['weight-units-count']) {
     req.session.data['weight-units-count'] = v4ReadNumericField(target.weightUnits)
-  } else if (!weighingComponent && item.isDrinksContainer && item.drinksUnits && !req.session.data['weight-units-count']) {
+  } else if (v4ShowsDrinksWeightFields(item) && item.drinksUnits && !req.session.data['weight-units-count']) {
     req.session.data['weight-units-count'] = v4ReadNumericField(item.drinksUnits)
   }
   if (target.weightMode) {
     req.session.data['weight-mode'] = target.weightMode
+  } else if (v4ShowsDrinksWeightFields(item)) {
+    delete req.session.data['weight-mode']
   } else if (!req.session.data['weight-mode']) {
     req.session.data['weight-mode'] = 'total'
   }
@@ -6139,8 +6200,10 @@ router.get('/pom/report-creator/v4/packaging-weight', function (req, res) {
   var settings = v4EnsureSettings(req)
   v4EnsureReportingPeriod(req.session.data, settings.producerSize)
   res.render(v4View('packaging-weight'), {
+    item: item,
     itemName: displayName,
     packagingName: item.name,
+    showDrinksWeightFields: v4ShowsDrinksWeightFields(item),
     progressCurrent: idx + 1,
     progressTotal: items.length,
     componentCurrent: componentCurrent,
@@ -6157,14 +6220,18 @@ v4Post('packaging-weight-answer', function (req, res) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
   var item = items[idx]
-  var weightMode = req.session.data['weight-mode'] === 'unit' ? 'unit' : 'total'
+  var weighingComponent = v4ItemHasComponents(item)
+  var body = req.body || {}
+  var weightModeRaw = body['weight-mode'] || req.session.data['weight-mode']
+  var weightMode = weightModeRaw === 'unit' ? 'unit' : 'total'
   req.session.data['weight-mode'] = weightMode
-  var weightUnit = String(req.session.data['weight-unit'] || 'g')
+  var weightUnit = String(body['weight-unit'] || req.session.data['weight-unit'] || 'g')
   if (weightUnit !== 'g') weightUnit = 'kg'
+  req.session.data['weight-unit'] = weightUnit
   var weight
   if (weightMode === 'unit' && weightUnit === 'g') {
-    var enteredPerUnitRaw = v4ReadNumericField(req.session.data['weight-per-unit'])
-    var unitsCountRaw = v4ReadNumericField(req.session.data['weight-units-count'])
+    var enteredPerUnitRaw = v4ReadNumericField(body['weight-per-unit'] || req.session.data['weight-per-unit'])
+    var unitsCountRaw = v4ReadNumericField(body['weight-units-count'] || req.session.data['weight-units-count'])
     var enteredPerUnit = parseFloat(enteredPerUnitRaw.replace(/,/g, '')) || 0
     var unitsCount = parseFloat(unitsCountRaw.replace(/,/g, '')) || 0
     var totalKg = Math.round((enteredPerUnit / 1000) * unitsCount * 1000000) / 1000000
@@ -6175,9 +6242,11 @@ v4Post('packaging-weight-answer', function (req, res) {
       weightMode: 'unit'
     }
   } else {
-    weight = v4ReadWeight(req.session.data)
+    weight = v4ReadWeightInput(req)
+    if (v4ShowsDrinksWeightFields(item)) {
+      weight.weightUnits = v4ReadNumericField(body['weight-units-count'] || req.session.data['weight-units-count'])
+    }
   }
-  var weighingComponent = v4ItemHasComponents(item)
   var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
   if (weighingComponent && (isNaN(cIdx) || cIdx < 0 || cIdx >= item.components.length)) {
     cIdx = 0
@@ -6516,6 +6585,13 @@ function v4ContinueAfterMedical (req, res) {
 v4Post('medical-products-answer', function (req, res) {
   if (req.session.data['medical-products'] === 'yes') {
     req.session.data['is-medical'] = true
+    var items = v4EnsureItems(req)
+    var selectable = items.filter(function (item) { return !v4ItemIsSelfManaged(item) })
+    if (selectable.length === 1) {
+      selectable[0].isMedical = true
+      req.session.data['v4-items'] = items
+      return res.redirect(`/${reportCreatorV4Base}/medical-required-red`)
+    }
     return res.redirect(`/${reportCreatorV4Base}/which-items-medical`)
   }
   req.session.data['is-medical'] = false
@@ -6547,6 +6623,12 @@ router.get('/pom/report-creator/v4/which-items-medical', function (req, res) {
     .filter(function (entry) { return !v4ItemIsSelfManaged(entry.item) })
   if (!selectableItems.length) {
     return v4ContinueAfterMedical(req, res)
+  }
+  if (selectableItems.length === 1) {
+    selectableItems[0].item.isMedical = true
+    req.session.data['v4-items'] = items
+    req.session.data['is-medical'] = true
+    return res.redirect(`/${reportCreatorV4Base}/medical-required-red`)
   }
   var allSelected = selectableItems.length > 0 && selectableItems.every(function (entry) {
     return entry.item.isMedical
@@ -6737,6 +6819,12 @@ v4Get('reusable')
 
 v4Post('reusable-answer', function (req, res) {
   if (req.session.data['reusable'] === 'yes') {
+    var items = v4EnsureItems(req)
+    if (v4ApplySingleItemAndSave(req, items, function (item) {
+      item.isReusable = true
+    })) {
+      return v4ContinueAfterReusable(req, res)
+    }
     return res.redirect(`/${reportCreatorV4Base}/which-items-reusable`)
   }
   var items = v4EnsureItems(req)
@@ -6750,6 +6838,12 @@ v4Post('reusable-answer', function (req, res) {
 router.get('/pom/report-creator/v4/which-items-reusable', function (req, res) {
   var items = v4EnsureItems(req)
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
+  if (v4ApplySingleItemAndSave(req, items, function (item) {
+    item.isReusable = true
+  })) {
+    req.session.data['reusable'] = 'yes'
+    return v4ContinueAfterReusable(req, res)
+  }
   var allSelected = items.length > 0 && items.every(function (item) { return item.isReusable })
   res.render(v4View('which-items-reusable'), {
     items: items,
