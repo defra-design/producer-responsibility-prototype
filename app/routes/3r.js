@@ -3153,8 +3153,7 @@ function v4SupplyDone (req) {
 }
 
 function v4UseDone (req) {
-  v4ApplyPackagingTypes(req)
-  v4AutoAssignDerivedClasses(req)
+  v4FinalizeDerivedClasses(req)
   var items = v4EnsureItems(req)
   if (!items.length) return false
   return items.every(function (item) {
@@ -4153,6 +4152,22 @@ function v4AutoAssignDerivedClasses (req) {
   req.session.data['v4-items'] = items
 }
 
+function v4FinalizeDerivedClasses (req) {
+  v4ApplyPackagingTypes(req)
+  v4AutoAssignDerivedClasses(req)
+  if (req.session.data['v4-class-journey-done'] !== true) return
+  var items = v4EnsureItems(req)
+  var changed = false
+  items.forEach(function (item) {
+    if (v4ItemPackagingClassResolved(item)) return
+    item.packagingClass = 'BLANK'
+    delete item.packagingFunction
+    item.packagingClassDerived = true
+    changed = true
+  })
+  if (changed) req.session.data['v4-items'] = items
+}
+
 function v4AutoAssignSingleOptionClasses (req) {
   return v4AutoAssignDerivedClasses(req)
 }
@@ -4166,6 +4181,8 @@ function v4PackagingClassComplete (items) {
 function v4ContinuePackagingClassJourney (req, res) {
   var items = v4EnsureItems(req)
   if (v4PackagingClassComplete(items)) {
+    req.session.data['v4-class-journey-done'] = true
+    v4FinalizeDerivedClasses(req)
     return v4ContinueAfterSupplyUse(req, res)
   }
   var stepIdx = parseInt(req.session.data['v4-class-step-index'], 10)
@@ -4178,10 +4195,13 @@ function v4ContinuePackagingClassJourney (req, res) {
     }
     stepIdx++
   }
+  req.session.data['v4-class-journey-done'] = true
+  v4FinalizeDerivedClasses(req)
   return v4ContinueAfterSupplyUse(req, res)
 }
 
 function v4StartPackagingClassJourney (req, res) {
+  delete req.session.data['v4-class-journey-done']
   v4ApplyPackagingTypes(req)
   v4AutoAssignDerivedClasses(req)
   req.session.data['v4-class-step-index'] = 0
