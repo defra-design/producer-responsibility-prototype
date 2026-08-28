@@ -5835,9 +5835,8 @@ router.get('/pom/report-creator/v4/materials', function (req, res) {
   var items = v4EnsureItems(req)
   if (!items.length) return res.redirect(`/${reportCreatorV4Base}/list-items`)
   var idx = v4FirstIncompletePackagingIndex(items)
-  if (idx < 0) {
-    return res.redirect(`/${reportCreatorV4Base}/task-list`)
-  }
+  // When every item is complete (e.g. task list "Completed" link), reopen at the first item
+  if (idx < 0) idx = 0
   req.session.data['v4-current-item-index'] = idx
   var item = items[idx]
   if (v4ItemHasMaterials(item) && !v4ItemHasWeight(item)) {
@@ -6029,6 +6028,211 @@ v4Post('component-material-answer', function (req, res) {
   return v4AdvanceAfterMaterial(req, res)
 })
 
+function v4TaskHrefForStatus (status, startHref, nextHref) {
+  if (status === 'cannot-start-yet' || status === 'not-required') return null
+  if (status === 'in-progress') return nextHref || startHref
+  return startHref
+}
+
+function v4WhichStepNeeded (req, yesKey, itemFlag) {
+  if (req.session.data[yesKey] !== 'yes') return false
+  var items = v4EnsureItems(req)
+  if (items.length <= 1) return false
+  return !items.some(function (item) { return !!item[itemFlag] })
+}
+
+function v4PackagingListStartHref () {
+  return '/' + reportCreatorV4Base + '/list-items'
+}
+
+function v4NextPackagingListHref (req) {
+  var base = '/' + reportCreatorV4Base
+  var items = v4EnsureItems(req)
+  if (!items.length) return base + '/list-items'
+
+  var hasComponentsAnswer = items.some(function (item) {
+    return item.hasComponents === true || item.hasComponents === false
+  })
+  if (hasComponentsAnswer) {
+    var needingComponents = items.findIndex(function (item) {
+      return item.hasComponents === true && (!item.components || !item.components.length)
+    })
+    if (needingComponents !== -1) {
+      req.session.data['v4-add-components-index'] = needingComponents
+      return base + '/add-components'
+    }
+    return base + '/items-summary'
+  }
+
+  var anyAnswer = req.session.data['any-separate-components']
+  if (anyAnswer !== 'yes' && anyAnswer !== 'no') return base + '/any-separate-components'
+  if (anyAnswer === 'yes') {
+    if (items.length === 1) {
+      req.session.data['v4-add-components-index'] = 0
+      return base + '/add-components'
+    }
+    return base + '/separate-components'
+  }
+  return base + '/items-summary'
+}
+
+function v4NextPackagingTypeHref (req) {
+  var base = '/' + reportCreatorV4Base
+  var items = v4EnsureItems(req)
+
+  if (v4IsSmallProducer(req)) {
+    var drinksAnySmall = req.session.data['drinks-containers-any']
+    if (drinksAnySmall !== 'yes' && drinksAnySmall !== 'no') return base + '/drinks-containers-v2'
+    if (v4WhichStepNeeded(req, 'drinks-containers-any', 'isDrinksContainer')) {
+      return base + '/which-drinks-containers'
+    }
+    return v4PackagingTypeHref(req)
+  }
+
+  var reusable = req.session.data['reusable']
+  if (reusable !== 'yes' && reusable !== 'no') return base + '/reusable'
+  if (v4WhichStepNeeded(req, 'reusable', 'isReusable')) return base + '/which-items-reusable'
+
+  var drinksAny = req.session.data['drinks-containers-any']
+  if (drinksAny !== 'yes' && drinksAny !== 'no') return base + '/drinks-containers-v2'
+  if (v4WhichStepNeeded(req, 'drinks-containers-any', 'isDrinksContainer')) {
+    return base + '/which-drinks-containers'
+  }
+
+  var ownCost = req.session.data['own-cost-recycling']
+  if (ownCost !== 'yes' && ownCost !== 'no') return base + '/own-cost-recycling'
+  if (v4WhichStepNeeded(req, 'own-cost-recycling', 'isOwnCostRecycling')) {
+    return base + '/which-own-cost-recycling'
+  }
+
+  for (var i = 0; i < v4DisposalTypeSteps.length; i++) {
+    var step = v4DisposalTypeSteps[i]
+    var answer = req.session.data[step.sessionKey]
+    if (answer !== 'yes' && answer !== 'no') return base + '/' + step.slug
+    if (v4WhichStepNeeded(req, step.sessionKey, step.itemFlag)) return base + '/' + step.whichSlug
+  }
+
+  return v4PackagingTypeHref(req)
+}
+
+function v4SupplyUseStartHref (req) {
+  var base = '/' + reportCreatorV4Base
+  var steps = v4GetConfirmedActivitySteps(req)
+  if (steps.length) return base + '/' + steps[0].slug
+  return base + '/packaging-class-start'
+}
+
+function v4NextPackagingClassHref (req) {
+  var base = '/' + reportCreatorV4Base
+  v4ApplyPackagingTypes(req)
+  var items = v4EnsureItems(req)
+  if (v4PackagingClassComplete(items)) return base + '/packaging-class-start'
+
+  var stepIdx = parseInt(req.session.data['v4-class-step-index'], 10)
+  if (isNaN(stepIdx) || stepIdx < 0) stepIdx = 0
+
+  while (stepIdx < v4PackagingClassSteps.length) {
+    var step = v4PackagingClassSteps[stepIdx]
+    var eligible = v4ItemsEligibleForClassCode(items, step.classCode)
+    if (!eligible.length) {
+      stepIdx++
+      continue
+    }
+    var answer = req.session.data[step.sessionKey]
+    if (answer === 'yes' && eligible.length > 1) return base + '/' + step.whichSlug
+    return base + '/' + step.slug
+  }
+
+  return base + '/packaging-class-start'
+}
+
+function v4NextSupplyUseHref (req) {
+  var base = '/' + reportCreatorV4Base
+  if (!v4SupplyDone(req)) {
+    var confirmed = v4GetConfirmedActivitySteps(req)
+    if (!confirmed.length) return base + '/packaging-class-start'
+    var items = v4EnsureItems(req)
+    var maxIdx = -1
+    items.forEach(function (item) {
+      if (!item.activity) return
+      var idx = confirmed.findIndex(function (step) { return step.value === item.activity })
+      if (idx > maxIdx) maxIdx = idx
+    })
+    var nextIdx = maxIdx + 1
+    if (nextIdx < 0) nextIdx = 0
+    if (nextIdx >= confirmed.length) nextIdx = confirmed.length - 1
+    return base + '/' + confirmed[nextIdx].slug
+  }
+  return v4NextPackagingClassHref(req)
+}
+
+function v4RecyclabilityStartHref (req) {
+  var base = '/' + reportCreatorV4Base
+  if (!v4AssessmentRequired(req)) return null
+  if (v4HasSelfManagedItems(req)) return base + '/self-managed-collection-source'
+  if (v4RecyclabilityRequired(req)) return base + '/medical-products'
+  return null
+}
+
+function v4NextRecyclabilityHref (req) {
+  var base = '/' + reportCreatorV4Base
+  if (!v4AssessmentRequired(req)) return null
+
+  if (v4HasSelfManagedItems(req) && !v4SelfManagedDone(req)) {
+    var source = req.session.data['self-managed-collection-source']
+    if (source !== 'from-consumers' && source !== 'on-site') {
+      return base + '/self-managed-collection-source'
+    }
+    if (!req.session.data['self-managed-nation-collected']) {
+      return base + '/self-managed-nation-collected'
+    }
+    var stayed = req.session.data['self-managed-stayed-in-nation']
+    if (stayed !== 'yes' && stayed !== 'no') {
+      return base + '/self-managed-stayed-in-nation'
+    }
+    if (stayed === 'no' && !req.session.data['self-managed-nation-sent']) {
+      return base + '/self-managed-nation-sent'
+    }
+    return base + '/self-managed-collection-source'
+  }
+
+  if (!v4RecyclabilityRequired(req)) return v4RecyclabilityStartHref(req)
+
+  var medical = req.session.data['medical-products']
+  if (medical !== 'yes' && medical !== 'no') return base + '/medical-products'
+  if (medical === 'yes') {
+    var selectableMedical = v4EnsureItems(req).filter(function (item) {
+      return !v4ItemIsSelfManaged(item)
+    })
+    if (selectableMedical.length > 1 && !selectableMedical.some(function (item) { return !!item.isMedical })) {
+      return base + '/which-items-medical'
+    }
+    var medicalRed = req.session.data['medical-required-red']
+    if (medicalRed !== 'yes' && medicalRed !== 'no') return base + '/medical-required-red'
+    if (medicalRed === 'yes') {
+      var redSelectable = v4MedicalRequiredRedSelectable(req)
+      if (redSelectable.length > 1 && !redSelectable.some(function (entry) {
+        return !!entry.item.medicalRequiredRed
+      })) {
+        return base + '/which-items-medical-required-red'
+      }
+    }
+  }
+
+  for (var i = 0; i < v4RamAssessmentSteps.length; i++) {
+    var step = v4RamAssessmentSteps[i]
+    var units = v4RamPackagingUnitsForStep(req, step)
+    if (!units.length) continue
+    var answer = req.session.data[step.sessionKey]
+    if (answer !== 'yes' && answer !== 'no') return base + '/' + step.slug
+    if (answer === 'yes' && units.length > 1 && !units.some(function (unit) { return !!unit.checked })) {
+      return base + '/' + step.whichSlug
+    }
+  }
+
+  return v4RecyclabilityStartHref(req)
+}
+
 function v4SectionTasks (req) {
   var items = v4EnsureItems(req)
   var base = '/' + reportCreatorV4Base
@@ -6076,6 +6280,11 @@ function v4SectionTasks (req) {
     return 'not-started'
   }
 
+  var packagingListStatus = status(packagingListDone, hasItems, confirmBusinessInfoDone)
+  var packagingTypeStatus = status(packagingTypeDone, packagingTypeStarted, packagingListDone)
+  var materialWeightStatus = status(materialWeightDone, materialWeightStarted, packagingTypeDone)
+  var supplyUseStatus = status(supplyUseDone, supplyUseStarted, materialWeightDone)
+
   return [
     {
       id: 'confirm-business-information',
@@ -6086,31 +6295,59 @@ function v4SectionTasks (req) {
     {
       id: 'packaging-list',
       name: 'Packaging list',
-      href: confirmBusinessInfoDone ? base + (hasItems ? '/items-summary' : '/list-items') : null,
-      status: status(packagingListDone, hasItems, confirmBusinessInfoDone)
+      href: v4TaskHrefForStatus(
+        packagingListStatus,
+        v4PackagingListStartHref(),
+        v4NextPackagingListHref(req)
+      ),
+      status: packagingListStatus
     },
     {
       id: 'packaging-type',
       name: 'Packaging type',
-      href: packagingListDone ? v4PackagingTypeHref(req) : null,
-      status: status(packagingTypeDone, packagingTypeStarted, packagingListDone)
+      href: packagingListDone
+        ? v4TaskHrefForStatus(
+          packagingTypeStatus,
+          v4PackagingTypeHref(req),
+          v4NextPackagingTypeHref(req)
+        )
+        : null,
+      status: packagingTypeStatus
     },
     {
       id: 'material-and-weight',
       name: 'Packaging material and weight',
-      href: packagingTypeDone ? base + '/materials' : null,
-      status: status(materialWeightDone, materialWeightStarted, packagingTypeDone)
+      href: packagingTypeDone
+        ? v4TaskHrefForStatus(
+          materialWeightStatus,
+          base + '/materials',
+          base + '/materials'
+        )
+        : null,
+      status: materialWeightStatus
     },
     {
       id: 'supply-and-use',
       name: 'How you supply and use your packaging',
-      href: materialWeightDone ? v4SupplyUseHref(req) : null,
-      status: status(supplyUseDone, supplyUseStarted, materialWeightDone)
+      href: materialWeightDone
+        ? v4TaskHrefForStatus(
+          supplyUseStatus,
+          v4SupplyUseStartHref(req),
+          v4NextSupplyUseHref(req)
+        )
+        : null,
+      status: supplyUseStatus
     },
     {
       id: 'recyclability',
       name: 'Packaging recycling assessment',
-      href: materialWeightDone && assessmentRequired ? v4RecyclabilityHref(req) : null,
+      href: (materialWeightDone && supplyUseDone && assessmentRequired)
+        ? v4TaskHrefForStatus(
+          recyclabilityStatus,
+          v4RecyclabilityStartHref(req),
+          v4NextRecyclabilityHref(req)
+        )
+        : null,
       status: recyclabilityStatus
     }
   ].filter(function (task) {
