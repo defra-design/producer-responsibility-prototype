@@ -120,6 +120,12 @@
                     </dd>
                   </div>
                 {% endfor %}
+                {% if item.isDrinksContainer %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Units</dt>
+                    <dd class="govuk-summary-list__value">{{ item.drinksUnits or item.unitsDisplay or '—' }}</dd>
+                  </div>
+                {% endif %}
               {% else %}
                 <div class="govuk-summary-list__row">
                   <dt class="govuk-summary-list__key">Material</dt>
@@ -135,12 +141,12 @@
                   <dt class="govuk-summary-list__key">Weight</dt>
                   <dd class="govuk-summary-list__value">{% if item.weight %}{{ item.weight }} kg{% else %}—{% endif %}</dd>
                 </div>
-              {% endif %}
-              {% if item.unitsDisplay %}
-                <div class="govuk-summary-list__row">
-                  <dt class="govuk-summary-list__key">Units</dt>
-                  <dd class="govuk-summary-list__value">{{ item.unitsDisplay }}</dd>
-                </div>
+                {% if item.unitsDisplay %}
+                  <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">Units</dt>
+                    <dd class="govuk-summary-list__value">{{ item.unitsDisplay }}</dd>
+                  </div>
+                {% endif %}
               {% endif %}
               {% if item.selfManagedDisplay and item.selfManagedDisplay.applicable %}
                 <div class="govuk-summary-list__row">
