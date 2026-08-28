@@ -47,6 +47,17 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
 .head .n{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;background:var(--blue);color:#fff;border-radius:3px;padding:2px 7px;margin-bottom:6px}
 .head .sn{font-size:15px;font-weight:700;line-height:1.2}
 .head .doing{font-size:12px;color:rgba(255,255,255,.75);margin-top:5px;line-height:1.4}
+.head .s-status{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:3px}
+.s-status--paused{background:#fce3c8;color:#8a4b00}
+.s-status--external{background:#dfe3e7;color:#3d4650}
+.ucd .st{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px}
+.ucd .st--paused{background:#fce3c8;color:#8a4b00}
+.ucd .note{margin-top:9px;font-size:11.5px;line-height:1.5;color:#5c4a00;background:#fdf6e3;border:1px solid #f0e2b8;border-left:4px solid var(--amber);border-radius:0 5px 5px 0;padding:8px 10px}
+.ucd .note a{color:var(--blue)}
+.rm-c.paused{background:#d3d8de !important;opacity:.75}
+.rm-c.focus{background:repeating-linear-gradient(45deg,#ddd4f2,#ddd4f2 3px,#eee8fa 3px,#eee8fa 6px) !important}
+.rm-fn .pz{font-size:9px;font-weight:700;text-transform:uppercase;color:#8a4b00;background:#fce3c8;border-radius:3px;padding:0 5px;margin-left:5px}
+.rm-fn .fz{font-size:9px;font-weight:700;text-transform:uppercase;color:#4c2c92;background:#e0d7f5;border-radius:3px;padding:0 5px;margin-left:5px}
 
 .shot .lbl{background:#eef2f6}
 .shot .cell{padding:8px}
@@ -105,6 +116,7 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
   <span class="tchip"><span class="tdot" style="background:var(--t-liab)"></span>Manage Liabilities</span>
   <span class="tchip"><span class="tdot" style="background:var(--t-reex)"></span>RREPW</span>
   <span class="tchip"><span class="tdot" style="background:var(--t-bat)"></span>Batteries</span>
+  <span class="tchip"><span class="tdot" style="background:#6b7280"></span>DEFRA content (not this supplier)</span>
 </div>
 
 <div class="scroll"><div class="board" id="board"></div></div>
@@ -115,22 +127,26 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
 
 <script>
 const MONTHS=['Jun','Jul','Aug','Sep','Oct'];
-const TEAMS={acct:'Manage Account',subdata:'Submit Data',obl:'Meet Obligations',regtool:'Regulator Tooling',liab:'Manage Liabilities',reex:'RREPW',bat:'Batteries'};
-const TCOL={acct:'#1d70b8',subdata:'#28a197',obl:'#00703c',regtool:'#4c2c92',liab:'#b58840',reex:'#d53880',bat:'#85994b'};
+const TEAMS={acct:'Manage Account',subdata:'Submit Data',obl:'Meet Obligations',regtool:'Regulator Tooling',liab:'Manage Liabilities',reex:'RREPW',bat:'Batteries',content:'DEFRA content'};
+const TCOL={acct:'#1d70b8',subdata:'#28a197',obl:'#00703c',regtool:'#4c2c92',liab:'#b58840',reex:'#d53880',bat:'#85994b',content:'#6b7280'};
 const IMG = n => 'images/storyboard/stage' + n + '.jpeg';
 
 const STAGES=[
  {n:1,name:'Awareness',doing:'Understanding whether EPR applies to me',
-  ucd:[{team:'acct',t:'Focused, role-specific guidance with worked examples replaces dense static GOV.UK policy pages'},{team:'acct',t:'In-service signposting reduces avoidable helpdesk demand'}],
-  impact:'I know immediately whether I need to register',
-  measures:[{m:'Correctly self-identify obligation without contacting the helpdesk',target:'Target ≥ 80% · baseline to set',gds:'GDS 1'},{m:'Avoidable awareness-stage helpdesk contacts',target:'Down ~50% vs AS-IS',gds:'GDS 4'}],
-  teams:['acct'], roadmap:[], rmnote:'Served by guidance and content design — not a discrete epic; feeds the Eligibility Checker (Jul–Sep).'},
+  status:{label:'No delivery work',tone:'external'},
+  ucd:[{team:'content',t:'GOV.UK guidance for packaging has recently been improved by the DEFRA content team — the new guidance is vastly improved. This is not delivery work by this supplier.'}],
+  note:{t:'No user-centred design work in this stage by this delivery. Awareness is served by the improved GOV.UK guidance.'},
+  impact:'I understand my responsibilities from clearer GOV.UK guidance',
+  measures:[{m:'Producers who correctly self-identify their obligation from guidance',target:'Not measured by this delivery',gds:'GDS 1'}],
+  teams:['content'], roadmap:[], rmnote:'No delivery-team epic. Guidance owned and recently improved by the DEFRA content team.'},
 
  {n:2,name:'Eligibility',doing:'Confirming whether I am in scope',
-  ucd:[{team:'acct',t:'Interactive eligibility checker gives a definitive in-scope / out-of-scope decision with rationale'},{team:'acct',t:'Companies House check is in-service and automated — no manual lookup'}],
-  impact:'Out-of-scope outcomes are explicit — it closes the "is this even for me?" gap',
-  measures:[{m:'Eligibility-checker completion rate',target:'Target ≥ 90% of starters get a decision',gds:'GDS 4'},{m:'Scope-related support queries',target:'Down · baseline to set',gds:'GDS 2'}],
-  teams:['acct'], roadmap:[{team:'acct',name:'Eligibility Checker',start:1,end:4}]},
+  status:{label:'Paused',tone:'paused'},
+  ucd:[{team:'acct',t:'Suitability checker (previously the "interactive eligibility checker") — an in-service in-scope / out-of-scope decision with rationale.',status:'Paused'}],
+  note:{t:'A live version was taken offline. Regulators raised concern about false positives — telling producers they need not register when they might — and the legal ramifications. Deprioritised; a 3Rs-era prototype exists. Recent GOV.UK guidance changes may mean it needs revisiting, if still needed.',link:'https://eaflood.atlassian.net/jira/core/projects/WCE/list?jql=project%20%3D%20WCE%20ORDER%20BY%20Rank&selectedIssue=WCE-44',linkText:'WCE-44'},
+  impact:'Intended (paused): out-of-scope outcomes are explicit, closing the "is this even for me?" gap',
+  measures:[{m:'Suitability-checker completion rate',target:'On hold — checker paused',gds:'GDS 4'}],
+  teams:['acct'], roadmap:[{team:'acct',name:'Suitability checker',start:1,end:4,paused:true}]},
 
  {n:3,name:'Authentication & account creation',doing:'Setting up an account and proving who I am',
   ucd:[{team:'acct',t:'Defra ID replaces fragmented logins (NPWD, packaging EPR, WEEE) — one identity for life'},{team:'acct',t:'In-service delegation with an audit trail replaces the LIT-10397 paper form'},{team:'acct',t:'Approved-person legal accountability surfaced clearly'}],
@@ -151,10 +167,11 @@ const STAGES=[
   teams:['acct','subdata','obl','regtool','bat'], roadmap:[{team:'acct',name:'Delegates & compliance schemes',start:2,end:4},{team:'subdata',name:'Register for an obligation year (CDP)',start:0,end:4}]},
 
  {n:6,name:'Registration & data submission',doing:'Registering and submitting my packaging data',
-  ucd:[{team:'subdata',t:'Registration pre-filled from account reference data — confirm, never re-key'},{team:'subdata',t:'Real-time validation replaces the post-upload error-XLSX cycle'},{team:'subdata',t:'Multi-channel (improved CSV and web form) replaces Excel-as-only-interface'},{team:'liab',t:'GOV.UK Pay and an explicit "application complete" confirmation'}],
+  ucd:[{team:'subdata',t:'Registration pre-filled from account reference data — confirm, never re-key'},{team:'subdata',t:'Real-time validation replaces the post-upload error-XLSX cycle'},{team:'subdata',t:'Multi-channel (improved CSV and web form) replaces Excel-as-only-interface'},{team:'liab',t:'GOV.UK Pay and an explicit "application complete" confirmation'},{team:'regtool',t:'Automating compliance checks on registration and H1/H2 packaging-data submissions — standard cases clear automatically so regulators focus on exceptions'}],
+  note:{t:'Compliance is the delivery bottleneck. Regulator Tooling is streamlining and automating compliance of standard registrations and H1/H2 submissions, so they clear without manual review — freeing regulators for the exceptions and getting producers faster decisions.'},
   impact:'Our ERP submits directly. No spreadsheet prep, and I know it landed',
-  measures:[{m:'First-time submission success rate',target:'Target ≥ 85% pass validation first try',gds:'GDS 4'},{m:'Validation-error resubmission rate',target:'Down vs AS-IS error cycle',gds:'GDS 11'}],
-  teams:['subdata','regtool','liab'], roadmap:[{team:'subdata',name:'Report packaging data (CDP)',start:0,end:4,launch:4},{team:'subdata',name:'Calculate registration & submission fees',start:0,end:3}]},
+  measures:[{m:'First-time submission success rate',target:'Target ≥ 85% pass validation first try',gds:'GDS 4'},{m:'Registrations & H1/H2 submissions auto-cleared without manual regulator review',target:'Target: majority auto-cleared · baseline to set',gds:'GDS 14'},{m:'Validation-error resubmission rate',target:'Down vs AS-IS error cycle',gds:'GDS 11'}],
+  teams:['subdata','regtool','liab'], roadmap:[{team:'subdata',name:'Report packaging data (CDP)',start:0,end:4,launch:4},{team:'subdata',name:'Calculate registration & submission fees',start:0,end:3},{team:'regtool',name:'Single producer view (R3)',start:0,end:4},{team:'regtool',name:'Automate registration & H1/H2 submission compliance',start:2,end:4,focus:true}]},
 
  {n:7,name:'Meet obligations',doing:'Seeing what I owe and meeting my obligations',
   ucd:[{team:'obl',t:'Real-time obligation position replaces year-end manual reconciliation'},{team:'liab',t:'Predicted disposal fees give a forward view — was opaque'},{team:'obl',t:'PRN / PERN reconciliation handled in-service'},{team:'liab',t:'Notice of Liability workflow is in-service with a structured audit trail'}],
@@ -181,9 +198,12 @@ function strip(f){
   for(let i=0;i<5;i++){
     const on = i>=f.start && i<=f.end;
     const lz = (f.launch===i) ? '<span class="lz">🚀</span>' : '';
-    cells += '<div class="rm-c'+(on?' on':'')+'" style="'+(on?'background:'+TCOL[f.team]:'')+'">'+lz+'</div>';
+    const extra = f.paused?' paused':(f.focus?' focus':'');
+    const bg = (on && !f.paused && !f.focus) ? 'background:'+TCOL[f.team] : '';
+    cells += '<div class="rm-c'+(on?' on':'')+extra+'" style="'+bg+'">'+lz+'</div>';
   }
-  return '<div class="rm-feat"><div class="rm-fn">'+f.name+'</div><div class="rm-strip">'+cells+'</div></div>';
+  const pill = f.paused?'<span class="pz">Paused</span>':(f.focus?'<span class="fz">Focus</span>':'');
+  return '<div class="rm-feat"><div class="rm-fn">'+f.name+pill+'</div><div class="rm-strip">'+cells+'</div></div>';
 }
 function build(){
   const head=['<div class="lane head"><div class="lbl"><div class="lt">Stage</div><div class="ls">end-to-end journey</div></div>'];
@@ -194,9 +214,10 @@ function build(){
   const rm  =['<div class="lane rm"><div class="lbl l-rm"><div class="lt">On the roadmap</div><div class="ls">who is building it · Jun–Oct</div></div>'];
 
   STAGES.forEach(s=>{
-    head.push('<div class="cell"><span class="n">Stage '+s.n+'</span><div class="sn">'+s.name+'</div><div class="doing">'+s.doing+'</div></div>');
+    head.push('<div class="cell"><span class="n">Stage '+s.n+'</span><div class="sn">'+s.name+'</div><div class="doing">'+s.doing+'</div>'+(s.status?'<div class="s-status s-status--'+s.status.tone+'">'+s.status.label+'</div>':'')+'</div>');
     shot.push('<div class="cell"><a href="'+IMG(s.n)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+IMG(s.n)+'" alt="Storyboard: '+s.name+'"></a></div>');
-    ucd.push('<div class="cell"><div class="chips">'+s.ucd.map(u=>'<div class="chip" style="--tc:'+TCOL[u.team]+'">'+u.t+'<br>'+teamTag(u.team)+'</div>').join('')+'</div></div>');
+    const noteHTML = s.note ? '<div class="note">'+s.note.t+(s.note.link?' <a href="'+s.note.link+'" target="_blank" rel="noopener">'+s.note.linkText+' →</a>':'')+'</div>' : '';
+    ucd.push('<div class="cell"><div class="chips">'+s.ucd.map(u=>'<div class="chip" style="--tc:'+TCOL[u.team]+'">'+u.t+'<br>'+teamTag(u.team)+(u.status?'<span class="st st--paused">⏸ '+u.status+'</span>':'')+'</div>').join('')+'</div>'+noteHTML+'</div>');
     imp.push('<div class="cell"><span class="quote">'+s.impact+'</span></div>');
     met.push('<div class="cell"><div class="chips">'+s.measures.map(m=>'<div class="chip"><div class="m-top"><span class="m">'+m.m+'</span><span class="gds">'+m.gds+'</span></div><div class="target">'+m.target+'</div></div>').join('')+'</div></div>');
     const rmbody = s.roadmap.length
