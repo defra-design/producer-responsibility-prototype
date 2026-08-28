@@ -1,7 +1,9 @@
 {% extends "layouts/3r.html" %}
 
+{% set periodLabel = reportingPeriod | replace(" (H2)", "") | replace(" (H1)", "") %}
+
 {% block pageTitle %}
-  How much ‘{{ itemName }}’ have you sold in {{ reportingPeriod }}? – {{ serviceName }} – GOV.UK
+  What’s the weight of ‘{{ itemName }}’ you have sold in {{ periodLabel }}? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -17,7 +19,7 @@
       Packaging {{ progressCurrent }} of {{ progressTotal }}{% if componentCurrent and componentTotal %}, component {{ componentCurrent }} of {{ componentTotal }}{% endif %}
     </span>
 
-    {% set weightHeading = "How much ‘" ~ itemName ~ "’ have you sold in " ~ reportingPeriod ~ "?" %}
+    {% set weightHeading = "What’s the weight of ‘" ~ itemName ~ "’ you have sold in " ~ periodLabel ~ "?" %}
 
     {% set weightTotalHtml %}
       {{ govukInput({
@@ -64,16 +66,6 @@
           }) }}
         </div>
       </div>
-
-      {{ govukInput({
-        id: "weight-units-count",
-        name: "weight-units-count",
-        label: { text: "Total number of ‘" ~ itemName ~ "’" },
-        classes: "govuk-input--width-10",
-        inputmode: "numeric",
-        spellcheck: false,
-        value: data['weight-units-count']
-      }) }}
     {% endset %}
 
     <form method="POST" action="/3r/pom/report-creator/v4/packaging-weight-answer">
@@ -97,7 +89,7 @@
           },
           {
             value: "unit",
-            text: "Weight per item and number of items",
+            text: "Weight per item",
             checked: data['weight-mode'] == 'unit',
             conditional: { html: weightUnitHtml }
           }
