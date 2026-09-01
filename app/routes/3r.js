@@ -2879,6 +2879,7 @@ var v4ViewFolders = {
   materials: 'packaging-material-and-weight',
   'material-type': 'packaging-material-and-weight',
   'packaging-weight': 'packaging-material-and-weight',
+  'packaging-number': 'packaging-material-and-weight',
   'drinks-units': 'packaging-material-and-weight',
   'component-material': 'packaging-material-and-weight',
   'component-weight': 'packaging-material-and-weight',
@@ -4346,18 +4347,26 @@ function v4ReadNumericField (value) {
   return String(raw == null ? '' : raw).trim().replace(/^,+/, '')
 }
 
+function v4ComputeUnitTotalKg (perUnitRaw, weightUnit, countRaw) {
+  var perUnitValue = v4ReadNumericField(perUnitRaw)
+  var countValue = v4ReadNumericField(countRaw)
+  if (!perUnitValue || !countValue) return ''
+  var perUnit = parseFloat(perUnitValue.replace(/,/g, '')) || 0
+  var count = parseFloat(countValue.replace(/,/g, '')) || 0
+  var total = (weightUnit === 'kg' ? perUnit : perUnit / 1000) * count
+  return String(Math.round(total * 1000000) / 1000000)
+}
+
 function v4ReadWeight (data) {
   var mode = data['weight-mode'] || 'total'
   if (mode === 'unit') {
     var perUnitRaw = v4ReadNumericField(data['weight-per-unit'])
-    var unitsRaw = v4ReadNumericField(data['weight-units-count'])
-    var perUnit = parseFloat(perUnitRaw.replace(/,/g, '')) || 0
-    var units = parseFloat(unitsRaw.replace(/,/g, '')) || 0
-    var total = Math.round(perUnit * units * 100) / 100
+    var countRaw = v4ReadNumericField(data['weight-units-count'])
+    var weightUnit = data['weight-unit'] === 'kg' ? 'kg' : 'g'
     return {
-      weight: String(total),
+      weight: v4ComputeUnitTotalKg(perUnitRaw, weightUnit, countRaw),
       weightPerUnit: perUnitRaw,
-      weightUnits: unitsRaw,
+      weightUnits: countRaw,
       weightMode: 'unit'
     }
   }
@@ -4498,6 +4507,17 @@ function v4HasWeightValue (weight) {
   return true
 }
 
+function v4TargetHasWeight (target) {
+  if (!target) return false
+  if (target.weightMode === 'unit') return v4HasWeightValue(target.weightPerUnit)
+  return v4HasWeightValue(target.weight)
+}
+
+function v4TargetHasItemCount (target) {
+  if (!target || target.weightMode !== 'unit') return true
+  return v4HasWeightValue(target.weightUnits)
+}
+
 function v4ItemHasDrinksUnits (item) {
   if (!item || !item.isDrinksContainer) return true
   return v4HasWeightValue(item.drinksUnits)
@@ -4505,17 +4525,22 @@ function v4ItemHasDrinksUnits (item) {
 
 function v4ItemHasWeight (item) {
   if (v4ItemHasComponents(item)) {
-    if (item.components.every(function (component) { return v4HasWeightValue(component.weight) })) {
-      return true
-    }
+    if (item.components.every(v4TargetHasWeight)) return true
     // Weights may have been saved on the parent item if the component index was missing
-    return v4HasWeightValue(item.weight)
+    return v4TargetHasWeight(item)
   }
-  return v4HasWeightValue(item.weight)
+  return v4TargetHasWeight(item)
+}
+
+function v4ItemHasItemCount (item) {
+  if (v4ItemHasComponents(item)) {
+    return item.components.every(v4TargetHasItemCount)
+  }
+  return v4TargetHasItemCount(item)
 }
 
 function v4PackagingMaterialWeightComplete (item) {
-  return v4ItemHasMaterials(item) && v4ItemHasWeight(item) && v4ItemHasDrinksUnits(item)
+  return v4ItemHasMaterials(item) && v4ItemHasWeight(item) && v4ItemHasItemCount(item) && v4ItemHasDrinksUnits(item)
 }
 
 function v4FirstIncompletePackagingIndex (items) {
@@ -4535,6 +4560,45 @@ function v4StartMaterialForItem (req, res, idx) {
   return res.redirect(`/${reportCreatorV4Base}/materials`)
 }
 
+function v4WeightContext (req) {
+  var items = v4EnsureItems(req)
+  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) return null
+  var item = items[idx]
+  var weighingComponent = v4ItemHasComponents(item)
+  var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
+  var target = item
+  var displayName = item.name
+  var componentCurrent = null
+  var componentTotal = null
+
+  if (weighingComponent) {
+    if (isNaN(cIdx) || cIdx < 0 || cIdx >= item.components.length) {
+      cIdx = 0
+      req.session.data['v4-weight-comp-index'] = 0
+    }
+    target = item.components[cIdx]
+    displayName = target.name
+    componentCurrent = cIdx + 1
+    componentTotal = item.components.length
+  } else {
+    delete req.session.data['v4-weight-comp-index']
+    cIdx = null
+  }
+
+  return {
+    items: items,
+    idx: idx,
+    item: item,
+    weighingComponent: weighingComponent,
+    cIdx: cIdx,
+    target: target,
+    displayName: displayName,
+    componentCurrent: componentCurrent,
+    componentTotal: componentTotal
+  }
+}
+
 function v4StartWeightForItem (req, res, idx) {
   var items = v4EnsureItems(req)
   var item = items[idx]
@@ -4546,6 +4610,26 @@ function v4StartWeightForItem (req, res, idx) {
     delete req.session.data['v4-weight-comp-index']
   }
   return res.redirect(`/${reportCreatorV4Base}/packaging-weight`)
+}
+
+function v4StartNumberForItem (req, res, idx) {
+  var items = v4EnsureItems(req)
+  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  var item = items[idx]
+  req.session.data['v4-current-item-index'] = idx
+  delete req.session.data['weight-units-count']
+  if (v4ItemHasComponents(item)) {
+    var cIdx = item.components.findIndex(function (component) {
+      return component.weightMode === 'unit' && !v4HasWeightValue(component.weightUnits)
+    })
+    if (cIdx < 0) cIdx = 0
+    req.session.data['v4-weight-comp-index'] = cIdx
+  } else {
+    delete req.session.data['v4-weight-comp-index']
+  }
+  return res.redirect(`/${reportCreatorV4Base}/packaging-number`)
 }
 
 function v4StartDrinksUnitsForItem (req, res, idx) {
@@ -4567,20 +4651,28 @@ function v4ContinueAfterItemWeight (req, res) {
 }
 
 function v4ContinueAfterPackagingWeight (req, res) {
-  var items = v4EnsureItems(req)
-  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
-  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+  var ctx = v4WeightContext(req)
+  if (!ctx) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
-  var item = items[idx]
+  var item = ctx.item
+
+  // Per-item weight needs a number of items/components before moving on
+  if (ctx.target.weightMode === 'unit' && !v4HasWeightValue(ctx.target.weightUnits)) {
+    return res.redirect(`/${reportCreatorV4Base}/packaging-number`)
+  }
 
   // More components still need a weight
   if (v4ItemHasComponents(item)) {
     var nextComp = -1
     for (var c = 0; c < item.components.length; c++) {
-      if (!v4HasWeightValue(item.components[c].weight)) {
+      if (!v4TargetHasWeight(item.components[c])) {
         nextComp = c
         break
+      }
+      if (!v4TargetHasItemCount(item.components[c])) {
+        req.session.data['v4-weight-comp-index'] = c
+        return res.redirect(`/${reportCreatorV4Base}/packaging-number`)
       }
     }
     if (nextComp !== -1) {
@@ -4593,7 +4685,7 @@ function v4ContinueAfterPackagingWeight (req, res) {
 
   // Drink containers need the dedicated units question after weight
   if (item.isDrinksContainer && !v4ItemHasDrinksUnits(item)) {
-    return v4StartDrinksUnitsForItem(req, res, idx)
+    return v4StartDrinksUnitsForItem(req, res, ctx.idx)
   }
 
   return v4ContinueAfterItemWeight(req, res)
@@ -5842,6 +5934,9 @@ router.get('/pom/report-creator/v4/materials', function (req, res) {
   if (v4ItemHasMaterials(item) && !v4ItemHasWeight(item)) {
     return v4StartWeightForItem(req, res, idx)
   }
+  if (v4ItemHasMaterials(item) && v4ItemHasWeight(item) && !v4ItemHasItemCount(item)) {
+    return v4StartNumberForItem(req, res, idx)
+  }
   if (v4ItemHasMaterials(item) && v4ItemHasWeight(item) && item.isDrinksContainer && !v4ItemHasDrinksUnits(item)) {
     return v4StartDrinksUnitsForItem(req, res, idx)
   }
@@ -6409,37 +6504,14 @@ v4Post('task-list-answer', function (req, res) {
 })
 
 router.get('/pom/report-creator/v4/packaging-weight', function (req, res) {
-  var items = v4EnsureItems(req)
-  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
-  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+  var ctx = v4WeightContext(req)
+  if (!ctx) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
-  var item = items[idx]
-  var weighingComponent = v4ItemHasComponents(item)
-  var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
-  var target = item
-  var displayName = item.name
-  var componentCurrent = null
-  var componentTotal = null
-
-  if (weighingComponent) {
-    if (isNaN(cIdx) || cIdx < 0 || cIdx >= item.components.length) {
-      cIdx = 0
-      req.session.data['v4-weight-comp-index'] = 0
-    }
-    target = item.components[cIdx]
-    displayName = target.name
-    componentCurrent = cIdx + 1
-    componentTotal = item.components.length
-  } else {
-    delete req.session.data['v4-weight-comp-index']
-  }
+  var target = ctx.target
 
   if (target.weightPerUnit && !req.session.data['weight-per-unit']) {
     req.session.data['weight-per-unit'] = v4ReadNumericField(target.weightPerUnit)
-  }
-  if (target.weightUnits && !req.session.data['weight-units-count']) {
-    req.session.data['weight-units-count'] = v4ReadNumericField(target.weightUnits)
   }
   if (target.weightMode) {
     req.session.data['weight-mode'] = target.weightMode
@@ -6458,26 +6530,25 @@ router.get('/pom/report-creator/v4/packaging-weight', function (req, res) {
   var settings = v4EnsureSettings(req)
   v4EnsureReportingPeriod(req.session.data, settings.producerSize)
   res.render(v4View('packaging-weight'), {
-    item: item,
-    itemName: displayName,
-    packagingName: item.name,
-    progressCurrent: idx + 1,
-    progressTotal: items.length,
-    componentCurrent: componentCurrent,
-    componentTotal: componentTotal,
+    item: ctx.item,
+    itemName: ctx.displayName,
+    packagingName: ctx.item.name,
+    progressCurrent: ctx.idx + 1,
+    progressTotal: ctx.items.length,
+    componentCurrent: ctx.componentCurrent,
+    componentTotal: ctx.componentTotal,
     reportingPeriod: req.session.data['v4-reporting-period'],
     weightUnit: target.weightUnit || req.session.data['weight-unit'] || 'g'
   })
 })
 
 v4Post('packaging-weight-answer', function (req, res) {
-  var items = v4EnsureItems(req)
-  var idx = parseInt(req.session.data['v4-current-item-index'], 10)
-  if (isNaN(idx) || idx < 0 || idx >= items.length) {
+  var ctx = v4WeightContext(req)
+  if (!ctx) {
     return res.redirect(`/${reportCreatorV4Base}/task-list`)
   }
-  var item = items[idx]
-  var weighingComponent = v4ItemHasComponents(item)
+  var item = ctx.item
+  var target = ctx.target
   var body = req.body || {}
 
   // Prefer freshly submitted fields so conditional radio values are not lost
@@ -6489,7 +6560,7 @@ v4Post('packaging-weight-answer', function (req, res) {
 
   var weightModeRaw = req.session.data['weight-mode']
   if (weightModeRaw !== 'unit' && weightModeRaw !== 'total') {
-    weightModeRaw = (req.session.data['weight-per-unit'] || req.session.data['weight-units-count']) ? 'unit' : 'total'
+    weightModeRaw = req.session.data['weight-per-unit'] ? 'unit' : 'total'
   }
   var weightMode = weightModeRaw === 'unit' ? 'unit' : 'total'
   req.session.data['weight-mode'] = weightMode
@@ -6497,60 +6568,93 @@ v4Post('packaging-weight-answer', function (req, res) {
   if (weightUnit !== 'g') weightUnit = 'kg'
   req.session.data['weight-unit'] = weightUnit
 
-  var weight
-  if (weightMode === 'unit' && weightUnit === 'g') {
-    var enteredPerUnitRaw = v4ReadNumericField(req.session.data['weight-per-unit'])
-    var unitsCountRaw = v4ReadNumericField(req.session.data['weight-units-count'])
-    var enteredPerUnit = parseFloat(enteredPerUnitRaw.replace(/,/g, '')) || 0
-    var unitsCount = parseFloat(unitsCountRaw.replace(/,/g, '')) || 0
-    var totalKg = Math.round((enteredPerUnit / 1000) * unitsCount * 1000000) / 1000000
-    weight = {
-      weight: String(totalKg),
-      weightPerUnit: enteredPerUnitRaw,
-      weightUnits: unitsCountRaw,
-      weightMode: 'unit'
-    }
-  } else {
-    weight = v4ReadWeight(req.session.data)
-  }
+  var weight = v4ReadWeight(req.session.data)
 
   // Do not save a blank weight and re-show the page (avoids a progress loop)
   if (!v4HasWeightValue(weight.weight) && weightMode === 'total') {
     return res.redirect(`/${reportCreatorV4Base}/packaging-weight`)
   }
-  if (weightMode === 'unit' && !v4HasWeightValue(weight.weightPerUnit) && !v4HasWeightValue(weight.weightUnits)) {
+  if (weightMode === 'unit' && !v4HasWeightValue(weight.weightPerUnit)) {
     return res.redirect(`/${reportCreatorV4Base}/packaging-weight`)
   }
 
-  var cIdx = parseInt(req.session.data['v4-weight-comp-index'], 10)
-  if (weighingComponent && (isNaN(cIdx) || cIdx < 0 || cIdx >= item.components.length)) {
-    cIdx = 0
-    req.session.data['v4-weight-comp-index'] = 0
+  if (weightMode === 'unit') {
+    var existingCount = target.weightUnits
+    target.weightPerUnit = weight.weightPerUnit
+    target.weightMode = 'unit'
+    target.weightUnit = weightUnit
+    if (v4HasWeightValue(existingCount)) {
+      target.weightUnits = existingCount
+      target.weight = v4ComputeUnitTotalKg(weight.weightPerUnit, weightUnit, existingCount)
+    } else {
+      target.weight = ''
+      delete target.weightUnits
+    }
+    req.session.data['v4-items'] = ctx.items
+    delete req.session.data['weight-units-count']
+    return res.redirect(`/${reportCreatorV4Base}/packaging-number`)
   }
 
-  if (weighingComponent) {
-    item.components[cIdx].weight = weight.weight
-    item.components[cIdx].weightPerUnit = weight.weightPerUnit
-    item.components[cIdx].weightUnits = weight.weightUnits
-    item.components[cIdx].weightMode = weight.weightMode
-    if (weightMode === 'unit') {
-      item.components[cIdx].weightUnit = weightUnit
-    } else {
-      delete item.components[cIdx].weightUnit
-    }
-  } else {
-    item.weight = weight.weight
-    item.weightPerUnit = weight.weightPerUnit
-    item.weightUnits = weight.weightUnits
-    item.weightMode = weight.weightMode
-    if (weightMode === 'unit') {
-      item.weightUnit = weightUnit
-    } else {
-      delete item.weightUnit
-    }
+  target.weight = weight.weight
+  target.weightMode = 'total'
+  delete target.weightPerUnit
+  delete target.weightUnits
+  delete target.weightUnit
+
+  req.session.data['v4-items'] = ctx.items
+  return v4ContinueAfterPackagingWeight(req, res)
+})
+
+router.get('/pom/report-creator/v4/packaging-number', function (req, res) {
+  var ctx = v4WeightContext(req)
+  if (!ctx) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  if (ctx.target.weightMode !== 'unit') {
+    return v4ContinueAfterPackagingWeight(req, res)
+  }
+  if (!v4HasWeightValue(ctx.target.weightPerUnit)) {
+    return res.redirect(`/${reportCreatorV4Base}/packaging-weight`)
   }
 
-  req.session.data['v4-items'] = items
+  if (ctx.target.weightUnits && !req.session.data['weight-units-count']) {
+    req.session.data['weight-units-count'] = v4ReadNumericField(ctx.target.weightUnits)
+  }
+
+  var settings = v4EnsureSettings(req)
+  v4EnsureReportingPeriod(req.session.data, settings.producerSize)
+  res.render(v4View('packaging-number'), {
+    item: ctx.item,
+    itemName: ctx.displayName,
+    progressCurrent: ctx.idx + 1,
+    progressTotal: ctx.items.length,
+    componentCurrent: ctx.componentCurrent,
+    componentTotal: ctx.componentTotal,
+    reportingPeriod: req.session.data['v4-reporting-period']
+  })
+})
+
+v4Post('packaging-number-answer', function (req, res) {
+  var ctx = v4WeightContext(req)
+  if (!ctx) {
+    return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  }
+  if (ctx.target.weightMode !== 'unit') {
+    return v4ContinueAfterPackagingWeight(req, res)
+  }
+
+  var count = v4ReadNumericField(
+    (req.body && req.body['weight-units-count']) || req.session.data['weight-units-count']
+  )
+  if (!v4HasWeightValue(count)) {
+    return res.redirect(`/${reportCreatorV4Base}/packaging-number`)
+  }
+
+  var weightUnit = ctx.target.weightUnit === 'kg' ? 'kg' : 'g'
+  ctx.target.weightUnits = count
+  ctx.target.weight = v4ComputeUnitTotalKg(ctx.target.weightPerUnit, weightUnit, count)
+  req.session.data['v4-items'] = ctx.items
+  delete req.session.data['weight-units-count']
   return v4ContinueAfterPackagingWeight(req, res)
 })
 
@@ -6567,8 +6671,14 @@ router.get('/pom/report-creator/v4/drinks-units', function (req, res) {
   if (!v4ItemHasMaterials(item) || !v4ItemHasWeight(item)) {
     return v4StartWeightForItem(req, res, idx)
   }
+  if (!v4ItemHasItemCount(item)) {
+    return v4StartNumberForItem(req, res, idx)
+  }
 
-  var existingUnits = item.drinksUnits || item.weightUnits || ''
+  var existingUnits = item.drinksUnits || ''
+  if (!existingUnits && item.weightMode !== 'unit') {
+    existingUnits = item.weightUnits || ''
+  }
   if (existingUnits && !req.session.data['drinks-units']) {
     req.session.data['drinks-units'] = v4ReadNumericField(existingUnits)
   }
@@ -6598,7 +6708,7 @@ v4Post('drinks-units-answer', function (req, res) {
     return res.redirect(`/${reportCreatorV4Base}/drinks-units`)
   }
   item.drinksUnits = units
-  if (!v4ItemHasComponents(item)) {
+  if (!v4ItemHasComponents(item) && item.weightMode !== 'unit') {
     item.weightUnits = units
   }
   req.session.data['v4-items'] = items

@@ -1,7 +1,9 @@
 {% extends "layouts/3r.html" %}
 
+{% set periodLabel = reportingPeriod | replace(" (H2)", "") | replace(" (H1)", "") %}
+
 {% block pageTitle %}
-  What is the total number of ‘{{ itemName }}’ have you sold in {{ reportingPeriod }}? – {{ serviceName }} – GOV.UK
+  What is the total number of ‘{{ itemName }}’ have you sold in {{ periodLabel }}? – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -21,7 +23,7 @@
         id: "drinks-units",
         name: "drinks-units",
         label: {
-          text: "What is the total number of ‘" + itemName + "’ have you sold in " + reportingPeriod + "?",
+          text: "What is the total number of ‘" + itemName + "’ have you sold in " + periodLabel + "?",
           isPageHeading: true,
           classes: "govuk-label--l"
         },
