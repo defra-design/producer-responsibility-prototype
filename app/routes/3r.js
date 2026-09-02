@@ -4759,7 +4759,7 @@ v4Get('how-to-classify')
 
 v4Post('how-to-classify-answer', function (req, res) {
   v4EnsureSettings(req)
-  return res.redirect(`/${reportCreatorV4Base}/confirm-your-business-information`)
+  return res.redirect(`/${reportCreatorV4Base}/task-list`)
 })
 
 var v4LargeReportingPeriods = [
@@ -5118,7 +5118,7 @@ v4Post('confirm-your-business-information-answer', function (req, res) {
   }
   req.session.data['v4-products-same-as-last'] = value
   req.session.data['v4-confirm-business-information-done'] = true
-  return res.redirect(`/${reportCreatorV4Base}/task-list`)
+  return res.redirect(`/${reportCreatorV4Base}/how-to-classify`)
 })
 
 var v4PackagingActivityQuestions = [
@@ -5192,7 +5192,7 @@ router.get(['/pom', '/pom/', '/pom/index'], function (req, res) {
 
 router.post(['/pom', '/pom/', '/pom/index'], function (req, res) {
   v4EnsureSettings(req)
-  return res.redirect(`/${reportCreatorV4Base}/how-to-classify`)
+  return res.redirect(`/${reportCreatorV4Base}/confirm-your-business-information`)
 })
 
 router.get('/pom/report-creator/v4/start', function (req, res) {
@@ -5201,7 +5201,7 @@ router.get('/pom/report-creator/v4/start', function (req, res) {
 
 router.post('/pom/report-creator/v4/start-answer', function (req, res) {
   v4EnsureSettings(req)
-  return res.redirect(`/${reportCreatorV4Base}/how-to-classify`)
+  return res.redirect(`/${reportCreatorV4Base}/confirm-your-business-information`)
 })
 
 router.get('/pom/report-creator/v4/list-items', function (req, res) {
