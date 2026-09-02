@@ -162,7 +162,7 @@ footer a { color:var(--g-blue); }
       <span class="stage-badge">03</span>
       <div>
         <h1>Authentication &amp; account creation — detailed blueprint</h1>
-        <p>TO-BE · EPR for Packaging · Stage 3 detail</p>
+        <p>TO-BE · EPR for Packaging · Stage 3 detail · account layer owned by the Manage Account (Defra ID) team</p>
       </div>
     </div>
     <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
@@ -188,6 +188,14 @@ footer a { color:var(--g-blue); }
   </div>
 </div>
 
+<!-- ══ HANDOVER NOTE ══ -->
+<div style="background:linear-gradient(180deg,#ecfdf5,#fff); border-bottom:1px solid #e5e7eb; padding:12px 20px 13px;">
+  <div style="max-width:1080px; display:flex; gap:11px; align-items:flex-start;">
+    <div style="flex-shrink:0; width:26px; height:26px; border-radius:6px; background:var(--stage); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;">↔</div>
+    <p style="font-size:13px; color:#0f172a; line-height:1.55;">This stage is <strong style="color:var(--stage-dark)">no longer built or owned inside Packaging EPR</strong>. Authentication and account creation are now delivered by the <strong>Manage Account (Defra ID)</strong> team in a separate repo, following the <strong>Manage Account pivot</strong> — the organisation record is set up as its <strong>own step before any service</strong>, as a <strong>Waste &amp; Circular Economy (W&amp;CE) account</strong>. Packaging simply <strong>inherits</strong> this layer and enrols on top of it. This view mirrors that team's current design — see the canonical <a href="../../CircularEconomy/DEFRA-ID_account-to-service_journey.html" style="color:var(--g-blue); font-weight:600;">account-to-service journey</a>.</p>
+  </div>
+</div>
+
 <!-- ══ LEGEND ══ -->
 <div class="legend">
   <span class="legend-label">Data row key</span>
@@ -203,128 +211,128 @@ footer a { color:var(--g-blue); }
   <!-- Step headers -->
   <div class="step-hdr">
     <div class="step-hdr-label"><span>Step →</span></div>
-    <div class="sh"><div class="sh-num">3.1</div><div class="sh-name">Start sign-in via Defra ID</div></div>
-    <div class="sh"><div class="sh-num">3.2</div><div class="sh-name">Set up sign-in &amp; Defra account</div></div>
-    <div class="sh"><div class="sh-num">3.3</div><div class="sh-name">Authenticate (MFA)</div></div>
-    <div class="sh"><div class="sh-num">3.4</div><div class="sh-name">Confirm organisation context</div></div>
-    <div class="sh"><div class="sh-num">3.5</div><div class="sh-name">Review organisation details</div><span class="sh-route" data-view="direct">Direct</span><span class="sh-route" data-view="scheme">Via CSO</span></div>
-    <div class="sh"><div class="sh-num">3.6</div><div class="sh-name">Provide / confirm approved person</div><span class="sh-route" data-view="direct">Direct</span><span class="sh-route" data-view="scheme">Via CSO</span></div>
-    <div class="sh"><div class="sh-num">3.7</div><div class="sh-name">Account ready</div></div>
+    <div class="sh"><div class="sh-num">3.1</div><div class="sh-name">Authenticate</div><span class="sh-route">GOV.UK One Login</span></div>
+    <div class="sh"><div class="sh-num">3.2</div><div class="sh-name">Create a Defra account</div><span class="sh-route">Personal identity</span></div>
+    <div class="sh"><div class="sh-num">3.3</div><div class="sh-name">Set up W&amp;CE organisation details</div><span class="sh-route">New step · the pivot</span></div>
+    <div class="sh"><div class="sh-num">3.4</div><div class="sh-name">Approved person &amp; contact</div><span class="sh-route" data-view="direct">Direct</span><span class="sh-route" data-view="scheme">Via CSO</span></div>
+    <div class="sh"><div class="sh-num">3.5</div><div class="sh-name">Check answers &amp; submit</div><span class="sh-route">No approval, no wait</span></div>
+    <div class="sh"><div class="sh-num">3.6</div><div class="sh-name">W&amp;CE account ready</div><span class="sh-route">Services listed</span></div>
+    <div class="sh"><div class="sh-num">3.7</div><div class="sh-name">Add EPR Packaging</div><span class="sh-route">Inherits the record</span></div>
   </div>
 
   <!-- LANE: Producer action (DIRECT view) -->
   <div class="lane lane-action" data-view="direct">
-    <div class="lane-lbl"><div class="lane-lbl-t">Producer action</div><div class="lane-lbl-s">direct producer · service UI</div></div>
-    <div class="cell"><div class="chip">Start sign-in — authenticate via the identity provider (<strong>Government Gateway</strong> today, <strong>GOV.UK One Login</strong> strategic); Defra ID recognises the one identity across every Defra service</div></div>
-    <div class="cell"><div class="chip">Create sign-in if new (One Login: <strong>email → verify code → password → MFA → mobile</strong>), then set up <strong>Your Defra account</strong> — choose account type (<strong>Individual / Business</strong>), name, telephone &amp; address; reusable for life</div></div>
-    <div class="cell"><div class="chip">Sign in securely — MFA available, no legacy 6-digit PIN</div></div>
-    <div class="cell"><div class="chip">Confirm which organisation you're acting for (multi-org users select)</div></div>
-    <div class="cell"><div class="chip">Review organisation details — pre-filled from Companies House; confirm or correct</div></div>
-    <div class="cell"><div class="chip">Provide / confirm the approved person — see the legal accountability the role carries</div></div>
-    <div class="cell"><div class="chip">Account ready — enrol <strong>EPR Packaging</strong> from "Your services"; on enrolment Packaging EPR inherits identity, organisation &amp; roles (nothing re-keyed). The same account also serves Batteries and future regimes</div></div>
+    <div class="lane-lbl"><div class="lane-lbl-t">Producer action</div><div class="lane-lbl-s">direct producer · W&amp;CE account UI</div></div>
+    <div class="cell"><div class="chip"><strong>Sign in with GOV.UK One Login</strong> — new: email → <strong>verify by code</strong> → password → choose MFA (SMS / authenticator) → add mobile → verify. Returning: sign in + MFA. One Login holds <strong>only email, password &amp; MFA</strong></div></div>
+    <div class="cell"><div class="chip">Create a <strong>Defra account</strong> — accept T&amp;Cs, choose <strong>who you're using the service for</strong> (yourself / business / representative), give your name, whether you live in the UK, and your address (postcode lookup). Check your answers → create. Reusable for life</div></div>
+    <div class="cell"><div class="chip">Told, in as many words, that you are setting up a <strong>Waste &amp; Circular Economy account</strong> — details shared across every W&amp;CE service. Answer screening (charity? reprocessing/exporting? site nations), then the organisation: <strong>Companies House?</strong> → enter the <strong>CRN</strong> → <strong>confirm</strong> the name &amp; registered address it pulls in; not on CH → enter them. Add trading name, and partners if a partnership</div></div>
+    <div class="cell"><div class="chip"><strong>Are you the approved person?</strong> — <strong>Yes:</strong> confirm your own name, email &amp; telephone, give your role &amp; job title. <strong>No:</strong> name someone else (name, email, role) — they are <strong>invited by email</strong> to confirm, and you then give your own contact details</div></div>
+    <div class="cell"><div class="chip"><strong>Check your answers</strong> — organisation, approved person &amp; contact in one place, each changeable; values from Defra ID or Companies House shown without a change link. Submit — the account is <strong>set up there and then, no approval, no wait</strong>, so the step lengthens the journey but does not interrupt it</div></div>
+    <div class="cell"><div class="chip">Land straight in the <strong>W&amp;CE account</strong>, which lists the services available — <strong>Added</strong> / <strong>Not added</strong> — with organisation details in the account navigation, not inside any service</div></div>
+    <div class="cell"><div class="chip"><strong>Add EPR Packaging</strong> — the organisation record and approved person are shown <strong>to confirm, not retyped</strong> → accept the declaration → <strong>request to enrol is submitted</strong> for regulator approval. The same account also serves Batteries, ReEx and DWT</div></div>
   </div>
 
   <!-- LANE: Compliance scheme action (SCHEME view — primary actor) -->
   <div class="lane lane-cs" data-view="scheme">
     <div class="lane-lbl"><div class="lane-lbl-t">Compliance scheme</div><div class="lane-lbl-s">primary actor · delegated authority</div></div>
-    <div class="cell"><div class="chip">CSO staff sign in via Defra ID — same identity backbone, with a scheme / operator role</div></div>
-    <div class="cell"><div class="chip">CSO creates its Defra ID once; staff are added as users under the scheme organisation</div></div>
-    <div class="cell"><div class="chip">Authenticate with MFA; scheme-role permissions applied</div></div>
-    <div class="cell"><div class="chip">Select the scheme context; act for member producers under delegated authority</div></div>
-    <div class="cell"><div class="chip">Hold and maintain members' organisation reference data in CSO software; sync to the platform via API</div></div>
-    <div class="cell"><div class="chip">Record the approved person held for each member — accountability stays with the producer, not the CSO</div></div>
-    <div class="cell"><div class="chip">Scheme account ready — connected to member accounts via API delegation; reusable across regimes</div></div>
+    <div class="cell"><div class="chip">CSO staff sign in with <strong>GOV.UK One Login</strong> — same identity backbone, with a scheme / operator role</div></div>
+    <div class="cell"><div class="chip">CSO creates its own <strong>Defra account</strong> once; staff are added as users under the scheme organisation</div></div>
+    <div class="cell"><div class="chip">CSO sets up its own <strong>W&amp;CE account</strong>; for members it holds and maintains their organisation record in <strong>CSO software</strong> and syncs to the platform via API — the member's account still owns the record</div></div>
+    <div class="cell"><div class="chip">Records the approved person held for each member — <strong>accountability stays with the producer</strong>, not the CSO</div></div>
+    <div class="cell"><div class="chip">No account-level approval to wait on either — the account is complete on submit; regulatory decisions sit with the service registrations</div></div>
+    <div class="cell"><div class="chip">Scheme's W&amp;CE account ready — connected to member accounts via <strong>API delegation</strong>; reusable across regimes</div></div>
+    <div class="cell"><div class="chip">Adds / manages EPR Packaging on behalf of members under delegated authority; the member record is confirmed, not re-keyed</div></div>
   </div>
 
   <!-- LANE: Large producer → CSO feed (SCHEME view) -->
   <div class="lane lane-lp" data-view="scheme">
     <div class="lane-lbl"><div class="lane-lbl-t">Large producer → CSO</div><div class="lane-lbl-s">what the producer does in the CSO's software</div></div>
-    <div class="cell"><div class="chip">Producer keeps its own Defra ID / account — identity is never delegated away</div></div>
-    <div class="cell"><div class="chip">Creates its Defra ID once if it doesn't already have one</div></div>
-    <div class="cell"><div class="chip">Authenticates its own users with MFA</div></div>
-    <div class="cell"><div class="chip">Grants the CSO delegated authority to act on its behalf — time-bound, auditable</div></div>
-    <div class="cell"><div class="chip">Provides / updates its organisation details to the CSO; the CSO syncs them to the platform</div></div>
-    <div class="cell"><div class="chip">Names its own approved person — legal accountability cannot be transferred to the CSO</div></div>
-    <div class="cell"><div class="chip">Account ready; the CSO can now act on its behalf</div></div>
+    <div class="cell"><div class="chip">Producer keeps its own <strong>One Login</strong> and Defra account — identity is never delegated away</div></div>
+    <div class="cell"><div class="chip">Creates its Defra account once if it doesn't already have one</div></div>
+    <div class="cell"><div class="chip">Provides / updates its <strong>organisation details</strong> to the CSO; the CSO syncs them to the W&amp;CE record via API</div></div>
+    <div class="cell"><div class="chip">Names its own approved person — <strong>legal accountability cannot be transferred</strong> to the CSO</div></div>
+    <div class="cell"><div class="chip">Grants the CSO <strong>delegated authority</strong> to act on its behalf — time-bound, auditable; no account approval to wait on</div></div>
+    <div class="cell"><div class="chip">W&amp;CE account ready; the CSO can now act on its behalf</div></div>
+    <div class="cell"><div class="chip">Its EPR Packaging registration is submitted by the CSO under delegation; the producer's record is reused, never re-keyed</div></div>
   </div>
 
   <!-- LANE: User need -->
   <div class="lane lane-need">
     <div class="lane-lbl"><div class="lane-lbl-t">User need</div><div class="lane-lbl-s">assumption · producer / CSO</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"One identity that works across all my Defra services"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "One identity for my staff across every scheme operation"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"Set me up once, reusable for life"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Add and remove my staff without paper forms"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"Sign me in securely — no clunky PIN"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Strong auth I can trust for delegated access"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"Let me pick which organisation I'm acting for"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Switch between member organisations cleanly and auditably"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"Don't make me type what Companies House already holds"</div><div class="chip" data-view="scheme"><strong>Producer:</strong> "Let me maintain my details with my scheme, synced once"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"Be clear who is legally responsible for what"</div><div class="chip" data-view="scheme"><strong>Producer:</strong> "Keep legal accountability with me, even when my scheme reports"</div></div>
-    <div class="cell"><div class="chip" data-view="direct">"One account for packaging, batteries and future regimes"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Connect to a member's account quickly once they join"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Sign me in securely with one login — no clunky PIN"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "One identity for my staff across every scheme operation"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Set my identity up once, reusable for life"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Add and remove my staff without paper forms"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Give me one place for my organisation details, shared across services — and tell me that's what it is"</div><div class="chip" data-view="scheme"><strong>Producer:</strong> "Let me maintain my details with my scheme, synced once"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Be clear who is legally responsible for what, once for the organisation"</div><div class="chip" data-view="scheme"><strong>Producer:</strong> "Keep legal accountability with me, even when my scheme reports"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Don't gate my account behind an approval — let me carry on to what I came for"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "No account-level wait before I can act for a member"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"One place to see and add every service I'm entitled to"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Connect to a member's account quickly once they join"</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Don't make me re-type what the account already holds"</div><div class="chip" data-view="scheme"><strong>CSO:</strong> "Confirm the member record, don't re-key it, when adding a regime"</div></div>
   </div>
 
   <!-- LANE: Frontstage / touchpoint -->
   <div class="lane lane-front">
     <div class="lane-lbl"><div class="lane-lbl-t">Frontstage</div><div class="lane-lbl-s" data-view="direct">what the producer sees</div><div class="lane-lbl-s" data-view="scheme">CSO software · API</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Defra ID sign-in page</div><div class="chip" data-view="scheme">Defra ID sign-in (CSO software may embed via SSO)</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Defra ID create-account journey</div><div class="chip" data-view="scheme">Defra ID create-account; scheme user-management screen</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Secure sign-in with MFA prompt</div><div class="chip" data-view="scheme">MFA; scheme-role permissions</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Organisation picker for multi-org users</div><div class="chip" data-view="scheme">Delegated-organisation switcher in CSO software / platform</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Organisation details screen — pre-filled from Companies House</div><div class="chip" data-view="scheme">Member-record screen in CSO software; Organisation API sync — no producer web form</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Approved-person screen with legal-responsibility surfacing</div><div class="chip" data-view="scheme">Approved person captured against the member; held in CSO software, synced via API</div></div>
-    <div class="cell"><div class="chip" data-view="direct">Account-ready confirmation → "Your services" / Waste &amp; CE dashboard → <strong>EPR Packaging</strong></div><div class="chip" data-view="scheme">API delegation handshake confirmation</div></div>
+    <div class="cell"><div class="chip" data-view="direct">GOV.UK One Login create / sign-in screens</div><div class="chip" data-view="scheme">One Login sign-in (CSO software may embed via SSO)</div></div>
+    <div class="cell"><div class="chip" data-view="direct">Defra account create journey — T&amp;Cs, who you're using it for, name, UK residence, address, check answers</div><div class="chip" data-view="scheme">Defra account create; scheme user-management screen</div></div>
+    <div class="cell"><div class="chip" data-view="direct">W&amp;CE organisation-details screens — screening, <strong>Companies House lookup</strong> against a CRN, trading name, partners</div><div class="chip" data-view="scheme">Member-record screen in CSO software; Organisation API sync — no producer web form</div></div>
+    <div class="cell"><div class="chip" data-view="direct">"Are you the approved person?" branch, with legal-responsibility surfacing; contact-details screen</div><div class="chip" data-view="scheme">Approved person captured against the member; held in CSO software, synced via API</div></div>
+    <div class="cell"><div class="chip" data-view="direct">One <strong>Check your answers</strong> (organisation, approved person, contact) → confirmation that carries straight on — <strong>no "await approval" state</strong></div><div class="chip" data-view="scheme">API delegation handshake confirmation</div></div>
+    <div class="cell"><div class="chip" data-view="direct">The <strong>W&amp;CE account</strong> — services grouped by regime with <strong>Added / Not added</strong> tags; organisation details in the account navigation</div><div class="chip" data-view="scheme">Delegated-organisation switcher in CSO software / platform</div></div>
+    <div class="cell"><div class="chip" data-view="direct">EPR Packaging enrol — organisation &amp; approved person shown to confirm (Change links) → declaration → "request to enrol submitted"</div><div class="chip" data-view="scheme">Member enrolment submitted under delegation via API</div></div>
   </div>
 
   <!-- LINE OF VISIBILITY -->
   <div class="lov">
     <div class="lov-lbl"><span>Line of visibility</span></div>
-    <div class="lov-body" data-view="direct">Above: Defra ID sign-in, organisation-details confirmation and approved-person screens. Below: identity verification, Companies House sync and shared producer-ID assignment.</div>
-    <div class="lov-body" data-view="scheme">Above: the CSO's own software and Defra ID sign-in — the producer never needs the platform UI. Below: identity verification, delegated-authority checks, Companies House sync and shared-ID assignment.</div>
+    <div class="lov-body" data-view="direct">Above: One Login sign-in, the Defra account journey, the W&amp;CE organisation-details and approved-person screens, and the account services list. Below: identity federation, Companies House lookup, W&amp;CE record assembly and shared producer-ID assignment.</div>
+    <div class="lov-body" data-view="scheme">Above: the CSO's own software and One Login sign-in — the producer never needs the platform UI. Below: identity federation, delegated-authority checks, Companies House lookup and shared-ID assignment.</div>
   </div>
 
   <!-- LANE: Backstage -->
   <div class="lane lane-back">
     <div class="lane-lbl"><div class="lane-lbl-t">Backstage</div><div class="lane-lbl-s">system &amp; regulator processing</div></div>
-    <div class="cell"><div class="chip">The identity provider (Government Gateway today / GOV.UK One Login strategic) authenticates the person and <strong>federates the verified identity</strong> into Defra ID — One Login holds only <strong>email + password + MFA</strong>; Defra ID owns identity, organisation &amp; roles</div></div>
-    <div class="cell"><div class="chip">New identity provisioned — reusable across all Defra services</div></div>
-    <div class="cell"><div class="chip">MFA enforced; session established; audit entry created</div></div>
-    <div class="cell"><div class="chip">Organisation memberships resolved; routed to the correct regulator (EA / SEPA / NRW / NIEA) by geography</div></div>
-    <div class="cell"><div class="chip">Companies House API cross-checks details; canonical organisation record assembled</div></div>
-    <div class="cell"><div class="chip">Approved-person record stored with legal-responsibility metadata</div></div>
-    <div class="cell"><div class="chip">Shared producer / operator ID assigned; PackUK can administer access roles where statutory powers require</div></div>
+    <div class="cell"><div class="chip"><strong>GOV.UK One Login</strong> authenticates the person and <strong>federates the verified identity</strong> into Defra ID — One Login holds only <strong>email + password + MFA</strong>; Defra ID owns the personal identity &amp; roles. MFA enforced; session established; audit entry created</div></div>
+    <div class="cell"><div class="chip">Defra account provisioned — the <strong>personal identity</strong>, reusable across all Defra services</div></div>
+    <div class="cell"><div class="chip">Companies House API validates the CRN and returns name, type &amp; registered address; the <strong>W&amp;CE organisation record is assembled</strong> and routed to the correct regulator (EA / SEPA / NRW / NIEA) by geography</div></div>
+    <div class="cell"><div class="chip">Approved-person record stored against the organisation with <strong>legal-responsibility metadata</strong>; an invitation is issued if someone else is named</div></div>
+    <div class="cell"><div class="chip">Record committed on submit — <strong>no assessment, no pending state</strong>. Nothing regulatory has been claimed, so there is nothing to approve at account level</div></div>
+    <div class="cell"><div class="chip">Shared producer / operator ID assigned; the account's service catalogue is resolved from entitlements</div></div>
+    <div class="cell"><div class="chip">Service enrolment routed to the regulator for a decision; PackUK can administer access roles where statutory powers require</div></div>
   </div>
 
   <!-- LANE: Platform & API -->
   <div class="lane lane-platform">
     <div class="lane-lbl"><div class="lane-lbl-t">Platform &amp; API</div><div class="lane-lbl-s">shared service contract</div></div>
-    <div class="cell"><div class="chip">Identity-provider integration (Government Gateway / GOV.UK One Login) — Defra ID abstracts the choice, so Packaging EPR is unaffected; single identity for life</div></div>
-    <div class="cell"><div class="chip">Identity service — provision once, reuse across regimes</div></div>
-    <div class="cell"><div class="chip">Authentication / MFA service; session + audit capture</div></div>
-    <div class="cell"><div class="chip">Organisation-membership service; geography-based regulator routing</div></div>
-    <div class="cell"><div class="chip">Companies House live-sync; Organisation service holds the canonical record (<code>GET /organisation</code>)</div></div>
-    <div class="cell"><div class="chip">Approved-person record with legal-responsibility metadata (<code>PATCH /organisation</code>)</div></div>
-    <div class="cell"><div class="chip">Shared producer / operator identifier — replaces fragmented BPRN / packaging ID / WEEE ID</div></div>
+    <div class="cell"><div class="chip">GOV.UK One Login integration + authentication / MFA; session &amp; audit capture. Defra ID abstracts the identity provider, so Packaging EPR is unaffected</div></div>
+    <div class="cell"><div class="chip">Identity service — provision the Defra account once, reuse across regimes</div></div>
+    <div class="cell"><div class="chip">Companies House lookup; <strong>W&amp;CE Organisation service</strong> holds the canonical record (<code>GET /organisation</code>); geography-based regulator routing</div></div>
+    <div class="cell"><div class="chip">Approved-person record with legal-responsibility metadata (<code>PATCH /organisation</code>); invitation service</div></div>
+    <div class="cell"><div class="chip">No account-approval workflow — the record is authoritative on write. Approval workflows live on the <strong>service enrolment</strong> APIs instead</div></div>
+    <div class="cell"><div class="chip">Entitlements / service-catalogue service — drives the <strong>Added / Not added</strong> list; shared producer / operator identifier replaces fragmented BPRN / packaging ID / WEEE ID</div></div>
+    <div class="cell"><div class="chip">Service-enrolment API (<code>POST /enrolment</code>) — Packaging EPR reads the W&amp;CE record; the CSO route uses <strong>delegated-authority</strong> tokens</div></div>
   </div>
 
   <!-- LANE: Data lifecycle -->
   <div class="lane lane-data">
     <div class="lane-lbl"><div class="lane-lbl-t">Data</div><div class="lane-lbl-s">identity &amp; reference capture</div></div>
-    <div class="cell"><div class="chip"><span class="db db-none">No change</span> sign-in only — no data written</div></div>
-    <div class="cell"><div class="chip"><span class="db db-new">New write</span> creates the Defra ID account — account type (Individual / Business), personal name, telephone &amp; reusable address — reusable for life</div></div>
-    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> authentication event + session recorded</div></div>
-    <div class="cell"><div class="chip"><span class="db db-ref">Ref read</span> reads organisation memberships to set the acting context</div></div>
-    <div class="cell"><div class="chip"><span class="db db-new">New write</span> WRITES the organisation registration reference data (canonical record) — captured once here</div></div>
-    <div class="cell"><div class="chip"><span class="db db-new">New write</span> WRITES the approved-person reference data with legal-responsibility metadata</div></div>
-    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> links identity ↔ organisation; assigns the shared producer / operator ID</div></div>
+    <div class="cell"><div class="chip"><span class="db db-none">No change</span> sign-in only — <strong>One Login owns</strong> email + password + MFA; no Defra data written</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> <strong>Defra ID owns</strong> the personal identity — account type (yourself / business / representative), name, UK residence, reusable address</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> <strong>W&amp;CE account owns</strong> — the organisation record is <strong>created here, deliberately, not as a by-product of a service</strong> (CRN → Companies House name/address, or entered; trading name; partners). This cell is the pivot</div></div>
+    <div class="cell"><div class="chip"><span class="db db-new">New write</span> <strong>W&amp;CE account owns</strong> the approved-person record + contact, with legal-responsibility metadata. <em>Seam: job title is service-specific, so it stays with the service, out of the shared record</em></div></div>
+    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> organisation record complete &amp; usable on submit — <strong>no pending state</strong>; nothing assesses the account</div></div>
+    <div class="cell"><div class="chip"><span class="db db-ref">Ref read</span> reads entitlements to build the services list; assigns the shared producer / operator ID</div></div>
+    <div class="cell"><div class="chip"><span class="db db-confirm">Confirm</span> service enrolment recorded — <strong>Service owns</strong> the operational data; regulator approval attaches to the registration, not the account</div></div>
   </div>
 
   <!-- LANE: Pain addressed → outcome -->
   <div class="lane lane-pain">
     <div class="lane-lbl"><div class="lane-lbl-t">Pain → outcome</div><div class="lane-lbl-s">what this step fixes</div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> multiple regime logins — NPWD, packaging, WEEE <span class="arrow">→</span> one Defra ID <span class="outcome-tag">Satisfaction</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> re-register from scratch per regime <span class="arrow">→</span> create once, reuse for life <span class="outcome-tag">VFM</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> static 6-digit PIN, no MFA <span class="arrow">→</span> secure sign-in with MFA <span class="outcome-tag">Waste crime</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> no clean multi-organisation handling <span class="arrow">→</span> organisation context picker <span class="outcome-tag">Satisfaction</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> manual CH lookups + re-typing <span class="arrow">→</span> pre-filled reference data captured once <span class="outcome-tag">VFM</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> approved-person accountability unclear (E-103) <span class="arrow">→</span> legal responsibility surfaced <span class="outcome-tag">Satisfaction</span></div></div>
-    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> fragmented IDs — BPRN / packaging / WEEE <span class="arrow">→</span> one shared ID across regimes <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> multiple regime logins &amp; a static 6-digit PIN <span class="arrow">→</span> one sign-in via GOV.UK One Login with MFA <span class="outcome-tag">Waste crime</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> re-register identity from scratch per regime <span class="arrow">→</span> create the Defra account once, reuse for life <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> organisation record built invisibly as a by-product of a service, no mental model for shared data <span class="arrow">→</span> a <strong>W&amp;CE account</strong> set up deliberately, before any service <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> approved-person accountability unclear (E-103), re-nominated per regime <span class="arrow">→</span> named once for the organisation, legal responsibility surfaced <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> unclear waits and account gating <span class="arrow">→</span> account complete on submit; approval sits with the service registration <span class="outcome-tag">Satisfaction</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> no home for shared organisation data <span class="arrow">→</span> the W&amp;CE account is the home; services listed Added / Not added <span class="outcome-tag">VFM</span></div></div>
+    <div class="cell"><div class="chip"><span class="pain-was">Was:</span> re-key org details + fragmented IDs (BPRN / packaging / WEEE) per regime <span class="arrow">→</span> add a service, confirm the record, one shared ID <span class="outcome-tag">VFM</span></div></div>
   </div>
 
 </div>
@@ -332,11 +340,16 @@ footer a { color:var(--g-blue); }
 <!-- ══ MENTAL MODEL (below the blueprint) ══ -->
 <div class="mm-wrap">
   <details class="mm">
-    <summary><span class="mm-tag">Mental model</span> How registration data is first captured</summary>
+    <summary><span class="mm-tag">Mental model</span> The Manage Account pivot — W&amp;CE account before any service</summary>
     <div class="mm-body">
-      <h3>Reference-data capture</h3>
-      <p>This mirrors the canonical <a href="../../CircularEconomy/DEFRA%20ID/DEFRA-ID_account-to-service_journey.html">Defra ID account-to-service journey</a> — the same <strong>identity provider → Your Defra account → organisation</strong> flow — but this is the <strong>packaging</strong> view: the account hands over into the <strong>EPR Packaging</strong> service (that journey uses ReEx as its example service; the account layer is identical and hands into whichever service the user enrols).</p>
-      <p>Stage 3 is where registration <strong>reference data is first captured</strong>. A producer signs in once with <strong>Defra ID</strong> and confirms its organisation details (from Companies House) and approved person — these become reference data, reused for every EPR submission and <strong>never re-keyed</strong>. Identity and legal accountability always stay with the producer: a compliance scheme can hold <strong>delegated authority</strong> and maintain member data in its own software (synced via API), but it cannot take over a producer's legal responsibility. One Defra ID and one shared producer ID work across packaging, batteries and future regimes. The <code>Data</code> row above shows, for every step, whether reference data is read, captured, or an identity link is recorded.</p>
+      <h3>The pivot</h3>
+      <p>This mirrors the canonical <a href="../../CircularEconomy/DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> owned by the <strong>Manage Account (Defra ID)</strong> team — the same <strong>One Login → Defra account → W&amp;CE organisation record</strong> flow — but this is the <strong>packaging</strong> view: the account hands over into the <strong>EPR Packaging</strong> service (that journey uses ReEx as its example service; the account layer is identical and hands into whichever service the user enrols).</p>
+      <div class="mm-body" style="margin:8px 0; background:#fff; border-color:#cbd5e1; border-left-color:#94a3b8;">
+        <p style="color:#475569;"><strong style="color:#334155;">Previously</strong>, the W&amp;CE organisation record was built <em>invisibly</em>, as a by-product of registering for a service, and a dashboard only appeared once a second service was added. That left the user with no mental model for data shared across services — a problem the moment they came to change it.</p>
+      </div>
+      <p><strong>Now the journey separates W&amp;CE data from service data.</strong> After One Login and the Defra account (identity), the user is asked to set up their <strong>W&amp;CE organisation details</strong> — organisation, approved person, contact — submits them, and carries <strong>straight on</strong> to the service they came for. The account is <strong>not approved</strong>: approval belongs to the service registrations that read it (an EPR registration can still need a regulator decision). The cost is a longer first run, not an interrupted one; the gain is a concept the user can hold — <strong>Waste &amp; Circular Economy is the system; EPR Packaging, Batteries, ReEx and DWT are services within it</strong>, all reading one organisation record.</p>
+      <h3>Who owns what</h3>
+      <p><strong>Defra ID</strong> owns identity &amp; proofing (One Login holds only email + password + MFA). The <strong>W&amp;CE account</strong> owns the organisation record, approved person and enrolments — reference data reused for every submission and <strong>never re-keyed</strong>. The <strong>Service</strong> owns operational data. Legal accountability always stays with the producer: a compliance scheme can hold <strong>delegated authority</strong> and maintain member data in its own software (synced via API), but cannot take over a producer's legal responsibility. Source: <code>insights/manage-account-pivot.md</code>.</p>
     </div>
   </details>
 </div>
@@ -344,7 +357,7 @@ footer a { color:var(--g-blue); }
 <footer>
   <strong>EPR for Packaging · Stage 3 detailed blueprint · TO-BE.</strong>
   Companion to the <a href="../TO-BE_epr_packaging_blueprint.html#blueprint">full TO-BE service blueprint</a> and the <a href="../../CircularEconomy/shared/capabilities.html">37-capability matrix</a>.
-  Steps mirror producer activities 3.1–3.7. Stage 3 is shared across all EPR services — the same Defra ID and account serve packaging, batteries, WEEE and future regimes. Use the <strong>View as</strong> toggle to switch between the direct-producer journey and the compliance-scheme (delegated authority) journey. Activities are illustrative TO-BE targets, not formal requirements. Producer user needs are assumptions pending direct producer UR.
+  <strong>This stage is owned by the Manage Account (Defra ID) team and built in a separate repo</strong> — the content here mirrors that team's current design (the Manage Account pivot) as captured in the <a href="../../CircularEconomy/DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, and is updated when that journey changes. The same W&amp;CE account serves packaging, batteries, ReEx, DWT and future regimes; Packaging EPR inherits it. Use the <strong>View as</strong> toggle to switch between the direct-producer journey and the compliance-scheme (delegated authority) journey. Activities are illustrative TO-BE targets, not formal requirements. Producer user needs are assumptions pending direct producer UR.
 </footer>
 
 <script>
