@@ -149,8 +149,12 @@ Commit the `.flow.json` + `.html` together as one small commit.
   library, but keep scenarios to ~4–8 screens for readability.
 - Element positions are recorded with the page scrolled to the top; below-fold
   buttons work because full-page screenshots share the same coordinate space.
-- `playwright` is a devDependency; run scripts from the repo root (or set
-  `NODE_PATH=<repo>/node_modules`).
+- `playwright` is a **local-only capture dependency — do NOT add it to
+  `package.json`**. This app deploys to Heroku, where a committed `playwright`
+  (dev)dependency triggers a browser-binary download at build time that bloats
+  the slug and breaks the release. Install it without touching the manifest:
+  `npm i --no-save playwright && npx playwright install chromium`. Run the
+  capture/build scripts from the repo root (or set `NODE_PATH=<repo>/node_modules`).
 - In-page interactions that don't navigate (tabs, accordions) can't be a
   `next` step — use `setup` actions to put a screen into the wanted state
   instead.
