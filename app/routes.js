@@ -26,6 +26,33 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Serve static files (images etc.) from the SD views directory
 router.use('/SD', express.static(path.join(__dirname, 'views/SD')));
 
+// Userflow diagrams index — lists every captured flow (reads flows/*.flow.json)
+const fs = require('fs')
+router.get(['/userflow-diagram', '/userflow-diagram/'], (req, res) => {
+  const flowsDir = path.join(__dirname, 'views/userflow-diagram/flows')
+  let flows = []
+  try {
+    flows = fs.readdirSync(flowsDir)
+      .filter(f => f.endsWith('.flow.json'))
+      .map(f => {
+        try {
+          const j = JSON.parse(fs.readFileSync(path.join(flowsDir, f), 'utf8'))
+          return {
+            slug: j.slug || f.replace('.flow.json', ''),
+            title: j.title || j.slug || f,
+            description: j.description || '',
+            intro: j.intro || '',
+            date: j.date || '',
+            scenarios: (j.scenarios || []).map(s => ({ name: s.name, steps: (s.steps || []).length }))
+          }
+        } catch (e) { return null }
+      })
+      .filter(Boolean)
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  } catch (e) {}
+  res.render('userflow-diagram/index', { flows })
+})
+
 // Mount version-specific routers with path prefixes
 router.use('/v2', require("./routes/v2.js"));
 router.use('/testing', require("./routes/testing.js"));

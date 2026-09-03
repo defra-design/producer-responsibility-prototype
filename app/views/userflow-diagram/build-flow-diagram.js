@@ -282,7 +282,7 @@ const html = `<!DOCTYPE html>
   <header class="govuk-header" data-module="govuk-header">
     <div class="govuk-header__container govuk-width-container">
       <div class="govuk-header__content">
-        <a href="/docs" class="govuk-header__link govuk-header__service-name">pEPR: Regulator capability</a>
+        <a href="/userflow-diagram" class="govuk-header__link govuk-header__service-name">Userflow diagrams</a>
       </div>
     </div>
   </header>
@@ -295,7 +295,7 @@ const html = `<!DOCTYPE html>
       </p>
     </div>
 
-    <a href="/docs" class="govuk-back-link">&larr; Documentation</a>
+    <a href="/userflow-diagram" class="govuk-back-link">&larr; All userflows</a>
 
     <main class="govuk-main-wrapper" id="main-content">
       <span class="govuk-caption-xl">Userflow diagram</span>
@@ -313,7 +313,7 @@ ${scenarioBlocks}
       <div class="govuk-footer__meta">
         <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
           <ul class="govuk-footer__inline-list">
-            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/docs">Documentation</a></li>
+            <li class="govuk-footer__inline-list-item"><a class="govuk-footer__link" href="/userflow-diagram">All userflows</a></li>
           </ul>
         </div>
       </div>
