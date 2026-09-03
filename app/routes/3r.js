@@ -2217,8 +2217,18 @@ router.post('/circular-economy/remove-service-confirm', function(request, respon
 // =====================================================
 
 router.post('/pom/packaging-report-method-answer', function(request, response) {
-    var packagingReportMethod = request.session.data['packaging-report-method']
-    
+    var packagingReportMethod = request.body['packaging-report-method']
+    var validChoices = ['upload-csv', 'create-new', 'update-last']
+
+    if (validChoices.indexOf(packagingReportMethod) === -1) {
+        request.session.data['error-packaging-report-method'] = true
+        delete request.session.data['packaging-report-method']
+        return response.redirect(`/${version}/pom/packaging-report-method`)
+    }
+
+    request.session.data['error-packaging-report-method'] = false
+    request.session.data['packaging-report-method'] = packagingReportMethod
+
     if (packagingReportMethod === 'upload-csv') {
         return response.redirect(`/${version}/pom/file-upload/v2/packaging-report-upload`)
     }

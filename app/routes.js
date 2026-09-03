@@ -23,6 +23,9 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Parse JSON bodies (prototype settings toggle posts application/json)
+router.use(express.json())
+
 // Serve static files (images etc.) from the SD views directory
 router.use('/SD', express.static(path.join(__dirname, 'views/SD')));
 
