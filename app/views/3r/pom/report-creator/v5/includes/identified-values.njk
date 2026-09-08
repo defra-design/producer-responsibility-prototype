@@ -1,0 +1,25 @@
+<aside class="app-identified-values" aria-label="Identified values">
+  <p class="govuk-body-s govuk-!-margin-bottom-1">
+    <a class="govuk-link" href="/3r/pom/report-creator/v5/packaging-list-northgate_6">Packaging scenario</a>
+  </p>
+  <p class="govuk-body-s govuk-!-margin-bottom-3">
+    <a class="govuk-link" href="/3r/pom/report-creator/v5/packaging-test-data-H2.csv">packaging-test-data-H2.csv</a>
+  </p>
+  <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Identified values</h2>
+  <p class="govuk-hint govuk-!-margin-bottom-3 govuk-!-font-size-14">Prototype only — values captured so far</p>
+  {% if v4IdentifiedValues and v4IdentifiedValues.length %}
+    {% for section in v4IdentifiedValues %}
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-1 govuk-!-font-size-16">{{ section.title }}</h3>
+      <dl class="app-identified-values__list">
+        {% for row in section.rows %}
+          <div class="app-identified-values__row">
+            <dt class="app-identified-values__key">{{ row.label }}</dt>
+            <dd class="app-identified-values__value{% if row.blank %} app-identified-values__value--blank{% endif %}">{{ row.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endfor %}
+  {% else %}
+    <p class="govuk-body-s govuk-!-margin-bottom-0">No values captured yet.</p>
+  {% endif %}
+</aside>

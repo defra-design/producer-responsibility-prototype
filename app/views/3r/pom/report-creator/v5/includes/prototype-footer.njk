@@ -1,0 +1,65 @@
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+{% if (GOVUKPrototypeKit.isDevelopment) %}
+  {% set footerItems = [
+    {
+      href: "/manage-prototype",
+      text: "Manage your prototype"
+    },
+    {
+      href: "/manage-prototype/clear-data",
+      text: "Clear data"
+    },
+    {
+      href: "#",
+      text: "Debug on",
+      attributes: {
+        id: "v4-debug-toggle"
+      }
+    }
+  ] %}
+{% else %}
+  {% set footerItems = [
+    {
+      href: "/manage-prototype/clear-data",
+      text: "Clear data"
+    },
+    {
+      href: "#",
+      text: "Debug on",
+      attributes: {
+        id: "v4-debug-toggle"
+      }
+    }
+  ] %}
+{% endif %}
+{{ govukFooter({
+  meta: {
+    items: footerItems,
+    visuallyHiddenTitle: "Footer links"
+  }
+}) }}
+<script>
+  (function () {
+    var storageKey = 'v4-identified-values-debug'
+    var panel = document.querySelector('.app-identified-values')
+    var toggle = document.getElementById('v4-debug-toggle')
+    if (!panel || !toggle) return
+
+    function isOn () {
+      return sessionStorage.getItem(storageKey) === 'on'
+    }
+
+    function applyState (on) {
+      panel.classList.toggle('app-identified-values--debug-on', on)
+      toggle.textContent = on ? 'Debug off' : 'Debug on'
+      sessionStorage.setItem(storageKey, on ? 'on' : 'off')
+    }
+
+    applyState(isOn())
+
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault()
+      applyState(!isOn())
+    })
+  })()
+</script>

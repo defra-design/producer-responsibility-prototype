@@ -1,0 +1,53 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Report your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Report your packaging data</h1>
+    <p class="govuk-body govuk-!-margin-bottom-7">You have completed {{ doneCount }} of {{ tasks.length }} sections.</p>
+
+    <ul class="govuk-task-list">
+      {% for task in tasks %}
+        {% set statusId = "task-" ~ task.id ~ "-status" %}
+        <li class="govuk-task-list__item{% if task.href %} govuk-task-list__item--with-link{% endif %}">
+          <div class="govuk-task-list__name-and-hint">
+            {% if task.href %}
+              <a class="govuk-link govuk-task-list__link" href="{{ task.href }}" aria-describedby="{{ statusId }}">
+                {{ task.name }}
+              </a>
+            {% else %}
+              <span class="govuk-task-list__link">{{ task.name }}</span>
+            {% endif %}
+          </div>
+          <div class="govuk-task-list__status" id="{{ statusId }}">
+            {% if task.status == 'completed' %}
+              <strong class="govuk-tag govuk-tag--green">Completed</strong>
+            {% elif task.status == 'in-progress' %}
+              <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+            {% elif task.status == 'not-required' %}
+              <strong class="govuk-tag govuk-tag--grey">Not required</strong>
+            {% elif task.status == 'cannot-start-yet' %}
+              <strong class="govuk-tag govuk-tag--grey">Cannot start yet</strong>
+            {% else %}
+              <strong class="govuk-tag govuk-tag--grey">Not started</strong>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <form method="POST" action="/3r/pom/report-creator/v5/task-list-answer">
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

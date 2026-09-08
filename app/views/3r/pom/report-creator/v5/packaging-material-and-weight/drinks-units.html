@@ -1,0 +1,40 @@
+{% extends "layouts/3r.html" %}
+
+{% set periodLabel = reportingPeriod | replace(" (H2)", "") | replace(" (H1)", "") %}
+
+{% block pageTitle %}
+  What is the total number of ‘{{ itemName }}’ have you sold in {{ periodLabel }}? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">
+      Packaging {{ progressCurrent }} of {{ progressTotal }}
+    </span>
+
+    <form method="POST" action="/3r/pom/report-creator/v5/packaging-material-and-weight/drinks-units-answer">
+      {{ govukInput({
+        id: "drinks-units",
+        name: "drinks-units",
+        label: {
+          text: "What is the total number of ‘" + itemName + "’ have you sold in " + periodLabel + "?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        classes: "govuk-input--width-10",
+        inputmode: "numeric",
+        spellcheck: false,
+        value: data['drinks-units']
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

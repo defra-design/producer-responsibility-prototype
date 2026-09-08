@@ -1,0 +1,64 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Your packaging report has been updated – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% set confirmationBannerHtml %}
+      <p class="govuk-notification-banner__heading">Your packaging report has been updated</p>
+      {{ govukButton({
+        text: "Download your packaging report",
+        href: "/3r/pom/report-creator/v5/download-packaging-report",
+        classes: "govuk-button--secondary govuk-!-margin-bottom-0",
+        attributes: {
+          download: v4DownloadFilename or "packagingReport.csv"
+        }
+      }) }}
+    {% endset %}
+    {{ govukNotificationBanner({
+      type: "success",
+      html: confirmationBannerHtml
+    }) }}
+
+    {% set isSmallProducer = (data['v4-producer-size'] or 'large') == 'small' %}
+    {% set confirmationNextItems = [] %}
+    {% if not isSmallProducer %}
+      {% set confirmationNextItems = (confirmationNextItems.push({
+        value: "review-estimated-obligations",
+        text: "Review your estimated obligations"
+      }), confirmationNextItems) %}
+    {% endif %}
+    {% set confirmationNextItems = (confirmationNextItems.push({
+      value: "save-and-add-more",
+      text: "Save and come back later"
+    }), confirmationNextItems) %}
+    {% set confirmationNextItems = (confirmationNextItems.push({
+      value: "submit-to-regulator",
+      text: "Check your answers, then submit your report"
+    }), confirmationNextItems) %}
+
+    <form method="POST" action="/3r/pom/report-creator/v5/confirmation-answer">
+      {{ govukRadios({
+        name: "confirmation-next",
+        idPrefix: "confirmation-next",
+        fieldset: {
+          legend: {
+            text: "What do you want to do next?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: confirmationNextItems
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

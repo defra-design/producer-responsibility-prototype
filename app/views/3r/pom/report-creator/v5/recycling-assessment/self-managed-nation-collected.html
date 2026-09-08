@@ -1,0 +1,53 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which UK nation do you collect the packaging from? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v5/recycling-assessment/self-managed-nation-collected-answer">
+      {{ govukRadios({
+        name: "self-managed-nation-collected",
+        idPrefix: "self-managed-nation-collected",
+        fieldset: {
+          legend: {
+            text: "Which UK nation do you collect the packaging from?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          {
+            value: "england",
+            text: "England",
+            checked: data['self-managed-nation-collected'] == 'england'
+          },
+          {
+            value: "wales",
+            text: "Wales",
+            checked: data['self-managed-nation-collected'] == 'wales'
+          },
+          {
+            value: "scotland",
+            text: "Scotland",
+            checked: data['self-managed-nation-collected'] == 'scotland'
+          },
+          {
+            value: "northern-ireland",
+            text: "Northern Ireland",
+            checked: data['self-managed-nation-collected'] == 'northern-ireland'
+          }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

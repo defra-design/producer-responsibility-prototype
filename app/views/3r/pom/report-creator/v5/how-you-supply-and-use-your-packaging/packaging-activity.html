@@ -1,0 +1,115 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Which activity describes how you supply ‘{{ itemName }}’? – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Item {{ progressCurrent }} of {{ progressTotal }}</span>
+
+    {% set activityHeading = "Which activity describes how you supply ‘" ~ itemName ~ "’?" %}
+
+    {% set marketplaceWebsiteHtml %}
+      {{ govukInput({
+        id: "website-address",
+        name: "website-address",
+        type: "url",
+        spellcheck: false,
+        autocomplete: "url",
+        label: { text: "Website address" },
+        value: data['website-address']
+      }) }}
+    {% endset %}
+
+    {% set registeredItems = [] %}
+    {% for activity in registeredActivityItems %}
+      {% if activity.conditional %}
+        {% set registeredItems = (registeredItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked,
+          conditional: { html: marketplaceWebsiteHtml }
+        }), registeredItems) %}
+      {% else %}
+        {% set registeredItems = (registeredItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked
+        }), registeredItems) %}
+      {% endif %}
+    {% endfor %}
+
+    {% set otherItems = [] %}
+    {% for activity in otherActivityItems %}
+      {% if activity.conditional %}
+        {% set otherItems = (otherItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked,
+          conditional: { html: marketplaceWebsiteHtml }
+        }), otherItems) %}
+      {% else %}
+        {% set otherItems = (otherItems.push({
+          value: activity.value,
+          text: activity.text,
+          hint: activity.hint,
+          checked: activity.checked
+        }), otherItems) %}
+      {% endif %}
+    {% endfor %}
+
+    {% set otherActivitiesHtml %}
+      <p class="govuk-body">You have not selected these regulated activities in your registration details. If you select them now, we will update your registration details before submitting them to the regulator.</p>
+      {{ govukRadios({
+        name: "packaging-activity",
+        idPrefix: "packaging-activity-other",
+        formGroup: {
+          classes: "govuk-!-margin-bottom-0"
+        },
+        items: otherItems
+      }) }}
+    {% endset %}
+
+    <form method="POST" action="/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/packaging-activity-answer">
+      {% if registeredItems.length %}
+        {{ govukRadios({
+          name: "packaging-activity",
+          idPrefix: "packaging-activity",
+          fieldset: {
+            legend: {
+              text: activityHeading,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: { text: "Select the activity that applies to this specific packaging item." },
+          items: registeredItems
+        }) }}
+      {% else %}
+        <h1 class="govuk-heading-l">{{ activityHeading }}</h1>
+        <p class="govuk-body">Select the activity that applies to this specific packaging item.</p>
+      {% endif %}
+
+      {% if otherItems.length %}
+        {{ govukDetails({
+          summaryText: "Other activities",
+          html: otherActivitiesHtml,
+          open: otherActivitiesOpen or not registeredItems.length
+        }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

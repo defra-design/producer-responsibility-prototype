@@ -1,0 +1,43 @@
+{% extends "layouts/3r.html" %}
+
+{% set whichHeading = "Which of your packaging is widely collected for recycling at the kerbside?" %}
+{% set whichSingle = packagingUnits | v5WhichSingle(whichHeading) %}
+
+{% block pageTitle %}
+  {{ whichSingle.pageHeading }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-widely-collected-kerbside-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v5/recycling-assessment/which-widely-collected-kerbside-answer">
+      {% set checkboxItems = [] %}
+      {% if not whichSingle.singleItemName %}
+        {% include "3r/pom/report-creator/v5/includes/which-none-all.njk" %}
+        {% for unit in packagingUnits %}
+          {% set checkboxItems = (checkboxItems.push({
+            value: unit.value,
+            text: unit.label,
+            checked: (not allSelected) and (not noneSelected) and unit.checked
+          }), checkboxItems) %}
+        {% endfor %}
+      {% endif %}
+      {% set fieldName = "widely-collected-kerbside-items" %}
+      {% set formGroupClasses = "app-which-widely-collected-kerbside-checkboxes" %}
+      {% set yesChecked = whichSingle.singleItemName and (not noneSelected) and (allSelected or packagingUnits[0].checked) %}
+      {% include "3r/pom/report-creator/v5/includes/which-question.njk" %}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

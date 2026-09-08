@@ -1,0 +1,66 @@
+{% extends "layouts/3r.html" %}
+
+{% set mainClasses = "govuk-main-wrapper--l" %}
+
+{% block pageTitle %}
+  {{ panelTitle }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% set isSmallProducer = (data['v4-producer-size'] or 'large') == 'small' %}
+    {% if isSmallProducer %}
+      {{ govukPanel({
+        titleText: panelTitle
+      }) }}
+    {% else %}
+      {{ govukPanel({
+        titleText: panelTitle,
+        html: panelBody
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">
+      We’ve sent your application to the regulator for approval. They will contact you if they need more information.
+    </p>
+    <p class="govuk-body">
+      You can <a class="govuk-link" href="/3r/dashboard-producer-3">view the status of your packaging report</a> from your dashboard.
+    </p>
+
+    {% if not isSmallProducer %}
+      {% set obligationsInsetHtml %}
+        <h2 class="govuk-heading-s">Understanding your packaging obligations</h2>
+        <p class="govuk-body">
+          Based on the data you've submitted, we can <a class="govuk-link" href="/3r/pom/file-upload/v2/estimated-obligations">estimate your packaging obligations</a>.
+        </p>
+        <p class="govuk-body govuk-!-margin-bottom-0">
+          Find out more about <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener noreferrer">packaging recycling notes (opens in new tab)</a>.
+        </p>
+      {% endset %}
+      {{ govukInsetText({
+        html: obligationsInsetHtml
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">
+      <a href="#" class="govuk-link">What did you think of this service?</a> (takes 30 seconds)
+    </p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "/3r/dashboard-producer-3"
+    }) }}
+  </div>
+</div>
+{% endblock %}

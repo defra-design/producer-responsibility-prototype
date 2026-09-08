@@ -6,7 +6,7 @@
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+  {% include (reportCreatorViewRoot or "3r/pom/report-creator/v5") ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -43,7 +43,7 @@
       <li>whether any of it has already been recycled</li>
     </ul>
 
-    <form method="POST" action="/3r/pom">
+    <form method="POST" action="{{ startContinueAction or '/3r/pom' }}">
       {{ govukButton({ text: "Continue" }) }}
     </form>
   </div>
