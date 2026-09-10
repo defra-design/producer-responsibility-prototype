@@ -9,7 +9,7 @@
 :root{
   --ink:#0b0c0c; --muted:#505a5f; --line:#d7dde2; --bg:#eceef0; --card:#fff;
   --blue:#1d70b8; --green:#00703c; --purple:#4c2c92; --amber:#b58840;
-  --t-acct:#1d70b8;--t-subdata:#28a197;--t-obl:#00703c;--t-regtool:#4c2c92;--t-liab:#b58840;--t-reex:#d53880;--t-bat:#85994b;
+  --t-acct:#1d70b8;--t-subdata:#28a197;--t-obl:#00703c;--t-regtool:#4c2c92;--t-liab:#b58840;--t-reex:#d53880;--t-bat:#85994b;--t-perf:#b14b00;
   --col:320px; --lbl:158px;
 }
 body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
@@ -64,6 +64,9 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
 .s-status--external{background:#dfe3e7;color:#3d4650}
 .ucd .st{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:1px}
 .ucd .st--paused{background:#fce3c8;color:#8a4b00}
+.ucd .st--live{background:#cce2d8;color:#00703c}
+.ucd .st--research{background:#d2e2f1;color:#144e81}
+.ucd .st--idea{background:#e6e1f2;color:#4c2c92}
 .ucd .note{margin-top:9px;font-size:11.5px;line-height:1.5;color:#5c4a00;background:#fdf6e3;border:1px solid #f0e2b8;border-left:4px solid var(--amber);border-radius:0 5px 5px 0;padding:8px 10px}
 .ucd .note a{color:var(--blue)}
 .rm-c.paused{background:#d3d8de !important;opacity:.75}
@@ -85,6 +88,9 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
 .impact .cell{background:#f4faf6}
 .impact .quote{font-size:13.5px;font-style:italic;font-weight:500;color:#0b3d24;line-height:1.5}
 .impact .quote::before{content:"\201C"} .impact .quote::after{content:"\201D"}
+.impact .q-who{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.impact .q-who.reg{margin-top:13px;padding-top:11px;border-top:1px dashed #cfe0d6;color:#4c2c92}
+.impact .quote.reg{color:#3b2470}
 
 .metric .chip{font-size:12px;line-height:1.4;padding:8px 10px;border-radius:5px;background:#f7f5fc;border-left:4px solid var(--purple);color:#2b1a55}
 .metric .m-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -146,6 +152,7 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
   <span class="tchip"><span class="tdot" style="background:var(--t-liab)"></span>Manage Liabilities</span>
   <span class="tchip"><span class="tdot" style="background:var(--t-reex)"></span>RREPW</span>
   <span class="tchip"><span class="tdot" style="background:var(--t-bat)"></span>Batteries</span>
+  <span class="tchip"><span class="tdot" style="background:var(--t-perf)"></span>Performance analysis (Analytics &amp; Insights)</span>
   <span class="tchip"><span class="tdot" style="background:#6b7280"></span>DEFRA content (not this supplier)</span>
 </div>
 
@@ -162,8 +169,8 @@ body{font-family:"GDS Transport",arial,sans-serif;background:var(--bg);color:var
 
 <script>
 const MONTHS=['Jun','Jul','Aug','Sep','Oct'];
-const TEAMS={acct:'Manage Account',subdata:'Submit Data',obl:'Meet Obligations',regtool:'Regulator Tooling',liab:'Manage Liabilities',reex:'RREPW',bat:'Batteries',content:'DEFRA content'};
-const TCOL={acct:'#1d70b8',subdata:'#28a197',obl:'#00703c',regtool:'#4c2c92',liab:'#b58840',reex:'#d53880',bat:'#85994b',content:'#6b7280'};
+const TEAMS={acct:'Manage Account',subdata:'Submit Data',obl:'Meet Obligations',regtool:'Regulator Tooling',liab:'Manage Liabilities',reex:'RREPW',bat:'Batteries',perf:'Performance analysis',content:'DEFRA content'};
+const TCOL={acct:'#1d70b8',subdata:'#28a197',obl:'#00703c',regtool:'#4c2c92',liab:'#b58840',reex:'#d53880',bat:'#85994b',perf:'#b14b00',content:'#6b7280'};
 const IMG = n => 'images/storyboard/stage' + n + '.jpeg';
 
 const STAGES=[
@@ -192,36 +199,39 @@ const STAGES=[
   teams:['acct','bat'], roadmap:[{team:'acct',name:'Re/Ex registration & organisation',start:0,end:1,launch:2},{team:'acct',name:'Waste Organisation Service',start:0,end:4}]},
 
  {n:4,name:'Waste & CE Manage Account',doing:'Seeing, adding and managing all my services in one place',
-  ucd:[{team:'acct',t:'One Manage Account view of every service the organisation holds, grouped by regime — EPR (packaging, batteries, tobacco), reprocessors & exporters (ReEx), and digital waste tracking (DWT)'},{team:'acct',t:'Add or remove a service in place, with a clear "Added / Not added" status per service — adding an EPR service is done here, an "add a service" pattern, not onboarding from scratch'},{team:'acct',t:'Choose and switch the compliance route (direct or compliance scheme) in-service and reversibly, per EPR service'},{team:'acct',t:'Reliable contact-detail sync across services — the producer never enters the same data twice'}],
+  ucd:[{team:'acct',t:'"Ask once, reuse everywhere" — mapping the common data services genuinely share, on Defra ID. Captured once at onboarding, reused at registration, submission and modify-your-collection, so producers stop re-entering what we already hold',status:'Prototype tested with 6 producers · findings due',tone:'research'},{team:'acct',t:'One Manage Account view of every service the organisation holds, grouped by regime — EPR (packaging, batteries, tobacco), reprocessors & exporters (ReEx), and digital waste tracking (DWT)'},{team:'acct',t:'Add or remove a service in place, with a clear "Added / Not added" status per service — adding an EPR service is done here, an "add a service" pattern, not onboarding from scratch'},{team:'acct',t:'Choose and switch the compliance route (direct or compliance scheme) in-service and reversibly, per EPR service'},{team:'acct',t:'Reliable contact-detail sync across services — the producer never enters the same data twice'}],
   impact:'One place to see, add and manage every service — I stop juggling portals',
   measures:[{m:'Services managed from the single account view',target:'Target ≥ 90% of tasks self-served here',gds:'GDS 2'},{m:'Self-serve scheme switches (no support contact)',target:'Target ≥ 80%',gds:'GDS 9'},{m:'Duplicate data-entry incidents',target:'Target zero',gds:'GDS 4'}],
-  note:{t:'Adding an EPR service (packaging, batteries, tobacco) and choosing the compliance route happens here — there is no longer a separate "EPR service setup" step; it has been merged into this view. ReEx and DWT services are added the same way.'},
+  note:{t:'Adding an EPR service (packaging, batteries, tobacco) and choosing the compliance route happens here — there is no longer a separate "EPR service setup" step; it has been merged into this view. ReEx and DWT services are added the same way. The shared-common-data prototype was tested with six producers last week; findings are being analysed.'},
   teams:['acct','subdata','bat'], roadmap:[{team:'acct',name:'Waste Organisation Service',start:0,end:4,launch:3},{team:'acct',name:'Service Enrollment',start:3,end:4},{team:'acct',name:'Delegates & compliance schemes',start:2,end:4}]},
 
  {n:5,img:6,name:'Registration & data submission',doing:'Registering and submitting my packaging data',
-  ucd:[{team:'subdata',t:'Registration pre-filled from account reference data — confirm, never re-key'},{team:'subdata',t:'Real-time validation replaces the post-upload error-XLSX cycle'},{team:'subdata',t:'Multi-channel (improved CSV and web form) replaces Excel-as-only-interface'},{team:'subdata',t:'Compliance-scheme submission channel configured up front (improved CSV first; API deferred)'},{team:'liab',t:'GOV.UK Pay and an explicit "application complete" confirmation'},{team:'regtool',t:'Automating compliance checks on registration and H1/H2 packaging-data submissions — standard cases clear automatically so regulators focus on exceptions'}],
-  note:{t:'Compliance is the delivery bottleneck. Regulator Tooling is streamlining and automating compliance of standard registrations and H1/H2 submissions, so they clear without manual review — freeing regulators for the exceptions and getting producers faster decisions.'},
-  impact:'Our ERP submits directly. No spreadsheet prep, and I know it landed',
-  measures:[{m:'First-time submission success rate',target:'Target ≥ 85% pass validation first try',gds:'GDS 4'},{m:'Registrations & H1/H2 submissions auto-cleared without manual regulator review',target:'Target: majority auto-cleared · baseline to set',gds:'GDS 14'},{m:'Validation-error resubmission rate',target:'Down vs AS-IS error cycle',gds:'GDS 11'}],
-  teams:['subdata','regtool','liab'], roadmap:[{team:'subdata',name:'Report packaging data (CDP)',start:0,end:4,launch:4},{team:'subdata',name:'Register for an obligation year (CDP)',start:0,end:4},{team:'subdata',name:'Calculate registration & submission fees',start:0,end:3},{team:'regtool',name:'Single producer view (R3)',start:0,end:4},{team:'regtool',name:'Automate registration & H1/H2 submission compliance',start:2,end:4,focus:true}]},
+  ucd:[{team:'subdata',t:'Registration pre-filled from account reference data — confirm, never re-key'},{team:'subdata',t:'Real-time validation replaces the post-upload error-XLSX cycle'},{team:'subdata',t:'Multi-channel (improved CSV and web form) replaces Excel-as-only-interface'},{team:'subdata',t:'Compliance-scheme submission channel configured up front (improved CSV first; API deferred)'},{team:'subdata',t:'Registration fees now render in under 10 seconds, not the previous ~1-hour wait. Fees data is gathered upstream in a new fees database instead of waiting on Synapse ingestion, and producer and regulator now calculate fees the same way.',status:'Live from 8 Sep',tone:'live'},{team:'subdata',t:'Reducing registrations submitted without an associated payment — a major cause of stalled applications; exploring a smoother handover to the regulator and nudging producers to keep organisation details up to date'},{team:'subdata',t:'The fees page itself tested as confusing, with general mistrust of the calculation. Sequencing decision: fix the wait first (shipped), revisit the interface next — the redesign is queued behind the speed fix',status:'Research → sequenced',tone:'research'},{team:'liab',t:'GOV.UK Pay and an explicit "application complete" confirmation'},{team:'regtool',t:'Automating compliance checks on registration and H1/H2 packaging-data submissions — standard cases clear automatically so regulators focus on exceptions'},{team:'regtool',t:'Nearly 60 EA compliance checks card-sorted with the team, then scored with compliance officers (effort, frequency) and a senior technical officer (strategic risk), and mapped on a 5×5 effort-by-value matrix to sequence which to automate first',status:'Scored with the people who run them',tone:'research'},{team:'regtool',t:'Reviewed with Submit Data to find the checks that can move left into validation on upload — so producers fix issues before they count, not after'}],
+  note:{t:'Sequencing is the story: fix the wait first, revisit the interface next. The 8 Sep release re-architects fee calculation so registration fees render in seconds not the ~1-hour wait, and reduces applications submitted without a payment — no interface change, a materially better experience. The fees-page redesign is queued behind it, because research found the page itself confusing with mistrust of the calculation. In parallel, Regulator Tooling scored nearly 60 EA checks with the people who run them and is working with Submit Data to move checks left into validation on upload.'},
+  impact:'I saw my fees in seconds, not an hour — so I finished and paid in one sitting. My registration went through first time, and I never got stuck in email back-and-forth with the regulator to sort it out',
+  impactReg:'As upfront validation removes the standard checks, the applications that reach me are the ones that genuinely need judgement — I spend my time on real compliance risk, not chasing formatting and payment errors',
+  measures:[{m:'Registration completed and paid in one sitting (task completion)',target:'Up · baseline to set',gds:'GDS 4'},{m:'Successful first-time registrations (pass validation, no rework)',target:'Target ≥ 85%',gds:'GDS 4'},{m:'Time to render registration fees after submission',target:'Under 10s, from over 1 hour · live 8 Sep',gds:'GDS 14'},{m:'Registrations submitted without an associated payment',target:'Target: sharply reduced · baseline to set',gds:'GDS 2'},{m:'Producer ↔ regulator back-and-forth per registration',target:'Down · baseline from helpdesk data',gds:'GDS 2'},{m:'Compliance checks needing manual regulator review',target:'~58% of EA checks are candidates to shift left · potential future reduction',gds:'GDS 14'},{m:'Validation-error resubmission rate',target:'Down vs AS-IS error cycle',gds:'GDS 11'}],
+  teams:['subdata','regtool','liab'], roadmap:[{team:'subdata',name:'Report packaging data (CDP)',start:0,end:4,launch:4},{team:'subdata',name:'Register for an obligation year (CDP)',start:0,end:4},{team:'subdata',name:'Reduce time to render fees (upstream fees DB)',start:2,end:3,launch:3,focus:true},{team:'subdata',name:'Calculate registration & submission fees',start:0,end:3},{team:'regtool',name:'Score & sequence compliance checks (5×5 matrix)',start:2,end:3,focus:true},{team:'regtool',name:'Automate registration & H1/H2 submission compliance',start:2,end:4,focus:true}]},
 
  {n:6,img:7,name:'Meet obligations',doing:'Seeing what I owe and meeting my obligations',
-  ucd:[{team:'obl',t:'Real-time obligation position replaces year-end manual reconciliation'},{team:'liab',t:'Predicted disposal fees give a forward view — was opaque'},{team:'obl',t:'PRN / PERN reconciliation handled in-service'},{team:'liab',t:'Notice of Liability workflow is in-service with a structured audit trail'}],
+  ucd:[{team:'obl',t:'Real-time obligation position replaces year-end manual reconciliation'},{team:'liab',t:'Predicted disposal fees give a forward view — was opaque'},{team:'obl',t:'PRN / PERN reconciliation handled in-service'},{team:'liab',t:'Notice of Liability workflow is in-service with a structured audit trail'},{team:'liab',t:'Run pages rebuilt as a clear step-by-step with a way back — the flow was wrong end to end, with the compliance year driven by a single dashboard dropdown',status:'Redesigned from research',tone:'research'},{team:'obl',t:'Simplify PRN: clearer obligations table; "Left to buy" replaces "outstanding" (which misleads); a new treatment for materials with obligations surfaced earlier; a Meet obligations timeline; PRN messaging carried through from Submit Data; correct GDS components (tags, summary lists)',status:'Ideas in validation',tone:'idea'}],
   impact:'I can see what I owe, and why, before the invoice lands',
   measures:[{m:'Producers who view their obligation before invoicing',target:'Target ≥ 80%',gds:'GDS 2'},{m:'Year-end reconciliation disputes',target:'Down · baseline to set',gds:'GDS 2'}],
+  note:{t:'Manage Liabilities has rebuilt the run pages from research. The Simplify PRN items are ideas in validation, not commitments — shown here to signal direction for the show-and-tell.'},
   teams:['obl','reex','liab','regtool'], roadmap:[{team:'obl',name:'Multi-year obligations & December waste (MVP)',start:1,end:3},{team:'obl',name:'Rebuild PRN pages on CDP',start:2,end:4},{team:'liab',name:'Modulation (RAM fee scenarios)',start:0,end:1,launch:1}]},
 
  {n:7,img:8,name:'Certification & assurance',doing:'Getting a decision and demonstrating compliance',
-  ucd:[{team:'regtool',t:'Digital determination and certificate replace email-based outcomes'},{team:'regtool',t:'Structured decision records with a full audit trail'},{team:'acct',t:'In-service messaging replaces email tennis; year-on-year comparison built in'}],
+  ucd:[{team:'regtool',t:'Digital determination and certificate replace email-based outcomes'},{team:'regtool',t:'Structured decision records with a full audit trail'},{team:'regtool',t:'Sequencing: build the compliance tool before the case-working tool — decoupling compliance from case management so the highest-value checks land first (an SLT ask to endorse)',status:'Position tentative',tone:'idea'},{team:'acct',t:'In-service messaging replaces email tennis; year-on-year comparison built in'}],
   impact:'I got a warning two weeks before the deadline — time to upload the PRNs',
   measures:[{m:'Decisions issued in-service (vs email)',target:'Target 100% digital determinations',gds:'GDS 13'},{m:'On-time compliance rate',target:'Up vs AS-IS baseline',gds:'GDS 2'}],
   teams:['regtool','liab','acct'], roadmap:[{team:'regtool',name:'Certificate / Statement of Compliance',start:0,end:4,launch:4},{team:'regtool',name:'Single producer view (R3)',start:0,end:4}]},
 
  {n:8,img:9,name:'Cross-cutting',doing:'The foundations that hold the whole service together',
-  ucd:[{team:'acct',t:'Shared producer / operator identity across regimes — no fragmented IDs'},{team:'regtool',t:'Devolved regulators get direct access with native data partitioning'},{team:'bat',t:'ESPR product passport built once as a horizontal capability'},{team:'regtool',t:'FOI / EIR / PQ handled in-service with a full audit trail'}],
-  impact:'Multi-regime obligors never re-enter the same information; devolved nations see their data directly',
-  measures:[{m:'Cross-regime data-reuse rate (information not re-entered)',target:'Target to set',gds:'GDS 13'},{m:'Devolved data-access latency',target:'Real-time vs email; more measures to define with policy & devolved partners',gds:'GDS 9'}],
-  teams:['acct','bat','regtool','subdata'], roadmap:[{team:'subdata',name:'Enable nation data reporting',start:0,end:1},{team:'reex',name:'Interim regulator data access',start:0,end:1,launch:1},{team:'acct',name:'Role-based access control (RBAC)',start:1,end:4}]},
+  ucd:[{team:'acct',t:'Shared producer / operator identity across regimes — no fragmented IDs'},{team:'regtool',t:'Devolved regulators get direct access with native data partitioning'},{team:'bat',t:'ESPR product passport built once as a horizontal capability'},{team:'regtool',t:'FOI / EIR / PQ handled in-service with a full audit trail'},{team:'perf',t:'Helpdesk evidence base — 300 EPR tickets sampled by hand (over 30% of volume) from ServiceNow, PII removed, AI-tagged to themes: real data on where the live service actually hurts, to test anecdote against and evidence prioritisation. Owned by the Analytics & Insights team',status:'Next: automate the pipeline',tone:'research'},{team:'perf',t:'Attitudinal survey for regulators — an anonymous baseline for how well today\'s tools and systems work, repeated over time to measure whether changes help; the benchmark for the regulator tooling work',status:'In development',tone:'idea'}],
+  impact:'Multi-regime obligors never re-enter the same information; devolved nations see their data directly — and we can see whether each change actually reduces the pain',
+  measures:[{m:'Cross-regime data-reuse rate (information not re-entered)',target:'Target to set',gds:'GDS 13'},{m:'Devolved data-access latency',target:'Real-time vs email; more measures to define with policy & devolved partners',gds:'GDS 9'},{m:'Support demand on improved journeys (helpdesk tickets by theme)',target:'Down where a change has shipped · from the helpdesk baseline',gds:'GDS 10'}],
+  note:{t:'Measurement is the backbone the show-and-tell rests on: helpdesk analysis (Analytics & Insights team) gives a baseline of real problems, and the regulator attitudinal survey — in development — sets a benchmark before the regulator tooling changes land.'},
+  teams:['acct','bat','regtool','subdata','perf'], roadmap:[{team:'subdata',name:'Enable nation data reporting',start:0,end:1},{team:'reex',name:'Interim regulator data access',start:0,end:1,launch:1},{team:'acct',name:'Role-based access control (RBAC)',start:1,end:4},{team:'perf',name:'Helpdesk analysis → automated pipeline',start:2,end:4,focus:true},{team:'perf',name:'Regulator attitudinal survey (baseline)',start:3,end:4,focus:true}]},
 ];
 
 function teamTag(k){return '<span class="team" style="--tc:'+TCOL[k]+'">'+TEAMS[k]+'</span>';}
@@ -251,8 +261,8 @@ function build(){
     const imgN = s.img || s.n;
     shot.push('<div class="cell'+IC+'"><a href="'+IMG(imgN)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+IMG(imgN)+'" alt="Storyboard: '+s.name+'"></a></div>');
     const noteHTML = s.note ? '<div class="note">'+s.note.t+(s.note.link?' <a href="'+s.note.link+'" target="_blank" rel="noopener">'+s.note.linkText+' →</a>':'')+'</div>' : '';
-    ucd.push('<div class="cell'+IC+'"><div class="chips">'+s.ucd.map(u=>'<div class="chip" style="--tc:'+TCOL[u.team]+'">'+u.t+'<br>'+teamTag(u.team)+(u.status?'<span class="st st--paused">⏸ '+u.status+'</span>':'')+'</div>').join('')+'</div>'+noteHTML+'</div>');
-    imp.push('<div class="cell'+IC+'"><span class="quote">'+s.impact+'</span></div>');
+    ucd.push('<div class="cell'+IC+'"><div class="chips">'+s.ucd.map(u=>'<div class="chip" style="--tc:'+TCOL[u.team]+'">'+u.t+'<br>'+teamTag(u.team)+(u.status?'<span class="st st--'+(u.tone||'paused')+'">'+({live:'🚀 ',paused:'⏸ ',research:'🔬 ',idea:'💡 '}[u.tone]||'⏸ ')+u.status+'</span>':'')+'</div>').join('')+'</div>'+noteHTML+'</div>');
+    imp.push('<div class="cell'+IC+'">'+(s.impactReg?'<div class="q-who">Producer</div>':'')+'<span class="quote">'+s.impact+'</span>'+(s.impactReg?'<div class="q-who reg">Regulator</div><span class="quote reg">'+s.impactReg+'</span>':'')+'</div>');
     met.push('<div class="cell'+IC+'"><div class="chips">'+s.measures.map(m=>'<div class="chip"><div class="m-top"><span class="m">'+m.m+'</span><span class="gds">'+m.gds+'</span></div><div class="target">'+m.target+'</div></div>').join('')+'</div></div>');
     const rmbody = s.roadmap.length
       ? '<div class="rm-teams">'+s.teams.map(k=>'<span class="rm-tt" style="background:'+TCOL[k]+'">'+TEAMS[k]+'</span>').join('')+'</div>'
