@@ -1,0 +1,119 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  {% if data['error-item-name'] %}Error: {% endif %}Make a list of your packaging items – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  @media (min-width: 40.0625em) {
+    .app-summary-list-items .govuk-summary-list__key {
+      width: 70%;
+    }
+    .app-summary-list-items .govuk-summary-list__value {
+      width: 0;
+      padding: 0;
+      margin: 0;
+    }
+  }
+</style>
+{% set packagingItemsExplainedHtml %}
+  <p class="govuk-body"><strong>An item</strong> is the assembled packaging made of 1 or more materials. A <strong>component</strong> is a distinct part of an item, or a part that has to be removed to use the item and cannot be put back.</p>
+
+  <h3 class="govuk-heading-s">Separate components</h3>
+  <p class="govuk-body">Assess and report the material of each component separately if it’s distinct from the main body of the item, or if it needs to be removed to use the product and cannot be reassembled.</p>
+  <div class="app-diagram-wrap">
+    <img src="/public/images/separate-components.svg" width="620" height="600" alt="Diagram showing separate packaging components. A battery multipack has a plastic blister and cardboard backing reported as separate components. A wine bottle has a cork and bottle reported as separate components because the cork must be removed to use the product and cannot be reassembled.">
+  </div>
+
+  <h3 class="govuk-heading-s">Integrated components</h3>
+  <p class="govuk-body">Assess the whole item as a single material – the greatest amount by weight – if its parts cannot be separated without tools, are not intended to be removed, or are small enough to be reattached.</p>
+  <div class="app-diagram-wrap">
+    <img src="/public/images/integrated-components.svg" width="620" height="600" alt="Diagram showing integrated packaging components. An aerosol can is assessed as one material because parts only separate with tools. A jar with an adhesive label is assessed as glass because the label is not intended to be removed.">
+  </div>
+
+  {{ govukInsetText({
+    text: "A small part that’s under 40mm in at least 2 dimensions but can be reattached – like a bottle cap or lid – also counts as integrated, even though it comes off by hand.",
+    classes: "govuk-!-margin-bottom-0"
+  }) }}
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if data['error-item-name'] %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Enter an item name",
+          href: "#item-name"
+        }
+      ]
+    }) }}
+    {% endif %}
+    <h1 class="govuk-heading-l">Make a list of your packaging items</h1>
+
+    {{ govukDetails({
+      summaryText: "Packaging items explained",
+      html: packagingItemsExplainedHtml
+    }) }}
+
+     <h2 class="govuk-heading-m">What to include</h2>
+    <p class="govuk-body">Include all the packaging you use for your business, not just the packaging on products.</p> 
+    <p class="govuk-body">List packaging used:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>on individual items, such as a bottle or a box</li>
+      <li>to group items together, such as shrink wrap on a multipack</li>
+      <li>to transport or protect goods, such as crates or pallet wrap</li>
+      <li>when shipping directly to a customer, such as a mailing box or padded envelope</li>
+    </ul>
+
+    {{ govukInsetText({
+      html: '<p class="govuk-body">At this stage <strong>only list your items</strong>. You’ll break each item down into its components next.
+        </p>'
+    }) }}
+
+    <form method="POST" action="/3r/pom/report-creator/v5/packaging-list/list-items-add">
+      {{ govukInput({
+        id: "item-name",
+        name: "item-name",
+        label: { text: "Item name" },
+        hint: { text: "Give each item a name that helps you recognise it, such as 'large pack', 'pallet' or 'shipment box'. These will not be submitted to the regulator." },
+        errorMessage: { text: "Enter an item name" } if data['error-item-name']
+      }) }}
+      {{ govukButton({
+        text: "Add item",
+        classes: "govuk-button--secondary"
+      }) }}
+    </form>
+
+    {% if items and items.length %}
+      <h2 class="govuk-heading-m">Your packaging items</h2>
+      <dl class="govuk-summary-list app-summary-list-items">
+        {% for item in items %}
+          <div class="govuk-summary-list__row" id="item-{{ loop.index0 }}">
+            <dt class="govuk-summary-list__key">{{ item.name }}</dt>
+            <dd class="govuk-summary-list__value"></dd>
+            <dd class="govuk-summary-list__actions">
+              <a class="govuk-link" href="/3r/pom/report-creator/v5/packaging-list/list-items-remove?index={{ loop.index0 }}">Remove<span class="govuk-visually-hidden"> {{ item.name }}</span></a>
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endif %}
+
+    <form method="POST" action="/3r/pom/report-creator/v5/packaging-list/list-items-answer">
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+  {% include "3r/pom/report-creator/v5/includes/prototype-footer.njk" %}
+{% endblock %}

@@ -95,7 +95,7 @@
           {% if data['packaging-data-submitted'] or data['v4-packaging-report-status'] == 'completed' %}
             <span id="task-report-packaging-data-h2-label">Report packaging data</span>
           {% elif data['v4-packaging-report-status'] == 'in-progress' %}
-          <a class="govuk-link govuk-task-list__link" id="task-report-packaging-data-link" href="/3r/pom/report-creator/v4/task-list" aria-describedby="company-details-h2-status">
+          <a class="govuk-link govuk-task-list__link" id="task-report-packaging-data-link" href="/3r/pom/report-creator/v5/task-list" aria-describedby="company-details-h2-status">
             Report packaging data
           </a>
           {% else %}
@@ -484,7 +484,10 @@
 
       var reportPackagingLink = document.getElementById('task-report-packaging-data-link')
       if (reportPackagingLink) {
-        reportPackagingLink.href = '/3r/pom/packaging-report-method'
+        var inProgress = reportPackagingLink.getAttribute('href').indexOf('task-list') !== -1
+        reportPackagingLink.href = inProgress
+          ? '/3r/pom/report-creator/v5/task-list'
+          : '/3r/pom/packaging-report-method'
       }
 
       var reportPackagingLabel = isCso ? 'Report large producer packaging data' : 'Report packaging data'

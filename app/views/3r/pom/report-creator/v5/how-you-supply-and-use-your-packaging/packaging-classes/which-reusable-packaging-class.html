@@ -1,0 +1,38 @@
+{% extends "layouts/3r.html" %}
+
+{% set whichHeading = "Which of your packaging is reusable packaging supplied for the first time?" %}
+{% set whichSingle = eligibleItems | v5WhichSingle(whichHeading) %}
+
+{% block pageTitle %}
+  {{ whichSingle.pageHeading }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/packaging-classes/which-reusable-packaging-class-answer">
+      {% set checkboxItems = [] %}
+      {% if not whichSingle.singleItemName %}
+        {% include "3r/pom/report-creator/v5/includes/which-none-all.njk" %}
+        {% for entry in eligibleItems %}
+          {% set checkboxItems = (checkboxItems.push({
+            value: "" + entry.index,
+            text: entry.item.name,
+            checked: (not allSelected) and (not noneSelected) and entry.item.packagingClass == 'P5'
+          }), checkboxItems) %}
+        {% endfor %}
+      {% endif %}
+      {% set fieldName = "reusable-packaging-class-items" %}
+      {% set formGroupClasses = "app-which-packaging-class-checkboxes" %}
+      {% set yesChecked = whichSingle.singleItemName and (not noneSelected) and (allSelected or eligibleItems[0].item.packagingClass == 'P5') %}
+      {% include "3r/pom/report-creator/v5/includes/which-question.njk" %}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

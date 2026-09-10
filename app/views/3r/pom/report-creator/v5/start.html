@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% block pageTitle %}
+  Report your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set reportingPeriod = "July to December 2025" if (data['v4-producer-size'] or 'large') == 'large' else "2025" %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Extended producer responsibility (EPR) for packaging</span>
+    <h1 class="govuk-heading-l">Report your packaging data</h1>
+
+    <p class="govuk-body">Use this form to report all the packaging for the products you supplied or sold in the UK during {{ reportingPeriod }}.</p>
+    <p class="govuk-body">The form will help you provide the information the environmental regulator needs to assess your packaging data submission.</p>
+
+    <h2 class="govuk-heading-m">How the form works</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Confirm your business information is correct.</li>
+      <li>List all the packaging you need to report, including packaging that groups items together, is used to transport goods, or for shipping directly to a customer.</li>
+      <li>Tell us which items are made up of different parts and materials, and which you’re reporting as a single material.</li>
+      <li>For each item, tell us how you supply it and how it’s used.</li>
+      <li>Give the weight of everything on your list, and how many units you sold.</li>
+      <li>Check and confirm each item, then continue until your list is complete.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Information you’ll need</h2>
+    <p class="govuk-body">All producers tell us:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>all the packaging you need to report, and what material it’s made of</li>
+      <li>how you supply each item, and what it’s used for</li>
+      <li>the weight of your packaging, either combined, or per item and how many units you sold</li>
+    </ul>
+    <p class="govuk-body">Large producers also tell us:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>where the packaging is most likely to end up, for example in household or commercial waste</li>
+      <li>how recyclable the packaging is</li>
+      <li>whether any of it has already been recycled</li>
+    </ul>
+
+    <form method="POST" action="/3r/pom/report-creator/v5/start-answer">
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{# Renders Yes/No radios when one item is available, otherwise the which-item checkboxes. #}
+{% set pageHeading = whichSingle.pageHeading if whichSingle else whichHeading %}
+{% set singleItemName = whichSingle.singleItemName if whichSingle else none %}
+{% set yesValue = whichSingle.yesValue if whichSingle else yesValue %}
+
+{% if singleItemName %}
+  {{ govukRadios({
+    name: fieldName,
+    idPrefix: fieldName,
+    fieldset: {
+      legend: {
+        text: pageHeading,
+        isPageHeading: not visuallyHiddenLegend,
+        classes: "govuk-visually-hidden" if visuallyHiddenLegend else "govuk-fieldset__legend--l"
+      }
+    },
+    items: [
+      {
+        value: yesValue,
+        text: "Yes",
+        checked: yesChecked
+      },
+      {
+        value: "none",
+        text: "No",
+        checked: noneSelected
+      }
+    ]
+  }) }}
+{% else %}
+  {{ govukCheckboxes({
+    name: fieldName,
+    idPrefix: fieldName,
+    formGroup: {
+      classes: formGroupClasses
+    },
+    fieldset: {
+      legend: {
+        text: pageHeading,
+        isPageHeading: not visuallyHiddenLegend,
+        classes: "govuk-visually-hidden" if visuallyHiddenLegend else "govuk-fieldset__legend--l"
+      }
+    },
+    items: checkboxItems
+  }) }}
+{% endif %}

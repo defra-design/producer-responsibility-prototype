@@ -1,0 +1,51 @@
+{% extends "layouts/3r.html" %}
+
+{% set whichHeading = "Which of your items have separate components?" %}
+{% set whichSingle = items | v5WhichSingle(whichHeading) %}
+
+{% block pageTitle %}
+  {{ whichSingle.pageHeading }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-separate-components-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if not whichSingle.singleItemName %}
+      <h1 class="govuk-heading-l">{{ whichSingle.pageHeading }}</h1>
+    {% endif %}
+
+    {{ govukDetails({
+      summaryText: "Understanding components",
+      html: '
+        <p class="govuk-body"><strong>Separate components</strong> are assessed and reported by their own material. For example, a wine cork must be removed to use the product and cannot be put back, so it\'s reported separately from the bottle.</p>
+        <p class="govuk-body"><strong>Integrated components</strong> are assessed as part of the whole item, using its greatest material by weight. This includes parts that only separate using tools, are not intended to be removed, or are small (under 40mm in at least 2 dimensions) but can be reattached – like a bottle cap.</p>
+        <p class="govuk-body">For example, a label that\'s not meant to come off a glass jar is reported as glass, not as paper.</p>
+      '
+    }) }}
+
+    <form method="POST" action="/3r/pom/report-creator/v5/packaging-list/separate-components-answer">
+      {% set fieldName = "separate-items" %}
+      {% set formGroupClasses = "app-separate-components-checkboxes" %}
+      {% set visuallyHiddenLegend = not whichSingle.singleItemName %}
+      {% set yesChecked = whichSingle.singleItemName and (not noneSelected) and (allSelected or items[0].hasComponents) %}
+      {% include "3r/pom/report-creator/v5/includes/which-question.njk" %}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+  {% include "3r/pom/report-creator/v5/includes/prototype-footer.njk" %}
+{% endblock %}

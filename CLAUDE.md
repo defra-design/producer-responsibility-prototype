@@ -39,8 +39,10 @@ Active service areas under `/3r`:
 | URL prefix | Purpose |
 |---|---|
 | `/3r/pom/report-creator/` | POM packaging data entry (unversioned baseline) |
-| `/3r/pom/report-creator/v2/` | Optimised POM flow (current) — uses `v2Get`/`v2Post` helpers |
-| `/3r/pom/report-creator/v3/` | Next iteration of POM flow (add `v3Get`/`v3Post` when building out) |
+| `/3r/pom/report-creator/v2/` | Optimised POM flow — uses `v2Get`/`v2Post` helpers |
+| `/3r/pom/report-creator/v3/` | Previous POM flow (`v3Get`/`v3Post`) |
+| `/3r/pom/report-creator/v4/` | Item-first POM flow (current live start at `/3r/pom`) |
+| `/3r/pom/report-creator/v5/` | Next iteration of the item-first POM flow |
 | `/3r/check-registration/v1/` | EPR eligibility checker v1 |
 | `/3r/check-registration/v2/` | EPR eligibility checker v2 (adds inline validation) |
 | `/3r/check-registration/v3/` | EPR eligibility checker v3 |
@@ -59,7 +61,7 @@ function v2Get(path, viewName) { /* renders 3r/pom/report-creator/v2/<path> */ }
 function v2Post(path, fn)      { /* registers POST at /pom/report-creator/v2/<path> */ }
 ```
 
-When adding a new version (e.g. v3), define equivalent `v3Get`/`v3Post` helpers at the bottom of `3r.js` with the appropriate base path.
+When adding a new version of the item-first flow (v4/v5), pass another tag to `registerReportCreator` in `3r.js` and copy the views folder. The shared routes live in `app/routes/report-creator-item-first.js`.
 
 ### Prototype error validation toggle
 
@@ -177,7 +179,9 @@ A session flag `errorValidation` (set via `POST /3r/prototype-settings/error-val
 | Path prefix | Views folder | Route helpers |
 |---|---|---|
 | `/3r/pom/report-creator/v2/` | `3r/pom/report-creator/v2/` | `v2Get` / `v2Post` |
-| `/3r/pom/report-creator/v3/` | `3r/pom/report-creator/v3/` | add `v3Get` / `v3Post` when building out |
+| `/3r/pom/report-creator/v3/` | `3r/pom/report-creator/v3/` | `v3Get` / `v3Post` |
+| `/3r/pom/report-creator/v4/` | `3r/pom/report-creator/v4/` | `registerReportCreator(router, 'v4')` |
+| `/3r/pom/report-creator/v5/` | `3r/pom/report-creator/v5/` | `registerReportCreator(router, 'v5')` |
 | `/3r/pom/report-creator/` | `3r/pom/report-creator/` | direct `router.get/post` |
 
 ---

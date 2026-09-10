@@ -6,7 +6,7 @@
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% include "3r/pom/report-creator/v4/includes/before-content.njk" %}
+  {% include (reportCreatorViewRoot or "3r/pom/report-creator/v5") ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -21,8 +21,8 @@
 
     <h2 class="govuk-heading-m">How the form works</h2>
     <ol class="govuk-list govuk-list--number">
-      <li>Confirm your business information is correct. This avoids delays or resubmission fees.</li>
-      <li>List the packaging you want to report, giving each item a name you’ll recognise. These names are for your reference only, the regulator will not see them.</li>
+      <li>Confirm your business information is correct.</li>
+      <li>List all the packaging you need to report, including packaging that groups items together, is used to transport goods, or for shipping directly to a customer.</li>
       <li>Tell us which items are made up of different parts and materials, and which you’re reporting as a single material.</li>
       <li>For each item, tell us how you supply it and how it’s used.</li>
       <li>Give the weight of everything on your list, and how many units you sold.</li>
@@ -43,7 +43,7 @@
       <li>whether any of it has already been recycled</li>
     </ul>
 
-    <form method="POST" action="/3r/pom">
+    <form method="POST" action="{{ startContinueAction or '/3r/pom' }}">
       {{ govukButton({ text: "Continue" }) }}
     </form>
   </div>

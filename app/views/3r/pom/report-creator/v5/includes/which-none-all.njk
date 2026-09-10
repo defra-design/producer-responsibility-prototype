@@ -1,0 +1,15 @@
+{# Mutates checkboxItems from the parent template. Initialise that array before including. #}
+{% set noneSelected = noneSelected or false %}
+{% set _ = checkboxItems.push({
+  value: "none",
+  text: "None of it",
+  behaviour: "exclusive",
+  checked: noneSelected
+}) %}
+{% set _ = checkboxItems.push({
+  value: "all",
+  text: "All of it",
+  behaviour: "exclusive",
+  checked: allSelected
+}) %}
+{% set _ = checkboxItems.push({ divider: "Or, select all that apply" }) %}

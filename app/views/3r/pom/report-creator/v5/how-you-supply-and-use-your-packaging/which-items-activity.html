@@ -1,0 +1,42 @@
+{% extends "layouts/3r.html" %}
+
+{% set whichHeading = heading %}
+{% set whichSingle = items | v5WhichSingle(whichHeading) %}
+
+{% block pageTitle %}
+  {{ whichSingle.pageHeading }} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% include "3r/pom/report-creator/v5/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .app-which-items-activity-checkboxes .govuk-checkboxes__divider {
+    white-space: nowrap;
+  }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/{{ slug }}-answer">
+      {% set checkboxItems = [] %}
+      {% if not whichSingle.singleItemName %}
+        {% include "3r/pom/report-creator/v5/includes/which-none-all.njk" %}
+        {% for item in items %}
+          {% set checkboxItems = (checkboxItems.push({
+            value: "" + loop.index0,
+            text: item.name,
+            checked: (not allSelected) and (not noneSelected) and item.activity == activityValue
+          }), checkboxItems) %}
+        {% endfor %}
+      {% endif %}
+      {% set formGroupClasses = "app-which-items-activity-checkboxes" %}
+      {% set yesChecked = whichSingle.singleItemName and (not noneSelected) and (allSelected or items[0].activity == activityValue) %}
+      {% include "3r/pom/report-creator/v5/includes/which-question.njk" %}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
