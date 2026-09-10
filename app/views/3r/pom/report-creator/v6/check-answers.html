@@ -23,11 +23,15 @@
 
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        <h2 class="govuk-heading-m">Materials and market routes</h2>
-        {{ govukSummaryList({ rows: routeRows }) }}
+        {{ govukSummaryList({
+          card: { title: { text: "Materials and market routes" }, actions: { items: [{ href: basePath + "/market-route", text: "Change", visuallyHiddenText: "materials and market routes" }] } },
+          rows: routeRows
+        }) }}
 
-        <h2 class="govuk-heading-m">Recycling assessment</h2>
-        {{ govukSummaryList({ rows: ramRows }) }}
+        {{ govukSummaryList({
+          card: { title: { text: "Recycling assessment" }, actions: { items: [{ href: basePath + "/recycling", text: "Change", visuallyHiddenText: "recycling assessment" }] } },
+          rows: ramRows
+        }) }}
       </div>
     </div>
 

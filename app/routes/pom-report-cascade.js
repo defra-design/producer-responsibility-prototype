@@ -277,20 +277,18 @@ module.exports = function registerPomCascade (router, tag) {
     const data = req.session.data
     const routeRows = materials.map(m => ({
       key: { text: labelOf(MATERIALS, m) },
-      value: { text: arr(data[routeKey(m)]).map(r => labelOf(ROUTES, r)).join(', ') || 'None selected' },
-      actions: { items: [{ href: abs('/market-route'), text: 'Change', visuallyHiddenText: 'market routes for ' + labelOf(MATERIALS, m) }] }
+      value: { text: arr(data[routeKey(m)]).map(r => labelOf(ROUTES, r)).join(', ') || 'None selected' }
     }))
     const ramRows = materials.map(m => ({
       key: { text: labelOf(MATERIALS, m) },
-      value: { text: labelOf(RECYCLABILITY, data[recyclabilityKey(m)]) || 'Not provided' },
-      actions: { items: [{ href: abs('/recycling'), text: 'Change', visuallyHiddenText: 'recyclability for ' + labelOf(MATERIALS, m) }] }
+      value: { text: labelOf(RECYCLABILITY, data[recyclabilityKey(m)]) || 'Not provided' }
     }))
     if (arr(data['v6-medical']).length) {
-      ramRows.push({ key: { text: 'Used in medical packaging' }, value: { text: arr(data['v6-medical']).map(m => labelOf(MATERIALS, m)).join(', ') }, actions: { items: [{ href: abs('/recycling'), text: 'Change', visuallyHiddenText: 'medical packaging materials' }] } })
+      ramRows.push({ key: { text: 'Used in medical packaging' }, value: { text: arr(data['v6-medical']).map(m => labelOf(MATERIALS, m)).join(', ') } })
     }
     if (selfManagedUsed(data)) {
-      ramRows.push({ key: { text: 'Self-managed waste collected in' }, value: { text: arr(data['v6-sm-nation-collected']).map(n => labelOf(NATIONS, n)).join(', ') || 'Not provided' }, actions: { items: [{ href: abs('/recycling'), text: 'Change', visuallyHiddenText: 'nations self-managed waste collected in' }] } })
-      ramRows.push({ key: { text: 'Self-managed waste sent to' }, value: { text: arr(data['v6-sm-nation-sent']).map(n => labelOf(NATIONS, n)).join(', ') || 'Not provided' }, actions: { items: [{ href: abs('/recycling'), text: 'Change', visuallyHiddenText: 'nations self-managed waste sent to' }] } })
+      ramRows.push({ key: { text: 'Self-managed waste collected in' }, value: { text: arr(data['v6-sm-nation-collected']).map(n => labelOf(NATIONS, n)).join(', ') || 'Not provided' } })
+      ramRows.push({ key: { text: 'Self-managed waste sent to' }, value: { text: arr(data['v6-sm-nation-sent']).map(n => labelOf(NATIONS, n)).join(', ') || 'Not provided' } })
     }
     const rows = matrix(data).map(row => Object.assign({}, row, { value: data[row.name] || '', number: data[row.numberName] || '' }))
     const total = rows.reduce((t, r) => t + (parseFloat(r.value) || 0), 0)
