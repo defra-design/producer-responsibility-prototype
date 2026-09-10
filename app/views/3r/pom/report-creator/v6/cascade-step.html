@@ -1,0 +1,42 @@
+{% extends "layouts/3r.html" %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}{% if anyError %}Error: {% endif %}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if anyError %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errList }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Step {{ stepCurrent }} of {{ totalSteps }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">{{ hint }}</p>
+
+    <form method="post" action="{{ action }}">
+      {% for f in fieldsets %}
+        {% set fErr = { text: "Select an option to continue" } if f.error else null %}
+        {% set fHint = { text: f.hint } if f.hint else null %}
+        {{ govukCheckboxes({
+          name: f.name,
+          idPrefix: f.name,
+          fieldset: { legend: { text: f.legend, classes: "govuk-fieldset__legend--m" } },
+          hint: fHint,
+          errorMessage: fErr,
+          items: f.items
+        }) }}
+      {% endfor %}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

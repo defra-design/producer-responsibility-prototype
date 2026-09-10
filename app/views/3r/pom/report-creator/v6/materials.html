@@ -1,0 +1,36 @@
+{% extends "layouts/3r.html" %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}{% if showError %}Error: {% endif %}What materials do you want to report? – {{ serviceName }} – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if showError %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select at least one material", href: "#v6-materials" }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Step {{ stepCurrent }} of {{ totalSteps }}</span>
+
+    <form method="post" action="materials-answer">
+      {% set matErr = { text: "Select at least one material" } if showError else null %}
+      {{ govukCheckboxes({
+        name: "v6-materials",
+        fieldset: { legend: { text: "What materials do you want to report?", isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "Select all the materials that apply to this submission." },
+        errorMessage: matErr,
+        items: materialItems
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

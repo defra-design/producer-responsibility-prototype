@@ -6,6 +6,13 @@ const router = govukPrototypeKit.requests.setupRouter()
 
 // Add your routes here
 
+// Capture a reporting-flow flag from the URL (e.g. ?pomFlow=v6 on the dashboard)
+// so a later "Report packaging data → Enter directly" selection can route to it.
+router.use(function (req, res, next) {
+  if (req.query && req.query.pomFlow) { req.session.data['pomFlow'] = req.query.pomFlow }
+  next()
+})
+
 // Regulator service (RPD – assign/track cases, submissions, producers, obligations, payments, reports)
 router.use('/regulator/v2', require('./regulator-v2.js'))
 router.use('/regulator', require('./regulator.js'))
@@ -2237,8 +2244,13 @@ router.post('/pom/packaging-report-method-answer', function(request, response) {
         return response.redirect(`/${version}/pom/pom`)
     }
     
-    // Create a new packaging report – go to report creator v4
+    // Create a new packaging report – "Enter directly into an online form"
     if (packagingReportMethod === 'create-new') {
+        // If the user arrived via the alternative-flow flag, start the v6 cascade journey
+        if (request.session.data['pomFlow'] === 'v6') {
+            delete request.session.data['pomFlow']
+            return response.redirect(`/${version}/pom/report-creator/v6`)
+        }
         return response.redirect(`/${version}/pom`)
     }
     
@@ -2860,6 +2872,10 @@ router.post('/pom/confirmation-answer', function (request, response) {
 const registerReportCreator = require('./report-creator-item-first')
 registerReportCreator(router, 'v4')
 registerReportCreator(router, 'v5')
+
+// Cascade flow (alternative approach) — GOV.UK rebuild of the v0/Next.js prototype
+const registerPomCascade = require('./pom-report-cascade')
+registerPomCascade(router, 'v6')
 
 
 module.exports = router

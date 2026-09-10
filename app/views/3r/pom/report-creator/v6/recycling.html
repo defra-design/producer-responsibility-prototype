@@ -1,0 +1,65 @@
+{% extends "layouts/3r.html" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}{% if anyError %}Error: {% endif %}Recycling assessment – {{ serviceName }} – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if anyError %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errList }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Step {{ stepCurrent }} of {{ totalSteps }}</span>
+    <h1 class="govuk-heading-l">Recycling assessment</h1>
+    <p class="govuk-body">How each material is recycled affects your modulated fees. Tell us the recyclability of each material you report.</p>
+
+    <form method="post" action="recycling-answer">
+      {% for f in matFieldsets %}
+        {% set fErr = { text: "Select a recyclability rating" } if f.error else null %}
+        {{ govukRadios({
+          name: f.name,
+          idPrefix: f.name,
+          fieldset: { legend: { text: f.legend, classes: "govuk-fieldset__legend--m" } },
+          errorMessage: fErr,
+          items: f.items
+        }) }}
+      {% endfor %}
+
+      <h2 class="govuk-heading-m">Medical packaging</h2>
+      {{ govukCheckboxes({
+        name: "v6-medical",
+        fieldset: { legend: { text: "Which materials are used in medical packaging?", classes: "govuk-fieldset__legend--s" } },
+        hint: { text: "Optional. Leave blank if none of your packaging is medical." },
+        items: medicalItems
+      }) }}
+
+      {% if selfManaged %}
+        <h2 class="govuk-heading-m">Self-managed waste</h2>
+        <p class="govuk-body">You told us some packaging is self-managed consumer or organisation waste.</p>
+        {{ govukCheckboxes({
+          name: "v6-sm-nation-collected",
+          fieldset: { legend: { text: "Which UK nations do you collect this waste from?", classes: "govuk-fieldset__legend--s" } },
+          items: nationCollectedItems
+        }) }}
+        {{ govukCheckboxes({
+          name: "v6-sm-nation-sent",
+          fieldset: { legend: { text: "Which UK nations do you send it to for recycling?", classes: "govuk-fieldset__legend--s" } },
+          items: nationSentItems
+        }) }}
+      {% endif %}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

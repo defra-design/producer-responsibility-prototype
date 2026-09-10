@@ -1,0 +1,77 @@
+{% extends "layouts/3r.html" %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}{% if showError %}Error: {% endif %}Enter your packaging weights – {{ serviceName }} – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if showError %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Enter a weight for every row", href: "#" + rows[0].name }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Step {{ stepCurrent }} of {{ totalSteps }}</span>
+    <h1 class="govuk-heading-l">Enter your packaging weights</h1>
+    <p class="govuk-body govuk-!-width-two-thirds">One row was created for each combination of material, market route, packaging type and packaging class you selected. Enter a weight for every row.</p>
+
+    <form method="post" action="weights-answer">
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Material</th>
+            <th scope="col" class="govuk-table__header">Market route</th>
+            <th scope="col" class="govuk-table__header">Packaging type</th>
+            <th scope="col" class="govuk-table__header">Packaging class</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Weight (kg)</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Number of items</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for row in rows %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">{{ row.materialLabel }}</td>
+            <td class="govuk-table__cell">{{ row.routeLabel }}</td>
+            <td class="govuk-table__cell">{{ row.typeLabel }}</td>
+            <td class="govuk-table__cell">{{ row.classLabel }}</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">
+              {{ govukInput({
+                name: row.name,
+                id: row.name,
+                value: row.value,
+                classes: "govuk-input--width-5",
+                suffix: { text: "kg" },
+                spellcheck: false,
+                attributes: { inputmode: "decimal" },
+                formGroup: { classes: "govuk-!-margin-bottom-0" },
+                label: { text: "Weight for " + row.materialLabel + " – " + row.routeLabel + " – " + row.typeLabel + " – " + row.classLabel, classes: "govuk-visually-hidden" }
+              }) }}
+            </td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">
+              {{ govukInput({
+                name: row.numberName,
+                id: row.numberName,
+                value: row.number,
+                classes: "govuk-input--width-5",
+                spellcheck: false,
+                attributes: { inputmode: "numeric" },
+                formGroup: { classes: "govuk-!-margin-bottom-0" },
+                label: { text: "Number of items for " + row.materialLabel + " – " + row.routeLabel + " – " + row.typeLabel + " – " + row.classLabel, classes: "govuk-visually-hidden" }
+              }) }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

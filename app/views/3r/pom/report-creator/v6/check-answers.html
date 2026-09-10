@@ -1,0 +1,83 @@
+{% extends "layouts/3r.html" %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}{% if showError %}Error: {% endif %}Check and submit your data – {{ serviceName }} – GOV.UK{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {% if showError %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Confirm the information is correct before submitting", href: "#v6-declaration" }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Step {{ stepCurrent }} of {{ totalSteps }}</span>
+    <h1 class="govuk-heading-l">Check and submit your data</h1>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-heading-m">Materials and market routes</h2>
+        {{ govukSummaryList({ rows: routeRows }) }}
+
+        <h2 class="govuk-heading-m">Recycling assessment</h2>
+        {{ govukSummaryList({ rows: ramRows }) }}
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">Reported weights</h2>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Material</th>
+          <th scope="col" class="govuk-table__header">Market route</th>
+          <th scope="col" class="govuk-table__header">Packaging type</th>
+          <th scope="col" class="govuk-table__header">Packaging class</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Weight (kg)</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Number of items</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for row in rows %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ row.materialLabel }}</td>
+          <td class="govuk-table__cell">{{ row.routeLabel }}</td>
+          <td class="govuk-table__cell">{{ row.typeLabel }}</td>
+          <td class="govuk-table__cell">{{ row.classLabel }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.value or "0" }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ row.number or "—" }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header" colspan="4">Total reported weight</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ total }} kg</strong></td>
+          <td class="govuk-table__cell"></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="govuk-body"><a class="govuk-link" href="weights">Change reported weights</a></p>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <form method="post" action="check-answers-answer">
+          <h2 class="govuk-heading-m">Before you submit</h2>
+          {% set declErr = { text: "Confirm the information is correct before submitting" } if showError else null %}
+          {{ govukCheckboxes({
+            name: "v6-declaration",
+            errorMessage: declErr,
+            items: [{ value: "confirmed", text: "I confirm that the information is correct." }]
+          }) }}
+          {{ govukButton({ text: "Submit data" }) }}
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
