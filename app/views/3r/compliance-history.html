@@ -1,0 +1,248 @@
+{% extends "layouts/3r.html" %}
+{%- from "includes/macros/clear-session-data.njk" import clearSessionData -%}
+
+{% block pageTitle %}
+  Submission timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-4"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l" id="org-name-heading">Material Matters Ltd</span>
+    <h1 class="govuk-heading-l">Submission timeline</h1>
+
+    <ol class="hmrc-timeline">
+      {% if data['packaging-data-submitted'] %}
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Report packaging data</h2>
+        <time class="hmrc-timeline__event-meta dynamic-date" datetime="">Submitted on</time>
+        <div class="hmrc-timeline__event-content">
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" href="#">View packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      {% endif %}
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Submit registration details</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Approved on 16 June 2026</time>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 28 May 2026</time>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--in-progress">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Submit registration application</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Approved on 16 June 2026</time>
+        <time class="hmrc-timeline__event-meta" datetime="2026-06-16">Submitted on 28 May 2026</time>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s" id="timeline-compliance-label">Certificate of compliance submitted</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2026-01-31">Submitted on 31 January 2026</time>
+        <time class="hmrc-timeline__event-meta" datetime="2026-02-05">Approved on 5 February 2026</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s"><strong id="timeline-compliance-statement">Material Matters Ltd met its 2025 recycling obligations.</strong></p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" id="timeline-compliance-link" href="/csoc/certificate-of-compliance-met">View certificate</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed" id="timeline-pay-packaging-liability">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Pay packaging liability</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-11-30">Paid on 30 November 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">Large producers of household packaging are charged disposal fees and an administration fee. Your fee may be reduced with evidence of <a class="govuk-link" href="#">self-managed consumer waste</a>.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" href="#">View invoice</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Manage recycling notes (PRNs and PERNs)</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-12-30">All met on 30 December 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">Accept PRNs/PERNs towards your recycling obligations. Notes for December waste can be accepted for current or following year.</p>
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" href="#">View your calculated obligations</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Registration application</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">The regulator has 12 weeks to respond</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Pay registration fee</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Received on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <p class="govuk-body-s">The regulator has received payment</p>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Submit packaging data</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" href="/3r/pom/file-upload/packaging-report-method">Resubmit packaging data</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="hmrc-timeline__event hmrc-timeline__event--completed">
+        <h2 class="hmrc-timeline__event-title govuk-heading-s">Submit organisation data</h2>
+        <time class="hmrc-timeline__event-meta" datetime="2025-09-30">Submitted on 30 September 2025</time>
+        <div class="hmrc-timeline__event-content">
+          <!--<ul class="govuk-list govuk-!-margin-bottom-0">
+            <li class="govuk-body"><a class="govuk-link" href="#">Resubmit organisation data</a></li>
+          </ul>-->
+        </div>
+      </li>
+    </ol>
+
+    <p class="govuk-body govuk-!-margin-top-8">
+      <a class="govuk-link" href="/3r/dashboard-producer-4">Back to compliance tasks</a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Organisation type is chosen on the compliance tasks page and shared via localStorage
+    var orgTypeKey = 'dashboard-producer-3-org-type'
+    var orgTypeRadios = document.querySelectorAll('input[name="dashboard-org-type"]')
+
+    function updateOrgTypeView () {
+      var isCso = (localStorage.getItem(orgTypeKey) || 'direct-producer') === 'cso'
+      var orgName = isCso ? 'Material Compliance' : 'Material Matters Ltd'
+
+      var orgHeading = document.getElementById('org-name-heading')
+      if (orgHeading) orgHeading.textContent = orgName
+
+      var complianceLabel = document.getElementById('timeline-compliance-label')
+      if (complianceLabel) {
+        complianceLabel.textContent = isCso ? 'Statement of compliance submitted' : 'Certificate of compliance submitted'
+      }
+
+      var complianceStatement = document.getElementById('timeline-compliance-statement')
+      if (complianceStatement) {
+        complianceStatement.textContent = isCso
+          ? orgName + ' met its 2025 recycling obligations and complied with all other regulation 43 requirements.'
+          : orgName + ' met its 2025 recycling obligations.'
+      }
+
+      var complianceLink = document.getElementById('timeline-compliance-link')
+      if (complianceLink) {
+        complianceLink.href = isCso ? '/csoc/statement-of-compliance-met' : '/csoc/certificate-of-compliance-met'
+        complianceLink.textContent = isCso ? 'View statement' : 'View certificate'
+      }
+
+      var payLiabilityEvent = document.getElementById('timeline-pay-packaging-liability')
+      if (payLiabilityEvent) {
+        payLiabilityEvent.style.display = isCso ? 'none' : ''
+      }
+    }
+
+    orgTypeRadios.forEach(function (radio) {
+      radio.checked = radio.value === (localStorage.getItem(orgTypeKey) || 'direct-producer')
+      radio.addEventListener('change', function () {
+        if (!this.checked) return
+        localStorage.setItem(orgTypeKey, this.value)
+        updateOrgTypeView()
+      })
+    })
+
+    updateOrgTypeView()
+
+    var today = new Date()
+    var options = { day: 'numeric', month: 'long', year: 'numeric' }
+    var formattedDate = today.toLocaleDateString('en-GB', options)
+    var isoDate = today.toISOString().split('T')[0]
+
+    document.querySelectorAll('.dynamic-date').forEach(function (el) {
+      if (!el.textContent.trim() || el.textContent.trim() === 'Submitted on') {
+        el.textContent = 'Submitted on ' + formattedDate
+        el.setAttribute('datetime', isoDate)
+      }
+    })
+
+    document.querySelectorAll('.dynamic-date-paid').forEach(function (el) {
+      if (!el.textContent.trim() || el.textContent.trim() === 'Payment received on') {
+        el.textContent = 'Payment received on ' + formattedDate
+        el.setAttribute('datetime', isoDate)
+      }
+    })
+  })
+</script>
+
+{% endblock %}
+
+{% block footer %}
+  {% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+  {% set prototypeControlsHtml %}
+  <h2 class="govuk-heading-m">Get help</h2>
+  <p class="govuk-body">Email: <a class="govuk-footer__link govuk-link--no-visited-state" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
+  <p class="govuk-body">Telephone: 0300 060 0002</p>
+  <p class="govuk-body">Monday to Friday, 8am to 6pm</p>
+  <h2 class="govuk-visually-hidden">Support links</h2>
+  <ul class="govuk-footer__inline-list govuk-!-margin-top-7">
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Cookies</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Privacy</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Accessibility statement</a>
+    </li>
+  </ul>
+  <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-0">
+    <summary class="govuk-details__summary">
+      <span class="govuk-details__summary-text">Prototype controls</span>
+    </summary>
+    <div class="govuk-details__text">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Organisation type</legend>
+        <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-cso" name="dashboard-org-type" type="radio" value="cso">
+            <label class="govuk-label govuk-radios__label" for="org-type-cso">CSO</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-direct-producer" name="dashboard-org-type" type="radio" value="direct-producer" checked>
+            <label class="govuk-label govuk-radios__label" for="org-type-direct-producer">Direct producer</label>
+          </div>
+        </div>
+      </fieldset>
+      {% include "3r/includes/history-view-toggle.njk" %}
+      {{ clearSessionData({}) }}
+    </div>
+  </details>
+  {% endset %}
+
+  {{ govukFooter({
+    meta: {
+      html: prototypeControlsHtml
+    }
+  }) }}
+{% endblock %}

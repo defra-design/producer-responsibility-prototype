@@ -1,0 +1,211 @@
+{% extends "layouts/3r.html" %}
+{%- from "includes/macros/clear-session-data.njk" import clearSessionData -%}
+
+{% block pageTitle %}
+  Submission timeline – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-4"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <span class="govuk-caption-l" id="org-name-heading">Material Matters Ltd</span>
+    <h1 class="govuk-heading-l">Submission timeline</h1>
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Submissions, with the date each was submitted and approved and the file that was uploaded</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Compliance year</th>
+          <th scope="col" class="govuk-table__header">Submission type</th>
+          <th scope="col" class="govuk-table__header">Submitted date</th>
+          <th scope="col" class="govuk-table__header">Approved date</th>
+          <th scope="col" class="govuk-table__header">Submitted name</th>
+          <th scope="col" class="govuk-table__header">Download file</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% if data['packaging-data-submitted'] %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2026</td>
+          <td class="govuk-table__cell">Report packaging data</td>
+          <td class="govuk-table__cell dynamic-date-cell"></td>
+          <td class="govuk-table__cell">Awaiting approval</td>
+          <td class="govuk-table__cell">Priya Raman</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">R7KQ2M94.csv</a></td>
+        </tr>
+        {% endif %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2027</td>
+          <td class="govuk-table__cell">Submit registration details</td>
+          <td class="govuk-table__cell">28 May 2026</td>
+          <td class="govuk-table__cell">16 June 2026</td>
+          <td class="govuk-table__cell">Priya Raman</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">9QX4M7K2.csv</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2027</td>
+          <td class="govuk-table__cell">Submit registration application</td>
+          <td class="govuk-table__cell">28 May 2026</td>
+          <td class="govuk-table__cell">16 June 2026</td>
+          <td class="govuk-table__cell">Priya Raman</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">3TB8N5WD.csv</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2026</td>
+          <td class="govuk-table__cell" id="table-compliance-type">Certificate of compliance</td>
+          <td class="govuk-table__cell">31 January 2026</td>
+          <td class="govuk-table__cell">5 February 2026</td>
+          <td class="govuk-table__cell">Helen Achebe</td>
+          <td class="govuk-table__cell"><a class="govuk-link" id="table-compliance-link" href="/csoc/certificate-of-compliance-met">View certificate</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2026</td>
+          <td class="govuk-table__cell">Submit registration application</td>
+          <td class="govuk-table__cell">30 September 2025</td>
+          <td class="govuk-table__cell">23 December 2025</td>
+          <td class="govuk-table__cell">Tomasz Nowak</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">2LP7F4GS.csv</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2026</td>
+          <td class="govuk-table__cell">Submit packaging data</td>
+          <td class="govuk-table__cell">30 September 2025</td>
+          <td class="govuk-table__cell">14 October 2025</td>
+          <td class="govuk-table__cell">Aisha Bello</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">5HD9K3RT.csv</a></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2026</td>
+          <td class="govuk-table__cell">Submit organisation data</td>
+          <td class="govuk-table__cell">30 September 2025</td>
+          <td class="govuk-table__cell">14 October 2025</td>
+          <td class="govuk-table__cell">Aisha Bello</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">8WQ2Z6YN.csv</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="govuk-body govuk-!-margin-top-8">
+      <a class="govuk-link" href="/3r/dashboard-producer-4">Back to compliance tasks</a>
+    </p>
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Organisation type is chosen on the compliance tasks page and shared via localStorage
+    var orgTypeKey = 'dashboard-producer-3-org-type'
+    var orgTypeRadios = document.querySelectorAll('input[name="dashboard-org-type"]')
+
+    function updateOrgTypeView () {
+      var isCso = (localStorage.getItem(orgTypeKey) || 'direct-producer') === 'cso'
+      var orgName = isCso ? 'Material Compliance' : 'Material Matters Ltd'
+
+      var orgHeading = document.getElementById('org-name-heading')
+      if (orgHeading) orgHeading.textContent = orgName
+
+      var complianceType = document.getElementById('table-compliance-type')
+      if (complianceType) {
+        complianceType.textContent = isCso ? 'Statement of compliance' : 'Certificate of compliance'
+      }
+
+      var complianceLink = document.getElementById('table-compliance-link')
+      if (complianceLink) {
+        complianceLink.href = isCso ? '/csoc/statement-of-compliance-met' : '/csoc/certificate-of-compliance-met'
+        complianceLink.textContent = isCso ? 'View statement' : 'View certificate'
+      }
+    }
+
+    orgTypeRadios.forEach(function (radio) {
+      radio.checked = radio.value === (localStorage.getItem(orgTypeKey) || 'direct-producer')
+      radio.addEventListener('change', function () {
+        if (!this.checked) return
+        localStorage.setItem(orgTypeKey, this.value)
+        updateOrgTypeView()
+      })
+    })
+
+    updateOrgTypeView()
+
+    var today = new Date()
+    var formattedDate = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+    document.querySelectorAll('.dynamic-date-cell').forEach(function (el) {
+      if (!el.textContent.trim()) el.textContent = formattedDate
+    })
+  })
+</script>
+
+{% endblock %}
+
+{% block footer %}
+  {% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+  {% set prototypeControlsHtml %}
+  <h2 class="govuk-heading-m">Get help</h2>
+  <p class="govuk-body">Email: <a class="govuk-footer__link govuk-link--no-visited-state" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
+  <p class="govuk-body">Telephone: 0300 060 0002</p>
+  <p class="govuk-body">Monday to Friday, 8am to 6pm</p>
+  <h2 class="govuk-visually-hidden">Support links</h2>
+  <ul class="govuk-footer__inline-list govuk-!-margin-top-7">
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Cookies</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Privacy</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Accessibility statement</a>
+    </li>
+  </ul>
+  <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-0">
+    <summary class="govuk-details__summary">
+      <span class="govuk-details__summary-text">Prototype controls</span>
+    </summary>
+    <div class="govuk-details__text">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Organisation type</legend>
+        <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-cso" name="dashboard-org-type" type="radio" value="cso">
+            <label class="govuk-label govuk-radios__label" for="org-type-cso">CSO</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-direct-producer" name="dashboard-org-type" type="radio" value="direct-producer" checked>
+            <label class="govuk-label govuk-radios__label" for="org-type-direct-producer">Direct producer</label>
+          </div>
+        </div>
+      </fieldset>
+      {% include "3r/includes/history-view-toggle.njk" %}
+      {{ clearSessionData({}) }}
+    </div>
+  </details>
+  {% endset %}
+
+  {{ govukFooter({
+    meta: {
+      html: prototypeControlsHtml
+    }
+  }) }}
+{% endblock %}

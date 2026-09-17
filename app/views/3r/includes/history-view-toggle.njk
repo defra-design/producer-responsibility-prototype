@@ -1,0 +1,62 @@
+{# Prototype control: show the submission history as a timeline or as a data table.
+   Included in the footer prototype controls on the dashboard and both history pages. #}
+<fieldset class="govuk-fieldset govuk-!-margin-top-4">
+  <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">History</legend>
+  <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+    <div class="govuk-radios__item">
+      <input class="govuk-radios__input" id="history-view-timeline" name="history-view" type="radio" value="timeline" checked>
+      <label class="govuk-label govuk-radios__label" for="history-view-timeline">Timeline</label>
+    </div>
+    <div class="govuk-radios__item">
+      <input class="govuk-radios__input" id="history-view-table" name="history-view" type="radio" value="table">
+      <label class="govuk-label govuk-radios__label" for="history-view-table">Table</label>
+    </div>
+  </div>
+</fieldset>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var historyViewKey = 'compliance-history-view'
+    var historyPages = {
+      timeline: '/3r/compliance-history',
+      table: '/3r/compliance-history-table'
+    }
+
+    var onHistoryPage = window.location.pathname.indexOf('/3r/compliance-history') === 0
+
+    // Arriving at a history page directly is as good as choosing that view
+    if (onHistoryPage) {
+      localStorage.setItem(
+        historyViewKey,
+        window.location.pathname.indexOf(historyPages.table) === 0 ? 'table' : 'timeline'
+      )
+    }
+
+    function savedHistoryView () {
+      return localStorage.getItem(historyViewKey) === 'table' ? 'table' : 'timeline'
+    }
+
+    // Point every link to the history at whichever view is currently selected
+    function updateHistoryLinks () {
+      var target = historyPages[savedHistoryView()]
+      document.querySelectorAll('a[href^="/3r/compliance-history"]').forEach(function (link) {
+        link.href = target
+      })
+    }
+
+    document.querySelectorAll('input[name="history-view"]').forEach(function (radio) {
+      radio.checked = radio.value === savedHistoryView()
+      radio.addEventListener('change', function () {
+        if (!this.checked) return
+        localStorage.setItem(historyViewKey, this.value)
+        if (onHistoryPage) {
+          window.location.href = historyPages[this.value]
+        } else {
+          updateHistoryLinks()
+        }
+      })
+    })
+
+    updateHistoryLinks()
+  })
+</script>
