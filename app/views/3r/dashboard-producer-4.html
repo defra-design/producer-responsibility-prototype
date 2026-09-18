@@ -147,19 +147,6 @@
           {% endif %}
         </div>
       </li>
-      <li class="govuk-task-list__item govuk-task-list__item--with-link" id="task-cso-submit-registration-application" style="display: none">
-        <div class="govuk-task-list__name-and-hint">
-            <span id="task-cso-submit-registration-application-label">Submit registration application</span>
-            <div class="govuk-task-list__hint govuk-body-s govuk-!-margin-bottom-0">
-              By 1 April 2026
-            </div>
-        </div>
-        <div class="govuk-task-list__status" id="company-details-cso-submit-registration-status">
-          <strong class="govuk-tag govuk-tag--green">
-            Completed
-          </strong>
-        </div>
-      </li>
       <li class="govuk-task-list__item govuk-task-list__item--with-link">
         <div class="govuk-task-list__name-and-hint">
           <a class="govuk-link govuk-task-list__link" href="/csoc/manage-obligations" aria-describedby="company-details-obligations-status">
@@ -344,11 +331,6 @@
         invoiceTask.style.display = isCso ? 'none' : ''
       }
 
-      var csoSubmitRegistrationTask = document.getElementById('task-cso-submit-registration-application')
-      if (csoSubmitRegistrationTask) {
-        csoSubmitRegistrationTask.style.display = isCso ? '' : 'none'
-      }
-
       var reportPackagingLink = document.getElementById('task-report-packaging-data-link')
       if (reportPackagingLink) {
         var inProgress = reportPackagingLink.getAttribute('href').indexOf('task-list') !== -1
@@ -380,11 +362,6 @@
       var submitRegistrationLabel = document.getElementById('task-submit-registration-application-label')
       if (submitRegistrationLabel) {
         submitRegistrationLabel.textContent = isCso ? 'Submit large producer registration application' : 'Submit registration application'
-      }
-
-      var csoSubmitRegistrationLabel = document.getElementById('task-cso-submit-registration-application-label')
-      if (csoSubmitRegistrationLabel) {
-        csoSubmitRegistrationLabel.textContent = isCso ? 'Submit small producer registration application' : 'Submit registration application'
       }
 
       var packagingCalculatedHint = isCso
