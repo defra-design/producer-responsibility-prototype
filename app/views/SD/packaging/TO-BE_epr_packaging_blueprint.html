@@ -321,6 +321,13 @@ body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-s
 body.is-overview #btn-filters,
 body.is-overview #filters-panel { display:none !important; }
 
+/* Eligibility (Stage 2) hidden by default — tool deprioritised; toolbar toggle reveals it */
+body.hide-eligibility [data-s="2"] { display:none !important; }
+body.hide-eligibility .stage-hdr-row,
+body.hide-eligibility .sw,
+body.hide-eligibility .ctx-bar,
+body.hide-eligibility .key-bar { min-width:calc(var(--label-w) + 9 * var(--col-min)); }
+
 /* Stage tiles (clickable to drill in) */
 .stage-tiles { display:grid; grid-template-columns:repeat(8, minmax(130px, 1fr)); gap:10px; padding:0 20px 14px; }
 .stage-tile { border:1px solid #e2e8f0; border-top:3px solid var(--tile-color, #cbd5e1); border-radius:8px; background:#fff; padding:10px 10px 9px; cursor:pointer; transition:all 0.18s; text-align:left; font-family:var(--font); }
@@ -371,7 +378,7 @@ body.is-overview .zoom-cta { display:none !important; }
 @media print { .zoom-cta { display:none !important; } }
 </style>
 </head>
-<body>
+<body class="hide-eligibility">
 
 <!-- ══ GOV.UK REBRANDED HEADER + SERVICE BANNER ══ -->
 <header class="govuk-header" role="banner">
@@ -409,6 +416,7 @@ body.is-overview .zoom-cta { display:none !important; }
       <button class="seg on" id="zoom-overview" onclick="setZoom('overview')">Overview</button>
       <button class="seg"    id="zoom-deep"     onclick="setZoom('deep')">Blueprint</button>
       <span class="toolbar-sep"></span>
+      <button class="seg" id="toggle-eligibility" onclick="toggleEligibility()" title="The eligibility tool is deprioritised — hidden by default. Click to show Stage 2.">Show Eligibility</button>
       <button class="btn-filters" id="btn-filters" onclick="toggleFilters()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
         Filters <span class="filter-badge" id="filter-badge"></span>
@@ -479,7 +487,7 @@ body.is-overview .zoom-cta { display:none !important; }
 
   <div class="ov-tiles">
     <button class="ov-tile" style="background:#2c5282" onclick="goToStage(1)"><div class="ov-tile-num">Stage 01</div><div class="ov-tile-name">Awareness</div><div class="ov-tile-desc">Understand responsibilities — encounter EPR, develop initial understanding, find next step.</div></button>
-    <button class="ov-tile" style="background:#3a6ea5" onclick="goToStage(2)"><div class="ov-tile-num">Stage 02</div><div class="ov-tile-name">Eligibility</div><div class="ov-tile-desc">Confirm scope — clear in-scope / out-of-scope decision with rationale.</div></button>
+    <button class="ov-tile" data-s="2" style="background:#3a6ea5" onclick="goToStage(2)"><div class="ov-tile-num">Stage 02</div><div class="ov-tile-name">Eligibility</div><div class="ov-tile-desc">Confirm scope — clear in-scope / out-of-scope decision with rationale.</div></button>
     <button class="ov-tile" style="background:#5b3d8f" onclick="goToStage(3)"><div class="ov-tile-num">Stage 03</div><div class="ov-tile-name">Authentication &amp; account creation</div><div class="ov-tile-desc">Sign in via Defra ID, confirm org context, approved person.<div class="ov-tile-shared">Shared</div></div></button>
     <button class="ov-tile" style="background:#6d4fa6" onclick="goToStage(4)"><div class="ov-tile-num">Stage 04</div><div class="ov-tile-name">Waste &amp; CE Dashboard</div><div class="ov-tile-desc">Tile-based home — account, users, delegation, all services.<div class="ov-tile-shared">Shared</div></div></button>
     <button class="ov-tile" style="background:#7f63bd" onclick="goToStage(5)"><div class="ov-tile-num">Stage 05</div><div class="ov-tile-name">EPR Service Setup</div><div class="ov-tile-desc">Add EPR, set reporting route, manage preferences.</div></button>
@@ -570,14 +578,14 @@ body.is-overview .zoom-cta { display:none !important; }
     <div class="stage-hdr-label"></div>
     <div class="shc" data-s="1" style="background:#2c5282" onclick="goToStage(1)"><div class="s-num">Stage 1</div><div class="s-name">Awareness</div><div class="s-desc">Understand responsibilities</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span></div></div>
     <div class="shc" data-s="2" style="background:#3a6ea5" onclick="goToStage(2)"><div class="s-num">Stage 2</div><div class="s-name">Eligibility</div><div class="s-desc">Confirm scope</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span></div></div>
-    <div class="shc" data-s="3" style="background:#5b3d8f" onclick="goToStage(3)"><div class="s-num">Stage 3</div><div class="s-name">Authentication &amp; account creation</div><div class="s-desc">Sign in &amp; verify identity<div class="s-shared">Shared</div></div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Batteries</span></div></div>
-    <div class="shc" data-s="4" style="background:#6d4fa6" onclick="goToStage(4)"><div class="s-num">Stage 4</div><div class="s-name">Waste &amp; CE Dashboard</div><div class="s-desc">Manage account &amp; services<div class="s-shared">Shared</div></div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Submit Data</span><span class="s-team-tag">Batteries</span></div></div>
-    <div class="shc" data-s="5" style="background:#7f63bd" onclick="goToStage(5)"><div class="s-num">Stage 5</div><div class="s-name">EPR Service Setup</div><div class="s-desc">Configure participation</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Submit Data</span><span class="s-team-tag">Meet Obligations</span><span class="s-team-tag">Regulator Tooling</span><span class="s-team-tag">Batteries</span></div></div>
+    <div class="shc" data-s="3" style="background:#5b3d8f" onclick="goToStage(3)"><div class="s-num">Stage 3</div><div class="s-name">Authentication &amp; account creation</div><div class="s-desc">Defra ID sign-in, then W&amp;CE enrolment<div class="s-shared">Shared</div></div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span></div></div>
+    <div class="shc" data-s="4" style="background:#6d4fa6" onclick="goToStage(4)"><div class="s-num">Stage 4</div><div class="s-name">Waste &amp; CE Dashboard</div><div class="s-desc">Manage account &amp; services<div class="s-shared">Shared</div></div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Submit Data</span></div></div>
+    <div class="shc" data-s="5" style="background:#7f63bd" onclick="goToStage(5)"><div class="s-num">Stage 5</div><div class="s-name">EPR Service Setup</div><div class="s-desc">Configure participation</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Submit Data</span><span class="s-team-tag">Meet Obligations</span><span class="s-team-tag">Regulator Tooling</span></div></div>
     <div class="shc" data-s="6" style="background:#0e7490" onclick="goToStage(6)"><div class="s-num">Stage 6</div><div class="s-name">Registration &amp; Data Submission</div><div class="s-desc">Confirm details, submit POM data &amp; pay</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Submit Data</span><span class="s-team-tag">Regulator Tooling</span><span class="s-team-tag">Manage Liabilities</span></div></div>
     <div class="shc" data-s="7" style="background:#9a4b09" onclick="goToStage(7)"><div class="s-num">Stage 7</div><div class="s-name">Financial Obligation</div><div class="s-desc">Notice of Liability &amp; disposal fees</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Liabilities</span><span class="s-team-tag">Regulator Tooling</span></div></div>
     <div class="shc" data-s="8" style="background:#1a7a3c" onclick="goToStage(8)"><div class="s-num">Stage 8</div><div class="s-name">Recycling Obligation</div><div class="s-desc">PRN / PERN evidence vs targets</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Meet Obligations</span><span class="s-team-tag">Re/Ex Product</span><span class="s-team-tag">Regulator Tooling</span></div></div>
     <div class="shc" data-s="9" style="background:#475569" onclick="goToStage(9)"><div class="s-num">Stage 9</div><div class="s-name">Certification &amp; Assurance</div><div class="s-desc">Decision &amp; certificate</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Regulator Tooling</span><span class="s-team-tag">Manage Liabilities</span><span class="s-team-tag">Manage Account</span></div></div>
-    <div class="shc" data-s="10" style="background:#1f2937" onclick="goToStage(10)"><div class="s-num">Stage 10</div><div class="s-name">Cross-cutting</div><div class="s-desc">Identity · devolved · ESPR · migration</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Batteries</span><span class="s-team-tag">Regulator Tooling</span><span class="s-team-tag">Submit Data</span></div></div>
+    <div class="shc" data-s="10" style="background:#1f2937" onclick="goToStage(10)"><div class="s-num">Stage 10</div><div class="s-name">Cross-cutting</div><div class="s-desc">Identity · devolved · ESPR · migration</div><div class="s-teams"><span class="s-teams-label">Delivery teams</span><span class="s-team-tag">Manage Account</span><span class="s-team-tag">Regulator Tooling</span><span class="s-team-tag">Submit Data</span></div></div>
   </div>
 
   <!-- ═══ LANE: STORYBOARD (one frame per stage) ═══ -->
@@ -614,13 +622,13 @@ body.is-overview .zoom-cta { display:none !important; }
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
-      <div class="chip" data-act="3.1" onclick="openActDrawer(this)"><span class="act-n">3.1</span>Prove identity and sign in — via <strong>GOV.UK One Login or Government Gateway</strong>: two providers, one step, the choice inside the gate. MFA comes from the provider. Defra ID is the identity gate — no route into a waste service goes around it</div>
-      <div class="chip" data-act="3.2" onclick="openActDrawer(this)"><span class="act-n">3.2</span>Arrive by one of three routes — <strong>walk-up</strong> (no invitation), <strong>invited from Manage Account</strong> (the role travels with the invitation), or <strong>invited from Defra ID</strong> (organisation role only — service roles requested separately at 4.4). Where there's a choice, invite from Manage Account</div>
-      <div class="chip" data-act="3.3" onclick="openActDrawer(this)"><span class="act-n">3.3</span>Confirm organisation context — users acting for more than one organisation select which one; invitees already have one, walk-ups choose</div>
-      <div class="chip" data-act="3.4" onclick="openActDrawer(this)"><span class="act-n">3.4</span>Become administrator, or request to join — the <strong>first person to register the organisation for a service</strong> becomes its administrator <strong>for that service</strong>; otherwise request permission to join and wait for approval. <strong>Largest drop-off in the stage</strong> — a "has someone here already used this service?" prompt on the start page moves people onto the invited route</div>
-      <div class="chip" data-act="3.5" onclick="openActDrawer(this)"><span class="act-n">3.5</span>Confirm organisation details — name, company number, type &amp; registered address held by <strong>Defra ID</strong>, mastered by <strong>Companies House</strong>, shown read-only to confirm (corrections go to Companies House); trading name and home nation are editable</div>
-      <div class="chip" data-act="3.6" onclick="openActDrawer(this)"><span class="act-n">3.6</span>Complete the waste organisation profile — the waste-specific details every waste service reads and Defra ID does not hold; entered <strong>once per organisation</strong>, with org name, number and address displayed from Defra ID and never re-asked</div>
-      <div class="chip" data-act="3.7" onclick="openActDrawer(this)"><span class="act-n">3.7</span>Continue to the service — forwarded into the service they came for, with the Waste &amp; CE home offered as a link, not the page they land on. <em>The approved person is captured later, at service registration (Stage 5)</em></div>
+      <div class="chip" data-act="3.1" onclick="openActDrawer(this)"><span class="act-n">3.1</span><strong>Account creation</strong> — prove identity and sign in via <strong>Defra ID</strong> (MFA). One identity, reusable across every waste service; Defra ID is the identity gate — no route into a waste service goes around it</div>
+      <div class="chip" data-act="3.2" onclick="openActDrawer(this)"><span class="act-n">3.2</span><strong>Waste &amp; CE enrolment</strong> — confirm organisation details from <strong>Companies House</strong> (read-only; trading name &amp; home nation editable), plus the waste-specific details, entered once per organisation</div>
+      <div class="chip" data-act="3.3" onclick="openActDrawer(this)"><span class="act-n">3.3</span>Provide personal details, including the <strong>approved person</strong> — <strong>triggers regulator approval of the approved person</strong></div>
+      <div class="chip" data-act="3.4" onclick="openActDrawer(this)"><span class="act-n">3.4</span>Declaration — confirm the details and submit the enrolment</div>
+      <div class="chip" data-act="3.5" onclick="openActDrawer(this)"><span class="act-n">3.5</span><strong>Delegation</strong> — delegate to a team member by sending a delegation invitation</div>
+      <div class="chip" data-act="3.6" onclick="openActDrawer(this)"><span class="act-n">3.6</span>Accept invitation — the delegate accepts and can act on the organisation's behalf</div>
+      <div class="chip" data-act="3.7" onclick="openActDrawer(this)"><span class="act-n">3.7</span>View status — track delegation and invitation status</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
@@ -636,7 +644,7 @@ body.is-overview .zoom-cta { display:none !important; }
     <div class="sw-cell" data-s="5"><div class="chips">
       <div class="chip" data-act="5.1" onclick="openActDrawer(this)"><span class="act-n">5.1</span>Add EPR Packaging — from the service catalogue. Requires <strong>service roles</strong> for this service; someone invited through Defra ID must request them first</div>
       <div class="chip" data-act="5.2" onclick="openActDrawer(this)"><span class="act-n">5.2</span>Confirm EPR-specific registration details — packaging types, expected tonnage range, brands where relevant. The organisation block and waste profile are <strong>pre-filled to confirm, not re-keyed</strong>; held as reference data and maintained here, not re-entered each compliance year</div>
-      <div class="chip" data-act="5.3" onclick="openActDrawer(this)"><span class="act-n">5.3</span>Provide or confirm the approved person, and declare — asked <strong>during service registration</strong>, not at account creation. Recorded <strong>per service</strong>. "Are you the approved person?" <strong>Yes:</strong> confirm the held details and declare inline. <strong>No:</strong> name them and they are invited for that role alone. <strong>Guard:</strong> if the approved person later leaves the organisation in Defra ID, the service must flag it</div>
+      <div class="chip" data-act="5.3" onclick="openActDrawer(this)"><span class="act-n">5.3</span>Confirm the approved person and declare — the approved person is captured at <strong>W&amp;CE enrolment (Stage 3)</strong> and pulled in here to confirm and declare for this service's registration. <strong>Guard:</strong> if the approved person later leaves the organisation in Defra ID, the service must flag it</div>
       <div class="chip" data-act="5.4" onclick="openActDrawer(this)"><span class="act-n">5.4</span>Access the EPR dashboard — packaging-specific overview inside the platform</div>
       <div class="chip c-direct" data-act="5.5a" onclick="openActDrawer(this)"><span class="act-n">5.5a</span><span class="act-who">Direct</span>Set reporting route to Direct — the producer submits and pays themselves</div>
       <div class="chip c-cs-route" data-act="5.5b" onclick="openActDrawer(this)"><span class="act-n">5.5b</span><span class="act-who">Scheme</span>Set reporting route to Compliance Scheme — the scheme acts on the producer's account by delegation. <strong>Blocked:</strong> the current model invites individual people by email, which does not scale to a scheme acting for hundreds of producers — an org-to-org answer is needed before packaging EPR depends on it <span class="val-tag val-challenged">Blocked</span></div>
@@ -1370,13 +1378,11 @@ body.is-overview .zoom-cta { display:none !important; }
 
     <div class="sw-cell" data-s="3"><div class="chips">
       <div class="chip c-team">Manage Account</div>
-      <div class="chip c-team">Batteries</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
       <div class="chip c-team">Manage Account</div>
       <div class="chip c-team">Submit Data</div>
-      <div class="chip c-team">Batteries</div>
     </div></div>
 
     <div class="sw-cell" data-s="5"><div class="chips">
@@ -1384,7 +1390,6 @@ body.is-overview .zoom-cta { display:none !important; }
       <div class="chip c-team">Submit Data</div>
       <div class="chip c-team">Meet Obligations</div>
       <div class="chip c-team">Regulator Tooling</div>
-      <div class="chip c-team">Batteries</div>
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
@@ -1412,7 +1417,6 @@ body.is-overview .zoom-cta { display:none !important; }
 
     <div class="sw-cell" data-s="10"><div class="chips">
       <div class="chip c-team">Manage Account</div>
-      <div class="chip c-team">Batteries</div>
       <div class="chip c-team">Regulator Tooling</div>
       <div class="chip c-team">Submit Data</div>
     </div></div>
@@ -1495,6 +1499,14 @@ function toggleFilters() {
   const btn   = document.getElementById('btn-filters');
   panel.classList.toggle('open');
   btn.classList.toggle('on', panel.classList.contains('open'));
+}
+
+/* ─── Eligibility stage show/hide (Stage 2 deprioritised, hidden by default) ─── */
+function toggleEligibility() {
+  const hidden = document.body.classList.toggle('hide-eligibility'); // true when now hidden
+  const btn = document.getElementById('toggle-eligibility');
+  btn.classList.toggle('on', !hidden);
+  btn.textContent = hidden ? 'Show Eligibility' : 'Hide Eligibility';
 }
 
 /* ─── Actor focus (UI state — chip-level filtering can be added by tagging chips with data-actor) ─── */
@@ -1622,13 +1634,13 @@ const ACT_META = {
   '2.3':  { teams:['acct'],                       deps:['2.2'],             enables:['2.4'],          caps:['02'] },
   '2.4':  { teams:['acct'],                       deps:['2.3'],             enables:['2.5','3.1'],    caps:['02','22'] },
   '2.5':  { teams:['acct'],                       deps:['2.4'],             enables:['3.1'],          caps:['02'] },
-  '3.1':  { teams:['acct'],                       deps:['2.4'],             enables:['3.2','3.3'],    caps:['25'] },
-  '3.2':  { teams:['acct','bat'],                 deps:['3.1'],             enables:['3.3'],          caps:['25'] },
-  '3.3':  { teams:['acct'],                       deps:['3.2'],             enables:['3.4','10.1'],    caps:['25'] },
-  '3.4':  { teams:['acct'],                       deps:['3.3'],             enables:['3.5'],          caps:['07','25'] },
-  '3.5':  { teams:['acct'],                       deps:['3.4'],             enables:['3.6'],          caps:['03'] },
-  '3.6':  { teams:['acct'],                       deps:['3.5'],             enables:['3.7'],          caps:['03'] },
-  '3.7':  { teams:['acct','bat'],                 deps:['3.6'],             enables:['4.1'],          caps:['03','25'] },
+  '3.1':  { teams:['acct'],                       deps:['2.4'],             enables:['3.2','10.1'],   caps:['25'] },
+  '3.2':  { teams:['acct'],                       deps:['3.1'],             enables:['3.3'],          caps:['03'] },
+  '3.3':  { teams:['acct','regtool'],             deps:['3.2'],             enables:['3.4'],          caps:['03','25'] },
+  '3.4':  { teams:['acct'],                       deps:['3.3'],             enables:['3.5','4.1'],    caps:['03'] },
+  '3.5':  { teams:['acct'],                       deps:['3.4'],             enables:['3.6'],          caps:['07','25'] },
+  '3.6':  { teams:['acct'],                       deps:['3.5'],             enables:['3.7'],          caps:['07'] },
+  '3.7':  { teams:['acct'],                       deps:['3.6'],             enables:['4.1'],          caps:['25'] },
   '4.1':  { teams:['acct'],                       deps:['3.7'],             enables:['4.2','4.6','4.7'], caps:['25'] },
   '4.2':  { teams:['acct'],                       deps:['4.1'],             enables:[],               caps:['19','22'] },
   '4.3':  { teams:['acct'],                       deps:['4.1'],             enables:[],               caps:['03'] },
@@ -1669,7 +1681,7 @@ const ACT_META = {
   '9.3':  { teams:['regtool'],                    deps:['9.1','9.2'],       enables:['9.4'],          caps:['18'] },
   '9.4':  { teams:['regtool','liab'],             deps:['9.3'],             enables:['9.5'],          caps:['18','19'] },
   '9.5':  { teams:['regtool','acct'],             deps:['9.4'],             enables:['10.3','10.4'],  caps:['19','37'] },
-  '10.1': { teams:['acct','bat'],                 deps:['3.3'],             enables:[],               caps:['25'] },
+  '10.1': { teams:['acct','bat'],                 deps:['3.1'],             enables:[],               caps:['25'] },
   '10.2': { teams:['acct','bat'],                 deps:['4.5'],             enables:[],               caps:['25'] },
   '10.3': { teams:['acct','bat'],                 deps:['9.5'],             enables:[],               caps:['37'] },
   '10.4': { teams:['regtool'],                    deps:['9.5'],             enables:[],               caps:['37'] },

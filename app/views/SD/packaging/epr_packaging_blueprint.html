@@ -16,8 +16,8 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky-h) + 16px)}
 /* ─── TOKENS ────────────────────────── */
 :root {
   --font:'DM Sans',system-ui,sans-serif;
-  --s1:#2c5282; --s2:#5b3d8f; --s3:#0e7490;
-  --s4:#9a4b09; --s5:#1a7a3c; --s6:#475569; --s7:#374151;
+  --s1:#2c5282; --s2:#5b3d8f; --s3:#6d4fa6;
+  --s4:#0e7490; --s5:#9a4b09; --s6:#1a7a3c; --s7:#475569;
   --t1:#2c5282; --t2:#5b3d8f; --t3:#0e7490;
   --t4:#9a4b09; --t5:#1a7a3c; --t6:#475569;
   --r-producer:#f0f7ff; --r-frontstage:#f9fafb; --r-backstage:#f4f0fa;
@@ -93,7 +93,7 @@ body{font-family:var(--font);background:#faf9f7;color:#0f172a;font-size:16px;lin
 .ov-sub{font-size:13px;color:#475569;max-width:700px;line-height:1.6;margin-bottom:20px}
 
 .tiles{display:grid;gap:10px;padding:0 20px 14px}
-.tiles.v-asis{grid-template-columns:repeat(6,minmax(130px,1fr))}
+.tiles.v-asis{grid-template-columns:repeat(7,minmax(130px,1fr))}
 .tile{border-radius:10px;padding:14px 14px 12px;color:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s;border:none;text-align:left;font-family:var(--font)}
 .tile:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.18)}
 .t-n{font-size:12px;font-weight:700;opacity:0.65;letter-spacing:0.04em;margin-bottom:4px}
@@ -116,7 +116,7 @@ body[data-zoom="overview"] .fp{display:none}
 
 /* ─── STAGE HDR ────────────────────────── */
 .shdr{display:grid;position:sticky;top:0;z-index:200}
-.shdr.v-asis{grid-template-columns:var(--lbl-w) repeat(6,minmax(var(--col-min),1fr))}
+.shdr.v-asis{grid-template-columns:var(--lbl-w) repeat(7,minmax(var(--col-min),1fr))}
 .shc-lbl{background:#0f172a;border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;padding:10px 12px 8px}
 .shc-lbl-t{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em}
 .shc{padding:10px 12px 8px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:filter .12s;border-right:1px solid rgba(255,255,255,0.12)}
@@ -134,7 +134,7 @@ body[data-zoom="overview"] .fp{display:none}
 .swl-t{font-size:12px;font-weight:700;color:#374151;line-height:1.3}
 .swl-s{font-size:11px;color:#6b7280;margin-top:2px;line-height:1.4}
 .swb{display:grid;flex:1;min-width:0}
-.swb.v-asis{grid-template-columns:repeat(6,minmax(var(--col-min),1fr))}
+.swb.v-asis{grid-template-columns:repeat(7,minmax(var(--col-min),1fr))}
 .swc{padding:10px 10px 12px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;transition:opacity .15s;min-width:0}
 .swc:last-child{border-right:none}
 .swc.dimmed{opacity:0.25}
@@ -367,25 +367,30 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <button class="tile s2" onclick="goDeep(2)">
       <div class="t-n">STAGE 02</div>
       <div class="t-name">Account Creation &amp; Enrolment</div>
-      <div class="t-desc">Create an account. Set up team access and select reporting route.</div>
+      <div class="t-desc">Create an account (Azure), then enrol via Defra Forms: organisation details, personal details, declaration and compliance-scheme choice.</div>
     </button>
     <button class="tile s3" onclick="goDeep(3)">
       <div class="t-n">STAGE 03</div>
-      <div class="t-name">Registration &amp; Data Submission</div>
-      <div class="t-desc">Register with regulator <em>and</em> submit POM data (H1/H2) via RPD — can be done together or separately each compliance year.</div>
+      <div class="t-name">Team management</div>
+      <div class="t-desc">Delegation and account management — add team members, assign roles (Director, Delegate, Admin, Basic User), delegate, accept invitations, view status.</div>
     </button>
     <button class="tile s4" onclick="goDeep(4)">
       <div class="t-n">STAGE 04</div>
-      <div class="t-name">Financial Obligation</div>
-      <div class="t-desc">PackUK / PayCal generates Notice of Liability. Pay disposal fees via GOV.UK Pay. Funds reconciled into LAPS/FSS.</div>
+      <div class="t-name">Registration &amp; Data Submission</div>
+      <div class="t-desc">Register with regulator <em>and</em> submit POM data (H1/H2) via RPD — can be done together or separately each compliance year.</div>
     </button>
     <button class="tile s5" onclick="goDeep(5)">
       <div class="t-n">STAGE 05</div>
-      <div class="t-name">Recycling Obligation</div>
-      <div class="t-desc">Purchase PRN/PERNs from accredited reprocessors / exporters. Evidence validated in NPWD.</div>
+      <div class="t-name">Financial Obligation</div>
+      <div class="t-desc">PackUK / PayCal generates Notice of Liability. Pay disposal fees via GOV.UK Pay. Funds reconciled into LAPS/FSS.</div>
     </button>
     <button class="tile s6" onclick="goDeep(6)">
       <div class="t-n">STAGE 06</div>
+      <div class="t-name">Recycling Obligation</div>
+      <div class="t-desc">Purchase PRN/PERNs from accredited reprocessors / exporters. Evidence validated in NPWD.</div>
+    </button>
+    <button class="tile s7" onclick="goDeep(7)">
+      <div class="t-n">STAGE 07</div>
       <div class="t-name">Audit &amp; Compliance</div>
       <div class="t-desc">Ongoing regulator oversight; Certificate / Statement of Compliance issued or enforcement action.</div>
     </button>
@@ -401,7 +406,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <li><strong>Compliance scheme (CSO)</strong> — large producers may join a compliance scheme which manages reporting and PRN obligations on their behalf.</li>
       <li><strong>PackUK</strong> — Scheme Administrator. Calculates disposal fees via PayCal, distributes funds to local authorities.</li>
       <li><strong>RPD</strong> — Report Packaging Data. The submission portal for POM data. Separate from NPWD which holds PRN evidence.</li>
-      <li><strong>Regulator detail (Stage 3) is validated UR.</strong> Chips marked <span class="val-badge-dr">DR UR · 2026</span> come from cross-regulator user research across EA, NI, SEPA &amp; NRW — see the <a href="AS-IS_regulator_direct-registrants_blueprint.html#blueprint" style="color:#0e7490;font-weight:600">Regulator deep-dive</a> and <a href="insights/direct-registrants.md" style="color:#0e7490;font-weight:600">direct-registrants.md</a>. One common spine, four operating models.</li>
+      <li><strong>Regulator detail (Stage 4) is validated UR.</strong> Chips marked <span class="val-badge-dr">DR UR · 2026</span> come from cross-regulator user research across EA, NI, SEPA &amp; NRW — see the <a href="AS-IS_regulator_direct-registrants_blueprint.html#blueprint" style="color:#0e7490;font-weight:600">Regulator deep-dive</a> and <a href="insights/direct-registrants.md" style="color:#0e7490;font-weight:600">direct-registrants.md</a>. One common spine, four operating models.</li>
     </ul>
   </div>
 
@@ -418,22 +423,26 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     </div>
     <div class="shc s2" id="shc-2" onclick="focusS(2,this)">
       <div class="sn">STAGE 02</div><div class="sm">Account Creation &amp; Enrolment</div>
-      <div class="sd">Establish digital identity and team access</div>
+      <div class="sd">Bespoke Azure sign-in, then Defra Forms enrolment</div>
     </div>
     <div class="shc s3" id="shc-3" onclick="focusS(3,this)">
-      <div class="sn">STAGE 03</div><div class="sm">Registration &amp; Data Submission</div>
-      <div class="sd">Register and submit POM data (H1/H2) — can be done together or separately</div>
+      <div class="sn">STAGE 03</div><div class="sm">Team management</div>
+      <div class="sd">Delegation and account management — roles, invitations, delegated persons</div>
     </div>
     <div class="shc s4" id="shc-4" onclick="focusS(4,this)">
-      <div class="sn">STAGE 04</div><div class="sm">Financial Obligation</div>
-      <div class="sd">PayCal NoL · GOV.UK Pay · LAPS/FSS reconciliation</div>
+      <div class="sn">STAGE 04</div><div class="sm">Registration &amp; Data Submission</div>
+      <div class="sd">Register and submit POM data (H1/H2) — can be done together or separately</div>
     </div>
     <div class="shc s5" id="shc-5" onclick="focusS(5,this)">
-      <div class="sn">STAGE 05</div><div class="sm">Recycling Obligation</div>
-      <div class="sd">Purchase PRN/PERN evidence to meet recycling targets</div>
+      <div class="sn">STAGE 05</div><div class="sm">Financial Obligation</div>
+      <div class="sd">PayCal NoL · GOV.UK Pay · LAPS/FSS reconciliation</div>
     </div>
     <div class="shc s6" id="shc-6" onclick="focusS(6,this)">
-      <div class="sn">STAGE 06</div><div class="sm">Audit &amp; Compliance</div>
+      <div class="sn">STAGE 06</div><div class="sm">Recycling Obligation</div>
+      <div class="sd">Purchase PRN/PERN evidence to meet recycling targets</div>
+    </div>
+    <div class="shc s7" id="shc-7" onclick="focusS(7,this)">
+      <div class="sn">STAGE 07</div><div class="sm">Audit &amp; Compliance</div>
       <div class="sd">Ongoing regulatory oversight and enforcement</div>
     </div>
   </div>
@@ -443,12 +452,13 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
   <div class="sw sw-storyboard">
     <div class="swl"><span class="swl-t">Storyboard</span><span class="swl-s">Visual narrative per stage</span></div>
     <div class="swb v-asis">
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 01 · Awareness &amp; Assessment</div></div></div></div>
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 02 · Account Creation &amp; Enrolment</div></div></div></div>
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 03 · Registration &amp; Data Submission</div></div></div></div>
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 04 · Financial Obligation</div></div></div></div>
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 05 · Recycling Obligation</div></div></div></div>
-      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 06 · Audit &amp; Compliance</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="1"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 01 · Awareness &amp; Assessment</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="2"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 02 · Account Creation &amp; Enrolment</div></div></div></div>
+      <div class="swc"><div class="sb-frame"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 03 · Team management</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="3"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 04 · Registration &amp; Data Submission</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="4"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 05 · Financial Obligation</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="5"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 06 · Recycling Obligation</div></div></div></div>
+      <div class="swc"><div class="sb-frame" data-sb="6"><div class="sb-placeholder"><div class="sb-placeholder-icon">🎨</div><div class="sb-placeholder-label">Stage 07 · Audit &amp; Compliance</div></div></div></div>
     </div>
   </div>
 
@@ -460,7 +470,8 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     </div>
     <div class="swb v-asis">
       <div class="swc"><span class="lov-txt">Producer sees: GOV.UK guidance, eligibility checker result</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: account sign-in, org details form, GOV.UK Pay, dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: account creation &amp; sign-in (Azure), Defra Forms enrolment (organisation details, personal details, compliance-scheme option, declaration), account management &amp; delegation (team members, roles), producer dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: team management &amp; delegation — add team members, assign roles (Director / Delegate / Admin / Basic User), delegate, accept invitations, view status</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: RPD CSV upload, validation feedback, registration number, dashboard status (Registered / Action required)</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: NPWD evidence dashboard, PRN marketplace (external)</span></div>
@@ -486,63 +497,81 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-cs"><span class="act-n">1.5</span>Contact CSO; CSO assesses and onboards producer</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-all"><span class="act-n">2.1</span>Create an account or sign in with existing account</span>
-        <span class="chip c-all"><span class="act-n">2.2</span>Review Companies House pre-filled organisation details</span>
-        <span class="chip c-all"><span class="act-n">2.3</span>Confirm approved person personal details (name, role, contact)</span>
-        <span class="chip c-all"><span class="act-n">2.4</span>Select reporting route: direct or via CSO</span>
-        <span class="chip c-lp"><span class="act-n">2.5</span>Pay registration fee via GOV.UK Pay</span>
-        <span class="chip c-sp"><span class="act-n">2.5</span>Pay reduced registration fee</span>
-        <span class="chip c-all"><span class="act-n">2.6</span>Add team members; assign admin and finance roles</span>
-        <span class="chip c-all"><span class="act-n">2.7</span>Nominate delegates with appropriate permissions</span>
+        <span class="chip c-div">Account creation — bespoke Azure authentication</span>
+        <span class="chip c-all"><span class="act-n">2.1</span>Create an account — email, verify by code, set a password, sign in</span>
+        <span class="chip c-div">Enrolment — Defra Forms</span>
+        <span class="chip c-all"><span class="act-n">2.2</span>Provide organisation details — Companies House data pre-filled / confirmed</span>
+        <span class="chip c-all"><span class="act-n">2.3</span>Provide personal details, including the approved person — the account must be created by a <strong>director, company secretary, partner or member</strong>; if you are not one, share a link so they create it. <strong>Triggers regulator approval of the approved person</strong></span>
+        <span class="chip c-all"><span class="act-n">2.4</span>Check details and declaration — confirm and submit the enrolment</span>
+        <span class="chip c-all"><span class="act-n">2.5</span>Use of compliance scheme — submit directly, or report via a CSO</span>
+        <span class="chip c-all"><span class="act-n">2.6</span>Reach the producer dashboard (Account home) — can now manage the team and submit registration &amp; POM data</span>
+        <span class="chip c-gap">No registration fee at this stage — the fee is paid once registration and POM data are submitted (Stage 04)</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-div">Registration &amp; POM submission — can be done together or separately; often asynchronous (only ~50% submit both together)</span>
-        <span class="chip c-div">Registration</span>
-        <span class="chip c-all"><span class="act-n">3a.1</span>Gather registration info — organisation details and packaging activities</span>
-        <span class="chip c-lp"><span class="act-n">3a.2</span>Pay registration fee via GOV.UK Pay (EA) or Stripe (devolved)</span>
-        <span class="chip c-all"><span class="act-n">3a.3</span>Submit registration</span>
-        <span class="chip c-all"><span class="act-n">3a.4</span>Await regulator review; check dashboard status (Registered / Action required)</span>
-        <span class="chip c-all"><span class="act-n">3a.5</span>Appear on public register on approval</span>
-        <span class="chip c-lp"><span class="act-n">3a.6</span>PackUK notified on approval — disposal-fee liability triggered</span>
-        <span class="chip c-div">POM / packaging data submission (H1 — January; H2 — October)</span>
-        <span class="chip c-lp"><span class="act-n">3b.1</span>Prepare up to 3 CSV files depending on org structure</span>
-        <span class="chip c-all"><span class="act-n">3b.2</span>Upload POM data (CSVs) to RPD</span>
-        <span class="chip c-all"><span class="act-n">3b.3</span>Review validation feedback; download error report</span>
-        <span class="chip c-all"><span class="act-n">3b.4</span>Fix errors and re-submit corrected file</span>
+        <span class="chip c-div">Delegation</span>
+        <span class="chip c-all"><span class="act-n">3.1</span>Sign in</span>
+        <span class="chip c-all"><span class="act-n">3.2</span>Delegate to a team member — send a delegation invitation (<strong>triggers regulator approval of the delegated person</strong>)</span>
+        <span class="chip c-all"><span class="act-n">3.3</span>Accept invitation</span>
+        <span class="chip c-all"><span class="act-n">3.4</span>View status</span>
+        <span class="chip c-div">Account management — roles: Director · Delegate · Admin · Basic User</span>
+        <span class="chip c-all"><span class="act-n">3.5</span>Add a team member — invite by email; the new member creates their own account (email verification &amp; sign in) and adds their personal details</span>
+        <span class="chip c-all"><span class="act-n">3.6</span>Manage organisation details</span>
+        <span class="chip c-all"><span class="act-n">3.7</span>Manage personal details — Director &amp; Delegate</span>
+        <span class="chip c-all"><span class="act-n">3.8</span>Manage personal details — Admin &amp; Basic User</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-div">Assumed order: registration data → POM data → fee payment. In practice the two submissions can be done together or separately (only ~50% submit both together). <strong>CSV upload only</strong> — no web form and no pre-filled data</span>
+        <span class="chip c-div">1 · Registration data</span>
+        <span class="chip c-all"><span class="act-n">4a.1</span>Upload CSV files — Organisation, Brand, Partner</span>
+        <span class="chip c-all"><span class="act-n">4a.2</span>Declare, submit and wait</span>
+        <span class="chip c-div">2 · Packaging (POM) data submission (H1 — January; H2 — October)</span>
+        <span class="chip c-all"><span class="act-n">4b.1</span>Upload packaging data — CSV files only (up to 3 depending on org structure)</span>
+        <span class="chip c-all"><span class="act-n">4b.2</span>Submit packaging data</span>
+        <span class="chip c-all"><span class="act-n">4b.3</span>Resubmit rejected submission — fix errors offline and re-upload the whole file</span>
+        <span class="chip c-all"><span class="act-n">4b.4</span>View accepted submission</span>
+        <span class="chip c-all"><span class="act-n">4b.5</span>View submission history</span>
         <span class="chip c-sp">Small producer: data submission only — no PRN obligation applies</span>
-        <span class="chip c-cs"><span class="act-n">3b.5</span>CSO submits POM data for all members via API or bulk upload</span>
-        <span class="chip c-cs"><span class="act-n">3b.6</span>CSO maintains member list and joiner / leaver records</span>
+        <span class="chip c-cs"><span class="act-n">4b.6</span>CSO submits POM data for all members via API or bulk upload; maintains member list and joiner / leaver records</span>
+        <span class="chip c-div">3 · Fee payment</span>
+        <span class="chip c-all"><span class="act-n">4c.1</span>View fee — the calculated registration fee, once it appears</span>
+        <span class="chip c-lp"><span class="act-n">4c.2</span>Pay the fee via GOV.UK Pay (EA) or Stripe (devolved)</span>
+        <span class="chip c-all"><span class="act-n">4c.3</span>On payment, the application enters the regulator review queue — <strong>a regulator will not review until the fee is paid</strong></span>
+        <span class="chip c-all"><span class="act-n">4c.4</span>Await regulator review; check dashboard status (Registered / Action required)</span>
+        <span class="chip c-all"><span class="act-n">4c.5</span>Appear on public register on approval</span>
+        <span class="chip c-lp"><span class="act-n">4c.6</span>PackUK notified on approval — disposal-fee liability triggered</span>
+        <span class="chip c-gap">Fees often go unpaid — the calculated fee can take a long time to show, so submissions stall unreviewed</span>
+        <span class="chip c-gap">Poor validation and no pre-filled data drive repeated back-and-forth with regulators</span>
         <span class="chip c-div">Both routes</span>
-        <span class="chip c-all"><span class="act-n">3.7</span>Organisational and data-driven MYC (mid-year change) submissions</span>
+        <span class="chip c-all"><span class="act-n">4.9</span>Organisational and data-driven MYC (mid-year change) submissions</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">Not liable for disposal fees</span>
-        <span class="chip c-lp"><span class="act-n">4.1</span>Receive Notice of Liability (NoL) from PackUK / PayCal</span>
-        <span class="chip c-lp"><span class="act-n">4.2</span>Review fee breakdown (admin + disposal + modulated fee)</span>
-        <span class="chip c-lp"><span class="act-n">4.3</span>Pay invoice via GOV.UK Pay (Stripe for EA transactions)</span>
-        <span class="chip c-lp"><span class="act-n">4.4</span>Receive payment confirmation</span>
-        <span class="chip c-lp"><span class="act-n">4.5</span>PackUK reconciles payments; funds distributed to LAPS / FSS</span>
+        <span class="chip c-lp"><span class="act-n">5.1</span>Receive Notice of Liability (NoL) from PackUK / PayCal</span>
+        <span class="chip c-lp"><span class="act-n">5.2</span>Review fee breakdown (admin + disposal + modulated fee)</span>
+        <span class="chip c-lp"><span class="act-n">5.3</span>Pay invoice via GOV.UK Pay (Stripe for EA transactions)</span>
+        <span class="chip c-lp"><span class="act-n">5.4</span>Receive payment confirmation</span>
+        <span class="chip c-lp"><span class="act-n">5.5</span>PackUK reconciles payments; funds distributed to LAPS / FSS</span>
         <span class="chip c-cs">CSO manages disposal fee obligations on behalf of members</span>
         <span class="chip c-gap">No forecasting tool — producers cannot project fee liability ahead of NoL</span>
         <span class="chip c-gap">CSOs distrust RPD calculations — send regulator payments based on their own calculations instead</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">No PRN obligation</span>
-        <span class="chip c-lp"><span class="act-n">5.1</span>Calculate PRN tonnage obligation from POM data</span>
-        <span class="chip c-lp"><span class="act-n">5.2</span>Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)</span>
-        <span class="chip c-lp"><span class="act-n">5.3</span>Purchase PRN/PERNs from accredited reprocessors / exporters</span>
-        <span class="chip c-lp"><span class="act-n">5.4</span>Upload PRN/PERN evidence certificates to NPWD</span>
-        <span class="chip c-lp"><span class="act-n">5.5</span>Confirm obligations met (process open 1 Jan – 31 Jan)</span>
+        <span class="chip c-lp"><span class="act-n">6.1</span>Calculate PRN tonnage obligation from POM data</span>
+        <span class="chip c-lp"><span class="act-n">6.2</span>Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)</span>
+        <span class="chip c-lp"><span class="act-n">6.3</span>Purchase PRN/PERNs from accredited reprocessors / exporters</span>
+        <span class="chip c-lp"><span class="act-n">6.4</span>Upload PRN/PERN evidence certificates to NPWD</span>
+        <span class="chip c-lp"><span class="act-n">6.5</span>Confirm obligations met (process open 1 Jan – 31 Jan)</span>
         <span class="chip c-cs">CSO acquires PRN/PERNs on behalf of members; uploads evidence</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-all"><span class="act-n">6.1</span>Monitor compliance status: Pending / Compliant / At Risk</span>
-        <span class="chip c-all"><span class="act-n">6.2</span>Respond to audit requests; supply supporting documents if needed</span>
-        <span class="chip c-all"><span class="act-n">6.3</span>Receive notification when compliance confirmed</span>
-        <span class="chip c-all"><span class="act-n">6.4</span>Receive Certificate / Statement of Compliance once verified</span>
-        <span class="chip c-all"><span class="act-n">6.5</span>Download compliance certificate (PDF)</span>
-        <span class="chip c-lp"><span class="act-n">6.6</span>Respond to enforcement notice if non-compliant</span>
-        <span class="chip c-all"><span class="act-n">6.7</span>Retain PRN receipts, certificates and audit records</span>
+        <span class="chip c-all"><span class="act-n">7.1</span>Monitor compliance status: Pending / Compliant / At Risk</span>
+        <span class="chip c-all"><span class="act-n">7.2</span>Respond to audit requests; supply supporting documents if needed</span>
+        <span class="chip c-all"><span class="act-n">7.3</span>Receive notification when compliance confirmed</span>
+        <span class="chip c-all"><span class="act-n">7.4</span>Receive Certificate / Statement of Compliance once verified</span>
+        <span class="chip c-all"><span class="act-n">7.5</span>Download compliance certificate (PDF)</span>
+        <span class="chip c-lp"><span class="act-n">7.6</span>Respond to enforcement notice if non-compliant</span>
+        <span class="chip c-all"><span class="act-n">7.7</span>Retain PRN receipts, certificates and audit records</span>
       </div></div>
     </div>
   </div>
@@ -558,13 +587,17 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-all">Clear result: small / large producer / exempt</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Bespoke account sign-in / sign-up</span>
-        <span class="chip c-sys">Organisation details form — pre-filled from Companies House</span>
-        <span class="chip c-sys">Approved person details entry</span>
-        <span class="chip c-sys">Reporting route selection (Direct / CSO)</span>
-        <span class="chip c-sys">GOV.UK Pay widget — registration fee</span>
-        <span class="chip c-sys">User management dashboard (add team, roles)</span>
-        <span class="chip c-sys">Delegation interface</span>
+        <span class="chip c-sys">Bespoke Azure authentication — create account, email verification, sign in</span>
+        <span class="chip c-sys">Defra Forms — organisation details (pre-filled from Companies House)</span>
+        <span class="chip c-sys">Defra Forms — personal details (approved person)</span>
+        <span class="chip c-sys">Defra Forms — compliance scheme option (Direct / via CSO)</span>
+        <span class="chip c-sys">Defra Forms — declaration</span>
+        <span class="chip c-sys">Producer dashboard (Account home) — Registration, Report org details, Packaging data, recycling obligations</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Account management — add team member, manage organisation &amp; personal details (by role: Director / Delegate / Admin / Basic User)</span>
+        <span class="chip c-sys">Delegation interface — delegate to a team member, accept invitation, view status</span>
+        <span class="chip c-sys">Invitation email — the new member creates their own account (Azure: email verification &amp; sign in) and adds personal details</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">RPD — Report Packaging Data portal (registration + POM upload)</span>
@@ -614,11 +647,17 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-data">Threshold rules: £1m/£2m turnover; 25t/50t packaging</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Bespoke account linked to Companies House CRN — golden record assembled</span>
-        <span class="chip c-sys">Companies House API pre-populates org details</span>
+        <span class="chip c-sys">Bespoke Azure authentication handles account, email verification and sign-in; enrolment collected via Defra Forms</span>
+        <span class="chip c-sys">Companies House API pre-populates org details; golden record assembled against the CRN</span>
         <span class="chip c-sys">Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography</span>
         <span class="chip c-sys">Statutory timeframe tracking begins on receipt</span>
         <span class="chip c-sys">Regulator review queue populated</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Role model applied — Director, Delegate, Admin, Basic User; permissions determine what each person can do</span>
+        <span class="chip c-sys">Invitation issued and tracked; the new member's account is provisioned via bespoke Azure authentication on acceptance</span>
+        <span class="chip c-sys">Delegated-person application routed to the correct regulator (EA / SEPA / NRW / NIEA) for approval</span>
+        <span class="chip c-sys">Organisation and personal-detail changes written back to the account record</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">Antivirus scans applied to uploaded CSVs before processing</span>
@@ -688,6 +727,9 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-pk">Updates internal systems with registration numbers</span>
       </div></div>
       <div class="swc"><div class="chips">
+        <span class="chip c-na">PackUK not directly involved — account roles and delegated persons are managed in the account and approved by the regulator</span>
+      </div></div>
+      <div class="swc"><div class="chips">
         <span class="chip c-pk">Receives regulator notification — disposal fee liability triggered (LP)</span>
         <span class="chip c-pk">Updates internal system with producer registration details</span>
         <span class="chip c-pk">Issues deadline reminders to non-compliant producers</span>
@@ -731,9 +773,15 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-reg">Defra sets policy thresholds; regulators implement</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-reg">Verify identity of approved person (fit and proper)</span>
+        <span class="chip c-reg">Manage applications for approved and delegated persons — triggered by the producer's check details &amp; declaration; review and approve or reject</span>
+        <span class="chip c-reg">Verify identity of the approved person — director, company secretary, partner or member (fit and proper)</span>
         <span class="chip c-reg">Account access review and approval (EA / SEPA / NRW / NIEA)</span>
         <span class="chip c-reg">Cross-check Companies House data on enrolment</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-reg">Manage applications for delegated persons — triggered when a producer delegates to a team member; review and approve or reject</span>
+        <span class="chip c-reg">Verify identity and permissions of delegated persons (fit and proper)</span>
+        <span class="chip c-gap">Delegation approvals handled outside a unified in-service workflow — status not always visible to the producer</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-reg">Assess application eligibility and completeness (registration + POM in one submission)</span>
@@ -784,12 +832,17 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys">INCPEN / WRAP industry guidance portals</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Bespoke account / IDM — identity provider (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)</span>
+        <span class="chip c-sys">Bespoke Azure authentication — identity provider (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)</span>
+        <span class="chip c-sys">Defra Forms — enrolment (organisation details, personal details, declaration, compliance-scheme option)</span>
         <span class="chip c-sys">Companies House API — organisation pre-fill</span>
-        <span class="chip c-sys">GOV.UK Pay — registration fee</span>
         <span class="chip c-sys">GOV.UK Notify — confirmation emails</span>
-        <span class="chip c-sys">EPR digital service — registration module</span>
         <span class="chip c-sys">IDM — identity and access management</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-sys">Bespoke Azure authentication — account provisioning for invited members</span>
+        <span class="chip c-sys">Defra Forms — account management &amp; delegation (add team member, manage details, delegate, accept, view status)</span>
+        <span class="chip c-sys">Role &amp; permission model — Director / Delegate / Admin / Basic User</span>
+        <span class="chip c-sys">GOV.UK Notify — invitation and delegation emails</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">RPD — Report Packaging Data (registration + POM submission portal)</span>
@@ -850,12 +903,19 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><div class="chips">
         <span class="chip c-pain">Returning users treated as new — no account memory</span>
         <span class="chip c-pain">Companies House data sometimes outdated — manual correction needed</span>
-        <span class="chip c-pain">Delegation managed by paper form and email, not in-service</span>
         <span class="chip c-pain">No cross-regime identity — separate registrations for packaging, batteries, WEEE</span>
         <span class="chip c-mot">Is my organisation set up correctly? — magic moment when details pre-fill</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">Why can't we input data online? CSVs feel archaic</span>
+        <span class="chip c-pain">Delegation historically managed by paper form and email, not fully in-service</span>
+        <span class="chip c-pain">Delegated-person approval status not always visible to the producer — unclear whether a colleague can act yet</span>
+        <span class="chip c-pain">Role definitions (Director / Delegate / Admin / Basic User) not always clear to users</span>
+        <span class="chip c-pain">Offboarding unclear — no obvious path when the account creator or sole admin leaves</span>
+        <span class="chip c-mot">Can my colleague act on my behalf yet? — relief when delegation is approved and visible</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">Why can't we input data online? CSVs feel archaic — CSV upload is the only channel</span>
+        <span class="chip c-pain">No pre-filled data — organisation and registration details are re-entered from scratch every submission, not carried over from the account</span>
         <span class="chip c-pain">Data manually entered on CSV is cumbersome and error-prone (up to 3 files depending on org structure)</span>
         <span class="chip c-pain">Code 89/99 errors, formatting mismatches, missing headers, blank rows</span>
         <span class="chip c-pain">Validation error messages unclear — expert interpretation often required</span>
@@ -869,6 +929,8 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-pain">Rejection results in resubmission of registration data AND fee</span>
         <span class="chip c-pain">Confusion over early registration for future years (e.g., 2026 before 2025 ends)</span>
         <span class="chip c-pain">No mandatory requirement for suppliers to provide packaging data — must chase details and conduct weighing exercises</span>
+        <span class="chip c-pain">Fee gates review — a submission is not reviewed by a regulator until the registration fee is paid</span>
+        <span class="chip c-pain">Calculated fee is slow to appear, so producers can't pay promptly — fees often go unpaid and submissions stall unreviewed</span>
         <span class="chip c-pain">Inability to pay registration fees via credit card</span>
         <span class="chip c-pain">Late fee disputes; payment links previously redirected to sandbox/test environments</span>
         <span class="chip c-pain">No alerts / reminders; unclear submission status; no confirmation emails; lack of audit trails</span>
@@ -934,7 +996,13 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Shared producer identity across packaging, batteries, WEEE — register once</span>
         <span class="chip c-opp">Magic moment: pre-fill org details from Companies House</span>
-        <span class="chip c-opp">In-service delegation management — replace paper form</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-opp"><strong>TO-BE: consolidated into the shared Waste &amp; CE Manage Account level</strong> — not a separate stage. Delegation, roles and team management sit in the account layer every service (packaging, batteries, Re/Ex, DWT) inherits, so it is set up once and reused</span>
+        <span class="chip c-opp">In-service delegation management — replace the paper form; visible approval status, reminders and a handover path</span>
+        <span class="chip c-opp">Org-to-org intermediary model so a compliance scheme can act for many producers without one invite per person</span>
+        <span class="chip c-opp">Clear offboarding — reassign the account when the creator or sole admin leaves</span>
+        <span class="chip c-opp">Self-service role management with clear role definitions</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Replace CSV upload with in-service data entry — let producers input data online rather than wrangle horizontal templates</span>
@@ -1026,8 +1094,8 @@ function goDeep(n){
 
 /* ─── Detailed phase views (packaging/detailed/) ─── */
 /* Stages with a built detailed view → file path. Add entries as each is authored. */
-const DETAIL_BUILT={3:'detailed/as-is-stage3.html'};
-const STAGE_NAMES={1:'Awareness & Assessment',2:'Account Creation & Enrolment',3:'Registration & Data Submission',4:'Financial Obligation',5:'Recycling Obligation',6:'Audit & Compliance'};
+const DETAIL_BUILT={4:'detailed/as-is-stage3.html'};
+const STAGE_NAMES={1:'Awareness & Assessment',2:'Account Creation & Enrolment',3:'Team management',4:'Registration & Data Submission',5:'Financial Obligation',6:'Recycling Obligation',7:'Audit & Compliance'};
 function updateZoomCta(n){
   const cta=document.getElementById('zoom-cta'); if(!cta) return;
   const label=document.getElementById('zoom-cta-label');
@@ -1101,10 +1169,11 @@ function syncH(){
 const BP_STAGES=[
   {n:'01',name:'Awareness & Assessment',color:'var(--s1)'},
   {n:'02',name:'Account Creation & Enrolment',color:'var(--s2)'},
-  {n:'03',name:'Registration & Data Submission',color:'var(--s3)'},
-  {n:'04',name:'Financial Obligation',color:'var(--s4)'},
-  {n:'05',name:'Recycling Obligation',color:'var(--s5)'},
-  {n:'06',name:'Audit & Compliance',color:'var(--s6)'}
+  {n:'03',name:'Team management',color:'var(--s3)'},
+  {n:'04',name:'Registration & Data Submission',color:'var(--s4)'},
+  {n:'05',name:'Financial Obligation',color:'var(--s5)'},
+  {n:'06',name:'Recycling Obligation',color:'var(--s6)'},
+  {n:'07',name:'Audit & Compliance',color:'var(--s7)'}
 ];
 const BP_LANES=[
   ['What the producer sees','.sw-frontstage'],
@@ -1160,12 +1229,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBpd(); });
 
-/* ─── STORYBOARD IMAGES ─── load asis-1.jpeg … asis-6.jpeg into the storyboard frames; placeholder stays if a file is missing */
-document.querySelectorAll('.sw-storyboard .sb-frame').forEach((frame,i)=>{
+/* ─── STORYBOARD IMAGES ─── each frame names its illustration via data-sb (Team management has none yet); placeholder stays if a file is missing */
+document.querySelectorAll('.sw-storyboard .sb-frame').forEach(frame=>{
+  const n=frame.dataset.sb;
+  if(!n) return;
   const img=new Image();
   const label=frame.querySelector('.sb-placeholder-label');
-  img.alt=label?label.textContent.trim():'AS-IS storyboard — stage '+(i+1);
-  img.src='images/storyboard/asis-'+(i+1)+'.jpeg';
+  img.alt=label?label.textContent.trim():'AS-IS storyboard — stage '+n;
+  img.src='images/storyboard/asis-'+n+'.jpeg';
   img.onload=()=>{ frame.appendChild(img); frame.classList.add('loaded'); };
 });
 
