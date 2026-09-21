@@ -1,0 +1,272 @@
+{% extends "layouts/3r.html" %}
+{%- from "includes/macros/clear-session-data.njk" import clearSessionData -%}
+
+{% block pageTitle %}
+  Get compliance reminders – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+  {{ govukBreadcrumbs({
+    items: [
+      {
+        text: "Waste and Circular Economy",
+        href: "/3r/circular-economy"
+      },
+      {
+        text: "Packaging EPR",
+        href: "/3r/dashboard-producer-4"
+      }
+    ]
+  }) }}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set reminderUsers = [
+  { id: "ather-mugal", name: "Ather Mugal" },
+  { id: "joe-landry", name: "Joe Landry" },
+  { id: "karen-weingruber", name: "Karen Weingruber" },
+  { id: "mark-jones", name: "Mark Jones" },
+  { id: "mark-mclaren", name: "Mark McLaren" }
+] %}
+
+{% set reminderOptions = [
+  { value: "when-open", text: "As soon as it can be started" },
+  { value: "2-months", text: "2 months before deadline" },
+  { value: "1-month", text: "1 month before deadline" },
+  { value: "2-weeks", text: "2 weeks before deadline" },
+  { value: "1-week", text: "1 week before deadline" },
+  { value: "deadline", text: "On the deadline" }
+] %}
+
+{% set reminderSections = [
+  {
+    id: "registration-application",
+    heading: "Registration application",
+    paragraphs: ["Apply to register so the regulator can assess your application."],
+    deadlines: ["Due by 1 October 2026"]
+  },
+  {
+    id: "organisation-data",
+    heading: "Submit organisation data",
+    paragraphs: ["Submit details about your organisation, such as its size and the brands you supply, as part of your registration."],
+    deadlines: ["Due by 1 October 2026"]
+  },
+  {
+    id: "registration-fee",
+    heading: "Pay registration fee",
+    paragraphs: ["Pay your registration fee so the regulator can process your application."],
+    deadlines: ["Due by 1 October 2026"]
+  },
+  {
+    id: "packaging-data",
+    heading: "Submit H1 and H2 packaging data",
+    paragraphs: ["Report the packaging you supplied in each half of the year."],
+    deadlines: ["H1 due by 1 October 2026", "H2 due by 1 April 2027"]
+  },
+  {
+    id: "packaging-liability",
+    heading: "Pay packaging liability",
+    paragraphs: ["Large producers of household packaging are charged disposal fees and an administration fee."],
+    deadlines: ["Due by 11 December 2026"]
+  },
+  {
+    id: "compliance",
+    heading: "Submit certificate of compliance",
+    paragraphs: [
+      '<span id="reminder-compliance-body">Your certificate of compliance tells the Environment Agency whether you have met your recycling obligations.</span>',
+      '<span id="reminder-compliance-who">You must be an approved or delegated person to submit the certificate of compliance.</span>'
+    ],
+    deadlines: ["Due by 31 January 2027"]
+  }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if data['reminders-saved'] == 'true' %}
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="reminders-saved-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="reminders-saved-title">Success</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <p class="govuk-notification-banner__heading">Your reminders have been saved</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="govuk-caption-l" id="org-name-heading">Material Matters Ltd</span>
+    <h1 class="govuk-heading-l">Get compliance reminders</h1>
+    <p class="govuk-body">Choose who receives compliance reminders via email so they don't miss a deadline.</p>
+  </div>
+</div>
+
+<form action="/3r/compliance-reminders?reminders-saved=true" method="post" novalidate>
+
+  {% for section in reminderSections %}
+  <div class="app-reminder-section" id="reminder-{{ section.id }}">
+    <h2 class="govuk-heading-m {{ 'govuk-!-margin-top-6' if loop.first else 'govuk-!-margin-top-9' }}" id="reminder-{{ section.id }}-heading">{{ section.heading }}</h2>
+    {% for paragraph in section.paragraphs %}
+    <p class="govuk-body">{{ paragraph | safe }}</p>
+    {% endfor %}
+    <div class="govuk-inset-text">
+      {% for deadline in section.deadlines %}
+      <p class="govuk-body">{{ deadline }}</p>
+      {% endfor %}
+      <p class="govuk-body"><a class="govuk-link" href="#">Add to calendar</a></p>
+    </div>
+
+    <table class="govuk-table app-reminder-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Who gets reminders for <span class="js-reminder-caption-{{ section.id }}">{{ section.heading | lower }}</span></caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Name</th>
+          {% for option in reminderOptions %}
+          <th scope="col" class="govuk-table__header">{{ option.text }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for user in reminderUsers %}
+        {% set fieldName = "reminder-" ~ section.id ~ "-" ~ user.id %}
+        {% set saved = data[fieldName] or [] %}
+        {% if saved is string %}{% set saved = [saved] %}{% endif %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">
+            {{ user.name }}
+            <input type="hidden" name="{{ fieldName }}" value="_unchecked">
+          </th>
+          {% for option in reminderOptions %}
+          <td class="govuk-table__cell">
+            <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+              <div class="govuk-checkboxes__item">
+                <input class="govuk-checkboxes__input" id="{{ fieldName }}-{{ option.value }}" name="{{ fieldName }}" type="checkbox" value="{{ option.value }}"{% if option.value in saved %} checked{% endif %}>
+                <label class="govuk-label govuk-checkboxes__label" for="{{ fieldName }}-{{ option.value }}">
+                  <span class="govuk-visually-hidden">{{ user.name }}: {{ option.text | lower }}</span>
+                </label>
+              </div>
+            </div>
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="govuk-button govuk-!-margin-top-4" data-module="govuk-button">Save reminders</button>
+
+</form>
+
+<p class="govuk-body">
+  <a class="govuk-link" href="/3r/dashboard-producer-4">Back to compliance tasks</a>
+</p>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Organisation type is chosen on the compliance tasks page and shared via localStorage
+    var orgTypeKey = 'dashboard-producer-3-org-type'
+    var orgTypeRadios = document.querySelectorAll('input[name="dashboard-org-type"]')
+
+    function updateOrgTypeView () {
+      var isCso = (localStorage.getItem(orgTypeKey) || 'direct-producer') === 'cso'
+      var orgName = isCso ? 'Material Compliance' : 'Material Matters Ltd'
+      var complianceHeading = isCso ? 'Submit statement of compliance' : 'Submit certificate of compliance'
+
+      var orgHeading = document.getElementById('org-name-heading')
+      if (orgHeading) orgHeading.textContent = orgName
+
+      var complianceTitle = document.getElementById('reminder-compliance-heading')
+      if (complianceTitle) complianceTitle.textContent = complianceHeading
+
+      document.querySelectorAll('.js-reminder-caption-compliance').forEach(function (el) {
+        el.textContent = complianceHeading.toLowerCase()
+      })
+
+      var documentName = isCso ? 'statement of compliance' : 'certificate of compliance'
+
+      var complianceBody = document.getElementById('reminder-compliance-body')
+      if (complianceBody) {
+        complianceBody.textContent = isCso
+          ? 'Your ' + documentName + ' tells the Environment Agency whether you have met your recycling obligations and complied with all other regulation 43 requirements.'
+          : 'Your ' + documentName + ' tells the Environment Agency whether you have met your recycling obligations.'
+      }
+
+      var complianceWho = document.getElementById('reminder-compliance-who')
+      if (complianceWho) {
+        complianceWho.textContent = 'You must be an approved or delegated person to submit the ' + documentName + '.'
+      }
+
+      // CSOs don't pay a packaging liability
+      var liabilitySection = document.getElementById('reminder-packaging-liability')
+      if (liabilitySection) liabilitySection.style.display = isCso ? 'none' : ''
+    }
+
+    orgTypeRadios.forEach(function (radio) {
+      radio.checked = radio.value === (localStorage.getItem(orgTypeKey) || 'direct-producer')
+      radio.addEventListener('change', function () {
+        if (!this.checked) return
+        localStorage.setItem(orgTypeKey, this.value)
+        updateOrgTypeView()
+      })
+    })
+
+    updateOrgTypeView()
+  })
+</script>
+
+{% endblock %}
+
+{% block footer %}
+  {% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+  {% set prototypeControlsHtml %}
+  <h2 class="govuk-heading-m">Get help</h2>
+  <p class="govuk-body">Email: <a class="govuk-footer__link govuk-link--no-visited-state" href="mailto:eprcustomerservice@defra.gov.uk">eprcustomerservice@defra.gov.uk</a></p>
+  <p class="govuk-body">Telephone: 0300 060 0002</p>
+  <p class="govuk-body">Monday to Friday, 8am to 6pm</p>
+  <h2 class="govuk-visually-hidden">Support links</h2>
+  <ul class="govuk-footer__inline-list govuk-!-margin-top-7">
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Cookies</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Privacy</a>
+    </li>
+    <li class="govuk-footer__inline-list-item">
+      <a class="govuk-footer__link" href="#">Accessibility statement</a>
+    </li>
+  </ul>
+  <details class="govuk-details govuk-!-margin-top-6 govuk-!-margin-bottom-0">
+    <summary class="govuk-details__summary">
+      <span class="govuk-details__summary-text">Prototype controls</span>
+    </summary>
+    <div class="govuk-details__text">
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Organisation type</legend>
+        <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-cso" name="dashboard-org-type" type="radio" value="cso">
+            <label class="govuk-label govuk-radios__label" for="org-type-cso">CSO</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input class="govuk-radios__input" id="org-type-direct-producer" name="dashboard-org-type" type="radio" value="direct-producer" checked>
+            <label class="govuk-label govuk-radios__label" for="org-type-direct-producer">Direct producer</label>
+          </div>
+        </div>
+      </fieldset>
+      {{ clearSessionData({}) }}
+    </div>
+  </details>
+  {% endset %}
+
+  {{ govukFooter({
+    meta: {
+      html: prototypeControlsHtml
+    }
+  }) }}
+{% endblock %}
