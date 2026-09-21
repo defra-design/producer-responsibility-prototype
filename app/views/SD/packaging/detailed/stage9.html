@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage 9 · Certification & Assurance — Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--font:'DM Sans','Helvetica Neue',sans-serif;--stage:#475569;--stage-dark:#334155;--col-min:250px;--label-w:172px;--cols:5;}
+body{font-family:var(--font);background:#eceef0;color:#0b0c0c;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+.shell{position:sticky;top:0;z-index:900;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #dbe1e7;box-shadow:0 4px 20px rgba(15,23,42,0.05);}
+.shell-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 20px 11px;flex-wrap:wrap;}
+.shell-title{display:flex;align-items:center;gap:14px;}
+.stage-badge{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:38px;padding:0 12px;border-radius:8px;background:var(--stage);color:#fff;font-size:15px;font-weight:700;}
+.shell-title h1{font-size:17px;color:#0f172a;font-weight:700;line-height:1.2;}
+.shell-title p{font-size:12px;color:#64748b;margin-top:2px;}
+.right-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.vt-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;margin-right:2px;}
+.view-toggle{display:inline-flex;border:1.5px solid #cbd5e1;border-radius:999px;overflow:hidden;background:#f8fafc;}
+.view-toggle button{font-family:var(--font);font-size:12px;font-weight:700;padding:7px 15px;border:none;background:transparent;color:#475569;cursor:pointer;white-space:nowrap;}
+.view-toggle button + button{border-left:1.5px solid #cbd5e1;}
+.view-toggle button.on{background:var(--stage);color:#fff;}
+.back-link{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;}
+.back-link:hover{border-color:#94a3b8;background:#f1f5f9;color:#0f172a;}
+body.view-direct [data-view="scheme"]{display:none !important;}
+body.view-scheme [data-view="direct"]{display:none !important;}
+.phase-nav{display:flex;flex-wrap:wrap;gap:5px;padding:0 20px 11px;align-items:center;}
+.phase-nav-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;margin-right:4px;}
+.pn{font-size:11px;font-weight:700;border:1.5px solid #d1d5db;background:#fff;color:#9ca3af;border-radius:6px;padding:4px 9px;text-decoration:none;}
+.pn.built{color:#334155;} .pn.built:hover{border-color:#94a3b8;background:#f1f5f9;color:#0f172a;}
+.pn.current{background:var(--stage);border-color:var(--stage);color:#fff;} .pn .soon{font-size:8px;font-weight:700;opacity:0.7;margin-left:3px;}
+.intro{padding:12px 20px 13px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e5e7eb;font-size:13px;color:#334155;line-height:1.55;}
+.intro strong{color:#0f172a;} .intro a{color:#1d70b8;font-weight:600;}
+.canvas{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:40px;}
+.step-hdr{display:flex;min-width:calc(var(--label-w) + var(--cols) * var(--col-min));position:sticky;top:0;z-index:80;}
+.step-hdr-label{width:var(--label-w);min-width:var(--label-w);flex-shrink:0;background:var(--stage-dark);display:flex;align-items:flex-end;padding:12px 12px 10px;}
+.step-hdr-label span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.7);}
+.sh{flex:1;min-width:var(--col-min);background:var(--stage);border-right:1px solid rgba(255,255,255,0.15);padding:12px 14px 11px;color:#fff;}
+.sh:last-child{border-right:none;}
+.sh-num{font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);margin-bottom:4px;font-family:'DM Sans',monospace;}
+.sh-name{font-size:13px;font-weight:700;line-height:1.3;}
+.lane{display:flex;border-bottom:1px solid #e5e7eb;min-width:calc(var(--label-w) + var(--cols) * var(--col-min));}
+.lane-lbl{width:var(--label-w);min-width:var(--label-w);flex-shrink:0;padding:13px 13px 13px 16px;border-right:3px solid #d1d5db;background:#fff;position:sticky;left:0;z-index:40;}
+.lane-lbl-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#505a5f;line-height:1.3;}
+.lane-lbl-s{font-size:10.5px;color:#6b7280;margin-top:3px;line-height:1.35;}
+.cell{flex:1;min-width:var(--col-min);padding:10px 12px;border-right:1px solid #e9ecef;}
+.cell:last-child{border-right:none;}
+.cell-full{flex:1 1 100%;}
+.lov{display:flex;min-width:calc(var(--label-w) + var(--cols) * var(--col-min));border-top:2px solid #d4351c;border-bottom:2px solid #d4351c;background:#fff5f5;}
+.lov-lbl{width:var(--label-w);min-width:var(--label-w);flex-shrink:0;padding:7px 13px 7px 16px;border-right:3px solid #d4351c;position:sticky;left:0;background:#fff0f0;z-index:40;}
+.lov-lbl span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#d4351c;}
+.lov-body{flex:1;padding:7px 14px;font-size:12px;font-style:italic;color:#7f1d1d;display:flex;align-items:center;}
+.lane-team .lane-lbl{border-right-color:#0e7490;}
+.chips-inline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.chips{display:flex;flex-direction:column;gap:5px;}
+.chip{font-size:12.5px;padding:7px 10px;border-radius:3px;line-height:1.45;display:block;background:#fff;border:1px solid rgba(0,0,0,0.07);color:#0b0c0c;}
+.act-n{display:inline-block;font-family:'DM Sans',monospace;font-size:10.5px;font-weight:700;color:#374151;background:rgba(0,0,0,0.07);padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+.chip.c-direct{background:#dcfce7;border-left:3px solid #14532d;padding-left:8px;}
+.chip.c-cs-route{background:#ede9fe;border-left:3px solid #5b21b6;padding-left:8px;}
+.chip.c-na{background:#f3f4f6;color:#64748b;font-style:italic;border:1px dashed #d1d5db;}
+.chip.c-gap{background:#fef0e7;border-left:3px solid #f47738;font-weight:600;}
+.chip.c-team{background:#cffafe;color:#0e7490;border:1px solid #67e8f9;font-weight:600;display:inline-block;padding:4px 9px;font-size:12px;}
+.act-who{display:inline-block;font-size:9.5px;font-weight:700;color:rgba(0,0,0,0.65);background:rgba(0,0,0,0.09);padding:1px 5px;border-radius:2px;margin-right:5px;text-transform:uppercase;vertical-align:1px;}
+.ur-ref{display:inline-block;font-family:'DM Sans',monospace;font-size:10px;font-weight:700;color:#5b21b6;background:#ede9fe;padding:1px 5px;border-radius:2px;margin-left:4px;vertical-align:1px;}
+.ur-ref.ur-inferred{color:#92400e;background:#fef3c7;border:1px dashed #d97706;}
+.ur-ref.ur-study{color:#155e75;background:#cffafe;border:1px solid #67e8f9;}
+.val-tag{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:4px;text-transform:uppercase;vertical-align:1px;}
+.val-tag.val-assumption{color:#92400e;background:#fef3c7;border:1px solid #f59e0b;}
+.val-tag.val-nexthorizon{color:#3730a3;background:#e0e7ff;border:1px solid #818cf8;}
+.val-tag.val-outcome{color:#065f46;background:#d1fae5;border:1px solid #10b981;}
+.val-tag.val-challenged{color:#9f1239;background:#ffe4e6;border:1px solid #fb7185;}
+.ur-callout{border:1px solid #67e8f9;background:#ecfeff;border-left:4px solid #0891b2;border-radius:6px;padding:8px 11px;margin-bottom:5px;font-size:11.5px;line-height:1.5;color:#0f3d47;}
+.ur-callout .ur-callout-h{display:block;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;font-size:9.5px;color:#0891b2;margin-bottom:3px;}
+.cap-tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:2px;margin-right:5px;background:#ede9fe;color:#3b0764;font-family:'DM Sans',monospace;}
+.cap-tag a{color:inherit;text-decoration:none;}
+footer{padding:20px;font-size:12px;color:#505a5f;background:#fff;border-top:1px solid #e5e7eb;line-height:1.65;}
+footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
+@media print{ @page{size:1300mm 620mm landscape;margin:10mm;} body{background:#fff;} .shell{position:static;} }
+</style>
+</head>
+<body class="view-direct">
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">09</span>
+      <div>
+        <h1>Certification & Assurance — detailed blueprint</h1>
+        <p>TO-BE · EPR for Packaging · Stage 9 detail · Delivery teams: Regulator Tooling · Manage Liabilities · Manage Account</p>
+      </div>
+    </div>
+    <div class="right-controls">
+      <span class="vt-label">User actions</span>
+      <div class="view-toggle" role="group" aria-label="Choose actor view">
+        <button id="vt-direct" class="on" onclick="setView('direct')" aria-pressed="true">Producer</button>
+        <button id="vt-scheme" onclick="setView('scheme')" aria-pressed="false">Compliance scheme</button>
+      </div>
+      <a class="back-link" href="../TO-BE_epr_packaging_blueprint.html#blueprint">← Back to full blueprint</a>
+    </div>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">Detailed phases</span>
+    <span class="pn">1 · Awareness<span class="soon">soon</span></span>
+    <span class="pn">2 · Eligibility<span class="soon">soon</span></span>
+    <a class="pn built" href="stage3.html">3 · Account creation</a>
+    <a class="pn built" href="stage4.html">4 · Waste & CE Dashboard</a>
+    <a class="pn built" href="stage5.html">5 · EPR Service Setup</a>
+    <a class="pn built" href="stage6.html">6 · Registration & data</a>
+    <a class="pn built" href="stage7.html">7 · Financial Obligation</a>
+    <a class="pn built" href="stage8.html">8 · Recycling Obligation</a>
+    <span class="pn current">9 · Certification</span>
+    <a class="pn built" href="stage10.html">10 · Cross-cutting</a>
+  </div>
+</div>
+<div class="intro">This is the <strong>detailed view for Stage 9 · Certification & Assurance</strong>. The full-service <a href="../TO-BE_epr_packaging_blueprint.html#blueprint">TO-BE blueprint</a> is deliberately high-level; the steps read left → right, with each lane's detail — including <strong>delivery teams</strong>, user needs, touchpoints, capabilities and opportunities — shown against them. Use <strong>User actions</strong> to switch between the producer and compliance-scheme journeys.</div>
+<div class="canvas">
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">8.1</div><div class="sh-name">Monitor review status</div></div>
+    <div class="sh"><div class="sh-num">8.2</div><div class="sh-name">Respond to queries</div></div>
+    <div class="sh"><div class="sh-num">8.3</div><div class="sh-name">Regulator decision</div></div>
+    <div class="sh"><div class="sh-num">8.4</div><div class="sh-name">Receive compliance outcome</div></div>
+    <div class="sh"><div class="sh-num">8.5</div><div class="sh-name">Access certification & records</div></div>
+  </div>
+  <div class="lane" data-view="direct">
+    <div class="lane-lbl"><div class="lane-lbl-t">User actions</div><div class="lane-lbl-s">producer · direct &amp; scheme-routed</div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">8.1</span>Monitor review status — clear in-service progress through the assessment stages</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">8.2</span>Respond to queries — in-service messaging thread, not email; full conversation history retained</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">8.3</span>Regulator decision — notified in-service and via chosen notification channel</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">8.4</span>Receive compliance outcome — Certificate of Compliance, queries for resubmission, or Notice of Liability (disposal-fee invoice — 50 calendar days to pay, instalments available)</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">8.5</span>Access certification &amp; records — full history of CoCs, NoLs, submissions, evidence, and decisions; long-term retention</div></div></div>
+  </div>
+  <div class="lane" data-view="scheme">
+    <div class="lane-lbl"><div class="lane-lbl-t">User actions</div><div class="lane-lbl-s">compliance scheme</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Scheme receives compliance determination for the scheme as a whole</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Per-member compliance status visible in scheme-side dashboard; scheme can export records for member relations</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Consumer</div><div class="lane-lbl-s">citizens · downstream</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Public producer register lets citizens look up a brand's compliance status — transparency by default</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Consumer trust improves when compliance is visible and verifiable</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">User needs</div><div class="lane-lbl-s">producer needs · assumptions</div></div>
+      <div class="cell"><div class="chips"><div class="chip">"I need certainty about my compliance position" <span class="val-tag val-assumption">Assumption</span> <span class="ur-ref ur-inferred">inferred from E-105</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">"I need to access my historical records when I need them" <span class="val-tag val-assumption">Assumption</span> <span class="ur-ref ur-inferred">inferred from E-005</span></div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">"I need to respond to regulator queries in one place — no email tennis" <span class="val-tag val-assumption">Assumption</span> <span class="ur-ref ur-inferred">inferred from E-010</span></div></div></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Touchpoints</div><div class="lane-lbl-s">UI &amp; system surfaces</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Review-status tracker with explicit assessment stages</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">In-service messaging thread for regulator queries</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Certificate viewer / downloader (PDF + QR-verifiable)</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Historical records archive — long-term retention</div></div></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">ReEx</div><div class="lane-lbl-s">reprocessor / exporter</div></div>
+      <div class="cell"><div class="chips"><div class="chip">ReEx annual operator return submitted in-service; compliance audit recorded</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Site-inspection findings linked to accreditation record — full history queryable</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Backstage — Regulator</div><div class="lane-lbl-s">PackUK · EA · devolved</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Make compliance determination — in-service decision with full audit trail</div><div class="chip">Issue Certificate of Compliance digitally — verifiable via public register</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Maintain auditable history of decisions and outcomes — queryable, exportable, long-term retained</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Year-on-year comparison built in — supports oversight and policy reporting without manual compilation</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Algorithmic free-rider detection — cross-reference Companies House to surface producers who appear to be in-scope but never registered</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Automated enforcement triggers — persistent non-compliance opens a case-management workflow without manual handoff</div></div></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Platform &amp; API</div><div class="lane-lbl-s">shared Waste &amp; CE service</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Compliance determination workflow with structured decision capture</div><div class="chip">Digital certificate generation; QR-verifiable; tied to public register</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Long-term audit trail across producer, scheme, regulator decisions</div><div class="chip">Year-on-year comparison views — built into the data model, not bolted on</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Historical data retained in-service indefinitely</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Certification service — auto-triggers on evidence approval; produces verifiable PDF + public-register entry</div><div class="chip">Regulator admin tool — exception queue, decision-capture form, evidence reviewer</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Enforcement case management — case opened automatically on persistent non-compliance triggers; manual escalation only for complex cases</div></div></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Capabilities</div><div class="lane-lbl-s">37-capability matrix</div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#18</a></span>Assess &amp; confirm annual compliance</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#19</a></span>Maintain &amp; publish producer register</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#22</a></span>Generate statistical &amp; compliance reports</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#37</a></span>Maintain audit trail &amp; compliance history</div></div></div>
+      <div class="cell"></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Opportunities</div><div class="lane-lbl-s">vs AS-IS · what changes</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Digital determination and certificate replace email-based outcomes</div><div class="chip">Queryable history within service — closes long-term-data-retention gap<span class="ur-ref">E-005</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Structured decision records with full audit trail<span class="ur-ref">E-010</span></div><div class="chip">In-service messaging replaces email tennis for queries<span class="ur-ref">E-104</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Year-on-year comparison built in — supports oversight and policy reporting<span class="ur-ref">E-003</span><span class="ur-ref">E-012</span><span class="ur-ref">E-061</span></div><div class="chip">PowerBI reporting replaced by trusted, queryable in-service data<span class="ur-ref">E-105</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">"I got a warning two weeks before the deadline. Had time to upload the PRNs." <span class="val-tag val-outcome">Intended outcome</span></div><div class="chip">Compliance confidence score / risk trajectory — beyond binary compliant / non-compliant <span class="val-tag val-nexthorizon">Next horizon</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Risk-based regulator targeting — enforcement resources focused on highest-risk actors <span class="val-tag val-nexthorizon">Next horizon</span></div><div class="chip">Outcome reporting — scheme performance data published for transparency <span class="val-tag val-nexthorizon">Next horizon</span></div></div></div>
+  </div>
+  <div class="lane">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">AS-IS today</div></div>
+      <div class="cell"><div class="chips"><div class="chip">Compliance outcomes communicated by email — no in-service decision record <span class="ur-ref">E-010</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Historic data archived outside the system — lost context, manual retrieval <span class="ur-ref">E-005</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">PowerBI compliance reporting oversimplifies — not fit for the analysis regulators actually need <span class="ur-ref">E-105</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Year-on-year comparison built by hand in master spreadsheets <span class="ur-ref">E-003</span> <span class="ur-ref">E-012</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Self-serve exports of registration data not available; regulators rely on manual extracts <span class="ur-ref">E-099</span></div></div></div>
+  </div>
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body">Review status, decision and certificate access are front-stage. Regulator assessment workflow, structured decision capture and audit trail are back-stage.</div>
+  </div>
+  <div class="lane lane-team">
+    <div class="lane-lbl"><div class="lane-lbl-t">Delivery teams</div><div class="lane-lbl-s">who builds &amp; runs this stage</div></div>
+    <div class="cell cell-full"><div class="chips-inline"><div class="chip c-team">Regulator Tooling</div> <div class="chip c-team">Manage Liabilities</div> <div class="chip c-team">Manage Account</div></div></div>
+  </div>
+</div>
+<footer>
+  <strong>EPR for Packaging · Stage 9 detailed blueprint · TO-BE.</strong>
+  Detail migrated from the <a href="../TO-BE_epr_packaging_blueprint.html#blueprint">high-level TO-BE blueprint</a>; steps are the producer journey, with other lanes shown against them. Companion to the <a href="../../CircularEconomy/shared/capabilities.html">37-capability matrix</a>. Activities are illustrative TO-BE targets, not formal requirements.
+</footer>
+<script>
+function setView(v){
+  const scheme = v==='scheme';
+  document.body.classList.toggle('view-direct',!scheme);
+  document.body.classList.toggle('view-scheme',scheme);
+  document.getElementById('vt-direct').classList.toggle('on',!scheme);
+  document.getElementById('vt-scheme').classList.toggle('on',scheme);
+}
+</script>
+</body>
+</html>

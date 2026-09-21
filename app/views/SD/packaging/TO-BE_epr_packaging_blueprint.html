@@ -328,6 +328,13 @@ body.hide-eligibility .sw,
 body.hide-eligibility .ctx-bar,
 body.hide-eligibility .key-bar { min-width:calc(var(--label-w) + 9 * var(--col-min)); }
 
+/* ── High-level artefact: show only Phase / User actions / Backstage / Platform.
+   Detail lanes kept in the file (hidden) for migration into the detailed views. ── */
+.sw-storyboard, .sw-consumer, .sw-needs, .sw-tech, .sw-reex, .sw-lov, .sw-cap, .sw-pain, .sw-vs, .sw-team { display:none !important; }
+/* User actions: producer ↔ compliance scheme toggle (same row, one at a time) */
+body:not(.ua-scheme) .sw-cs { display:none !important; }
+body.ua-scheme .sw-producer { display:none !important; }
+
 /* Stage tiles (clickable to drill in) */
 .stage-tiles { display:grid; grid-template-columns:repeat(8, minmax(130px, 1fr)); gap:10px; padding:0 20px 14px; }
 .stage-tile { border:1px solid #e2e8f0; border-top:3px solid var(--tile-color, #cbd5e1); border-radius:8px; background:#fff; padding:10px 10px 9px; cursor:pointer; transition:all 0.18s; text-align:left; font-family:var(--font); }
@@ -417,6 +424,10 @@ body.is-overview .zoom-cta { display:none !important; }
       <button class="seg"    id="zoom-deep"     onclick="setZoom('deep')">Blueprint</button>
       <span class="toolbar-sep"></span>
       <button class="seg" id="toggle-eligibility" onclick="toggleEligibility()" title="The eligibility tool is deprioritised — hidden by default. Click to show Stage 2.">Show Eligibility</button>
+      <span class="toolbar-sep"></span>
+      <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;">User actions</span>
+      <button class="seg on" id="ua-producer" onclick="setUserActions('producer')">Producer</button>
+      <button class="seg" id="ua-scheme-btn" onclick="setUserActions('scheme')">Compliance scheme</button>
       <button class="btn-filters" id="btn-filters" onclick="toggleFilters()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
         Filters <span class="filter-badge" id="filter-badge"></span>
@@ -437,30 +448,10 @@ body.is-overview .zoom-cta { display:none !important; }
   <div class="filters-panel" id="filters-panel">
     <div class="filters-inner">
       <div class="modern-filters">
-        <div class="filter-group" id="actor-pills">
-          <span class="filter-group-label">Actors <span class="filter-group-hint">journey focus</span></span>
-          <button class="pill actor-pill on" data-actor="all"    onclick="setActorFromPill('all', this)">All</button>
-          <button class="pill actor-pill"    data-actor="direct" onclick="setActorFromPill('direct', this)">Direct producer</button>
-          <button class="pill actor-pill"    data-actor="scheme" onclick="setActorFromPill('scheme', this)">Scheme-routed</button>
-          <button class="pill actor-pill"    data-actor="cso"    onclick="setActorFromPill('cso', this)">Compliance scheme</button>
-          <button class="pill actor-pill"    data-actor="reex"   onclick="setActorFromPill('reex', this)">ReEx</button>
-        </div>
         <div class="filter-group" id="lane-pills">
-          <span class="filter-group-label">Swimlanes <span class="filter-group-hint">show / hide rows</span></span>
-          <button class="pill lane-pill on" data-target=".sw-storyboard" onclick="toggleLane('.sw-storyboard', this)">Storyboard</button>
-          <button class="pill lane-pill on" data-target=".sw-producer"   onclick="toggleLane('.sw-producer', this)">Activities</button>
-          <button class="pill lane-pill"    data-target=".sw-consumer"   onclick="toggleLane('.sw-consumer', this)">Consumer</button>
-          <button class="pill lane-pill on" data-target=".sw-needs"      onclick="toggleLane('.sw-needs', this)">Needs</button>
-          <button class="pill lane-pill on" data-target=".sw-tech"       onclick="toggleLane('.sw-tech', this)">Touchpoints</button>
-          <button class="pill lane-pill on" data-target=".sw-cs"         onclick="toggleLane('.sw-cs', this)">Compliance schemes</button>
-          <button class="pill lane-pill on" data-target=".sw-cap"        onclick="toggleLane('.sw-cap', this)">Capabilities</button>
-          <button class="pill lane-pill on" data-target=".sw-reex"       onclick="toggleLane('.sw-reex', this)">ReEx</button>
-          <button class="pill lane-pill on" data-target=".sw-lov"        onclick="toggleLane('.sw-lov', this)">Line of visibility</button>
-          <button class="pill lane-pill on" data-target=".sw-reg"        onclick="toggleLane('.sw-reg', this)">Backstage</button>
-          <button class="pill lane-pill on" data-target=".sw-platform"   onclick="toggleLane('.sw-platform', this)">Platform &amp; data</button>
-          <button class="pill lane-pill"    data-target=".sw-pain"       onclick="toggleLane('.sw-pain', this)">Pain points</button>
-          <button class="pill lane-pill on" data-target=".sw-vs"         onclick="toggleLane('.sw-vs', this)">Opportunities</button>
-          <button class="pill lane-pill on" data-target=".sw-team"       onclick="toggleLane('.sw-team', this)">Delivery teams</button>
+          <span class="filter-group-label">Lanes <span class="filter-group-hint">show / hide</span></span>
+          <button class="pill lane-pill on" data-target=".sw-reg"      onclick="toggleLane('.sw-reg', this)">Backstage (regulator)</button>
+          <button class="pill lane-pill on" data-target=".sw-platform" onclick="toggleLane('.sw-platform', this)">Platform &amp; API</button>
         </div>
       </div>
     </div>
@@ -605,7 +596,7 @@ body.is-overview .zoom-cta { display:none !important; }
 
   <!-- ═══ LANE: PRODUCER ACTIVITY (primary) ═══ -->
   <div class="sw sw-producer" data-lane="producer">
-    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Producer</div><div class="sw-lbl-sub">primary user · direct &amp; scheme-routed</div></div></div>
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">User actions</div><div class="sw-lbl-sub">producer · direct &amp; scheme-routed</div></div></div>
 
     <div class="sw-cell" data-s="1"><div class="chips">
       <div class="chip" data-act="1.1" onclick="openActDrawer(this)"><span class="act-n">1.1</span>Encounter information about EPR — via GOV.UK search, accountant, supplier, or compliance-scheme outreach</div>
@@ -845,7 +836,7 @@ body.is-overview .zoom-cta { display:none !important; }
 
   <!-- ═══ LANE: COMPLIANCE SCHEME ═══ -->
   <div class="sw sw-cs" data-lane="cs">
-    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Compliance scheme</div><div class="sw-lbl-sub">scheme-routed producers · improved CSV near-term (UR13) · API deferred</div></div></div>
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">User actions</div><div class="sw-lbl-sub">compliance scheme · acts for scheme-routed producers</div></div></div>
 
     <div class="sw-cell" data-s="1"><div class="chips">
       <div class="chip">Outreach to in-scope organisations — events, member comms, market mapping</div>
@@ -960,7 +951,7 @@ body.is-overview .zoom-cta { display:none !important; }
 
   <!-- ═══ LANE: REGULATOR ═══ -->
   <div class="sw sw-reg" data-lane="reg">
-    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Regulator</div><div class="sw-lbl-sub">PackUK · EA · devolved</div></div></div>
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Backstage</div><div class="sw-lbl-sub">regulator · PackUK · EA · devolved</div></div></div>
 
     <div class="sw-cell" data-s="1"><div class="chips">
       <div class="chip">Publish and maintain regulatory guidance via in-service CMS — deep-linked into the producer journey, not standalone GOV.UK pages</div>
@@ -1509,6 +1500,14 @@ function toggleEligibility() {
   btn.textContent = hidden ? 'Show Eligibility' : 'Hide Eligibility';
 }
 
+/* ─── User actions: producer ↔ compliance scheme (swaps the two lanes in the same row) ─── */
+function setUserActions(mode){
+  const scheme = mode === 'scheme';
+  document.body.classList.toggle('ua-scheme', scheme);
+  document.getElementById('ua-producer').classList.toggle('on', !scheme);
+  document.getElementById('ua-scheme-btn').classList.toggle('on', scheme);
+}
+
 /* ─── Actor focus (UI state — chip-level filtering can be added by tagging chips with data-actor) ─── */
 function setActorFromPill(actor, btn) {
   activeActor = actor;
@@ -1558,7 +1557,7 @@ function setPrintFormat(format) {
 
 /* ─── Detailed phase views (packaging/detailed/stageN.html) ─── */
 /* Stages with a built detailed view. Add a stage number here as each file is authored. */
-const DETAIL_BUILT = new Set([3, 6]);
+const DETAIL_BUILT = new Set([3, 4, 5, 6, 7, 8, 9, 10]);
 const STAGE_NAMES = {
   1: 'Awareness', 2: 'Eligibility', 3: 'Authentication & account creation',
   4: 'Waste & CE Dashboard', 5: 'EPR Service Setup', 6: 'Registration & Data Submission',
