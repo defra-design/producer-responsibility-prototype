@@ -106,6 +106,8 @@ footer.page { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--h
 .team-chip[aria-pressed="true"] .sw { background:#fff; }
 .team-cap { margin:10px 2px 0; font-size:13.5px; color:var(--muted); min-height:1.2em; }
 .depri-t { font:700 13px 'DM Sans','Helvetica Neue', system-ui, sans-serif; letter-spacing:.08em; fill:var(--muted); }
+#map .elig-phase { display:none; }
+#map.elig-on .elig-phase { display:inline; }
 svg.map .stn, svg.map .cap, svg.map .actor, svg.map .ties { transition:opacity .18s ease; }
 svg.map.teamed .stn:not(.own), svg.map.teamed .cap:not(.own), svg.map.teamed .actor:not(.own) { opacity:.12; }
 .tie { stroke:var(--ink); stroke-width:2.5; opacity:.34; stroke-dasharray:2 9; stroke-linecap:round; }
@@ -129,6 +131,7 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
   </header>
 
   <div class="map-tools">
+    <button class="tool" type="button" id="elig" aria-pressed="false">Show eligibility</button>
     <button class="tool" type="button" id="zoom" aria-pressed="false">Fit to screen</button>
   </div>
 
@@ -172,7 +175,7 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <tspan x="456" dy="0">1.3 Identify next step</tspan>
 </text>
 </g>
-<circle cx="950" cy="640" r="11" fill="var(--surface)" stroke="var(--s2)" stroke-width="5"/>
+<g class="elig-phase"><circle cx="950" cy="640" r="11" fill="var(--surface)" stroke="var(--s2)" stroke-width="5"/>
 <path class="stem" d="M 950 660 L 950 1082" stroke="var(--s2)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
 <g class="stn" data-line="s2" data-team="MA" data-label="2.1 Access eligibility checker" data-full="Public, no sign-in required" data-pains="" tabindex="0" role="img" aria-label="2.1 Access eligibility checker">
 <title>2.1 Access eligibility checker</title>
@@ -216,18 +219,19 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <text class="step-t" x="976" y="1088" fill="var(--ink)">
 <tspan x="976" dy="0">2.5 Ongoing journey</tspan>
 </text>
-</g>
+</g></g>
 <circle cx="1470" cy="640" r="11" fill="var(--surface)" stroke="var(--s3)" stroke-width="5"/>
 <path class="stem" d="M 1470 660 L 1470 1258" stroke="var(--s3)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="s3" data-team="MA" data-label="3.1 Account creation" data-full="Prove identity and sign in via Defra ID (MFA)" data-pains="" tabindex="0" role="img" aria-label="3.1 Account creation">
-<title>3.1 Account creation</title>
+<g class="stn" data-line="s3" data-team="MA" data-label="3.1 Prove identity &amp; create account" data-full="GOV.UK One Login proves identity (MFA) and creates or accesses your Defra ID account — the identity gate; no route into a waste service goes around it." data-pains="" tabindex="0" role="img" aria-label="3.1 Prove identity &amp; create account">
+<title>3.1 Prove identity &amp; create account</title>
 <circle class="hit" cx="1470" cy="730" r="20" fill="transparent"/>
 <circle cx="1470" cy="730" r="8" fill="var(--s3)"/>
 <text class="step-t" x="1496" y="736" fill="var(--ink)">
-<tspan x="1496" dy="0">3.1 Account creation</tspan>
+<tspan x="1496" dy="0">3.1 Prove identity &amp;</tspan>
+<tspan x="1496" dy="22">create account</tspan>
 </text>
 </g>
-<g class="stn" data-line="s3" data-team="MA" data-label="3.2 W&amp;CE enrolment" data-full="Confirm organisation (Companies House) and waste-specific details" data-pains="" tabindex="0" role="img" aria-label="3.2 W&amp;CE enrolment">
+<g class="stn" data-line="s3" data-team="MA" data-label="3.2 W&amp;CE enrolment" data-full="Waste &amp; Circular Economy enrolment: organisation details are held by Defra ID (Companies House mastered, shown read-only); you complete the waste organisation profile once per organisation. Defra ID owns identity and organisation; Manage Account owns the waste data and service roles." data-pains="" tabindex="0" role="img" aria-label="3.2 W&amp;CE enrolment">
 <title>3.2 W&amp;CE enrolment</title>
 <circle class="hit" cx="1470" cy="818" r="20" fill="transparent"/>
 <circle cx="1470" cy="818" r="8" fill="var(--s3)"/>
@@ -1124,7 +1128,6 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 </g>
 
 <g class="cap" data-team="MA"><rect x="363.5" y="611" width="133" height="58" rx="29" fill="#2c5282"/><text class="cap-t" x="430" y="646" text-anchor="middle" fill="#FFFFFF">Awareness</text></g>
-<g class="cap" data-team="MA"><rect x="872.5" y="611" width="155" height="58" rx="29" fill="#3a6ea5"/><text class="cap-t" x="950" y="646" text-anchor="middle" fill="#FFFFFF">Eligibility</text></g>
 <g class="cap" data-team="MA"><rect x="1326.5" y="611" width="287" height="58" rx="29" fill="#5b3d8f"/><text class="cap-t" x="1470" y="646" text-anchor="middle" fill="#FFFFFF">Auth &amp; account creation</text></g>
 <g class="cap" data-team="MA SD"><rect x="1863" y="611" width="254" height="58" rx="29" fill="#6d4fa6"/><text class="cap-t" x="1990" y="646" text-anchor="middle" fill="#FFFFFF">Waste &amp; CE Dashboard</text></g>
 <g class="cap" data-team="MA SD MO RT"><rect x="2399.5" y="611" width="221" height="58" rx="29" fill="#7f63bd"/><text class="cap-t" x="2510" y="646" text-anchor="middle" fill="#FFFFFF">EPR service setup</text></g>
@@ -1133,7 +1136,7 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <g class="cap" data-team="MO RX RT"><rect x="3943" y="611" width="254" height="58" rx="29" fill="#1a7a3c"/><text class="cap-t" x="4070" y="646" text-anchor="middle" fill="#FFFFFF">Recycling obligation</text></g>
 <g class="cap" data-team="RT ML MA"><rect x="4501.5" y="611" width="177" height="58" rx="29" fill="#475569"/><text class="cap-t" x="4590" y="646" text-anchor="middle" fill="#FFFFFF">Certification</text></g>
 <g class="cap" data-team="MA RT SD"><rect x="5021.5" y="611" width="177" height="58" rx="29" fill="#1f2937"/><text class="cap-t" x="5110" y="646" text-anchor="middle" fill="#FFFFFF">Cross-cutting</text></g>
-<text class="depri-t" x="950" y="600" text-anchor="middle">DEPRIORITISED</text>
+<g class="elig-phase"><g class="cap" data-team="MA"><rect x="872.5" y="611" width="155" height="58" rx="29" fill="#3a6ea5"/><text class="cap-t" x="950" y="646" text-anchor="middle" fill="#FFFFFF">Eligibility</text></g><text class="depri-t" x="950" y="600" text-anchor="middle">DEPRIORITISED</text></g>
       </svg>
     </div>
     <div class="tip" id="tip" hidden></div>
@@ -1175,7 +1178,7 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
     <div class="note-block">
       <h3>What this shows</h3>
       <ul>
-        <li>The ten TO-BE stages as one producer spine, with every sub-station from the journey outline. Eligibility is shown but marked deprioritised.</li>
+        <li>The ten TO-BE stages as one producer spine, with every sub-station from the journey outline. Eligibility is deprioritised — hidden by default, revealed by the "Show eligibility" toggle.</li>
         <li>Delivery-team ownership as a toggle: Manage Account, Submit Data, Meet Obligations, Regulator Tooling, Manage Liabilities and Re/Ex Product, from the blueprint stage headers.</li>
         <li>The regulator band on exception-based oversight and case management, not a hard approval gate — plus accreditation of reprocessors and exporters.</li>
         <li>Dashed hand-off ties where a producer activity passes to a regulator one, and the accreditation chain: the regulator accredits reprocessors and exporters, who then issue the PRNs / PERNs a producer acquires as recycling evidence.</li>
@@ -1234,6 +1237,12 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
     var on = scroll.classList.toggle('fit');
     zoom.setAttribute('aria-pressed', on ? 'true' : 'false');
     zoom.textContent = on ? 'Full size' : 'Fit to screen';
+  });
+  var elig = document.getElementById('elig');
+  if (elig) elig.addEventListener('click', function () {
+    var on = map.classList.toggle('elig-on');
+    elig.setAttribute('aria-pressed', on ? 'true' : 'false');
+    elig.textContent = on ? 'Hide eligibility' : 'Show eligibility';
   });
   var TEAMS = {"MA":{"name":"Manage Account","c":"#6d4fa6"},"SD":{"name":"Submit Data","c":"#0e7490"},"MO":{"name":"Meet Obligations","c":"#1a7a3c"},"RT":{"name":"Regulator Tooling","c":"#c4136b"},"ML":{"name":"Manage Liabilities","c":"#9a4b09"},"RX":{"name":"Re/Ex Product","c":"#1a7fc1"}};
   var chips = Array.prototype.slice.call(document.querySelectorAll('.team-chip'));
