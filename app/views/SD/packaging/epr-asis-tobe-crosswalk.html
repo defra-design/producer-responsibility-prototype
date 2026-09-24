@@ -44,6 +44,22 @@ h1{font-family:'DM Sans','Helvetica Neue',system-ui,sans-serif;font-size:clamp(2
 .who{font:700 9.5px 'DM Sans','Helvetica Neue',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:1px;white-space:nowrap}
 .who.direct{color:#0b6b7f;background:#e6f3f6;border:1px solid #9cd0da}
 .who.scheme{color:#6d28d9;background:#f2ecfb;border:1px solid #cbb6ee}
+.backstage{margin:13px 0 0;padding:11px 14px;background:var(--band-a);border:1px dashed var(--hair);border-radius:9px}
+.bs-h{font:700 11px 'DM Sans','Helvetica Neue',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.bs-sub{font:700 12.5px 'DM Sans','Helvetica Neue',system-ui,sans-serif;color:var(--ink);margin:11px 0 5px}
+.reg-tag{display:inline-block;font:700 9.5px 'DM Sans','Helvetica Neue',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#a01050;background:#fce7f3;border:1px solid #f0abcc;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+.reg-block{margin:13px 0 0;padding:11px 14px;background:#fdf2f8;border:1px dashed #f0abcc;border-radius:9px}
+.reg-block-h{margin:0 0 3px;font-size:12px;color:var(--muted)}
+.reg-grp{font:700 12.5px 'DM Sans','Helvetica Neue',system-ui,sans-serif;color:#a01050;margin:10px 0 4px}
+.reg-subgrp{font:600 11.5px 'DM Sans','Helvetica Neue',system-ui,sans-serif;color:var(--ink);margin:7px 0 3px 15px}
+.reg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.reg-list li{font-size:13px;line-height:1.45;color:var(--ink);padding-left:15px;position:relative}
+.reg-list li::before{content:"–";position:absolute;left:0;color:#c4136b;font-weight:700}
+.reg-list .q{color:var(--muted)}
+.bs-list{list-style:none;margin:0;padding:0;counter-reset:bs;display:flex;flex-direction:column;gap:4px}
+.bs-list li{display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--ink)}
+.bs-list li::before{counter-increment:bs;content:counter(bs);font:700 11px 'DM Sans','Helvetica Neue',system-ui,sans-serif;color:var(--muted);flex:none;min-width:14px}
+.bs-list .q{color:var(--muted)}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px;line-height:1.6}
 @media (max-width:620px){ .stop-teams{margin-left:0;width:100%} }
 </style>
@@ -58,7 +74,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:v
       <strong>stations</strong> beneath are its steps.</p>
     <p class="note">A companion to the ecosystem map — the same content as text you can lift straight into Mural,
       Confluence or slides. <b>Numbers follow the blueprint.</b> Steps are kept short on purpose; the detail lives
-      in the per-stage detailed views. Delivery teams per stop are shown on the right.</p>
+      in the per-stage detailed views. Delivery teams per stop are shown on the right. A pink <strong>Regulator</strong> block under a stop lists what the regulator does at that stage to enable producer compliance.</p>
   </header>
 
   <div class="stops">
@@ -109,13 +125,22 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:v
         <li><span class="st-n">3.6</span><span class="st-t">Accept invitation <span class="q">— delegate can act for the organisation</span></span></li>
         <li><span class="st-n">3.7</span><span class="st-t">View status <span class="q">— track delegation and invitations</span></span></li>
       </ul>
+      <div class="reg-block">
+        <p class="reg-block-h"><span class="reg-tag">Regulator</span> what the regulator assesses to enable compliance</p>
+        <p class="reg-grp">Verify accounts and access</p>
+        <ul class="reg-list">
+          <li>Approving "approved persons" <span class="q">— approve the legally responsible individual for the organisation</span></li>
+          <li>Delegation approval <span class="q">— approve requests to delegate account access and permissions</span></li>
+          <li>Timeframe management <span class="q">— manage and progress account and delegation approvals</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="stop" style="--c:var(--s-dash)">
       <div class="stop-head">
         <span class="stop-num">04</span>
-        <h2 class="stop-name">Waste &amp; CE Dashboard</h2>
-        <p class="stop-desc">Manage account &amp; services</p>
+        <h2 class="stop-name">Waste &amp; CE Profile</h2>
+        <p class="stop-desc">Manage account &amp; services — optional, off the main route</p>
         <div class="stop-teams"><span class="team">Manage Account</span><span class="team">Submit Data</span></div>
       </div>
       <ul class="stations">
@@ -126,15 +151,16 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:v
         <li><span class="st-n">4.5</span><span class="st-t">Manage notifications <span class="q">— channels and frequency</span></span></li>
         <li><span class="st-n">4.6</span><span class="st-t">Add or manage waste services <span class="q">— single catalogue; some need approval</span></span></li>
         <li><span class="st-n">4.7</span><span class="st-t">Generate and manage API tokens <span class="q">— a later option</span></span></li>
+        <li><span class="st-n">4.8</span><span class="st-t">Add future EPR services <span class="q">— batteries, WEEE; cross-regime, so it lives here, not in the packaging-only pEPR account</span></span></li>
       </ul>
     </section>
 
-    <section class="stop" style="--c:var(--s-setup)">
+    <section class="stop" style="--c:var(--s-rec)">
       <div class="stop-head">
         <span class="stop-num">05</span>
-        <h2 class="stop-name">EPR service setup</h2>
-        <p class="stop-desc">Configure participation</p>
-        <div class="stop-teams"><span class="team">Manage Account</span><span class="team">Submit Data</span><span class="team">Meet Obligations</span><span class="team">Regulator Tooling</span></div>
+        <h2 class="stop-name">pEPR account</h2>
+        <p class="stop-desc">Packaging-only participation — for now managed by Meet Obligations</p>
+        <div class="stop-teams"><span class="team">Meet Obligations</span></div>
       </div>
       <ul class="stations">
         <li><span class="st-n">5.1</span><span class="st-t">Add EPR Packaging <span class="q">— from the catalogue; needs service roles</span></span></li>
@@ -145,8 +171,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:v
         <li><span class="st-n">5.5b</span><span class="st-t"><span class="who scheme">Scheme</span>Set route to Compliance Scheme <span class="q">— scheme acts by delegation</span></span></li>
         <li><span class="st-n">5.6</span><span class="st-t">Manage submission preferences <span class="q">— web, CSV or scheme; cadence</span></span></li>
         <li><span class="st-n">5.7</span><span class="st-t">Manage service settings <span class="q">— notifications and deadlines</span></span></li>
-        <li><span class="st-n">5.8</span><span class="st-t">Add future EPR services <span class="q">— batteries, WEEE</span></span></li>
-        <li><span class="st-n">5.9</span><span class="st-t">Switch reporting route mid-cycle</span></li>
+        <li><span class="st-n">5.8</span><span class="st-t">Switch reporting route mid-cycle</span></li>
       </ul>
     </section>
 
@@ -169,52 +194,124 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--hair);color:v
         <li><span class="st-n">6.9</span><span class="st-t">Application complete and ready for review</span></li>
         <li><span class="st-n">6.10</span><span class="st-t">Completeness gate <span class="q">— data complete and fee paid before the regulator queue</span></span></li>
       </ul>
-    </section>
-
-    <section class="stop" style="--c:var(--s-fin)">
-      <div class="stop-head">
-        <span class="stop-num">07</span>
-        <h2 class="stop-name">Financial obligation</h2>
-        <p class="stop-desc">Notice of Liability &amp; disposal fees</p>
-        <div class="stop-teams"><span class="team">Manage Liabilities</span><span class="team">Regulator Tooling</span></div>
+      <div class="reg-block">
+        <p class="reg-block-h"><span class="reg-tag">Regulator</span> what the regulator assesses to enable compliance</p>
+        <p class="reg-grp">Assess registrations</p>
+        <ul class="reg-list">
+          <li>Notifying scheme administrator <span class="q">— notify PackUK of fee-liable producers</span></li>
+          <li>Validating organisation details <span class="q">— check turnover, legal status, and eligibility</span></li>
+          <li>"Fit and proper person" test <span class="q">— ensure compliance schemes, reprocessors and exporters are suitable, competent and trustworthy</span></li>
+          <li>Granting or refusing applications <span class="q">— decide whether to approve or refuse registration</span></li>
+          <li>Assigning registration numbers <span class="q">— issue unique registration identifiers</span></li>
+        </ul>
+        <p class="reg-grp">Validate data and methods</p>
+        <ul class="reg-list">
+          <li>Monitoring data accuracy <span class="q">— monitor accuracy of submitted packaging data</span></li>
+          <li>Assessing methodologies <span class="q">— review how packaging data and RAM recyclability are calculated or collected</span></li>
+          <li>Verifying Certificates of Compliance <span class="q">— audit and confirm submitted annual CoC declarations against accepted PRNs / PERNs</span></li>
+          <li>Error resolution <span class="q">— process data resubmissions and work with organisations to correct data issues</span></li>
+        </ul>
       </div>
-      <ul class="stations">
-        <li><span class="st-n">7.1</span><span class="st-t">View your financial obligation <span class="q">— the Notice of Liability (modulated disposal fees)</span></span></li>
-        <li><span class="st-n">7.2</span><span class="st-t">Monitor predicted disposal fees <span class="q">— what-if calculator</span></span></li>
-        <li><span class="st-n">7.3</span><span class="st-t">Pay disposal fees <span class="q">— GOV.UK Pay; 50 days from the Notice</span></span></li>
-        <li><span class="st-n">7.4</span><span class="st-t">Pay scheme fees <span class="q">— scheme-routed producers only</span></span></li>
-      </ul>
     </section>
 
     <section class="stop" style="--c:var(--s-rec)">
       <div class="stop-head">
-        <span class="stop-num">08</span>
-        <h2 class="stop-name">Recycling obligation</h2>
-        <p class="stop-desc">PRN / PERN evidence vs targets</p>
+        <span class="stop-num">07</span>
+        <h2 class="stop-name">Meet obligations</h2>
+        <p class="stop-desc">Recycling — PRN / PERN evidence vs targets</p>
         <div class="stop-teams"><span class="team">Meet Obligations</span><span class="team">Re/Ex Product</span><span class="team">Regulator Tooling</span></div>
       </div>
       <ul class="stations">
-        <li><span class="st-n">8.1</span><span class="st-t">View your recycling obligation and position <span class="q">— SELL / BUY indicator</span></span></li>
-        <li><span class="st-n">8.2</span><span class="st-t">Obtain recycling evidence <span class="q">— PRN / PERN; by 31 Jan</span></span></li>
-        <li><span class="st-n">8.3</span><span class="st-t">Allocate PRNs to obligations <span class="q">— drag-and-drop or API; audited</span></span></li>
-        <li><span class="st-n">8.4</span><span class="st-t">Recycling obligation met <span class="q">— evidence reconciled vs targets</span></span></li>
+        <li><span class="st-n">7.1</span><span class="st-t">View recycling obligations &amp; target position <span class="q">— required material tonnage vs accepted PRNs / PERNs (producers only buy — no "sell" position)</span></span></li>
+        <li><span class="st-n">7.2</span><span class="st-t">Obtain &amp; accept recycling evidence <span class="q">— PRNs / PERNs accepted on the RPD service by 31 Jan; issued by accredited Re/Ex operators</span></span></li>
+        <li><span class="st-n">7.3</span><span class="st-t">Allocate PRNs / PERNs to material obligations <span class="q">— automated or manual match against material targets (e.g. Paper 77%, Plastic 57%)</span></span></li>
+        <li><span class="st-n">7.4</span><span class="st-t">Submit Certificate of Compliance (CoC) <span class="q">— signed declaration submitted TO the regulator by 31 Jan (Reg 41); the regulator does not issue it</span></span></li>
+        <li><span class="st-n">7.5</span><span class="st-t">Respond to regulator audit / monitoring <span class="q">— if sampled for verification</span></span></li>
+        <li><span class="st-n">7.6</span><span class="st-t">Recycling obligation status updated <span class="q">— marked as met on the RPD public register</span></span></li>
       </ul>
+      <div class="reg-block">
+        <p class="reg-block-h"><span class="reg-tag">Regulator</span> what the regulator assesses to enable compliance</p>
+        <p class="reg-grp">Accredit and oversee reprocessors &amp; exporters (Re/Ex)</p>
+        <p class="reg-subgrp">Operator accreditation</p>
+        <ul class="reg-list">
+          <li>Approve Sampling and Inspection Plans (SIPs)</li>
+          <li>Verify overseas sites against Broadly Equivalent Standards (BES)</li>
+          <li>Decide whether to grant or refuse accreditation to issue PRNs / PERNs</li>
+        </ul>
+        <p class="reg-subgrp">Recycling evidence oversight</p>
+        <ul class="reg-list">
+          <li>Monitor PRN / PERN issuance on the system</li>
+          <li>Audit quarterly returns to prevent over-issuance or double-counting</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="stop" style="--c:var(--s-fin)">
+      <div class="stop-head">
+        <span class="stop-num">08</span>
+        <h2 class="stop-name">Manage liabilities</h2>
+        <p class="stop-desc">Financial — Notice of Liability &amp; disposal fees</p>
+        <div class="stop-teams"><span class="team">Manage Liabilities</span><span class="team">Regulator Tooling</span></div>
+      </div>
+      <ul class="stations">
+        <li><span class="st-n">8.1</span><span class="st-t">View Notice of Liability (NoL) <span class="q">— annual disposal-fee &amp; admin-fee invoice issued by PackUK (Reg 67; not a regulator decision)</span></span></li>
+        <li><span class="st-n">8.2</span><span class="st-t">Monitor predicted disposal fees <span class="q">— RAM recyclability-modulation what-if calculator</span></span></li>
+        <li><span class="st-n">8.3</span><span class="st-t">Pay disposal &amp; admin fees <span class="q">— to PackUK in quarterly instalments (or as specified) by the due dates; 50 days past due is the enforcement threshold (Reg 68)</span></span></li>
+        <li><span class="st-n">8.4</span><span class="st-t">Pay compliance scheme fees <span class="q">— commercial membership fees; scheme-routed producers only</span></span></li>
+      </ul>
+      <div class="backstage">
+        <p class="bs-h">Behind the scenes — PackUK (backend, Flow 1)</p>
+        <p class="bs-sub">Task 1 · Calculate &amp; collect scheme fees</p>
+        <ol class="bs-list">
+          <li>Ingest verified data from RPD <span class="q">— tonnage, activity, self-managed offsets &amp; RAM ratings</span></li>
+          <li>Execute obligation calculations in PayCal <span class="q">— Defra base rates − offsets × RAM modulation</span></li>
+          <li>Generate &amp; issue the Notice of Liability <span class="q">— disposal + admin fees, instalment schedule (Reg 67) → the producer's 8.1</span></li>
+          <li>Receive &amp; process payments <span class="q">— GOV.UK Pay / direct; schemes route to PackUK's central account (Reg 68) → the producer's 8.3</span></li>
+          <li>Reconcile payments &amp; confirm status <span class="q">— 50 days past due → flag non-compliant &amp; notify the regulator</span></li>
+        </ol>
+        <p class="bs-sub">Task 2 · Reconcile &amp; distribute scheme funds</p>
+        <ol class="bs-list">
+          <li>Validate registration &amp; liability signals <span class="q">— from the regulators (EA, SEPA, NRW, NIEA)</span></li>
+          <li>Pool &amp; reconcile the central fund ("the Pot") <span class="q">— separate LA disposal funds from SA overheads</span></li>
+          <li>Calculate LA allocations (LAPS / FSS) <span class="q">— council waste-management costs − recyclate revenue; four UK nations</span></li>
+          <li>Disburse funds to local authorities <span class="q">— scheduled transfers reimbursing councils</span></li>
+          <li>Financial &amp; performance reporting <span class="q">— to Defra, DAs &amp; regulators (Reg 76)</span></li>
+        </ol>
+        <p class="bs-sub">Downstream · LAPS / FSS <span class="q">— separate supplier (Accenture); high-level, for context</span></p>
+        <ol class="bs-list">
+          <li>LAs report costs &amp; waste income <span class="q">— kerbside, HWRC, sorting, campaigns − recyclate income (Regs 69 &amp; 73)</span></li>
+          <li>PackUK verifies &amp; benchmarks <span class="q">— vs standard cost model; density, access, deprivation (Reg 70)</span></li>
+          <li>Calculate net efficient disposal cost <span class="q">— NEDC = EDC − EWI; effectiveness review, up to 20% reduction (Regs 71–72)</span></li>
+          <li>Serve Notice of Assessment <span class="q">— to each LA by 1 Nov; instalment schedule (Reg 74)</span></li>
+          <li>Quarterly disbursement + FSS tracking <span class="q">— via LAPS / FSS (Reg 76); KPI audit &amp; recalculation (Reg 80)</span></li>
+        </ol>
+      </div>
     </section>
 
     <section class="stop" style="--c:var(--s-cert)">
       <div class="stop-head">
         <span class="stop-num">09</span>
         <h2 class="stop-name">Certification &amp; assurance</h2>
-        <p class="stop-desc">Decision &amp; certificate</p>
-        <div class="stop-teams"><span class="team">Regulator Tooling</span><span class="team">Manage Liabilities</span><span class="team">Manage Account</span></div>
+        <p class="stop-desc">Audit trail &amp; statutory records</p>
+        <div class="stop-teams"><span class="team">Regulator Tooling</span><span class="team">Submit Data</span><span class="team">Manage Account</span></div>
       </div>
       <ul class="stations">
-        <li><span class="st-n">9.1</span><span class="st-t">Monitor review status <span class="q">— in-service progress</span></span></li>
-        <li><span class="st-n">9.2</span><span class="st-t">Respond to queries <span class="q">— in-service messaging</span></span></li>
-        <li><span class="st-n">9.3</span><span class="st-t">Regulator decision <span class="q">— notified in-service</span></span></li>
-        <li><span class="st-n">9.4</span><span class="st-t">Receive compliance outcome <span class="q">— Certificate of Compliance, resubmission, or Notice of Liability</span></span></li>
-        <li><span class="st-n">9.5</span><span class="st-t">Access certification and records <span class="q">— CoCs, NoLs, submissions, evidence</span></span></li>
+        <li><span class="st-n">9.1</span><span class="st-t">Monitor submission &amp; verification status <span class="q">— in-service progress with the Regulator and PackUK</span></span></li>
+        <li><span class="st-n">9.2</span><span class="st-t">Respond to queries &amp; audit notices <span class="q">— in-service messaging</span></span></li>
+        <li><span class="st-n">9.3</span><span class="st-t">Initiate data resubmission <span class="q">— producer-initiated (Reg 39(3)); submit amended data &amp; pay the resubmission charge if errors found</span></span></li>
+        <li><span class="st-n">9.4</span><span class="st-t">Access statutory records &amp; audit trail <span class="q">— CoC declarations, NoL invoices, packaging data &amp; PRN / PERN evidence; retained for 7 years</span></span></li>
       </ul>
+      <div class="reg-block">
+        <p class="reg-block-h"><span class="reg-tag">Regulator</span> what the regulator assesses to enable compliance</p>
+        <p class="reg-grp">Ongoing RPD compliance &amp; enforcement</p>
+        <ul class="reg-list">
+          <li>Monitor and enforce compliance <span class="q">— ensure statutory obligations are fulfilled</span></li>
+          <li>Identifying free riders <span class="q">— identify obligated organisations that are not registered</span></li>
+          <li>Compliance audits <span class="q">— audit organisations for regulatory compliance</span></li>
+          <li>Imposing sanctions <span class="q">— apply civil penalties or compliance actions</span></li>
+          <li>Cancelling registrations <span class="q">— revoke registration or accreditation</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="stop" style="--c:var(--s-cross)">

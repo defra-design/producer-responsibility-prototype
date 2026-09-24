@@ -106,8 +106,8 @@ footer.page { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--h
 .team-chip[aria-pressed="true"] .sw { background:#fff; }
 .team-cap { margin:10px 2px 0; font-size:13.5px; color:var(--muted); min-height:1.2em; }
 .depri-t { font:700 13px 'DM Sans','Helvetica Neue', system-ui, sans-serif; letter-spacing:.08em; fill:var(--muted); }
-#map .elig-phase { display:none; }
-#map.elig-on .elig-phase { display:inline; }
+.branch { transition:opacity .18s ease; }
+svg.map.teamed .branch { opacity:.12; }
 svg.map .stn, svg.map .cap, svg.map .actor, svg.map .ties { transition:opacity .18s ease; }
 svg.map.teamed .stn:not(.own), svg.map.teamed .cap:not(.own), svg.map.teamed .actor:not(.own) { opacity:.12; }
 .tie { stroke:var(--ink); stroke-width:2.5; opacity:.34; stroke-dasharray:2 9; stroke-linecap:round; }
@@ -124,14 +124,14 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
   <header>
     <span class="eyebrow">Packaging EPR · TO BE · 23 September 2026</span>
     <h1>EPR TO BE ecosystem map<span class="wip">WiP</span></h1>
-    <p class="standfirst">The future-state service as one board: a producer spine of the ten TO-BE stages with
-      every step from the journey outline, a regulator band running on exception-based oversight and case
-      management, and PackUK's money track at the foot. Pick a delivery team to see the part of the service it
-      owns; amber tags mark residual friction; dashed ties show the hand-offs between actors.</p>
+    <p class="standfirst">The future-state service as one board: a producer spine of the TO-BE stages with every
+      step from the journey outline, the optional Waste &amp; CE Profile branching off the main route, a regulator
+      band running on exception-based oversight and case management, and PackUK's money track at the foot. Pick a
+      delivery team to see the part of the service it owns; amber tags mark residual friction; dashed ties show
+      the hand-offs between actors.</p>
   </header>
 
   <div class="map-tools">
-    <button class="tool" type="button" id="elig" aria-pressed="false">Show eligibility</button>
     <button class="tool" type="button" id="zoom" aria-pressed="false">Fit to screen</button>
   </div>
 
@@ -175,259 +175,217 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <tspan x="456" dy="0">1.3 Identify next step</tspan>
 </text>
 </g>
-<g class="elig-phase"><circle cx="950" cy="640" r="11" fill="var(--surface)" stroke="var(--s2)" stroke-width="5"/>
-<path class="stem" d="M 950 660 L 950 1082" stroke="var(--s2)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
-<g class="stn" data-line="s2" data-team="MA" data-label="2.1 Access eligibility checker" data-full="Public, no sign-in required" data-pains="" tabindex="0" role="img" aria-label="2.1 Access eligibility checker">
-<title>2.1 Access eligibility checker</title>
-<circle class="hit" cx="950" cy="730" r="20" fill="transparent"/>
-<circle cx="950" cy="730" r="8" fill="var(--s2)"/>
-<text class="step-t" x="976" y="736" fill="var(--ink)">
-<tspan x="976" dy="0">2.1 Access eligibility</tspan>
-<tspan x="976" dy="22">checker</tspan>
-</text>
-</g>
-<g class="stn" data-line="s2" data-team="MA" data-label="2.2 Provide org identifiers" data-full="Companies House lookup auto-completes name and address" data-pains="" tabindex="0" role="img" aria-label="2.2 Provide org identifiers">
-<title>2.2 Provide org identifiers</title>
-<circle class="hit" cx="950" cy="818" r="20" fill="transparent"/>
-<circle cx="950" cy="818" r="8" fill="var(--s2)"/>
-<text class="step-t" x="976" y="824" fill="var(--ink)">
-<tspan x="976" dy="0">2.2 Provide org identifiers</tspan>
-</text>
-</g>
-<g class="stn" data-line="s2" data-team="MA" data-label="2.3 Answer eligibility questions" data-full="Turnover, packaging tonnage, material types" data-pains="" tabindex="0" role="img" aria-label="2.3 Answer eligibility questions">
-<title>2.3 Answer eligibility questions</title>
-<circle class="hit" cx="950" cy="906" r="20" fill="transparent"/>
-<circle cx="950" cy="906" r="8" fill="var(--s2)"/>
-<text class="step-t" x="976" y="912" fill="var(--ink)">
-<tspan x="976" dy="0">2.3 Answer eligibility</tspan>
-<tspan x="976" dy="22">questions</tspan>
-</text>
-</g>
-<g class="stn" data-line="s2" data-team="MA" data-label="2.4 Receive outcome &amp; class." data-full="small · large · below threshold — with rationale" data-pains="" tabindex="0" role="img" aria-label="2.4 Receive outcome &amp; class.">
-<title>2.4 Receive outcome &amp; class.</title>
-<circle class="hit" cx="950" cy="994" r="20" fill="transparent"/>
-<circle cx="950" cy="994" r="8" fill="var(--s2)"/>
-<text class="step-t" x="976" y="1000" fill="var(--ink)">
-<tspan x="976" dy="0">2.4 Receive outcome &amp;</tspan>
-<tspan x="976" dy="22">classification</tspan>
-</text>
-</g>
-<g class="stn" data-line="s2" data-team="MA" data-label="2.5 Ongoing journey" data-full="In-scope to sign-in; out-of-scope advised when to re-check" data-pains="" tabindex="0" role="img" aria-label="2.5 Ongoing journey">
-<title>2.5 Ongoing journey</title>
-<circle class="hit" cx="950" cy="1082" r="20" fill="transparent"/>
-<circle cx="950" cy="1082" r="8" fill="var(--s2)"/>
-<text class="step-t" x="976" y="1088" fill="var(--ink)">
-<tspan x="976" dy="0">2.5 Ongoing journey</tspan>
-</text>
-</g></g>
-<circle cx="1470" cy="640" r="11" fill="var(--surface)" stroke="var(--s3)" stroke-width="5"/>
-<path class="stem" d="M 1470 660 L 1470 1258" stroke="var(--s3)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="950" cy="640" r="11" fill="var(--surface)" stroke="var(--s3)" stroke-width="5"/>
+<path class="stem" d="M 950 660 L 950 1258" stroke="var(--s3)" stroke-width="6" fill="none" stroke-linecap="round"/>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.1 Prove identity &amp; create account" data-full="GOV.UK One Login proves identity (MFA) and creates or accesses your Defra ID account — the identity gate; no route into a waste service goes around it." data-pains="" tabindex="0" role="img" aria-label="3.1 Prove identity &amp; create account">
 <title>3.1 Prove identity &amp; create account</title>
-<circle class="hit" cx="1470" cy="730" r="20" fill="transparent"/>
-<circle cx="1470" cy="730" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="736" fill="var(--ink)">
-<tspan x="1496" dy="0">3.1 Prove identity &amp;</tspan>
-<tspan x="1496" dy="22">create account</tspan>
+<circle class="hit" cx="950" cy="730" r="20" fill="transparent"/>
+<circle cx="950" cy="730" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="736" fill="var(--ink)">
+<tspan x="976" dy="0">3.1 Prove identity &amp;</tspan>
+<tspan x="976" dy="22">create account</tspan>
 </text>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.2 W&amp;CE enrolment" data-full="Waste &amp; Circular Economy enrolment: organisation details are held by Defra ID (Companies House mastered, shown read-only); you complete the waste organisation profile once per organisation. Defra ID owns identity and organisation; Manage Account owns the waste data and service roles." data-pains="" tabindex="0" role="img" aria-label="3.2 W&amp;CE enrolment">
 <title>3.2 W&amp;CE enrolment</title>
-<circle class="hit" cx="1470" cy="818" r="20" fill="transparent"/>
-<circle cx="1470" cy="818" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="824" fill="var(--ink)">
-<tspan x="1496" dy="0">3.2 W&amp;CE enrolment</tspan>
+<circle class="hit" cx="950" cy="818" r="20" fill="transparent"/>
+<circle cx="950" cy="818" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="824" fill="var(--ink)">
+<tspan x="976" dy="0">3.2 W&amp;CE enrolment</tspan>
 </text>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.3 Personal details / approved person" data-full="Triggers regulator approval of the approved person" data-pains="W3" tabindex="0" role="img" aria-label="3.3 Personal details / approved person">
 <title>3.3 Personal details / approved person</title>
-<circle class="hit" cx="1470" cy="906" r="20" fill="transparent"/>
-<circle cx="1470" cy="906" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="912" fill="var(--ink)">
-<tspan x="1496" dy="0">3.3 Personal details /</tspan>
-<tspan x="1496" dy="22">approved person</tspan>
+<circle class="hit" cx="950" cy="906" r="20" fill="transparent"/>
+<circle cx="950" cy="906" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="912" fill="var(--ink)">
+<tspan x="976" dy="0">3.3 Personal details /</tspan>
+<tspan x="976" dy="22">approved person</tspan>
 </text>
-<g class="pain" data-pain="W3"><rect x="1496" y="962" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="1510" y="977" text-anchor="middle" fill="#FFFFFF">W3</text></g>
+<g class="pain" data-pain="W3"><rect x="976" y="962" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="990" y="977" text-anchor="middle" fill="#FFFFFF">W3</text></g>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.4 Declaration" data-full="Confirm the details and submit the enrolment" data-pains="" tabindex="0" role="img" aria-label="3.4 Declaration">
 <title>3.4 Declaration</title>
-<circle class="hit" cx="1470" cy="994" r="20" fill="transparent"/>
-<circle cx="1470" cy="994" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="1000" fill="var(--ink)">
-<tspan x="1496" dy="0">3.4 Declaration</tspan>
+<circle class="hit" cx="950" cy="994" r="20" fill="transparent"/>
+<circle cx="950" cy="994" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="1000" fill="var(--ink)">
+<tspan x="976" dy="0">3.4 Declaration</tspan>
 </text>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.5 Delegation" data-full="Delegate to a team member by sending an invitation" data-pains="W1" tabindex="0" role="img" aria-label="3.5 Delegation">
 <title>3.5 Delegation</title>
-<circle class="hit" cx="1470" cy="1082" r="20" fill="transparent"/>
-<circle cx="1470" cy="1082" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="1088" fill="var(--ink)">
-<tspan x="1496" dy="0">3.5 Delegation</tspan>
+<circle class="hit" cx="950" cy="1082" r="20" fill="transparent"/>
+<circle cx="950" cy="1082" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="1088" fill="var(--ink)">
+<tspan x="976" dy="0">3.5 Delegation</tspan>
 </text>
-<g class="pain" data-pain="W1"><rect x="1496" y="1116" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="1510" y="1131" text-anchor="middle" fill="#FFFFFF">W1</text></g>
+<g class="pain" data-pain="W1"><rect x="976" y="1116" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="990" y="1131" text-anchor="middle" fill="#FFFFFF">W1</text></g>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.6 Accept invitation" data-full="The delegate accepts and can act on the organisation’s behalf" data-pains="" tabindex="0" role="img" aria-label="3.6 Accept invitation">
 <title>3.6 Accept invitation</title>
-<circle class="hit" cx="1470" cy="1170" r="20" fill="transparent"/>
-<circle cx="1470" cy="1170" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="1176" fill="var(--ink)">
-<tspan x="1496" dy="0">3.6 Accept invitation</tspan>
+<circle class="hit" cx="950" cy="1170" r="20" fill="transparent"/>
+<circle cx="950" cy="1170" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="1176" fill="var(--ink)">
+<tspan x="976" dy="0">3.6 Accept invitation</tspan>
 </text>
 </g>
 <g class="stn" data-line="s3" data-team="MA" data-label="3.7 View status" data-full="Track delegation and invitations; nothing yet revokes access when a person leaves" data-pains="W2" tabindex="0" role="img" aria-label="3.7 View status">
 <title>3.7 View status</title>
-<circle class="hit" cx="1470" cy="1258" r="20" fill="transparent"/>
-<circle cx="1470" cy="1258" r="8" fill="var(--s3)"/>
-<text class="step-t" x="1496" y="1264" fill="var(--ink)">
-<tspan x="1496" dy="0">3.7 View status</tspan>
+<circle class="hit" cx="950" cy="1258" r="20" fill="transparent"/>
+<circle cx="950" cy="1258" r="8" fill="var(--s3)"/>
+<text class="step-t" x="976" y="1264" fill="var(--ink)">
+<tspan x="976" dy="0">3.7 View status</tspan>
 </text>
-<g class="pain" data-pain="W2"><rect x="1496" y="1292" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="1510" y="1307" text-anchor="middle" fill="#FFFFFF">W2</text></g>
+<g class="pain" data-pain="W2"><rect x="976" y="1292" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="990" y="1307" text-anchor="middle" fill="#FFFFFF">W2</text></g>
 </g>
-<circle cx="1990" cy="640" r="11" fill="var(--surface)" stroke="var(--s4)" stroke-width="5"/>
-<path class="stem" d="M 1990 660 L 1990 1258" stroke="var(--s4)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path class="branch" d="M 950 640 C 950 549, 1730 549, 1730 458" fill="none" stroke="var(--s4)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+<path class="branch" d="M 1730 458 C 1730 549, 2510 549, 2510 640" fill="none" stroke="var(--s4)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+<path class="stem" d="M 1730 400 L 1730 -132" stroke="var(--s4)" stroke-width="6" fill="none" stroke-linecap="round"/>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.1 Access the home page" data-full="Tile-based and role-driven — a destination, not a gate" data-pains="" tabindex="0" role="img" aria-label="4.1 Access the home page">
 <title>4.1 Access the home page</title>
-<circle class="hit" cx="1990" cy="730" r="20" fill="transparent"/>
-<circle cx="1990" cy="730" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="736" fill="var(--ink)">
-<tspan x="2016" dy="0">4.1 Access the home page</tspan>
+<circle class="hit" cx="1730" cy="330" r="20" fill="transparent"/>
+<circle cx="1730" cy="330" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="336" fill="var(--ink)">
+<tspan x="1756" dy="0">4.1 Access the home page</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.2 Review status" data-full="Services, tasks, notifications, and people invited-but-not-active" data-pains="" tabindex="0" role="img" aria-label="4.2 Review status">
 <title>4.2 Review status</title>
-<circle class="hit" cx="1990" cy="818" r="20" fill="transparent"/>
-<circle cx="1990" cy="818" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="824" fill="var(--ink)">
-<tspan x="2016" dy="0">4.2 Review status</tspan>
+<circle class="hit" cx="1730" cy="264" r="20" fill="transparent"/>
+<circle cx="1730" cy="264" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="270" fill="var(--ink)">
+<tspan x="1756" dy="0">4.2 Review status</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.3 Manage organisation details" data-full="Companies House masters legal identity; the waste profile lives here" data-pains="" tabindex="0" role="img" aria-label="4.3 Manage organisation details">
 <title>4.3 Manage organisation details</title>
-<circle class="hit" cx="1990" cy="906" r="20" fill="transparent"/>
-<circle cx="1990" cy="906" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="912" fill="var(--ink)">
-<tspan x="2016" dy="0">4.3 Manage</tspan>
-<tspan x="2016" dy="22">organisation details</tspan>
+<circle class="hit" cx="1730" cy="198" r="20" fill="transparent"/>
+<circle cx="1730" cy="198" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="204" fill="var(--ink)">
+<tspan x="1756" dy="0">4.3 Manage</tspan>
+<tspan x="1756" dy="22">organisation details</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.4 Manage access &amp; delegation" data-full="Assigns service roles, not membership; delegation is a primary need" data-pains="" tabindex="0" role="img" aria-label="4.4 Manage access &amp; delegation">
 <title>4.4 Manage access &amp; delegation</title>
-<circle class="hit" cx="1990" cy="994" r="20" fill="transparent"/>
-<circle cx="1990" cy="994" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="1000" fill="var(--ink)">
-<tspan x="2016" dy="0">4.4 Manage access &amp;</tspan>
-<tspan x="2016" dy="22">delegation</tspan>
+<circle class="hit" cx="1730" cy="132" r="20" fill="transparent"/>
+<circle cx="1730" cy="132" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="138" fill="var(--ink)">
+<tspan x="1756" dy="0">4.4 Manage access &amp;</tspan>
+<tspan x="1756" dy="22">delegation</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.5 Manage notifications" data-full="Channels and frequency for reminders, deadlines and queries" data-pains="" tabindex="0" role="img" aria-label="4.5 Manage notifications">
 <title>4.5 Manage notifications</title>
-<circle class="hit" cx="1990" cy="1082" r="20" fill="transparent"/>
-<circle cx="1990" cy="1082" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="1088" fill="var(--ink)">
-<tspan x="2016" dy="0">4.5 Manage notifications</tspan>
+<circle class="hit" cx="1730" cy="66" r="20" fill="transparent"/>
+<circle cx="1730" cy="66" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="72" fill="var(--ink)">
+<tspan x="1756" dy="0">4.5 Manage notifications</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="MA" data-label="4.6 Add/manage waste services" data-full="Single catalogue; adding some services is a request pending approval" data-pains="" tabindex="0" role="img" aria-label="4.6 Add/manage waste services">
 <title>4.6 Add/manage waste services</title>
-<circle class="hit" cx="1990" cy="1170" r="20" fill="transparent"/>
-<circle cx="1990" cy="1170" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="1176" fill="var(--ink)">
-<tspan x="2016" dy="0">4.6 Add / manage</tspan>
-<tspan x="2016" dy="22">waste services</tspan>
+<circle class="hit" cx="1730" cy="0" r="20" fill="transparent"/>
+<circle cx="1730" cy="0" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="6" fill="var(--ink)">
+<tspan x="1756" dy="0">4.6 Add / manage</tspan>
+<tspan x="1756" dy="22">waste services</tspan>
 </text>
 </g>
 <g class="stn" data-line="s4" data-team="SD" data-label="4.7 Manage API tokens" data-full="Integrate producer ERP / accounting; a later option" data-pains="" tabindex="0" role="img" aria-label="4.7 Manage API tokens">
 <title>4.7 Manage API tokens</title>
-<circle class="hit" cx="1990" cy="1258" r="20" fill="transparent"/>
-<circle cx="1990" cy="1258" r="8" fill="var(--s4)"/>
-<text class="step-t" x="2016" y="1264" fill="var(--ink)">
-<tspan x="2016" dy="0">4.7 Manage API tokens</tspan>
+<circle class="hit" cx="1730" cy="-66" r="20" fill="transparent"/>
+<circle cx="1730" cy="-66" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="-60" fill="var(--ink)">
+<tspan x="1756" dy="0">4.7 Manage API tokens</tspan>
 </text>
 </g>
-<circle cx="2510" cy="640" r="11" fill="var(--surface)" stroke="var(--s5)" stroke-width="5"/>
-<path class="stem" d="M 2510 660 L 2510 1522" stroke="var(--s5)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="s5" data-team="MA" data-label="5.1 Add EPR Packaging" data-full="From the service catalogue; requires service roles" data-pains="" tabindex="0" role="img" aria-label="5.1 Add EPR Packaging">
+<g class="stn" data-line="s4" data-team="MA" data-label="4.8 Add future EPR services" data-full="Batteries, WEEE and others — one-click extension reusing the same organisation and waste profile. Cross-regime, so it lives here in the W&amp;CE profile, not in the packaging-only pEPR account." data-pains="" tabindex="0" role="img" aria-label="4.8 Add future EPR services">
+<title>4.8 Add future EPR services</title>
+<circle class="hit" cx="1730" cy="-132" r="20" fill="transparent"/>
+<circle cx="1730" cy="-132" r="8" fill="var(--s4)"/>
+<text class="step-t" x="1756" y="-126" fill="var(--ink)">
+<tspan x="1756" dy="0">4.8 Add future</tspan>
+<tspan x="1756" dy="22">EPR services</tspan>
+</text>
+</g>
+<g class="cap" data-team="MA SD"><rect x="1611" y="400" width="238" height="58" rx="29" fill="#6d4fa6"/><text class="cap-t" x="1730" y="435" text-anchor="middle" fill="#FFFFFF">Waste &amp; CE Profile</text></g>
+<circle cx="2510" cy="640" r="11" fill="var(--surface)" stroke="var(--s8)" stroke-width="5"/>
+<path class="stem" d="M 2510 660 L 2510 1434" stroke="var(--s8)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="s8" data-team="MO" data-label="5.1 Add EPR Packaging" data-full="From the service catalogue; requires service roles" data-pains="" tabindex="0" role="img" aria-label="5.1 Add EPR Packaging">
 <title>5.1 Add EPR Packaging</title>
 <circle class="hit" cx="2510" cy="730" r="20" fill="transparent"/>
-<circle cx="2510" cy="730" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="730" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="736" fill="var(--ink)">
 <tspan x="2536" dy="0">5.1 Add EPR Packaging</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.2 Confirm registration details" data-full="Pre-filled to confirm, not re-keyed; held as reference data" data-pains="" tabindex="0" role="img" aria-label="5.2 Confirm registration details">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.2 Confirm registration details" data-full="Pre-filled to confirm, not re-keyed; held as reference data" data-pains="" tabindex="0" role="img" aria-label="5.2 Confirm registration details">
 <title>5.2 Confirm registration details</title>
 <circle class="hit" cx="2510" cy="818" r="20" fill="transparent"/>
-<circle cx="2510" cy="818" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="818" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="824" fill="var(--ink)">
 <tspan x="2536" dy="0">5.2 Confirm</tspan>
 <tspan x="2536" dy="22">registration details</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="MA" data-label="5.3 Confirm approved person &amp; declare" data-full="The approved person is captured at Stage 3 and pulled in to confirm" data-pains="" tabindex="0" role="img" aria-label="5.3 Confirm approved person &amp; declare">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.3 Confirm approved person &amp; declare" data-full="The approved person is captured at Stage 3 and pulled in to confirm" data-pains="" tabindex="0" role="img" aria-label="5.3 Confirm approved person &amp; declare">
 <title>5.3 Confirm approved person &amp; declare</title>
 <circle class="hit" cx="2510" cy="906" r="20" fill="transparent"/>
-<circle cx="2510" cy="906" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="906" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="912" fill="var(--ink)">
 <tspan x="2536" dy="0">5.3 Confirm approved</tspan>
 <tspan x="2536" dy="22">person &amp; declare</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.4 Access the EPR dashboard" data-full="Packaging-specific overview inside the platform" data-pains="" tabindex="0" role="img" aria-label="5.4 Access the EPR dashboard">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.4 Access the EPR dashboard" data-full="Packaging-specific overview inside the platform" data-pains="" tabindex="0" role="img" aria-label="5.4 Access the EPR dashboard">
 <title>5.4 Access the EPR dashboard</title>
 <circle class="hit" cx="2510" cy="994" r="20" fill="transparent"/>
-<circle cx="2510" cy="994" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="994" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1000" fill="var(--ink)">
 <tspan x="2536" dy="0">5.4 Access the EPR dashboard</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.5a Route: Direct" data-full="The producer submits and pays themselves" data-pains="" tabindex="0" role="img" aria-label="5.5a Route: Direct">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.5a Route: Direct" data-full="The producer submits and pays themselves" data-pains="" tabindex="0" role="img" aria-label="5.5a Route: Direct">
 <title>5.5a Route: Direct</title>
 <circle class="hit" cx="2510" cy="1082" r="20" fill="transparent"/>
-<circle cx="2510" cy="1082" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="1082" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1088" fill="var(--ink)">
 <tspan x="2536" dy="0">5.5a Route: Direct</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.5b Route: Compliance Scheme" data-full="The scheme acts on the account by delegation; org-to-org access is unresolved" data-pains="W1" tabindex="0" role="img" aria-label="5.5b Route: Compliance Scheme">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.5b Route: Compliance Scheme" data-full="The scheme acts on the account by delegation; org-to-org access is unresolved" data-pains="W1" tabindex="0" role="img" aria-label="5.5b Route: Compliance Scheme">
 <title>5.5b Route: Compliance Scheme</title>
 <circle class="hit" cx="2510" cy="1170" r="20" fill="transparent"/>
-<circle cx="2510" cy="1170" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="1170" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1176" fill="var(--ink)">
 <tspan x="2536" dy="0">5.5b Route:</tspan>
 <tspan x="2536" dy="22">Compliance Scheme</tspan>
 </text>
 <g class="pain" data-pain="W1"><rect x="2536" y="1226" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="2550" y="1241" text-anchor="middle" fill="#FFFFFF">W1</text></g>
 </g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.6 Submission preferences" data-full="Web form, CSV upload or scheme-routed; plus cadence" data-pains="" tabindex="0" role="img" aria-label="5.6 Submission preferences">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.6 Submission preferences" data-full="Web form, CSV upload or scheme-routed; plus cadence" data-pains="" tabindex="0" role="img" aria-label="5.6 Submission preferences">
 <title>5.6 Submission preferences</title>
 <circle class="hit" cx="2510" cy="1258" r="20" fill="transparent"/>
-<circle cx="2510" cy="1258" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="1258" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1264" fill="var(--ink)">
 <tspan x="2536" dy="0">5.6 Submission preferences</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="MA" data-label="5.7 Service settings" data-full="Packaging-specific notifications and deadlines" data-pains="" tabindex="0" role="img" aria-label="5.7 Service settings">
+<g class="stn" data-line="s8" data-team="MO" data-label="5.7 Service settings" data-full="Packaging-specific notifications and deadlines" data-pains="" tabindex="0" role="img" aria-label="5.7 Service settings">
 <title>5.7 Service settings</title>
 <circle class="hit" cx="2510" cy="1346" r="20" fill="transparent"/>
-<circle cx="2510" cy="1346" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="1346" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1352" fill="var(--ink)">
 <tspan x="2536" dy="0">5.7 Service settings</tspan>
 </text>
 </g>
-<g class="stn" data-line="s5" data-team="MA" data-label="5.8 Add future EPR services" data-full="One-click extension for batteries, WEEE and others" data-pains="" tabindex="0" role="img" aria-label="5.8 Add future EPR services">
-<title>5.8 Add future EPR services</title>
+<g class="stn" data-line="s8" data-team="MO" data-label="5.8 Switch route mid-cycle" data-full="With an effective date and visibility of in-flight obligations" data-pains="" tabindex="0" role="img" aria-label="5.8 Switch route mid-cycle">
+<title>5.8 Switch route mid-cycle</title>
 <circle class="hit" cx="2510" cy="1434" r="20" fill="transparent"/>
-<circle cx="2510" cy="1434" r="8" fill="var(--s5)"/>
+<circle cx="2510" cy="1434" r="8" fill="var(--s8)"/>
 <text class="step-t" x="2536" y="1440" fill="var(--ink)">
-<tspan x="2536" dy="0">5.8 Add future EPR services</tspan>
-</text>
-</g>
-<g class="stn" data-line="s5" data-team="SD" data-label="5.9 Switch route mid-cycle" data-full="With an effective date and visibility of in-flight obligations" data-pains="" tabindex="0" role="img" aria-label="5.9 Switch route mid-cycle">
-<title>5.9 Switch route mid-cycle</title>
-<circle class="hit" cx="2510" cy="1522" r="20" fill="transparent"/>
-<circle cx="2510" cy="1522" r="8" fill="var(--s5)"/>
-<text class="step-t" x="2536" y="1528" fill="var(--ink)">
-<tspan x="2536" dy="0">5.9 Switch route mid-cycle</tspan>
+<tspan x="2536" dy="0">5.8 Switch route mid-cycle</tspan>
 </text>
 </g>
 <circle cx="3030" cy="640" r="11" fill="var(--surface)" stroke="var(--s6)" stroke-width="5"/>
@@ -514,119 +472,137 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <tspan x="3056" dy="0">6.10 Completeness gate</tspan>
 </text>
 </g>
-<circle cx="3550" cy="640" r="11" fill="var(--surface)" stroke="var(--s7)" stroke-width="5"/>
-<path class="stem" d="M 3550 660 L 3550 994" stroke="var(--s7)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="s7" data-team="ML" data-label="7.1 View financial obligation" data-full="The Notice of Liability — disposal fees, recyclability-modulated" data-pains="" tabindex="0" role="img" aria-label="7.1 View financial obligation">
-<title>7.1 View financial obligation</title>
+<circle cx="3550" cy="640" r="11" fill="var(--surface)" stroke="var(--s8)" stroke-width="5"/>
+<path class="stem" d="M 3550 660 L 3550 1170" stroke="var(--s8)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.1 View recycling obligations &amp; target position" data-full="Required material tonnage vs accepted PRNs / PERNs. Obligated producers only buy / acquire evidence — only accredited Re/Ex operators sell — so there is no &quot;sell&quot; position." data-pains="" tabindex="0" role="img" aria-label="7.1 View recycling obligations &amp; target position">
+<title>7.1 View recycling obligations &amp; target position</title>
 <circle class="hit" cx="3550" cy="730" r="20" fill="transparent"/>
-<circle cx="3550" cy="730" r="8" fill="var(--s7)"/>
+<circle cx="3550" cy="730" r="8" fill="var(--s8)"/>
 <text class="step-t" x="3576" y="736" fill="var(--ink)">
-<tspan x="3576" dy="0">7.1 View financial</tspan>
-<tspan x="3576" dy="22">obligation</tspan>
+<tspan x="3576" dy="0">7.1 View recycling obligations</tspan>
+<tspan x="3576" dy="22">&amp; target position</tspan>
 </text>
 </g>
-<g class="stn" data-line="s7" data-team="ML" data-label="7.2 Monitor predicted fees" data-full="What-if calculator before the Notice lands" data-pains="" tabindex="0" role="img" aria-label="7.2 Monitor predicted fees">
-<title>7.2 Monitor predicted fees</title>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.2 Obtain &amp; accept recycling evidence" data-full="PRNs / PERNs accepted on the RPD service by 31 Jan — issued by accredited Re/Ex operators (see the Reprocessors &amp; exporters line)." data-pains="W6" tabindex="0" role="img" aria-label="7.2 Obtain &amp; accept recycling evidence">
+<title>7.2 Obtain &amp; accept recycling evidence</title>
 <circle class="hit" cx="3550" cy="818" r="20" fill="transparent"/>
-<circle cx="3550" cy="818" r="8" fill="var(--s7)"/>
+<circle cx="3550" cy="818" r="8" fill="var(--s8)"/>
 <text class="step-t" x="3576" y="824" fill="var(--ink)">
-<tspan x="3576" dy="0">7.2 Monitor predicted fees</tspan>
+<tspan x="3576" dy="0">7.2 Obtain &amp; accept</tspan>
+<tspan x="3576" dy="22">recycling evidence</tspan>
 </text>
+<g class="pain" data-pain="W6"><rect x="3576" y="874" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="3590" y="889" text-anchor="middle" fill="#FFFFFF">W6</text></g>
 </g>
-<g class="stn" data-line="s7" data-team="ML" data-label="7.3 Pay disposal fees" data-full="GOV.UK Pay, in full or by instalments; 50 days from the Notice" data-pains="" tabindex="0" role="img" aria-label="7.3 Pay disposal fees">
-<title>7.3 Pay disposal fees</title>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.3 Allocate PRNs/PERNs to material obligations" data-full="Automated or manual match against material targets (e.g. Paper 77%, Plastic 57%)." data-pains="" tabindex="0" role="img" aria-label="7.3 Allocate PRNs/PERNs to material obligations">
+<title>7.3 Allocate PRNs/PERNs to material obligations</title>
 <circle class="hit" cx="3550" cy="906" r="20" fill="transparent"/>
-<circle cx="3550" cy="906" r="8" fill="var(--s7)"/>
+<circle cx="3550" cy="906" r="8" fill="var(--s8)"/>
 <text class="step-t" x="3576" y="912" fill="var(--ink)">
-<tspan x="3576" dy="0">7.3 Pay disposal fees</tspan>
+<tspan x="3576" dy="0">7.3 Allocate PRNs / PERNs</tspan>
+<tspan x="3576" dy="22">to material obligations</tspan>
 </text>
 </g>
-<g class="stn" data-line="s7" data-team="ML" data-label="7.4 Pay scheme fees" data-full="Scheme-routed producers only; GOV.UK Pay or scheme billing" data-pains="" tabindex="0" role="img" aria-label="7.4 Pay scheme fees">
-<title>7.4 Pay scheme fees</title>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.4 Submit Certificate of Compliance (CoC)" data-full="Signed declaration submitted BY the producer / compliance scheme TO the environmental regulator by 31 Jan, verifying the evidence match (Reg 41). The regulator does not issue the CoC." data-pains="" tabindex="0" role="img" aria-label="7.4 Submit Certificate of Compliance (CoC)">
+<title>7.4 Submit Certificate of Compliance (CoC)</title>
 <circle class="hit" cx="3550" cy="994" r="20" fill="transparent"/>
-<circle cx="3550" cy="994" r="8" fill="var(--s7)"/>
+<circle cx="3550" cy="994" r="8" fill="var(--s8)"/>
 <text class="step-t" x="3576" y="1000" fill="var(--ink)">
-<tspan x="3576" dy="0">7.4 Pay scheme fees</tspan>
+<tspan x="3576" dy="0">7.4 Submit Certificate</tspan>
+<tspan x="3576" dy="22">of Compliance (CoC)</tspan>
 </text>
 </g>
-<circle cx="4070" cy="640" r="11" fill="var(--surface)" stroke="var(--s8)" stroke-width="5"/>
-<path class="stem" d="M 4070 660 L 4070 994" stroke="var(--s8)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="s8" data-team="MO" data-label="8.1 View recycling obligation" data-full="Live SELL / BUY indicator; forward-looking timeline" data-pains="" tabindex="0" role="img" aria-label="8.1 View recycling obligation">
-<title>8.1 View recycling obligation</title>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.5 Respond to regulator audit / monitoring" data-full="If sampled for verification." data-pains="" tabindex="0" role="img" aria-label="7.5 Respond to regulator audit / monitoring">
+<title>7.5 Respond to regulator audit / monitoring</title>
+<circle class="hit" cx="3550" cy="1082" r="20" fill="transparent"/>
+<circle cx="3550" cy="1082" r="8" fill="var(--s8)"/>
+<text class="step-t" x="3576" y="1088" fill="var(--ink)">
+<tspan x="3576" dy="0">7.5 Respond to regulator</tspan>
+<tspan x="3576" dy="22">audit / monitoring</tspan>
+</text>
+</g>
+<g class="stn" data-line="s8" data-team="MO" data-label="7.6 Recycling obligation status updated" data-full="Obligation marked as met on the RPD public register." data-pains="" tabindex="0" role="img" aria-label="7.6 Recycling obligation status updated">
+<title>7.6 Recycling obligation status updated</title>
+<circle class="hit" cx="3550" cy="1170" r="20" fill="transparent"/>
+<circle cx="3550" cy="1170" r="8" fill="var(--s8)"/>
+<text class="step-t" x="3576" y="1176" fill="var(--ink)">
+<tspan x="3576" dy="0">7.6 Recycling obligation</tspan>
+<tspan x="3576" dy="22">status updated</tspan>
+</text>
+</g>
+<circle cx="4070" cy="640" r="11" fill="var(--surface)" stroke="var(--s7)" stroke-width="5"/>
+<path class="stem" d="M 4070 660 L 4070 994" stroke="var(--s7)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="s7" data-team="ML" data-label="8.1 View Notice of Liability (NoL)" data-full="Annual disposal-fee and admin-fee invoice issued by PackUK (the Scheme Administrator) — not a regulator decision." data-pains="" tabindex="0" role="img" aria-label="8.1 View Notice of Liability (NoL)">
+<title>8.1 View Notice of Liability (NoL)</title>
 <circle class="hit" cx="4070" cy="730" r="20" fill="transparent"/>
-<circle cx="4070" cy="730" r="8" fill="var(--s8)"/>
+<circle cx="4070" cy="730" r="8" fill="var(--s7)"/>
 <text class="step-t" x="4096" y="736" fill="var(--ink)">
-<tspan x="4096" dy="0">8.1 View recycling</tspan>
-<tspan x="4096" dy="22">obligation</tspan>
+<tspan x="4096" dy="0">8.1 View Notice</tspan>
+<tspan x="4096" dy="22">of Liability (NoL)</tspan>
 </text>
 </g>
-<g class="stn" data-line="s8" data-team="MO" data-label="8.2 Obtain recycling evidence" data-full="PRN / PERN purchase or transfers; must cover last year by 31 Jan" data-pains="W6" tabindex="0" role="img" aria-label="8.2 Obtain recycling evidence">
-<title>8.2 Obtain recycling evidence</title>
+<g class="stn" data-line="s7" data-team="ML" data-label="8.2 Monitor predicted disposal fees" data-full="RAM recyclability-modulation what-if calculator." data-pains="" tabindex="0" role="img" aria-label="8.2 Monitor predicted disposal fees">
+<title>8.2 Monitor predicted disposal fees</title>
 <circle class="hit" cx="4070" cy="818" r="20" fill="transparent"/>
-<circle cx="4070" cy="818" r="8" fill="var(--s8)"/>
+<circle cx="4070" cy="818" r="8" fill="var(--s7)"/>
 <text class="step-t" x="4096" y="824" fill="var(--ink)">
-<tspan x="4096" dy="0">8.2 Obtain recycling</tspan>
-<tspan x="4096" dy="22">evidence</tspan>
+<tspan x="4096" dy="0">8.2 Monitor predicted</tspan>
+<tspan x="4096" dy="22">disposal fees</tspan>
 </text>
-<g class="pain" data-pain="W6"><rect x="4096" y="874" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="4110" y="889" text-anchor="middle" fill="#FFFFFF">W6</text></g>
 </g>
-<g class="stn" data-line="s8" data-team="MO" data-label="8.3 Allocate PRNs" data-full="Drag-and-drop UI or API; atomic with audit trail" data-pains="" tabindex="0" role="img" aria-label="8.3 Allocate PRNs">
-<title>8.3 Allocate PRNs</title>
+<g class="stn" data-line="s7" data-team="ML" data-label="8.3 Pay disposal &amp; admin fees" data-full="Paid to PackUK in quarterly instalments (or as specified in the Notice of Liability) by the due dates. The 50-day window (Reg 68(4)) is the enforcement threshold — a civil penalty triggers only after 50 days past a due date." data-pains="" tabindex="0" role="img" aria-label="8.3 Pay disposal &amp; admin fees">
+<title>8.3 Pay disposal &amp; admin fees</title>
 <circle class="hit" cx="4070" cy="906" r="20" fill="transparent"/>
-<circle cx="4070" cy="906" r="8" fill="var(--s8)"/>
+<circle cx="4070" cy="906" r="8" fill="var(--s7)"/>
 <text class="step-t" x="4096" y="912" fill="var(--ink)">
-<tspan x="4096" dy="0">8.3 Allocate PRNs</tspan>
+<tspan x="4096" dy="0">8.3 Pay disposal &amp;</tspan>
+<tspan x="4096" dy="22">admin fees</tspan>
 </text>
 </g>
-<g class="stn" data-line="s8" data-team="MO" data-label="8.4 Obligation met" data-full="Evidence reconciled against targets; confirmed for certification" data-pains="" tabindex="0" role="img" aria-label="8.4 Obligation met">
-<title>8.4 Obligation met</title>
+<g class="stn" data-line="s7" data-team="ML" data-label="8.4 Pay compliance scheme fees" data-full="Commercial membership fees; scheme-routed producers only." data-pains="" tabindex="0" role="img" aria-label="8.4 Pay compliance scheme fees">
+<title>8.4 Pay compliance scheme fees</title>
 <circle class="hit" cx="4070" cy="994" r="20" fill="transparent"/>
-<circle cx="4070" cy="994" r="8" fill="var(--s8)"/>
+<circle cx="4070" cy="994" r="8" fill="var(--s7)"/>
 <text class="step-t" x="4096" y="1000" fill="var(--ink)">
-<tspan x="4096" dy="0">8.4 Obligation met</tspan>
+<tspan x="4096" dy="0">8.4 Pay compliance</tspan>
+<tspan x="4096" dy="22">scheme fees</tspan>
 </text>
 </g>
 <circle cx="4590" cy="640" r="11" fill="var(--surface)" stroke="var(--s9)" stroke-width="5"/>
-<path class="stem" d="M 4590 660 L 4590 1082" stroke="var(--s9)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="s9" data-team="RT" data-label="9.1 Monitor review status" data-full="Clear in-service progress through the assessment stages" data-pains="" tabindex="0" role="img" aria-label="9.1 Monitor review status">
-<title>9.1 Monitor review status</title>
+<path class="stem" d="M 4590 660 L 4590 994" stroke="var(--s9)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="s9" data-team="RT" data-label="9.1 Monitor submission &amp; verification status" data-full="In-service progress with the Regulator and PackUK." data-pains="" tabindex="0" role="img" aria-label="9.1 Monitor submission &amp; verification status">
+<title>9.1 Monitor submission &amp; verification status</title>
 <circle class="hit" cx="4590" cy="730" r="20" fill="transparent"/>
 <circle cx="4590" cy="730" r="8" fill="var(--s9)"/>
 <text class="step-t" x="4616" y="736" fill="var(--ink)">
-<tspan x="4616" dy="0">9.1 Monitor review status</tspan>
+<tspan x="4616" dy="0">9.1 Monitor submission</tspan>
+<tspan x="4616" dy="22">&amp; verification status</tspan>
 </text>
 </g>
-<g class="stn" data-line="s9" data-team="RT" data-label="9.2 Respond to queries" data-full="In-service messaging thread, not email; history retained" data-pains="" tabindex="0" role="img" aria-label="9.2 Respond to queries">
-<title>9.2 Respond to queries</title>
+<g class="stn" data-line="s9" data-team="RT" data-label="9.2 Respond to queries &amp; audit notices" data-full="In-service messaging." data-pains="" tabindex="0" role="img" aria-label="9.2 Respond to queries &amp; audit notices">
+<title>9.2 Respond to queries &amp; audit notices</title>
 <circle class="hit" cx="4590" cy="818" r="20" fill="transparent"/>
 <circle cx="4590" cy="818" r="8" fill="var(--s9)"/>
 <text class="step-t" x="4616" y="824" fill="var(--ink)">
 <tspan x="4616" dy="0">9.2 Respond to queries</tspan>
+<tspan x="4616" dy="22">&amp; audit notices</tspan>
 </text>
 </g>
-<g class="stn" data-line="s9" data-team="RT" data-label="9.3 Regulator decision" data-full="Notified in-service and via the chosen channel" data-pains="" tabindex="0" role="img" aria-label="9.3 Regulator decision">
-<title>9.3 Regulator decision</title>
+<g class="stn" data-line="s9" data-team="SD" data-label="9.3 Initiate data resubmission" data-full="Producer-initiated (Reg 39(3)): submit amended data and pay the resubmission charge if data errors are identified." data-pains="" tabindex="0" role="img" aria-label="9.3 Initiate data resubmission">
+<title>9.3 Initiate data resubmission</title>
 <circle class="hit" cx="4590" cy="906" r="20" fill="transparent"/>
 <circle cx="4590" cy="906" r="8" fill="var(--s9)"/>
 <text class="step-t" x="4616" y="912" fill="var(--ink)">
-<tspan x="4616" dy="0">9.3 Regulator decision</tspan>
+<tspan x="4616" dy="0">9.3 Initiate data</tspan>
+<tspan x="4616" dy="22">resubmission</tspan>
 </text>
 </g>
-<g class="stn" data-line="s9" data-team="MA" data-label="9.4 Receive compliance outcome" data-full="Certificate of Compliance, queries for resubmission, or Notice of Liability" data-pains="" tabindex="0" role="img" aria-label="9.4 Receive compliance outcome">
-<title>9.4 Receive compliance outcome</title>
+<g class="stn" data-line="s9" data-team="MA" data-label="9.4 Access statutory records &amp; audit trail" data-full="Historic CoC declarations, NoL invoices, packaging data and PRN / PERN evidence — retained for 7 years." data-pains="" tabindex="0" role="img" aria-label="9.4 Access statutory records &amp; audit trail">
+<title>9.4 Access statutory records &amp; audit trail</title>
 <circle class="hit" cx="4590" cy="994" r="20" fill="transparent"/>
 <circle cx="4590" cy="994" r="8" fill="var(--s9)"/>
 <text class="step-t" x="4616" y="1000" fill="var(--ink)">
-<tspan x="4616" dy="0">9.4 Receive</tspan>
-<tspan x="4616" dy="22">compliance outcome</tspan>
-</text>
-</g>
-<g class="stn" data-line="s9" data-team="MA" data-label="9.5 Certification &amp; records" data-full="Full history of CoCs, NoLs, submissions, evidence; long-term retention" data-pains="" tabindex="0" role="img" aria-label="9.5 Certification &amp; records">
-<title>9.5 Certification &amp; records</title>
-<circle class="hit" cx="4590" cy="1082" r="20" fill="transparent"/>
-<circle cx="4590" cy="1082" r="8" fill="var(--s9)"/>
-<text class="step-t" x="4616" y="1088" fill="var(--ink)">
-<tspan x="4616" dy="0">9.5 Certification &amp; records</tspan>
+<tspan x="4616" dy="0">9.4 Access statutory</tspan>
+<tspan x="4616" dy="22">records &amp; audit trail</tspan>
 </text>
 </g>
 <circle cx="5110" cy="640" r="11" fill="var(--surface)" stroke="var(--s10)" stroke-width="5"/>
@@ -718,280 +694,293 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <rect x="2828" y="242" width="58" height="24" rx="4" fill="var(--s6)"/>
 <text class="tag-t" x="2857" y="258" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<circle cx="4330" cy="640" r="11" fill="var(--surface)" stroke="var(--s8)" stroke-width="5"/>
-<path class="stem" d="M 4330 620 L 4330 380" stroke="var(--s8)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="3810" cy="640" r="11" fill="var(--surface)" stroke="var(--s8)" stroke-width="5"/>
+<path class="stem" d="M 3810 620 L 3810 380" stroke="var(--s8)" stroke-width="6" fill="none" stroke-linecap="round"/>
 <g class="stn" data-line="s8" data-team="RX" data-label="Issue PRN" data-full="Issue packaging recovery notes once accredited" data-pains="" tabindex="0" role="img" aria-label="Issue PRN">
 <title>Issue PRN</title>
-<circle class="hit" cx="4330" cy="560" r="20" fill="transparent"/>
-<circle cx="4330" cy="560" r="8" fill="var(--s8)"/>
-<text class="step-t" x="4356" y="566" fill="var(--ink)">
-<tspan x="4356" dy="0">Issue PRN</tspan>
+<circle class="hit" cx="3810" cy="560" r="20" fill="transparent"/>
+<circle cx="3810" cy="560" r="8" fill="var(--s8)"/>
+<text class="step-t" x="3836" y="566" fill="var(--ink)">
+<tspan x="3836" dy="0">Issue PRN</tspan>
 </text>
 </g>
 <g class="stn" data-line="s8" data-team="RX" data-label="Issue PERN" data-full="Issue packaging export recovery notes once accredited" data-pains="" tabindex="0" role="img" aria-label="Issue PERN">
 <title>Issue PERN</title>
-<circle class="hit" cx="4330" cy="470" r="20" fill="transparent"/>
-<circle cx="4330" cy="470" r="8" fill="var(--s8)"/>
-<text class="step-t" x="4356" y="476" fill="var(--ink)">
-<tspan x="4356" dy="0">Issue PERN</tspan>
+<circle class="hit" cx="3810" cy="470" r="20" fill="transparent"/>
+<circle cx="3810" cy="470" r="8" fill="var(--s8)"/>
+<text class="step-t" x="3836" y="476" fill="var(--ink)">
+<tspan x="3836" dy="0">Issue PERN</tspan>
 </text>
 </g>
 <g class="stn" data-line="s8" data-team="RX" data-label="Report evidence" data-full="Report recycling evidence to the regulator" data-pains="" tabindex="0" role="img" aria-label="Report evidence">
 <title>Report evidence</title>
-<circle class="hit" cx="4330" cy="380" r="20" fill="transparent"/>
-<circle cx="4330" cy="380" r="8" fill="var(--s8)"/>
-<text class="step-t" x="4356" y="386" fill="var(--ink)">
-<tspan x="4356" dy="0">Report evidence</tspan>
+<circle class="hit" cx="3810" cy="380" r="20" fill="transparent"/>
+<circle cx="3810" cy="380" r="8" fill="var(--s8)"/>
+<text class="step-t" x="3836" y="386" fill="var(--ink)">
+<tspan x="3836" dy="0">Report evidence</tspan>
 </text>
 </g>
-<text class="grp" x="4304" y="330" fill="var(--ink)">Reprocessors &amp; exporters</text>
+<text class="grp" x="3784" y="330" fill="var(--ink)">Reprocessors &amp; exporters</text>
 <g class="actor" data-team="RX">
-<circle cx="4330" cy="230" r="30" fill="var(--s8)" opacity="0.14"/>
-<circle cx="4330" cy="230" r="30" fill="none" stroke="var(--s8)" stroke-width="3"/>
-<text class="badge-t" x="4330" y="237" text-anchor="middle" fill="var(--s8)">Rx</text>
-<text class="actor-r" x="4330" y="282" text-anchor="middle" fill="var(--muted)">Reprocessor / exporter</text>
-<text class="actor-t" x="4378" y="228" fill="var(--ink)">Issue recycling evidence</text>
-<rect x="4378" y="242" width="58" height="24" rx="4" fill="var(--s8)"/>
-<text class="tag-t" x="4407" y="258" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="3810" cy="230" r="30" fill="var(--s8)" opacity="0.14"/>
+<circle cx="3810" cy="230" r="30" fill="none" stroke="var(--s8)" stroke-width="3"/>
+<text class="badge-t" x="3810" y="237" text-anchor="middle" fill="var(--s8)">Rx</text>
+<text class="actor-r" x="3810" y="282" text-anchor="middle" fill="var(--muted)">Reprocessor / exporter</text>
+<text class="actor-t" x="3858" y="228" fill="var(--ink)">Issue recycling evidence</text>
+<rect x="3858" y="242" width="58" height="24" rx="4" fill="var(--s8)"/>
+<text class="tag-t" x="3887" y="258" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<text class="band" x="380" y="1650" fill="var(--muted)">REGULATORS — EA, SEPA, NRW, NIEA</text>
+<text class="band" x="380" y="1650" fill="var(--muted)">REGULATORS — EA, SEPA, NRW, NIEA · WHAT THE REGULATOR ASSESSES TO ENABLE COMPLIANCE</text>
 <line class="spine" x1="380" y1="1900" x2="5120" y2="1900" stroke="var(--reg)" stroke-width="8" stroke-linecap="round"/>
-<circle cx="560" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
+<circle cx="700" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
 <g class="actor" data-team="RT">
-<circle cx="560" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="560" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="560" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="560" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="608" y="1718" fill="var(--ink)">Manage approved &amp; delegated persons</text>
-<rect x="608" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="637" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="700" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
+<circle cx="700" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
+<text class="badge-t" x="700" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
+<text class="actor-r" x="700" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
+<text class="actor-t" x="748" y="1718" fill="var(--ink)">Verify accounts and access</text>
+<rect x="748" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
+<text class="tag-t" x="777" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<path class="stem" d="M 560 1920 L 560 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Review approved person" data-full="Membership is not legal authority — the approved person must be legally authorised." data-pains="" tabindex="0" role="img" aria-label="Review approved person">
-<title>Review approved person</title>
-<circle class="hit" cx="560" cy="2010" r="20" fill="transparent"/>
-<circle cx="560" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="586" y="2016" fill="var(--ink)">
-<tspan x="586" dy="0">Review approved</tspan>
-<tspan x="586" dy="22">person</tspan>
+<path class="stem" d="M 700 1920 L 700 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Approving approved persons" data-full="Approve the legally responsible individual (approved person) for the organisation." data-pains="" tabindex="0" role="img" aria-label="Approving approved persons">
+<title>Approving approved persons</title>
+<circle class="hit" cx="700" cy="2010" r="20" fill="transparent"/>
+<circle cx="700" cy="2010" r="8" fill="var(--reg)"/>
+<text class="step-t" x="726" y="2016" fill="var(--ink)">
+<tspan x="726" dy="0">Approving</tspan>
+<tspan x="726" dy="22">approved persons</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Review delegation" data-full="Review delegation" data-pains="" tabindex="0" role="img" aria-label="Review delegation">
-<title>Review delegation</title>
-<circle class="hit" cx="560" cy="2130" r="20" fill="transparent"/>
-<circle cx="560" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="586" y="2136" fill="var(--ink)">
-<tspan x="586" dy="0">Review delegation</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Delegation approval" data-full="Approve requests to delegate account access and permissions." data-pains="" tabindex="0" role="img" aria-label="Delegation approval">
+<title>Delegation approval</title>
+<circle class="hit" cx="700" cy="2130" r="20" fill="transparent"/>
+<circle cx="700" cy="2130" r="8" fill="var(--reg)"/>
+<text class="step-t" x="726" y="2136" fill="var(--ink)">
+<tspan x="726" dy="0">Delegation</tspan>
+<tspan x="726" dy="22">approval</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Decide application" data-full="Decide application" data-pains="" tabindex="0" role="img" aria-label="Decide application">
-<title>Decide application</title>
-<circle class="hit" cx="560" cy="2250" r="20" fill="transparent"/>
-<circle cx="560" cy="2250" r="8" fill="var(--reg)"/>
-<text class="step-t" x="586" y="2256" fill="var(--ink)">
-<tspan x="586" dy="0">Decide application</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Timeframe management" data-full="Manage and progress account and delegation approvals within statutory timeframes." data-pains="" tabindex="0" role="img" aria-label="Timeframe management">
+<title>Timeframe management</title>
+<circle class="hit" cx="700" cy="2250" r="20" fill="transparent"/>
+<circle cx="700" cy="2250" r="8" fill="var(--reg)"/>
+<text class="step-t" x="726" y="2256" fill="var(--ink)">
+<tspan x="726" dy="0">Timeframe</tspan>
+<tspan x="726" dy="22">management</tspan>
 </text>
 </g>
-<circle cx="1290" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
+<circle cx="1700" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
 <g class="actor" data-team="RT">
-<circle cx="1290" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="1290" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="1290" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="1290" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="1338" y="1718" fill="var(--ink)">Exception-based oversight</text>
-<rect x="1338" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="1367" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="1700" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
+<circle cx="1700" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
+<text class="badge-t" x="1700" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
+<text class="actor-r" x="1700" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
+<text class="actor-t" x="1748" y="1718" fill="var(--ink)">Assess registrations</text>
+<rect x="1748" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
+<text class="tag-t" x="1777" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<path class="stem" d="M 1290 1920 L 1290 2130" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Monitor risk signals" data-full="Monitor risk signals" data-pains="" tabindex="0" role="img" aria-label="Monitor risk signals">
-<title>Monitor risk signals</title>
-<circle class="hit" cx="1290" cy="2010" r="20" fill="transparent"/>
-<circle cx="1290" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="1316" y="2016" fill="var(--ink)">
-<tspan x="1316" dy="0">Monitor risk</tspan>
-<tspan x="1316" dy="22">signals</tspan>
+<path class="stem" d="M 1700 1920 L 1700 2490" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Notify scheme administrator" data-full="Notify PackUK of fee-liable producers." data-pains="" tabindex="0" role="img" aria-label="Notify scheme administrator">
+<title>Notify scheme administrator</title>
+<circle class="hit" cx="1700" cy="2010" r="20" fill="transparent"/>
+<circle cx="1700" cy="2010" r="8" fill="var(--reg)"/>
+<text class="step-t" x="1726" y="2016" fill="var(--ink)">
+<tspan x="1726" dy="0">Notify scheme</tspan>
+<tspan x="1726" dy="22">administrator</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Intervene on exception" data-full="Enrolment is not a hard approval — regulators act on exceptions rather than gating every account." data-pains="" tabindex="0" role="img" aria-label="Intervene on exception">
-<title>Intervene on exception</title>
-<circle class="hit" cx="1290" cy="2130" r="20" fill="transparent"/>
-<circle cx="1290" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="1316" y="2136" fill="var(--ink)">
-<tspan x="1316" dy="0">Intervene on</tspan>
-<tspan x="1316" dy="22">exception</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Validate organisation details" data-full="Check turnover, legal status and eligibility." data-pains="" tabindex="0" role="img" aria-label="Validate organisation details">
+<title>Validate organisation details</title>
+<circle class="hit" cx="1700" cy="2130" r="20" fill="transparent"/>
+<circle cx="1700" cy="2130" r="8" fill="var(--reg)"/>
+<text class="step-t" x="1726" y="2136" fill="var(--ink)">
+<tspan x="1726" dy="0">Validate</tspan>
+<tspan x="1726" dy="22">organisation details</tspan>
 </text>
 </g>
-<circle cx="2020" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Fit and proper person test" data-full="Ensure compliance schemes, reprocessors and exporters are suitable, competent and trustworthy." data-pains="" tabindex="0" role="img" aria-label="Fit and proper person test">
+<title>Fit and proper person test</title>
+<circle class="hit" cx="1700" cy="2250" r="20" fill="transparent"/>
+<circle cx="1700" cy="2250" r="8" fill="var(--reg)"/>
+<text class="step-t" x="1726" y="2256" fill="var(--ink)">
+<tspan x="1726" dy="0">Fit and proper</tspan>
+<tspan x="1726" dy="22">person test</tspan>
+</text>
+</g>
+<g class="stn" data-line="reg" data-team="RT" data-label="Grant or refuse applications" data-full="Decide whether to approve or refuse registration." data-pains="" tabindex="0" role="img" aria-label="Grant or refuse applications">
+<title>Grant or refuse applications</title>
+<circle class="hit" cx="1700" cy="2370" r="20" fill="transparent"/>
+<circle cx="1700" cy="2370" r="8" fill="var(--reg)"/>
+<text class="step-t" x="1726" y="2376" fill="var(--ink)">
+<tspan x="1726" dy="0">Grant or refuse</tspan>
+<tspan x="1726" dy="22">applications</tspan>
+</text>
+</g>
+<g class="stn" data-line="reg" data-team="RT" data-label="Assign registration numbers" data-full="Issue unique registration identifiers." data-pains="" tabindex="0" role="img" aria-label="Assign registration numbers">
+<title>Assign registration numbers</title>
+<circle class="hit" cx="1700" cy="2490" r="20" fill="transparent"/>
+<circle cx="1700" cy="2490" r="8" fill="var(--reg)"/>
+<text class="step-t" x="1726" y="2496" fill="var(--ink)">
+<tspan x="1726" dy="0">Assign registration</tspan>
+<tspan x="1726" dy="22">numbers</tspan>
+</text>
+</g>
+<circle cx="2700" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
 <g class="actor" data-team="RT">
-<circle cx="2020" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="2020" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="2020" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="2020" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="2068" y="1718" fill="var(--ink)">Review registration &amp; data</text>
-<rect x="2068" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="2097" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="2700" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
+<circle cx="2700" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
+<text class="badge-t" x="2700" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
+<text class="actor-r" x="2700" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
+<text class="actor-t" x="2748" y="1718" fill="var(--ink)">Validate data and methods</text>
+<rect x="2748" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
+<text class="tag-t" x="2777" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<path class="stem" d="M 2020 1920 L 2020 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Review registration" data-full="Review registration" data-pains="" tabindex="0" role="img" aria-label="Review registration">
-<title>Review registration</title>
-<circle class="hit" cx="2020" cy="2010" r="20" fill="transparent"/>
-<circle cx="2020" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2046" y="2016" fill="var(--ink)">
-<tspan x="2046" dy="0">Review registration</tspan>
+<path class="stem" d="M 2700 1920 L 2700 2370" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Monitor data accuracy" data-full="Monitor accuracy of submitted packaging data." data-pains="" tabindex="0" role="img" aria-label="Monitor data accuracy">
+<title>Monitor data accuracy</title>
+<circle class="hit" cx="2700" cy="2010" r="20" fill="transparent"/>
+<circle cx="2700" cy="2010" r="8" fill="var(--reg)"/>
+<text class="step-t" x="2726" y="2016" fill="var(--ink)">
+<tspan x="2726" dy="0">Monitor data</tspan>
+<tspan x="2726" dy="22">accuracy</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Validate POM data" data-full="Validate POM data" data-pains="" tabindex="0" role="img" aria-label="Validate POM data">
-<title>Validate POM data</title>
-<circle class="hit" cx="2020" cy="2130" r="20" fill="transparent"/>
-<circle cx="2020" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2046" y="2136" fill="var(--ink)">
-<tspan x="2046" dy="0">Validate POM data</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Assess methodologies" data-full="Review how packaging data and RAM recyclability are calculated or collected." data-pains="" tabindex="0" role="img" aria-label="Assess methodologies">
+<title>Assess methodologies</title>
+<circle class="hit" cx="2700" cy="2130" r="20" fill="transparent"/>
+<circle cx="2700" cy="2130" r="8" fill="var(--reg)"/>
+<text class="step-t" x="2726" y="2136" fill="var(--ink)">
+<tspan x="2726" dy="0">Assess</tspan>
+<tspan x="2726" dy="22">methodologies</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Request correction" data-full="Request correction" data-pains="" tabindex="0" role="img" aria-label="Request correction">
-<title>Request correction</title>
-<circle class="hit" cx="2020" cy="2250" r="20" fill="transparent"/>
-<circle cx="2020" cy="2250" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2046" y="2256" fill="var(--ink)">
-<tspan x="2046" dy="0">Request correction</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Verify Certificates of Compliance" data-full="Audit and confirm submitted annual CoC declarations against accepted PRNs / PERNs." data-pains="" tabindex="0" role="img" aria-label="Verify Certificates of Compliance">
+<title>Verify Certificates of Compliance</title>
+<circle class="hit" cx="2700" cy="2250" r="20" fill="transparent"/>
+<circle cx="2700" cy="2250" r="8" fill="var(--reg)"/>
+<text class="step-t" x="2726" y="2256" fill="var(--ink)">
+<tspan x="2726" dy="0">Verify Certificates</tspan>
+<tspan x="2726" dy="22">of Compliance</tspan>
 </text>
 </g>
-<circle cx="2750" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Error resolution" data-full="Process data resubmissions and work with organisations to correct data issues." data-pains="" tabindex="0" role="img" aria-label="Error resolution">
+<title>Error resolution</title>
+<circle class="hit" cx="2700" cy="2370" r="20" fill="transparent"/>
+<circle cx="2700" cy="2370" r="8" fill="var(--reg)"/>
+<text class="step-t" x="2726" y="2376" fill="var(--ink)">
+<tspan x="2726" dy="0">Error</tspan>
+<tspan x="2726" dy="22">resolution</tspan>
+</text>
+</g>
+<circle cx="3800" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
 <g class="actor" data-team="RT">
-<circle cx="2750" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="2750" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="2750" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="2750" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="2798" y="1718" fill="var(--ink)">Case management</text>
-<rect x="2798" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="2827" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="3800" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
+<circle cx="3800" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
+<text class="badge-t" x="3800" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
+<text class="actor-r" x="3800" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
+<text class="actor-t" x="3848" y="1718" fill="var(--ink)">Accredit &amp; oversee Re/Ex operators</text>
+<rect x="3848" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
+<text class="tag-t" x="3877" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<path class="stem" d="M 2750 1920 L 2750 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Open case" data-full="A case view across an organisation — decoupling compliance from case management." data-pains="" tabindex="0" role="img" aria-label="Open case">
-<title>Open case</title>
-<circle class="hit" cx="2750" cy="2010" r="20" fill="transparent"/>
-<circle cx="2750" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2776" y="2016" fill="var(--ink)">
-<tspan x="2776" dy="0">Open case</tspan>
+<path class="stem" d="M 3800 1920 L 3800 2490" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Approve SIPs" data-full="Operator accreditation: approve Sampling and Inspection Plans (SIPs)." data-pains="" tabindex="0" role="img" aria-label="Approve SIPs">
+<title>Approve SIPs</title>
+<circle class="hit" cx="3800" cy="2010" r="20" fill="transparent"/>
+<circle cx="3800" cy="2010" r="8" fill="var(--reg)"/>
+<text class="step-t" x="3826" y="2016" fill="var(--ink)">
+<tspan x="3826" dy="0">Approve SIPs</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Track across organisation" data-full="Hand-offs across Defra ID / W&amp;CE / regulator / PackUK need instrumentation to be measured." data-pains="W5" tabindex="0" role="img" aria-label="Track across organisation">
-<title>Track across organisation</title>
-<circle class="hit" cx="2750" cy="2130" r="20" fill="transparent"/>
-<circle cx="2750" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2776" y="2136" fill="var(--ink)">
-<tspan x="2776" dy="0">Track across</tspan>
-<tspan x="2776" dy="22">organisation</tspan>
-</text>
-<g class="pain" data-pain="W5"><rect x="2776" y="2186" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="2790" y="2201" text-anchor="middle" fill="#FFFFFF">W5</text></g>
-</g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Resolve" data-full="Resolve" data-pains="" tabindex="0" role="img" aria-label="Resolve">
-<title>Resolve</title>
-<circle class="hit" cx="2750" cy="2250" r="20" fill="transparent"/>
-<circle cx="2750" cy="2250" r="8" fill="var(--reg)"/>
-<text class="step-t" x="2776" y="2256" fill="var(--ink)">
-<tspan x="2776" dy="0">Resolve</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Verify BES" data-full="Operator accreditation: verify overseas sites against Broadly Equivalent Standards (BES) for export accreditation." data-pains="" tabindex="0" role="img" aria-label="Verify BES">
+<title>Verify BES</title>
+<circle class="hit" cx="3800" cy="2130" r="20" fill="transparent"/>
+<circle cx="3800" cy="2130" r="8" fill="var(--reg)"/>
+<text class="step-t" x="3826" y="2136" fill="var(--ink)">
+<tspan x="3826" dy="0">Verify BES</tspan>
 </text>
 </g>
-<circle cx="3480" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Grant / refuse accreditation" data-full="Operator accreditation: decide whether to grant or refuse accreditation to issue PRNs / PERNs." data-pains="" tabindex="0" role="img" aria-label="Grant / refuse accreditation">
+<title>Grant / refuse accreditation</title>
+<circle class="hit" cx="3800" cy="2250" r="20" fill="transparent"/>
+<circle cx="3800" cy="2250" r="8" fill="var(--reg)"/>
+<text class="step-t" x="3826" y="2256" fill="var(--ink)">
+<tspan x="3826" dy="0">Grant / refuse</tspan>
+<tspan x="3826" dy="22">accreditation</tspan>
+</text>
+</g>
+<g class="stn" data-line="reg" data-team="RT" data-label="Monitor PRN / PERN issuance" data-full="Recycling evidence oversight: monitor PRN / PERN issuance on the system by accredited reprocessors and exporters." data-pains="" tabindex="0" role="img" aria-label="Monitor PRN / PERN issuance">
+<title>Monitor PRN / PERN issuance</title>
+<circle class="hit" cx="3800" cy="2370" r="20" fill="transparent"/>
+<circle cx="3800" cy="2370" r="8" fill="var(--reg)"/>
+<text class="step-t" x="3826" y="2376" fill="var(--ink)">
+<tspan x="3826" dy="0">Monitor PRN /</tspan>
+<tspan x="3826" dy="22">PERN issuance</tspan>
+</text>
+</g>
+<g class="stn" data-line="reg" data-team="RT" data-label="Audit quarterly returns" data-full="Recycling evidence oversight: audit quarterly returns to prevent over-issuance or double-counting." data-pains="" tabindex="0" role="img" aria-label="Audit quarterly returns">
+<title>Audit quarterly returns</title>
+<circle class="hit" cx="3800" cy="2490" r="20" fill="transparent"/>
+<circle cx="3800" cy="2490" r="8" fill="var(--reg)"/>
+<text class="step-t" x="3826" y="2496" fill="var(--ink)">
+<tspan x="3826" dy="0">Audit quarterly</tspan>
+<tspan x="3826" dy="22">returns</tspan>
+</text>
+</g>
+<circle cx="4900" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
 <g class="actor" data-team="RT">
-<circle cx="3480" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="3480" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="3480" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="3480" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="3528" y="1718" fill="var(--ink)">Statutory decisions &amp; timeframes</text>
-<rect x="3528" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="3557" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
+<circle cx="4900" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
+<circle cx="4900" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
+<text class="badge-t" x="4900" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
+<text class="actor-r" x="4900" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
+<text class="actor-t" x="4948" y="1718" fill="var(--ink)">Ongoing RPD compliance &amp; enforcement</text>
+<rect x="4948" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
+<text class="tag-t" x="4977" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
-<path class="stem" d="M 3480 1920 L 3480 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Registration decision" data-full="Registration decision" data-pains="" tabindex="0" role="img" aria-label="Registration decision">
-<title>Registration decision</title>
-<circle class="hit" cx="3480" cy="2010" r="20" fill="transparent"/>
-<circle cx="3480" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="3506" y="2016" fill="var(--ink)">
-<tspan x="3506" dy="0">Registration decision</tspan>
+<path class="stem" d="M 4900 1920 L 4900 2490" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="reg" data-team="RT" data-label="Monitor &amp; enforce compliance" data-full="Ensure statutory obligations are fulfilled." data-pains="" tabindex="0" role="img" aria-label="Monitor &amp; enforce compliance">
+<title>Monitor &amp; enforce compliance</title>
+<circle class="hit" cx="4900" cy="2010" r="20" fill="transparent"/>
+<circle cx="4900" cy="2010" r="8" fill="var(--reg)"/>
+<text class="step-t" x="4926" y="2016" fill="var(--ink)">
+<tspan x="4926" dy="0">Monitor &amp; enforce</tspan>
+<tspan x="4926" dy="22">compliance</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Fee liability" data-full="Fee liability" data-pains="" tabindex="0" role="img" aria-label="Fee liability">
-<title>Fee liability</title>
-<circle class="hit" cx="3480" cy="2130" r="20" fill="transparent"/>
-<circle cx="3480" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="3506" y="2136" fill="var(--ink)">
-<tspan x="3506" dy="0">Fee liability</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Identify free riders" data-full="Identify obligated organisations that are not registered." data-pains="" tabindex="0" role="img" aria-label="Identify free riders">
+<title>Identify free riders</title>
+<circle class="hit" cx="4900" cy="2130" r="20" fill="transparent"/>
+<circle cx="4900" cy="2130" r="8" fill="var(--reg)"/>
+<text class="step-t" x="4926" y="2136" fill="var(--ink)">
+<tspan x="4926" dy="0">Identify</tspan>
+<tspan x="4926" dy="22">free riders</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Accreditation determination" data-full="Accreditation determination" data-pains="" tabindex="0" role="img" aria-label="Accreditation determination">
-<title>Accreditation determination</title>
-<circle class="hit" cx="3480" cy="2250" r="20" fill="transparent"/>
-<circle cx="3480" cy="2250" r="8" fill="var(--reg)"/>
-<text class="step-t" x="3506" y="2256" fill="var(--ink)">
-<tspan x="3506" dy="0">Accreditation</tspan>
-<tspan x="3506" dy="22">determination</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Compliance audits" data-full="Audit organisations for regulatory compliance." data-pains="" tabindex="0" role="img" aria-label="Compliance audits">
+<title>Compliance audits</title>
+<circle class="hit" cx="4900" cy="2250" r="20" fill="transparent"/>
+<circle cx="4900" cy="2250" r="8" fill="var(--reg)"/>
+<text class="step-t" x="4926" y="2256" fill="var(--ink)">
+<tspan x="4926" dy="0">Compliance</tspan>
+<tspan x="4926" dy="22">audits</tspan>
 </text>
 </g>
-<circle cx="4210" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
-<g class="actor" data-team="RT">
-<circle cx="4210" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="4210" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="4210" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="4210" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="4258" y="1718" fill="var(--ink)">Monitor obligations &amp; evidence</text>
-<rect x="4258" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="4287" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
-</g>
-<path class="stem" d="M 4210 1920 L 4210 2130" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Check evidence vs target" data-full="Check evidence vs target" data-pains="" tabindex="0" role="img" aria-label="Check evidence vs target">
-<title>Check evidence vs target</title>
-<circle class="hit" cx="4210" cy="2010" r="20" fill="transparent"/>
-<circle cx="4210" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="4236" y="2016" fill="var(--ink)">
-<tspan x="4236" dy="0">Check evidence</tspan>
-<tspan x="4236" dy="22">vs target</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Impose sanctions" data-full="Apply civil penalties or compliance actions." data-pains="" tabindex="0" role="img" aria-label="Impose sanctions">
+<title>Impose sanctions</title>
+<circle class="hit" cx="4900" cy="2370" r="20" fill="transparent"/>
+<circle cx="4900" cy="2370" r="8" fill="var(--reg)"/>
+<text class="step-t" x="4926" y="2376" fill="var(--ink)">
+<tspan x="4926" dy="0">Impose</tspan>
+<tspan x="4926" dy="22">sanctions</tspan>
 </text>
 </g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Confirm certification" data-full="Confirm certification" data-pains="" tabindex="0" role="img" aria-label="Confirm certification">
-<title>Confirm certification</title>
-<circle class="hit" cx="4210" cy="2130" r="20" fill="transparent"/>
-<circle cx="4210" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="4236" y="2136" fill="var(--ink)">
-<tspan x="4236" dy="0">Confirm certification</tspan>
-</text>
-</g>
-<circle cx="4940" cy="1900" r="11" fill="var(--surface)" stroke="var(--reg)" stroke-width="5"/>
-<g class="actor" data-team="RT">
-<circle cx="4940" cy="1720" r="30" fill="var(--reg)" opacity="0.14"/>
-<circle cx="4940" cy="1720" r="30" fill="none" stroke="var(--reg)" stroke-width="3"/>
-<text class="badge-t" x="4940" y="1727" text-anchor="middle" fill="var(--reg)">Re</text>
-<text class="actor-r" x="4940" y="1772" text-anchor="middle" fill="var(--muted)">Regulator</text>
-<text class="actor-t" x="4988" y="1718" fill="var(--ink)">Accredit reprocessors &amp; exporters</text>
-<rect x="4988" y="1732" width="58" height="24" rx="4" fill="var(--reg)"/>
-<text class="tag-t" x="5017" y="1748" text-anchor="middle" fill="#FFFFFF">EPR</text>
-</g>
-<path class="stem" d="M 4940 1920 L 4940 2250" stroke="var(--reg)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="reg" data-team="RT" data-label="Assess Re/Ex application" data-full="Regulator assesses a reprocessor or exporter application to be accredited to issue recycling evidence." data-pains="" tabindex="0" role="img" aria-label="Assess Re/Ex application">
-<title>Assess Re/Ex application</title>
-<circle class="hit" cx="4940" cy="2010" r="20" fill="transparent"/>
-<circle cx="4940" cy="2010" r="8" fill="var(--reg)"/>
-<text class="step-t" x="4966" y="2016" fill="var(--ink)">
-<tspan x="4966" dy="0">Assess Re/Ex</tspan>
-<tspan x="4966" dy="22">application</tspan>
-</text>
-</g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Grant accreditation" data-full="Accreditation is what allows a reprocessor or exporter to issue PRNs / PERNs." data-pains="" tabindex="0" role="img" aria-label="Grant accreditation">
-<title>Grant accreditation</title>
-<circle class="hit" cx="4940" cy="2130" r="20" fill="transparent"/>
-<circle cx="4940" cy="2130" r="8" fill="var(--reg)"/>
-<text class="step-t" x="4966" y="2136" fill="var(--ink)">
-<tspan x="4966" dy="0">Grant accreditation</tspan>
-</text>
-</g>
-<g class="stn" data-line="reg" data-team="RT" data-label="Monitor accredited operators" data-full="Monitor accredited operators" data-pains="" tabindex="0" role="img" aria-label="Monitor accredited operators">
-<title>Monitor accredited operators</title>
-<circle class="hit" cx="4940" cy="2250" r="20" fill="transparent"/>
-<circle cx="4940" cy="2250" r="8" fill="var(--reg)"/>
-<text class="step-t" x="4966" y="2256" fill="var(--ink)">
-<tspan x="4966" dy="0">Monitor accredited</tspan>
-<tspan x="4966" dy="22">operators</tspan>
+<g class="stn" data-line="reg" data-team="RT" data-label="Cancel registrations" data-full="Revoke registration or accreditation." data-pains="" tabindex="0" role="img" aria-label="Cancel registrations">
+<title>Cancel registrations</title>
+<circle class="hit" cx="4900" cy="2490" r="20" fill="transparent"/>
+<circle cx="4900" cy="2490" r="8" fill="var(--reg)"/>
+<text class="step-t" x="4926" y="2496" fill="var(--ink)">
+<tspan x="4926" dy="0">Cancel</tspan>
+<tspan x="4926" dy="22">registrations</tspan>
 </text>
 </g>
 <rect x="3380" y="2770" width="720" height="300" rx="16" fill="var(--surface)" stroke="var(--hair)" stroke-width="2"/>
@@ -1020,7 +1009,7 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <text class="step-d" x="4470" y="3016" fill="var(--muted)">Pick a delivery team to see what it owns; the rest fades.</text>
 <text class="tile-t" x="4308" y="3066" fill="var(--ink)">Amber tag</text>
 <text class="step-d" x="4470" y="3066" fill="var(--muted)">Residual watch-item — friction that survives into the TO-BE.</text>
-<text class="band" x="380" y="2910" fill="var(--muted)">PACKUK — SCHEME ADMINISTRATION AND PAYMENTS (NON-REGULATORY)</text>
+<text class="band" x="380" y="2910" fill="var(--muted)">PACKUK · PAYCAL — SCHEME ADMINISTRATION &amp; PAYMENTS · BACKEND VIEW (NON-REGULATORY)</text>
 <line class="spine" x1="380" y1="3000" x2="3060" y2="3000" stroke="var(--pack)" stroke-width="7" stroke-linecap="round"/>
 <circle cx="900" cy="3000" r="11" fill="var(--surface)" stroke="var(--pack)" stroke-width="5"/>
 <g class="actor" data-team="ML">
@@ -1028,44 +1017,52 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <circle cx="900" cy="2800" r="30" fill="none" stroke="var(--pack)" stroke-width="3"/>
 <text class="badge-t" x="900" y="2807" text-anchor="middle" fill="var(--pack)">Pa</text>
 <text class="actor-r" x="900" y="2852" text-anchor="middle" fill="var(--muted)">PackUK</text>
-<text class="actor-t" x="948" y="2798" fill="var(--ink)">Calculate and collect scheme fees</text>
+<text class="actor-t" x="948" y="2798" fill="var(--ink)">Task 1 · Calculate &amp; collect scheme fees</text>
 <rect x="948" y="2812" width="58" height="24" rx="4" fill="var(--pack)"/>
 <text class="tag-t" x="977" y="2828" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
 <path class="stem" d="M 900 2830 L 900 2980" stroke="var(--pack)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="stem" d="M 900 3020 L 900 3440" stroke="var(--pack)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="pack" data-team="ML" data-label="Calculate fees" data-full="Calculate fees using Defra&#x27;s modulated fee tables; being re-architected for speed." data-pains="W4" tabindex="0" role="img" aria-label="Calculate fees">
-<title>Calculate fees</title>
+<path class="stem" d="M 900 3020 L 900 3560" stroke="var(--pack)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="pack" data-team="ML" data-label="Ingest verified data from RPD" data-full="PackUK ingests verified household packaging data submitted via the Report Packaging Data (RPD) service — tonnage by material, packaging activity, self-managed consumer waste offsets and RAM ratings." data-pains="" tabindex="0" role="img" aria-label="Ingest verified data from RPD">
+<title>Ingest verified data from RPD</title>
 <circle class="hit" cx="900" cy="3080" r="20" fill="transparent"/>
 <circle cx="900" cy="3080" r="8" fill="var(--pack)"/>
-<text class="step-b" x="926" y="3086" fill="var(--ink)"><tspan x="926" dy="0">Calculate fees</tspan></text>
-<text class="step-d" x="926" y="3110" fill="var(--muted)">Using Defra&#x27;s modulated fee</text>
-<text class="step-d" x="926" y="3128" fill="var(--muted)">tables — needs to run fast</text>
-<g class="pain" data-pain="W4"><rect x="926" y="3150" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="940" y="3165" text-anchor="middle" fill="#FFFFFF">W4</text></g>
+<text class="step-b" x="926" y="3086" fill="var(--ink)"><tspan x="926" dy="0">Ingest verified data from RPD</tspan></text>
+<text class="step-d" x="926" y="3110" fill="var(--muted)">Tonnage, activity, self-managed</text>
+<text class="step-d" x="926" y="3128" fill="var(--muted)">offsets &amp; RAM ratings</text>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Issue Notice of Liability" data-full="The Notice of Liability is the first hard number the producer sees." data-pains="" tabindex="0" role="img" aria-label="Issue Notice of Liability">
-<title>Issue Notice of Liability</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Execute obligation calc (PayCal)" data-full="PayCal applies Defra base fee rates per material, subtracts eligible self-managed waste offsets, and applies RAM modulation multipliers to set each producer’s liability." data-pains="W4" tabindex="0" role="img" aria-label="Execute obligation calc (PayCal)">
+<title>Execute obligation calc (PayCal)</title>
 <circle class="hit" cx="900" cy="3200" r="20" fill="transparent"/>
 <circle cx="900" cy="3200" r="8" fill="var(--pack)"/>
-<text class="step-b" x="926" y="3206" fill="var(--ink)"><tspan x="926" dy="0">Issue Notice of Liability</tspan></text>
-<text class="step-d" x="926" y="3230" fill="var(--muted)">The Notice of Liability reaches</text>
-<text class="step-d" x="926" y="3248" fill="var(--muted)">the producer</text>
+<text class="step-b" x="926" y="3206" fill="var(--ink)"><tspan x="926" dy="0">Execute obligation calc (PayCal)</tspan></text>
+<text class="step-d" x="926" y="3230" fill="var(--muted)">Base rates − offsets ×</text>
+<text class="step-d" x="926" y="3248" fill="var(--muted)">RAM modulation</text>
+<g class="pain" data-pain="W4"><rect x="926" y="3270" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="940" y="3285" text-anchor="middle" fill="#FFFFFF">W4</text></g>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Receive payments" data-full="Receive payments" data-pains="" tabindex="0" role="img" aria-label="Receive payments">
-<title>Receive payments</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Generate &amp; issue the NoL" data-full="PayCal compiles the statutory Notice of Liability; PackUK serves it — total annual disposal fee, admin fee and quarterly instalment schedule with due dates. This is the producer’s 8.1 &quot;View NoL&quot;." data-pains="" tabindex="0" role="img" aria-label="Generate &amp; issue the NoL">
+<title>Generate &amp; issue the NoL</title>
 <circle class="hit" cx="900" cy="3320" r="20" fill="transparent"/>
 <circle cx="900" cy="3320" r="8" fill="var(--pack)"/>
-<text class="step-b" x="926" y="3326" fill="var(--ink)"><tspan x="926" dy="0">Receive payments</tspan></text>
-<text class="step-d" x="926" y="3350" fill="var(--muted)">Payment taken against the</text>
-<text class="step-d" x="926" y="3368" fill="var(--muted)">liability</text>
+<text class="step-b" x="926" y="3326" fill="var(--ink)"><tspan x="926" dy="0">Generate &amp; issue the NoL</tspan></text>
+<text class="step-d" x="926" y="3350" fill="var(--muted)">Disposal + admin fees,</text>
+<text class="step-d" x="926" y="3368" fill="var(--muted)">instalment schedule (Reg 67)</text>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Confirm payment" data-full="Confirm payment" data-pains="" tabindex="0" role="img" aria-label="Confirm payment">
-<title>Confirm payment</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Receive &amp; process payments" data-full="Producers pay disposal and admin fees to PackUK by their instalment schedule; compliance schemes route member payments into PackUK’s central collection account. This is the producer’s 8.3." data-pains="" tabindex="0" role="img" aria-label="Receive &amp; process payments">
+<title>Receive &amp; process payments</title>
 <circle class="hit" cx="900" cy="3440" r="20" fill="transparent"/>
 <circle cx="900" cy="3440" r="8" fill="var(--pack)"/>
-<text class="step-b" x="926" y="3446" fill="var(--ink)"><tspan x="926" dy="0">Confirm payment</tspan></text>
-<text class="step-d" x="926" y="3470" fill="var(--muted)">Reconcile the payment to the</text>
-<text class="step-d" x="926" y="3488" fill="var(--muted)">producer record</text>
+<text class="step-b" x="926" y="3446" fill="var(--ink)"><tspan x="926" dy="0">Receive &amp; process payments</tspan></text>
+<text class="step-d" x="926" y="3470" fill="var(--muted)">GOV.UK Pay / direct; schemes</text>
+<text class="step-d" x="926" y="3488" fill="var(--muted)">route to central account (Reg 68)</text>
+</g>
+<g class="stn" data-line="pack" data-team="ML" data-label="Reconcile &amp; confirm status" data-full="PackUK matches payments to NoL invoices and updates account status. Failure to pay within 50 days past the due date flags the account non-compliant and notifies the environmental regulator for civil enforcement." data-pains="" tabindex="0" role="img" aria-label="Reconcile &amp; confirm status">
+<title>Reconcile &amp; confirm status</title>
+<circle class="hit" cx="900" cy="3560" r="20" fill="transparent"/>
+<circle cx="900" cy="3560" r="8" fill="var(--pack)"/>
+<text class="step-b" x="926" y="3566" fill="var(--ink)"><tspan x="926" dy="0">Reconcile &amp; confirm status</tspan></text>
+<text class="step-d" x="926" y="3590" fill="var(--muted)">Match to NoL; 50 days past due</text>
+<text class="step-d" x="926" y="3608" fill="var(--muted)">→ flag &amp; notify regulator</text>
 </g>
 <circle cx="2000" cy="3000" r="11" fill="var(--surface)" stroke="var(--pack)" stroke-width="5"/>
 <g class="actor" data-team="ML">
@@ -1073,70 +1070,130 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
 <circle cx="2000" cy="2800" r="30" fill="none" stroke="var(--pack)" stroke-width="3"/>
 <text class="badge-t" x="2000" y="2807" text-anchor="middle" fill="var(--pack)">Pa</text>
 <text class="actor-r" x="2000" y="2852" text-anchor="middle" fill="var(--muted)">PackUK</text>
-<text class="actor-t" x="2048" y="2798" fill="var(--ink)">Reconcile and distribute scheme funds</text>
+<text class="actor-t" x="2048" y="2798" fill="var(--ink)">Task 2 · Reconcile &amp; distribute scheme funds</text>
 <rect x="2048" y="2812" width="58" height="24" rx="4" fill="var(--pack)"/>
 <text class="tag-t" x="2077" y="2828" text-anchor="middle" fill="#FFFFFF">EPR</text>
 </g>
 <path class="stem" d="M 2000 2830 L 2000 2980" stroke="var(--pack)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="stem" d="M 2000 3020 L 2000 3440" stroke="var(--pack)" stroke-width="6" fill="none" stroke-linecap="round"/>
-<g class="stn" data-line="pack" data-team="ML" data-label="Receive liability signals" data-full="Receive liability signals" data-pains="" tabindex="0" role="img" aria-label="Receive liability signals">
-<title>Receive liability signals</title>
+<path class="stem" d="M 2000 3020 L 2000 3560" stroke="var(--pack)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="pack" data-team="ML" data-label="Validate registration &amp; liability" data-full="PackUK receives confirmation from the environmental regulators that a producer is officially registered and fee-liable, preventing invoicing of unverified or exempt entities." data-pains="" tabindex="0" role="img" aria-label="Validate registration &amp; liability">
+<title>Validate registration &amp; liability</title>
 <circle class="hit" cx="2000" cy="3080" r="20" fill="transparent"/>
 <circle cx="2000" cy="3080" r="8" fill="var(--pack)"/>
-<text class="step-b" x="2026" y="3086" fill="var(--ink)"><tspan x="2026" dy="0">Receive liability signals</tspan></text>
-<text class="step-d" x="2026" y="3110" fill="var(--muted)">Confirmation that a producer is</text>
-<text class="step-d" x="2026" y="3128" fill="var(--muted)">registered and fee-liable</text>
+<text class="step-b" x="2026" y="3086" fill="var(--ink)"><tspan x="2026" dy="0">Validate registration &amp; liability</tspan></text>
+<text class="step-d" x="2026" y="3110" fill="var(--muted)">Signals from regulators — EA,</text>
+<text class="step-d" x="2026" y="3128" fill="var(--muted)">SEPA, NRW, NIEA</text>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Reconcile scheme funds" data-full="Reconcile scheme funds" data-pains="" tabindex="0" role="img" aria-label="Reconcile scheme funds">
-<title>Reconcile scheme funds</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Pool &amp; reconcile the central fund" data-full="All collected disposal fees flow into a central scheme fund. PackUK reconciles receipts against gross statutory requirements, separating local-authority disposal funds from allowed Scheme Administrator operational overheads." data-pains="" tabindex="0" role="img" aria-label="Pool &amp; reconcile the central fund">
+<title>Pool &amp; reconcile the central fund</title>
 <circle class="hit" cx="2000" cy="3200" r="20" fill="transparent"/>
 <circle cx="2000" cy="3200" r="8" fill="var(--pack)"/>
-<text class="step-b" x="2026" y="3206" fill="var(--ink)"><tspan x="2026" dy="0">Reconcile scheme funds</tspan></text>
-<text class="step-d" x="2026" y="3230" fill="var(--muted)">Against regulatory and scheme</text>
-<text class="step-d" x="2026" y="3248" fill="var(--muted)">requirements</text>
+<text class="step-b" x="2026" y="3206" fill="var(--ink)"><tspan x="2026" dy="0">Pool &amp; reconcile the central fund</tspan></text>
+<text class="step-d" x="2026" y="3230" fill="var(--muted)">&quot;The Pot&quot; — separate LA funds</text>
+<text class="step-d" x="2026" y="3248" fill="var(--muted)">from SA overheads</text>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Transfer funds to LAPS" data-full="Transfer funds to LAPS" data-pains="" tabindex="0" role="img" aria-label="Transfer funds to LAPS">
-<title>Transfer funds to LAPS</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Calculate LA allocations (LAPS/FSS)" data-full="PackUK calculates net payment allocations for relevant local authorities across the four UK nations, based on council waste-management costs (collection, sampling, sorting, treatment) minus revenue from recycled materials." data-pains="" tabindex="0" role="img" aria-label="Calculate LA allocations (LAPS/FSS)">
+<title>Calculate LA allocations (LAPS/FSS)</title>
 <circle class="hit" cx="2000" cy="3320" r="20" fill="transparent"/>
 <circle cx="2000" cy="3320" r="8" fill="var(--pack)"/>
-<text class="step-b" x="2026" y="3326" fill="var(--ink)"><tspan x="2026" dy="0">Transfer funds to LAPS</tspan></text>
-<text class="step-d" x="2026" y="3350" fill="var(--muted)">In line with agreed allocations</text>
-<text class="step-d" x="2026" y="3368" fill="var(--muted)">to local authorities</text>
+<text class="step-b" x="2026" y="3326" fill="var(--ink)"><tspan x="2026" dy="0">Calculate LA allocations (LAPS/FSS)</tspan></text>
+<text class="step-d" x="2026" y="3350" fill="var(--muted)">Council costs − recyclate</text>
+<text class="step-d" x="2026" y="3368" fill="var(--muted)">revenue; four UK nations</text>
 </g>
-<g class="stn" data-line="pack" data-team="ML" data-label="Provide financial reporting" data-full="Spend, reconciliation and performance reports to regulators and government." data-pains="W5" tabindex="0" role="img" aria-label="Provide financial reporting">
-<title>Provide financial reporting</title>
+<g class="stn" data-line="pack" data-team="ML" data-label="Disburse funds to local authorities" data-full="PackUK executes scheduled transfers to local authorities, directly reimbursing councils for managing household packaging waste." data-pains="" tabindex="0" role="img" aria-label="Disburse funds to local authorities">
+<title>Disburse funds to local authorities</title>
 <circle class="hit" cx="2000" cy="3440" r="20" fill="transparent"/>
 <circle cx="2000" cy="3440" r="8" fill="var(--pack)"/>
-<text class="step-b" x="2026" y="3446" fill="var(--ink)"><tspan x="2026" dy="0">Provide financial reporting</tspan></text>
-<text class="step-d" x="2026" y="3470" fill="var(--muted)">Spend and performance reports</text>
-<text class="step-d" x="2026" y="3488" fill="var(--muted)">to regulators and government</text>
-<g class="pain" data-pain="W5"><rect x="2026" y="3510" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="2040" y="3525" text-anchor="middle" fill="#FFFFFF">W5</text></g>
+<text class="step-b" x="2026" y="3446" fill="var(--ink)"><tspan x="2026" dy="0">Disburse funds to local authorities</tspan></text>
+<text class="step-d" x="2026" y="3470" fill="var(--muted)">Scheduled transfers via LAPS /</text>
+<text class="step-d" x="2026" y="3488" fill="var(--muted)">FSS; reimburse councils</text>
+</g>
+<g class="stn" data-line="pack" data-team="ML" data-label="Financial &amp; performance reporting" data-full="PackUK compiles audit-ready reporting on collections, fund reconciliation, distribution to councils and scheme performance, submitted to Defra, the Devolved Administrations and the environmental regulators." data-pains="W5" tabindex="0" role="img" aria-label="Financial &amp; performance reporting">
+<title>Financial &amp; performance reporting</title>
+<circle class="hit" cx="2000" cy="3560" r="20" fill="transparent"/>
+<circle cx="2000" cy="3560" r="8" fill="var(--pack)"/>
+<text class="step-b" x="2026" y="3566" fill="var(--ink)"><tspan x="2026" dy="0">Financial &amp; performance reporting</tspan></text>
+<text class="step-d" x="2026" y="3590" fill="var(--muted)">To Defra, DAs &amp; regulators</text>
+<text class="step-d" x="2026" y="3608" fill="var(--muted)">(Reg 76)</text>
+<g class="pain" data-pain="W5"><rect x="2026" y="3630" width="28" height="22" rx="5" fill="#E07A00"/><text class="pain-t" x="2040" y="3645" text-anchor="middle" fill="#FFFFFF">W5</text></g>
+</g>
+<circle cx="2800" cy="3000" r="11" fill="var(--surface)" stroke="var(--s-grey)" stroke-width="5"/>
+<g class="actor" data-team="ML">
+<circle cx="2800" cy="2800" r="30" fill="var(--s-grey)" opacity="0.14"/>
+<circle cx="2800" cy="2800" r="30" fill="none" stroke="var(--s-grey)" stroke-width="3"/>
+<text class="badge-t" x="2800" y="2807" text-anchor="middle" fill="var(--s-grey)">La</text>
+<text class="actor-r" x="2800" y="2852" text-anchor="middle" fill="var(--muted)">LAPS · Accenture</text>
+<text class="actor-t" x="2848" y="2798" fill="var(--ink)">LAPS / FSS — distribute to local authorities</text>
+<rect x="2848" y="2812" width="58" height="24" rx="4" fill="var(--s-grey)"/>
+<text class="tag-t" x="2877" y="2828" text-anchor="middle" fill="#FFFFFF">EPR</text>
+</g>
+<path class="stem" d="M 2800 2830 L 2800 2980" stroke="var(--s-grey)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="stem" d="M 2800 3020 L 2800 3560" stroke="var(--s-grey)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="stn" data-line="s-grey" data-team="ML" data-label="LAs report costs &amp; waste income" data-full="Relevant local authorities report kerbside collection, HWRC, sorting / sampling and campaign costs, and the waste income (EWI) from selling recovered materials (Regs 69 &amp; 73)." data-pains="" tabindex="0" role="img" aria-label="LAs report costs &amp; waste income">
+<title>LAs report costs &amp; waste income</title>
+<circle class="hit" cx="2800" cy="3080" r="20" fill="transparent"/>
+<circle cx="2800" cy="3080" r="8" fill="var(--s-grey)"/>
+<text class="step-b" x="2826" y="3086" fill="var(--ink)"><tspan x="2826" dy="0">LAs report costs &amp; waste income</tspan></text>
+<text class="step-d" x="2826" y="3110" fill="var(--muted)">Kerbside, HWRC, sorting,</text>
+<text class="step-d" x="2826" y="3128" fill="var(--muted)">campaigns − recyclate income</text>
+</g>
+<g class="stn" data-line="s-grey" data-team="ML" data-label="Verify &amp; benchmark" data-full="PackUK verifies the data against a standard cost model adjusted for population density, dwelling accessibility and deprivation, and consults the LA (Regs 70 &amp; 73)." data-pains="" tabindex="0" role="img" aria-label="Verify &amp; benchmark">
+<title>Verify &amp; benchmark</title>
+<circle class="hit" cx="2800" cy="3200" r="20" fill="transparent"/>
+<circle cx="2800" cy="3200" r="8" fill="var(--s-grey)"/>
+<text class="step-b" x="2826" y="3206" fill="var(--ink)"><tspan x="2826" dy="0">Verify &amp; benchmark</tspan></text>
+<text class="step-d" x="2826" y="3230" fill="var(--muted)">Vs standard cost model —</text>
+<text class="step-d" x="2826" y="3248" fill="var(--muted)">density, access, deprivation</text>
+</g>
+<g class="stn" data-line="s-grey" data-team="ML" data-label="Calculate net efficient disposal cost" data-full="PackUK calculates Efficient Disposal Costs, then NEDC = EDC − EWI; an effectiveness review can apply a fee reduction (up to 20%), giving the chargeable disposal cost." data-pains="" tabindex="0" role="img" aria-label="Calculate net efficient disposal cost">
+<title>Calculate net efficient disposal cost</title>
+<circle class="hit" cx="2800" cy="3320" r="20" fill="transparent"/>
+<circle cx="2800" cy="3320" r="8" fill="var(--s-grey)"/>
+<text class="step-b" x="2826" y="3326" fill="var(--ink)"><tspan x="2826" dy="0">Calculate net efficient disposal cost</tspan></text>
+<text class="step-d" x="2826" y="3350" fill="var(--muted)">NEDC = EDC − EWI;</text>
+<text class="step-d" x="2826" y="3368" fill="var(--muted)">effectiveness review (Regs 70–72)</text>
+</g>
+<g class="stn" data-line="s-grey" data-team="ML" data-label="Serve Notice of Assessment" data-full="PackUK serves a statutory Notice of Assessment to each local authority by 1 Nov — cost baseline, waste-income deductions, chargeable amount and instalment schedule (Reg 74)." data-pains="" tabindex="0" role="img" aria-label="Serve Notice of Assessment">
+<title>Serve Notice of Assessment</title>
+<circle class="hit" cx="2800" cy="3440" r="20" fill="transparent"/>
+<circle cx="2800" cy="3440" r="8" fill="var(--s-grey)"/>
+<text class="step-b" x="2826" y="3446" fill="var(--ink)"><tspan x="2826" dy="0">Serve Notice of Assessment</tspan></text>
+<text class="step-d" x="2826" y="3470" fill="var(--muted)">To each LA by 1 Nov;</text>
+<text class="step-d" x="2826" y="3488" fill="var(--muted)">instalment schedule (Reg 74)</text>
+</g>
+<g class="stn" data-line="s-grey" data-team="ML" data-label="Quarterly disbursement + tracking" data-full="PackUK transfers funds from the central pot to LAs in quarterly instalments via LAPS / FSS (Reg 76). FSS tracks funds, monitors KPIs and audits reconciliation; material errors trigger a statutory recalculation (Reg 80)." data-pains="" tabindex="0" role="img" aria-label="Quarterly disbursement + tracking">
+<title>Quarterly disbursement + tracking</title>
+<circle class="hit" cx="2800" cy="3560" r="20" fill="transparent"/>
+<circle cx="2800" cy="3560" r="8" fill="var(--s-grey)"/>
+<text class="step-b" x="2826" y="3566" fill="var(--ink)"><tspan x="2826" dy="0">Quarterly disbursement + tracking</tspan></text>
+<text class="step-d" x="2826" y="3590" fill="var(--muted)">Via LAPS / FSS (Reg 76);</text>
+<text class="step-d" x="2826" y="3608" fill="var(--muted)">KPI audit &amp; recalc (Reg 80)</text>
 </g>
 <g class="ties" aria-hidden="true">
-<path class="tie" d="M 1470 906 C 1470 1458, 560 1458, 560 2010" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="1015" y="1454" text-anchor="middle">approved person</text>
-<path class="tie" d="M 3030 818 C 3030 1414, 2020 1414, 2020 2010" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="2525" y="1410" text-anchor="middle">registration</text>
-<path class="tie" d="M 3030 906 C 3030 1518, 2020 1518, 2020 2130" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="2525" y="1514" text-anchor="middle">POM data</text>
-<path class="tie" d="M 4070 818 C 4070 1414, 4210 1414, 4210 2010" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="4140" y="1410" text-anchor="middle">evidence</text>
-<path class="tie" d="M 4940 2130 C 4940 1345, 4330 1345, 4330 560" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="4635" y="1341" text-anchor="middle">accredits</text>
-<path class="tie" d="M 4330 560 C 4330 689, 4070 689, 4070 818" fill="none" marker-end="url(#tie-arrow)"/>
-<text class="tie-t" x="4200" y="685" text-anchor="middle">PRN / PERN</text>
+<path class="tie" d="M 950 906 C 950 1458, 700 1458, 700 2010" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="825" y="1454" text-anchor="middle">approved person</text>
+<path class="tie" d="M 3030 818 C 3030 1414, 1700 1414, 1700 2010" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="2365" y="1410" text-anchor="middle">registration</text>
+<path class="tie" d="M 3030 906 C 3030 1458, 2700 1458, 2700 2010" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="2865" y="1454" text-anchor="middle">data</text>
+<path class="tie" d="M 3550 818 C 3550 1594, 3800 1594, 3800 2370" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="3675" y="1590" text-anchor="middle">evidence</text>
+<path class="tie" d="M 3800 2250 C 3800 1405, 3810 1405, 3810 560" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="3805" y="1401" text-anchor="middle">accredits</text>
+<path class="tie" d="M 3810 560 C 3810 689, 3550 689, 3550 818" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="3680" y="685" text-anchor="middle">PRN / PERN</text>
+<path class="tie" d="M 3550 994 C 3550 1622, 2700 1622, 2700 2250" fill="none" marker-end="url(#tie-arrow)"/>
+<text class="tie-t" x="3125" y="1618" text-anchor="middle">CoC</text>
 </g>
 
 <g class="cap" data-team="MA"><rect x="363.5" y="611" width="133" height="58" rx="29" fill="#2c5282"/><text class="cap-t" x="430" y="646" text-anchor="middle" fill="#FFFFFF">Awareness</text></g>
-<g class="cap" data-team="MA"><rect x="1326.5" y="611" width="287" height="58" rx="29" fill="#5b3d8f"/><text class="cap-t" x="1470" y="646" text-anchor="middle" fill="#FFFFFF">Auth &amp; account creation</text></g>
-<g class="cap" data-team="MA SD"><rect x="1863" y="611" width="254" height="58" rx="29" fill="#6d4fa6"/><text class="cap-t" x="1990" y="646" text-anchor="middle" fill="#FFFFFF">Waste &amp; CE Dashboard</text></g>
-<g class="cap" data-team="MA SD MO RT"><rect x="2399.5" y="611" width="221" height="58" rx="29" fill="#7f63bd"/><text class="cap-t" x="2510" y="646" text-anchor="middle" fill="#FFFFFF">EPR service setup</text></g>
+<g class="cap" data-team="MA"><rect x="806.5" y="611" width="287" height="58" rx="29" fill="#5b3d8f"/><text class="cap-t" x="950" y="646" text-anchor="middle" fill="#FFFFFF">Auth &amp; account creation</text></g>
+<g class="cap" data-team="MO"><rect x="2427" y="611" width="166" height="58" rx="29" fill="#1a7a3c"/><text class="cap-t" x="2510" y="646" text-anchor="middle" fill="#FFFFFF">pEPR account</text></g>
 <g class="cap" data-team="SD RT ML"><rect x="2908.5" y="611" width="243" height="58" rx="29" fill="#0e7490"/><text class="cap-t" x="3030" y="646" text-anchor="middle" fill="#FFFFFF">Registration &amp; data</text></g>
-<g class="cap" data-team="ML RT"><rect x="3423" y="611" width="254" height="58" rx="29" fill="#9a4b09"/><text class="cap-t" x="3550" y="646" text-anchor="middle" fill="#FFFFFF">Financial obligation</text></g>
-<g class="cap" data-team="MO RX RT"><rect x="3943" y="611" width="254" height="58" rx="29" fill="#1a7a3c"/><text class="cap-t" x="4070" y="646" text-anchor="middle" fill="#FFFFFF">Recycling obligation</text></g>
-<g class="cap" data-team="RT ML MA"><rect x="4501.5" y="611" width="177" height="58" rx="29" fill="#475569"/><text class="cap-t" x="4590" y="646" text-anchor="middle" fill="#FFFFFF">Certification</text></g>
+<g class="cap" data-team="MO RX RT"><rect x="3445" y="611" width="210" height="58" rx="29" fill="#1a7a3c"/><text class="cap-t" x="3550" y="646" text-anchor="middle" fill="#FFFFFF">Meet obligations</text></g>
+<g class="cap" data-team="ML RT"><rect x="3954" y="611" width="232" height="58" rx="29" fill="#9a4b09"/><text class="cap-t" x="4070" y="646" text-anchor="middle" fill="#FFFFFF">Manage liabilities</text></g>
+<g class="cap" data-team="RT SD MA"><rect x="4501.5" y="611" width="177" height="58" rx="29" fill="#475569"/><text class="cap-t" x="4590" y="646" text-anchor="middle" fill="#FFFFFF">Certification</text></g>
 <g class="cap" data-team="MA RT SD"><rect x="5021.5" y="611" width="177" height="58" rx="29" fill="#1f2937"/><text class="cap-t" x="5110" y="646" text-anchor="middle" fill="#FFFFFF">Cross-cutting</text></g>
-<g class="elig-phase"><g class="cap" data-team="MA"><rect x="872.5" y="611" width="155" height="58" rx="29" fill="#3a6ea5"/><text class="cap-t" x="950" y="646" text-anchor="middle" fill="#FFFFFF">Eligibility</text></g><text class="depri-t" x="950" y="600" text-anchor="middle">DEPRIORITISED</text></g>
       </svg>
     </div>
     <div class="tip" id="tip" hidden></div>
@@ -1178,10 +1235,11 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
     <div class="note-block">
       <h3>What this shows</h3>
       <ul>
-        <li>The ten TO-BE stages as one producer spine, with every sub-station from the journey outline. Eligibility is deprioritised — hidden by default, revealed by the "Show eligibility" toggle.</li>
+        <li>The TO-BE stages as one producer spine (Eligibility removed). <strong>Waste &amp; CE Profile</strong> is an optional branched stop off the main route — users can choose to visit it. <strong>Meet obligations</strong> (recycling) comes before <strong>Manage liabilities</strong> (financial).</li>
         <li>Delivery-team ownership as a toggle: Manage Account, Submit Data, Meet Obligations, Regulator Tooling, Manage Liabilities and Re/Ex Product, from the blueprint stage headers.</li>
         <li>The regulator band on exception-based oversight and case management, not a hard approval gate — plus accreditation of reprocessors and exporters.</li>
         <li>Dashed hand-off ties where a producer activity passes to a regulator one, and the accreditation chain: the regulator accredits reprocessors and exporters, who then issue the PRNs / PERNs a producer acquires as recycling evidence.</li>
+        <li><strong>Manage liabilities has two views:</strong> the producer's <strong>Flow 2</strong> (model fees, view the NoL, pay) in the spine, and PackUK / PayCal's <strong>Flow 1</strong> backend in the money track at the foot — Task 1 (calculate &amp; collect) and Task 2 (reconcile &amp; distribute). The downstream <strong>LAPS / FSS</strong> pipeline (Regs 69–80) is delivered by a separate supplier and shown greyed, high-level, for context.</li>
       </ul>
     </div>
     <div class="note-block">
@@ -1237,12 +1295,6 @@ svg.map.teamed .actor.own > circle { stroke:var(--team); }
     var on = scroll.classList.toggle('fit');
     zoom.setAttribute('aria-pressed', on ? 'true' : 'false');
     zoom.textContent = on ? 'Full size' : 'Fit to screen';
-  });
-  var elig = document.getElementById('elig');
-  if (elig) elig.addEventListener('click', function () {
-    var on = map.classList.toggle('elig-on');
-    elig.setAttribute('aria-pressed', on ? 'true' : 'false');
-    elig.textContent = on ? 'Hide eligibility' : 'Show eligibility';
   });
   var TEAMS = {"MA":{"name":"Manage Account","c":"#6d4fa6"},"SD":{"name":"Submit Data","c":"#0e7490"},"MO":{"name":"Meet Obligations","c":"#1a7a3c"},"RT":{"name":"Regulator Tooling","c":"#c4136b"},"ML":{"name":"Manage Liabilities","c":"#9a4b09"},"RX":{"name":"Re/Ex Product","c":"#1a7fc1"}};
   var chips = Array.prototype.slice.call(document.querySelectorAll('.team-chip'));
