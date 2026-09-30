@@ -1,7 +1,6 @@
 {
   "title": "Report packaging data — CSV upload",
   "description": "The CSV-only journey: uploading a packaging data file — the clean upload and the validation-error path — from the dashboard to a submitted return.",
-  "intro": "Reporting packaging data by CSV. Scenario 1 is a valid file; scenario 2 shows the errors-and-fix loop. Both run from the producer dashboard to the submission confirmation. Dashed arrows mark automatic or bridged transitions.",
   "topic": "packaging",
   "slug": "report-packaging-csv-upload",
   "date": "2026-09-30",
@@ -17,23 +16,49 @@
           "label": "Producer dashboard",
           "note": "Packaging EPR compliance tasks",
           "maxHeight": 1150,
-          "next": [ { "click": "#task-report-packaging-data-link", "to": "method", "label": "Report packaging data" } ]
+          "next": [
+            {
+              "click": "#task-report-packaging-data-link",
+              "to": "method",
+              "label": "Report packaging data"
+            }
+          ]
         },
         {
           "id": "method",
           "url": "/3r/pom/packaging-report-method",
           "label": "Choose how to report",
           "note": "Enter directly, or upload a CSV file",
-          "setup": [ { "check": "input[value=\"upload-csv\"]" } ],
-          "next": [ { "click": "text=Continue", "to": "upload", "label": "Upload a file" } ]
+          "setup": [
+            {
+              "check": "input[value=\"upload-csv\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "text=Continue",
+              "to": "upload",
+              "label": "Upload a file"
+            }
+          ]
         },
         {
           "id": "upload",
           "url": "/3r/pom/file-upload/v2/packaging-report-upload",
           "label": "Upload your CSV file",
           "note": "Select and upload the file",
-          "setup": [ { "goto": "/3r/pom/file-upload/v2/packaging-report-upload?uploadAgain=1" } ],
-          "next": [ { "click": "#packaging-report-upload-form button:has-text(\"Upload\")", "to": "loading", "label": "Upload" } ]
+          "setup": [
+            {
+              "goto": "/3r/pom/file-upload/v2/packaging-report-upload?uploadAgain=1"
+            }
+          ],
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading",
+              "label": "Upload"
+            }
+          ]
         },
         {
           "id": "loading",
@@ -41,7 +66,13 @@
           "label": "Checking the file",
           "note": "Automatic — the file is validated",
           "maxHeight": 700,
-          "next": [ { "to": "check-data", "style": "dashed", "label": "No errors found" } ]
+          "next": [
+            {
+              "to": "check-data",
+              "style": "dashed",
+              "label": "No errors found"
+            }
+          ]
         },
         {
           "id": "check-data",
@@ -49,7 +80,13 @@
           "label": "Check your packaging data",
           "note": "Preview of the uploaded rows",
           "maxHeight": 1400,
-          "next": [ { "click": "text=Save and continue", "to": "loading-confirmation", "label": "Save and continue" } ]
+          "next": [
+            {
+              "click": "text=Save and continue",
+              "to": "loading-confirmation",
+              "label": "Save and continue"
+            }
+          ]
         },
         {
           "id": "loading-confirmation",
@@ -57,14 +94,26 @@
           "label": "Confirming your data",
           "note": "Automatic",
           "maxHeight": 700,
-          "next": [ { "to": "summary", "style": "dashed", "label": "Confirmed" } ]
+          "next": [
+            {
+              "to": "summary",
+              "style": "dashed",
+              "label": "Confirmed"
+            }
+          ]
         },
         {
           "id": "summary",
           "url": "/3r/pom/file-upload/v2/summary-of-uploads",
           "label": "Submit packaging data file",
           "note": "Your file, ready to submit",
-          "next": [ { "click": "button:has-text(\"Submit packaging data file\")", "to": "upload-success", "label": "Submit packaging data file" } ]
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data file\")",
+              "to": "upload-success",
+              "label": "Submit packaging data file"
+            }
+          ]
         },
         {
           "id": "upload-success",
@@ -84,22 +133,44 @@
           "label": "Producer dashboard",
           "note": "Packaging EPR compliance tasks",
           "maxHeight": 1150,
-          "next": [ { "click": "#task-report-packaging-data-link", "to": "method", "label": "Report packaging data" } ]
+          "next": [
+            {
+              "click": "#task-report-packaging-data-link",
+              "to": "method",
+              "label": "Report packaging data"
+            }
+          ]
         },
         {
           "id": "method",
           "url": "/3r/pom/packaging-report-method",
           "label": "Choose how to report",
           "note": "Enter directly, or upload a CSV file",
-          "setup": [ { "check": "input[value=\"upload-csv\"]" } ],
-          "next": [ { "click": "text=Continue", "to": "upload", "label": "Upload a file" } ]
+          "setup": [
+            {
+              "check": "input[value=\"upload-csv\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "text=Continue",
+              "to": "upload",
+              "label": "Upload a file"
+            }
+          ]
         },
         {
           "id": "upload",
           "url": "/3r/pom/file-upload/v2/packaging-report-upload",
           "label": "Upload your CSV file",
           "note": "Select and upload the file",
-          "next": [ { "click": "#packaging-report-upload-form button:has-text(\"Upload\")", "to": "loading", "label": "Upload" } ]
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading",
+              "label": "Upload"
+            }
+          ]
         },
         {
           "id": "loading",
@@ -107,7 +178,13 @@
           "label": "Checking the file",
           "note": "Automatic — the file is validated",
           "maxHeight": 700,
-          "next": [ { "to": "check-errors", "style": "dashed", "label": "Errors found" } ]
+          "next": [
+            {
+              "to": "check-errors",
+              "style": "dashed",
+              "label": "Errors found"
+            }
+          ]
         },
         {
           "id": "check-errors",
@@ -115,14 +192,26 @@
           "label": "Errors in your file",
           "note": "Download the error file, fix the rows, and re-upload",
           "maxHeight": 1500,
-          "next": [ { "click": "#continue-after-errors", "to": "reupload", "label": "Re-upload corrected file" } ]
+          "next": [
+            {
+              "click": "#continue-after-errors",
+              "to": "reupload",
+              "label": "Re-upload corrected file"
+            }
+          ]
         },
         {
           "id": "reupload",
           "url": "/3r/pom/file-upload/v2/packaging-report-upload",
           "label": "Upload the corrected file",
           "note": "Select and upload the fixed file",
-          "next": [ { "click": "#packaging-report-upload-form button:has-text(\"Upload\")", "to": "loading2", "label": "Upload" } ]
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading2",
+              "label": "Upload"
+            }
+          ]
         },
         {
           "id": "loading2",
@@ -130,14 +219,26 @@
           "label": "Checking the file",
           "note": "Automatic — the corrected file is validated",
           "maxHeight": 700,
-          "next": [ { "to": "summary", "style": "dashed", "label": "No errors found" } ]
+          "next": [
+            {
+              "to": "summary",
+              "style": "dashed",
+              "label": "No errors found"
+            }
+          ]
         },
         {
           "id": "summary",
           "url": "/3r/pom/file-upload/v2/summary-of-uploads",
           "label": "Submit packaging data file",
           "note": "Your corrected file, ready to submit",
-          "next": [ { "click": "button:has-text(\"Submit packaging data file\")", "to": "upload-success", "label": "Submit packaging data file" } ]
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data file\")",
+              "to": "upload-success",
+              "label": "Submit packaging data file"
+            }
+          ]
         },
         {
           "id": "upload-success",
