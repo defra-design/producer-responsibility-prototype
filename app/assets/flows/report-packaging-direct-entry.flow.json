@@ -1,0 +1,2209 @@
+{
+  "title": "Report packaging data - web form",
+  "slug": "report-packaging-direct-entry",
+  "topic": "packaging",
+  "date": "2026-10-01",
+  "tileWidth": 460,
+  "scenarios": [
+    {
+      "name": "Happy path — one simple item",
+      "description": "Entering packaging data directly for one simple item (report-creator v5): the task-list hub, completing each section in turn, to a submitted return.",
+      "steps": [
+        {
+          "id": "method",
+          "url": "/3r/pom/packaging-report-method",
+          "label": "Choose how to report",
+          "note": "Enter directly into an online form",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-report-method\"][value=\"create-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pom",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "pom",
+          "url": "/3r/pom",
+          "label": "Report your packaging data",
+          "note": "How the form works",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirm-business",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirm-business",
+          "url": "/3r/pom/report-creator/v5/confirm-your-business-information/confirm-your-business-information",
+          "label": "Confirm your business information",
+          "note": "Size, period and activities",
+          "maxHeight": 1500,
+          "setup": [
+            {
+              "check": "input[name=\"v4-products-same-as-last\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "how-to-classify",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-classify",
+          "url": "/3r/pom/report-creator/v5/packaging-list/how-to-classify",
+          "label": "How to classify your packaging",
+          "note": "Items vs components",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Start now\")",
+              "to": "task-list",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "6 sections — start with the packaging list",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "list-items",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "list-items",
+          "url": "/3r/pom/report-creator/v5/packaging-list/list-items",
+          "label": "List your packaging items",
+          "note": "Add one item",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "fill": [
+                "#item-name",
+                "Cardboard box"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add item\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "separate-components",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "separate-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/separate-components",
+          "label": "Any separate components?",
+          "note": "No — single item",
+          "setup": [
+            {
+              "check": "input[name=\"separate-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "items-summary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "items-summary",
+          "url": "/3r/pom/report-creator/v5/packaging-list/items-summary",
+          "label": "Your packaging items",
+          "note": "Packaging list complete",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-2",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: packaging type",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "reusable",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "reusable",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-items-reusable",
+          "label": "Is it reusable?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"reusable-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-drinks-containers",
+          "label": "Is it a drinks container?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"drinks-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "own-cost",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "own-cost",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-own-cost-recycling",
+          "label": "Is it self-managed waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"own-cost-recycling-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "commercial-waste",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "commercial-waste",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-commercial-waste",
+          "label": "Ends up in commercial waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"commercial-waste-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "public-bins",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "public-bins",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-public-bins",
+          "label": "Ends up in public bins?",
+          "note": "No → household packaging",
+          "setup": [
+            {
+              "check": "input[name=\"public-bins-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-3",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: material and weight",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "materials",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/materials",
+          "label": "What material is it?",
+          "note": "Plastic (rigid)",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"material-item-0\"][value=\"plastic-rigid\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "weight",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/packaging-weight",
+          "label": "What weight did you sell?",
+          "note": "Total weight",
+          "setup": [
+            {
+              "check": "input[name=\"weight-mode\"][value=\"total\"]"
+            },
+            {
+              "fill": [
+                "#weight-total",
+                "100"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-4",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: how you supply and use",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "brand",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-brand",
+          "label": "Supplied under your own brand?",
+          "note": "Yes",
+          "setup": [
+            {
+              "check": "input[name=\"brand-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "import",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-import",
+          "label": "Imported (not your brand)?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"import-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "primary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "primary",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/packaging-classes/which-primary-packaging",
+          "label": "Is it primary packaging?",
+          "note": "Yes → class P1",
+          "setup": [
+            {
+              "check": "input[name=\"primary-packaging-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-5",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "task-list-5",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: recycling assessment",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "medical",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "medical",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-items-medical",
+          "label": "Is it medical packaging?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"medical-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "cannot-recycle",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "cannot-recycle",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-cannot-be-recycled",
+          "label": "Can it not be recycled?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"cannot-be-recycled-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "kerbside",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "kerbside",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-widely-collected-kerbside",
+          "label": "Widely collected at kerbside?",
+          "note": "Yes → recyclable (green)",
+          "setup": [
+            {
+              "check": "input[name=\"widely-collected-kerbside-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-6",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "task-list-6",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "All sections complete",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirmation",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/3r/pom/report-creator/v5/confirmation",
+          "label": "Report updated — what next?",
+          "note": "Check answers, then submit",
+          "setup": [
+            {
+              "check": "input[name=\"confirmation-next\"][value=\"submit-to-regulator\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/3r/pom/report-creator/v5/check-your-answers",
+          "label": "Check your answers",
+          "note": "Review the full return",
+          "maxHeight": 1500,
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging report to regulator\")",
+              "to": "submitted",
+              "label": "Submit packaging report to regulator"
+            }
+          ]
+        },
+        {
+          "id": "submitted",
+          "url": "/3r/pom/report-creator/v5/submission-success",
+          "label": "Packaging report submitted",
+          "note": "Confirmation",
+          "maxHeight": 1000
+        }
+      ]
+    },
+    {
+      "name": "Item with separate components",
+      "description": "The item is made of separate components — name each one; the material screen then asks per component. (Ends at the materials screen.)",
+      "steps": [
+        {
+          "id": "method",
+          "url": "/3r/pom/packaging-report-method",
+          "label": "Choose how to report",
+          "note": "Enter directly into an online form",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-report-method\"][value=\"create-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pom",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "pom",
+          "url": "/3r/pom",
+          "label": "Report your packaging data",
+          "note": "How the form works",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirm-business",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirm-business",
+          "url": "/3r/pom/report-creator/v5/confirm-your-business-information/confirm-your-business-information",
+          "label": "Confirm your business information",
+          "note": "Size, period and activities",
+          "maxHeight": 1500,
+          "setup": [
+            {
+              "check": "input[name=\"v4-products-same-as-last\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "how-to-classify",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-classify",
+          "url": "/3r/pom/report-creator/v5/packaging-list/how-to-classify",
+          "label": "How to classify your packaging",
+          "note": "Items vs components",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Start now\")",
+              "to": "task-list",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "6 sections — start with the packaging list",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "list-items",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "list-items",
+          "url": "/3r/pom/report-creator/v5/packaging-list/list-items",
+          "label": "List your packaging items",
+          "note": "Add one item",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "fill": [
+                "#item-name",
+                "Cardboard box"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add item\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "separate-components",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "separate-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/separate-components",
+          "label": "Any separate components?",
+          "note": "No — single item",
+          "setup": [
+            {
+              "check": "input[name=\"separate-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "add-components",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "add-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/add-components",
+          "label": "Tell us the components",
+          "note": "Name each component",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "fill": [
+                "#component-name",
+                "Lid"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add component\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "items-summary",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "items-summary",
+          "url": "/3r/pom/report-creator/v5/packaging-list/items-summary",
+          "label": "Your packaging items",
+          "note": "Packaging list complete",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-2",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: packaging type",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "reusable",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "reusable",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-items-reusable",
+          "label": "Is it reusable?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"reusable-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-drinks-containers",
+          "label": "Is it a drinks container?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"drinks-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "own-cost",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "own-cost",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-own-cost-recycling",
+          "label": "Is it self-managed waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"own-cost-recycling-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "commercial-waste",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "commercial-waste",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-commercial-waste",
+          "label": "Ends up in commercial waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"commercial-waste-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "public-bins",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "public-bins",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-public-bins",
+          "label": "Ends up in public bins?",
+          "note": "No → household packaging",
+          "setup": [
+            {
+              "check": "input[name=\"public-bins-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-3",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: material and weight",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "materials",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/materials",
+          "label": "What materials is it made of?",
+          "note": "A material dropdown per component",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "name": "Drinks container",
+      "description": "The item is a drinks container — an extra number-of-containers question, and the recycling assessment is skipped (deposit return).",
+      "steps": [
+        {
+          "id": "method",
+          "url": "/3r/pom/packaging-report-method",
+          "label": "Choose how to report",
+          "note": "Enter directly into an online form",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-report-method\"][value=\"create-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pom",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "pom",
+          "url": "/3r/pom",
+          "label": "Report your packaging data",
+          "note": "How the form works",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirm-business",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirm-business",
+          "url": "/3r/pom/report-creator/v5/confirm-your-business-information/confirm-your-business-information",
+          "label": "Confirm your business information",
+          "note": "Size, period and activities",
+          "maxHeight": 1500,
+          "setup": [
+            {
+              "check": "input[name=\"v4-products-same-as-last\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "how-to-classify",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-classify",
+          "url": "/3r/pom/report-creator/v5/packaging-list/how-to-classify",
+          "label": "How to classify your packaging",
+          "note": "Items vs components",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Start now\")",
+              "to": "task-list",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "6 sections — start with the packaging list",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "list-items",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "list-items",
+          "url": "/3r/pom/report-creator/v5/packaging-list/list-items",
+          "label": "List your packaging items",
+          "note": "Add one item",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "fill": [
+                "#item-name",
+                "Cardboard box"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add item\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "separate-components",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "separate-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/separate-components",
+          "label": "Any separate components?",
+          "note": "No — single item",
+          "setup": [
+            {
+              "check": "input[name=\"separate-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "items-summary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "items-summary",
+          "url": "/3r/pom/report-creator/v5/packaging-list/items-summary",
+          "label": "Your packaging items",
+          "note": "Packaging list complete",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-2",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: packaging type",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "reusable",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "reusable",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-items-reusable",
+          "label": "Is it reusable?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"reusable-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-drinks-containers",
+          "label": "Is it a drinks container?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"drinks-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "own-cost",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "own-cost",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-own-cost-recycling",
+          "label": "Is it self-managed waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"own-cost-recycling-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "commercial-waste",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "commercial-waste",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-commercial-waste",
+          "label": "Ends up in commercial waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"commercial-waste-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "public-bins",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "public-bins",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-public-bins",
+          "label": "Ends up in public bins?",
+          "note": "No → household packaging",
+          "setup": [
+            {
+              "check": "input[name=\"public-bins-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-3",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: material and weight",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "materials",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/materials",
+          "label": "What material is it?",
+          "note": "Plastic (rigid)",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"material-item-0\"][value=\"aluminium\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "weight",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/packaging-weight",
+          "label": "What weight did you sell?",
+          "note": "Total weight",
+          "setup": [
+            {
+              "check": "input[name=\"weight-mode\"][value=\"total\"]"
+            },
+            {
+              "fill": [
+                "#weight-total",
+                "100"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks-units",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "drinks-units",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/drinks-units",
+          "label": "How many did you sell?",
+          "note": "Number of containers",
+          "setup": [
+            {
+              "fill": [
+                "#drinks-units",
+                "500"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-4",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: how you supply and use",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "brand",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-brand",
+          "label": "Supplied under your own brand?",
+          "note": "Yes",
+          "setup": [
+            {
+              "check": "input[name=\"brand-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "import",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-import",
+          "label": "Imported (not your brand)?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"import-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-5",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-5",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Recycling assessment not needed — ready to check answers",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirmation",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/3r/pom/report-creator/v5/confirmation",
+          "label": "Report updated — what next?",
+          "note": "Check answers, then submit",
+          "setup": [
+            {
+              "check": "input[name=\"confirmation-next\"][value=\"submit-to-regulator\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/3r/pom/report-creator/v5/check-your-answers",
+          "label": "Check your answers",
+          "note": "Review the full return",
+          "maxHeight": 1500,
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging report to regulator\")",
+              "to": "submitted",
+              "label": "Submit packaging report to regulator"
+            }
+          ]
+        },
+        {
+          "id": "submitted",
+          "url": "/3r/pom/report-creator/v5/submission-success",
+          "label": "Packaging report submitted",
+          "note": "Confirmation",
+          "maxHeight": 1000
+        }
+      ]
+    },
+    {
+      "name": "Self-managed (own-cost) recycling",
+      "description": "The item is self-managed waste — extra questions on collection source and nation replace the standard recycling assessment.",
+      "steps": [
+        {
+          "id": "method",
+          "url": "/3r/pom/packaging-report-method",
+          "label": "Choose how to report",
+          "note": "Enter directly into an online form",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-report-method\"][value=\"create-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pom",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "pom",
+          "url": "/3r/pom",
+          "label": "Report your packaging data",
+          "note": "How the form works",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirm-business",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirm-business",
+          "url": "/3r/pom/report-creator/v5/confirm-your-business-information/confirm-your-business-information",
+          "label": "Confirm your business information",
+          "note": "Size, period and activities",
+          "maxHeight": 1500,
+          "setup": [
+            {
+              "check": "input[name=\"v4-products-same-as-last\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "how-to-classify",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-classify",
+          "url": "/3r/pom/report-creator/v5/packaging-list/how-to-classify",
+          "label": "How to classify your packaging",
+          "note": "Items vs components",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Start now\")",
+              "to": "task-list",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "6 sections — start with the packaging list",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "list-items",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "list-items",
+          "url": "/3r/pom/report-creator/v5/packaging-list/list-items",
+          "label": "List your packaging items",
+          "note": "Add one item",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "fill": [
+                "#item-name",
+                "Cardboard box"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add item\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "separate-components",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "separate-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/separate-components",
+          "label": "Any separate components?",
+          "note": "No — single item",
+          "setup": [
+            {
+              "check": "input[name=\"separate-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "items-summary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "items-summary",
+          "url": "/3r/pom/report-creator/v5/packaging-list/items-summary",
+          "label": "Your packaging items",
+          "note": "Packaging list complete",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-2",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: packaging type",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "reusable",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "reusable",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-items-reusable",
+          "label": "Is it reusable?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"reusable-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-drinks-containers",
+          "label": "Is it a drinks container?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"drinks-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "own-cost",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "own-cost",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-own-cost-recycling",
+          "label": "Is it self-managed waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"own-cost-recycling-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "commercial-waste",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "commercial-waste",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-commercial-waste",
+          "label": "Ends up in commercial waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"commercial-waste-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "public-bins",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "public-bins",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-public-bins",
+          "label": "Ends up in public bins?",
+          "note": "No → household packaging",
+          "setup": [
+            {
+              "check": "input[name=\"public-bins-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-3",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: material and weight",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "materials",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/materials",
+          "label": "What material is it?",
+          "note": "Plastic (rigid)",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"material-item-0\"][value=\"plastic-rigid\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "weight",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/packaging-weight",
+          "label": "What weight did you sell?",
+          "note": "Total weight",
+          "setup": [
+            {
+              "check": "input[name=\"weight-mode\"][value=\"total\"]"
+            },
+            {
+              "fill": [
+                "#weight-total",
+                "100"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-4",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: how you supply and use",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "brand",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-brand",
+          "label": "Supplied under your own brand?",
+          "note": "Yes",
+          "setup": [
+            {
+              "check": "input[name=\"brand-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "import",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-import",
+          "label": "Imported (not your brand)?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"import-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-5",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-5",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: recycling assessment",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "sm-collection",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "sm-collection",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/self-managed-collection-source",
+          "label": "Where do you collect it?",
+          "note": "From consumers",
+          "setup": [
+            {
+              "check": "input[name=\"self-managed-collection-source\"][value=\"from-consumers\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "sm-nation",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "sm-nation",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/self-managed-nation-collected",
+          "label": "Which nation collected it?",
+          "note": "England",
+          "setup": [
+            {
+              "check": "input[name=\"self-managed-nation-collected\"][value=\"england\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "sm-stayed",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "sm-stayed",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/self-managed-stayed-in-nation",
+          "label": "Did it stay in that nation?",
+          "note": "Yes",
+          "setup": [
+            {
+              "check": "input[name=\"self-managed-stayed-in-nation\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-6",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "task-list-6",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "All sections complete",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirmation",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/3r/pom/report-creator/v5/confirmation",
+          "label": "Report updated — what next?",
+          "note": "Check answers, then submit",
+          "setup": [
+            {
+              "check": "input[name=\"confirmation-next\"][value=\"submit-to-regulator\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/3r/pom/report-creator/v5/check-your-answers",
+          "label": "Check your answers",
+          "note": "Review the full return",
+          "maxHeight": 1500,
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging report to regulator\")",
+              "to": "submitted",
+              "label": "Submit packaging report to regulator"
+            }
+          ]
+        },
+        {
+          "id": "submitted",
+          "url": "/3r/pom/report-creator/v5/submission-success",
+          "label": "Packaging report submitted",
+          "note": "Confirmation",
+          "maxHeight": 1000
+        }
+      ]
+    },
+    {
+      "name": "Medical products",
+      "description": "The item is medical packaging — an extra non-recyclable-by-law question in the recycling assessment.",
+      "steps": [
+        {
+          "id": "method",
+          "url": "/3r/pom/packaging-report-method",
+          "label": "Choose how to report",
+          "note": "Enter directly into an online form",
+          "maxHeight": 1100,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-report-method\"][value=\"create-new\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pom",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "pom",
+          "url": "/3r/pom",
+          "label": "Report your packaging data",
+          "note": "How the form works",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirm-business",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirm-business",
+          "url": "/3r/pom/report-creator/v5/confirm-your-business-information/confirm-your-business-information",
+          "label": "Confirm your business information",
+          "note": "Size, period and activities",
+          "maxHeight": 1500,
+          "setup": [
+            {
+              "check": "input[name=\"v4-products-same-as-last\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "how-to-classify",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-classify",
+          "url": "/3r/pom/report-creator/v5/packaging-list/how-to-classify",
+          "label": "How to classify your packaging",
+          "note": "Items vs components",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Start now\")",
+              "to": "task-list",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "6 sections — start with the packaging list",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "list-items",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "list-items",
+          "url": "/3r/pom/report-creator/v5/packaging-list/list-items",
+          "label": "List your packaging items",
+          "note": "Add one item",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "fill": [
+                "#item-name",
+                "Cardboard box"
+              ]
+            },
+            {
+              "click": "button:has-text(\"Add item\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "separate-components",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "separate-components",
+          "url": "/3r/pom/report-creator/v5/packaging-list/separate-components",
+          "label": "Any separate components?",
+          "note": "No — single item",
+          "setup": [
+            {
+              "check": "input[name=\"separate-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "items-summary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "items-summary",
+          "url": "/3r/pom/report-creator/v5/packaging-list/items-summary",
+          "label": "Your packaging items",
+          "note": "Packaging list complete",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-2",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: packaging type",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "reusable",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "reusable",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-items-reusable",
+          "label": "Is it reusable?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"reusable-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "drinks",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "drinks",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-drinks-containers",
+          "label": "Is it a drinks container?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"drinks-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "own-cost",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "own-cost",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-own-cost-recycling",
+          "label": "Is it self-managed waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"own-cost-recycling-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "commercial-waste",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "commercial-waste",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-commercial-waste",
+          "label": "Ends up in commercial waste?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"commercial-waste-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "public-bins",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "public-bins",
+          "url": "/3r/pom/report-creator/v5/packaging-type/which-public-bins",
+          "label": "Ends up in public bins?",
+          "note": "No → household packaging",
+          "setup": [
+            {
+              "check": "input[name=\"public-bins-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-3",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: material and weight",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "materials",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "materials",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/materials",
+          "label": "What material is it?",
+          "note": "Plastic (rigid)",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"material-item-0\"][value=\"plastic-rigid\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "weight",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "weight",
+          "url": "/3r/pom/report-creator/v5/packaging-material-and-weight/packaging-weight",
+          "label": "What weight did you sell?",
+          "note": "Total weight",
+          "setup": [
+            {
+              "check": "input[name=\"weight-mode\"][value=\"total\"]"
+            },
+            {
+              "fill": [
+                "#weight-total",
+                "100"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-4",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: how you supply and use",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "brand",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-brand",
+          "label": "Supplied under your own brand?",
+          "note": "Yes",
+          "setup": [
+            {
+              "check": "input[name=\"brand-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "import",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "import",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/which-items-import",
+          "label": "Imported (not your brand)?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"import-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "primary",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "primary",
+          "url": "/3r/pom/report-creator/v5/how-you-supply-and-use-your-packaging/packaging-classes/which-primary-packaging",
+          "label": "Is it primary packaging?",
+          "note": "Yes → class P1",
+          "setup": [
+            {
+              "check": "input[name=\"primary-packaging-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-5",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "task-list-5",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "Next: recycling assessment",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "medical",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "medical",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-items-medical",
+          "label": "Is it medical packaging?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"medical-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "medical-red",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "medical-red",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-items-medical-required-red",
+          "label": "Non-recyclable by law?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"medical-required-red-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "cannot-recycle",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "cannot-recycle",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-cannot-be-recycled",
+          "label": "Can it not be recycled?",
+          "note": "No",
+          "setup": [
+            {
+              "check": "input[name=\"cannot-be-recycled-items\"][value=\"none\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "kerbside",
+              "label": "No"
+            }
+          ]
+        },
+        {
+          "id": "kerbside",
+          "url": "/3r/pom/report-creator/v5/recycling-assessment/which-widely-collected-kerbside",
+          "label": "Widely collected at kerbside?",
+          "note": "Yes → recyclable (green)",
+          "setup": [
+            {
+              "check": "input[name=\"widely-collected-kerbside-items\"][value=\"0\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Save and continue\")",
+              "to": "task-list-6",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "task-list-6",
+          "url": "/3r/pom/report-creator/v5/task-list",
+          "label": "Report task list",
+          "note": "All sections complete",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "confirmation",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/3r/pom/report-creator/v5/confirmation",
+          "label": "Report updated — what next?",
+          "note": "Check answers, then submit",
+          "setup": [
+            {
+              "check": "input[name=\"confirmation-next\"][value=\"submit-to-regulator\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/3r/pom/report-creator/v5/check-your-answers",
+          "label": "Check your answers",
+          "note": "Review the full return",
+          "maxHeight": 1500,
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging report to regulator\")",
+              "to": "submitted",
+              "label": "Submit packaging report to regulator"
+            }
+          ]
+        },
+        {
+          "id": "submitted",
+          "url": "/3r/pom/report-creator/v5/submission-success",
+          "label": "Packaging report submitted",
+          "note": "Confirmation",
+          "maxHeight": 1000
+        }
+      ]
+    }
+  ]
+}
