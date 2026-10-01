@@ -1,5 +1,5 @@
 {
-  "title": "Register your members — small producer registration",
+  "title": "Register your members - CSO",
   "description": "A compliance scheme (CSO) registers a small producer for 2026: submit members' organisation, brand and partner data, pay the registration fee by bank transfer, and submit the application.",
   "topic": "packaging",
   "slug": "cso-small-producer-registration",
@@ -10,81 +10,358 @@
       "name": "Register a small producer — data, fee, application",
       "description": "From the scheme account home through to a submitted registration application. Dashed arrows mark the automatic upload/checking screens.",
       "steps": [
-        { "id": "home", "url": "/v2", "label": "Compliance scheme account home", "note": "COMPLIANCE LTD", "maxHeight": 1200,
-          "next": [ { "click": "a:has-text(\"Register your members\")", "to": "register", "label": "Register your members" } ] },
-
-        { "id": "register", "url": "/v2/registration/", "label": "Register your members", "note": "Choose a registration to work on", "maxHeight": 1200,
-          "next": [ { "click": "a:has-text(\"Small producer 2026 registration\")", "to": "reg-details", "label": "Small producer 2026 registration" } ] },
-
-        { "id": "reg-details", "url": "/v2/registration/scheme-reg-details", "label": "Small producer 2026 registration", "note": "Registration overview", "maxHeight": 1200,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "task-list", "label": "Continue" } ] },
-
-        { "id": "task-list", "url": "/v2/registration/task-list", "label": "Registration steps", "note": "Nothing submitted yet", "maxHeight": 1200,
-          "next": [ { "click": "a:has-text(\"Submit registration data\")", "to": "org-details", "label": "Submit registration data" } ] },
-
-        { "id": "org-details", "url": "/v2/registration/org-details", "label": "Upload organisation details", "note": "Members' organisation CSV", "maxHeight": 1100,
-          "next": [ { "click": "button:has-text(\"Upload file\")", "to": "loading-errors", "label": "Upload file" } ] },
-
-        { "id": "loading-errors", "url": "/v2/registration/loading-errors", "label": "Checking the file", "note": "Automatic", "maxHeight": 700,
-          "next": [ { "to": "org-details-errors", "style": "dashed", "label": "File checked" } ] },
-
-        { "id": "org-details-errors", "url": "/v2/registration/org-details-errors", "label": "Organisation details — errors found", "note": "Download error report, fix, re-upload", "maxHeight": 1300,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "loading-success", "label": "Re-upload & continue" } ] },
-
-        { "id": "loading-success", "url": "/v2/registration/loading-success", "label": "Uploading organisation details", "note": "Automatic", "maxHeight": 700,
-          "next": [ { "to": "org-details-success", "style": "dashed", "label": "Uploaded" } ] },
-
-        { "id": "org-details-success", "url": "/v2/registration/org-details-success", "label": "Organisation details uploaded", "note": "Confirmation", "maxHeight": 1000,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "brand-details", "label": "Continue" } ] },
-
-        { "id": "brand-details", "url": "/v2/registration/brand-details", "label": "Upload brand details", "note": "Members' brand CSV", "maxHeight": 1100,
-          "next": [ { "click": "button:has-text(\"Upload file\")", "to": "loading-brand", "label": "Upload file" } ] },
-
-        { "id": "loading-brand", "url": "/v2/registration/loading-brand", "label": "Uploading brand details", "note": "Automatic", "maxHeight": 700,
-          "next": [ { "to": "brand-success", "style": "dashed", "label": "Uploaded" } ] },
-
-        { "id": "brand-success", "url": "/v2/registration/brand-success", "label": "Brand details uploaded", "note": "Confirmation", "maxHeight": 1000,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "partner-details", "label": "Continue" } ] },
-
-        { "id": "partner-details", "url": "/v2/registration/partner-details", "label": "Upload partner details", "note": "Members' partner CSV", "maxHeight": 1100,
-          "next": [ { "click": "button:has-text(\"Upload file\")", "to": "loading-partner", "label": "Upload file" } ] },
-
-        { "id": "loading-partner", "url": "/v2/registration/loading-partner", "label": "Uploading partner details", "note": "Automatic", "maxHeight": 700,
-          "next": [ { "to": "partner-success", "style": "dashed", "label": "Uploaded" } ] },
-
-        { "id": "partner-success", "url": "/v2/registration/partner-success", "label": "Partner details uploaded", "note": "Confirmation", "maxHeight": 1000,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "summary", "label": "Continue" } ] },
-
-        { "id": "summary", "url": "/v2/registration/summary-of-uploads", "label": "Submit members' details", "note": "Confirm and submit the uploaded data", "maxHeight": 1300,
-          "setup": [ { "check": "input[value=\"yes\"]" } ],
-          "next": [ { "to": "task-list-2", "style": "dashed", "label": "Yes, I'd like to submit" } ] },
-
-        { "id": "task-list-2", "url": "/v2/registration/task-list-2", "label": "Registration steps", "note": "Members' data submitted — pending", "maxHeight": 1300,
-          "next": [ { "click": "a:has-text(\"Return to register your members\")", "to": "register-pending", "label": "Return to register your members" } ] },
-
-        { "id": "register-pending", "url": "/v2/registration/index-pending", "label": "Register your members", "note": "Registration now in progress", "maxHeight": 1200,
-          "next": [ { "click": "a:has-text(\"Small producer 2026 registration\")", "to": "task-list-3", "label": "Small producer 2026 registration" } ] },
-
-        { "id": "task-list-3", "url": "/v2/registration/task-list-3", "label": "Registration steps", "note": "View registration fee — Not started", "maxHeight": 1300,
-          "next": [ { "click": "a:has-text(\"View registration fee\")", "to": "reg-fee", "label": "View registration fee" } ] },
-
-        { "id": "reg-fee", "url": "/v2/registration/reg-fee", "label": "Registration fee due", "note": "The amount to pay", "maxHeight": 1200,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "how-to-pay", "label": "Continue" } ] },
-
-        { "id": "how-to-pay", "url": "/v2/registration/how-to-pay", "label": "Choose how to pay", "note": "Payment method",
-          "setup": [ { "check": "input[value=\"transfer\"]" } ],
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "pay-bank-transfer", "label": "By bank transfer" } ] },
-
-        { "id": "pay-bank-transfer", "url": "/v2/registration/pay-bank-transfer", "label": "Pay by bank transfer", "note": "Bank account details to pay to", "maxHeight": 1200,
-          "next": [ { "click": "button:has-text(\"Continue\")", "to": "task-list-4", "label": "Continue" } ] },
-
-        { "id": "task-list-4", "url": "/v2/registration/task-list-4", "label": "Registration steps", "note": "Fee paid — application can now be submitted", "maxHeight": 1300,
-          "next": [ { "click": "a:has-text(\"Submit registration application\")", "to": "submit-registration", "label": "Submit registration application" } ] },
-
-        { "id": "submit-registration", "url": "/v2/registration/submit-registration", "label": "Submit registration application", "note": "Final declaration", "maxHeight": 1200,
-          "next": [ { "click": "button:has-text(\"Submit registration application\")", "to": "confirmation", "label": "Submit registration application" } ] },
-
-        { "id": "confirmation", "url": "/v2/registration/application-confirmation", "label": "Application submitted", "note": "Confirmation", "maxHeight": 1000 }
+        {
+          "id": "home",
+          "url": "/v2",
+          "label": "Compliance scheme account home",
+          "note": "COMPLIANCE LTD",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a:has-text(\"Register your members\")",
+              "to": "register",
+              "label": "Register your members"
+            }
+          ]
+        },
+        {
+          "id": "register",
+          "url": "/v2/registration/",
+          "label": "Register your members",
+          "note": "Choose a registration to work on",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a:has-text(\"Small producer 2026 registration\")",
+              "to": "reg-details",
+              "label": "Small producer 2026 registration"
+            }
+          ]
+        },
+        {
+          "id": "reg-details",
+          "url": "/v2/registration/scheme-reg-details",
+          "label": "Small producer 2026 registration",
+          "note": "Registration overview",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "task-list",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list",
+          "url": "/v2/registration/task-list",
+          "label": "Registration steps",
+          "note": "Nothing submitted yet",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a:has-text(\"Submit registration data\")",
+              "to": "org-details",
+              "label": "Submit registration data"
+            }
+          ]
+        },
+        {
+          "id": "org-details",
+          "url": "/v2/registration/org-details",
+          "label": "Upload organisation details",
+          "note": "Members' organisation CSV",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Upload file\")",
+              "to": "loading-errors",
+              "label": "Upload file"
+            }
+          ]
+        },
+        {
+          "id": "loading-errors",
+          "url": "/v2/registration/loading-errors",
+          "label": "Checking the file",
+          "note": "Automatic",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "org-details-errors",
+              "style": "dashed",
+              "label": "File checked"
+            }
+          ]
+        },
+        {
+          "id": "org-details-errors",
+          "url": "/v2/registration/org-details-errors",
+          "label": "Organisation details — errors found",
+          "note": "Download error report, fix, re-upload",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "loading-success",
+              "label": "Re-upload & continue"
+            }
+          ]
+        },
+        {
+          "id": "loading-success",
+          "url": "/v2/registration/loading-success",
+          "label": "Uploading organisation details",
+          "note": "Automatic",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "org-details-success",
+              "style": "dashed",
+              "label": "Uploaded"
+            }
+          ]
+        },
+        {
+          "id": "org-details-success",
+          "url": "/v2/registration/org-details-success",
+          "label": "Organisation details uploaded",
+          "note": "Confirmation",
+          "maxHeight": 1000,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "brand-details",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "brand-details",
+          "url": "/v2/registration/brand-details",
+          "label": "Upload brand details",
+          "note": "Members' brand CSV",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Upload file\")",
+              "to": "loading-brand",
+              "label": "Upload file"
+            }
+          ]
+        },
+        {
+          "id": "loading-brand",
+          "url": "/v2/registration/loading-brand",
+          "label": "Uploading brand details",
+          "note": "Automatic",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "brand-success",
+              "style": "dashed",
+              "label": "Uploaded"
+            }
+          ]
+        },
+        {
+          "id": "brand-success",
+          "url": "/v2/registration/brand-success",
+          "label": "Brand details uploaded",
+          "note": "Confirmation",
+          "maxHeight": 1000,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "partner-details",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "partner-details",
+          "url": "/v2/registration/partner-details",
+          "label": "Upload partner details",
+          "note": "Members' partner CSV",
+          "maxHeight": 1100,
+          "next": [
+            {
+              "click": "button:has-text(\"Upload file\")",
+              "to": "loading-partner",
+              "label": "Upload file"
+            }
+          ]
+        },
+        {
+          "id": "loading-partner",
+          "url": "/v2/registration/loading-partner",
+          "label": "Uploading partner details",
+          "note": "Automatic",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "partner-success",
+              "style": "dashed",
+              "label": "Uploaded"
+            }
+          ]
+        },
+        {
+          "id": "partner-success",
+          "url": "/v2/registration/partner-success",
+          "label": "Partner details uploaded",
+          "note": "Confirmation",
+          "maxHeight": 1000,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "summary",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "url": "/v2/registration/summary-of-uploads",
+          "label": "Submit members' details",
+          "note": "Confirm and submit the uploaded data",
+          "maxHeight": 1300,
+          "setup": [
+            {
+              "check": "input[value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "to": "task-list-2",
+              "style": "dashed",
+              "label": "Yes, I'd like to submit"
+            }
+          ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/v2/registration/task-list-2",
+          "label": "Registration steps",
+          "note": "Members' data submitted — pending",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "a:has-text(\"Return to register your members\")",
+              "to": "register-pending",
+              "label": "Return to register your members"
+            }
+          ]
+        },
+        {
+          "id": "register-pending",
+          "url": "/v2/registration/index-pending",
+          "label": "Register your members",
+          "note": "Registration now in progress",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a:has-text(\"Small producer 2026 registration\")",
+              "to": "task-list-3",
+              "label": "Small producer 2026 registration"
+            }
+          ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/v2/registration/task-list-3",
+          "label": "Registration steps",
+          "note": "View registration fee — Not started",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "a:has-text(\"View registration fee\")",
+              "to": "reg-fee",
+              "label": "View registration fee"
+            }
+          ]
+        },
+        {
+          "id": "reg-fee",
+          "url": "/v2/registration/reg-fee",
+          "label": "Registration fee due",
+          "note": "The amount to pay",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "how-to-pay",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "how-to-pay",
+          "url": "/v2/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "note": "Payment method",
+          "setup": [
+            {
+              "check": "input[value=\"transfer\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "pay-bank-transfer",
+              "label": "By bank transfer"
+            }
+          ]
+        },
+        {
+          "id": "pay-bank-transfer",
+          "url": "/v2/registration/pay-bank-transfer",
+          "label": "Pay by bank transfer",
+          "note": "Bank account details to pay to",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "task-list-4",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/v2/registration/task-list-4",
+          "label": "Registration steps",
+          "note": "Fee paid — application can now be submitted",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "a:has-text(\"Submit registration application\")",
+              "to": "submit-registration",
+              "label": "Submit registration application"
+            }
+          ]
+        },
+        {
+          "id": "submit-registration",
+          "url": "/v2/registration/submit-registration",
+          "label": "Submit registration application",
+          "note": "Final declaration",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "button:has-text(\"Submit registration application\")",
+              "to": "confirmation",
+              "label": "Submit registration application"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/v2/registration/application-confirmation",
+          "label": "Application submitted",
+          "note": "Confirmation",
+          "maxHeight": 1000
+        }
       ]
     }
   ]
