@@ -52,7 +52,12 @@ router.use(function (request, response, next) {
   const isCso = role === 'cso'
   set('reg-is-cso', isCso)
   set('reg-org-name', isCso ? 'COMPLIANCE LTD' : 'PRODUCER LIMITED')
-  set('reg-caption', 'Small producer 2026 registration')
+  // Registration year — passed in on entry (?year=2027), persisted to session so
+  // the caption shows the right date on every reused screen. Default 2026.
+  if (request.query.year === '2026' || request.query.year === '2027') { data['reg-year'] = request.query.year }
+  const regYear = data['reg-year'] || '2026'
+  set('reg-year', regYear)
+  set('reg-caption', 'Small producer ' + regYear + ' registration')
   // Hub / wording differences between the two journeys
   set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
