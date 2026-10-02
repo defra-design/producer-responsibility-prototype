@@ -1,0 +1,42 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Where in the UK is the subsidiary based? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-0/subsidiaries/add/confirm" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="check-answers">
+      {{ govukRadios({
+        name: "subsidiary-nation",
+        fieldset: {
+          legend: {
+            text: "Where in the UK is the subsidiary based?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Choose the nation where the subsidiary is based." },
+        items: [
+          { value: "England", text: "England", checked: true if data['subsidiary-nation'] === "England" },
+          { value: "Scotland", text: "Scotland", checked: true if data['subsidiary-nation'] === "Scotland" },
+          { value: "Wales", text: "Wales", checked: true if data['subsidiary-nation'] === "Wales" },
+          { value: "Northern Ireland", text: "Northern Ireland", checked: true if data['subsidiary-nation'] === "Northern Ireland" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

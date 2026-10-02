@@ -162,6 +162,27 @@ router.get('/compliance-scheme/dashboard', function (request, response) {
 })
 
 // ---------------------------------------------------------------------------
+// Subsidiaries (shared producer + CSO) — add a single subsidiary, or upload a CSV
+// ---------------------------------------------------------------------------
+router.get('/subsidiaries', function (request, response) {
+  return response.render(version + '/subsidiaries/index')
+})
+
+// CSV upload result: Yes = upload again, No = back to list — both land on the page
+router.post('/subsidiaries/warnings-answer', function (request, response) {
+  return response.redirect('/' + version + '/subsidiaries')
+})
+
+// Render any subsidiaries journey view (GET and the linear form POSTs); 404 falls through
+router.all(/^\/subsidiaries\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/subsidiaries/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+// ---------------------------------------------------------------------------
 // Compliance scheme — view and remove scheme members
 // ---------------------------------------------------------------------------
 const SCHEME_NAME = 'CS_GENERATED_8790392_England'   // scheme registration code (member detail)
