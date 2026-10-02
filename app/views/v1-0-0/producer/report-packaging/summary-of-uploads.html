@@ -1,0 +1,91 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Confirm packaging data file – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% set fileUploadedBannerHtml %}
+      <p class="govuk-notification-banner__heading">Your file has 2 data advisories</p>
+      <p class="govuk-body">If you've checked your data and its correct, you can add supporting comments before you submit.</p>
+    {% endset %}
+    {{ govukNotificationBanner({
+      titleText: "File uploaded",
+      html: fileUploadedBannerHtml
+    }) }}
+
+    <h1 class="govuk-heading-l">
+      Submit packaging data file
+    </h1>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">packaging_report_2026.csv</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp"></time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+
+    {% set packagingAdvisories = [
+      'reported material weight exceeds the small producer threshold',
+      'household drink container units are lower than expected'
+    ] %}
+
+    {% set advisoryHintHtml %}
+    Your submission has advisories:
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+        {% for advisory in packagingAdvisories %}
+          <li>{{ advisory }}</li>
+        {% endfor %}
+      </ul>
+      You can use this section to explain these, or add any other information for the regulator.
+    {% endset %}
+
+    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+    <form action="summary-of-uploads-answer" method="post">
+      {{ govukCharacterCount({
+        name: "additional-information-for-regulator",
+        id: "additional-information-for-regulator",
+        maxlength: 500,
+        label: {
+          text: "Additional comments for the regulator (optional)",
+          classes: "govuk-label--m"
+        },
+        hint: {
+          html: advisoryHintHtml
+        },
+        rows: 5,
+        value: data['additional-information-for-regulator']
+      }) }}
+
+      {{ govukButton({
+        text: "Submit packaging data file",
+        classes: "govuk-!-margin-right-4"
+      }) }}
+      {{ govukButton({
+        text: "Cancel",
+        classes: "govuk-button--secondary",
+        href: "/v1-0-0/producer/report-packaging/packaging-report-upload"
+      }) }}
+    </form>
+  </div>
+</div>
+
+{% endblock %}

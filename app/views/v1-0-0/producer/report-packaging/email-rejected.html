@@ -1,0 +1,39 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% block pageTitle %}
+  Your packaging data submission has been rejected – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-0" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">You’ve received an email</h1>
+    <p class="govuk-body">The environmental regulator has reviewed your packaging data. Sign in to your account to continue.</p>
+
+    <span class="govuk-caption-m">Department for Environment, Food &amp; Rural Affairs</span>
+    <h2 class="govuk-heading-m">Your packaging data submission has been rejected</h2>
+
+    <p class="govuk-body">Dear Adele Smith,</p>
+    <p class="govuk-body">Your organisation number is: 100 220</p>
+    <p class="govuk-body">The environmental regulator has rejected your packaging data submission for the following period:</p>
+    <p class="govuk-body">July to December 2023</p>
+
+    {{ govukInsetText({ html: '<p class="govuk-body">This submission was rejected because:</p><p class="govuk-body govuk-!-margin-bottom-0">There appears to be missing data</p>' }) }}
+
+    <p class="govuk-body"><strong>You will need to resubmit your packaging data.</strong></p>
+
+    <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+
+    {{ govukButton({ text: "Sign in to your account", href: "/v1-0-0/sign-in" }) }}
+  </div>
+</div>
+{% endblock %}

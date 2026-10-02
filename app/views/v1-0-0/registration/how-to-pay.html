@@ -1,0 +1,68 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  {% if data.howToPayError %}Error: {% endif %}How to pay your registration fee – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data.howToPayError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select how you want to pay your registration fee",
+            href: "#howToPay"
+          }
+        ]
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+
+    <form action="/v1-0-0/pay-form" method="post" novalidate>
+
+        {{ govukRadios({
+          name: "howToPay",
+          errorMessage: { text: "Select how you want to pay your registration fee" } if data.howToPayError,
+          fieldset: {
+            legend: {
+              text: "Choose how to pay your registration fee",
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l",
+              html: ""
+            }
+          },
+          items: [
+            {
+              value: "transfer",
+              text: "By bank transfer"
+            },
+            {
+              value: "online",
+              text: "Online"
+            },
+            {
+              value: "phone",
+              text: "By phone"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

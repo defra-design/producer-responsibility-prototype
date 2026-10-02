@@ -1,0 +1,57 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% set mainClasses = "govuk-main-wrapper--l" %}
+
+{% block pageTitle %}
+  Packaging data submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({
+      titleText: "2025 packaging report submitted",
+      html: "July to December (2025-H2)"
+    }) }}
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">
+      We’ve sent your application to the regulator for approval.They will contact you if they need more information.
+    </p>
+    <p class="govuk-body">
+      You can <a class="govuk-link" href="{{ "/v1-0-0/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-0/producer/dashboard" }}">view the status of your packaging report</a> from your dashboard.
+    </p>
+    <p class="govuk-body">The regulator will need to approve your report before you can manage your obligations or view your waste disposal fees.</p>
+
+    {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+    {% set obligationsInsetHtml %}
+      <h2 class="govuk-heading-s">Understanding your packaging obligations</h2>
+      <p class="govuk-body">
+        Based on the data you've uploaded, we can <a class="govuk-link" href="#">estimate your packaging obligations</a>.
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        Find out more about <a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noopener noreferrer">packaging recycling notes (opens in new tab)</a>.
+      </p>
+    {% endset %}
+    {{ govukInsetText({
+      html: obligationsInsetHtml
+    }) }}
+
+    <p class="govuk-body">
+      <a href="#" class="govuk-link">What did you think of this service?</a> (takes 30 seconds)
+    </p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "/v1-0-0/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-0/producer/dashboard"
+    }) }}
+  </div>
+</div>
+{% endblock %}

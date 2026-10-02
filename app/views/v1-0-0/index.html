@@ -1,0 +1,89 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+  Who is using this service? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: 'Replatforming prototype — CDP v1.0.0 · work in progress, scope to be defined'
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-user-type'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: "Select who is using this service", href: "#user-type" }
+        ]
+      }) }}
+    {% endif %}
+
+    <form method="post" action="/v1-0-0/setup" novalidate>
+
+      {% set pomStatusRadios %}
+        {{ govukRadios({
+          idPrefix: "pom-status",
+          name: "pom-status",
+          fieldset: {
+            legend: {
+              text: "Packaging data submission status",
+              classes: "govuk-fieldset__legend--s"
+            }
+          },
+          hint: { text: "Sets the regulator response shown for the July to December 2023 report." },
+          items: [
+            { value: "none", text: "No submission yet", checked: true if (data['pom-status'] === "none" or not data['pom-status']) },
+            { value: "accepted", text: "Submission accepted by regulator", checked: true if data['pom-status'] === "accepted" },
+            { value: "rejected", text: "Submission rejected by regulator", checked: true if data['pom-status'] === "rejected" }
+          ]
+        }) }}
+      {% endset %}
+
+      {{ govukRadios({
+        idPrefix: "user-type",
+        name: "user-type",
+        fieldset: {
+          legend: {
+            text: "Who is using this service?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "This sets up the journey for your organisation type."
+        },
+        errorMessage: { text: "Select who is using this service" } if data['error-user-type'],
+        items: [
+          {
+            value: "producer",
+            text: "Producer",
+            hint: { text: "A business that supplies or imports packaging." },
+            checked: true if data['user-type'] === "producer",
+            conditional: { html: pomStatusRadios }
+          },
+          {
+            value: "compliance-scheme",
+            text: "Compliance scheme",
+            hint: { text: "An organisation that reports on behalf of its members." },
+            checked: true if data['user-type'] === "compliance-scheme"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

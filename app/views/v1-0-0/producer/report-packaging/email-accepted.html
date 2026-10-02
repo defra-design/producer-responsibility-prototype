@@ -1,0 +1,45 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% block pageTitle %}
+  Your packaging data submission has been accepted – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-0" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">You’ve received an email</h1>
+    <p class="govuk-body">The environmental regulator has reviewed your packaging data. Sign in to your account to continue.</p>
+
+    <span class="govuk-caption-m">Department for Environment, Food &amp; Rural Affairs</span>
+    <h2 class="govuk-heading-m">Your packaging data submission has been accepted</h2>
+
+    <p class="govuk-body">Dear Tom Bond,</p>
+    <p class="govuk-body">Your organisation number is: 100 220</p>
+    <p class="govuk-body">The environmental regulator has accepted your packaging data submission for the following period:</p>
+    <p class="govuk-body">July to December 2023</p>
+    <p class="govuk-body">This does not mean the data is correct or accurate. It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.</p>
+
+    <h3 class="govuk-heading-s">What happens next</h3>
+    <p class="govuk-body">You must resubmit your data if:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>something changes</li>
+      <li>you’ve submitted inaccurate or incorrect data</li>
+    </ul>
+    <p class="govuk-body">You may have to resubmit your data if the environmental regulator finds you’ve submitted inaccurate or incorrect data.</p>
+    <p class="govuk-body">Your fees may change if you have to resubmit your data.</p>
+
+    <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+
+    {{ govukButton({ text: "Sign in to your account", href: "/v1-0-0/sign-in" }) }}
+  </div>
+</div>
+{% endblock %}

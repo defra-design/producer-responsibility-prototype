@@ -1,0 +1,285 @@
+//
+// v1-0-0 (CDP version 1) — Replatforming prototype
+//
+// A fresh top-level journey built on the replatformed service. It opens with a
+// setup screen where the user chooses their user type (Producer or Compliance
+// scheme); the choice is stored in session and routes them to the matching start
+// page. Earlier versions (/v2, /3r, /testing …) are untouched.
+//
+// The registration journey under /v1-0-0/registration/ is SHARED by both user types.
+// Content varies by "role" (producer | cso), which is passed in via the URL
+// (e.g. ?role=cso) on entry, persisted to the session so it survives the
+// multi-page POST flow, and exposed to the views as derived display variables.
+//
+
+const version = 'v1-0-0'
+const express = require('express')
+// Plain router so it is mounted ONLY at /v1-0-0 (by app/routes.js). Using the kit's
+// setupRouter() would also auto-mount it at the site root, so its bare "/" route
+// would hijack the prototype home page.
+const router = express.Router()
+
+function isValidationEnabled (request) {
+  return request.session.data['errorValidation'] === 'on'
+}
+
+// ---------------------------------------------------------------------------
+// Role resolution — thread the chosen user type through the shared journey.
+// ---------------------------------------------------------------------------
+// Priority: explicit ?role= in the URL  >  the user type chosen at setup.
+// Once resolved it is stored in session.data so later pages (reached by form
+// POST redirects, which drop query strings) keep the same role, and derived
+// display values are pre-computed so the views can stay simple.
+router.use(function (request, response, next) {
+  const data = request.session.data
+  // The kit snapshots res.locals.data from the session BEFORE this middleware
+  // runs, so write every derived value to BOTH the session (to persist across
+  // the POST-redirect flow) and res.locals.data (so this render sees it).
+  response.locals.data = response.locals.data || {}
+  const set = function (key, value) { data[key] = value; response.locals.data[key] = value }
+
+  // Remember which reporting period the user started (from ?period= on "Start now")
+  if (request.query.period) { data['report-period'] = request.query.period }
+
+  let role = request.query.role
+  if (role === 'producer' || role === 'cso') {
+    set('reg-role', role)
+  } else if (!data['reg-role'] && data['user-type']) {
+    set('reg-role', data['user-type'] === 'compliance-scheme' ? 'cso' : 'producer')
+  }
+
+  role = data['reg-role'] || 'producer'
+  const isCso = role === 'cso'
+  set('reg-is-cso', isCso)
+  set('reg-org-name', isCso ? 'COMPLIANCE LTD' : 'PRODUCER LIMITED')
+  set('reg-caption', 'Small producer 2026 registration')
+  // Hub / wording differences between the two journeys
+  set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
+  set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
+  set('reg-return-text', isCso ? 'Return to register your members' : 'Return to registration')
+
+  next()
+})
+
+// Setup screen — choose user type
+router.get('/', function (request, response) {
+  return response.render(version + '/index')
+})
+
+router.post('/setup', function (request, response) {
+  const userType = request.session.data['user-type']
+
+  if (isValidationEnabled(request) && !userType) {
+    request.session.data['error-user-type'] = true
+    return response.redirect('/' + version)
+  }
+  request.session.data['error-user-type'] = false
+
+  if (userType === 'compliance-scheme') {
+    return response.redirect('/' + version + '/compliance-scheme/dashboard')
+  }
+  // Producer — if a regulator response was chosen, show that email first (for context)
+  const status = request.session.data['pom-status']
+  if (status === 'accepted') {
+    return response.redirect('/' + version + '/producer/report-packaging/email-accepted')
+  }
+  if (status === 'rejected') {
+    return response.redirect('/' + version + '/producer/report-packaging/email-rejected')
+  }
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+
+// Sign in — reached from the regulator email; signs the user in to their dashboard
+router.get('/sign-in', function (request, response) {
+  return response.render(version + '/sign-in')
+})
+
+router.post('/sign-in', function (request, response) {
+  const data = request.session.data
+  const dash = (data['reg-is-cso'] || data['user-type'] === 'compliance-scheme')
+    ? '/compliance-scheme/dashboard'
+    : '/producer/dashboard'
+  return response.redirect('/' + version + dash)
+})
+
+// User-type start pages
+router.get('/producer/dashboard', function (request, response) {
+  return response.render(version + '/producer/dashboard')
+})
+
+// Report packaging data — landing page. "Start now" enters the v1-0-0 upload journey
+// below (copied from the 3r v2 file-upload journey, now standalone in v1-0-0).
+router.get('/producer/report-packaging', function (request, response) {
+  return response.render(version + '/producer/report-packaging')
+})
+
+// Upload journey POST handlers
+router.post('/producer/report-packaging/packaging-report-upload-answer', function (request, response) {
+  return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
+})
+
+router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
+  const data = request.session.data
+  data['packaging-data-submitted'] = true
+  const now = new Date()
+  data['packaging-data-submitted-date'] =
+    now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
+  // Record the completed reporting period so the landing page shows it submitted
+  const submitted = data['submitted-periods'] || []
+  const period = data['report-period']
+  if (period && submitted.indexOf(period) === -1) { submitted.push(period) }
+  data['submitted-periods'] = submitted
+  return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
+// Resubmit (rejected/accepted replacement) final submit — records 2023-H2 as
+// submitted and clears the regulator status so the landing updates.
+router.post('/producer/report-packaging/check-and-submit-answer', function (request, response) {
+  const data = request.session.data
+  data['packaging-data-submitted'] = true
+  const now = new Date()
+  data['packaging-data-submitted-date'] =
+    now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
+  data['report-period'] = '2023-H2'
+  const submitted = data['submitted-periods'] || []
+  if (submitted.indexOf('2023-H2') === -1) { submitted.push('2023-H2') }
+  data['submitted-periods'] = submitted
+  data['pom-status'] = 'none'   // regulator status resolved by the resubmission
+  return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
+// Render any report-packaging journey view (GET); falls through if none exists.
+router.get(/^\/producer\/report-packaging\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/producer/report-packaging/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+router.get('/compliance-scheme/dashboard', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard')
+})
+
+// ---------------------------------------------------------------------------
+// Compliance scheme — view and remove scheme members
+// ---------------------------------------------------------------------------
+const SCHEME_NAME = 'CS_GENERATED_8790392_England'   // scheme registration code (member detail)
+const SCHEME_DISPLAY = 'COMPLIANCE LTD'               // friendly scheme name (list heading)
+const SCHEME_MEMBERS = [
+  { id: '153690', name: 'STRANGE LTD', orgId: '153 690', nation: 'England', ch: '13592471' },
+  { id: '126675', name: 'GREENFIELD FOODS LTD', orgId: '126 675', nation: 'England', ch: '12894733' },
+  { id: '118402', name: 'NORTHGATE RETAIL LTD', orgId: '118 402', nation: 'England', ch: '09823417' }
+]
+function activeMembers (request) {
+  const removed = request.session.data['removed-members'] || []
+  return SCHEME_MEMBERS.filter(function (m) { return removed.indexOf(m.id) === -1 })
+}
+function findMember (id) {
+  return SCHEME_MEMBERS.find(function (m) { return m.id === id })
+}
+
+// Members list (with a basic name/ID search)
+router.get('/compliance-scheme/members', function (request, response) {
+  const q = (request.query.q || '').trim().toLowerCase()
+  let members = activeMembers(request)
+  if (q) {
+    const qDigits = q.replace(/\s/g, '')
+    members = members.filter(function (m) {
+      return m.name.toLowerCase().indexOf(q) !== -1 ||
+        m.orgId.replace(/\s/g, '').indexOf(qDigits) !== -1
+    })
+  }
+  return response.render(version + '/compliance-scheme/members/list', {
+    schemeName: SCHEME_DISPLAY,
+    members: members,
+    totalLinked: activeMembers(request).length,
+    searchQuery: request.query.q || ''
+  })
+})
+
+// Remove — confirm (GET) then apply (POST) — defined before :id so it is not shadowed
+router.get('/compliance-scheme/members/:id/remove', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/remove', { member: m, schemeName: SCHEME_NAME })
+})
+
+router.post('/compliance-scheme/members/:id/remove', function (request, response) {
+  const removed = request.session.data['removed-members'] || []
+  if (removed.indexOf(request.params.id) === -1) { removed.push(request.params.id) }
+  request.session.data['removed-members'] = removed
+  return response.redirect('/' + version + '/compliance-scheme/members/' + request.params.id + '/removed')
+})
+
+router.get('/compliance-scheme/members/:id/removed', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/removed', { member: m, schemeName: SCHEME_NAME })
+})
+
+// Member detail
+router.get('/compliance-scheme/members/:id', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/detail', { member: m, schemeName: SCHEME_NAME })
+})
+
+// ---------------------------------------------------------------------------
+// Shared registration journey branch handlers (mirrors the v2 POST handlers)
+// ---------------------------------------------------------------------------
+
+// Payment method selection (how-to-pay page)
+router.post('/pay-form', function (request, response) {
+  const howToPay = request.session.data['howToPay']
+
+  if (isValidationEnabled(request) && !howToPay) {
+    request.session.data['howToPayError'] = true
+    return response.redirect('/' + version + '/registration/how-to-pay')
+  }
+  request.session.data['howToPayError'] = false
+
+  if (howToPay === 'transfer') {
+    request.session.data['howToPay'] = ''
+    return response.redirect('/' + version + '/registration/pay-bank-transfer')
+  }
+  if (howToPay === 'online') {
+    request.session.data['howToPay'] = ''
+    return response.redirect('/' + version + '/registration/pay-online')
+  }
+  request.session.data['howToPay'] = ''
+  return response.redirect('/' + version + '/registration/pay-by-phone')
+})
+
+// Submit uploaded organisation files decision (summary-of-uploads page)
+router.post('/submit-org-files', function (request, response) {
+  const submitOrgFiles = request.session.data['submitOrgFiles']
+
+  if (isValidationEnabled(request) && !submitOrgFiles) {
+    request.session.data['submitOrgFilesError'] = true
+    return response.redirect('/' + version + '/registration/summary-of-uploads')
+  }
+  request.session.data['submitOrgFilesError'] = false
+
+  if (submitOrgFiles === 'yes') {
+    request.session.data['submitOrgFiles'] = ''
+    return response.redirect('/' + version + '/registration/declaration')
+  }
+  request.session.data['submitOrgFiles'] = ''
+  return response.redirect('/' + version + '/registration/task-list')
+})
+
+// ---------------------------------------------------------------------------
+// Render any shared registration view, for GET and for the relative-action
+// form POSTs the journey uses (e.g. action="task-list"). Falls through to the
+// next handler if no matching view exists.
+// ---------------------------------------------------------------------------
+router.all(/^\/registration\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/registration/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+module.exports = router

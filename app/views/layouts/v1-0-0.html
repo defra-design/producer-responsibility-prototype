@@ -1,0 +1,30 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "v1-0-0" %}
+{% set version = "v1-0-0" %}
+
+{# Home points at the dashboard for whichever user type was chosen on the setup screen #}
+{% set homeUrl = "/v1-0-0/compliance-scheme/dashboard" if (data['reg-is-cso'] or data['user-type'] == "compliance-scheme") else "/v1-0-0/producer/dashboard" %}
+
+{% block header %}
+
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Report Packaging data",
+    serviceUrl: homeUrl,
+    navigation: [
+      {
+        href: homeUrl,
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "Manage Account"
+      },
+      {
+        href: "/v1-0-0",
+        text: "Sign out"
+      }
+    ]
+  }) }}
+
+{% endblock %}

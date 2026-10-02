@@ -59,6 +59,7 @@ router.get('/flows', (req, res) => {
 
 // Mount version-specific routers with path prefixes
 router.use('/v2', require("./routes/v2.js"));
+router.use('/v1-0-0', require("./routes/v1-0-0.js"));
 router.use('/testing', require("./routes/testing.js"));
 router.use('/3r', require("./routes/3r.js"));
 

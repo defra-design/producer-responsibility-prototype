@@ -1,0 +1,52 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Task list – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+      <h1 class="govuk-heading-l">
+        {{ data['reg-org-name'] }}
+      </h1>
+      <h2 class="app-task-list__section">Registration steps</h2>
+      <ul class="app-task-list__items govuk-!-padding-left-0">
+        <li class="app-task-list__item">
+          <span class="app-task-list__task-name">
+            Submit registration data
+            <p class="govuk-!-margin-bottom-0">You have submitted organisation, brand and partner details</p>
+          </span><strong class="govuk-tag govuk-tag--blue app-task-list__tag" id="contact-information-status">Completed</strong><br>
+          </li>
+          <li class="app-task-list__item">
+            <span class="app-task-list__task-name">
+              <a href="reg-fee" aria-describedby="#" class="#">
+                View registration fee
+              </a>
+              <p class="govuk-!-margin-bottom-0">Registration fee viewed</p></span>
+            <strong class="govuk-tag govuk-tag--blue app-task-list__tag" id="contact-information-status">Completed</strong><br>
+          </li>
+          <li class="app-task-list__item">
+            <span class="app-task-list__task-name">
+              <a href="submit-registration" aria-describedby="#" class="#">
+                Submit registration application
+              </a>
+              <p class="govuk-!-margin-bottom-0">
+                After paying the fee, you can submit your application
+              </p>
+            </span>
+            <strong class="govuk-tag govuk-tag--grey app-task-list__tag" id="contact-information-status">Not started</strong><br>
+          </li>
+        </ul>
+        <p><a href="index-bank-or-phone-transfer.html">{{ data['reg-return-text'] }}</a></p>
+    </div>
+  </div>
+
+{% endblock %}

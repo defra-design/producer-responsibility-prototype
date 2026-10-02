@@ -242,13 +242,38 @@
     </div>-->
     {% endset %}
 
+    {% set replatformingHtml %}
+    <h2 class="govuk-heading-l">Replatforming</h2>
+    <p class="govuk-body">The service rebuilt on the Core Delivery Platform (CDP).</p>
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "v1.0.0",
+        classes: "govuk-tag--green"
+      }) }}
+      {{ govukTag({
+        text: "Work in progress",
+        classes: "govuk-tag--yellow"
+      }) }}
+      CDP version 1
+    </h3>
+    <p class="govuk-body">Version 1.0.0 is CDP (Core Delivery Platform) version 1. It starts with a setup screen to choose your user type (Producer or Compliance scheme).</p>
+    <div class="govuk-inset-text">This version is a work in progress. Its scope is yet to be defined.</div>
+    <p class="govuk-hint">Last updated: October 2026</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a class="govuk-link" href="/v1-0-0">Start the replatforming prototype (v1.0.0)</a>
+      </li>
+    </ul>
+    {% endset %}
+
     {{ govukTabs({
       items: [
         {
-          label: "Azure",
-          id: "r17",
+          label: "Replatforming",
+          id: "replatforming",
           panel: {
-            html: r17Html
+            html: replatformingHtml
           }
         },
         {
@@ -256,6 +281,13 @@
           id: "three-rs",
           panel: {
             html: threeRsHtml
+          }
+        },
+        {
+          label: "Azure",
+          id: "r17",
+          panel: {
+            html: r17Html
           }
         }
       ]

@@ -11,6 +11,9 @@
 
   function getPomJourneyBase () {
     var path = window.location.pathname || ''
+    if (path.indexOf('/v1-0-0/producer/report-packaging') === 0) {
+      return '/v1-0-0/producer/report-packaging'
+    }
     if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
       return '/3r/pom/file-upload/v2'
     }

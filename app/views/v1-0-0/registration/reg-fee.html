@@ -1,0 +1,108 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Registration fee due – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% set feeTotal = "£28,156.00" if data['reg-is-cso'] else "£11,599.00" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+    <h1 class="govuk-heading-l">
+      Registration fee due
+    </h1>
+    <p class="govuk-body">A registration fee of <strong>{{ feeTotal }}</strong> is due.</p>
+    {% if data['reg-is-cso'] %}
+      <p class="govuk-body">Registration fees are calculated from the information you have supplied for each of your members.</p>
+    {% else %}
+      <p class="govuk-body">Registration fees are calculated from the information you have supplied.</p>
+    {% endif %}
+    <p class="govuk-body"><a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" class="govuk-link" rel="noreferrer noopener" target="_blank">More about extended producer responsibility (EPR) fees and charges</a>.</p>
+    <div class="govuk-width-container govuk-!-margin-top-7 govuk-!-margin-bottom-7">
+      <table class="govuk-table govuk-table--small-text-until-tablet govuk-!-margin-top-6">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Items</th>
+            <th scope="col" class="govuk-table__header govuk-!-padding-left-2">Description</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+        {% if data['reg-is-cso'] %}
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">EPR small producer</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">4 scheme members</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,784.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Online marketplaces</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">2</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£5,770.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Late submissions</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">4</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,048.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Subsidiaries
+              <p class="govuk-body-s govuk-!-margin-top-1 govuk-!-margin-bottom-0">The amount includes subsidiary EPR fees and any subsidiary online marketplace registrations.</p>
+            </th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">6</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£17,554.00</td>
+          </tr>
+        {% else %}
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">EPR small producer</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£1,303.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Online marketplaces</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,885.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Late submissions</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£386.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Subsidiaries</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">6</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£4,140.00</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Subsidiary online marketplaces</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2">1</td>
+            <td class="govuk-table__cell govuk-table__header--numeric">£2,885.00</td>
+          </tr>
+        {% endif %}
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Sub-total</th>
+            <td class="govuk-table__cell govuk-!-padding-left-2"></td>
+            <td class="govuk-table__cell govuk-table__header--numeric">{{ feeTotal }}</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <th scope="row" class="govuk-table__header">Total outstanding</th>
+            <td class="govuk-table__cell"></td>
+            <td class="govuk-table__header govuk-table__header--numeric">{{ feeTotal }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <form method="POST" action="fee-handled-by-fss">
+      <button class="govuk-button">Continue</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

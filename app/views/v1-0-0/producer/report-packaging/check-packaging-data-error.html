@@ -1,0 +1,239 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% set packagingErrors = [
+  {
+    message: 'Packaging material is required',
+    row: 3,
+    column: 'packaging_material',
+    summary: 'Add a packaging material code',
+    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
+  },
+  {
+    message: 'Packaging weight must be a number',
+    row: 5,
+    column: 'packaging_material_weight',
+    summary: 'Enter weight as a whole number',
+    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
+  },
+  {
+    message: 'Packaging activity is required',
+    row: 7,
+    column: 'packaging_activity',
+    summary: 'Add a packaging activity code',
+    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
+  }
+] %}
+
+{% set packagingAdvisories = [
+  {
+    message: 'Reported material weight exceeds the small producer threshold',
+    column: 'packaging_material_weight',
+    summary: 'Check your total reported weight',
+    answer: 'If the weight is correct, you will need to update your registration details. If it is wrong, correct the weights in your file before you reupload.'
+  },
+  {
+    message: 'Household drink container units are lower than expected',
+    column: 'packaging_material_units',
+    summary: 'Check drink container unit totals',
+    answer: 'Compared with your previous year’s data, household drink container units look low. Confirm the figures are correct before you reupload.'
+  }
+] %}
+
+{% block pageTitle %}
+  Error: Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+{% from "3r/includes/ai-alert.njk" import aiAlert %}
+
+{% set errorCount = packagingErrors | length %}
+{% set advisoryCount = packagingAdvisories | length %}
+{% set csvFilename = '2026-packaging-data.csv' %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging data</h1>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <div class="govuk-inset-text">
+      <h2 class="govuk-heading-m">{{ errorCount }} packaging data errors</h2>
+      <p class="govuk-body">Errors must be fixed before you can submit your file.</p>
+    </div>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Row</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for error in packagingErrors %}
+        <tr class="govuk-table__row" id="error-{{ loop.index }}">
+          <td class="govuk-table__cell">{{ error.message }}</td>
+          <td class="govuk-table__cell">{{ error.row }}</td>
+          <td class="govuk-table__cell">{{ error.column }}</td>
+          <td class="govuk-table__cell">
+            {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="govuk-inset-text govuk-!-margin-top-8">
+      <h2 class="govuk-heading-m">{{ advisoryCount }} packaging data advisories</h2>
+      <p class="govuk-body">Advisories do not stop your file from being submitted. You should check all advisories before you continue. If the data is correct you can provide an explanation with the file submission.</p>
+    </div>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Advisory</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">What to check</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for advisory in packagingAdvisories %}
+        <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
+          <td class="govuk-table__cell">{{ advisory.message }}</td>
+          <td class="govuk-table__cell">{{ advisory.column }}</td>
+          <td class="govuk-table__cell">
+            <div role="note" aria-labelledby="ai-advisory-{{ loop.index }}">
+              <p class="govuk-body govuk-!-margin-bottom-1" id="ai-advisory-{{ loop.index }}"><strong>{{ advisory.summary }}</strong></p>
+              <p class="govuk-body govuk-!-margin-bottom-0">{{ advisory.answer }}</p>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {{ govukButton({
+      text: "Download error file",
+      classes: "govuk-button--secondary govuk-!-margin-top-4",
+      href: "/3r/pom/default-packaging-data.csv",
+      attributes: {
+        download: ""
+      }
+    }) }}
+
+    <p class="govuk-!-margin-top-6">
+      {{ govukButton({
+        text: "Continue",
+        href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
+        attributes: {
+          id: "continue-after-errors"
+        }
+      }) }}
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Seed pomFixErrors so "Fix one by one" shows questions matching the 3 reported errors:
+  // 1. packaging_material, Row 3  2. packaging_material_weight, Row 5  3. packaging_activity, Row 7
+  var STORAGE_KEY = 'pomUploadedCsvData'
+  var FIX_ERRORS_KEY = 'pomFixErrors'
+  var HEADER_LABELS = {
+    packaging_material: 'Packaging material',
+    packaging_material_weight: 'Weight (kg)',
+    packaging_activity: 'Packaging activity'
+  }
+  var reported = [
+    { headerKey: 'packaging_material', rowIndex: 2, rowDisplay: 3, errorMessage: 'Invalid value' },
+    { headerKey: 'packaging_material_weight', rowIndex: 4, rowDisplay: 5, errorMessage: 'Weight must be a number' },
+    { headerKey: 'packaging_activity', rowIndex: 6, rowDisplay: 7, errorMessage: 'Missing required value' }
+  ]
+  var data = { headers: [], rows: [], filename: '' }
+  try {
+    var raw = sessionStorage.getItem(STORAGE_KEY)
+    if (raw) data = JSON.parse(raw)
+  } catch (e) {}
+  var headers = data.headers || []
+  var rows = data.rows || []
+  var pomFixErrors = reported.map(function (r, idx) {
+    var headerIndex = headers.indexOf(r.headerKey)
+    if (headerIndex === -1) headerIndex = 0
+    var currentValue
+    if (idx === 0) {
+      currentValue = 'X'
+    } else if (r.headerKey === 'packaging_material_weight') {
+      currentValue = '15O0'
+    } else if (r.headerKey === 'packaging_activity') {
+      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : ''
+    } else {
+      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : 'X'
+    }
+    return {
+      headerKey: r.headerKey,
+      headerLabel: HEADER_LABELS[r.headerKey] || r.headerKey.replace(/_/g, ' '),
+      rowIndex: r.rowIndex,
+      headerIndex: headerIndex,
+      typeLabel: 'Item ' + r.rowDisplay,
+      currentValue: currentValue,
+      errorMessage: r.errorMessage
+    }
+  })
+  try {
+    sessionStorage.setItem(FIX_ERRORS_KEY, JSON.stringify(pomFixErrors))
+  } catch (e) {}
+})()
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var continueLink = document.getElementById('continue-after-errors')
+    if (continueLink) {
+      continueLink.addEventListener('click', function () {
+        try {
+          sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
+        } catch (e) {}
+      })
+    }
+
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('check-packaging-data-heading')
+      if (heading) heading.textContent = 'Check packaging data'
+    }
+  })
+</script>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="application/json" id="chatbot-fix-responses">
+    {{ packagingErrors | dump | safe }}
+  </script>
+{% endblock %}
