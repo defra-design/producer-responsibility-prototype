@@ -167,6 +167,27 @@ router.get('/compliance-scheme/dashboard', function (request, response) {
 })
 
 // ---------------------------------------------------------------------------
+// Manage recycling obligations (shared producer + CSO)
+// ---------------------------------------------------------------------------
+router.get('/obligations', function (request, response) {
+  return response.render(version + '/obligations/index')
+})
+
+// Year select -> view obligations for the chosen year (future/current/past)
+router.post('/obligations/year', function (request, response) {
+  return response.redirect('/' + version + '/obligations/view')
+})
+
+// Render any obligations journey view (GET + linear form POSTs); 404 falls through
+router.all(/^\/obligations\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/obligations/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+// ---------------------------------------------------------------------------
 // Subsidiaries (shared producer + CSO) — add a single subsidiary, or upload a CSV
 // ---------------------------------------------------------------------------
 router.get('/subsidiaries', function (request, response) {
