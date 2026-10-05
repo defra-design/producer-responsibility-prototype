@@ -99,6 +99,25 @@ router.get('/contents', function (request, response) {
   return response.render(version + '/contents')
 })
 
+// Waste disposal fees — compliance-scheme users see the scheme page;
+// direct producers enter the FSS / PackUK payments service.
+router.get('/fees', function (request, response) {
+  // ?cs=yes|no forces the view (used by the contents page); otherwise use session
+  const cs = request.query.cs
+  const usingCs = cs === 'yes' ? true : (cs === 'no' ? false : request.session.data['using-compliance-scheme'] === 'yes')
+  if (usingCs) {
+    return response.render(version + '/producer/fees-scheme')
+  }
+  return response.render(version + '/fees/landing')
+})
+router.all(/^\/fees\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/fees/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
 // Sign in — reached from the regulator email; signs the user in to their dashboard
 router.get('/sign-in', function (request, response) {
   return response.render(version + '/sign-in')

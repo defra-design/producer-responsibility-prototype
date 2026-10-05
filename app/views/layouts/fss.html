@@ -1,0 +1,25 @@
+{% extends "layouts/main.html" %}
+{% set bodyClasses = "fss" %}
+
+{% block header %}
+  {{ govukHeader() }}
+  {{ govukServiceNavigation({
+    serviceName: "Extended producer responsibilities for packaging",
+    serviceUrl: "/v1-0-0/fees",
+    navigation: [
+      { href: "#", text: "Get help" },
+      { href: "#", text: "Guidance" },
+      { href: "/v1-0-0/fees", text: "Payments", active: true }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+  {% if showBackLink %}
+    {{ govukBackLink({ text: "Back", href: backLinkUrl if backLinkUrl else "javascript:history.back()" }) }}
+  {% endif %}
+{% endblock %}
