@@ -94,6 +94,11 @@ router.post('/setup', function (request, response) {
   return response.redirect('/' + version + '/producer/dashboard')
 })
 
+// Contents — list of the replatforming prototype's key pages
+router.get('/contents', function (request, response) {
+  return response.render(version + '/contents')
+})
+
 // Sign in — reached from the regulator email; signs the user in to their dashboard
 router.get('/sign-in', function (request, response) {
   return response.render(version + '/sign-in')

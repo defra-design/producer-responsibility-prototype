@@ -1,0 +1,47 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Contents – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Replatforming prototype — CDP v1.0.0</span>
+    <h1 class="govuk-heading-xl">Contents</h1>
+    <p class="govuk-body">Key pages in the replatforming prototype. Links include the <code>?role=</code> parameter so the correct user type (producer or compliance scheme) is applied.</p>
+
+    <h2 class="govuk-heading-m">Start</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="/v1-0-0">Set up — choose your user type</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/sign-in">Sign in</a></li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Producer</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="/v1-0-0/producer/dashboard">Producer dashboard (account home)</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/registration/scheme-reg-details?role=producer&year=2026">Register — 2026</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/registration/scheme-reg-details?role=producer&year=2027">Register — 2027</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/producer/report-packaging?role=producer">Report packaging data</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/obligations?role=producer">Manage recycling obligations (certificate of compliance)</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/subsidiaries?role=producer">Subsidiaries</a></li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Compliance scheme</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="/v1-0-0/compliance-scheme/dashboard">Compliance scheme dashboard (account home)</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/registration/index?role=cso">Register your members</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/producer/report-packaging?role=cso">Members' packaging data</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/obligations?role=cso">Manage recycling obligations (statement of compliance)</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/compliance-scheme/members?role=cso">View and remove members</a></li>
+      <li><a class="govuk-link" href="/v1-0-0/subsidiaries?role=cso">Subsidiaries</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
