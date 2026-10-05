@@ -200,7 +200,32 @@ router.post('/producer/report-packaging/check-and-submit-answer', function (requ
   if (submitted.indexOf('2023-H2') === -1) { submitted.push('2023-H2') }
   data['submitted-periods'] = submitted
   data['pom-status'] = 'none'   // regulator status resolved by the resubmission
-  return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+  // Resubmission follows a task list: data done -> view fee + pay -> submit to regulator
+  data['resub-data-done'] = 'yes'
+  data['resub-fee-done'] = ''
+  data['resub-submitted'] = ''
+  return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
+})
+
+// Resubmission fee — payment method choice
+router.post('/producer/report-packaging/resub-pay-form', function (request, response) {
+  const base = '/' + version + '/producer/report-packaging/'
+  const m = request.session.data['resub-pay-method']
+  if (m === 'bank-transfer') { return response.redirect(base + 'resub-pay-bank') }
+  if (m === 'cheque') { return response.redirect(base + 'resub-pay-cheque') }
+  return response.redirect(base + 'resub-pay-card')
+})
+
+// Fee viewed + payment method selected -> task 2 complete, back to the task list
+router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
+  request.session.data['resub-fee-done'] = 'yes'
+  return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
+})
+
+// Submit to the environment regulator -> task 3 complete, confirmation
+router.post('/producer/report-packaging/resub-submit-answer', function (request, response) {
+  request.session.data['resub-submitted'] = 'yes'
+  return response.redirect('/' + version + '/producer/report-packaging/resub-submitted')
 })
 
 // Render any report-packaging journey view (GET); falls through if none exists.
