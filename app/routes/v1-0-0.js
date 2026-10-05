@@ -117,6 +117,32 @@ router.get('/producer/dashboard', function (request, response) {
   return response.render(version + '/producer/dashboard')
 })
 
+// Producer — add a compliance scheme to the account
+router.get('/producer/compliance-scheme/using', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/using')
+})
+router.post('/producer/compliance-scheme/using', function (request, response) {
+  if (request.session.data['using-cs-choice'] === 'yes') {
+    return response.redirect('/' + version + '/producer/compliance-scheme/name')
+  }
+  // No — stay set up to submit own data, back to dashboard
+  request.session.data['using-compliance-scheme'] = 'no'
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+router.get('/producer/compliance-scheme/name', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/name')
+})
+router.post('/producer/compliance-scheme/name', function (request, response) {
+  return response.redirect('/' + version + '/producer/compliance-scheme/confirm')
+})
+router.get('/producer/compliance-scheme/confirm', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/confirm')
+})
+router.post('/producer/compliance-scheme/confirm', function (request, response) {
+  request.session.data['using-compliance-scheme'] = 'yes'
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+
 // Report packaging data — landing page. "Start now" enters the v1-0-0 upload journey
 // below (copied from the 3r v2 file-upload journey, now standalone in v1-0-0).
 router.get('/producer/report-packaging', function (request, response) {

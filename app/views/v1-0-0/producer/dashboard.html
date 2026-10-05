@@ -24,8 +24,13 @@
 
     <div class="govuk-inset-text">
       <p class="govuk-body"><strong>Organisation ID: 100 220</strong></p>
-      <p class="govuk-body">Your account is set up so you can submit your own data</p>
-      <p class="govuk-body"><a class="govuk-link" href="#">Add a compliance scheme to your account</a></p>
+      {% if data['using-compliance-scheme'] == 'yes' and data['compliance-scheme-name'] %}
+        <p class="govuk-body">Compliance scheme: {{ data['compliance-scheme-name'] }}</p>
+        <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/compliance-scheme/using">Change or remove compliance scheme</a></p>
+      {% else %}
+        <p class="govuk-body">Your account is set up so you can submit your own data</p>
+        <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/compliance-scheme/using">Add a compliance scheme to your account</a></p>
+      {% endif %}
     </div>
 
     <div class="govuk-grid-row app-card-row">

@@ -1,0 +1,30 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set schemeName = data['compliance-scheme-name'] if data['compliance-scheme-name'] else "your compliance scheme" %}
+
+{% block pageTitle %}
+  Confirm your choice of compliance scheme – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-0/producer/compliance-scheme/name" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Confirm your choice of compliance scheme</h1>
+
+    <p class="govuk-body">You told us you’ll be using <strong>{{ schemeName }}</strong> as your compliance scheme.</p>
+    <p class="govuk-body">If you selected the wrong compliance scheme, <a class="govuk-link" href="/v1-0-0/producer/compliance-scheme/name">you can go back and change it</a>.</p>
+
+    <form method="post" action="/v1-0-0/producer/compliance-scheme/confirm">
+      {{ govukButton({ text: "Confirm" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
