@@ -1,0 +1,64 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Packaging data resubmission fee due – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-0/producer/dashboard" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Packaging data resubmission fee due</h1>
+
+    <p class="govuk-body">A packaging data resubmission fee of <strong>£430.00</strong> is due.</p>
+    <p class="govuk-body">Resubmission fees are calculated from the information you have supplied.</p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noreferrer noopener">More about extended producer responsibility (EPR) fees and charges</a></p>
+
+    <table class="govuk-table govuk-!-margin-top-6">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Items</th>
+          <th scope="col" class="govuk-table__header">Description</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header" colspan="3">Chargeable items</th>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Packaging data resubmission fee</td>
+          <td class="govuk-table__cell">Packaging data resubmission for 1 members</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">£430.00</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Total chargeable items</th>
+          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>£430.00</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Previous payments received</th>
+          <td class="govuk-table__cell">Total previous payments received by the regulator</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">£0.00</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Total outstanding</th>
+          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>£430.00</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <form method="post" action="/v1-0-0/producer/dashboard">
+      {{ govukButton({ text: "Continue", href: "/v1-0-0/producer/dashboard" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
