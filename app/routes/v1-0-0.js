@@ -80,16 +80,17 @@ router.post('/setup', function (request, response) {
   }
   request.session.data['error-user-type'] = false
 
-  if (userType === 'compliance-scheme') {
-    return response.redirect('/' + version + '/compliance-scheme/dashboard')
-  }
-  // Producer — if a regulator response was chosen, show that email first (for context)
+  // Either user type can have a regulator response — show that email first (for context).
+  // The email's "Sign in" then routes to the correct dashboard by user type.
   const status = request.session.data['pom-status']
   if (status === 'accepted') {
     return response.redirect('/' + version + '/producer/report-packaging/email-accepted')
   }
   if (status === 'rejected') {
     return response.redirect('/' + version + '/producer/report-packaging/email-rejected')
+  }
+  if (userType === 'compliance-scheme') {
+    return response.redirect('/' + version + '/compliance-scheme/dashboard')
   }
   return response.redirect('/' + version + '/producer/dashboard')
 })
