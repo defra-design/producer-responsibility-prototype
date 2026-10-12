@@ -1,0 +1,312 @@
+{
+  "title": "Registration — Submit Data team",
+  "description": "Producer registration journey (focus on the task list), with the compliance-scheme differences shown as a separate lane.",
+  "topic": "registration",
+  "slug": "registration-submit-data-team",
+  "date": "2026-10-07",
+  "scenarios": [
+    {
+      "name": "Producer registration",
+      "description": "From the producer dashboard through the registration task list to a submitted application.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "next": [ { "click": "a:has-text(\"2026 Registration\")", "to": "scheme-reg-details", "label": "2026 Registration" } ]
+        },
+        {
+          "id": "scheme-reg-details",
+          "url": "/v1-0-0/registration/scheme-reg-details",
+          "label": "Registration details",
+          "note": "What you need to do to register",
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "task-list", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list",
+          "url": "/v1-0-0/registration/task-list",
+          "label": "Registration steps",
+          "note": "Task list — nothing submitted yet",
+          "next": [ { "click": "a:has-text(\"Submit registration data\")", "to": "org-details", "label": "Submit registration data" } ]
+        },
+        {
+          "id": "org-details",
+          "url": "/v1-0-0/registration/org-details",
+          "label": "Upload organisation details",
+          "note": "Organisation details CSV",
+          "next": [ { "to": "org-details-errors", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "org-details-errors",
+          "url": "/v1-0-0/registration/org-details-errors",
+          "label": "Organisation details — errors found",
+          "note": "Download report, fix, re-upload",
+          "maxHeight": 1300,
+          "next": [ { "to": "org-details-success", "style": "dashed", "label": "Re-upload" } ]
+        },
+        {
+          "id": "org-details-success",
+          "url": "/v1-0-0/registration/org-details-success",
+          "label": "Organisation details uploaded",
+          "next": [ { "to": "summary-of-uploads", "style": "dashed", "label": "Upload brand and partner details" } ]
+        },
+        {
+          "id": "summary-of-uploads",
+          "url": "/v1-0-0/registration/summary-of-uploads",
+          "label": "Check files and submit",
+          "note": "Organisation, brand and partner files",
+          "maxHeight": 1300,
+          "setup": [ { "check": "input[name=\"submitOrgFiles\"][value=\"yes\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "declaration", "label": "Yes, I'd like to submit" } ]
+        },
+        {
+          "id": "declaration",
+          "url": "/v1-0-0/registration/declaration",
+          "label": "Declaration",
+          "setup": [ { "fill": ["#full-name", "Alex Smith"] } ],
+          "next": [ { "click": "button:has-text(\"Confirm and submit\")", "to": "files-submitted", "label": "Confirm and submit" } ]
+        },
+        {
+          "id": "files-submitted",
+          "url": "/v1-0-0/registration/files-submitted",
+          "label": "Registration data submitted",
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "task-list-3", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list-3",
+          "url": "/v1-0-0/registration/task-list-3",
+          "label": "Registration steps",
+          "note": "Data completed — fee now available",
+          "next": [ { "click": "a:has-text(\"View registration fee\")", "to": "reg-fee", "label": "View registration fee" } ]
+        },
+        {
+          "id": "reg-fee",
+          "url": "/v1-0-0/registration/reg-fee",
+          "label": "Registration fee due",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "how-to-pay", "label": "Continue" } ]
+        },
+        {
+          "id": "how-to-pay",
+          "url": "/v1-0-0/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"howToPay\"][value=\"transfer\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "pay-bank-transfer", "label": "By bank transfer" } ]
+        },
+        {
+          "id": "pay-bank-transfer",
+          "url": "/v1-0-0/registration/pay-bank-transfer",
+          "label": "Pay by bank transfer",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "task-list-4", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list-4",
+          "url": "/v1-0-0/registration/task-list-4",
+          "label": "Registration steps",
+          "note": "Fee done — application can be submitted",
+          "next": [ { "click": "a:has-text(\"Submit registration application\")", "to": "submit-registration", "label": "Submit registration application" } ]
+        },
+        {
+          "id": "submit-registration",
+          "url": "/v1-0-0/registration/submit-registration",
+          "label": "Submit registration application",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Submit registration application\")", "to": "application-confirmation", "label": "Submit registration application" } ]
+        },
+        {
+          "id": "application-confirmation",
+          "url": "/v1-0-0/registration/application-confirmation",
+          "label": "Application submitted"
+        }
+      ]
+    },
+    {
+      "name": "Compliance scheme registration",
+      "description": "The full registration journey from the compliance scheme dashboard — the scheme registers its members (members' wording, per-member fees).",
+      "steps": [
+        {
+          "id": "cso-dashboard",
+          "url": "/v1-0-0/compliance-scheme/dashboard",
+          "label": "Compliance scheme dashboard",
+          "note": "Account home — registers members",
+          "next": [ { "click": "a:has-text(\"Register your members\")", "to": "cso-index", "label": "Register your members" } ]
+        },
+        {
+          "id": "cso-index",
+          "url": "/v1-0-0/registration/index",
+          "label": "Register your members",
+          "note": "Scheme registration hub (not shown to producers)",
+          "next": [ { "click": "a:has-text(\"Small producer 2026 registration\")", "to": "cso-scheme-reg-details", "label": "Small producer 2026 registration" } ]
+        },
+        {
+          "id": "cso-scheme-reg-details",
+          "url": "/v1-0-0/registration/scheme-reg-details",
+          "label": "Scheme registration details",
+          "note": "Compliance scheme name shown",
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-task-list", "label": "Continue" } ]
+        },
+        {
+          "id": "cso-task-list",
+          "url": "/v1-0-0/registration/task-list",
+          "label": "Registration steps",
+          "note": "Task list — returns to \"register your members\"",
+          "next": [ { "click": "a:has-text(\"Submit registration data\")", "to": "cso-org-details", "label": "Submit registration data" } ]
+        },
+        {
+          "id": "cso-org-details",
+          "url": "/v1-0-0/registration/org-details",
+          "label": "Upload members' organisation details",
+          "note": "\"Members'\" wording",
+          "next": [ { "to": "cso-org-details-errors", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "cso-org-details-errors",
+          "url": "/v1-0-0/registration/org-details-errors",
+          "label": "Organisation details — errors found",
+          "note": "Download report, fix, re-upload",
+          "maxHeight": 1300,
+          "next": [ { "to": "cso-org-details-success", "style": "dashed", "label": "Re-upload" } ]
+        },
+        {
+          "id": "cso-org-details-success",
+          "url": "/v1-0-0/registration/org-details-success",
+          "label": "Organisation details uploaded",
+          "next": [ { "to": "cso-summary-of-uploads", "style": "dashed", "label": "Upload brand and partner details" } ]
+        },
+        {
+          "id": "cso-summary-of-uploads",
+          "url": "/v1-0-0/registration/summary-of-uploads",
+          "label": "Check files and submit",
+          "note": "Members' organisation, brand and partner files",
+          "maxHeight": 1300,
+          "setup": [ { "check": "input[name=\"submitOrgFiles\"][value=\"yes\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-declaration", "label": "Yes, I'd like to submit" } ]
+        },
+        {
+          "id": "cso-declaration",
+          "url": "/v1-0-0/registration/declaration",
+          "label": "Declaration",
+          "setup": [ { "fill": ["#full-name", "Alex Smith"] } ],
+          "next": [ { "click": "button:has-text(\"Confirm and submit\")", "to": "cso-files-submitted", "label": "Confirm and submit" } ]
+        },
+        {
+          "id": "cso-files-submitted",
+          "url": "/v1-0-0/registration/files-submitted",
+          "label": "Registration data submitted",
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-task-list-3", "label": "Continue" } ]
+        },
+        {
+          "id": "cso-task-list-3",
+          "url": "/v1-0-0/registration/task-list-3",
+          "label": "Registration steps",
+          "note": "Data completed — fee now available",
+          "next": [ { "click": "a:has-text(\"View registration fee\")", "to": "cso-reg-fee", "label": "View registration fee" } ]
+        },
+        {
+          "id": "cso-reg-fee",
+          "url": "/v1-0-0/registration/reg-fee",
+          "label": "Registration fee due",
+          "note": "Per-member fee (scheme totals)",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-how-to-pay", "label": "Continue" } ]
+        },
+        {
+          "id": "cso-how-to-pay",
+          "url": "/v1-0-0/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"howToPay\"][value=\"transfer\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-pay-bank-transfer", "label": "By bank transfer" } ]
+        },
+        {
+          "id": "cso-pay-bank-transfer",
+          "url": "/v1-0-0/registration/pay-bank-transfer",
+          "label": "Pay by bank transfer",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "cso-task-list-4", "label": "Continue" } ]
+        },
+        {
+          "id": "cso-task-list-4",
+          "url": "/v1-0-0/registration/task-list-4",
+          "label": "Registration steps",
+          "note": "Fee done — application can be submitted",
+          "next": [ { "click": "a:has-text(\"Submit registration application\")", "to": "cso-submit-registration", "label": "Submit registration application" } ]
+        },
+        {
+          "id": "cso-submit-registration",
+          "url": "/v1-0-0/registration/submit-registration",
+          "label": "Submit registration application",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Submit registration application\")", "to": "cso-application-confirmation", "label": "Submit registration application" } ]
+        },
+        {
+          "id": "cso-application-confirmation",
+          "url": "/v1-0-0/registration/application-confirmation",
+          "label": "Application submitted"
+        }
+      ]
+    },
+    {
+      "name": "Registration payment — pay online by card",
+      "description": "The 'Online' path from the how-to-pay screen. (The producer lane above shows the bank transfer path.)",
+      "group": "Registration payment methods",
+      "steps": [
+        {
+          "id": "online-how-to-pay",
+          "url": "/v1-0-0/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"howToPay\"][value=\"online\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "pay-online", "label": "Online" } ]
+        },
+        {
+          "id": "pay-online",
+          "url": "/v1-0-0/registration/pay-online",
+          "label": "Pay online",
+          "note": "Pay now by card",
+          "next": [ { "click": "button:has-text(\"Pay online now\")", "to": "payment-card-details", "label": "Pay online now" } ]
+        },
+        {
+          "id": "payment-card-details",
+          "url": "/v1-0-0/registration/payment-card-details",
+          "label": "Enter card details",
+          "maxHeight": 1400,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "confirm-payment", "label": "Continue" } ]
+        },
+        {
+          "id": "confirm-payment",
+          "url": "/v1-0-0/registration/confirm-payment",
+          "label": "Confirm your payment",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Confirm payment\")", "to": "payment-success", "label": "Confirm payment" } ]
+        },
+        {
+          "id": "payment-success",
+          "url": "/v1-0-0/registration/payment-success",
+          "label": "Payment complete",
+          "note": "Registration fee paid"
+        }
+      ]
+    },
+    {
+      "name": "Registration payment — pay by phone",
+      "description": "The 'By phone' path from the how-to-pay screen.",
+      "group": "Registration payment methods",
+      "steps": [
+        {
+          "id": "phone-how-to-pay",
+          "url": "/v1-0-0/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"howToPay\"][value=\"phone\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "pay-by-phone", "label": "By phone" } ]
+        },
+        {
+          "id": "pay-by-phone",
+          "url": "/v1-0-0/registration/pay-by-phone",
+          "label": "Pay by phone",
+          "note": "Call to pay the registration fee"
+        }
+      ]
+    }
+  ]
+}

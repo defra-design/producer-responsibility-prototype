@@ -1,0 +1,260 @@
+{
+  "title": "Report packaging data (POM) submission",
+  "description": "Producer packaging data submission from each regulator state — a first submission from the dashboard, and resubmit / no-resubmit journeys that start from the regulator's email.",
+  "topic": "pom",
+  "slug": "pom-submission",
+  "date": "2026-10-07",
+  "scenarios": [
+    {
+      "group": "New submission",
+      "name": "No submission yet — first submission from the dashboard",
+      "description": "Producer with nothing submitted yet, starting at their account home.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home — no submission yet",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "check": "input[name=\"pom-status\"][value=\"none\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href*=\"report-packaging?role=producer\"]", "to": "report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "report-packaging",
+          "url": "/v1-0-0/producer/report-packaging?role=producer",
+          "label": "Report packaging data",
+          "note": "Reporting periods and their status",
+          "maxHeight": 1400,
+          "next": [ { "click": "a[href*=\"packaging-report-upload\"]", "to": "packaging-report-upload", "label": "Start now" } ]
+        },
+        {
+          "id": "packaging-report-upload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Upload the CSV file",
+          "next": [ { "to": "template-error", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "File format / template problem found",
+          "maxHeight": 1300,
+          "next": [ { "to": "data-error", "style": "dashed", "label": "Re-upload corrected file" } ]
+        },
+        {
+          "id": "data-error",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error",
+          "label": "Check your packaging data",
+          "note": "Data errors must be fixed before submitting",
+          "maxHeight": 1400,
+          "next": [ { "to": "summary-of-uploads", "style": "dashed", "label": "Fix data and re-upload" } ]
+        },
+        {
+          "id": "summary-of-uploads",
+          "url": "/v1-0-0/producer/report-packaging/summary-of-uploads",
+          "label": "Check and submit",
+          "note": "Review the file before submitting",
+          "maxHeight": 1300,
+          "next": [ { "click": "button:has-text(\"Submit packaging data file\")", "to": "upload-success", "label": "Submit packaging data file" } ]
+        },
+        {
+          "id": "upload-success",
+          "url": "/v1-0-0/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "After the regulator reviews (email start)",
+      "name": "Submission rejected by regulator — resubmit",
+      "description": "Producer notified by email that their data was rejected, resubmitting through the task list and fee.",
+      "steps": [
+        {
+          "id": "email-rejected",
+          "url": "/v1-0-0/producer/report-packaging/email-rejected",
+          "label": "Email — submission rejected",
+          "note": "Regulator rejected the data",
+          "maxHeight": 1300,
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "check": "input[name=\"pom-status\"][value=\"rejected\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a:has-text(\"Sign in to your account\")", "to": "rej-sign-in", "label": "Sign in to your account" } ]
+        },
+        {
+          "id": "rej-sign-in",
+          "url": "/v1-0-0/sign-in",
+          "label": "Sign in",
+          "setup": [
+            { "fill": ["#email-address", "test@example.com"] },
+            { "fill": ["#password", "password"] }
+          ],
+          "next": [ { "click": "button:has-text(\"Sign in\")", "to": "rej-dashboard", "label": "Sign in" } ]
+        },
+        {
+          "id": "rej-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "next": [ { "click": "a[href*=\"report-packaging?role=producer\"]", "to": "rej-report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "rej-report-packaging",
+          "url": "/v1-0-0/producer/report-packaging",
+          "label": "Report packaging data",
+          "note": "2023 shows \"Rejected by regulator\"",
+          "maxHeight": 1400,
+          "next": [ { "click": "a:has-text(\"Resubmit packaging data\")", "to": "resubmit-packaging-data", "label": "Resubmit packaging data" } ]
+        },
+        {
+          "id": "resubmit-packaging-data",
+          "url": "/v1-0-0/producer/report-packaging/resubmit-packaging-data",
+          "label": "Resubmit packaging data",
+          "note": "Explains the resubmission",
+          "next": [ { "click": "a:has-text(\"Continue\")", "to": "rej-upload", "label": "Continue" } ]
+        },
+        {
+          "id": "rej-upload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Upload the replacement CSV",
+          "next": [ { "to": "rej-template-error", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "rej-template-error",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "File format / template problem found",
+          "maxHeight": 1300,
+          "next": [ { "to": "rej-data-error", "style": "dashed", "label": "Re-upload corrected file" } ]
+        },
+        {
+          "id": "rej-data-error",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error",
+          "label": "Check your packaging data",
+          "note": "Data errors must be fixed before submitting",
+          "maxHeight": 1400,
+          "next": [ { "to": "check-and-submit", "style": "dashed", "label": "Fix data and re-upload" } ]
+        },
+        {
+          "id": "check-and-submit",
+          "url": "/v1-0-0/producer/report-packaging/check-and-submit",
+          "label": "Check and submit",
+          "note": "Previous and new submission shown",
+          "maxHeight": 1400,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "resub-task-list", "label": "Continue" } ]
+        },
+        {
+          "id": "resub-task-list",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-task-list",
+          "label": "Resubmission steps",
+          "note": "Data done — fee next",
+          "maxHeight": 1200,
+          "next": [ { "click": "a:has-text(\"View resubmission fee\")", "to": "resubmission-fee", "label": "View resubmission fee" } ]
+        },
+        {
+          "id": "resubmission-fee",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-fee",
+          "label": "Resubmission fee due",
+          "maxHeight": 1300,
+          "next": [ { "click": "a:has-text(\"Continue\")", "to": "resub-how-to-pay", "label": "Continue" } ]
+        },
+        {
+          "id": "resub-how-to-pay",
+          "url": "/v1-0-0/producer/report-packaging/resub-how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"resub-pay-method\"][value=\"bank-transfer\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "resub-pay-bank", "label": "By bank transfer (BACS)" } ]
+        },
+        {
+          "id": "resub-pay-bank",
+          "url": "/v1-0-0/producer/report-packaging/resub-pay-bank",
+          "label": "Pay by bank transfer",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "resub-task-list-2", "label": "Continue" } ]
+        },
+        {
+          "id": "resub-task-list-2",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-task-list",
+          "label": "Resubmission steps",
+          "note": "Fee done — submit to regulator",
+          "maxHeight": 1200,
+          "next": [ { "click": "a:has-text(\"Submit to environment regulator\")", "to": "resub-submit", "label": "Submit to environment regulator" } ]
+        },
+        {
+          "id": "resub-submit",
+          "url": "/v1-0-0/producer/report-packaging/resub-submit",
+          "label": "Submit to the regulator",
+          "next": [ { "click": "button:has-text(\"Submit to environment regulator\")", "to": "resub-submitted", "label": "Submit to environment regulator" } ]
+        },
+        {
+          "id": "resub-submitted",
+          "url": "/v1-0-0/producer/report-packaging/resub-submitted",
+          "label": "Resubmission complete",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "After the regulator reviews (email start)",
+      "name": "Submission accepted by regulator — no resubmission needed",
+      "description": "Producer notified by email that their data was accepted; they check whether an update is needed.",
+      "steps": [
+        {
+          "id": "email-accepted",
+          "url": "/v1-0-0/producer/report-packaging/email-accepted",
+          "label": "Email — submission accepted",
+          "note": "Regulator accepted the data",
+          "maxHeight": 1400,
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "check": "input[name=\"pom-status\"][value=\"accepted\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a:has-text(\"Sign in to your account\")", "to": "acc-sign-in", "label": "Sign in to your account" } ]
+        },
+        {
+          "id": "acc-sign-in",
+          "url": "/v1-0-0/sign-in",
+          "label": "Sign in",
+          "setup": [
+            { "fill": ["#email-address", "test@example.com"] },
+            { "fill": ["#password", "password"] }
+          ],
+          "next": [ { "click": "button:has-text(\"Sign in\")", "to": "acc-dashboard", "label": "Sign in" } ]
+        },
+        {
+          "id": "acc-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "next": [ { "click": "a[href*=\"report-packaging?role=producer\"]", "to": "acc-report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "acc-report-packaging",
+          "url": "/v1-0-0/producer/report-packaging",
+          "label": "Report packaging data",
+          "note": "2023 shows \"Accepted by regulator\"",
+          "maxHeight": 1400,
+          "next": [ { "click": "a:has-text(\"Check if you need to update\")", "to": "you-do-not-need-to-resubmit", "label": "Check if you need to update" } ]
+        },
+        {
+          "id": "you-do-not-need-to-resubmit",
+          "url": "/v1-0-0/producer/report-packaging/you-do-not-need-to-resubmit",
+          "label": "You do not need to resubmit",
+          "note": "Can replace the file if circumstances change",
+          "maxHeight": 1300
+        }
+      ]
+    }
+  ]
+}

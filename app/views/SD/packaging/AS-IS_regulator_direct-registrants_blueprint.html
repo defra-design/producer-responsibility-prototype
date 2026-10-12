@@ -80,6 +80,11 @@ body{font-family:var(--font);background:#faf9f7;color:#0f172a;font-size:16px;lin
 #vg{background:#f0fdf4;padding:8px 12px;border-radius:8px;border:1px solid #bbf7d0}
 #rg{background:#f0f7ff;padding:8px 12px;border-radius:8px;border:1px solid #bfdbfe}
 #lg{background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0}
+#gg{background:#fffbeb;padding:8px 12px;border-radius:8px;border:1px solid #fcd34d}
+.gp.on{background:#b45309;border-color:#b45309;color:#fff}
+.gp:hover:not(.on){background:#fef3c7;border-color:#d97706;color:#78350f}
+.gsum{font-size:10.5px;font-weight:700;color:#78350f;background:#fef3c7;border:1px dashed #d97706;border-radius:999px;padding:4px 10px;line-height:1.4}
+.gsum[hidden]{display:none}
 
 /* OVERVIEW */
 .ov{padding:22px 24px 8px}
@@ -144,7 +149,9 @@ body[data-zoom="overview"] .fp{display:none}
 /* CHIPS */
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{display:inline-block;font-size:11.5px;padding:5px 8px;border-radius:3px;line-height:1.35;font-weight:500;transition:opacity .12s}
+.chip.tech-dim{opacity:0.34;filter:grayscale(0.95)}
 .chip.reg-dim{opacity:0.1;pointer-events:none}
+body.greyit .sw-systems .chip.c-grey{box-shadow:0 0 0 2px #d97706}
 .c-prod {background:#eaf3ff;color:#1e3a5f;border-left:3px solid #1d70b8}
 .c-front{background:#fff;color:#475569;border:0.5px solid #cbd5e1}
 .c-reg  {background:#fef9c3;color:#713f12;border-left:3px solid #d97706}
@@ -258,6 +265,11 @@ body[data-zoom="overview"] .fp{display:none}
           <button class="pill lp on" data-t=".sw-systems"    onclick="togLane('.sw-systems',this)">Tools &amp; data</button>
           <button class="pill lp on" data-t=".sw-pain"       onclick="togLane('.sw-pain',this)">Pain points</button>
           <button class="pill lp on" data-t=".sw-opp"        onclick="togLane('.sw-opp',this)">Opportunities</button>
+        </div>
+        <div class="fg" id="gg">
+          <span class="fgl">Grey IT <span class="fgh">spotlight off-system tools</span></span>
+          <button class="pill gp" data-g="grey" onclick="togGrey(this)">Grey IT only</button>
+          <span class="gsum" id="gsum" hidden></span>
         </div>
       </div>
     </div>
@@ -517,7 +529,7 @@ function renderLanes(){
 }
 
 /* ───── INTERACTION ───── */
-let zoom='overview', reg='all', view='all', focusedS=null;
+let zoom='overview', reg='all', view='all', focusedS=null, greyOnly=false;
 const lv={}; LANES.forEach(L=>{ if(L.cls!=='sw-lov') lv['.'+L.cls]=L.def; });
 
 function setZoom(z){ zoom=z; document.body.dataset.zoom=z;
@@ -534,8 +546,22 @@ function applyFilters(){
     const okView = view==='all' || (view==='overlap'&&shared) || (view==='diff'&&!shared);
     const okReg  = reg==='all' || shared || cr===reg;
     c.classList.toggle('reg-dim', !(okView&&okReg));
+    const inSystems = !!c.closest('.sw-systems');
+    const isGrey = c.classList.contains('c-grey');
+    c.classList.toggle('tech-dim', greyOnly && inSystems && !isGrey);
   });
+  updateGreyCount();
 }
+function updateGreyCount(){
+  const el=document.getElementById('gsum'); if(!el) return;
+  if(!greyOnly){ el.hidden=true; return; }
+  const shown=document.querySelectorAll('.sw-systems .chip.c-grey:not(.reg-dim)').length;
+  const scope = reg==='all' ? 'across all four regulators' : 'for '+REGLAB[reg];
+  el.hidden=false;
+  el.textContent='⚠ Grey IT appears in '+shown+' place'+(shown===1?'':'s')+' '+scope;
+}
+function togGrey(btn){ greyOnly=!greyOnly; btn.classList.toggle('on',greyOnly);
+  document.body.classList.toggle('greyit',greyOnly); applyFilters(); badge(); }
 function setReg(r,btn){ reg=r;
   document.querySelectorAll('.rp').forEach(p=>p.classList.remove('on'));
   btn.classList.add('on'); applyFilters(); badge();
@@ -547,7 +573,7 @@ function setView(v,btn){ view=v;
 function togLane(sel,btn){ lv[sel]=!btn.classList.contains('on'); btn.classList.toggle('on',lv[sel]);
   document.querySelectorAll(sel).forEach(r=>r.classList.toggle('hidden',!lv[sel])); badge();
 }
-function badge(){ const h=Object.values(lv).filter(v=>!v).length+(reg!=='all'?1:0)+(view!=='all'?1:0);
+function badge(){ const h=Object.values(lv).filter(v=>!v).length+(reg!=='all'?1:0)+(view!=='all'?1:0)+(greyOnly?1:0);
   document.getElementById('fbadge').textContent=h>0?h:''; }
 function focusS(n,el){ const hs=document.querySelectorAll('.shdr .shc');
   if(focusedS===n){ focusedS=null; hs.forEach(h=>h.classList.remove('dimmed','focused'));
