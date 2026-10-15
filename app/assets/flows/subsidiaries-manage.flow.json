@@ -1,0 +1,156 @@
+{
+  "title": "Manage subsidiaries (producer)",
+  "description": "A producer managing their subsidiaries from the dashboard — reaching the subsidiaries screen, then the journeys that branch from it: adding a single subsidiary, creating subsidiary IDs by file upload, and searching the list.",
+  "topic": "subsidiaries",
+  "slug": "subsidiaries-manage",
+  "date": "2026-10-15",
+  "scenarios": [
+    {
+      "name": "Add a single subsidiary",
+      "description": "Producer adds one subsidiary by hand, from the dashboard through to the confirmation.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href=\"/v1-0-0/subsidiaries\"]", "to": "subsidiaries", "label": "Subsidiaries" } ]
+        },
+        {
+          "id": "subsidiaries",
+          "url": "/v1-0-0/subsidiaries",
+          "label": "Subsidiaries",
+          "note": "List, search, add and upload",
+          "maxHeight": 1400,
+          "next": [ { "click": "a:has-text(\"Add a single subsidiary\")", "to": "companies-house-number", "label": "Add a single subsidiary" } ]
+        },
+        {
+          "id": "companies-house-number",
+          "url": "/v1-0-0/subsidiaries/add/companies-house-number",
+          "label": "Companies House number",
+          "note": "Enter the subsidiary's CH number",
+          "setup": [ { "fill": ["#subsidiary-companies-house-number", "09922615"] } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "confirm", "label": "Continue" } ]
+        },
+        {
+          "id": "confirm",
+          "url": "/v1-0-0/subsidiaries/add/confirm",
+          "label": "Confirm subsidiary details",
+          "note": "Company matched on Companies House",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "nation", "label": "Continue" } ]
+        },
+        {
+          "id": "nation",
+          "url": "/v1-0-0/subsidiaries/add/nation",
+          "label": "UK nation",
+          "note": "Select the subsidiary's nation",
+          "setup": [ { "check": "input[name=\"subsidiary-nation\"][value=\"England\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "check-answers", "label": "Continue" } ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-0/subsidiaries/add/check-answers",
+          "label": "Check your answers",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Confirm and continue\")", "to": "added", "label": "Confirm and continue" } ]
+        },
+        {
+          "id": "added",
+          "url": "/v1-0-0/subsidiaries/add/added",
+          "label": "Subsidiary added",
+          "note": "\"View subsidiaries\" returns to the list",
+          "maxHeight": 1100
+        }
+      ]
+    },
+    {
+      "name": "Create subsidiary IDs by file upload",
+      "description": "Producer bulk-creates subsidiary IDs by uploading a CSV and reviewing the validation warnings.",
+      "steps": [
+        {
+          "id": "up-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href=\"/v1-0-0/subsidiaries\"]", "to": "up-subsidiaries", "label": "Subsidiaries" } ]
+        },
+        {
+          "id": "up-subsidiaries",
+          "url": "/v1-0-0/subsidiaries",
+          "label": "Subsidiaries",
+          "note": "\"Create subsidiary IDs\" — upload a CSV",
+          "maxHeight": 1400,
+          "next": [ { "click": "button:has-text(\"Upload file\")", "to": "loading", "label": "Upload file" } ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-0/subsidiaries/loading",
+          "label": "Uploading and validating",
+          "note": "System validates the file",
+          "next": [ { "to": "warnings", "style": "dashed", "label": "File validated" } ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-0/subsidiaries/warnings",
+          "label": "Check the warnings",
+          "note": "File processed — review warnings; Yes re-uploads, No returns to the list",
+          "maxHeight": 1200,
+          "setup": [ { "check": "input[name=\"upload-new-file\"][value=\"no\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "up-list", "label": "No — return to list" } ]
+        },
+        {
+          "id": "up-list",
+          "url": "/v1-0-0/subsidiaries",
+          "label": "Subsidiaries",
+          "note": "Back to the list with the new IDs",
+          "maxHeight": 1400
+        }
+      ]
+    },
+    {
+      "name": "Search the subsidiaries list",
+      "description": "Producer searches the list to find a subsidiary by name, ID, parent ID or Companies House number.",
+      "steps": [
+        {
+          "id": "s-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href=\"/v1-0-0/subsidiaries\"]", "to": "s-subsidiaries", "label": "Subsidiaries" } ]
+        },
+        {
+          "id": "s-subsidiaries",
+          "url": "/v1-0-0/subsidiaries",
+          "label": "Subsidiaries",
+          "note": "Search by name, ID, parent ID or CH number",
+          "maxHeight": 1400,
+          "setup": [ { "fill": ["#q", "BRIDGE"] } ],
+          "next": [ { "click": "button:has-text(\"Search\")", "to": "s-results", "label": "Search" } ]
+        },
+        {
+          "id": "s-results",
+          "url": "/v1-0-0/subsidiaries?q=BRIDGE",
+          "label": "Search results",
+          "note": "List with the query applied (prototype list is illustrative)",
+          "maxHeight": 1400
+        }
+      ]
+    }
+  ]
+}
