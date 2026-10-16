@@ -1,11 +1,12 @@
 {% extends "layouts/v1-0-0.html" %}
 
 {% block pageTitle %}
-  Confirm packaging data file – {{ serviceName }} – GOV.UK
+  Submit packaging data file – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-  {% set showBackLink = false %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "/v1-0-0/producer/report-packaging/packaging-report-upload" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -13,14 +14,21 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% set fileUploadedBannerHtml %}
-      <p class="govuk-notification-banner__heading">Your file has 2 data advisories</p>
-      <p class="govuk-body">If you've checked your data and its correct, you can add supporting comments before you submit.</p>
-    {% endset %}
-    {{ govukNotificationBanner({
-      titleText: "File uploaded",
-      html: fileUploadedBannerHtml
-    }) }}
+    {% if data['pom-clean'] %}
+      {{ govukNotificationBanner({
+        titleText: "File uploaded",
+        html: '<p class="govuk-notification-banner__heading">Your new file has no errors or warnings</p>'
+      }) }}
+    {% else %}
+      {% set fileUploadedBannerHtml %}
+        <p class="govuk-notification-banner__heading">Your file has 2 data advisories</p>
+        <p class="govuk-body">If you've checked your data and it's correct, you can submit with these advisories. Or upload a new file to fix them.</p>
+      {% endset %}
+      {{ govukNotificationBanner({
+        titleText: "File uploaded",
+        html: fileUploadedBannerHtml
+      }) }}
+    {% endif %}
 
     <h1 class="govuk-heading-l">
       Submit packaging data file
@@ -43,48 +51,98 @@
       </div>
     </dl>
 
-    {% set packagingAdvisories = [
-      'reported material weight exceeds the small producer threshold',
-      'household drink container units are lower than expected'
-    ] %}
+    {% if data['pom-clean'] %}
 
-    {% set advisoryHintHtml %}
-    Your submission has advisories:
-      <ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0">
-        {% for advisory in packagingAdvisories %}
-          <li>{{ advisory }}</li>
-        {% endfor %}
-      </ul>
-      You can use this section to explain these, or add any other information for the regulator.
-    {% endset %}
+      <p class="govuk-body">Your file has passed all checks. You can now submit it.</p>
 
-    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
-    <form action="summary-of-uploads-answer" method="post">
-      {{ govukCharacterCount({
-        name: "additional-information-for-regulator",
-        id: "additional-information-for-regulator",
-        maxlength: 500,
-        label: {
-          text: "Additional comments for the regulator (optional)",
-          classes: "govuk-label--m"
-        },
-        hint: {
-          html: advisoryHintHtml
-        },
-        rows: 5,
-        value: data['additional-information-for-regulator']
-      }) }}
+      <form action="summary-of-uploads-answer" method="post">
+        {{ govukButton({
+          text: "Submit packaging data file"
+        }) }}
+      </form>
 
-      {{ govukButton({
-        text: "Submit packaging data file",
-        classes: "govuk-!-margin-right-4"
-      }) }}
-      {{ govukButton({
-        text: "Cancel",
-        classes: "govuk-button--secondary",
-        href: "/v1-0-0/producer/report-packaging/packaging-report-upload"
-      }) }}
-    </form>
+    {% else %}
+
+      {% set packagingAdvisories = [
+        'reported material weight exceeds the small producer threshold',
+        'household drink container units are lower than expected'
+      ] %}
+
+      {% set advisoryHintHtml %}
+      Your submission has advisories:
+        <ul class="govuk-list govuk-list--bullet govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+          {% for advisory in packagingAdvisories %}
+            <li>{{ advisory }}</li>
+          {% endfor %}
+        </ul>
+        You can use this section to explain these, or add any other information for the regulator.
+      {% endset %}
+
+      {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+      {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+      {% set commentsHtml %}
+        {{ govukCharacterCount({
+          name: "additional-information-for-regulator",
+          id: "additional-information-for-regulator",
+          maxlength: 500,
+          label: {
+            text: "Additional comments for the regulator",
+            classes: "govuk-label--s"
+          },
+          hint: {
+            html: advisoryHintHtml
+          },
+          rows: 5,
+          value: data['additional-information-for-regulator']
+        }) }}
+      {% endset %}
+
+      <form action="summary-of-uploads-answer" method="post" id="summary-decision-form">
+        {{ govukRadios({
+          name: "summary-decision",
+          fieldset: {
+            legend: {
+              text: "How do you want to continue?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          items: [
+            {
+              value: "submit-with-advisories",
+              text: "Submit with advisories",
+              conditional: { html: commentsHtml }
+            },
+            {
+              value: "upload-new-file",
+              text: "Upload a new file"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue"
+        }) }}
+      </form>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          var form = document.getElementById('summary-decision-form')
+          if (form) {
+            form.addEventListener('submit', function () {
+              var selected = form.querySelector('input[name="summary-decision"]:checked')
+              if (selected && selected.value === 'upload-new-file') {
+                try {
+                  sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads-clean')
+                } catch (e) {}
+              }
+            })
+          }
+        })
+      </script>
+
+    {% endif %}
+
   </div>
 </div>
 

@@ -20,6 +20,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var resubmit = false
     try { resubmit = sessionStorage.getItem('pomResubmit') === '1' } catch (e) {}
     path = base + (resubmit ? '/check-and-submit' : '/summary-of-uploads')
+  } else if (redirectTarget === 'summary-of-uploads-clean') {
+    // User chose to upload a new file from the summary — the replacement is clean,
+    // so return to the summary with no errors or warnings.
+    path = base + '/summary-of-uploads?clean=1'
   }
 
   window.setTimeout(function () { location.href = path }, 1200)

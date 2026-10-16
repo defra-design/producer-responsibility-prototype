@@ -63,6 +63,20 @@ router.use(function (request, response, next) {
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
   set('reg-return-text', isCso ? 'Return to register your members' : 'Return to registration')
 
+  // Breadcrumb on the report-packaging landing only — it's a content page, not a
+  // transaction step (the steps below it use back links). Path-based, recomputed each request.
+  set('pom-landing-breadcrumb', /\/producer\/report-packaging\/?$/.test(request.path))
+  // Breadcrumb on the registration hub (index) — the landing for the registration journey.
+  set('reg-landing-breadcrumb', /\/registration\/index\/?$/.test(request.path))
+
+  // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
+  // each request so it never sticks onto a later view.
+  set('pom-clean', request.query.clean === '1')
+
+  // Simulate how many distinct error types the packaging-data error page shows (?errors=N).
+  // Persists once set, so it carries through the flow until changed.
+  if (request.query.errors !== undefined) { set('sim-error-types', request.query.errors) }
+
   next()
 })
 
@@ -176,6 +190,12 @@ router.post('/producer/report-packaging/packaging-report-upload-answer', functio
 
 router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
   const data = request.session.data
+  // On a file with advisories the user chooses: submit with advisories, or upload a new
+  // file. "Upload a new file" sends them back to the upload screen (the clean re-upload
+  // target is set client-side), without marking the data submitted.
+  if (request.body['summary-decision'] === 'upload-new-file') {
+    return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
+  }
   data['packaging-data-submitted'] = true
   const now = new Date()
   data['packaging-data-submitted-date'] =
@@ -227,6 +247,28 @@ router.post('/producer/report-packaging/resub-fee-done', function (request, resp
 router.post('/producer/report-packaging/resub-submit-answer', function (request, response) {
   request.session.data['resub-submitted'] = 'yes'
   return response.redirect('/' + version + '/producer/report-packaging/resub-submitted')
+})
+
+// Full packaging-data error list — paginated, filterable by column (ported from v2).
+// Linked from check-packaging-data-error. Must precede the catch-all GET below.
+router.get('/producer/report-packaging/check-packaging-data-error-list', function (request, response) {
+  const pageSize = 20
+  let page = parseInt(request.query.page, 10)
+  if (isNaN(page) || page < 1) page = 1
+  const filterColumn = request.query.column || ''
+  let pageBase = '/' + version + '/producer/report-packaging/check-packaging-data-error-list'
+  let pageQueryJoin = '?'
+  if (filterColumn) {
+    pageBase += '?column=' + encodeURIComponent(filterColumn)
+    pageQueryJoin = '&'
+  }
+  return response.render(version + '/producer/report-packaging/check-packaging-data-error-list', {
+    currentPage: page,
+    pageSize: pageSize,
+    pageBase: pageBase,
+    pageQueryJoin: pageQueryJoin,
+    filterColumn: filterColumn
+  })
 })
 
 // Render any report-packaging journey view (GET); falls through if none exists.

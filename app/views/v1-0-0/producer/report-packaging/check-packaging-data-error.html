@@ -44,15 +44,46 @@
 {% endblock %}
 
 {% block beforeContent %}
-  {% set showBackLink = false %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "/v1-0-0/producer/report-packaging/packaging-report-upload" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
 {% from "3r/includes/ai-alert.njk" import aiAlert %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
 
-{% set errorCount = packagingErrors | length %}
+{# High-level summary of the full error set — one row per data column. Detail lives in check-packaging-data-error-list. #}
+{% set packagingErrorsBulk = [
+  { column: 'organisation_id', rows: '234, 8765', errorCount: 2, summary: 'Add an organisation ID', answer: 'Enter the 6-digit organisation ID for your producer organisation.' },
+  { column: 'organisation_size', rows: '1203', errorCount: 1, summary: 'Add an organisation size code', answer: 'Use one of: L (Large) or S (Small).' },
+  { column: 'submission_period', rows: '56, 3421, 11098', errorCount: 3, summary: 'Add a submission period', answer: 'Use the correct period code for this report, for example 2025-H2.' },
+  { column: 'packaging_activity', rows: '89, 1240, 2891, 4567, 6234, 9012, 11560', errorCount: 7, summary: 'Add a packaging activity code', answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).' },
+  { column: 'packaging_type', rows: '445, 7890', errorCount: 2, summary: 'Add a packaging type code', answer: 'Enter a valid packaging type code from the CSV guidance.' },
+  { column: 'packaging_class', rows: '2100', errorCount: 1, summary: 'Add a packaging class code', answer: 'Enter a valid packaging class code from the CSV guidance.' },
+  { column: 'packaging_material', rows: '78, 456, 1203, 2345, 3120, 4890, 5678, 6543, 7891, 8902, 10234, 11876', errorCount: 12, summary: 'Add a packaging material code', answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).' },
+  { column: 'packaging_material_subtype', rows: '1567, 9234', errorCount: 2, summary: 'Add a packaging material subtype', answer: 'Enter a valid subtype code for the material, or leave blank if not required.' },
+  { column: 'from_country', rows: '334, 4567, 9876', errorCount: 3, summary: 'Add a from country code', answer: 'Enter a valid ISO country code for where the packaging came from.' },
+  { column: 'to_country', rows: '5432', errorCount: 1, summary: 'Add a to country code', answer: 'Enter a valid ISO country code for where the packaging was supplied.' },
+  { column: 'packaging_material_weight', rows: '112, 890, 2456, 3789, 5123, 6789, 8456, 11234', errorCount: 8, summary: 'Enter weight as a whole number', answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.' },
+  { column: 'packaging_material_units', rows: '4012', errorCount: 1, summary: 'Enter units as a whole number', answer: 'Enter the number of units without commas or letters.' },
+  { column: 'ram_rag_rating', rows: '2789, 10456', errorCount: 2, summary: 'Add a RAM RAG rating', answer: 'Use one of: G (Green), A (Amber) or R (Red).' },
+  { column: 'england_nation_weight', rows: '201, 1890, 3456, 5234, 7123, 9567, 11789', errorCount: 7, summary: 'Enter England weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { column: 'northern_ireland_nation_weight', rows: '567, 4890, 10123', errorCount: 3, summary: 'Enter Northern Ireland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { column: 'scotland_nation_weight', rows: '1234, 8765', errorCount: 2, summary: 'Enter Scotland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { column: 'wales_nation_weight', rows: '2567, 10987', errorCount: 2, summary: 'Enter Wales weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' }
+] %}
+{# Simulate the number of distinct error types via ?errors=N (default: all). #}
+{% set maxTypes = packagingErrorsBulk | length %}
+{% set simCount = data['sim-error-types'] | int %}
+{% set shownCount = simCount if (simCount > 0 and simCount <= maxTypes) else maxTypes %}
+{% set errorTypeCount = shownCount %}
+{% set countList = [] %}
+{% for e in packagingErrorsBulk %}
+  {% if loop.index <= shownCount %}{% set countList = (countList.push(e.errorCount), countList) %}{% endif %}
+{% endfor %}
+{% set errorCount = countList | sum %}
 {% set advisoryCount = packagingAdvisories | length %}
 {% set csvFilename = '2026-packaging-data.csv' %}
 
@@ -80,33 +111,45 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <div class="govuk-inset-text">
-      <h2 class="govuk-heading-m">{{ errorCount }} packaging data errors</h2>
-      <p class="govuk-body">Errors must be fixed before you can submit your file.</p>
-    </div>
+    {% if errorTypeCount >= 5 %}
 
-    <table class="govuk-table">
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Error</th>
-          <th scope="col" class="govuk-table__header">Row</th>
-          <th scope="col" class="govuk-table__header">Column</th>
-          <th scope="col" class="govuk-table__header">How to fix</th>
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for error in packagingErrors %}
-        <tr class="govuk-table__row" id="error-{{ loop.index }}">
-          <td class="govuk-table__cell">{{ error.message }}</td>
-          <td class="govuk-table__cell">{{ error.row }}</td>
-          <td class="govuk-table__cell">{{ error.column }}</td>
-          <td class="govuk-table__cell">
-            {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+      <div class="govuk-inset-text">
+        <h2 class="govuk-heading-m"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">{{ errorCount }} packaging data errors</a></h2>
+        <p class="govuk-body govuk-!-margin-bottom-0">You must fix these errors before you can submit your file. <a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View the errors and how to fix them</a>.</p>
+      </div>
+
+    {% else %}
+
+      <div class="govuk-inset-text">
+        <h2 class="govuk-heading-m">{{ errorCount }} packaging data errors</h2>
+        <p class="govuk-body govuk-!-margin-bottom-0">You must fix these errors before you can submit your file.</p>
+      </div>
+
+      <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">Error details</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Column</th>
+            <th scope="col" class="govuk-table__header">Fix</th>
+            <th scope="col" class="govuk-table__header">Rows</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for error in packagingErrorsBulk %}
+            {% if loop.index <= shownCount %}
+            <tr class="govuk-table__row" id="error-{{ loop.index }}">
+              <td class="govuk-table__cell">{{ error.column }}</td>
+              <td class="govuk-table__cell">
+                {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
+              </td>
+              <td class="govuk-table__cell">{{ error.rows }}</td>
+            </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+
+    {% endif %}
 
     <div class="govuk-inset-text govuk-!-margin-top-8">
       <h2 class="govuk-heading-m">{{ advisoryCount }} packaging data advisories</h2>
@@ -146,15 +189,31 @@
       }
     }) }}
 
-    <p class="govuk-!-margin-top-6">
-      {{ govukButton({
-        text: "Continue",
-        href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
-        attributes: {
-          id: "continue-after-errors"
-        }
-      }) }}
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Upload a corrected file</h2>
+    <p class="govuk-body">
+      Once you have fixed the errors, upload your corrected file. It must <a class="govuk-link" id="csv-template-link" href="#">be in the correct CSV format</a>.
     </p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
+    <form method="post" action="packaging-report-upload-answer" id="packaging-report-upload-form">
+      {{ govukFileUpload({
+        id: "packaging-report-file",
+        name: "packaging-report-file",
+        label: {
+          text: "Choose packaging data file"
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: { text: "Select a CSV file to upload" } if data.packagingReportUploadError
+      }) }}
+
+      {{ govukButton({
+        text: "Upload"
+      }) }}
+    </form>
   </div>
 </div>
 
@@ -212,9 +271,10 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    var continueLink = document.getElementById('continue-after-errors')
-    if (continueLink) {
-      continueLink.addEventListener('click', function () {
+    // Re-uploading a corrected file from here goes straight to the summary (success) stage.
+    var uploadForm = document.getElementById('packaging-report-upload-form')
+    if (uploadForm) {
+      uploadForm.addEventListener('submit', function () {
         try {
           sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
         } catch (e) {}
