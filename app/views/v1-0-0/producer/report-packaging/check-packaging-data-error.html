@@ -128,6 +128,104 @@
   </div>
 </div>
 
+{% if data['pom-error-tabs'] %}
+
+{# ===== Tabbed view (default) — add ?tabs=false to the URL for the flat view below ===== #}
+{% from "govuk/components/tabs/macro.njk" import govukTabs %}
+
+{% set errorsPanelHtml %}
+  {% if errorTypeCount >= 5 %}
+    <p class="govuk-body">You must fix these errors before you can submit your file.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View the errors and how to fix them</a>.</p>
+  {% else %}
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Error details</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
+          <th scope="col" class="govuk-table__header">Rows</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for error in packagingErrorsBulk %}
+          {% if loop.index <= shownCount %}
+          <tr class="govuk-table__row" id="error-{{ loop.index }}">
+            <td class="govuk-table__cell">{{ error.message }}</td>
+            <td class="govuk-table__cell">{{ error.column }}</td>
+            <td class="govuk-table__cell">
+              {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
+            </td>
+            <td class="govuk-table__cell">{{ error.rows }}</td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endset %}
+
+{% set advisoriesPanelHtml %}
+  <p class="govuk-body">Advisories do not stop your file from being submitted. You should check all advisories before you continue. If the data is correct you can provide an explanation with the file submission.</p>
+
+  <table class="govuk-table">
+    <caption class="govuk-table__caption govuk-table__caption--m">Advisory details</caption>
+    <thead class="govuk-table__head">
+      <tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Advisory</th>
+        <th scope="col" class="govuk-table__header">Column</th>
+        <th scope="col" class="govuk-table__header">What to check</th>
+      </tr>
+    </thead>
+    <tbody class="govuk-table__body">
+      {% for advisory in packagingAdvisories %}
+      <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
+        <td class="govuk-table__cell">{{ advisory.message }}</td>
+        <td class="govuk-table__cell">{{ advisory.column }}</td>
+        <td class="govuk-table__cell">
+          <div role="note" aria-labelledby="ai-advisory-{{ loop.index }}">
+            <p class="govuk-body govuk-!-margin-bottom-1" id="ai-advisory-{{ loop.index }}"><strong>{{ advisory.summary }}</strong></p>
+            <p class="govuk-body govuk-!-margin-bottom-0">{{ advisory.answer }}</p>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {{ govukTabs({
+      items: [
+        {
+          label: "Packaging data errors (" + (errorCount | string) + ")",
+          id: "errors-panel",
+          panel: { html: errorsPanelHtml }
+        },
+        {
+          label: "Packaging data advisories (" + (advisoryCount | string) + ")",
+          id: "advisories-panel",
+          panel: { html: advisoriesPanelHtml }
+        }
+      ]
+    }) }}
+
+    {{ govukButton({
+      text: "Download error file",
+      classes: "govuk-button--secondary govuk-!-margin-top-4",
+      href: "/3r/pom/default-packaging-data.csv",
+      attributes: {
+        download: ""
+      }
+    }) }}
+  </div>
+</div>
+
+{% else %}
+
+{# ===== Flat view (?tabs=false) ===== #}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     {% if errorTypeCount < 5 %}
@@ -199,6 +297,8 @@
     }) }}
   </div>
 </div>
+
+{% endif %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
