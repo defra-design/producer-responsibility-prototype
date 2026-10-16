@@ -530,8 +530,9 @@
       <caption class="govuk-table__caption govuk-table__caption--m">Error details</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
           <th scope="col" class="govuk-table__header">Column</th>
-          <th scope="col" class="govuk-table__header">Fix</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
           <th scope="col" class="govuk-table__header">Rows</th>
         </tr>
       </thead>
@@ -539,6 +540,7 @@
         {% for group in groupedErrors %}
           {% if loop.index0 >= startIndex and loop.index0 < endIndex %}
           <tr class="govuk-table__row" id="error-{{ loop.index }}">
+            <td class="govuk-table__cell">{{ group.message }}</td>
             <td class="govuk-table__cell">{{ group.column }}</td>
             <td class="govuk-table__cell">
               {{ aiAlert(group.summary, group.answer, "ai-fix-" ~ loop.index) }}
