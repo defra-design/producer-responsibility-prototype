@@ -74,10 +74,10 @@
   { message: 'Scotland nation weight must be a number', column: 'scotland_nation_weight', rows: '1234, 8765', errorCount: 2, summary: 'Enter Scotland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
   { message: 'Wales nation weight must be a number', column: 'wales_nation_weight', rows: '2567, 10987', errorCount: 2, summary: 'Enter Wales weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' }
 ] %}
-{# Simulate the number of distinct error types via ?errors=N (default: all). #}
+{# Simulate the number of distinct error types via ?errors=N (default: 3; ?errors=0 resets to the default; a value above the max shows all). #}
 {% set maxTypes = packagingErrorsBulk | length %}
-{% set simCount = data['sim-error-types'] | int %}
-{% set shownCount = simCount if (simCount > 0 and simCount <= maxTypes) else maxTypes %}
+{% set simCount = (data['sim-error-types'] or 0) | int %}
+{% set shownCount = 3 if simCount <= 0 else (maxTypes if simCount > maxTypes else simCount) %}
 {% set errorTypeCount = shownCount %}
 {% set countList = [] %}
 {% for e in packagingErrorsBulk %}

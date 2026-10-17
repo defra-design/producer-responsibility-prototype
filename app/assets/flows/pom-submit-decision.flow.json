@@ -1,0 +1,166 @@
+{
+  "title": "Report packaging data iteration",
+  "description": "An iteration of the report packaging data journey. Key changes: dynamic error handling based on the number of errors, and an explicit submit decision (submit with advisories, or upload a new file).",
+  "topic": "pom",
+  "slug": "pom-submit-decision",
+  "date": "2026-10-16",
+  "scenarios": [
+    {
+      "name": "Submit with advisories",
+      "description": "The file has a small number of errors and advisories. The producer submits with advisories.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href*=\"report-packaging?role=producer\"]", "to": "report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "report-packaging",
+          "url": "/v1-0-0/producer/report-packaging?role=producer",
+          "label": "Report packaging data",
+          "note": "Choose a reporting period",
+          "maxHeight": 1400,
+          "next": [ { "click": "a[href*=\"period=2024-H1\"]", "to": "packaging-report-upload", "label": "Start now (Jan to Jun 2024)" } ]
+        },
+        {
+          "id": "packaging-report-upload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload?period=2024-H1",
+          "label": "Upload packaging data",
+          "note": "Upload the CSV for Jan to Jun 2024",
+          "next": [ { "to": "template-error", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "File format problem found",
+          "maxHeight": 1300,
+          "next": [ { "to": "check-packaging-data-error", "style": "dashed", "label": "Re-upload" } ]
+        },
+        {
+          "id": "check-packaging-data-error",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error",
+          "label": "Check your packaging data",
+          "note": "Errors and advisories (tabbed view)",
+          "next": [ { "to": "summary-of-uploads", "style": "dashed", "label": "Fix data and re-upload" } ]
+        },
+        {
+          "id": "summary-of-uploads",
+          "url": "/v1-0-0/producer/report-packaging/summary-of-uploads",
+          "label": "Submit packaging data file",
+          "note": "Choose \"Submit with advisories\" — reveals the comments box",
+          "maxHeight": 1500,
+          "setup": [ { "check": "input[name=\"summary-decision\"][value=\"submit-with-advisories\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "upload-success", "label": "Submit with advisories" } ]
+        },
+        {
+          "id": "upload-success",
+          "url": "/v1-0-0/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "name": "Upload a new file",
+      "description": "The file has a larger number of errors, and some advisories. The producer views the full error list, goes back, then chooses to upload a new file, and submits with no advisories.",
+      "steps": [
+        {
+          "id": "up-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            { "goto": "/v1-0-0" },
+            { "check": "input[name=\"user-type\"][value=\"producer\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [ { "click": "a[href*=\"report-packaging?role=producer\"]", "to": "up-report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "up-report-packaging",
+          "url": "/v1-0-0/producer/report-packaging?role=producer",
+          "label": "Report packaging data",
+          "note": "Choose a reporting period",
+          "maxHeight": 1400,
+          "next": [ { "click": "a[href*=\"period=2024-H1\"]", "to": "up-packaging-report-upload", "label": "Start now (Jan to Jun 2024)" } ]
+        },
+        {
+          "id": "up-packaging-report-upload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload?period=2024-H1",
+          "label": "Upload packaging data",
+          "note": "Upload the CSV for Jan to Jun 2024",
+          "next": [ { "to": "up-template-error", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "up-template-error",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "File format problem found",
+          "maxHeight": 1300,
+          "next": [ { "to": "check-error", "style": "dashed", "label": "Re-upload" } ]
+        },
+        {
+          "id": "check-error",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error?errors=40",
+          "label": "Check your packaging data",
+          "note": "40 errors simulated — summary with a link to the full list",
+          "next": [ { "click": "a:has-text(\"View the errors and how to fix them\")", "to": "error-list", "label": "View the errors and how to fix them" } ]
+        },
+        {
+          "id": "error-list",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error-list",
+          "label": "Packaging data errors",
+          "note": "Full list of errors — Error, Column, How to fix, Rows",
+          "maxHeight": 1500,
+          "next": [ { "click": "a:has-text(\"Back to error summary\")", "to": "check-error-back", "label": "Back to error summary" } ]
+        },
+        {
+          "id": "check-error-back",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error",
+          "label": "Check your packaging data",
+          "note": "Back on the summary; fix the file and re-upload",
+          "next": [ { "to": "up-summary-of-uploads", "style": "dashed", "label": "Fix data and re-upload" } ]
+        },
+        {
+          "id": "up-summary-of-uploads",
+          "url": "/v1-0-0/producer/report-packaging/summary-of-uploads",
+          "label": "Submit packaging data file",
+          "note": "Choose \"Upload a new file\"",
+          "maxHeight": 1400,
+          "setup": [ { "check": "input[name=\"summary-decision\"][value=\"upload-new-file\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "up-reupload", "label": "Upload a new file" } ]
+        },
+        {
+          "id": "up-reupload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Upload a new, corrected file",
+          "maxHeight": 1100,
+          "next": [ { "to": "up-summary-clean", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "up-summary-clean",
+          "url": "/v1-0-0/producer/report-packaging/summary-of-uploads?clean=1",
+          "label": "Submit packaging data file",
+          "note": "New file has no errors or warnings",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Submit packaging data file\")", "to": "up-upload-success", "label": "Submit packaging data file" } ]
+        },
+        {
+          "id": "up-upload-success",
+          "url": "/v1-0-0/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "maxHeight": 1200
+        }
+      ]
+    }
+  ]
+}
