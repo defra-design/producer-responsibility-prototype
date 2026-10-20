@@ -77,8 +77,8 @@ router.use(function (request, response, next) {
   // Persists once set, so it carries through the flow until changed.
   if (request.query.errors !== undefined) { set('sim-error-types', request.query.errors) }
 
-  // check-packaging-data-error defaults to the tabbed view; ?tabs=false shows the flat view.
-  set('pom-error-tabs', request.query.tabs !== 'false')
+  // check-packaging-data-error defaults to the flat view; ?tabs=true shows the tabbed view.
+  set('pom-error-tabs', request.query.tabs === 'true')
 
   next()
 })
