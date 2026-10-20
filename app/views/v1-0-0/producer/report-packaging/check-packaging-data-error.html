@@ -97,6 +97,10 @@
   {% if loop.index <= advisoryRows %}{% set packagingAdvisories = (packagingAdvisories.push(a), packagingAdvisories) %}{% endif %}
 {% endfor %}
 
+{# ?advisories=none simulates a file with errors but no advisories. #}
+{% set hasAdvisories = not data['pom-no-advisories'] %}
+{% if not hasAdvisories %}{% set totalAdvisories = 0 %}{% endif %}
+
 {% set errorCount = totalErrors %}
 {% set advisoryCount = totalAdvisories %}
 {% set csvFilename = '2026-packaging-data.csv' %}
@@ -114,7 +118,7 @@
       errorList: [ { text: "View all packaging data errors", href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" } ]
     }) }}
 
-    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging data</h1>
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging data file upload</h1>
     <dl class="govuk-summary-list">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">File name</dt>
@@ -134,53 +138,27 @@
   </div>
 </div>
 
-{# ===== Summary of issues (high-level counts + links, scalable to any number of rows) ===== #}
-{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
-
-{% set errorsValueHtml %}
-  <strong class="govuk-tag govuk-tag--red">{{ totalErrors }} {{ "error" if totalErrors == 1 else "errors" }}</strong>
-  <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">You must fix these before you can submit your file.</p>
-{% endset %}
-
-{% set advisoriesValueHtml %}
-  <strong class="govuk-tag govuk-tag--yellow">{{ totalAdvisories }} {{ "advisory" if totalAdvisories == 1 else "advisories" }}</strong>
-  <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">These do not stop you submitting, but you should check them before you continue.</p>
-{% endset %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-m">Summary of issues</h2>
-    <p class="govuk-body">We found the following issues in your file. View the details on screen, or download the error file for every row affected.</p>
+    <p class="govuk-body">Your packaging data file contains errors that must be fixed before you can submit your file.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View errors</a></p>
 
-    {{ govukSummaryList({
-      rows: [
-        {
-          key: { text: "Errors" },
-          value: { html: errorsValueHtml },
-          actions: { items: [ { href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list", text: "View errors", visuallyHiddenText: "packaging data errors" } ] }
-        },
-        {
-          key: { text: "Advisories" },
-          value: { html: advisoriesValueHtml },
-          actions: { items: [ { href: "/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list", text: "View advisories", visuallyHiddenText: "packaging data advisories" } ] }
-        }
-      ]
-    }) }}
+    {% if hasAdvisories %}
+    <p class="govuk-body">It also contains advisories that do not stop you submitting your file, but should be checked before continuing.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list">View advisories</a></p>
+    {% endif %}
 
-    <h3 class="govuk-heading-s govuk-!-margin-top-6">Download the error file</h3>
-    <p class="govuk-body">The error file lists the full details of every error and advisory, including all the rows affected. This single file covers both errors and advisories.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download error file (CSV)</a></p>
-  </div>
-</div>
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Download {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %} file</h2>
+    <p class="govuk-body">You can download a file listing all the {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %}.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %} (CSV)</a></p>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-m govuk-!-margin-top-4">Upload a corrected file</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Upload a corrected file</h2>
     <p class="govuk-body">Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
     <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
     {{ govukButton({
       text: "Upload a corrected file",
       href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
+      classes: "govuk-!-margin-top-2",
       attributes: { id: "upload-corrected-file-link" }
     }) }}
   </div>

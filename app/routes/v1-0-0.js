@@ -80,6 +80,10 @@ router.use(function (request, response, next) {
   // check-packaging-data-error defaults to the flat view; ?tabs=true shows the tabbed view.
   set('pom-error-tabs', request.query.tabs === 'true')
 
+  // check-packaging-data-error can simulate errors with no advisories (?advisories=none).
+  // Recomputed each request so it never sticks onto a later view.
+  set('pom-no-advisories', request.query.advisories === 'none')
+
   next()
 })
 
