@@ -80,15 +80,16 @@
 {% set maxErrorTypes = packagingErrorsBulk | length %}
 {% set maxAdvisories = packagingAdvisoriesAll | length %}
 {% set simCount = (data['sim-error-types'] or 0) | int %}
-{% set totalErrors = 8 if simCount <= 0 else simCount %}
-{% set totalAdvisories = (totalErrors / 3) | round(0, 'floor') %}
+{% set rawErrors = 8 if simCount <= 0 else simCount %}
+{# A distinct error = one row on the error list, so the total cannot exceed the number of error types. #}
+{% set totalErrors = rawErrors if rawErrors < maxErrorTypes else maxErrorTypes %}
+{# Advisories scale with the raw error count, capped at the advisory variety. #}
+{% set totalAdvisories = (rawErrors / 3) | round(0, 'floor') %}
 {% if totalAdvisories < 2 %}{% set totalAdvisories = 2 %}{% endif %}
 {% if totalAdvisories > maxAdvisories %}{% set totalAdvisories = maxAdvisories %}{% endif %}
 
 {% set errorRows = totalErrors if totalErrors < ERROR_DISPLAY else ERROR_DISPLAY %}
-{% if errorRows > maxErrorTypes %}{% set errorRows = maxErrorTypes %}{% endif %}
 {% set advisoryRows = totalAdvisories if totalAdvisories < ADVISORY_DISPLAY else ADVISORY_DISPLAY %}
-{% if advisoryRows > maxAdvisories %}{% set advisoryRows = maxAdvisories %}{% endif %}
 
 {% set shownCount = errorRows %}
 {% set packagingAdvisories = [] %}
@@ -101,28 +102,17 @@
 {% set csvFilename = '2026-packaging-data.csv' %}
 
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
-{% set errDescription = "Your file has " + (totalErrors | string) + " packaging data errors. You must fix them before you can submit your file." %}
-{% set errSummaryList = [] %}
-{% for error in packagingErrorsBulk %}
-  {% if loop.index <= errorRows %}
-    {% set _ = errSummaryList.push({ text: error.message, href: "#error-" + loop.index }) %}
-  {% endif %}
-{% endfor %}
+{# Validation report: the errors are in the uploaded file, so the summary announces the
+   problem and links to the full report — it does not link to fields to correct on this page. #}
+{% set errDescription = "Your file has " + (totalErrors | string) + " packaging data errors. Fix them in your file and upload it again before you can submit." %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {% if totalErrors > ERROR_DISPLAY %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        descriptionText: errDescription,
-        errorList: [ { text: "View all packaging data errors", href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" } ]
-      }) }}
-    {% else %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        errorList: errSummaryList
-      }) }}
-    {% endif %}
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      descriptionText: errDescription,
+      errorList: [ { text: "View all packaging data errors", href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" } ]
+    }) }}
 
     <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging data</h1>
     <dl class="govuk-summary-list">
@@ -191,7 +181,7 @@
         <th scope="col" class="govuk-table__header">Advisory</th>
         <th scope="col" class="govuk-table__header">Column</th>
         <th scope="col" class="govuk-table__header">Rows</th>
-        <th scope="col" class="govuk-table__header">How to fix</th>
+        <th scope="col" class="govuk-table__header">What to check</th>
       </tr>
     </thead>
     <tbody class="govuk-table__body">
@@ -287,7 +277,7 @@
           <th scope="col" class="govuk-table__header">Advisory</th>
           <th scope="col" class="govuk-table__header">Column</th>
           <th scope="col" class="govuk-table__header">Rows</th>
-          <th scope="col" class="govuk-table__header">How to fix</th>
+          <th scope="col" class="govuk-table__header">What to check</th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
@@ -339,8 +329,7 @@
         dropInstructionText: "or drop CSV file",
         attributes: {
           accept: ".csv"
-        },
-        errorMessage: { text: "Your file has errors. Upload a corrected version." }
+        }
       }) }}
 
       {{ govukButton({

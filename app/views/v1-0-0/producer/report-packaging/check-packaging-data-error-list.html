@@ -4,7 +4,7 @@
 {% set packagingErrorsGrouped = [
   { message: 'Organisation ID is required', column: 'organisation_id', rowCount: 2, rows: '234, 8765', summary: 'Add an organisation ID', answer: 'Enter the 6-digit organisation ID for your producer organisation.' },
   { message: 'Organisation size is required', column: 'organisation_size', rowCount: 1, rows: '1203', summary: 'Add an organisation size code', answer: 'Use one of: L (Large) or S (Small).' },
-  { message: 'Submission period is required', column: 'submission_period', rowCount: 3, rows: '56, 3421, 11098', summary: 'Add a submission period', answer: 'Use the correct period code for this report, for example 2025-H2.' },
+  { message: 'Submission period is required', column: 'submission_period', rowCount: 24, rows: '56, 3421, 11098', summary: 'Add a submission period', answer: 'Use the correct period code for this report, for example 2025-H2.' },
   { message: 'Packaging activity is required', column: 'packaging_activity', rowCount: 42, rows: '89, 1240, 2891, 4567, 6234, 9012, 11560', summary: 'Add a packaging activity code', answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).' },
   { message: 'Packaging type is required', column: 'packaging_type', rowCount: 2, rows: '445, 7890', summary: 'Add a packaging type code', answer: 'Enter a valid packaging type code from the CSV guidance.' },
   { message: 'Packaging class is required', column: 'packaging_class', rowCount: 1, rows: '2100', summary: 'Add a packaging class code', answer: 'Enter a valid packaging class code from the CSV guidance.' },
@@ -37,10 +37,17 @@
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {% set filterColumn = filterColumn or "" %}
-{# Data is pre-grouped: one row per distinct error. Filter by column if requested. #}
+{# Number of distinct errors matches the summary page (?errors=N), capped at the error types we have. #}
+{% set maxErrorTypes = packagingErrorsGrouped | length %}
+{% set simC = (data['sim-error-types'] or 0) | int %}
+{% set rawErrors = 8 if simC <= 0 else simC %}
+{% set totalErrors = rawErrors if rawErrors < maxErrorTypes else maxErrorTypes %}
+{# Pre-grouped: one row per distinct error. Filter by column, otherwise show the first N distinct errors. #}
 {% set groupedErrors = [] %}
 {% for e in packagingErrorsGrouped %}
-  {% if not filterColumn or e.column == filterColumn %}
+  {% if filterColumn %}
+    {% if e.column == filterColumn %}{% set _ = groupedErrors.push(e) %}{% endif %}
+  {% elif loop.index <= totalErrors %}
     {% set _ = groupedErrors.push(e) %}
   {% endif %}
 {% endfor %}
@@ -116,7 +123,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    <p class="govuk-body">For the full details of every error, including all the rows affected, <a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>download error file</a>. This single file covers both errors and advisories.</p>
+    <p class="govuk-body">You can download the error file below for the full details of every error, including all the rows affected. This single file covers both errors and advisories.</p>
 
     {% if groupedCount > pageSize %}
       <p class="govuk-body">Showing {{ startIndex + 1 }} to {{ endIndex }} of {{ groupedCount }} errors</p>
@@ -154,7 +161,7 @@
 
     {{ govukButton({
       text: "Download error file",
-      classes: "govuk-button--secondary",
+      classes: "govuk-button--secondary govuk-!-margin-top-4",
       href: "/3r/pom/default-packaging-data.csv",
       attributes: {
         download: ""
