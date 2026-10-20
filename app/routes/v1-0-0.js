@@ -255,7 +255,7 @@ router.post('/producer/report-packaging/resub-submit-answer', function (request,
 // Full packaging-data error list — paginated, filterable by column (ported from v2).
 // Linked from check-packaging-data-error. Must precede the catch-all GET below.
 router.get('/producer/report-packaging/check-packaging-data-error-list', function (request, response) {
-  const pageSize = 20
+  const pageSize = 5
   let page = parseInt(request.query.page, 10)
   if (isNaN(page) || page < 1) page = 1
   const filterColumn = request.query.column || ''
@@ -271,6 +271,21 @@ router.get('/producer/report-packaging/check-packaging-data-error-list', functio
     pageBase: pageBase,
     pageQueryJoin: pageQueryJoin,
     filterColumn: filterColumn
+  })
+})
+
+// Full packaging-data advisory list — paginated. Linked from check-packaging-data-error.
+// Must precede the catch-all GET below.
+router.get('/producer/report-packaging/check-packaging-data-advisory-list', function (request, response) {
+  const pageSize = 5
+  let page = parseInt(request.query.page, 10)
+  if (isNaN(page) || page < 1) page = 1
+  const pageBase = '/' + version + '/producer/report-packaging/check-packaging-data-advisory-list'
+  return response.render(version + '/producer/report-packaging/check-packaging-data-advisory-list', {
+    currentPage: page,
+    pageSize: pageSize,
+    pageBase: pageBase,
+    pageQueryJoin: '?'
   })
 })
 

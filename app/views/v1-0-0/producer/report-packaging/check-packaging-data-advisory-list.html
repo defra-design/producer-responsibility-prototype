@@ -26,6 +26,7 @@
 {% block content %}
 
 {% from "3r/includes/ai-alert.njk" import aiAlert %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {# Number of advisories scales with ?errors=N (same rule as the error page), capped at the available variety. #}
 {% set maxAdvisories = packagingAdvisoriesAll | length %}
@@ -35,6 +36,47 @@
 {% if totalAdvisories < 2 %}{% set totalAdvisories = 2 %}{% endif %}
 {% if totalAdvisories > maxAdvisories %}{% set totalAdvisories = maxAdvisories %}{% endif %}
 {% set csvFilename = '2026-packaging-data.csv' %}
+
+{# Pagination (currentPage/pageSize/pageBase set by the route). #}
+{% set pageSize = pageSize or 5 %}
+{% set currentPage = currentPage or 1 %}
+{% set pageBase = pageBase or "/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list" %}
+{% set pageQueryJoin = pageQueryJoin or "?" %}
+{% set totalPages = ((totalAdvisories + pageSize - 1) / pageSize) | round(0, 'floor') %}
+{% if totalPages < 1 %}{% set totalPages = 1 %}{% endif %}
+{% if currentPage > totalPages %}{% set currentPage = totalPages %}{% endif %}
+{% if currentPage < 1 %}{% set currentPage = 1 %}{% endif %}
+{% set startIndex = (currentPage - 1) * pageSize %}
+{% set endIndex = startIndex + pageSize %}
+{% if endIndex > totalAdvisories %}{% set endIndex = totalAdvisories %}{% endif %}
+
+{% set paginationItems = [] %}
+{% for pageNumber in range(1, totalPages + 1) %}
+  {% set paginationItems = (paginationItems.push({
+    number: pageNumber,
+    href: pageBase + pageQueryJoin + "page=" + pageNumber,
+    current: pageNumber == currentPage
+  }), paginationItems) %}
+{% endfor %}
+
+{% set paginationConfig = { items: paginationItems } %}
+{% if currentPage > 1 and currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) },
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% elif currentPage > 1 %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) }
+  } %}
+{% elif currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% endif %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -62,6 +104,10 @@
   <div class="govuk-grid-column-full">
     <p class="govuk-body">You can download the error file below for the full details of every advisory, including all the rows affected. This single file covers both errors and advisories.</p>
 
+    {% if totalAdvisories > pageSize %}
+      <p class="govuk-body">Showing {{ startIndex + 1 }} to {{ endIndex }} of {{ totalAdvisories }} advisories</p>
+    {% endif %}
+
     <table class="govuk-table">
       <caption class="govuk-table__caption govuk-table__caption--m">Advisory details</caption>
       <thead class="govuk-table__head">
@@ -74,7 +120,7 @@
       </thead>
       <tbody class="govuk-table__body">
         {% for advisory in packagingAdvisoriesAll %}
-          {% if loop.index <= totalAdvisories %}
+          {% if loop.index <= totalAdvisories and loop.index0 >= startIndex and loop.index0 < endIndex %}
           <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
             <td class="govuk-table__cell">{{ advisory.message }}</td>
             <td class="govuk-table__cell">{{ advisory.column }}</td>
@@ -88,14 +134,11 @@
       </tbody>
     </table>
 
-    {{ govukButton({
-      text: "Download error file",
-      classes: "govuk-button--secondary govuk-!-margin-top-4",
-      href: "/3r/pom/default-packaging-data.csv",
-      attributes: {
-        download: ""
-      }
-    }) }}
+    {% if totalPages > 1 %}
+      {{ govukPagination(paginationConfig) }}
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download error file (CSV)</a></p>
 
     <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error">Back to check your packaging data</a></p>
   </div>

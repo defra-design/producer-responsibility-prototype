@@ -134,208 +134,55 @@
   </div>
 </div>
 
-{% if data['pom-error-tabs'] %}
+{# ===== Summary of issues (high-level counts + links, scalable to any number of rows) ===== #}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 
-{# ===== Tabbed view (?tabs=true) ===== #}
-{% from "govuk/components/tabs/macro.njk" import govukTabs %}
-
-{% set errorsPanelHtml %}
-  <p class="govuk-body">You have {{ totalErrors }} packaging data errors. You must fix them before you can submit your file.</p>
-  <table class="govuk-table">
-    <caption class="govuk-visually-hidden">Packaging data errors</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Error</th>
-        <th scope="col" class="govuk-table__header">Column</th>
-        <th scope="col" class="govuk-table__header">Rows</th>
-        <th scope="col" class="govuk-table__header">How to fix</th>
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      {% for error in packagingErrorsBulk %}
-        {% if loop.index <= errorRows %}
-        <tr class="govuk-table__row" id="error-{{ loop.index }}">
-          <td class="govuk-table__cell">{{ error.message }}</td>
-          <td class="govuk-table__cell">{{ error.column }}</td>
-          <td class="govuk-table__cell">{% if error.errorCount > 15 %}{{ error.errorCount }} rows{% else %}{{ error.rows }}{% endif %}</td>
-          <td class="govuk-table__cell">
-            {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
-          </td>
-        </tr>
-        {% endif %}
-      {% endfor %}
-    </tbody>
-  </table>
-  {% if totalErrors > ERROR_DISPLAY %}
-    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View all packaging data errors ({{ totalErrors }})</a></p>
-  {% endif %}
+{% set errorsValueHtml %}
+  <strong class="govuk-tag govuk-tag--red">{{ totalErrors }} {{ "error" if totalErrors == 1 else "errors" }}</strong>
+  <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">You must fix these before you can submit your file.</p>
 {% endset %}
 
-{% set advisoriesPanelHtml %}
-  <p class="govuk-body">Advisories do not stop your file from being submitted. You should check all advisories before you continue. If the data is correct you can provide an explanation with the file submission.</p>
-
-  <table class="govuk-table">
-    <caption class="govuk-visually-hidden">Packaging data advisories</caption>
-    <thead class="govuk-table__head">
-      <tr class="govuk-table__row">
-        <th scope="col" class="govuk-table__header">Advisory</th>
-        <th scope="col" class="govuk-table__header">Column</th>
-        <th scope="col" class="govuk-table__header">Rows</th>
-        <th scope="col" class="govuk-table__header">What to check</th>
-      </tr>
-    </thead>
-    <tbody class="govuk-table__body">
-      {% for advisory in packagingAdvisories %}
-      <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
-        <td class="govuk-table__cell">{{ advisory.message }}</td>
-        <td class="govuk-table__cell">{{ advisory.column }}</td>
-        <td class="govuk-table__cell">{% if advisory.rowCount > 15 %}{{ advisory.rowCount }} rows{% else %}{{ advisory.rows }}{% endif %}</td>
-        <td class="govuk-table__cell">
-          {{ aiAlert(advisory.summary, advisory.answer, "ai-advisory-" ~ loop.index) }}
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% if totalAdvisories > ADVISORY_DISPLAY %}
-    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list">View all packaging data advisories ({{ totalAdvisories }})</a></p>
-  {% endif %}
+{% set advisoriesValueHtml %}
+  <strong class="govuk-tag govuk-tag--yellow">{{ totalAdvisories }} {{ "advisory" if totalAdvisories == 1 else "advisories" }}</strong>
+  <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">These do not stop you submitting, but you should check them before you continue.</p>
 {% endset %}
 
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-    {{ govukTabs({
-      items: [
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">Summary of issues</h2>
+    <p class="govuk-body">We found the following issues in your file. View the details on screen, or download the error file for every row affected.</p>
+
+    {{ govukSummaryList({
+      rows: [
         {
-          label: "Packaging data errors (" + (errorCount | string) + ")",
-          id: "errors-panel",
-          panel: { html: errorsPanelHtml }
+          key: { text: "Errors" },
+          value: { html: errorsValueHtml },
+          actions: { items: [ { href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list", text: "View errors", visuallyHiddenText: "packaging data errors" } ] }
         },
         {
-          label: "Packaging data advisories (" + (advisoryCount | string) + ")",
-          id: "advisories-panel",
-          panel: { html: advisoriesPanelHtml }
+          key: { text: "Advisories" },
+          value: { html: advisoriesValueHtml },
+          actions: { items: [ { href: "/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list", text: "View advisories", visuallyHiddenText: "packaging data advisories" } ] }
         }
       ]
     }) }}
 
-    {{ govukButton({
-      text: "Download error file",
-      classes: "govuk-button--secondary govuk-!-margin-top-4",
-      href: "/3r/pom/default-packaging-data.csv",
-      attributes: {
-        download: ""
-      }
-    }) }}
+    <h3 class="govuk-heading-s govuk-!-margin-top-6">Download the error file</h3>
+    <p class="govuk-body">The error file lists the full details of every error and advisory, including all the rows affected. This single file covers both errors and advisories.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download error file (CSV)</a></p>
   </div>
 </div>
-
-{% else %}
-
-{# ===== Flat view (default) ===== #}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-
-    <h2 class="govuk-heading-m">Packaging data errors</h2>
-    <p class="govuk-body">You have {{ totalErrors }} packaging data errors. You must fix them before you can submit your file.</p>
-    <table class="govuk-table">
-      <caption class="govuk-visually-hidden">Packaging data errors</caption>
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Error</th>
-          <th scope="col" class="govuk-table__header">Column</th>
-          <th scope="col" class="govuk-table__header">Rows</th>
-          <th scope="col" class="govuk-table__header">How to fix</th>
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for error in packagingErrorsBulk %}
-          {% if loop.index <= errorRows %}
-          <tr class="govuk-table__row" id="error-{{ loop.index }}">
-            <td class="govuk-table__cell">{{ error.message }}</td>
-            <td class="govuk-table__cell">{{ error.column }}</td>
-            <td class="govuk-table__cell">{% if error.errorCount > 15 %}{{ error.errorCount }} rows{% else %}{{ error.rows }}{% endif %}</td>
-            <td class="govuk-table__cell">
-              {{ aiAlert(error.summary, error.answer, "ai-fix-" ~ loop.index) }}
-            </td>
-          </tr>
-          {% endif %}
-        {% endfor %}
-      </tbody>
-    </table>
-    {% if totalErrors > ERROR_DISPLAY %}
-      <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View all packaging data errors ({{ totalErrors }})</a></p>
-    {% endif %}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-8">Packaging data advisories</h2>
-    <p class="govuk-body">Advisories do not stop your file from being submitted. You should check all advisories before you continue. If the data is correct you can provide an explanation with the file submission.</p>
-
-    <table class="govuk-table">
-      <caption class="govuk-visually-hidden">Packaging data advisories</caption>
-      <thead class="govuk-table__head">
-        <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">Advisory</th>
-          <th scope="col" class="govuk-table__header">Column</th>
-          <th scope="col" class="govuk-table__header">Rows</th>
-          <th scope="col" class="govuk-table__header">What to check</th>
-        </tr>
-      </thead>
-      <tbody class="govuk-table__body">
-        {% for advisory in packagingAdvisories %}
-        <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
-          <td class="govuk-table__cell">{{ advisory.message }}</td>
-          <td class="govuk-table__cell">{{ advisory.column }}</td>
-          <td class="govuk-table__cell">{% if advisory.rowCount > 15 %}{{ advisory.rowCount }} rows{% else %}{{ advisory.rows }}{% endif %}</td>
-          <td class="govuk-table__cell">
-            {{ aiAlert(advisory.summary, advisory.answer, "ai-advisory-" ~ loop.index) }}
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    {% if totalAdvisories > ADVISORY_DISPLAY %}
-      <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list">View all packaging data advisories ({{ totalAdvisories }})</a></p>
-    {% endif %}
-
-    {{ govukButton({
-      text: "Download error file",
-      classes: "govuk-button--secondary",
-      href: "/3r/pom/default-packaging-data.csv",
-      attributes: {
-        download: ""
-      }
-    }) }}
-  </div>
-</div>
-
-{% endif %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h2 class="govuk-heading-m govuk-!-margin-top-4">Upload a corrected file</h2>
-    <p class="govuk-body">
-      Once you have fixed the errors, upload your corrected file.
-    </p>
+    <p class="govuk-body">Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
     <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
-    <form method="post" action="packaging-report-upload-answer" id="packaging-report-upload-form">
-      {{ govukFileUpload({
-        id: "packaging-report-file",
-        name: "packaging-report-file",
-        label: {
-          text: "Choose packaging data file"
-        },
-        javascript: true,
-        chooseFilesButtonText: "Choose CSV file",
-        dropInstructionText: "or drop CSV file",
-        attributes: {
-          accept: ".csv"
-        }
-      }) }}
-
-      {{ govukButton({
-        text: "Upload"
-      }) }}
-    </form>
+    {{ govukButton({
+      text: "Upload a corrected file",
+      href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
+      attributes: { id: "upload-corrected-file-link" }
+    }) }}
   </div>
 </div>
 
@@ -393,10 +240,10 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    // Re-uploading a corrected file from here goes straight to the summary (success) stage.
-    var uploadForm = document.getElementById('packaging-report-upload-form')
-    if (uploadForm) {
-      uploadForm.addEventListener('submit', function () {
+    // Continuing to upload a corrected file from here comes back to the summary (success) stage.
+    var uploadLink = document.getElementById('upload-corrected-file-link')
+    if (uploadLink) {
+      uploadLink.addEventListener('click', function () {
         try {
           sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
         } catch (e) {}
