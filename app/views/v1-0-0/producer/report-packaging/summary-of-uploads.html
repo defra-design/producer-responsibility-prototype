@@ -1,18 +1,5 @@
 {% extends "layouts/v1-0-0.html" %}
 
-{% set packagingAdvisoriesAll = [
-  { message: 'Reported material weight exceeds the small producer threshold', column: 'packaging_material_weight', rowCount: 19, rows: '332, 1890, 4201', summary: 'Check your total reported weight', answer: 'If the weight is correct, you will need to update your registration details. If it is wrong, correct the weights in your file before you reupload.' },
-  { message: 'Household drink container units are lower than expected', column: 'packaging_material_units', rowCount: 2, rows: '77, 5401', summary: 'Check drink container unit totals', answer: 'Compared with your previous year’s data, household drink container units look low. Confirm the figures are correct before you reupload.' },
-  { message: 'Reported tonnage is higher than your last submission', column: 'packaging_material_weight', rowCount: 2, rows: '1203, 6789', summary: 'Check your reported tonnage', answer: 'Your total tonnage is noticeably higher than last period. Confirm the figures are correct before you reupload.' },
-  { message: 'Packaging material mix differs from your previous submission', column: 'packaging_material', rowCount: 31, rows: '45, 2890, 9100', summary: 'Check your material breakdown', answer: 'The split across packaging materials looks different from last period. Confirm the figures are correct.' },
-  { message: 'Nation weight split looks unusual', column: 'england_nation_weight', rowCount: 2, rows: '512, 7804', summary: 'Check the nation weight split', answer: 'The weight split across the UK nations differs from what we would expect. Confirm the figures are correct.' },
-  { message: 'Online marketplace activity reported for the first time', column: 'packaging_activity', rowCount: 1, rows: '2341', summary: 'Check your online marketplace data', answer: 'You have reported online marketplace activity (OM) for the first time. Confirm this is correct.' },
-  { message: 'Drinks containers in scope of a deposit return scheme reported', column: 'packaging_type', rowCount: 64, rows: '880, 10233', summary: 'Check your drinks container data', answer: 'Some items may be in scope of a deposit return scheme. Confirm whether they should be reported here.' },
-  { message: 'Some subsidiary data may be missing this period', column: 'organisation_id', rowCount: 3, rows: '19, 4567, 8890', summary: 'Check your subsidiary data', answer: 'Fewer subsidiaries were reported than last period. Confirm you have included all of them.' },
-  { message: 'Reported units are higher than expected', column: 'packaging_material_units', rowCount: 2, rows: '3401, 7120', summary: 'Check your reported units', answer: 'Your total units are higher than we would expect. Confirm the figures are correct.' },
-  { message: 'Packaging class breakdown looks unusual', column: 'packaging_class', rowCount: 2, rows: '655, 9981', summary: 'Check your packaging class split', answer: 'The split between primary, secondary and other packaging differs from last period. Confirm the figures are correct.' }
-] %}
-
 {% block pageTitle %}
   Submit packaging data file – {{ serviceName }} – GOV.UK
 {% endblock %}
@@ -25,14 +12,6 @@
 
 {% block content %}
 
-{# Advisory count scales with the file's issues (same rule as check-packaging-data-error). #}
-{% set maxAdvisories = packagingAdvisoriesAll | length %}
-{% set simCount = (data['sim-error-types'] or 0) | int %}
-{% set rawErrors = 8 if simCount <= 0 else simCount %}
-{% set totalAdvisories = (rawErrors / 3) | round(0, 'floor') %}
-{% if totalAdvisories < 2 %}{% set totalAdvisories = 2 %}{% endif %}
-{% if totalAdvisories > maxAdvisories %}{% set totalAdvisories = maxAdvisories %}{% endif %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -42,13 +21,9 @@
         html: '<p class="govuk-notification-banner__heading">Your new file has no errors or warnings</p>'
       }) }}
     {% else %}
-      {% set advisoryBannerHtml %}
-        <p class="govuk-notification-banner__heading">Your file has {{ totalAdvisories }} data {{ "advisory" if totalAdvisories == 1 else "advisories" }}</p>
-        <p class="govuk-body">If you've checked your data and it's correct, you can submit with these advisories. Or upload a new file to fix them.</p>
-      {% endset %}
       {{ govukNotificationBanner({
         titleText: "File uploaded",
-        html: advisoryBannerHtml
+        html: '<p class="govuk-notification-banner__heading">Your file has data advisories</p><p class="govuk-body">If you\'ve checked your data and it\'s correct, you can submit with these advisories. Or upload a new file to fix them.</p>'
       }) }}
     {% endif %}
 
@@ -77,7 +52,23 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
     <form action="summary-of-uploads-answer" method="post">
+      {{ govukCharacterCount({
+        name: "additional-information-for-regulator",
+        id: "additional-information-for-regulator",
+        maxlength: 500,
+        label: {
+          text: "Additional comments for the regulator",
+          classes: "govuk-label--s"
+        },
+        hint: {
+          text: "Use this section to add any other information for the regulator."
+        },
+        rows: 5,
+        value: data['additional-information-for-regulator']
+      }) }}
+
       {{ govukButton({
         text: "Submit packaging data file"
       }) }}

@@ -1,41 +1,6 @@
 {% extends "layouts/v1-0-0.html" %}
 
-{% set packagingErrors = [
-  {
-    message: 'Packaging material is required',
-    row: 3,
-    column: 'packaging_material',
-    summary: 'Add a packaging material code',
-    answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).'
-  },
-  {
-    message: 'Packaging weight must be a number',
-    row: 5,
-    column: 'packaging_material_weight',
-    summary: 'Enter weight as a whole number',
-    answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.'
-  },
-  {
-    message: 'Packaging activity is required',
-    row: 7,
-    column: 'packaging_activity',
-    summary: 'Add a packaging activity code',
-    answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).'
-  }
-] %}
-
-{% set packagingAdvisoriesAll = [
-  { message: 'Reported material weight exceeds the small producer threshold', column: 'packaging_material_weight', rowCount: 19, rows: '332, 1890, 4201', summary: 'Check your total reported weight', answer: 'If the weight is correct, you will need to update your registration details. If it is wrong, correct the weights in your file before you reupload.' },
-  { message: 'Household drink container units are lower than expected', column: 'packaging_material_units', rowCount: 2, rows: '77, 5401', summary: 'Check drink container unit totals', answer: 'Compared with your previous year’s data, household drink container units look low. Confirm the figures are correct before you reupload.' },
-  { message: 'Reported tonnage is higher than your last submission', column: 'packaging_material_weight', rowCount: 2, rows: '1203, 6789', summary: 'Check your reported tonnage', answer: 'Your total tonnage is noticeably higher than last period. Confirm the figures are correct before you reupload.' },
-  { message: 'Packaging material mix differs from your previous submission', column: 'packaging_material', rowCount: 31, rows: '45, 2890, 9100', summary: 'Check your material breakdown', answer: 'The split across packaging materials looks different from last period. Confirm the figures are correct.' },
-  { message: 'Nation weight split looks unusual', column: 'england_nation_weight', rowCount: 2, rows: '512, 7804', summary: 'Check the nation weight split', answer: 'The weight split across the UK nations differs from what we would expect. Confirm the figures are correct.' },
-  { message: 'Online marketplace activity reported for the first time', column: 'packaging_activity', rowCount: 1, rows: '2341', summary: 'Check your online marketplace data', answer: 'You have reported online marketplace activity (OM) for the first time. Confirm this is correct.' },
-  { message: 'Drinks containers in scope of a deposit return scheme reported', column: 'packaging_type', rowCount: 64, rows: '880, 10233', summary: 'Check your drinks container data', answer: 'Some items may be in scope of a deposit return scheme. Confirm whether they should be reported here.' },
-  { message: 'Some subsidiary data may be missing this period', column: 'organisation_id', rowCount: 3, rows: '19, 4567, 8890', summary: 'Check your subsidiary data', answer: 'Fewer subsidiaries were reported than last period. Confirm you have included all of them.' },
-  { message: 'Reported units are higher than expected', column: 'packaging_material_units', rowCount: 2, rows: '3401, 7120', summary: 'Check your reported units', answer: 'Your total units are higher than we would expect. Confirm the figures are correct.' },
-  { message: 'Packaging class breakdown looks unusual', column: 'packaging_class', rowCount: 2, rows: '655, 9981', summary: 'Check your packaging class split', answer: 'The split between primary, secondary and other packaging differs from last period. Confirm the figures are correct.' }
-] %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
 {% block pageTitle %}
   Error: Check your packaging data – {{ serviceName }} – GOV.UK
@@ -49,72 +14,17 @@
 
 {% block content %}
 
-{% from "3r/includes/ai-alert.njk" import aiAlert %}
-{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
-
-{# High-level summary of the full error set — one row per data column. Detail lives in check-packaging-data-error-list. #}
-{% set packagingErrorsBulk = [
-  { message: 'Organisation ID is required', column: 'organisation_id', rows: '234, 8765', errorCount: 2, summary: 'Add an organisation ID', answer: 'Enter the 6-digit organisation ID for your producer organisation.' },
-  { message: 'Organisation size is required', column: 'organisation_size', rows: '1203', errorCount: 1, summary: 'Add an organisation size code', answer: 'Use one of: L (Large) or S (Small).' },
-  { message: 'Submission period is required', column: 'submission_period', rows: '56, 3421, 11098', errorCount: 24, summary: 'Add a submission period', answer: 'Use the correct period code for this report, for example 2025-H2.' },
-  { message: 'Packaging activity is required', column: 'packaging_activity', rows: '89, 1240, 2891, 4567, 6234, 9012, 11560', errorCount: 42, summary: 'Add a packaging activity code', answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).' },
-  { message: 'Packaging type is required', column: 'packaging_type', rows: '445, 7890', errorCount: 2, summary: 'Add a packaging type code', answer: 'Enter a valid packaging type code from the CSV guidance.' },
-  { message: 'Packaging class is required', column: 'packaging_class', rows: '2100', errorCount: 1, summary: 'Add a packaging class code', answer: 'Enter a valid packaging class code from the CSV guidance.' },
-  { message: 'Packaging material is required', column: 'packaging_material', rows: '78, 456, 1203, 2345, 3120, 4890, 5678, 6543, 7891, 8902, 10234, 11876', errorCount: 127, summary: 'Add a packaging material code', answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).' },
-  { message: 'Packaging material subtype is required', column: 'packaging_material_subtype', rows: '1567, 9234', errorCount: 2, summary: 'Add a packaging material subtype', answer: 'Enter a valid subtype code for the material, or leave blank if not required.' },
-  { message: 'From country is required', column: 'from_country', rows: '334, 4567, 9876', errorCount: 3, summary: 'Add a from country code', answer: 'Enter a valid ISO country code for where the packaging came from.' },
-  { message: 'To country is required', column: 'to_country', rows: '5432', errorCount: 1, summary: 'Add a to country code', answer: 'Enter a valid ISO country code for where the packaging was supplied.' },
-  { message: 'Packaging weight must be a number', column: 'packaging_material_weight', rows: '112, 890, 2456, 3789, 5123, 6789, 8456, 11234', errorCount: 8, summary: 'Enter weight as a whole number', answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.' },
-  { message: 'Packaging units must be a number', column: 'packaging_material_units', rows: '4012', errorCount: 1, summary: 'Enter units as a whole number', answer: 'Enter the number of units without commas or letters.' },
-  { message: 'RAM RAG rating is required', column: 'ram_rag_rating', rows: '2789, 10456', errorCount: 2, summary: 'Add a RAM RAG rating', answer: 'Use one of: G (Green), A (Amber) or R (Red).' },
-  { message: 'England nation weight must be a number', column: 'england_nation_weight', rows: '201, 1890, 3456, 5234, 7123, 9567, 11789', errorCount: 23, summary: 'Enter England weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
-  { message: 'Northern Ireland nation weight must be a number', column: 'northern_ireland_nation_weight', rows: '567, 4890, 10123', errorCount: 3, summary: 'Enter Northern Ireland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
-  { message: 'Scotland nation weight must be a number', column: 'scotland_nation_weight', rows: '1234, 8765', errorCount: 2, summary: 'Enter Scotland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
-  { message: 'Wales nation weight must be a number', column: 'wales_nation_weight', rows: '2567, 10987', errorCount: 2, summary: 'Enter Wales weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' }
-] %}
-{# Simulate the number of errors via ?errors=N (default 8). Advisories scale with the error
-   count, so a file with lots of errors also has lots of advisories. Up to 8 of each are
-   shown here, with a "Show all" link to the full list when there are more. #}
-{% set ERROR_DISPLAY = 3 %}
-{% set ADVISORY_DISPLAY = 3 %}
-{% set maxErrorTypes = packagingErrorsBulk | length %}
-{% set maxAdvisories = packagingAdvisoriesAll | length %}
-{% set simCount = (data['sim-error-types'] or 0) | int %}
-{% set rawErrors = 8 if simCount <= 0 else simCount %}
-{# A distinct error = one row on the error list, so the total cannot exceed the number of error types. #}
-{% set totalErrors = rawErrors if rawErrors < maxErrorTypes else maxErrorTypes %}
-{# Advisories scale with the raw error count, capped at the advisory variety. #}
-{% set totalAdvisories = (rawErrors / 3) | round(0, 'floor') %}
-{% if totalAdvisories < 2 %}{% set totalAdvisories = 2 %}{% endif %}
-{% if totalAdvisories > maxAdvisories %}{% set totalAdvisories = maxAdvisories %}{% endif %}
-
-{% set errorRows = totalErrors if totalErrors < ERROR_DISPLAY else ERROR_DISPLAY %}
-{% set advisoryRows = totalAdvisories if totalAdvisories < ADVISORY_DISPLAY else ADVISORY_DISPLAY %}
-
-{% set shownCount = errorRows %}
-{% set packagingAdvisories = [] %}
-{% for a in packagingAdvisoriesAll %}
-  {% if loop.index <= advisoryRows %}{% set packagingAdvisories = (packagingAdvisories.push(a), packagingAdvisories) %}{% endif %}
-{% endfor %}
-
 {# ?advisories=none simulates a file with errors but no advisories. #}
 {% set hasAdvisories = not data['pom-no-advisories'] %}
-{% if not hasAdvisories %}{% set totalAdvisories = 0 %}{% endif %}
-
-{% set errorCount = totalErrors %}
-{% set advisoryCount = totalAdvisories %}
 {% set csvFilename = '2026-packaging-data.csv' %}
-
-{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
-{# Validation report: the errors are in the uploaded file, so the summary announces the
-   problem and links to the full report — it does not link to fields to correct on this page. #}
-{% set errDescription = "Your file has " + (totalErrors | string) + " packaging data errors. Fix them in your file and upload it again before you can submit." %}
+{# Number shown in the error summary (defaults to 8, override with ?errors=N). #}
+{% set errorCount = (data['sim-error-types'] or 8) | int %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     {{ govukErrorSummary({
       titleText: "There is a problem",
-      descriptionText: errDescription,
+      descriptionText: "Your file has " + (errorCount | string) + " packaging data errors. Fix them in your file and upload it again before you can submit.",
       errorList: [ { text: "View all packaging data errors", href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" } ]
     }) }}
 
@@ -140,7 +50,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-        <h2 class="govuk-heading-m govuk-!-margin-top-6">Errors and advisories</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Errors and advisories</h2>
 
     <p class="govuk-body">Your packaging data file contains errors that must be fixed before you can submit your file.</p>
     <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View errors</a></p>
@@ -158,65 +68,13 @@
     <p class="govuk-body">Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
     <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
     {{ govukButton({
-      text: "Upload a corrected file",
+      text: "Continue to submit packaging data",
       href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
       classes: "govuk-!-margin-top-2",
       attributes: { id: "upload-corrected-file-link" }
     }) }}
   </div>
 </div>
-
-<script>
-(function () {
-  // Seed pomFixErrors so "Fix one by one" shows questions matching the 3 reported errors:
-  // 1. packaging_material, Row 3  2. packaging_material_weight, Row 5  3. packaging_activity, Row 7
-  var STORAGE_KEY = 'pomUploadedCsvData'
-  var FIX_ERRORS_KEY = 'pomFixErrors'
-  var HEADER_LABELS = {
-    packaging_material: 'Packaging material',
-    packaging_material_weight: 'Weight (kg)',
-    packaging_activity: 'Packaging activity'
-  }
-  var reported = [
-    { headerKey: 'packaging_material', rowIndex: 2, rowDisplay: 3, errorMessage: 'Invalid value' },
-    { headerKey: 'packaging_material_weight', rowIndex: 4, rowDisplay: 5, errorMessage: 'Weight must be a number' },
-    { headerKey: 'packaging_activity', rowIndex: 6, rowDisplay: 7, errorMessage: 'Missing required value' }
-  ]
-  var data = { headers: [], rows: [], filename: '' }
-  try {
-    var raw = sessionStorage.getItem(STORAGE_KEY)
-    if (raw) data = JSON.parse(raw)
-  } catch (e) {}
-  var headers = data.headers || []
-  var rows = data.rows || []
-  var pomFixErrors = reported.map(function (r, idx) {
-    var headerIndex = headers.indexOf(r.headerKey)
-    if (headerIndex === -1) headerIndex = 0
-    var currentValue
-    if (idx === 0) {
-      currentValue = 'X'
-    } else if (r.headerKey === 'packaging_material_weight') {
-      currentValue = '15O0'
-    } else if (r.headerKey === 'packaging_activity') {
-      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : ''
-    } else {
-      currentValue = (rows[r.rowIndex] && rows[r.rowIndex][headerIndex] !== undefined) ? String(rows[r.rowIndex][headerIndex]).trim() : 'X'
-    }
-    return {
-      headerKey: r.headerKey,
-      headerLabel: HEADER_LABELS[r.headerKey] || r.headerKey.replace(/_/g, ' '),
-      rowIndex: r.rowIndex,
-      headerIndex: headerIndex,
-      typeLabel: 'Item ' + r.rowDisplay,
-      currentValue: currentValue,
-      errorMessage: r.errorMessage
-    }
-  })
-  try {
-    sessionStorage.setItem(FIX_ERRORS_KEY, JSON.stringify(pomFixErrors))
-  } catch (e) {}
-})()
-</script>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
@@ -238,11 +96,4 @@
   })
 </script>
 
-{% endblock %}
-
-{% block bodyEnd %}
-  {{ super() }}
-  <script type="application/json" id="chatbot-fix-responses">
-    {{ packagingErrors | dump | safe }}
-  </script>
 {% endblock %}
