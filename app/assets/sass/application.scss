@@ -990,3 +990,87 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 .v1-0-0 .govuk-table__cell:last-child {
   padding-left: 15px;
 }
+
+// Error message editor (toolbox)
+.app-error-editor__layout {
+  display: flex;
+  gap: 30px;
+  align-items: stretch;
+  min-height: 70vh;
+}
+
+.app-error-editor__list-pane {
+  flex: 1 1 50%;
+  min-width: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.app-error-editor__editor-pane {
+  flex: 1 1 50%;
+  min-width: 0;
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.app-error-editor__card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px solid #b1b4b6;
+  background: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: #f3f2f1;
+  }
+
+  &:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 2px #0b0c0c;
+  }
+}
+
+.app-error-editor__card--selected {
+  border-left: 5px solid #1d70b8;
+  background: #f3f2f1;
+}
+
+.app-error-editor__original {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.app-error-editor__cards .govuk-tag {
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .app-error-editor__layout {
+    display: block;
+    min-height: 0;
+  }
+
+  .app-error-editor__list-pane,
+  .app-error-editor__editor-pane {
+    max-height: none;
+    overflow: visible;
+    position: static;
+  }
+
+  .app-error-editor--editing .app-error-editor__list-pane {
+    display: none;
+  }
+
+  .app-error-editor:not(.app-error-editor--editing) .app-error-editor__editor-pane {
+    display: none;
+  }
+}
