@@ -1,0 +1,25 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Editor unavailable" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block pageTitle %}Editor unavailable – {{ serviceName }} – GOV.UK Prototype Kit{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: 'Local development tool'
+  }) }}
+  {{ govukBackLink({ text: "Home", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Editor unavailable</h1>
+    <p class="govuk-body">This tool only works when you run the prototype on your local machine. It cannot be used on the hosted Heroku version.</p>
+  </div>
+</div>
+{% endblock %}

@@ -22,6 +22,8 @@
 
 {% block content %}
 <div class="app-error-editor" data-module="error-message-editor" data-dirty="{{ 'true' if redraftDirty else 'false' }}">
+  <h1 class="govuk-heading-xl">Error message editor</h1>
+
   <div id="app-error-editor-uncommitted" class="govuk-!-margin-bottom-6"{% if not redraftDirty %} hidden{% endif %}>
     {{ govukWarningText({
       text: "You have made changes which have not yet been committed",
@@ -29,12 +31,7 @@
     }) }}
   </div>
 
-  <h1 class="govuk-heading-xl">Error message editor</h1>
   <p class="govuk-body">Edit packaging data submission error messages. Changes are saved to the REDRAFT file on disk. This tool is for local development only.</p>
-
-  <p class="govuk-body govuk-!-margin-bottom-2 app-error-editor__mobile-back" hidden>
-    <a class="govuk-link" href="#error-list" id="error-editor-back-to-list">Back to list</a>
-  </p>
 
   <div class="app-error-editor__layout">
     <div class="app-error-editor__list-pane" id="error-list">
@@ -56,7 +53,7 @@
 
     <div class="app-error-editor__editor-pane" id="error-editor-pane">
       <div id="error-editor-empty">
-        <h2 class="govuk-heading-l">Edit error message</h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-0">Edit error message</h2>
         <p class="govuk-body">Select an error message to edit</p>
       </div>
 
@@ -69,7 +66,7 @@
           }) }}
         </div>
 
-        <h2 class="govuk-heading-l" id="error-editor-title"></h2>
+        <h2 class="govuk-heading-l govuk-!-margin-top-0" id="error-editor-title"></h2>
 
         <h3 class="govuk-heading-s">Original</h3>
         <p class="govuk-body app-error-editor__original" id="error-editor-original"></p>
@@ -122,8 +119,6 @@
   var saveForm = document.getElementById('error-editor-save-form')
   var successEl = document.getElementById('error-editor-success')
   var saveErrorEl = document.getElementById('error-editor-save-error')
-  var backLink = document.getElementById('error-editor-back-to-list')
-  var mobileBack = document.querySelector('.app-error-editor__mobile-back')
   var selectedName = null
 
   function setDirty (dirty) {
@@ -219,32 +214,12 @@
     originalEl.textContent = entry.original
     nameInput.value = entry.name
     redraftInput.value = entry.redraft
-    root.classList.add('app-error-editor--editing')
-    if (mobileBack) mobileBack.removeAttribute('hidden')
-    renderCards(filterEl.value)
-  }
-
-  function clearSelection () {
-    selectedName = null
-    hideSuccess()
-    hideSaveError()
-    formWrap.setAttribute('hidden', 'hidden')
-    emptyEl.removeAttribute('hidden')
-    root.classList.remove('app-error-editor--editing')
-    if (mobileBack) mobileBack.setAttribute('hidden', 'hidden')
     renderCards(filterEl.value)
   }
 
   filterEl.addEventListener('input', function () {
     renderCards(filterEl.value)
   })
-
-  if (backLink) {
-    backLink.addEventListener('click', function (event) {
-      event.preventDefault()
-      clearSelection()
-    })
-  }
 
   saveForm.addEventListener('submit', function (event) {
     event.preventDefault()

@@ -6,20 +6,37 @@ const {
   isRedraftDirtyInGit
 } = require('../lib/error-codes-resx')
 
+function isHeroku () {
+  return Boolean(process.env.DYNO)
+}
+
+function rejectIfHeroku (request, response, next) {
+  if (!isHeroku()) {
+    return next()
+  }
+  response.status(403).json({
+    error: 'Editor unavailable. This tool only works on a local prototype.'
+  })
+}
+
 router.get('/error-message-editor', function (request, response) {
+  if (isHeroku()) {
+    return response.render('toolbox/error-message-editor-unavailable')
+  }
+
   response.render('toolbox/error-message-editor', {
     entriesJson: JSON.stringify(getMergedEntries()),
     redraftDirty: isRedraftDirtyInGit()
   })
 })
 
-router.get('/error-message-editor/status', function (request, response) {
+router.get('/error-message-editor/status', rejectIfHeroku, function (request, response) {
   response.json({
     dirty: isRedraftDirtyInGit()
   })
 })
 
-router.post('/error-message-editor/save', function (request, response) {
+router.post('/error-message-editor/save', rejectIfHeroku, function (request, response) {
   const name = request.body && request.body.name
   const value = request.body && request.body.value
 
