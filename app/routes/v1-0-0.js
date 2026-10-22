@@ -84,6 +84,14 @@ router.use(function (request, response, next) {
   // Recomputed each request so it never sticks onto a later view.
   set('pom-no-advisories', request.query.advisories === 'none')
 
+  // Resubmission-of-registration task progress. The registration-data update is automatic,
+  // so once it is confirmed (return from the "Registration details updated" page with
+  // ?updated=1) the first task is complete and the fee/submit tasks unlock. Reset each time
+  // the user starts a fresh resubmission.
+  if (/\/registration\/resubmit-start\/?$/.test(request.path)) { data['resub-updated'] = false }
+  if (request.query.updated === '1') { data['resub-updated'] = true }
+  set('resub-updated', data['resub-updated'] === true)
+
   next()
 })
 

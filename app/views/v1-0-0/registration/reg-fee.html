@@ -17,9 +17,9 @@
   <div class="govuk-grid-column-two-thirds">
     <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
     <h1 class="govuk-heading-l">
-      Registration fee due
+      {% if data['resub-updated'] %}Resubmission fee due{% else %}Registration fee due{% endif %}
     </h1>
-    <p class="govuk-body">A registration fee of <strong>{{ feeTotal }}</strong> is due.</p>
+    <p class="govuk-body">A {% if data['resub-updated'] %}resubmission{% else %}registration{% endif %} fee of <strong>{{ feeTotal }}</strong> is due.</p>
     {% if data['reg-is-cso'] %}
       <p class="govuk-body">Registration fees are calculated from the information you have supplied for each of your members.</p>
     {% else %}

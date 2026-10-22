@@ -1,0 +1,30 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Uploading brand details – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = false %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Uploading brand details</h1>
+    <p class="govuk-body">This may take a few minutes - we'll refresh the page automatically until it is done.</p>
+    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
+    <p>
+      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
+    </p>
+    <span id="loading-redirect" data-next="./resubmit-upload-partner.html" data-delay="2000" hidden></span>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="/public/javascripts/v1-0-0-loading.js"></script>
+{% endblock %}
