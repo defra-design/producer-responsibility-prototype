@@ -186,19 +186,6 @@
       </div>
     </div>
 
-    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-
-  <h3 class="govuk-heading-m">
-      {{ govukTag({
-        text: "SD",
-        classes: "govuk-tag--purple"
-      }) }}
-      Service design artefacts
-    </h3>
-    <p class="govuk-body">Blueprints, data models and discovery artefacts across batteries, packaging and cross-EPR streams.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/SD/">EPR design playground →</a></p>
-    <p class="govuk-body"><a class="govuk-link" href="/flows">Userflow diagrams →</a></p>
-
     <!--
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-one-third">
@@ -272,6 +259,23 @@
     </ul>
     {% endset %}
 
+    {% set serviceDesignHtml %}
+    <h2 class="govuk-heading-l">Service design</h2>
+
+    <h3 class="govuk-heading-m">
+      {{ govukTag({
+        text: "SD",
+        classes: "govuk-tag--purple"
+      }) }}
+      Service design artefacts
+    </h3>
+    <p class="govuk-body">Blueprints, data models and discovery artefacts across batteries, packaging and cross-EPR streams.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="/SD/">EPR design playground</a></li>
+      <li><a class="govuk-link" href="/flows">Userflow diagrams</a></li>
+    </ul>
+    {% endset %}
+
     {{ govukTabs({
       items: [
         {
@@ -293,6 +297,13 @@
           id: "r17",
           panel: {
             html: r17Html
+          }
+        },
+        {
+          label: "Service design",
+          id: "service-design",
+          panel: {
+            html: serviceDesignHtml
           }
         }
       ]
