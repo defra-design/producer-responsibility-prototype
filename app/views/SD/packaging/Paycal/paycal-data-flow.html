@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayCal Service Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'DM Sans',Arial,sans-serif;
+  --ink:#0b0c0c; --muted:#505a5f; --grey3:#505a5f; --line:#e5e7eb; --band:#f3f2f1;
+  /* PayCal zooms into Manage Liabilities (AS-IS Stage 06 / TO-BE Stage 8): stages use shades of that phase's amber (#9a4b09) */
+  --p1:#6b3406; --p2:#8a4408; --p3:#7a3c07; --p4:#9a4b09; --p5:#5e3a17; --p6:#8f5a24; --p7:#7f4a1e; --p8:#a8530a;
+  --colw:270px; --labelw:170px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:700}
+a{color:#1d70b8}
+a:focus-visible,button:focus-visible,.shc:focus-visible{outline:3px solid #ffdd00;outline-offset:1px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:rgba(0,0,0,.06);padding:0 4px;border-radius:2px}
+
+/* GOV.UK rebranded header + service banner (shared with the other packaging artefacts) */
+.govuk-header{color:#fff;background:#1d70b8;font-size:16px;line-height:1.14}
+.govuk-header__container{padding:0 20px}
+.govuk-header__logo{padding-top:16px;padding-bottom:12px}
+.govuk-header__link{color:#fff;text-decoration:none}
+.govuk-header__link--homepage{display:inline-block;font-size:30px;line-height:1}
+.govuk-header__link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+.govuk-header__logotype{display:inline-block;margin-right:7px;margin-bottom:2px;fill:currentcolor;vertical-align:top}
+.govuk-logo-dot{fill:#00ffe0}
+.govuk-service-navigation{border-bottom:1px solid #b1b4b6;background:#f3f2f1}
+.govuk-service-navigation__container{padding:0 20px;display:flex;align-items:center;gap:10px;min-height:46px;flex-wrap:wrap}
+.govuk-service-navigation__service-name{margin:0;font-weight:700;font-size:19px}
+.govuk-service-navigation__link{color:#0b0c0c;text-decoration:none}
+.govuk-service-navigation__link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+.vbadge{display:inline-flex;align-items:center;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;border-radius:999px;font-size:9px;font-weight:700;padding:1px 7px;text-transform:uppercase;letter-spacing:0.04em}
+
+/* control strip (TO-BE blueprint scale) */
+.ctrl{background:#fff;border-bottom:2px solid #d1d5db;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px;position:sticky;top:0;z-index:300}
+.ctrl .hint{font-size:13px;color:var(--muted);margin-right:auto}
+.ctrl-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--grey3);margin:0 4px 0 10px}
+.btn{font-family:var(--font);font-size:13px;font-weight:600;padding:6px 13px;border:1.5px solid #9ca3af;background:#fff;color:var(--grey3);cursor:pointer;border-radius:999px;white-space:nowrap;line-height:1}
+.btn:hover{border-color:var(--grey3);color:var(--ink)}
+.btn[aria-pressed="true"]{background:#0b1e3a;border-color:#0b1e3a;color:#fff}
+
+/* context + key */
+.ctx{background:#dbeafe;border-left:5px solid #1d70b8;padding:10px 20px;font-size:13px;color:#1e3a5f;line-height:1.6}
+.ctx p{margin:0;max-width:1300px}
+.ctx p + p{margin-top:4px}
+.ctx strong{color:#0b0c0c}
+.key{background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px}
+.key-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--grey3)}
+.kdiv{width:1px;height:16px;background:var(--line)}
+.key .hint{margin-left:auto;color:#6b7280;font-size:11px}
+
+/* source + reference tags */
+.src{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:0.02em;padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:1px;line-height:1.6;white-space:nowrap}
+.src.AS{background:#e0ecf8;color:#1d4f9c}
+.src.TB{background:#dcfce7;color:#14532d}
+.src.SC{background:#ede9fe;color:#5b21b6}
+.src.PS{background:#f1f5f9;color:#475569}
+.src.GI{background:#fef3c7;color:#78350f}
+.src.LM{background:#fce7f3;color:#9d174d}
+.src.IN,.src.OB{background:#fff;color:#505a5f;border:1px dashed #9ca3af;line-height:1.45}
+.chk,.fr{display:inline-block;font-size:9.5px;font-weight:700;padding:0 5px;border-radius:999px;text-decoration:none;line-height:1.6;margin-left:4px;vertical-align:1px}
+.chk{background:#fff;border:1.2px solid #1d70b8;color:#1d70b8}
+.fr{background:#fdeee4;border:1px solid #e3b08c;color:#8a3f0f}
+.chk:hover,.fr:hover{text-decoration:underline}
+.act-n{display:inline-block;font-size:11px;font-weight:700;color:#374151;background:rgba(0,0,0,0.07);padding:1px 6px;border-radius:2px;margin-right:7px;vertical-align:1px;white-space:nowrap}
+.reg{display:inline-block;font-size:10px;font-weight:700;color:#374151;background:rgba(0,0,0,0.05);border:1px solid rgba(0,0,0,0.1);padding:0 5px;border-radius:2px;margin-left:4px;vertical-align:1px}
+
+/* blueprint grid */
+.canvas{overflow-x:auto}
+.bp{display:grid;grid-template-columns:var(--labelw) repeat(8,minmax(var(--colw),1fr));min-width:calc(var(--labelw) + 8*var(--colw))}
+.corner{background:#1c2b3a;position:sticky;left:0;z-index:60}
+.shc{color:#fff;padding:14px 16px 12px;border-right:1px solid rgba(255,255,255,0.12);cursor:pointer;transition:filter .2s}
+.shc:hover{filter:brightness(1.1)}
+.s-num{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.78);margin-bottom:3px}
+.s-name{font-size:15.5px;font-weight:700;line-height:1.25;margin-bottom:5px}
+.s-desc{font-size:11.5px;color:rgba(255,255,255,0.88);line-height:1.5}
+.s-map{display:inline-block;font-size:9px;font-weight:700;background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:2px;margin-top:6px;letter-spacing:0.04em;text-transform:uppercase}
+.lbl{background:#fff;padding:14px 14px 14px 16px;border-right:3px solid #d1d5db;border-bottom:1px solid var(--line);text-align:right;position:sticky;left:0;z-index:50}
+.lbl-t{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--grey3);line-height:1.3}
+.lbl-s{font-size:11px;color:#6b7280;margin-top:3px;line-height:1.35}
+.cell{padding:14px;border-right:1px solid #e9ecef;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px;transition:opacity .2s}
+.chip{font-size:13px;padding:7px 10px;border-radius:3px;line-height:1.45;background:#fff;border:1px solid rgba(0,0,0,0.06)}
+.chip.unk{background:#fffbea;border:1px dashed #d4a72c}
+.chip.data{background:#fff;border:1px dashed #9ca3af}
+.chip.pain{background:#fee2e2;color:#3b0000;border-left:3px solid #dc2626}
+.chip.opp{background:#dcfce7;color:#0b2a17;border-left:3px solid #15803d}
+.chip.q{background:#fff;border:1px solid #bfdbfe;border-left:3px solid #1d70b8;font-size:12px}
+.chip.na{background:transparent;border:1px dashed #d1d5db;color:#6b7280;font-style:italic;font-size:12px}
+.lov-txt{font-size:12px;font-style:italic;color:#7f1d1d;line-height:1.5}
+
+/* lane tints (TO-BE blueprint convention) */
+.ln-producer .cell{background:#fffbeb} .ln-producer .lbl{border-right-color:#fcd34d} .ln-producer .lbl-t{color:#92400e}
+.ln-scheme .cell{background:#f5f3ff} .ln-scheme .lbl{border-right-color:#c4b5fd} .ln-scheme .lbl-t{color:#5b21b6}
+.ln-touch .cell{background:#f9fafb} .ln-touch .lbl{border-right-color:#9ca3af} .ln-touch .lbl-t{color:#374151}
+.ln-lov .cell{background:#fff5f5;padding:8px 14px} .ln-lov .lbl{background:#fff0f0;border-right-color:#d4351c;padding-top:8px;padding-bottom:8px} .ln-lov .lbl-t{color:#d4351c}
+.ln-lov .cell,.ln-lov .lbl{border-top:2px solid #d4351c;border-bottom:2px solid #d4351c}
+.ln-packuk .cell{background:#fff8f0} .ln-packuk .lbl{border-right-color:#e8a265} .ln-packuk .lbl-t{color:#9a4b09}
+.ln-reg .cell{background:#fffbf0} .ln-reg .lbl{border-right-color:#fbbf24} .ln-reg .lbl-t{color:#92400e}
+.ln-fss .cell{background:#f0fdfa} .ln-fss .lbl{border-right-color:#5eead4} .ln-fss .lbl-t{color:#115e59}
+.ln-sys .cell{background:#f8f9fa} .ln-sys .lbl{border-right-color:#9ca3af} .ln-sys .lbl-t{color:#374151}
+.ln-pain .cell{background:#fff5f5} .ln-pain .lbl{border-right-color:#fca5a5} .ln-pain .lbl-t{color:#7f1d1d}
+.ln-tobe .cell{background:#f0fdf4} .ln-tobe .lbl{border-right-color:#6ee7b7} .ln-tobe .lbl-t{color:#14532d}
+.ln-q .cell{background:#f5f9ff} .ln-q .lbl{border-right-color:#93c5fd} .ln-q .lbl-t{color:#1e40af}
+
+/* focus, lane toggles and source highlight */
+.bp.focused [data-s]:not(.on){opacity:.22}
+.bp.focused .shc:not(.on){opacity:1;filter:brightness(.55) saturate(.4)}
+.bp .hidden{display:none}
+.bp.src-on .chip:not(.hit){opacity:.2}
+
+/* card drawer (same pattern as the service blueprints) */
+.chip.open-able{cursor:pointer;transition:background .12s,box-shadow .12s}
+.chip.open-able:hover{box-shadow:0 0 0 2px rgba(59,130,246,0.35)}
+.chip.open-able:focus-visible{outline:3px solid #ffdd00;outline-offset:1px}
+.chip.active-drawer{box-shadow:0 0 0 2px rgba(59,130,246,0.6)}
+.act-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:8999}
+.act-backdrop.open{opacity:1;pointer-events:auto}
+.act-drawer{position:fixed;top:0;right:0;width:420px;max-width:92vw;height:100vh;background:#fff;box-shadow:-8px 0 32px rgba(15,23,42,0.18);border-left:1px solid #d1d5db;transform:translateX(100%);transition:transform .28s cubic-bezier(0.4,0,0.2,1);z-index:9000;display:flex;flex-direction:column;visibility:hidden}
+.act-drawer.open{transform:translateX(0);visibility:visible}
+.act-drawer-head{padding:18px 50px 14px 22px;border-bottom:1px solid var(--line);flex-shrink:0;position:relative;border-top:4px solid var(--stage,#9a4b09)}
+.act-drawer-close{position:absolute;top:12px;right:12px;background:transparent;border:none;font-size:22px;cursor:pointer;color:#6b7280;padding:4px 11px;line-height:1;border-radius:4px}
+.act-drawer-close:hover{background:#f3f4f6;color:#0f172a}
+.act-drawer-stage{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280}
+.act-drawer-title{font-size:15px;font-weight:600;margin-top:6px;color:#0f172a;line-height:1.4}
+.act-drawer-body{padding:18px 22px 30px;overflow-y:auto;flex:1;font-size:13px}
+.act-drawer-section{margin-bottom:20px}
+.act-drawer-section h4{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#374151;margin:0 0 8px}
+.act-drawer-section p{margin:0 0 6px;line-height:1.5}
+.act-drawer-empty{font-size:12px;color:#6b7280;font-style:italic}
+.d-item{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;background:#f3f4f6;border-radius:3px;margin-bottom:5px;line-height:1.45}
+.d-item .chk,.d-item .fr{flex:none;margin:2px 0 0;min-width:26px;text-align:center}
+.d-item .src{flex:none;margin:2px 0 0}
+.ans{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 5px;border-radius:2px;margin-left:4px}
+.ans.part{background:#dcfce7;color:#14532d}
+.ans.conf{background:#fee2e2;color:#7f1d1d}
+.dep-link{display:block;font-size:12.5px;color:#1e3a5f;padding:7px 10px;background:#f3f4f6;border-radius:3px;margin-bottom:5px;cursor:pointer;text-decoration:none;line-height:1.4;border:1px solid transparent;width:100%;text-align:left;font-family:var(--font)}
+.dep-link:hover{background:#dbeafe;border-color:#93c5fd}
+.dep-act{font-weight:700;margin-right:8px;color:#1d4ed8;font-size:11px;background:#dbeafe;padding:1px 5px;border-radius:2px}
+.fx{background:#fff8f0;border:1px solid #f3d9bf;border-left:3px solid #9a4b09;border-radius:3px;padding:7px 10px;font-size:12.5px;margin-bottom:5px}
+.fx b{display:block;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;vertical-align:top;padding:6px 7px;border-bottom:1px solid var(--line)}
+th{font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey3);background:var(--band)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.foot{background:#fff;padding:12px 20px 28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);line-height:1.6}
+
+@media (max-width:760px){
+  :root{--colw:250px;--labelw:110px}
+  .ctrl{position:static}
+}
+@media print{
+  .ctrl{display:none}
+  .canvas{overflow:visible}
+  .lbl,.corner{position:static}
+  .shc,.chip,.cell,.lbl,.src{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="govuk-header" role="banner">
+  <div class="govuk-header__container">
+    <div class="govuk-header__logo">
+      <a href="../index.html" class="govuk-header__link govuk-header__link--homepage">
+        <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 60" height="30" width="162" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+          <g>
+            <circle cx="20" cy="17.6" r="3.7"></circle><circle cx="10.2" cy="23.5" r="3.7"></circle><circle cx="3.7" cy="33.2" r="3.7"></circle><circle cx="31.7" cy="30.6" r="3.7"></circle><circle cx="43.3" cy="17.6" r="3.7"></circle><circle cx="53.2" cy="23.5" r="3.7"></circle><circle cx="59.7" cy="33.2" r="3.7"></circle><circle cx="31.7" cy="30.6" r="3.7"></circle>
+            <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+          </g>
+          <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"></circle>
+          <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="govuk-service-navigation" aria-label="Service information">
+  <div class="govuk-service-navigation__container">
+    <h1 class="govuk-service-navigation__service-name">
+      <a href="../index.html" class="govuk-service-navigation__link">EPR Packaging — PayCal Service Blueprint</a>
+    </h1>
+    <span class="vbadge">Draft for review</span>
+  </div>
+</section>
+
+<div class="ctrl" role="toolbar" aria-label="View controls">
+  <span class="hint">Select a card for detail, or a stage header to focus it. Esc clears.</span>
+  <span class="ctrl-label">Lanes</span>
+  <button class="btn" aria-pressed="true" data-lane="producer">Producer</button>
+  <button class="btn" aria-pressed="true" data-lane="scheme">Scheme</button>
+  <button class="btn" aria-pressed="true" data-lane="pain">Pain points</button>
+  <button class="btn" aria-pressed="true" data-lane="tobe">TO-BE</button>
+  <button class="btn" aria-pressed="true" data-lane="q">Questions</button>
+  <span class="ctrl-label">Source</span>
+  <button class="btn" aria-pressed="false" data-src="SC">Calculator screens</button>
+  <button class="btn" aria-pressed="false" data-src="GI">Grey IT</button>
+</div>
+
+<div class="ctx">
+  <p><strong>A zoom into Manage Liabilities</strong> — <a href="../epr_packaging_blueprint.html">AS-IS Stage 06</a> and <a href="../TO-BE_epr_packaging_blueprint.html#blueprint">TO-BE Stage 8</a>. How verified packaging data becomes a disposal fee, a Notice of Liability, a payment and a local authority payout, and what happens when the data changes.</p>
+  <p>The current service is shown above the TO-BE lane. <strong>PackUK's calculator steps come from the "Run the fees and payments calculator" screens (beta)</strong>; neither blueprint covers them yet. <strong>Select any card</strong> for its sources, regulations, open questions and friction.</p>
+</div>
+
+<div class="key">
+  <span class="key-label">Source</span>
+  <span><span class="src AS">AS-IS</span> AS-IS blueprint</span>
+  <span><span class="src TB">TO-BE</span> TO-BE blueprint</span>
+  <span><span class="src SC">Screens</span> Calculator screens</span>
+  <span><span class="src PS">Summary</span> PayCal summary</span>
+  <span><span class="src GI">Grey IT</span> Grey IT R1, Feb 2026</span>
+  <span><span class="src LM">Line map</span> AS IS line map friction register</span>
+  <span><span class="src IN">Inference</span> Our reading, not stated in a source</span>
+  <span><span class="src OB">Observation</span> From the screens, not tested with users</span>
+  <span class="kdiv"></span>
+  <span class="key-label">Tags</span>
+  <span><span class="chk" style="margin:0">1</span> Question</span>
+  <span><span class="fr" style="margin:0">S1</span> Friction</span>
+  <span><span class="reg" style="margin:0">Reg 67</span> Regulation</span>
+  <span class="hint">Scroll right →</span>
+</div>
+
+<main id="main-content">
+<div class="canvas">
+  <div class="bp" id="bp" aria-label="PayCal blueprint: lanes by stage"></div>
+</div>
+
+</main>
+
+<div class="foot">
+  Sources: AS-IS service blueprint (Stage 06 Manage Liabilities, incl. Grey IT R1 Feb 2026); TO-BE service blueprint (Stage 8 Manage Liabilities, compliance calendar); "Run the fees and payments calculator" screens (22 Oct 2026); PayCal summary (pasted 22 Oct 2026); AS IS line map friction register. Related: <a href="../MYC/packaging-epr-mid-year-changes.html">Mid-year changes</a>.
+  <br><b>Draft for review · October 2026</b>
+</div>
+
+<!-- CARD SIDE DRAWER (opens on any card, as on the service blueprints) -->
+<div class="act-backdrop" id="actBackdrop"></div>
+<aside class="act-drawer" id="actDrawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog">
+  <div class="act-drawer-head">
+    <button class="act-drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="act-drawer-stage" id="drawer-stage">—</div>
+    <div class="act-drawer-title" id="drawer-title">Select a card to see details</div>
+  </div>
+  <div class="act-drawer-body" id="drawer-body"></div>
+</aside>
+
+<script>
+(function(){
+  var STAGES = [
+    {n:'P1', name:'Submit & approve data', d:'Verified packaging data reaches PackUK', map:'AS-IS 04 · TO-BE 6'},
+    {n:'P2', name:'Set up the calculation', d:'Parameters, LA costs and industry totals', map:'Manage Liabilities'},
+    {n:'P3', name:'Calculate', d:'PayCal runs the fee for every liable producer', map:'Manage Liabilities'},
+    {n:'P4', name:'Approve & bill', d:'Classify the run, accept invoices, send to FSS', map:'Screens only'},
+    {n:'P5', name:'Notify', d:'Serve the Notice of Liability', map:'Manage Liabilities'},
+    {n:'P6', name:'Pay & reconcile', d:'Quarterly instalments, matched to producers', map:'Manage Liabilities'},
+    {n:'P7', name:'Distribute', d:'Pay local authorities from the fund', map:'Manage Liabilities'},
+    {n:'P8', name:'Change & recalculate', d:'Resubmissions, MYCs, appeals, revised fees', map:'Manage Liabilities · MYC'}
+  ];
+  var LANES = [
+    {id:'producer', t:'Producer', s:'large producer · direct'},
+    {id:'scheme',   t:'Compliance scheme', s:'acts for its members'},
+    {id:'touch',    t:'Touchpoints', s:'what users see and use'},
+    {id:'lov',      t:'Line of visibility', s:'front-stage ↑ back-stage ↓'},
+    {id:'packuk',   t:'PackUK', s:'scheme administrator · PayCal operator'},
+    {id:'reg',      t:'Regulator', s:'EA · SEPA · NRW · NIEA'},
+    {id:'fss',      t:'FSS & local authorities', s:'finance system · payees'},
+    {id:'sys',      t:'Systems & data', s:'RPD · PayCal · files'},
+    {id:'pain',     t:'Pain points', s:'current service'},
+    {id:'tobe',     t:'TO-BE direction', s:'from the TO-BE blueprint'},
+    {id:'q',        t:'Open questions', s:'check before relying on it'}
+  ];
+  // [stage, lane, html, sources, {k:kind, c:[checks], f:[friction]}]
+  var C = [
+    // P1 Submit & approve data
+    [1,'producer','<span class="act-n">1.1</span>Upload <code>packaging_data.csv</code>: household tonnage per material (CW), RAM rating per item, offsets',['PS','TB']],
+    [1,'producer','<span class="act-n">1.2</span>Pay the registration fee. The regulator doesn’t review the submission until it’s paid',['AS']],
+    [1,'producer','<span class="act-n">1.3</span>Fix and resubmit before the correction window closes (~1 Sep), the last date a fix still changes this cycle’s fees',['TB']],
+    [1,'scheme','Submits packaging data for its members',['PS','TB']],
+    [1,'touch','RPD CSV upload — the only channel today',['AS']],
+    [1,'touch','Registration fee via GOV.UK Pay; WorldPay for small producers',['AS','TB']],
+    [1,'lov','Submission and fee payment are front-stage. Approval and the liability signal to PackUK are back-stage.'],
+    [1,'packuk','Notified on approval — disposal-fee liability triggered for large producers',['AS']],
+    [1,'reg','<span class="act-n">1.4</span>Assess and approve the submission; notify PackUK of fee-liable producers',['AS','TB'],{f:['E8'],c:[1]}],
+    [1,'fss','Not involved at this stage','',{k:'na'}],
+    [1,'sys','Validated data stored in the PackUK Data Warehouse',['AS']],
+    [1,'sys','Inputs per producer: CW per material, RAM rating, offsets (self-managed waste, closed-loop)',['PS'],{k:'data'}],
+    [1,'pain','The calculated registration fee is slow to appear, so fees go unpaid and submissions stall unreviewed',['AS'],{k:'pain'}],
+    [1,'pain','No case view across an organisation — regulators work task by task',['LM'],{k:'pain',f:['E8']}],
+    [1,'tobe','Atomic resubmission with version history; the service shows the correction window',['TB'],{k:'opp'}],
+    [1,'tobe','PackUK auto-notified on approval via webhook',['TB'],{k:'opp'}],
+    [1,'q','Is regulator approval the trigger for PayCal, or the submission deadline?','',{k:'q',c:[1]}],
+
+    // P2 Set up the calculation
+    [2,'producer','Nothing to do. Data after the cut-off doesn’t change this cycle’s fee',['TB'],{k:'na'}],
+    [2,'scheme','Nothing to do at this stage','',{k:'na'}],
+    [2,'touch','“Calculate packaging payments” dashboard (internal, beta, English and Welsh)',['SC']],
+    [2,'lov','Everything here is back-stage. Producers can’t see the inputs.'],
+    [2,'packuk','<span class="act-n">2.1</span>Manage default parameters — view or update the values every run uses (screen 01)',['SC'],{c:[10]}],
+    [2,'packuk','<span class="act-n">2.2</span>Manage local authority disposal costs (D) — view or update (screen 01)',['SC'],{c:[2]}],
+    [2,'packuk','Applies Defra modulated fee tables (admin + disposal)',['AS']],
+    [2,'reg','Not involved','',{k:'na'}],
+    [2,'fss','Local authorities: net efficient disposal costs per material (D). Allocations later use council waste costs minus recyclate revenue',['PS','TB'],{c:[2]}],
+    [2,'sys','Default parameters — contents not shown; likely PIC, PackUK operating costs, modulation multipliers',['SC'],{k:'data',c:[10]}],
+    [2,'sys','Industry tonnage: E per material, TW all materials, net of offsets',['PS'],{k:'data',c:[3]}],
+    [2,'sys','PIC (public information costs) and PackUK operating costs',['PS'],{k:'data'}],
+    [2,'pain','Producers can’t see the inputs, so they can’t check the fee later',['IN'],{k:'pain',note:'Read from the AS-IS pain point that the PayCal methodology is a “black box”. Neither blueprint says producers can’t see the inputs.'}],
+    [2,'tobe','Governed fee sets (Red / Amber / Green) and a PoM cut-off so late submissions don’t change the fee',['TB'],{k:'opp'}],
+    [2,'q','Where does D come from, and when is it locked? What’s in the default parameters, and is each change audited?','',{k:'q',c:[2,10]}],
+
+    // P3 Calculate
+    [3,'producer','Waits for a number. Nothing says what they see while PayCal runs, or when',['PS'],{k:'unk',c:[7]}],
+    [3,'scheme','Waits for a number. Some schemes work out fees themselves and pay those instead',['AS'],{k:'unk'}],
+    [3,'touch','Calculation runs list, filtered by financial year, with status (Running)',['SC']],
+    [3,'lov','The calculation is entirely back-stage — the producer sees nothing until the Notice.'],
+    [3,'packuk','<span class="act-n">3.1</span>Run the calculator for the financial year after the data submission deadline',['AS','SC'],{c:[11]}],
+    [3,'packuk','<span class="act-n">3.2</span>Optional test runs — see results without generating a billing file (screen 03)',['SC']],
+    [3,'reg','Reviews and audits PayCal calculation logic and payment summaries',['AS']],
+    [3,'fss','Not involved','',{k:'na'}],
+    [3,'sys','PayCal: A base fee (Reg 62) + modulation (Reg 64) + B public information (Reg 63) + F admin (Regs 65–66) + impairments. Select for the full formula',['PS','AS'],{c:[4,5,6]}],
+    [3,'sys','Each run records an ID, date, time and who ran it',['SC'],{k:'data'}],
+    [3,'pain','PayCal methodology is a “black box” — producers and schemes distrust the calculation',['AS'],{k:'pain'}],
+    [3,'pain','No forecasting tool — producers can’t project their fee before the Notice',['AS','TB'],{k:'pain'}],
+    [3,'tobe','What-if fee calculator: model RAM ratings and tonnage changes before the Notice lands (RAM modulation what-if API)',['TB'],{k:'opp'}],
+    [3,'tobe','Publish the PayCal methodology to restore trust (AS-IS opportunity)',['AS'],{k:'opp'}],
+    [3,'q','Which data does a run pick up, and can it be repeated with the same result? How do A, B, F and impairments add up?','',{k:'q',c:[11,4,5,6]}],
+
+    // P4 Approve & bill
+    [4,'producer','Nothing visible','',{k:'na'}],
+    [4,'scheme','Nothing visible','',{k:'na'}],
+    [4,'touch','Run details page; results file and draft billing file downloads (screens 02, 06)',['SC']],
+    [4,'lov','Back-stage. Billing decisions are made before any producer sees a number.'],
+    [4,'packuk','<span class="act-n">4.1</span>Download the results file and review it offline (screen 02)',['SC'],{f:['S1'],c:[12]}],
+    [4,'packuk','<span class="act-n">4.2</span>Classify the run (initial, test, recalculation, final) or delete it. Can’t reclassify once billed (screen 03)',['SC'],{f:['S4']}],
+    [4,'packuk','<span class="act-n">4.3</span>Tick to accept <b>all</b> invoice instructions, generating a draft billing file (screens 04–05)',['SC'],{f:['S2'],c:[13]}],
+    [4,'packuk','<span class="act-n">4.4</span>Send the billing file to FSS — can’t be amended once sent. Run shows “Initial run completed” (screens 06–09)',['SC'],{f:['S3']}],
+    [4,'reg','Not shown in the screens','',{k:'na'}],
+    [4,'fss','<span class="act-n">4.5</span>FSS processes the billing file using the accepted invoice instructions (screen 08)',['SC'],{c:[14]}],
+    [4,'sys','Results file (contains invoice instructions) → draft billing file → billing file to FSS',['SC'],{k:'data'}],
+    [4,'pain','Results reviewed offline; no in-service view before committing',['SC','OB'],{k:'pain',f:['S1'],note:'Seen on screens 02 and 04. Not yet confirmed as a problem by PackUK users.'}],
+    [4,'pain','All-or-nothing acceptance, then two irreversible steps',['SC','OB'],{k:'pain',f:['S2','S3'],note:'Seen on screens 03 and 05–07. Not yet confirmed as a problem by PackUK users.'}],
+    [4,'tobe','Not covered by the TO-BE blueprint — a gap. It only names “Notice of Liability workflow integration”',['TB'],{k:'unk'}],
+    [4,'q','Is there a second-person check before classifying? What is an invoice instruction, and what if one is wrong?','',{k:'q',c:[12,13]}],
+
+    // P5 Notify
+    [5,'producer','<span class="act-n">5.2</span>Receive and read the Notice of Liability: disposal + admin + modulated fee, per material, instalment schedule, appeal rights <span class="reg">Reg 67</span>',['PS','AS'],{f:['E10'],c:[8]}],
+    [5,'producer','Confusion at the first Notice is common — “Do I clearly understand what I owe?”',['AS'],{k:'unk'}],
+    [5,'scheme','Receives a consolidated Notice for its member pool; needs per-member breakdowns to recharge members',['TB','AS']],
+    [5,'touch','Notice of Liability fee-breakdown screen; PackUK producer portal',['AS']],
+    [5,'touch','Notices and reminders sent as one-off emails and letters',['AS']],
+    [5,'lov','The Notice is front-stage. How it is produced from the billing file is back-stage and not yet known.'],
+    [5,'packuk','<span class="act-n">5.1</span>Serve the Notice of Liability (and the Notice of Obligation for recycling)',['AS','PS'],{c:[14]}],
+    [5,'reg','Not involved — the Notice comes from PackUK, not a regulator decision',['TB'],{k:'na'}],
+    [5,'fss','Does FSS raise the invoices behind the Notice? Not shown',['SC'],{k:'unk',c:[14]}],
+    [5,'sys','PackUK platform generates the Notice of Liability and Notice of Obligation',['AS']],
+    [5,'pain','The Notice is the first hard number the producer sees',['LM'],{k:'pain',f:['E10']}],
+    [5,'pain','Fees are based on the last reporting period, but recycling obligations are for the current year',['AS'],{k:'pain'}],
+    [5,'pain','Paper-and-email workflow with no unified send record or audit trail, sent separately per regulator',['AS','TB'],{k:'pain'}],
+    [5,'tobe','Notice of Liability in-service, with a structured audit trail, sent via the central Notification engine',['TB'],{k:'opp'}],
+    [5,'tobe','“I can see what I owe and why before the invoice lands” (intended outcome)',['TB'],{k:'opp'}],
+    [5,'q','How much of the breakdown can a producer reconcile against their own data? How does the billing file become the Notice?','',{k:'q',c:[8,14]}],
+
+    // P6 Pay & reconcile
+    [6,'producer','<span class="act-n">6.1</span>Pay disposal and admin fees to PackUK in quarterly instalments by the due dates',['PS','TB'],{c:[16]}],
+    [6,'scheme','Pays on behalf of members into the central account, then recharges each member under its own agreement <span class="reg">Reg 68</span>',['TB']],
+    [6,'touch','GOV.UK Pay (Stripe for EA); BACS',['AS','GI'],{c:[16]}],
+    [6,'touch','Compliance Scheme Portal — group invoices and member reconciliation',['AS']],
+    [6,'lov','Payment is front-stage. Matching payments to producers is back-stage and largely manual.'],
+    [6,'packuk','<span class="act-n">6.2</span>Receive and process payments; reconcile them against the Notice',['AS','TB']],
+    [6,'packuk','Non-payment 50 days past a due date feeds enforcement <span class="reg">Reg 68(4)</span>',['TB']],
+    [6,'reg','Cross-checks BACS payments by hand against a finance spreadsheet',['GI']],
+    [6,'reg','Enforcement case when payment is 50 days past due',['TB']],
+    [6,'fss','FSS is the only system that logs BACS payments — the majority channel',['GI']],
+    [6,'sys','RPD has no connection to FSS',['GI'],{k:'data'}],
+    [6,'pain','Linking a BACS payment to the right producer is hard when the reference is missing or wrong',['GI'],{k:'pain'}],
+    [6,'pain','RPD and FSS are misaligned; fee payments sit outside NPWD, so there’s no single financial view',['AS'],{k:'pain'}],
+    [6,'tobe','GOV.UK Pay with instalment plans; payments reconciled against the Notice in-service',['TB'],{k:'opp'}],
+    [6,'tobe','Live BACS-to-producer linkage, ending the manual sift of the FSS list (AS-IS opportunity)',['AS','GI'],{k:'opp'}],
+    [6,'q','Which channel is it: GOV.UK Pay, BACS, or both? Sources disagree','',{k:'q',c:[16]}],
+
+    // P7 Distribute
+    [7,'producer','Not involved','',{k:'na'}],
+    [7,'scheme','Not involved','',{k:'na'}],
+    [7,'touch','None for producers','',{k:'na'}],
+    [7,'lov','Entirely back-stage.'],
+    [7,'packuk','<span class="act-n">7.1</span>Pool and reconcile the central fund, separating LA disposal funds from PackUK overheads',['TB']],
+    [7,'packuk','<span class="act-n">7.2</span>Calculate LA allocations and disburse through LAPS / FSS <span class="reg">Reg 76</span>',['TB','AS']],
+    [7,'packuk','Report to Defra, the devolved administrations and the regulators',['TB']],
+    [7,'reg','Receives financial and performance reporting from PackUK',['TB']],
+    [7,'fss','<span class="act-n">7.3</span>FSS / LAPS issue LA invoices and record payments from the grant pool; local authorities receive funds',['AS','PS']],
+    [7,'sys','LAPS and FSS hold LA funding distribution',['AS'],{k:'data'}],
+    [7,'pain','No single source of truth for LA funding distribution (RPD vs FSS)',['IN'],{k:'pain',note:'Reworded from the AS-IS opportunity “Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution”. The stated AS-IS pain point is only “current design misalignment between RPD and FSS”.'}],
+    [7,'tobe','Automated fund flow to local authorities; fee receipts reconciled in-service',['TB'],{k:'opp'}],
+    [7,'q','Does the billing file feed LA allocations, or is that a separate process?','',{k:'q',c:[14]}],
+
+    // P8 Change & recalculate
+    [8,'producer','<span class="act-n">8.1</span>Resubmit amended data and pay the resubmission charge <span class="reg">Reg 39(3)</span>',['TB','PS']],
+    [8,'producer','<span class="act-n">8.2</span>Appeal the Notice <span class="reg">Reg 105</span>',['PS'],{c:[9]}],
+    [8,'producer','Mid-year changes (joiners, leavers, mergers, transfers) change who carries the liability',['AS'],{}],
+    [8,'scheme','Distrusts recalculations after changes and resubmissions',['AS'],{k:'unk'}],
+    [8,'touch','Records retained for 7 years: Notices, invoices, packaging data',['TB']],
+    [8,'lov','Resubmission is front-stage; recalculation and re-billing are back-stage.'],
+    [8,'packuk','<span class="act-n">8.3</span>Handle MYC events: forward the change to PayCal; decide who owns the full-year liability <span class="reg">Reg 46 / Sch 9</span>',['AS']],
+    [8,'packuk','<span class="act-n">8.4</span>Run a recalculation and classify it (interim, final recalculation, final); same accept-and-send steps (screen 03)',['SC'],{c:[15]}],
+    [8,'packuk','<span class="act-n">8.5</span>Issue a Notice of Revised Fee — adjust later instalments, or credit or refund <span class="reg">Reg 79</span>',['PS']],
+    [8,'packuk','Freeriders: run the fee engine for a single producer and issue a Notice',['TB']],
+    [8,'packuk','Who hears an appeal, and what PayCal does with the outcome, isn’t known',['PS'],{k:'unk',c:[9]}],
+    [8,'reg','Re-approve resubmitted data? Same correction worked in different systems',['PS','LM'],{k:'unk',f:['E6'],c:[1]}],
+    [8,'fss','New billing file per recalculation run (assumed)',['SC'],{k:'unk',c:[15]}],
+    [8,'sys','MYC events flagged as ObligationChange / LiabilityChange / CombinedChange and sent to PayCal',['AS'],{k:'data'}],
+    [8,'pain','Refunds tracked in a spreadsheet — no refund workflow in RPD',['GI'],{k:'pain'}],
+    [8,'pain','Producer and regulator work the same correction in different systems',['LM'],{k:'pain',f:['E6'],note:'The register itself marks this as a reading from the AS IS map, not yet evidenced.'}],
+    [8,'tobe','Correction window (~1 Sep) and PoM cut-off make clear when a fix still changes the fee',['TB'],{k:'opp'}],
+    [8,'q','Does each recalculation produce a billing file and a Notice of Revised Fee? Who hears appeals?','',{k:'q',c:[15,9]}]
+  ];
+  var CHECKS = [
+    ['Is regulator approval the trigger for PayCal, or does it run on submission? Does a resubmission need re-approval?','part','AS-IS: approval triggers the <em>liability</em>, but PackUK runs PayCal after the data submission deadline.'],
+    ['Who supplies D, when, and is it fixed before producer data closes?','part','PackUK maintains D inside PayCal (screen 01). Source and lock date still open.'],
+    ['E and TW are used almost interchangeably. E is per material, net of offsets; TW looks like the all-material total.'],
+    ['Does modulation apply to A only? The Red and Green multipliers are not given.'],
+    ['Impairments are labelled both C and G, and C is also the third term of the total. Needs the regulation text.'],
+    ['A + B + C leaves out F, yet the Notice shows disposal plus admin fee. Confirm the top-level formula.'],
+    ['What does the producer see between submitting and receiving the Notice?','part','PackUK sees run statuses; nothing reaches producers. TO-BE plans a what-if calculator.'],
+    ['How much of the breakdown can a producer reconcile against their own submission? This is where mistrust gets tested.'],
+    ['Who hears an appeal, and does a successful one trigger a Reg 79 recalculation?'],
+    ['What’s in the default parameters? Who can change them, and is each change audited per run?'],
+    ['Which data does a run pick up — approved submissions, everything by the cut-off, or a snapshot? AS-IS says fees use the last reporting period. Can a run be repeated?'],
+    ['How is the results file reviewed offline, against what, and by whom? Is there a second-person check before classifying?'],
+    ['What is an invoice instruction — per producer or per invoice line? What happens when one looks wrong, given acceptance is all or nothing?'],
+    ['What does FSS stand for, and does it produce the Notice of Liability or only the invoices? Does the billing file also feed LA allocations?','part','AS-IS: FSS is the finance system that logs BACS payments and, with LAPS, pays local authorities.'],
+    ['Do interim and final recalculation runs each produce a billing file and a Notice of Revised Fee? Is an interim run triggered per resubmission, or batched?'],
+    ['How do producers pay disposal fees? AS-IS blueprint and TO-BE say GOV.UK Pay; Grey IT says BACS is the majority channel; the PayCal summary says GovPay or BACS.','conf','Sources disagree']
+  ];
+  var FRICTION = [
+    ['E6','Resubmission: producer and regulator work the same correction from different systems. A reading from the AS IS map, not yet evidenced.'],
+    ['E8','No case management layer for regulators. Single actions, task by task.'],
+    ['E10','The Notice is the first hard number the producer sees. Fees being re-architected: speed first, interface second.'],
+    ['S1','Results are reviewed offline in a downloaded file, with no in-service view before they’re committed. (Screens 02, 04)'],
+    ['S2','Invoice instructions are accepted all or nothing, with a single tick. (Screen 05)'],
+    ['S3','Two irreversible steps: no reclassifying once billed, and no amending the billing file once sent. (Screens 03, 06, 07)'],
+    ['S4','Classifying a run locks out earlier unclassified runs — the wrong order could strand a valid run. (Screen 03)']
+  ];
+  var SRC = {AS:'AS-IS',TB:'TO-BE',SC:'Screens',PS:'Summary',GI:'Grey IT',LM:'Line map',IN:'Inference',OB:'Observation'};
+
+  var bp = document.getElementById('bp');
+  var h = '<div class="corner"></div>';
+  STAGES.forEach(function(s,i){
+    h += '<div class="shc" tabindex="0" role="button" data-s="'+(i+1)+'" style="background:var(--p'+(i+1)+')"><div class="s-num">PayCal '+s.n+'</div><div class="s-name">'+s.name+'</div><div class="s-desc">'+s.d+'</div><span class="s-map">'+s.map+'</span></div>';
+  });
+  LANES.forEach(function(l){
+    h += '<div class="lbl ln-'+l.id+'" data-lane="'+l.id+'"><div class="lbl-t">'+l.t+'</div><div class="lbl-s">'+l.s+'</div></div>';
+    for (var s = 1; s <= 8; s++){
+      h += '<div class="cell ln-'+l.id+'" data-lane="'+l.id+'" data-s="'+s+'">';
+      C.filter(function(c){ return c[0] === s && c[1] === l.id; }).forEach(function(c){
+        var o = c[4] || {}, srcs = c[3] || [];
+        if (l.id === 'lov'){ h += '<div class="lov-txt">'+c[2]+'</div>'; return; }
+        var tags = srcs.map(function(k){ return '<span class="src '+k+'">'+SRC[k]+'</span>'; }).join('');
+        (o.f||[]).forEach(function(f){ tags += '<span class="fr">'+f+'</span>'; });
+        (o.c||[]).forEach(function(n){ tags += '<span class="chk" title="Question '+n+'">'+n+'</span>'; });
+        var open = o.k !== 'na';
+        h += '<div class="chip'+(o.k?' '+o.k:'')+(open?' open-able':'')+'" data-src="'+srcs.join(' ')+'" data-i="'+C.indexOf(c)+'"'+(open?' tabindex="0" role="button"':'')+'>'+c[2]+tags+'</div>';
+      });
+      h += '</div>';
+    }
+  });
+  bp.innerHTML = h;
+
+  // ---- drawer ----
+  var LANE = {}; LANES.forEach(function(l){ LANE[l.id] = l; });
+  var SRCFULL = {AS:'AS-IS service blueprint — Stage 06 Manage Liabilities', TB:'TO-BE service blueprint — Stage 8 Manage Liabilities', SC:'“Run the fees and payments calculator” screens (beta)', PS:'PayCal summary (pasted 22 Oct 2026)', GI:'Grey IT research R1, Feb 2026 (in the AS-IS blueprint)', LM:'AS IS line map friction register (E codes)', IN:'Inference — our reading of the blueprints, not stated in any source', OB:'Observation — seen on the calculator screens, not tested with PackUK users'};
+  var FORMULA = '<div class="fx"><b>A · Base disposal fee</b>Per material: (D ÷ E) × CW, with CW net of offsets. <span class="reg">Reg 62</span></div>' +
+    '<div class="fx"><b>Modulation</b>Green reduced, Amber base, Red increased. Capped at aggregate LA net efficient disposal costs. <span class="reg">Reg 64</span></div>' +
+    '<div class="fx"><b>B · Public information share</b>PIC × (CW ÷ TW). <span class="reg">Reg 63</span></div>' +
+    '<div class="fx"><b>F · Administration fee</b>PackUK costs, shared in the same proportion as disposal fees. <span class="reg">Regs 65–66</span></div>' +
+    '<div class="fx"><b>Impairment provisions</b>IFRS basis, for bad debt and insolvency risk. Labelled C and G.</div>' +
+    '<div class="fx"><b>Total = A + B + C</b>Where F and impairments sit is unclear.</div>' +
+    '<p class="note"><b>Inputs.</b> CW = producer’s household tonnage per material · E / TW = industry tonnage (per material / all materials) · D = LA net efficient disposal costs · PIC = public information costs · RAM rating per item. From the PayCal summary; regulation numbers not yet checked against the 2024 Regulations.</p>';
+  var LIFECYCLE = '<table><thead><tr><th scope="col">Run</th><th scope="col">Required?</th><th scope="col">Available</th><th scope="col">Billing file?</th></tr></thead><tbody>' +
+    '<tr><td><b>Test</b></td><td>Optional</td><td>Any time</td><td>No</td></tr>' +
+    '<tr><td><b>Initial</b></td><td>Mandatory</td><td>First official run of the year</td><td>Yes. Baseline for recalculations.</td></tr>' +
+    '<tr><td><b>Interim recalculation</b></td><td>Optional</td><td>Only after the initial run</td><td>Assumed yes</td></tr>' +
+    '<tr><td><b>Final recalculation</b></td><td>Optional</td><td>If no final recalculation or later run is classified this year</td><td>Assumed yes</td></tr>' +
+    '<tr><td><b>Final</b></td><td>Mandatory</td><td>If no final run or later run is classified this year</td><td>Assumed yes</td></tr></tbody></table>' +
+    '<p class="note">Statuses seen: <b>Running</b>, then <b>Initial run completed</b> once the billing file is sent. A run can be deleted instead of classified. From screen 03.</p>';
+  // which cards carry the formula or lifecycle panels (matched on card text)
+  function extras(c){
+    var t = c[2], out = [];
+    if (/PayCal: A base fee|Default parameters|Industry tonnage|PIC \(public|Inputs per producer|Applies Defra modulated|net efficient disposal costs per material|Receive and read the Notice|black box|What-if fee calculator/.test(t)) out.push(['How PayCal calculates the fee', FORMULA]);
+    if (/Classify the run|Optional test runs|Run a recalculation|New billing file per recalculation|Each run records|Calculation runs list/.test(t)) out.push(['Calculation run lifecycle', LIFECYCLE]);
+    return out;
+  }
+  var drawer = document.getElementById('actDrawer'), back = document.getElementById('actBackdrop'), body = document.getElementById('drawer-body'), lastChip = null;
+  function plain(html){ var d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('.act-n,.reg').forEach(function(e){ e.remove(); }); return d.textContent.trim(); }
+  function section(t, inner){ return '<div class="act-drawer-section"><h4>'+t+'</h4>'+inner+'</div>'; }
+  function checkItem(n){
+    var q = CHECKS[n-1], badge = q[1] ? '<span class="ans '+q[1]+'">'+(q[1]==='part'?'Partly answered':'Conflict')+'</span>' : '';
+    return '<div class="d-item"><span class="chk">'+n+'</span><span>'+q[0]+badge+(q[1]==='part' && q[2] ? ' '+q[2] : '')+'</span></div>';
+  }
+  function frItem(code){
+    var f = FRICTION.filter(function(x){ return x[0] === code; })[0];
+    return '<div class="d-item"><span class="fr">'+code+'</span><span>'+(f ? f[1] : '')+'</span></div>';
+  }
+  function openDrawer(chip){
+    var c = C[+chip.getAttribute('data-i')], o = c[4] || {}, st = STAGES[c[0]-1], ln = LANE[c[1]];
+    var n = (c[2].match(/act-n">([^<]+)</) || [])[1];
+    drawer.style.setProperty('--stage', 'var(--p'+c[0]+')');
+    document.getElementById('drawer-stage').textContent = 'PayCal '+st.n+' · '+st.name+' · '+ln.t+(n ? ' · '+n : '');
+    document.getElementById('drawer-title').textContent = plain(c[2]);
+    var h = '';
+    var kind = {unk:'Assumption or unknown', data:'Data or file', pain:'Pain point', opp:'TO-BE direction', q:'Open question'}[o.k];
+    h += section('About this stage', '<p>'+st.d+'.'+(kind ? ' This card is a <b>'+kind.toLowerCase()+'</b>.' : '')+'</p>');
+    var srcs = c[3] || [];
+    h += section('Sources', srcs.length ? srcs.map(function(k){ return '<div class="d-item"><span class="src '+k+'">'+SRC[k]+'</span><span>'+SRCFULL[k]+'</span></div>'; }).join('') : '<span class="act-drawer-empty">Inferred from the cards around it.</span>');
+    if (o.note) h += section('How we know', '<p>'+o.note+'</p>');
+    var regs = c[2].match(/class="reg">[^<]+/g);
+    if (regs) h += section('Regulations', '<p>'+regs.map(function(r){ return '<span class="reg" style="margin:0 4px 0 0">'+r.slice(12)+'</span>'; }).join('')+'</p><p class="note">As given in the source; not yet checked against the 2024 Regulations.</p>');
+    if ((o.c||[]).length) h += section('Check before relying on it', o.c.map(checkItem).join(''));
+    if ((o.f||[]).length) h += section('Known friction', o.f.map(frItem).join(''));
+    extras(c).forEach(function(x){ h += section(x[0], x[1]); });
+    // other cards sharing a question or friction code
+    var rel = C.filter(function(x){
+      if (x === c) return false;
+      var xo = x[4] || {};
+      return (xo.c||[]).some(function(k){ return (o.c||[]).indexOf(k) > -1; }) || (xo.f||[]).some(function(k){ return (o.f||[]).indexOf(k) > -1; });
+    });
+    if (rel.length) h += section('Linked on the blueprint', rel.map(function(x){
+      var t = plain(x[2]); if (t.length > 90) t = t.slice(0, 90) + '…';
+      return '<button type="button" class="dep-link" data-jump="'+C.indexOf(x)+'"><span class="dep-act">'+STAGES[x[0]-1].n+' · '+LANE[x[1]].t+'</span>'+t+'</button>';
+    }).join(''));
+    body.innerHTML = h;
+    bp.querySelectorAll('.chip.active-drawer').forEach(function(e){ e.classList.remove('active-drawer'); });
+    chip.classList.add('active-drawer');
+    lastChip = chip;
+    drawer.classList.add('open'); back.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    body.scrollTop = 0;
+    document.getElementById('drawer-close').focus();
+  }
+  function closeDrawer(){
+    if (!drawer.classList.contains('open')) return false;
+    drawer.classList.remove('open'); back.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    bp.querySelectorAll('.chip.active-drawer').forEach(function(e){ e.classList.remove('active-drawer'); });
+    if (lastChip) lastChip.focus({preventScroll:true});
+    return true;
+  }
+  bp.addEventListener('click', function(e){ var ch = e.target.closest('.chip.open-able'); if (ch) openDrawer(ch); });
+  bp.addEventListener('keydown', function(e){
+    var ch = e.target.closest('.chip.open-able');
+    if (ch && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openDrawer(ch); }
+  });
+  body.addEventListener('click', function(e){
+    var b = e.target.closest('[data-jump]'); if (!b) return;
+    var target = bp.querySelector('.chip[data-i="'+b.getAttribute('data-jump')+'"]');
+    if (!target) return;
+    target.classList.remove('hidden');
+    target.scrollIntoView({behavior:'smooth', block:'center', inline:'center'});
+    openDrawer(target);
+  });
+  back.addEventListener('click', closeDrawer);
+  document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+  // stage focus
+  var cur = null;
+  function focus(n){
+    if (cur === n) n = null; cur = n;
+    bp.classList.toggle('focused', !!n);
+    bp.querySelectorAll('[data-s]').forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-s') === n); });
+  }
+  bp.querySelectorAll('.shc').forEach(function(x){
+    x.addEventListener('click', function(){ focus(x.getAttribute('data-s')); });
+    x.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); focus(x.getAttribute('data-s')); } });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ if (!closeDrawer()){ cur = 'x'; focus(null); } } });
+
+  // lane toggles
+  document.querySelectorAll('.ctrl [data-lane]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      bp.querySelectorAll('[data-lane="'+b.getAttribute('data-lane')+'"]').forEach(function(el){ el.classList.toggle('hidden', !on); });
+    });
+  });
+  // source highlight (one at a time)
+  var srcBtns = document.querySelectorAll('.ctrl [data-src]');
+  srcBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') !== 'true', k = b.getAttribute('data-src');
+      srcBtns.forEach(function(o){ o.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', on);
+      bp.classList.toggle('src-on', on);
+      bp.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('hit', on && (' '+c.getAttribute('data-src')+' ').indexOf(' '+k+' ') > -1); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

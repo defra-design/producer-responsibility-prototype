@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPR Mid-Year Changes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0c0c; --muted:#505a5f; --line:#e3e1dc; --paper:#fffaf0; --card:#fff;
+  --band:#f3f2f1; --banner:#dfe9f7; --banner-edge:#3a6db0;
+  --label:#a1531c; --chip:#efeeec;
+  /* change-type colours: a deliberately separate muted rose/mauve/clay family so MYC columns are not mistaken for blueprint phases */
+  --s1:#7a3b55; --s2:#5d4660; --s3:#8c4b3f; --s4:#6e4a5e; --s5:#7b5440; --s6:#4d3b4a;
+  --flag-bg:#fff4c2; --flag-edge:#e0b400; --direct:#e8f5ea; --direct-edge:#3b7a43;
+  --colw:300px; --labelw:170px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:700}
+
+/* GOV.UK rebranded header + service banner (shared with the other packaging artefacts) */
+.govuk-header{color:#fff;background:#1d70b8;font-size:16px;line-height:1.14}
+.govuk-header__container{padding:0 20px}
+.govuk-header__logo{padding-top:16px;padding-bottom:12px}
+.govuk-header__link{color:#fff;text-decoration:none}
+.govuk-header__link--homepage{display:inline-block;font-size:30px;line-height:1}
+.govuk-header__link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+.govuk-header__logotype{display:inline-block;margin-right:7px;margin-bottom:2px;fill:currentcolor;vertical-align:top}
+.govuk-logo-dot{fill:#00ffe0}
+.govuk-service-navigation{border-bottom:1px solid #b1b4b6;background:#f3f2f1}
+.govuk-service-navigation__container{padding:0 20px;display:flex;align-items:center;gap:10px;min-height:46px;flex-wrap:wrap}
+.govuk-service-navigation__service-name{margin:0;font-weight:700;font-size:19px}
+.govuk-service-navigation__link{color:#0b0c0c;text-decoration:none}
+.govuk-service-navigation__link:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
+.vbadge{display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;border-radius:999px;font-size:9px;font-weight:700;padding:1px 7px;text-transform:uppercase;letter-spacing:0.04em}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.toolbar .hint{color:var(--muted);margin-right:auto;font-size:13px}
+.toolbar .sep{font-size:11px;letter-spacing:0.07em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 4px 0 10px}
+.pill{border:1px solid #c9c7c3;background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;color:var(--ink)}
+.pill[aria-pressed="true"]{background:#0b1e3a;color:#fff;border-color:#0b1e3a}
+.pill:focus-visible{outline:3px solid #ffdd00;outline-offset:1px}
+
+/* banner */
+.banner{background:var(--banner);border-left:5px solid var(--banner-edge);padding:10px 20px;font-size:13px;line-height:1.6}
+.banner p{margin:0}
+.banner .rule{display:inline}
+.banner .rule + .rule::before{content:"  "}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 20px;border-bottom:8px solid var(--band);font-size:12px}
+.legend .k{font-size:11px;letter-spacing:0.07em;font-weight:700;color:var(--muted)}
+.legend .hint{color:var(--muted);font-size:11px;margin-left:8px}
+
+/* chips */
+.code{display:inline-block;font-size:10px;font-weight:700;padding:1px 5px;border-radius:2px;letter-spacing:0.02em;font-variant-numeric:tabular-nums}
+.code.j{background:#e7eefb;color:#1d4f9c;border:1px solid #b8cbee}
+.code.l{background:#efe8f8;color:#5a3a8e;border:1px solid #d3c3ec}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.02em;padding:1px 5px;border-radius:2px;text-transform:uppercase;vertical-align:1px}
+.tag.check{background:var(--flag-bg);border:1px solid var(--flag-edge);color:#5c4a00}
+.tag.time{background:#fff;border:1.5px solid #1d70b8;color:#1d70b8}
+.tag.fee{background:#fdeee4;border:1px solid #e3b08c;color:#8a3f0f}
+.tag.none{background:var(--chip);border:1px solid #d6d4cf;color:var(--muted)}
+
+/* board */
+.scroller{overflow-x:auto}
+.board{display:grid;grid-template-columns:var(--labelw) repeat(6,var(--colw));min-width:calc(var(--labelw) + 6*var(--colw))}
+.corner{background:#1e2a3a}
+.stage{color:#fff;padding:14px 16px 12px;border-right:1px solid rgba(255,255,255,0.12);cursor:pointer;transition:opacity .15s}
+.stage .n{font-size:11px;letter-spacing:0.08em;font-weight:700;color:rgba(255,255,255,0.78);margin-bottom:3px}
+.stage h2{margin:0 0 5px;font-size:15.5px;line-height:1.25}
+.stage .sub{font-size:11.5px;line-height:1.5;color:rgba(255,255,255,0.88)}
+.stage .k{margin:8px 0 1px;font-size:9px;letter-spacing:0.06em;font-weight:700;color:rgba(255,255,255,0.7)}
+.stage .codes{display:flex;flex-wrap:wrap;gap:3px}
+.stage .codes span{background:rgba(255,255,255,.18);border-radius:2px;padding:2px 6px;font-size:10px;font-weight:600;line-height:1.3}
+.stage .codes span.warn{background:#ffdd00;color:var(--ink)}
+.stage .shared{font-size:9px;letter-spacing:0.04em;background:rgba(255,255,255,.2);padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+
+.lanelabel{background:#fff;padding:14px 14px 14px 16px;text-align:right;border-right:3px solid #f0c27a;border-top:1px solid var(--line)}
+.lanelabel h3{margin:0;color:var(--label);font-size:13px;letter-spacing:0.06em;line-height:1.3}
+.lanelabel p{margin:3px 0 0;color:#6b7280;font-size:11px;line-height:1.35}
+.cell{background:var(--paper);padding:14px 14px 9px;border-top:1px solid var(--line);border-left:1px solid #f1ece2;transition:opacity .15s}
+.card{background:var(--card);border:1px solid #ece9e3;border-left:3px solid var(--accent);border-radius:3px;padding:7px 10px 7px 8px;margin-bottom:5px;font-size:13px;line-height:1.45}
+.card .num{display:inline-block;background:var(--chip);color:#374151;font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px;margin-right:7px;vertical-align:1px}
+.card.flag{background:var(--flag-bg);border-color:var(--flag-edge);border-left-color:var(--flag-edge)}
+.card.green{background:var(--direct)}
+.card .tags{margin-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;color:var(--muted)}
+.card code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#f3f2f1;padding:0 4px;border-radius:3px}
+
+.c1{--accent:var(--s1)} .c2{--accent:var(--s2)} .c3{--accent:var(--s3)} .c4{--accent:var(--s4)} .c5{--accent:var(--s5)} .c6{--accent:var(--s6)}
+.stage.c1{background:var(--s1)} .stage.c2{background:var(--s2)} .stage.c3{background:var(--s3)} .stage.c4{background:var(--s4)} .stage.c5{background:var(--s5)} .stage.c6{background:var(--s6)}
+
+/* focus + lane toggles */
+.board.focused [data-col]:not(.on){opacity:.22}
+.board.hide-trigger .lane-trigger,.board.hide-files .lane-files,.board.hide-obligation .lane-obligation{display:none}
+.board.no-flags .card.flag,.board.no-flags .tag.check{display:none}
+
+/* fee band */
+.fees{margin:0;padding:16px 20px;background:var(--band);border-top:1px solid var(--line)}
+.fees h3{margin:0 0 4px;color:var(--label);font-size:13px;letter-spacing:0.06em}
+.fees .intro{margin:0 0 12px;color:var(--muted);font-size:13px}
+.feegrid{display:grid;grid-template-columns:minmax(200px,260px) repeat(3,minmax(200px,1fr));gap:10px}
+.money{background:#fff;border:1px solid #e3e1dc;border-radius:4px;padding:11px 13px}
+.money .amt{font-size:24px;font-weight:700;line-height:1.1}
+.money .who{color:var(--muted);font-size:11.5px;margin-bottom:6px}
+.fees .card{margin:0}
+.foot{padding:12px 20px 28px;color:var(--muted);font-size:12px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+
+@media (max-width:760px){
+  :root{--colw:260px;--labelw:120px}
+  .feegrid{grid-template-columns:1fr}
+}
+@media print{
+  .toolbar{display:none}
+  .scroller{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="govuk-header" role="banner">
+  <div class="govuk-header__container">
+    <div class="govuk-header__logo">
+      <a href="../index.html" class="govuk-header__link govuk-header__link--homepage">
+        <svg focusable="false" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 60" height="30" width="162" fill="currentcolor" class="govuk-header__logotype" aria-label="GOV.UK"><title>GOV.UK</title>
+          <g>
+            <circle cx="20" cy="17.6" r="3.7"></circle><circle cx="10.2" cy="23.5" r="3.7"></circle><circle cx="3.7" cy="33.2" r="3.7"></circle><circle cx="31.7" cy="30.6" r="3.7"></circle><circle cx="43.3" cy="17.6" r="3.7"></circle><circle cx="53.2" cy="23.5" r="3.7"></circle><circle cx="59.7" cy="33.2" r="3.7"></circle><circle cx="31.7" cy="30.6" r="3.7"></circle>
+            <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+          </g>
+          <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"></circle>
+          <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="govuk-service-navigation" aria-label="Service information">
+  <div class="govuk-service-navigation__container">
+    <h1 class="govuk-service-navigation__service-name">
+      <a href="../index.html" class="govuk-service-navigation__link">EPR Packaging — Mid-Year Changes</a>
+    </h1>
+    <span class="vbadge">Draft v3</span>
+  </div>
+</section>
+
+<div class="toolbar" role="toolbar" aria-label="View controls">
+  <span class="hint">Click a change type header to focus it. Esc clears.</span>
+  <span class="sep">LANES</span>
+  <button class="pill" aria-pressed="true" data-lane="trigger">Trigger</button>
+  <button class="pill" aria-pressed="true" data-lane="files">Files</button>
+  <button class="pill" aria-pressed="true" data-lane="obligation">Obligation</button>
+  <span class="sep">SHOW</span>
+  <button class="pill" aria-pressed="true" id="flags">Flags to check</button>
+</div>
+
+<div class="banner">
+  <p><b>Baseline for every MYC.</b>
+  <span class="rule"><b>28 days</b> — the statutory notification deadline is the same whatever the change.</span>
+  <span class="rule"><b>One file</b> — notify the regulator (EA, SEPA, NRW or NIEA) with an updated <code>epr_organisation_details.csv</code>, plus <code>packaging_data.csv</code> where tonnages change.</span>
+  <span class="rule"><b>One flag</b> — a joiner or leaver code, with <code>joiner_date</code> or <code>leaver_date</code>.</span></p>
+</div>
+
+<div class="legend">
+  <span class="k">CODES</span>
+  <span class="code j">J##</span> Joiner code
+  <span class="code l">L##</span> Leaver code
+  <span class="k" style="margin-left:10px">TAGS</span>
+  <span class="tag time">28 days</span> Deadline
+  <span class="tag fee">Fee</span> Resubmission fee
+  <span class="tag check">Check</span> Conflict or gap in source
+  <span class="hint">Scroll right →</span>
+</div>
+
+<div class="scroller">
+<div class="board" id="board">
+
+  <!-- headers -->
+  <div class="corner"></div>
+  <div class="stage c1" data-col="1" tabindex="0">
+    <div class="n">MYC 1</div><h2>Corporate group &amp; subsidiary</h2><div class="sub">Schedule 9</div>
+    <div class="k">CODES</div><div class="codes"><span>J1</span><span>J2</span><span>J3</span><span>J7</span><span>J9</span><span>L4</span><span>L5</span><span>L6</span><span>L8</span><span>L10</span></div>
+  </div>
+  <div class="stage c2" data-col="2" tabindex="0">
+    <div class="n">MYC 2</div><h2>Corporate merger</h2><div class="sub">Reg 27A</div>
+    <div class="k">CODES</div><div class="codes"><span class="warn">J15</span><span>L16</span></div>
+  </div>
+  <div class="stage c3" data-col="3" tabindex="0">
+    <div class="n">MYC 3</div><h2>Brand or business unit transfer</h2><div class="sub">Regs 27B &amp; 27C</div>
+    <div class="k">CODES</div><div class="codes"><span class="warn">Not given</span></div>
+  </div>
+  <div class="stage c4" data-col="4" tabindex="0">
+    <div class="n">MYC 4</div><h2>Compliance scheme membership</h2><div class="sub">Reg 46</div>
+    <div class="k">CODES</div><div class="codes"><span>L13</span><span>L14</span></div>
+  </div>
+  <div class="stage c5" data-col="5" tabindex="0">
+    <div class="n">MYC 5</div><h2>Thresholds, insolvency, ceasing</h2><div class="sub">Regs 24 &amp; 27</div>
+    <div class="k">CODES</div><div class="codes"><span class="warn">J15</span><span>L11</span><span>L12</span></div>
+  </div>
+  <div class="stage c6" data-col="6" tabindex="0">
+    <div class="n">MYC 6</div><h2>Administrative &amp; contact details</h2><div class="sub">No change to obligations</div>
+    <div class="k">CODES</div><div class="codes"><span>None</span></div>
+  </div>
+
+  <!-- TRIGGER lane -->
+  <div class="lanelabel lane-trigger"><h3>TRIGGER</h3><p>What sets it off</p></div>
+  <div class="cell lane-trigger c1" data-col="1">
+    <div class="card"><span class="num">1.1</span><b>Subsidiary joins</b> an existing group registration
+      <div class="tags"><span class="code j">J1</span> previously registered independently</div>
+      <div class="tags"><span class="code j">J2</span><span class="code j">J3</span> previously unobligated</div>
+      <div class="tags"><span class="code j">J7</span><span class="code j">J9</span> from another group</div></div>
+    <div class="card"><span class="num">1.2</span><b>Subsidiary leaves</b> — sold, spun off, or no longer part of the group registration
+      <div class="tags"><span class="code l">L4</span><span class="code l">L5</span><span class="code l">L6</span><span class="code l">L8</span><span class="code l">L10</span></div></div>
+  </div>
+  <div class="cell lane-trigger c2" data-col="2">
+    <div class="card"><span class="num">2.1</span>Two or more corporate bodies <b>merge into one entity (CB)</b> mid-year, where <b>at least one</b> was an obligated producer
+      <div class="tags"><span class="code j">J15</span><span class="code l">L16</span></div></div>
+    <div class="card flag"><span class="num">2.2</span><span class="tag check">Check</span> <b>J15 is used twice</b> in the source — for mergers and for crossing thresholds (MYC 5). Confirm before building validation on it.</div>
+  </div>
+  <div class="cell lane-trigger c3" data-col="3">
+    <div class="card"><span class="num">3.1</span>A producer transfers ownership of a <b>packaging brand</b>, or a <b>business unit supplying packaging</b>, to a transferee (TE)</div>
+    <div class="card flag"><span class="num">3.2</span><span class="tag check">Check</span> No joiner or leaver code given for brand or business transfers.</div>
+  </div>
+  <div class="cell lane-trigger c4" data-col="4">
+    <div class="card"><span class="num">4.1</span>Producer <b>resigns</b> from its compliance scheme
+      <div class="tags"><span class="code l">L13</span></div></div>
+    <div class="card"><span class="num">4.2</span>Scheme <b>terminates</b> the producer's membership
+      <div class="tags"><span class="code l">L14</span></div></div>
+  </div>
+  <div class="cell lane-trigger c5" data-col="5">
+    <div class="card"><span class="num">5.1</span><b>Crosses thresholds</b> — turnover (£2m / £1m) and tonnage (50t / 25t)
+      <div class="tags"><span class="code j">J15</span></div></div>
+    <div class="card"><span class="num">5.2</span>Enters <b>administration or insolvency</b>
+      <div class="tags"><span class="code l">L11</span></div></div>
+    <div class="card"><span class="num">5.3</span><b>Stops producer functions</b> but stays in business
+      <div class="tags"><span class="code l">L12</span></div></div>
+  </div>
+  <div class="cell lane-trigger c6" data-col="6">
+    <div class="card"><span class="num">6.1</span>Change to <b>registered office</b>, <b>audit address</b>, <b>primary contacts</b>, the <b>approved person</b>, or <b>delegated account users</b>
+      <div class="tags"><span class="tag none">No code</span></div></div>
+  </div>
+
+  <!-- FILES lane -->
+  <div class="lanelabel lane-files"><h3>FILES</h3><p>What to submit, and who</p></div>
+  <div class="cell lane-files c1" data-col="1">
+    <div class="card"><span class="num">1.3</span>Updated <code>epr_organisation_details.csv</code> with the code and <code>joiner_date</code> or <code>leaver_date</code>
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+    <div class="card"><span class="num">1.4</span><code>packaging_data.csv</code> as well — <b>only if tonnages change</b>
+      <div class="tags"><span class="tag fee">Fee if resubmitted</span></div></div>
+  </div>
+  <div class="cell lane-files c2" data-col="2">
+    <div class="card"><span class="num">2.3</span><b>CB applies to register</b> within 28 days of the merger date, or by normal registration deadlines if later
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+    <div class="card"><span class="num">2.4</span>Resubmit <code>packaging_data.csv</code> <b>combining the full-year tonnages</b> of every predecessor body
+      <div class="tags"><span class="tag fee">Fee</span></div></div>
+  </div>
+  <div class="cell lane-files c3" data-col="3">
+    <div class="card"><span class="num">3.3</span><b>TE notifies the regulator in writing</b> within 28 days of the transfer
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+    <div class="card"><span class="num">3.4</span>TE <b>registers or re-registers</b> — e.g. moving from small to large producer
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+    <div class="card"><span class="num">3.5</span><b>Both transferor and TE</b> resubmit <code>packaging_data.csv</code> for the <b>current and previous year</b>
+      <div class="tags"><span class="tag fee">Fee</span></div></div>
+  </div>
+  <div class="cell lane-files c4" data-col="4">
+    <div class="card"><span class="num">4.3</span><b>Scheme operator</b> notifies via an updated <code>epr_organisation_details.csv</code>
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+    <div class="card"><span class="num">4.4</span><b>Producer</b> registers direct, or joins another scheme
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+  </div>
+  <div class="cell lane-files c5" data-col="5">
+    <div class="card"><span class="num">5.4</span>Notify the regulator <b>in writing</b>, and upload an updated registration file
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+  </div>
+  <div class="cell lane-files c6" data-col="6">
+    <div class="card"><span class="num">6.2</span>Updated <code>epr_organisation_details.csv</code> only
+      <div class="tags"><span class="tag time">28 days</span></div></div>
+  </div>
+
+  <!-- OBLIGATION lane -->
+  <div class="lanelabel lane-obligation"><h3>OBLIGATION</h3><p>Who carries it, and for how long</p></div>
+  <div class="cell lane-obligation c1" data-col="1">
+    <div class="card"><span class="num">1.5</span><b>Joins, not independently obligated</b> — the holding company's recycling and disposal fee obligations for it are <b>pro-rated</b>: days in group ÷ days in year</div>
+    <div class="card"><span class="num">1.6</span><b>Leaves</b> — the holding company stays liable for the <b>full year</b>. If independently obligated, the subsidiary registers separately within 28 days</div>
+  </div>
+  <div class="cell lane-obligation c2" data-col="2">
+    <div class="card"><span class="num">2.5</span>CB inherits <b>100%</b> of continuing obligations, PRN/PERN targets, and all unpaid PackUK disposal and administration fees — for the <b>current and prior years</b></div>
+  </div>
+  <div class="cell lane-obligation c3" data-col="3">
+    <div class="card"><span class="num">3.6</span>Packaging supplied under the brand <b>before</b> the transfer is re-attributed, as if TE had supplied it</div>
+    <div class="card"><span class="num">3.7</span><b>PackUK recalculates and reissues</b> the Notices of Liability</div>
+  </div>
+  <div class="cell lane-obligation c4" data-col="4">
+    <div class="card"><span class="num">4.5</span><b>Joins scheme B</b> — scheme B takes 100% of the producer's obligations for the <b>whole year</b></div>
+    <div class="card green"><span class="num">4.6</span><b>Goes direct</b> — the producer is directly responsible for 100% of the <b>whole year</b></div>
+  </div>
+  <div class="cell lane-obligation c5" data-col="5">
+    <div class="card"><span class="num">5.5</span><b>Incapacitated producer</b> — whoever carries on its activities inherits all obligations and fees for <b>that year plus the next 2</b></div>
+  </div>
+  <div class="cell lane-obligation c6" data-col="6">
+    <div class="card"><span class="num">6.3</span><b>No change</b> to obligations. No packaging data resubmission, so no resubmission fee</div>
+  </div>
+</div>
+</div>
+
+<section class="fees" aria-labelledby="fees-h">
+  <h3 id="fees-h">RESUBMISSION FEE</h3>
+  <p class="intro">Charged when <code>packaging_data.csv</code> is resubmitted.</p>
+  <div class="feegrid">
+    <div class="money">
+      <div class="amt">£807</div><div class="who">Direct producer</div>
+      <div class="amt">£512</div><div class="who">Compliance scheme member</div>
+    </div>
+    <div class="card c1"><b>Group changes</b><br>Only if tonnages change and <code>packaging_data.csv</code> is resubmitted</div>
+    <div class="card c2"><b>Merger or brand / business transfer</b><br>Yes — both files are always required</div>
+    <div class="card c6"><b>Administrative and contact</b><br>No — organisation details file only</div>
+  </div>
+</section>
+
+<div class="foot">
+  <span>Source summaries give no fee position for scheme membership changes, or for threshold, insolvency and ceasing changes. Check codes, thresholds and fees against current regulator and PackUK guidance.</span>
+  <span><b>Draft v3 · October 2026</b></span>
+</div>
+
+<script>
+(function(){
+  var board = document.getElementById('board');
+  var current = null;
+  function focusCol(n){
+    var items = board.querySelectorAll('[data-col]');
+    if (current === n){ n = null; }
+    current = n;
+    board.classList.toggle('focused', !!n);
+    items.forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-col') === n); });
+  }
+  board.querySelectorAll('.stage').forEach(function(h){
+    h.addEventListener('click', function(){ focusCol(h.getAttribute('data-col')); });
+    h.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); focusCol(h.getAttribute('data-col')); } });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ current = 'x'; focusCol(null); } });
+  document.querySelectorAll('[data-lane]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      board.classList.toggle('hide-' + b.getAttribute('data-lane'), !on);
+    });
+  });
+  var flags = document.getElementById('flags');
+  flags.addEventListener('click', function(){
+    var on = flags.getAttribute('aria-pressed') !== 'true';
+    flags.setAttribute('aria-pressed', on);
+    board.classList.toggle('no-flags', !on);
+  });
+})();
+</script>
+</body>
+</html>
