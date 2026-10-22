@@ -1,0 +1,169 @@
+{
+  "title": "Resubmit registration data",
+  "description": "Producer journey to resubmit organisation details from the dashboard: update the org/brand/partner files, then pay any resubmission fee and submit the amended data.",
+  "topic": "registration",
+  "slug": "resubmit-registration",
+  "date": "2026-10-22",
+  "scenarios": [
+    {
+      "name": "Update registration data",
+      "description": "From the producer dashboard through the three CSV uploads to the 'Registration details updated' confirmation and the updated task list.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "next": [ { "click": "a:has-text(\"Report your organisation details\")", "to": "start", "label": "Report your organisation details" } ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-0/registration/resubmit-start",
+          "label": "Resubmit registration data",
+          "note": "Status and reg number stay the same",
+          "next": [ { "click": "a:has-text(\"Continue\")", "to": "task-list", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list",
+          "url": "/v1-0-0/registration/resubmit-task-list",
+          "label": "Data resubmission — task list",
+          "note": "Update registration details first",
+          "next": [ { "click": "a:has-text(\"Update registration details\")", "to": "upload-org", "label": "Update registration details" } ]
+        },
+        {
+          "id": "upload-org",
+          "url": "/v1-0-0/registration/resubmit-upload",
+          "label": "Upload organisation details",
+          "note": "Organisation CSV (then a loading screen)",
+          "next": [ { "to": "org-success", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "org-success",
+          "url": "/v1-0-0/registration/resubmit-upload-success",
+          "label": "Organisation details uploaded",
+          "note": "Also need brand and partner details",
+          "next": [ { "click": "a:has-text(\"Upload brand details\")", "to": "upload-brand", "label": "Upload brand details" } ]
+        },
+        {
+          "id": "upload-brand",
+          "url": "/v1-0-0/registration/resubmit-upload-brand",
+          "label": "Upload brand details",
+          "note": "Brand CSV (then a loading screen)",
+          "next": [ { "to": "brand-success", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "brand-success",
+          "url": "/v1-0-0/registration/resubmit-brand-success",
+          "label": "Brand details uploaded",
+          "note": "Still need partner details",
+          "next": [ { "click": "a:has-text(\"Continue\")", "to": "upload-partner", "label": "Continue" } ]
+        },
+        {
+          "id": "upload-partner",
+          "url": "/v1-0-0/registration/resubmit-upload-partner",
+          "label": "Upload partner details",
+          "note": "Partner CSV (then a loading screen)",
+          "next": [ { "to": "partner-success", "style": "dashed", "label": "Upload file" } ]
+        },
+        {
+          "id": "partner-success",
+          "url": "/v1-0-0/registration/resubmit-partner-success",
+          "label": "Partner details uploaded",
+          "note": "Continue to check and submit",
+          "next": [ { "click": "a:has-text(\"Continue\")", "to": "check", "label": "Continue" } ]
+        },
+        {
+          "id": "check",
+          "url": "/v1-0-0/registration/resubmit-check",
+          "label": "Check and submit",
+          "note": "Organisation, brand and partner files",
+          "maxHeight": 1300,
+          "setup": [ { "check": "input[name=\"resubmit-confirm\"][value=\"yes\"]" } ],
+          "next": [ { "click": "button:has-text(\"Confirm\")", "to": "declaration", "label": "Yes, I'd like to submit" } ]
+        },
+        {
+          "id": "declaration",
+          "url": "/v1-0-0/registration/resubmit-declaration",
+          "label": "Declaration",
+          "note": "Confirm you can act for the organisation",
+          "setup": [ { "fill": ["#declaration-name", "Alex Smith"] } ],
+          "next": [ { "click": "button:has-text(\"Update files\")", "to": "updated", "label": "Update files" } ]
+        },
+        {
+          "id": "updated",
+          "url": "/v1-0-0/registration/resubmit-updated",
+          "label": "Registration details updated",
+          "note": "Still need to view fee and submit",
+          "next": [ { "click": "a:has-text(\"Update your registration\")", "to": "task-list-done", "label": "Update your registration" } ]
+        },
+        {
+          "id": "task-list-done",
+          "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
+          "label": "Task list — details updated",
+          "note": "Update complete; fee and submit now available"
+        }
+      ]
+    },
+    {
+      "name": "View and pay the resubmission fee",
+      "description": "The 'View and pay fees if required' task from the updated task list — the shared fee screens, worded for a resubmission.",
+      "group": "After updating — remaining tasks",
+      "steps": [
+        {
+          "id": "fee-task-list",
+          "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
+          "label": "Task list — details updated",
+          "note": "Choose 'View and pay fees if required'",
+          "next": [ { "click": "a:has-text(\"View and pay fees if required\")", "to": "reg-fee", "label": "View and pay fees if required" } ]
+        },
+        {
+          "id": "reg-fee",
+          "url": "/v1-0-0/registration/reg-fee",
+          "label": "Resubmission fee due",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "how-to-pay", "label": "Continue" } ]
+        },
+        {
+          "id": "how-to-pay",
+          "url": "/v1-0-0/registration/how-to-pay",
+          "label": "Choose how to pay",
+          "setup": [ { "check": "input[name=\"howToPay\"][value=\"transfer\"]" } ],
+          "next": [ { "click": "button:has-text(\"Continue\")", "to": "pay-bank-transfer", "label": "By bank transfer" } ]
+        },
+        {
+          "id": "pay-bank-transfer",
+          "url": "/v1-0-0/registration/pay-bank-transfer",
+          "label": "Pay by bank transfer",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "name": "Submit amended data",
+      "description": "The 'Submit amended data' task from the updated task list — the same final submit as the initial registration.",
+      "group": "After updating — remaining tasks",
+      "steps": [
+        {
+          "id": "submit-task-list",
+          "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
+          "label": "Task list — details updated",
+          "note": "Choose 'Submit amended data'",
+          "next": [ { "click": "a:has-text(\"Submit amended data\")", "to": "submit-registration", "label": "Submit amended data" } ]
+        },
+        {
+          "id": "submit-registration",
+          "url": "/v1-0-0/registration/submit-registration",
+          "label": "Submit amended data",
+          "note": "Same submit as the initial registration",
+          "maxHeight": 1200,
+          "next": [ { "click": "button:has-text(\"Submit registration application\")", "to": "application-confirmation", "label": "Submit registration application" } ]
+        },
+        {
+          "id": "application-confirmation",
+          "url": "/v1-0-0/registration/application-confirmation",
+          "label": "Application submitted"
+        }
+      ]
+    }
+  ]
+}

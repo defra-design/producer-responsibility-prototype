@@ -1,0 +1,38 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Partner details uploaded – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "resubmit-upload-partner" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set dashboardUrl = "/v1-0-0/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-0/producer/dashboard" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukNotificationBanner({
+      type: "success",
+      html: '<h3 class="govuk-notification-banner__heading">Partner details uploaded</h3><p class="govuk-body">partnerdetails1.csv</p>'
+    }) }}
+
+    <p class="govuk-body">If you think this is incorrect, <a class="govuk-link" href="resubmit-upload-partner">you can upload again</a>.</p>
+
+    <p class="govuk-body">To view or correct your uploaded files, select ‘continue’.</p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "resubmit-check"
+    }) }}
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ dashboardUrl }}">Return to the dashboard</a></p>
+  </div>
+</div>
+{% endblock %}
