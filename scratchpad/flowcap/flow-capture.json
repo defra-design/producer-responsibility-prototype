@@ -1,13 +1,13 @@
 {
   "title": "Resubmit registration data",
-  "description": "Producer journey to resubmit organisation details from the dashboard: update the org/brand/partner files, then pay any resubmission fee and submit the amended data.",
+  "description": "Producer journey to resubmit organisation details from the dashboard: update the org/brand/partner files, pay any resubmission fee, then submit the amended data to the regulator — end to end.",
   "topic": "registration",
   "slug": "resubmit-registration",
   "date": "2026-10-22",
   "scenarios": [
     {
-      "name": "Update registration data",
-      "description": "From the producer dashboard through the three CSV uploads to the 'Registration details updated' confirmation and the updated task list.",
+      "name": "Resubmit registration data",
+      "description": "From the producer dashboard through the three CSV uploads, the resubmission fee and payment, to the submitted amended data — a single end-to-end journey.",
       "steps": [
         {
           "id": "dashboard",
@@ -60,7 +60,7 @@
         {
           "id": "task-list",
           "url": "/v1-0-0/registration/resubmit-task-list",
-          "label": "Data resubmission — task list",
+          "label": "Registration steps",
           "note": "Update registration details first",
           "next": [
             {
@@ -270,7 +270,7 @@
           "id": "updated",
           "url": "/v1-0-0/registration/resubmit-updated",
           "label": "Registration details updated",
-          "note": "Still need to view fee and submit",
+          "note": "Still need to pay the fee and submit",
           "next": [
             {
               "click": "a:has-text(\"Update your registration\")",
@@ -293,25 +293,8 @@
         {
           "id": "task-list-done",
           "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "label": "Task list — details updated",
+          "label": "Registration steps",
           "note": "Update complete; fee and submit now available",
-          "pageW": 1280,
-          "pageH": 973,
-          "capturedUrl": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "image": "1-13-task-list-done.png"
-        }
-      ]
-    },
-    {
-      "name": "View and pay the resubmission fee",
-      "description": "The 'View and pay fees if required' task from the updated task list — the shared fee screens, worded for a resubmission.",
-      "group": "After updating — remaining tasks",
-      "steps": [
-        {
-          "id": "fee-task-list",
-          "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "label": "Task list — details updated",
-          "note": "Choose 'View and pay fees if required'",
           "next": [
             {
               "click": "a:has-text(\"View and pay fees if required\")",
@@ -329,7 +312,7 @@
           "pageW": 1280,
           "pageH": 973,
           "capturedUrl": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "image": "2-1-fee-task-list.png"
+          "image": "1-13-task-list-done.png"
         },
         {
           "id": "reg-fee",
@@ -353,7 +336,7 @@
           "pageW": 1280,
           "pageH": 1332,
           "capturedUrl": "/v1-0-0/registration/reg-fee",
-          "image": "2-2-reg-fee.png"
+          "image": "1-14-reg-fee.png"
         },
         {
           "id": "how-to-pay",
@@ -381,48 +364,24 @@
           "pageW": 1280,
           "pageH": 976,
           "capturedUrl": "/v1-0-0/registration/how-to-pay",
-          "image": "2-3-how-to-pay.png"
+          "image": "1-15-how-to-pay.png"
         },
         {
           "id": "pay-bank-transfer",
           "url": "/v1-0-0/registration/pay-bank-transfer",
           "label": "Pay by bank transfer",
           "maxHeight": 1200,
-          "pageW": 1280,
-          "pageH": 1374,
-          "capturedUrl": "/v1-0-0/registration/pay-bank-transfer",
-          "image": "2-4-pay-bank-transfer.png"
-        }
-      ]
-    },
-    {
-      "name": "Submit amended data",
-      "description": "The 'Submit amended data' task from the updated task list — the same final submit as the initial registration.",
-      "group": "After updating — remaining tasks",
-      "steps": [
-        {
-          "id": "submit-task-list",
-          "url": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "label": "Task list — details updated",
-          "note": "Choose 'Submit amended data'",
           "next": [
             {
-              "click": "a:has-text(\"Submit amended data\")",
               "to": "submit-registration",
-              "label": "Submit amended data",
-              "rect": {
-                "x": 160,
-                "y": 531,
-                "w": 180.046875,
-                "h": 23
-              },
-              "_locVisible": true
+              "style": "dashed",
+              "label": "Return to task list — submit amended data"
             }
           ],
           "pageW": 1280,
-          "pageH": 973,
-          "capturedUrl": "/v1-0-0/registration/resubmit-task-list?updated=1",
-          "image": "3-1-submit-task-list.png"
+          "pageH": 1374,
+          "capturedUrl": "/v1-0-0/registration/pay-bank-transfer",
+          "image": "1-16-pay-bank-transfer.png"
         },
         {
           "id": "submit-registration",
@@ -447,7 +406,7 @@
           "pageW": 1280,
           "pageH": 1322,
           "capturedUrl": "/v1-0-0/registration/submit-registration",
-          "image": "3-2-submit-registration.png"
+          "image": "1-17-submit-registration.png"
         },
         {
           "id": "application-confirmation",
@@ -456,7 +415,199 @@
           "pageW": 1280,
           "pageH": 1329,
           "capturedUrl": "/v1-0-0/registration/application-confirmation",
-          "image": "3-3-application-confirmation.png"
+          "image": "1-18-application-confirmation.png"
+        }
+      ]
+    },
+    {
+      "name": "Mid-year change — replace previously accepted data",
+      "description": "The producer's packaging data was accepted, but a mid-year change means they submit a new file. From the acceptance email they sign in, navigate from the dashboard, confirm no resubmission is required, then upload and submit a replacement packaging data file.",
+      "group": "Mid-year change (POM data)",
+      "steps": [
+        {
+          "id": "myc-email",
+          "url": "/v1-0-0/producer/report-packaging/email-accepted",
+          "label": "Email — submission accepted",
+          "note": "Data was accepted by the regulator",
+          "setup": [
+            {
+              "goto": "/v1-0-0"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"accepted\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "a:has-text(\"Sign in to your account\")",
+              "to": "myc-sign-in",
+              "label": "Sign in to your account",
+              "rect": {
+                "x": 160,
+                "y": 1264,
+                "w": 209.46875,
+                "h": 38
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 1666,
+          "capturedUrl": "/v1-0-0/producer/report-packaging/email-accepted",
+          "image": "2-1-myc-email.png"
+        },
+        {
+          "id": "myc-sign-in",
+          "url": "/v1-0-0/sign-in",
+          "label": "Sign in",
+          "next": [
+            {
+              "click": "button:has-text(\"Sign in\")",
+              "to": "myc-dashboard",
+              "label": "Sign in",
+              "rect": {
+                "x": 160,
+                "y": 567,
+                "w": 78.90625,
+                "h": 38
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 1119,
+          "capturedUrl": "/v1-0-0/sign-in",
+          "image": "2-2-myc-sign-in.png"
+        },
+        {
+          "id": "myc-dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home — the tile page",
+          "next": [
+            {
+              "click": "a[href*=\"report-packaging?role=producer\"]",
+              "to": "myc-report-packaging",
+              "label": "Report packaging data",
+              "rect": {
+                "x": 181,
+                "y": 1145,
+                "w": 192.890625,
+                "h": 23
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 2186,
+          "capturedUrl": "/v1-0-0/producer/dashboard",
+          "image": "2-3-myc-dashboard.png"
+        },
+        {
+          "id": "myc-report-packaging",
+          "url": "/v1-0-0/producer/report-packaging",
+          "label": "Report packaging data",
+          "note": "2023 shows \"Accepted by regulator\"",
+          "next": [
+            {
+              "click": "a:has-text(\"Check if you need to update\")",
+              "to": "myc-no-resubmit",
+              "label": "Check if you need to update packaging data",
+              "rect": {
+                "x": 680,
+                "y": 1533,
+                "w": 355.875,
+                "h": 23
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 2074,
+          "capturedUrl": "/v1-0-0/producer/report-packaging?role=producer",
+          "image": "2-4-myc-report-packaging.png"
+        },
+        {
+          "id": "myc-no-resubmit",
+          "url": "/v1-0-0/producer/report-packaging/you-do-not-need-to-resubmit",
+          "label": "You do not need to resubmit",
+          "note": "A mid-year change means they replace the file",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "a:has-text(\"Continue\")",
+              "to": "myc-upload",
+              "label": "Continue",
+              "rect": {
+                "x": 160,
+                "y": 972,
+                "w": 99.296875,
+                "h": 38
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 1374,
+          "capturedUrl": "/v1-0-0/producer/report-packaging/you-do-not-need-to-resubmit",
+          "image": "2-5-myc-no-resubmit.png"
+        },
+        {
+          "id": "myc-upload",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Upload the replacement CSV",
+          "next": [
+            {
+              "to": "myc-summary",
+              "style": "dashed",
+              "label": "Upload file"
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 1070,
+          "capturedUrl": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "image": "2-6-myc-upload.png"
+        },
+        {
+          "id": "myc-summary",
+          "url": "/v1-0-0/producer/report-packaging/summary-of-uploads?clean=1",
+          "label": "Submit packaging data file",
+          "note": "Replacement file, no errors or warnings",
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data file\")",
+              "to": "myc-success",
+              "label": "Submit packaging data file",
+              "rect": {
+                "x": 160,
+                "y": 925.75,
+                "w": 241.1875,
+                "h": 38
+              },
+              "_locVisible": true
+            }
+          ],
+          "pageW": 1280,
+          "pageH": 1328,
+          "capturedUrl": "/v1-0-0/producer/report-packaging/summary-of-uploads?clean=1",
+          "image": "2-7-myc-summary.png"
+        },
+        {
+          "id": "myc-success",
+          "url": "/v1-0-0/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "note": "Replacement submitted to the regulator",
+          "pageW": 1280,
+          "pageH": 1383,
+          "capturedUrl": "/v1-0-0/producer/report-packaging/upload-success",
+          "image": "2-8-myc-success.png"
         }
       ]
     }
