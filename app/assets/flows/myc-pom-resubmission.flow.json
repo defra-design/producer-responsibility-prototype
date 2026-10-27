@@ -1,0 +1,132 @@
+{
+  "title": "Mid-year change: resubmit packaging data (POM)",
+  "description": "A producer resubmits packaging data after the regulator has accepted it — from the accepted email, through a replacement upload and the resubmission fee, to the declaration.",
+  "topic": "report-packaging",
+  "slug": "myc-pom-resubmission",
+  "date": "2026-10-27",
+  "tileWidth": 420,
+  "scenarios": [
+    {
+      "name": "Mid-year change: resubmit accepted packaging data",
+      "description": "Direct producer, July to December 2023 data accepted by the regulator. Pays the resubmission fee by bank transfer.",
+      "steps": [
+        {
+          "id": "email",
+          "url": "/v1-0-0/producer/report-packaging/email-accepted",
+          "label": "Email: submission accepted",
+          "note": "Says you must resubmit if something changes",
+          "setup": [ { "goto": "/v1-0-0/producer/report-packaging/email-accepted?pom-status=accepted&user-type=producer" } ],
+          "next": [ { "click": "a:has-text(\"Sign in to your account\")", "to": "sign-in", "label": "Sign in to your account" } ]
+        },
+        {
+          "id": "sign-in",
+          "url": "/v1-0-0/sign-in",
+          "label": "Sign in",
+          "next": [ { "click": "main .govuk-button", "to": "dashboard", "label": "Sign in" } ]
+        },
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "next": [ { "click": "main a[href^=\"/v1-0-0/producer/report-packaging?role=producer\"]", "to": "report-packaging", "label": "Report packaging data" } ]
+        },
+        {
+          "id": "report-packaging",
+          "url": "/v1-0-0/producer/report-packaging",
+          "label": "Report packaging data",
+          "note": "July to December 2023: accepted by regulator",
+          "next": [ { "click": "a:has-text(\"Check if you need to update packaging data\")", "to": "no-need", "label": "Check if you need to update packaging data" } ]
+        },
+        {
+          "id": "no-need",
+          "url": "/v1-0-0/producer/report-packaging/you-do-not-need-to-resubmit",
+          "label": "You do not need to resubmit",
+          "note": "“If your circumstances change” starts a replacement upload",
+          "next": [ { "click": "main a.govuk-button:has-text(\"Continue\")", "to": "upload-1", "label": "Continue" } ]
+        },
+        {
+          "id": "upload-1",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Upload\")", "to": "loading", "label": "Upload" } ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-0/producer/report-packaging/loading-pom",
+          "label": "Checking the file",
+          "note": "Loading screen after every upload",
+          "next": [ { "to": "template-error", "style": "dashed", "label": "File checked" } ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-template-error",
+          "label": "Template error",
+          "note": "Column headings wrong — upload again",
+          "next": [ { "to": "data-errors", "style": "dashed", "label": "Upload (then loading screen)" } ]
+        },
+        {
+          "id": "data-errors",
+          "url": "/v1-0-0/producer/report-packaging/check-packaging-data-error",
+          "label": "Packaging data errors",
+          "note": "Fix the errors, then upload a corrected file",
+          "next": [ { "click": "#upload-corrected-file-link", "to": "upload-2", "label": "Continue to submit packaging data" } ]
+        },
+        {
+          "id": "upload-2",
+          "url": "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          "label": "Upload corrected file",
+          "next": [ { "to": "check-and-submit", "style": "dashed", "label": "Upload (then loading screen)" } ]
+        },
+        {
+          "id": "check-and-submit",
+          "url": "/v1-0-0/producer/report-packaging/check-and-submit",
+          "label": "Check and submit",
+          "note": "New file shown against the last file submitted",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "to": "task-list-1", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list-1",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-task-list",
+          "label": "Resubmission task list",
+          "note": "Packaging data done; fee not started",
+          "next": [ { "click": "a:has-text(\"View resubmission fee\")", "to": "fee", "label": "View resubmission fee" } ]
+        },
+        {
+          "id": "fee",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-fee",
+          "label": "Resubmission fee due",
+          "note": "£807 for a direct producer",
+          "next": [ { "click": "main a.govuk-button:has-text(\"Continue\")", "to": "how-to-pay", "label": "Continue" } ]
+        },
+        {
+          "id": "how-to-pay",
+          "url": "/v1-0-0/producer/report-packaging/resub-how-to-pay",
+          "label": "How do you want to pay",
+          "note": "Bank transfer chosen",
+          "setup": [ { "check": "input[name=\"resub-pay-method\"][value=\"bank-transfer\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "to": "pay-bank", "label": "Continue" } ]
+        },
+        {
+          "id": "pay-bank",
+          "url": "/v1-0-0/producer/report-packaging/resub-pay-bank",
+          "label": "Pay by bank transfer",
+          "note": "Bank details and payment reference",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "to": "task-list-2", "label": "Continue" } ]
+        },
+        {
+          "id": "task-list-2",
+          "url": "/v1-0-0/producer/report-packaging/resubmission-task-list",
+          "label": "Resubmission task list",
+          "note": "Fee done; ready to submit",
+          "next": [ { "click": "a:has-text(\"Submit to environment regulator\")", "to": "declaration", "label": "Submit to environment regulator" } ]
+        },
+        {
+          "id": "declaration",
+          "url": "/v1-0-0/producer/report-packaging/resub-submit",
+          "label": "Declaration",
+          "note": "Confirm the information is complete and correct"
+        }
+      ]
+    }
+  ]
+}
