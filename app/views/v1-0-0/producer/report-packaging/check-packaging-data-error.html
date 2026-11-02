@@ -3,7 +3,7 @@
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
 {% block pageTitle %}
-  Error: Check your packaging data – {{ serviceName }} – GOV.UK
+  Your file cannot be processed – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -20,59 +20,20 @@
 {# Number shown in the error summary (defaults to 8, override with ?errors=N). #}
 {% set errorCount = (data['sim-error-types'] or 8) | int %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukErrorSummary({
-      titleText: "There is a problem",
-      descriptionText: "Your file has " + (errorCount | string) + " packaging data errors. Fix them in your file and upload it again before you can submit.",
-      errorList: [ { text: "View all packaging data errors", href: "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" } ]
-    }) }}
 
-    <h1 class="govuk-heading-l" id="check-packaging-data-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging data file upload</h1>
-    <dl class="govuk-summary-list">
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">File name</dt>
-        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
-      </div>
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Date uploaded</dt>
-        <dd class="govuk-summary-list__value">
-          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
-        </dd>
-      </div>
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Uploaded by</dt>
-        <dd class="govuk-summary-list__value">John Smith</dd>
-      </div>
-    </dl>
-  </div>
-</div>
+<h1 class="govuk-heading-l" id="check-packaging-data-heading">Your file cannot be processed</h1>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Errors and advisories</h2>
+    <p class="govuk-body">There are 15 errors and 12 warnings in the file. Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
 
-    <p class="govuk-body">Your packaging data file contains errors that must be fixed before you can submit your file.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error-list">View errors</a></p>
-
-    {% if hasAdvisories %}
-    <p class="govuk-body">It also contains advisories that do not stop you submitting your file, but should be checked before continuing.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list">View advisories</a></p>
-    {% endif %}
-
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Download {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %} file</h2>
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Download {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %}</h2>
     <p class="govuk-body">You can download a file listing all the {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %}.</p>
     <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %} (CSV)</a></p>
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Upload a corrected file</h2>
-    <p class="govuk-body">Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
-    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
-    {{ govukButton({
-      text: "Continue to submit packaging data",
-      href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
-      classes: "govuk-!-margin-top-2",
-      attributes: { id: "upload-corrected-file-link" }
-    }) }}
+    <p class="govuk-body govuk-!-margin-top-9"><a class="govuk-link" href="/v1-0-0/producer/report-packaging">Return to report packaging data</a></p>
+
   </div>
 </div>
 
@@ -86,12 +47,6 @@
           sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
         } catch (e) {}
       })
-    }
-
-    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
-    if (orgType === 'cso') {
-      var heading = document.getElementById('check-packaging-data-heading')
-      if (heading) heading.textContent = 'Check packaging data'
     }
   })
 </script>
