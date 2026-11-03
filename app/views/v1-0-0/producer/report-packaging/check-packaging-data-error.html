@@ -21,16 +21,21 @@
 {% set errorCount = (data['sim-error-types'] or 8) | int %}
 
 
-<h1 class="govuk-heading-l" id="check-packaging-data-heading">Your file cannot be processed</h1>
+<h1 class="govuk-heading-l" id="check-packaging-data-heading">Your file cannot be uploaded</h1>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <p class="govuk-body">There are 15 errors and 12 warnings in the file. Fix the errors in your file, then upload the corrected file. You cannot submit your packaging data until all errors are fixed.</p>
+    <p class="govuk-body">Your file contains:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>15 errors</li>
+      <li>12 warnings</li>
+    </ul>
+     <p class="govuk-body">You cannot upload your file until all the errors are fixed.</p>
     <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank">Guidance on preparing your packaging data file (opens in a new tab)</a> is available, if you need help.</p>
 
     <h2 class="govuk-heading-m govuk-!-margin-top-6">Download {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %}</h2>
-    <p class="govuk-body">You can download a file listing all the {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %}.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download {% if hasAdvisories %}errors and advisories{% else %}errors{% endif %} (CSV)</a></p>
+    <p class="govuk-body">You can download a file listing all the {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %}.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %} (CSV)</a></p>
 
     <p class="govuk-body govuk-!-margin-top-9"><a class="govuk-link" href="/v1-0-0/producer/report-packaging">Return to report packaging data</a></p>
 
