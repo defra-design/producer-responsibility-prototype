@@ -211,6 +211,25 @@ router.post('/producer/report-packaging/summary-of-uploads-answer', function (re
   if (request.body['summary-decision'] === 'no' || request.body['summary-decision'] === 'upload-new-file') {
     return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
   }
+  // Remember whether this was the clean (no-warnings) summary so check-your-answers
+  // can send Change/Back links back with ?clean=1.
+  data['pom-summary-clean'] = !request.body['summary-decision']
+  data['error-packaging-data-confirmation'] = false
+  return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+})
+
+// Check your answers — confirm accuracy, then mark submitted and show confirmation.
+router.post('/producer/report-packaging/check-your-answers-answer', function (request, response) {
+  const data = request.session.data
+  const confirmed = request.body['packaging-data-confirmation']
+
+  if (isValidationEnabled(request) && !confirmed) {
+    data['error-packaging-data-confirmation'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+  }
+  data['error-packaging-data-confirmation'] = false
+  data['packaging-data-confirmation'] = confirmed
+
   data['packaging-data-submitted'] = true
   const now = new Date()
   data['packaging-data-submitted-date'] =
