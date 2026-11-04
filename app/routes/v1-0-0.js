@@ -205,10 +205,10 @@ router.post('/producer/report-packaging/packaging-report-upload-answer', functio
 
 router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
   const data = request.session.data
-  // On a file with advisories the user chooses: submit with advisories, or upload a new
-  // file. "Upload a new file" sends them back to the upload screen (the clean re-upload
-  // target is set client-side), without marking the data submitted.
-  if (request.body['summary-decision'] === 'upload-new-file') {
+  // On a file with warnings the user chooses: continue (yes), or upload a new file (no).
+  // "No" sends them back to the upload screen (the clean re-upload target is set
+  // client-side), without marking the data submitted.
+  if (request.body['summary-decision'] === 'no' || request.body['summary-decision'] === 'upload-new-file') {
     return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
   }
   data['packaging-data-submitted'] = true
@@ -262,6 +262,13 @@ router.post('/producer/report-packaging/resub-fee-done', function (request, resp
 router.post('/producer/report-packaging/resub-submit-answer', function (request, response) {
   request.session.data['resub-submitted'] = 'yes'
   return response.redirect('/' + version + '/producer/report-packaging/resub-submitted')
+})
+
+// First visit to the packaging-data error page: set a session flag so the next
+// upload skips the template-error and data-error screens and goes to summary.
+router.get('/producer/report-packaging/check-packaging-data-error', function (request, response) {
+  request.session.data['pom-seen-packaging-data-error'] = true
+  return response.render(version + '/producer/report-packaging/check-packaging-data-error')
 })
 
 // Full packaging-data error list — paginated, filterable by column (ported from v2).

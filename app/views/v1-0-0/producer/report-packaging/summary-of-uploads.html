@@ -15,43 +15,10 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if data['pom-clean'] %}
-      {{ govukNotificationBanner({
-        titleText: "File uploaded",
-        html: '<p class="govuk-notification-banner__heading">Your new file has no errors or warnings</p>'
-      }) }}
-    {% else %}
-      {{ govukNotificationBanner({
-        titleText: "File uploaded",
-        html: '<p class="govuk-notification-banner__heading">Your file has data advisories</p><p class="govuk-body">If you\'ve checked your data and it\'s correct, you can submit with these advisories. Or upload a new file to fix them.</p>'
-      }) }}
-    {% endif %}
-
     <h1 class="govuk-heading-l">Submit packaging data file</h1>
-
-    <dl class="govuk-summary-list">
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">File name</dt>
-        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">packaging_report_2026.csv</a></dd>
-      </div>
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Date uploaded</dt>
-        <dd class="govuk-summary-list__value">
-          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
-        </dd>
-      </div>
-      <div class="govuk-summary-list__row">
-        <dt class="govuk-summary-list__key">Uploaded by</dt>
-        <dd class="govuk-summary-list__value">John Smith</dd>
-      </div>
-    </dl>
-  </div>
-</div>
 
 {% if data['pom-clean'] %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
     {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
     <form action="summary-of-uploads-answer" method="post">
       {{ govukCharacterCount({
@@ -73,59 +40,32 @@
         text: "Submit packaging data file"
       }) }}
     </form>
-  </div>
-</div>
 
 {% else %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Advisories</h2>
-    <p class="govuk-body">Your packaging data file contains advisories that do not stop you submitting your file, but should be checked before continuing.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list">View advisories</a></p>
+    <h2 class="govuk-heading-m">Warnings</h2>
+    <p class="govuk-body">Your packaging data file contains warnings that do not stop you submitting your file, but should be checked before continuing.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>Download warnings</a></p>
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Download advisories file</h2>
-    <p class="govuk-body">You can download a file listing all the advisories.</p>
-    <p class="govuk-body"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download errors and advisories (CSV)</a></p>
-
-    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
     {% from "govuk/components/radios/macro.njk" import govukRadios %}
-
-    {% set commentsHtml %}
-      {{ govukCharacterCount({
-        name: "additional-information-for-regulator",
-        id: "additional-information-for-regulator",
-        maxlength: 500,
-        label: {
-          text: "Additional comments for the regulator",
-          classes: "govuk-label--s"
-        },
-        hint: {
-          text: "Use this section to explain the advisories, or add any other information for the regulator."
-        },
-        rows: 5,
-        value: data['additional-information-for-regulator']
-      }) }}
-    {% endset %}
 
     <form action="summary-of-uploads-answer" method="post" id="summary-decision-form" class="govuk-!-margin-top-6">
       {{ govukRadios({
         name: "summary-decision",
         fieldset: {
           legend: {
-            text: "How do you want to continue?",
+            text: "Do you want to continue?",
             classes: "govuk-fieldset__legend--m"
           }
         },
         items: [
           {
-            value: "submit-with-advisories",
-            text: "Submit with advisories",
-            conditional: { html: commentsHtml }
+            value: "yes",
+            text: "Yes"
           },
           {
-            value: "upload-new-file",
-            text: "Upload a new file"
+            value: "no",
+            text: "No"
           }
         ]
       }) }}
@@ -141,7 +81,7 @@
         if (form) {
           form.addEventListener('submit', function () {
             var selected = form.querySelector('input[name="summary-decision"]:checked')
-            if (selected && selected.value === 'upload-new-file') {
+            if (selected && selected.value === 'no') {
               try {
                 sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads-clean')
               } catch (e) {}
@@ -150,9 +90,10 @@
         }
       })
     </script>
-  </div>
-</div>
 
 {% endif %}
+
+  </div>
+</div>
 
 {% endblock %}

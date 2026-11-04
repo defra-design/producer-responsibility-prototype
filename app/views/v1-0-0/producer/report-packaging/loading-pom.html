@@ -25,6 +25,9 @@
 
 {% block scripts %}
   {{ super() }}
+  <script>
+    window.pomSkipToSummary = {{ 'true' if data['pom-seen-packaging-data-error'] else 'false' }}
+  </script>
   <script src="/public/javascripts/v1-0-0-loading-pom.js"></script>
 {% endblock %}
 
