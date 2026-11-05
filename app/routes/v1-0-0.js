@@ -63,9 +63,9 @@ router.use(function (request, response, next) {
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
   set('reg-return-text', isCso ? 'Return to register your members' : 'Return to registration')
 
-  // Breadcrumb on the report-packaging landing and start page — content pages, not
-  // transaction steps (the steps below them use back links). Path-based, recomputed each request.
-  set('pom-landing-breadcrumb', /\/producer\/report-packaging(\/start)?\/?$/.test(request.path))
+  // Breadcrumb on the report-packaging landing only — it's a content page, not a
+  // transaction step (the steps below it use back links). Path-based, recomputed each request.
+  set('pom-landing-breadcrumb', /\/producer\/report-packaging\/?$/.test(request.path))
   // Breadcrumb on the registration hub (index) — the landing for the registration journey.
   set('reg-landing-breadcrumb', /\/registration\/index\/?$/.test(request.path))
 
@@ -192,30 +192,10 @@ router.post('/producer/compliance-scheme/confirm', function (request, response) 
   return response.redirect('/' + version + '/producer/dashboard')
 })
 
-// Report packaging data — landing page (period cards). Period "Start now" links
-// enter the start page, then confirm-period, then the upload journey below.
+// Report packaging data — landing page. "Start now" enters the v1-0-0 upload journey
+// below (copied from the 3r v2 file-upload journey, now standalone in v1-0-0).
 router.get('/producer/report-packaging', function (request, response) {
   return response.render(version + '/producer/report-packaging')
-})
-
-// Confirm the reporting period chosen on the dashboard / landing, then enter upload.
-router.post('/producer/report-packaging/confirm-period-answer', function (request, response) {
-  const data = request.session.data
-  const answer = request.body['confirm-report-period']
-
-  if (isValidationEnabled(request) && !answer) {
-    data['error-confirm-report-period'] = true
-    return response.redirect('/' + version + '/producer/report-packaging/confirm-period')
-  }
-  data['error-confirm-report-period'] = false
-
-  if (answer === 'no') {
-    const home = data['reg-is-cso']
-      ? '/' + version + '/compliance-scheme/dashboard'
-      : '/' + version + '/producer/dashboard'
-    return response.redirect(home)
-  }
-  return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
 })
 
 // Upload journey POST handlers
