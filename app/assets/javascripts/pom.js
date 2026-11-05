@@ -11,8 +11,10 @@
 
   function getPomJourneyBase () {
     var path = window.location.pathname || ''
-    if (path.indexOf('/v1-0-0/producer/report-packaging') === 0) {
-      return '/v1-0-0/producer/report-packaging'
+    // Replatforming versions: /v1-0-0, /v1-0-1, …
+    var versionMatch = path.match(/^(\/v1-0-\d+\/producer\/report-packaging)/)
+    if (versionMatch) {
+      return versionMatch[1]
     }
     if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
       return '/3r/pom/file-upload/v2'
