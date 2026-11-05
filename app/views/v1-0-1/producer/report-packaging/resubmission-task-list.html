@@ -1,0 +1,69 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set feeDone = data['resub-fee-done'] == 'yes' %}
+{% set submitted = data['resub-submitted'] == 'yes' %}
+
+{% block pageTitle %}
+  Continue your packaging data resubmission – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = false %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Continue your packaging data resubmission</h1>
+
+    <ul class="app-task-list__items govuk-!-padding-left-0" style="list-style:none;">
+      <li class="app-task-list__item" style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #b1b4b6; padding:15px 0;">
+        <span>
+          Resubmit packaging data
+          <span class="govuk-!-display-block govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f;">You have resubmitted your packaging data</span>
+        </span>
+        {{ govukTag({ text: "Completed", classes: "govuk-tag--blue" }) }}
+      </li>
+
+      <li class="app-task-list__item" style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #b1b4b6; padding:15px 0;">
+        <span>
+          {% if feeDone %}
+            View resubmission fee
+            <span class="govuk-!-display-block govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f;">You have viewed the resubmission fee and selected a payment method</span>
+          {% else %}
+            <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmission-fee">View resubmission fee</a>
+            <span class="govuk-!-display-block govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f;">View the resubmission fee and choose how to pay</span>
+          {% endif %}
+        </span>
+        {{ govukTag({ text: "Completed", classes: "govuk-tag--blue" }) if feeDone else govukTag({ text: "Not started", classes: "govuk-tag--grey" }) }}
+      </li>
+
+      <li class="app-task-list__item" style="display:flex; justify-content:space-between; align-items:flex-start; padding:15px 0;">
+        <span>
+          {% if submitted %}
+            Submit to environment regulator
+            <span class="govuk-!-display-block govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f;">Your resubmission has been submitted to the regulator</span>
+          {% elif feeDone %}
+            <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resub-submit">Submit to environment regulator</a>
+          {% else %}
+            Submit to environment regulator
+            <span class="govuk-!-display-block govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f;">View the resubmission fee first</span>
+          {% endif %}
+        </span>
+        {% if submitted %}
+          {{ govukTag({ text: "Completed", classes: "govuk-tag--blue" }) }}
+        {% elif feeDone %}
+          {{ govukTag({ text: "Not started", classes: "govuk-tag--grey" }) }}
+        {% else %}
+          {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
+        {% endif %}
+      </li>
+    </ul>
+
+    <p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link" href="/v1-0-1/producer/dashboard">Return to the dashboard</a></p>
+  </div>
+</div>
+{% endblock %}

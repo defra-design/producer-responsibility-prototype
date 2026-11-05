@@ -1,6 +1,6 @@
 # Routes
 
-`app/routes.js` mounts `/v2`, `/v1-0-0`, `/testing`, `/3r` and `/defra-id`, each to the router file of the same name. Active work is under `/3r` (`3r.js`). Views mirror URLs: `/3r/<path>` renders `app/views/3r/<path>.html`.
+`app/routes.js` mounts `/v2`, `/v1-0-0`, `/v1-0-1`, `/testing`, `/3r` and `/defra-id`, each to the router file of the same name. Replatforming work is under `/v1-0-1` (iteration of `/v1-0-0`); `/3r` (`3r.js`) holds earlier journeys. Views mirror URLs: `/3r/<path>` renders `app/views/3r/<path>.html`.
 
 ## `/3r` areas
 

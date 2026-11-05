@@ -1,0 +1,29 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% block pageTitle %}
+  Uploading and validating file – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = false %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Uploading and validating file</h1>
+    <p class="govuk-body">This may take a few minutes. We’ll refresh the page automatically until it is done.</p>
+    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
+    <p>
+      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
+    </p>
+    <span id="loading-redirect" data-next="/v1-0-1/subsidiaries/warnings" data-delay="1200" hidden></span>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="/public/javascripts/v1-0-1-loading.js"></script>
+{% endblock %}

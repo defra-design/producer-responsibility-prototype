@@ -1,0 +1,45 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% block pageTitle %}
+  {{ data['reg-org-name'] }} data resubmission – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "resubmit-start" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+
+{% set updated = data['resub-updated'] %}
+{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
+
+{% if updated %}
+  {# Registration data is updated automatically, so the first task is Completed and the
+     fee and submit tasks are now available. #}
+  {% set updateTask = { title: { text: "Update registration details" }, status: { text: "Completed" } } %}
+  {% set feesTask = { title: { text: "View and pay fees if required" }, href: "reg-fee", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+  {% set submitTask = { title: { text: "Submit amended data" }, href: "submit-registration", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+{% else %}
+  {% set updateTask = { title: { text: "Update registration details" }, href: "resubmit-upload", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+  {% set feesTask = { title: { text: "View and pay fees if required" }, status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } } } %}
+  {% set submitTask = { title: { text: "Submit amended data" }, status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } } } %}
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ data['reg-org-name'] }} data resubmission</h1>
+
+    <h2 class="govuk-heading-m">Registration steps</h2>
+
+    {{ govukTaskList({
+      idPrefix: "resubmit",
+      items: [ updateTask, feesTask, submitTask ]
+    }) }}
+
+    <p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link" href="{{ dashboardUrl }}">Return to the dashboard</a></p>
+  </div>
+</div>
+{% endblock %}

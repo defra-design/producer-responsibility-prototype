@@ -1,0 +1,70 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% block pageTitle %}
+  Error: Report your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+  {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukErrorSummary({
+      titleText: "There is a problem",
+      errorList: [
+        {
+          text: "Column headings in the uploaded file might be missing, incorrect or in the wrong order. Check the CSV template and upload again.",
+          href: "#csv-template-link"
+        }
+      ]
+    }) }}
+
+    <h1 class="govuk-heading-l" id="packaging-report-heading">Check your {% if data['reg-is-cso'] %}members’ {% endif %}packaging file</h1>
+
+    
+
+    <p class="govuk-body">You can use the <a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data-create-your-reporting-file" target="_blank"> packaging data file generator tool (opens in a new tab)</a> with built-in vlaidations to help you create your file.</p>
+
+    <form method="post" action="packaging-report-upload-answer" id="packaging-report-upload-form">
+      {{ govukFileUpload({
+        id: "packaging-report-file",
+        name: "packaging-report-file",
+        label: {
+          text: "Choose packaging data file"
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: {
+          text: "Column headings in the uploaded file might be missing, incorrect or in the wrong order."
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Upload"
+      }) }}
+    </form>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try { sessionStorage.setItem('pomRedirectAfterUpload', 'check-packaging-data-error') } catch (e) {}
+    var orgType = localStorage.getItem('dashboard-producer-3-org-type') || 'direct-producer'
+    if (orgType === 'cso') {
+      var heading = document.getElementById('packaging-report-heading')
+      if (heading) heading.textContent = 'Report packaging data'
+    }
+  })
+</script>
+
+{% endblock %}

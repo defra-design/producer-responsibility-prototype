@@ -1,0 +1,525 @@
+//
+// v1-0-1 — Replatforming prototype (iteration of v1-0-0)
+//
+// Copied from v1-0-0. Adds period-based packaging tasks on the producer dashboard
+// and a confirm-period step before upload. Setup still chooses user type (Producer
+// or Compliance scheme). Earlier versions (/v1-0-0, /v2, /3r, /testing …) are untouched.
+//
+// The registration journey under /v1-0-1/registration/ is SHARED by both user types.
+// Content varies by "role" (producer | cso), which is passed in via the URL
+// (e.g. ?role=cso) on entry, persisted to the session so it survives the
+// multi-page POST flow, and exposed to the views as derived display variables.
+//
+
+const version = 'v1-0-1'
+const express = require('express')
+// Plain router so it is mounted ONLY at /v1-0-1 (by app/routes.js). Using the kit's
+// setupRouter() would also auto-mount it at the site root, so its bare "/" route
+// would hijack the prototype home page.
+const router = express.Router()
+
+function isValidationEnabled (request) {
+  return request.session.data['errorValidation'] === 'on'
+}
+
+// ---------------------------------------------------------------------------
+// Role resolution — thread the chosen user type through the shared journey.
+// ---------------------------------------------------------------------------
+// Priority: explicit ?role= in the URL  >  the user type chosen at setup.
+// Once resolved it is stored in session.data so later pages (reached by form
+// POST redirects, which drop query strings) keep the same role, and derived
+// display values are pre-computed so the views can stay simple.
+router.use(function (request, response, next) {
+  const data = request.session.data
+  // The kit snapshots res.locals.data from the session BEFORE this middleware
+  // runs, so write every derived value to BOTH the session (to persist across
+  // the POST-redirect flow) and res.locals.data (so this render sees it).
+  response.locals.data = response.locals.data || {}
+  const set = function (key, value) { data[key] = value; response.locals.data[key] = value }
+
+  // Remember which reporting period the user started (from ?period= on "Start now")
+  if (request.query.period) { data['report-period'] = request.query.period }
+
+  let role = request.query.role
+  if (role === 'producer' || role === 'cso') {
+    set('reg-role', role)
+  } else if (!data['reg-role'] && data['user-type']) {
+    set('reg-role', data['user-type'] === 'compliance-scheme' ? 'cso' : 'producer')
+  }
+
+  role = data['reg-role'] || 'producer'
+  const isCso = role === 'cso'
+  set('reg-is-cso', isCso)
+  set('reg-org-name', isCso ? 'COMPLIANCE LTD' : 'PRODUCER LIMITED')
+  // Registration year — passed in on entry (?year=2027), persisted to session so
+  // the caption shows the right date on every reused screen. Default 2026.
+  if (request.query.year === '2026' || request.query.year === '2027') { data['reg-year'] = request.query.year }
+  const regYear = data['reg-year'] || '2026'
+  set('reg-year', regYear)
+  set('reg-caption', 'Small producer ' + regYear + ' registration')
+  // Hub / wording differences between the two journeys
+  set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
+  set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
+  set('reg-return-text', isCso ? 'Return to register your members' : 'Return to registration')
+
+  // Breadcrumb on the report-packaging landing and start page — content pages, not
+  // transaction steps (the steps below them use back links). Path-based, recomputed each request.
+  set('pom-landing-breadcrumb', /\/producer\/report-packaging(\/start)?\/?$/.test(request.path))
+  // Breadcrumb on the registration hub (index) — the landing for the registration journey.
+  set('reg-landing-breadcrumb', /\/registration\/index\/?$/.test(request.path))
+
+  // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
+  // each request so it never sticks onto a later view.
+  set('pom-clean', request.query.clean === '1')
+
+  // Simulate how many distinct error types the packaging-data error page shows (?errors=N).
+  // Persists once set, so it carries through the flow until changed.
+  if (request.query.errors !== undefined) { set('sim-error-types', request.query.errors) }
+
+  // check-packaging-data-error defaults to the flat view; ?tabs=true shows the tabbed view.
+  set('pom-error-tabs', request.query.tabs === 'true')
+
+  // check-packaging-data-error can simulate errors with no advisories (?advisories=none).
+  // Recomputed each request so it never sticks onto a later view.
+  set('pom-no-advisories', request.query.advisories === 'none')
+
+  // Resubmission-of-registration task progress. The registration-data update is automatic,
+  // so once it is confirmed (return from the "Registration details updated" page with
+  // ?updated=1) the first task is complete and the fee/submit tasks unlock. Reset each time
+  // the user starts a fresh resubmission.
+  if (/\/registration\/resubmit-start\/?$/.test(request.path)) { data['resub-updated'] = false }
+  if (request.query.updated === '1') { data['resub-updated'] = true }
+  set('resub-updated', data['resub-updated'] === true)
+
+  next()
+})
+
+// Setup screen — choose user type
+router.get('/', function (request, response) {
+  return response.render(version + '/index')
+})
+
+router.post('/setup', function (request, response) {
+  const userType = request.session.data['user-type']
+
+  if (isValidationEnabled(request) && !userType) {
+    request.session.data['error-user-type'] = true
+    return response.redirect('/' + version)
+  }
+  request.session.data['error-user-type'] = false
+
+  // Either user type can have a regulator response — show that email first (for context).
+  // The email's "Sign in" then routes to the correct dashboard by user type.
+  const status = request.session.data['pom-status']
+  if (status === 'accepted') {
+    return response.redirect('/' + version + '/producer/report-packaging/email-accepted')
+  }
+  if (status === 'rejected') {
+    return response.redirect('/' + version + '/producer/report-packaging/email-rejected')
+  }
+  if (userType === 'compliance-scheme') {
+    return response.redirect('/' + version + '/compliance-scheme/dashboard')
+  }
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+
+// Contents — list of the replatforming prototype's key pages
+router.get('/contents', function (request, response) {
+  return response.render(version + '/contents')
+})
+
+// Waste disposal fees — compliance-scheme users see the scheme page;
+// direct producers enter the FSS / PackUK payments service.
+router.get('/fees', function (request, response) {
+  // ?cs=yes|no forces the view (used by the contents page); otherwise use session
+  const cs = request.query.cs
+  const usingCs = cs === 'yes' ? true : (cs === 'no' ? false : request.session.data['using-compliance-scheme'] === 'yes')
+  if (usingCs) {
+    return response.render(version + '/producer/fees-scheme')
+  }
+  return response.render(version + '/fees/landing')
+})
+router.all(/^\/fees\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/fees/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+// Sign in — reached from the regulator email; signs the user in to their dashboard
+router.get('/sign-in', function (request, response) {
+  return response.render(version + '/sign-in')
+})
+
+router.post('/sign-in', function (request, response) {
+  const data = request.session.data
+  const dash = (data['reg-is-cso'] || data['user-type'] === 'compliance-scheme')
+    ? '/compliance-scheme/dashboard'
+    : '/producer/dashboard'
+  return response.redirect('/' + version + dash)
+})
+
+// User-type start pages
+router.get('/producer/dashboard', function (request, response) {
+  return response.render(version + '/producer/dashboard')
+})
+
+// Producer — add a compliance scheme to the account
+router.get('/producer/compliance-scheme/using', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/using')
+})
+router.post('/producer/compliance-scheme/using', function (request, response) {
+  if (request.session.data['using-cs-choice'] === 'yes') {
+    return response.redirect('/' + version + '/producer/compliance-scheme/name')
+  }
+  // No — stay set up to submit own data, back to dashboard
+  request.session.data['using-compliance-scheme'] = 'no'
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+router.get('/producer/compliance-scheme/name', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/name')
+})
+router.post('/producer/compliance-scheme/name', function (request, response) {
+  return response.redirect('/' + version + '/producer/compliance-scheme/confirm')
+})
+router.get('/producer/compliance-scheme/confirm', function (request, response) {
+  return response.render(version + '/producer/compliance-scheme/confirm')
+})
+router.post('/producer/compliance-scheme/confirm', function (request, response) {
+  request.session.data['using-compliance-scheme'] = 'yes'
+  return response.redirect('/' + version + '/producer/dashboard')
+})
+
+// Report packaging data — landing page (period cards). Period "Start now" links
+// enter the start page, then confirm-period, then the upload journey below.
+router.get('/producer/report-packaging', function (request, response) {
+  return response.render(version + '/producer/report-packaging')
+})
+
+// Confirm the reporting period chosen on the dashboard / landing, then enter upload.
+router.post('/producer/report-packaging/confirm-period-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['confirm-report-period']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-confirm-report-period'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/confirm-period')
+  }
+  data['error-confirm-report-period'] = false
+
+  if (answer === 'no') {
+    const home = data['reg-is-cso']
+      ? '/' + version + '/compliance-scheme/dashboard'
+      : '/' + version + '/producer/dashboard'
+    return response.redirect(home)
+  }
+  return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
+})
+
+// Upload journey POST handlers
+router.post('/producer/report-packaging/packaging-report-upload-answer', function (request, response) {
+  return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
+})
+
+router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
+  const data = request.session.data
+  // On a file with warnings the user chooses: continue (yes), or upload a new file (no).
+  // "No" sends them back to the upload screen (the clean re-upload target is set
+  // client-side), without marking the data submitted.
+  if (request.body['summary-decision'] === 'no' || request.body['summary-decision'] === 'upload-new-file') {
+    return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
+  }
+  // Remember whether this was the clean (no-warnings) summary so check-your-answers
+  // can send Change/Back links back with ?clean=1.
+  data['pom-summary-clean'] = !request.body['summary-decision']
+  data['error-packaging-data-confirmation'] = false
+  return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+})
+
+// Check your answers — confirm accuracy, then mark submitted and show confirmation.
+router.post('/producer/report-packaging/check-your-answers-answer', function (request, response) {
+  const data = request.session.data
+  const confirmed = request.body['packaging-data-confirmation']
+
+  if (isValidationEnabled(request) && !confirmed) {
+    data['error-packaging-data-confirmation'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+  }
+  data['error-packaging-data-confirmation'] = false
+  data['packaging-data-confirmation'] = confirmed
+
+  data['packaging-data-submitted'] = true
+  const now = new Date()
+  data['packaging-data-submitted-date'] =
+    now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
+  // Record the completed reporting period so the landing page shows it submitted
+  const submitted = data['submitted-periods'] || []
+  const period = data['report-period']
+  if (period && submitted.indexOf(period) === -1) { submitted.push(period) }
+  data['submitted-periods'] = submitted
+  return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
+// Resubmit (rejected/accepted replacement) final submit — records 2023-H2 as
+// submitted and clears the regulator status so the landing updates.
+router.post('/producer/report-packaging/check-and-submit-answer', function (request, response) {
+  const data = request.session.data
+  data['packaging-data-submitted'] = true
+  const now = new Date()
+  data['packaging-data-submitted-date'] =
+    now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
+  data['report-period'] = '2023-H2'
+  const submitted = data['submitted-periods'] || []
+  if (submitted.indexOf('2023-H2') === -1) { submitted.push('2023-H2') }
+  data['submitted-periods'] = submitted
+  data['pom-status'] = 'none'   // regulator status resolved by the resubmission
+  // Resubmission follows a task list: data done -> view fee + pay -> submit to regulator
+  data['resub-data-done'] = 'yes'
+  data['resub-fee-done'] = ''
+  data['resub-submitted'] = ''
+  return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
+})
+
+// Resubmission fee — payment method choice
+router.post('/producer/report-packaging/resub-pay-form', function (request, response) {
+  const base = '/' + version + '/producer/report-packaging/'
+  const m = request.session.data['resub-pay-method']
+  if (m === 'bank-transfer') { return response.redirect(base + 'resub-pay-bank') }
+  if (m === 'cheque') { return response.redirect(base + 'resub-pay-cheque') }
+  return response.redirect(base + 'resub-pay-card')
+})
+
+// Fee viewed + payment method selected -> task 2 complete, back to the task list
+router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
+  request.session.data['resub-fee-done'] = 'yes'
+  return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
+})
+
+// Submit to the environment regulator -> task 3 complete, confirmation
+router.post('/producer/report-packaging/resub-submit-answer', function (request, response) {
+  request.session.data['resub-submitted'] = 'yes'
+  return response.redirect('/' + version + '/producer/report-packaging/resub-submitted')
+})
+
+// First visit to the packaging-data error page: set a session flag so the next
+// upload skips the template-error and data-error screens and goes to summary.
+router.get('/producer/report-packaging/check-packaging-data-error', function (request, response) {
+  request.session.data['pom-seen-packaging-data-error'] = true
+  return response.render(version + '/producer/report-packaging/check-packaging-data-error')
+})
+
+// Full packaging-data error list — paginated, filterable by column (ported from v2).
+// Linked from check-packaging-data-error. Must precede the catch-all GET below.
+router.get('/producer/report-packaging/check-packaging-data-error-list', function (request, response) {
+  const pageSize = 5
+  let page = parseInt(request.query.page, 10)
+  if (isNaN(page) || page < 1) page = 1
+  const filterColumn = request.query.column || ''
+  let pageBase = '/' + version + '/producer/report-packaging/check-packaging-data-error-list'
+  let pageQueryJoin = '?'
+  if (filterColumn) {
+    pageBase += '?column=' + encodeURIComponent(filterColumn)
+    pageQueryJoin = '&'
+  }
+  return response.render(version + '/producer/report-packaging/check-packaging-data-error-list', {
+    currentPage: page,
+    pageSize: pageSize,
+    pageBase: pageBase,
+    pageQueryJoin: pageQueryJoin,
+    filterColumn: filterColumn
+  })
+})
+
+// Full packaging-data advisory list — paginated. Linked from check-packaging-data-error.
+// Must precede the catch-all GET below.
+router.get('/producer/report-packaging/check-packaging-data-advisory-list', function (request, response) {
+  const pageSize = 5
+  let page = parseInt(request.query.page, 10)
+  if (isNaN(page) || page < 1) page = 1
+  const pageBase = '/' + version + '/producer/report-packaging/check-packaging-data-advisory-list'
+  return response.render(version + '/producer/report-packaging/check-packaging-data-advisory-list', {
+    currentPage: page,
+    pageSize: pageSize,
+    pageBase: pageBase,
+    pageQueryJoin: '?'
+  })
+})
+
+// Render any report-packaging journey view (GET); falls through if none exists.
+router.get(/^\/producer\/report-packaging\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/producer/report-packaging/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+router.get('/compliance-scheme/dashboard', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard')
+})
+
+// ---------------------------------------------------------------------------
+// Manage recycling obligations (shared producer + CSO)
+// ---------------------------------------------------------------------------
+router.get('/obligations', function (request, response) {
+  return response.render(version + '/obligations/index')
+})
+
+// Year select -> view obligations for the chosen year (future/current/past)
+router.post('/obligations/year', function (request, response) {
+  return response.redirect('/' + version + '/obligations/view')
+})
+
+// Render any obligations journey view (GET + linear form POSTs); 404 falls through
+router.all(/^\/obligations\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/obligations/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Subsidiaries (shared producer + CSO) — add a single subsidiary, or upload a CSV
+// ---------------------------------------------------------------------------
+router.get('/subsidiaries', function (request, response) {
+  return response.render(version + '/subsidiaries/index')
+})
+
+// CSV upload result: Yes = upload again, No = back to list — both land on the page
+router.post('/subsidiaries/warnings-answer', function (request, response) {
+  return response.redirect('/' + version + '/subsidiaries')
+})
+
+// Render any subsidiaries journey view (GET and the linear form POSTs); 404 falls through
+router.all(/^\/subsidiaries\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/subsidiaries/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Compliance scheme — view and remove scheme members
+// ---------------------------------------------------------------------------
+const SCHEME_NAME = 'CS_GENERATED_8790392_England'   // scheme registration code (member detail)
+const SCHEME_DISPLAY = 'COMPLIANCE LTD'               // friendly scheme name (list heading)
+const SCHEME_MEMBERS = [
+  { id: '153690', name: 'STRANGE LTD', orgId: '153 690', nation: 'England', ch: '13592471' },
+  { id: '126675', name: 'GREENFIELD FOODS LTD', orgId: '126 675', nation: 'England', ch: '12894733' },
+  { id: '118402', name: 'NORTHGATE RETAIL LTD', orgId: '118 402', nation: 'England', ch: '09823417' }
+]
+function activeMembers (request) {
+  const removed = request.session.data['removed-members'] || []
+  return SCHEME_MEMBERS.filter(function (m) { return removed.indexOf(m.id) === -1 })
+}
+function findMember (id) {
+  return SCHEME_MEMBERS.find(function (m) { return m.id === id })
+}
+
+// Members list (with a basic name/ID search)
+router.get('/compliance-scheme/members', function (request, response) {
+  const q = (request.query.q || '').trim().toLowerCase()
+  let members = activeMembers(request)
+  if (q) {
+    const qDigits = q.replace(/\s/g, '')
+    members = members.filter(function (m) {
+      return m.name.toLowerCase().indexOf(q) !== -1 ||
+        m.orgId.replace(/\s/g, '').indexOf(qDigits) !== -1
+    })
+  }
+  return response.render(version + '/compliance-scheme/members/list', {
+    schemeName: SCHEME_DISPLAY,
+    members: members,
+    totalLinked: activeMembers(request).length,
+    searchQuery: request.query.q || ''
+  })
+})
+
+// Remove — confirm (GET) then apply (POST) — defined before :id so it is not shadowed
+router.get('/compliance-scheme/members/:id/remove', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/remove', { member: m, schemeName: SCHEME_NAME })
+})
+
+router.post('/compliance-scheme/members/:id/remove', function (request, response) {
+  const removed = request.session.data['removed-members'] || []
+  if (removed.indexOf(request.params.id) === -1) { removed.push(request.params.id) }
+  request.session.data['removed-members'] = removed
+  return response.redirect('/' + version + '/compliance-scheme/members/' + request.params.id + '/removed')
+})
+
+router.get('/compliance-scheme/members/:id/removed', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/removed', { member: m, schemeName: SCHEME_NAME })
+})
+
+// Member detail
+router.get('/compliance-scheme/members/:id', function (request, response, next) {
+  const m = findMember(request.params.id)
+  if (!m) { return next() }
+  return response.render(version + '/compliance-scheme/members/detail', { member: m, schemeName: SCHEME_NAME })
+})
+
+// ---------------------------------------------------------------------------
+// Shared registration journey branch handlers (mirrors the v2 POST handlers)
+// ---------------------------------------------------------------------------
+
+// Payment method selection (how-to-pay page)
+router.post('/pay-form', function (request, response) {
+  const howToPay = request.session.data['howToPay']
+
+  if (isValidationEnabled(request) && !howToPay) {
+    request.session.data['howToPayError'] = true
+    return response.redirect('/' + version + '/registration/how-to-pay')
+  }
+  request.session.data['howToPayError'] = false
+
+  if (howToPay === 'transfer') {
+    request.session.data['howToPay'] = ''
+    return response.redirect('/' + version + '/registration/pay-bank-transfer')
+  }
+  if (howToPay === 'online') {
+    request.session.data['howToPay'] = ''
+    return response.redirect('/' + version + '/registration/pay-online')
+  }
+  request.session.data['howToPay'] = ''
+  return response.redirect('/' + version + '/registration/pay-by-phone')
+})
+
+// Submit uploaded organisation files decision (summary-of-uploads page)
+router.post('/submit-org-files', function (request, response) {
+  const submitOrgFiles = request.session.data['submitOrgFiles']
+
+  if (isValidationEnabled(request) && !submitOrgFiles) {
+    request.session.data['submitOrgFilesError'] = true
+    return response.redirect('/' + version + '/registration/summary-of-uploads')
+  }
+  request.session.data['submitOrgFilesError'] = false
+
+  if (submitOrgFiles === 'yes') {
+    request.session.data['submitOrgFiles'] = ''
+    return response.redirect('/' + version + '/registration/declaration')
+  }
+  request.session.data['submitOrgFiles'] = ''
+  return response.redirect('/' + version + '/registration/task-list')
+})
+
+// ---------------------------------------------------------------------------
+// Render any shared registration view, for GET and for the relative-action
+// form POSTs the journey uses (e.g. action="task-list"). Falls through to the
+// next handler if no matching view exists.
+// ---------------------------------------------------------------------------
+router.all(/^\/registration\/(.+)$/, function (request, response, next) {
+  const page = request.params[0].replace(/\.html$/, '')
+  response.render(version + '/registration/' + page, {}, function (err, html) {
+    if (err) { return next() }
+    response.send(html)
+  })
+})
+
+module.exports = router

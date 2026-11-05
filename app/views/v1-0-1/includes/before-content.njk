@@ -1,0 +1,35 @@
+{{ govukPhaseBanner({
+  tag: { text: "Prototype" },
+  html: 'Replatforming prototype — CDP v1.0.0 · work in progress, scope to be defined'
+}) }}
+
+{% if data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {% if data['pom-landing-breadcrumb'] %}
+    {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
+  {% else %}
+    {% set crumbSecond = data['reg-hub-title'] %}
+  {% endif %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Packaging EPR", href: "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" },
+      { text: crumbSecond }
+    ]
+  }) }}
+{% endif %}
+
+<div class="govuk-!-margin-top-3" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+  <div>
+    {% if showBackLink %}
+      {{ govukBackLink({
+        text: backLinkText if backLinkText else "Back",
+        href: backLinkUrl if backLinkUrl else "javascript:history.back()"
+      }) }}
+    {% endif %}
+  </div>
+  <div>
+    <p class="govuk-body-s govuk-!-margin-bottom-0">
+      English &nbsp; | &nbsp; <a href="#" class="govuk-link govuk-link--no-visited-state">Cymraeg</a>
+    </p>
+  </div>
+</div>

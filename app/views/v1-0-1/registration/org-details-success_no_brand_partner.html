@@ -1,0 +1,38 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% block pageTitle %}
+  Organisation details uploaded – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Organisation details uploaded
+        </h3>
+        <p>orgdetails1.csv</p>
+      </div>
+    </div>
+    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+    <h1 class="govuk-heading-l">
+      {{ data['reg-org-name'] }}
+    </h1>   
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">Based on what is in the file, you do not need to report information about brands or partners.</p>
+    <p>You can now see a list of files you've uploaded, and change them if you need to.</p>
+    <div class="govuk-form-group govuk-!-margin-top-8">
+      <form method="POST" action="loading-brand">
+        <button class="govuk-button ">Continue</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

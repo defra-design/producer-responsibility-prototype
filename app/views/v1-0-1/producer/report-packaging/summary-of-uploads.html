@@ -1,0 +1,99 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% block pageTitle %}
+  Submit packaging data file – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "/v1-0-1/producer/report-packaging/packaging-report-upload" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Your file contains warnings</h1>
+
+{% if data['pom-clean'] %}
+
+    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
+    <form action="summary-of-uploads-answer" method="post">
+      {{ govukCharacterCount({
+        name: "additional-information-for-regulator",
+        id: "additional-information-for-regulator",
+        maxlength: 500,
+        label: {
+          text: "Additional comments for the regulator",
+          classes: "govuk-label--s"
+        },
+        hint: {
+          text: "Use this section to add any other information for the regulator."
+        },
+        rows: 5,
+        value: data['additional-information-for-regulator']
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+{% else %}
+    
+    <p class="govuk-body">The file you're uploading contains 3 warnings.</p>
+    <p class="govuk-body">You can still upload and submit your file with warnings, but you should check them before continuing.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>Download warnings</a></p>
+
+    {% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+    <form action="summary-of-uploads-answer" method="post" id="summary-decision-form" class="govuk-!-margin-top-6">
+      {{ govukRadios({
+        name: "summary-decision",
+        fieldset: {
+          legend: {
+            text: "Do you want to continue uploading the file with warnings?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes"
+          },
+          {
+            value: "no",
+            text: "No"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('summary-decision-form')
+        if (form) {
+          form.addEventListener('submit', function () {
+            var selected = form.querySelector('input[name="summary-decision"]:checked')
+            if (selected && selected.value === 'no') {
+              try {
+                sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads-clean')
+              } catch (e) {}
+            }
+          })
+        }
+      })
+    </script>
+
+{% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

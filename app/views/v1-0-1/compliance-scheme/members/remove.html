@@ -1,0 +1,36 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Remove {{ member.name }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-1/compliance-scheme/members/" + member.id %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Are you sure you want to remove {{ member.name }}?</h1>
+
+    {{ govukWarningText({
+      text: "If you remove this member, you will no longer report on their behalf for " + schemeName + ".",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <form method="post" action="/v1-0-1/compliance-scheme/members/{{ member.id }}/remove">
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Remove member", classes: "govuk-button--warning" }) }}
+        <a class="govuk-link" href="/v1-0-1/compliance-scheme/members/{{ member.id }}">Cancel</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

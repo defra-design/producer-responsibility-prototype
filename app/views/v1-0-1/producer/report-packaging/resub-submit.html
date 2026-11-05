@@ -1,0 +1,39 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+
+{% block pageTitle %}
+  Submit your resubmission to the environment regulator – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+    {% set showBackLink = true %}
+    {% set backLinkUrl = "/v1-0-1/producer/report-packaging/resubmission-task-list" %}
+    {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">Submit your resubmission to the environment regulator</h1>
+
+    <p class="govuk-body">You are about to submit:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your resubmitted packaging data</li>
+      <li>a resubmission fee of <strong>{{ feeAmount }}</strong> (payment reference RSB/011025/1)</li>
+    </ul>
+
+    {{ govukWarningText({ text: "Once you submit, you can only make further changes after the environment regulator has looked at your resubmission.", iconFallbackText: "Warning" }) }}
+
+    <p class="govuk-body">By submitting, you confirm the information you have given is complete and correct.</p>
+
+    <form method="post" action="/v1-0-1/producer/report-packaging/resub-submit-answer">
+      {{ govukButton({ text: "Submit to environment regulator" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

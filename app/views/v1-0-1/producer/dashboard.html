@@ -1,0 +1,196 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: 'Replatforming prototype — CDP v1.0.0 · work in progress, scope to be defined'
+  }) }}
+  {% set showBackLink = true %}
+{% endblock %}
+
+{% block content %}
+
+{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
+{% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
+{% set packagingPeriods = [
+  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026 at 11:59pm", canStart: true },
+  { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
+  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025 at 11:59pm", canStart: true },
+  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026 at 11:59pm", canStart: true }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">Account home</span>
+    <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+
+    <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
+      <caption class="govuk-table__caption govuk-table__caption--m">Registrations</caption>
+      <colgroup>
+        <col class="app-dashboard-tasks__period">
+        <col class="app-dashboard-tasks__deadline">
+        <col class="app-dashboard-tasks__status">
+        <col class="app-dashboard-tasks__action">
+      </colgroup>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Reporting period</th>
+          <th scope="col" class="govuk-table__header">Deadline</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header govuk-!-text-align-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">2027</th>
+          <td class="govuk-table__cell">Registration is now open</td>
+          <td class="govuk-table__cell">
+            {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
+          </td>
+          <td class="govuk-table__cell govuk-!-text-align-right">
+            <a class="govuk-link" href="/v1-0-1/registration/scheme-reg-details?role=producer&year=2027">Register now</a>
+          </td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">2026</th>
+          <td class="govuk-table__cell">
+            Small producers: 1 April 2026 at 11:59pm<br>
+            Large producers: 1 October 2025 at 11:59pm
+          </td>
+          <td class="govuk-table__cell">
+            {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+          </td>
+          <td class="govuk-table__cell govuk-!-text-align-right">
+            <a class="govuk-link" href="/v1-0-1/registration/scheme-reg-details?role=producer&year=2026">Register now</a>
+          </td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">2025</th>
+          <td class="govuk-table__cell">Deadline has passed</td>
+          <td class="govuk-table__cell">
+            {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+          </td>
+          <td class="govuk-table__cell govuk-!-text-align-right">
+            <a class="govuk-link" href="#">Register now</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="govuk-body govuk-!-margin-bottom-8">
+      <a class="govuk-link" href="#">View all registrations</a>
+      <a class="govuk-link govuk-!-margin-left-4" href="/v1-0-1/registration/resubmit-start?role=producer">Resubmit registration data</a>
+    </p>
+
+    <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
+      <caption class="govuk-table__caption govuk-table__caption--m">Packaging data reporting</caption>
+      <colgroup>
+        <col class="app-dashboard-tasks__period">
+        <col class="app-dashboard-tasks__deadline">
+        <col class="app-dashboard-tasks__status">
+        <col class="app-dashboard-tasks__action">
+      </colgroup>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Reporting period</th>
+          <th scope="col" class="govuk-table__header">Deadline</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header govuk-!-text-align-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for p in packagingPeriods %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">
+            {{ p.year }}
+            <br>
+            <span class="govuk-!-font-weight-regular">{{ p.period }}</span>
+          </th>
+          <td class="govuk-table__cell">{{ p.deadline }}</td>
+          <td class="govuk-table__cell">
+            {% if p.id in submittedPeriods %}
+              {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+            {% elif p.canStart %}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
+            {% else %}
+              {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
+            {% endif %}
+          </td>
+          <td class="govuk-table__cell govuk-!-text-align-right">
+            {% if p.id in submittedPeriods %}
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View submission</a>
+            {% elif p.canStart %}
+              <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Start now</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/producer/report-packaging/history">View all submissions</a>
+    </p>
+
+    
+    <!--
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">
+          <a class="govuk-link" href="/v1-0-1/registration/resubmit-start?role=producer">Report your organisation details</a>
+        </h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">You can:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>resubmit your organisation details</li>
+          <li>report changes to your organisation details</li>
+          <li>view your history</li>
+        </ul>
+      </div>
+    </div>
+    -->
+
+    <h2 class="govuk-heading-m">Manage your recycling obligations</h2>
+    <p class="govuk-body">Review your recycling obligations and accept PRNs or PERNs to meet them. You can also:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>see how your recycling obligations were calculated</li>
+      <li>check your recycling obligations progress</li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/obligations">Manage your recycling obligations</a>
+    </p>
+
+    <h2 class="govuk-heading-m">View and pay waste disposal fees for packaging</h2>
+    <p class="govuk-body">Go to PackUK (the scheme administrator for the Extended Producer Responsibility for packaging programme) to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>pay the fees your organisation needs to pay</li>
+      <li>view previous payments</li>
+    </ul>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/fees" rel="noreferrer noopener" target="_blank">View and pay waste disposal fees for packaging (opens in a new tab)</a>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="#" rel="noreferrer noopener" target="_blank">Learn more about PackUK (opens in a new tab)</a>
+    </p>
+
+    <h2 class="govuk-heading-m">Subsidiaries</h2>
+    <p class="govuk-body">Add and manage your subsidiary companies.</p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/subsidiaries">Subsidiaries</a>
+    </p>
+
+    <p class="govuk-body govuk-!-margin-top-4">
+      <a class="govuk-link" href="/v1-0-1">Change user type</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
