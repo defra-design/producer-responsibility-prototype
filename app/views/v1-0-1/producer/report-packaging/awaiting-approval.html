@@ -1,0 +1,43 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Awaiting approval – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukNotificationBanner({
+      type: "success",
+      titleText: "Request for approval sent",
+      titleHeadingLevel: "1",
+      html: '<h2 class="govuk-notification-banner__heading">An email has been sent to Tony Jackson asking them to sign in to approve and submit this packaging data.</h2><p class="govuk-body">It will not be sent to regulator until this step has been completed.</p>'
+    }) }}
+
+    <ul class="app-task-list__items govuk-!-padding-left-0">
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Packaging data file uploaded</span>
+        {{ govukTag({ text: "Complete", classes: "govuk-tag--green app-task-list__tag" }) }}
+      </li>
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Approval and submission</span>
+        {{ govukTag({ text: "Awaiting approval", classes: "govuk-tag--yellow app-task-list__tag" }) }}
+      </li>
+    </ul>
+
+    <p class="govuk-body govuk-!-margin-top-8">
+      <a class="govuk-link" href="{{ dashboardUrl }}">Return to dashboard</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

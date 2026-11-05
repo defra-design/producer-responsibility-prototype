@@ -5,13 +5,13 @@
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
 {% block pageTitle %}
-  Who is using this service? – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data['error-user-type'] or data['error-user-role'] %}Error: {% endif %}Who is using this service? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
   {{ govukPhaseBanner({
     tag: { text: "Prototype" },
-    html: 'Replatforming prototype — CDP v1.0.0 · work in progress, scope to be defined'
+    html: 'Replatforming prototype — CDP v1.0.1 · work in progress, scope to be defined'
   }) }}
 {% endblock %}
 
@@ -19,14 +19,22 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if data['error-user-type'] %}
+    {% if data['error-user-type'] or data['error-user-role'] %}
+      {% set errorList = [] %}
+      {% if data['error-user-type'] %}
+        {% set errorList = errorList.concat([{ text: "Select who is using this service", href: "#user-type" }]) %}
+      {% endif %}
+      {% if data['error-user-role'] %}
+        {% set errorList = errorList.concat([{ text: "Select a role", href: "#user-role" }]) %}
+      {% endif %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
-        errorList: [
-          { text: "Select who is using this service", href: "#user-type" }
-        ]
+        errorList: errorList
       }) }}
     {% endif %}
+
+    <h1 class="govuk-heading-l">Who is using this service?</h1>
+    <p class="govuk-body">This sets up the journey for your organisation type and role.</p>
 
     <form method="post" action="/v1-0-1/setup" novalidate>
 
@@ -61,13 +69,9 @@
         name: "user-type",
         fieldset: {
           legend: {
-            text: "Who is using this service?",
-            isPageHeading: true,
-            classes: "govuk-fieldset__legend--l"
+            text: "Organisation",
+            classes: "govuk-fieldset__legend--m"
           }
-        },
-        hint: {
-          text: "This sets up the journey for your organisation type."
         },
         errorMessage: { text: "Select who is using this service" } if data['error-user-type'],
         items: [
@@ -84,6 +88,35 @@
             hint: { text: "An organisation that reports on behalf of its members." },
             checked: true if data['user-type'] === "compliance-scheme",
             conditional: { html: pomStatusRadiosCso }
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "user-role",
+        name: "user-role",
+        fieldset: {
+          legend: {
+            text: "Role",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select a role" } if data['error-user-role'],
+        items: [
+          {
+            value: "basic-team-member",
+            text: "Basic team member",
+            checked: true if data['user-role'] === "basic-team-member"
+          },
+          {
+            value: "delegated-person",
+            text: "Delegated person",
+            checked: true if data['user-role'] === "delegated-person"
+          },
+          {
+            value: "approved-person",
+            text: "Approved person",
+            checked: true if data['user-role'] === "approved-person"
           }
         ]
       }) }}

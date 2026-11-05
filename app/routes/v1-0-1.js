@@ -2,8 +2,9 @@
 // v1-0-1 — Replatforming prototype (iteration of v1-0-0)
 //
 // Copied from v1-0-0. Adds period-based packaging tasks on the producer dashboard
-// and a confirm-period step before upload. Setup still chooses user type (Producer
-// or Compliance scheme). Earlier versions (/v1-0-0, /v2, /3r, /testing …) are untouched.
+// and a confirm-period step before upload. Setup chooses organisation type (Producer
+// or Compliance scheme) and role (basic team member, delegated or approved person).
+// Earlier versions (/v1-0-0, /v2, /3r, /testing …) are untouched.
 //
 // The registration journey under /v1-0-1/registration/ is SHARED by both user types.
 // Content varies by "role" (producer | cso), which is passed in via the URL
@@ -100,17 +101,30 @@ router.get('/', function (request, response) {
 })
 
 router.post('/setup', function (request, response) {
-  const userType = request.session.data['user-type']
+  const data = request.session.data
+  const userType = data['user-type']
+  const userRole = data['user-role']
 
+  let hasError = false
   if (isValidationEnabled(request) && !userType) {
-    request.session.data['error-user-type'] = true
+    data['error-user-type'] = true
+    hasError = true
+  } else {
+    data['error-user-type'] = false
+  }
+  if (isValidationEnabled(request) && !userRole) {
+    data['error-user-role'] = true
+    hasError = true
+  } else {
+    data['error-user-role'] = false
+  }
+  if (hasError) {
     return response.redirect('/' + version)
   }
-  request.session.data['error-user-type'] = false
 
   // Either user type can have a regulator response — show that email first (for context).
   // The email's "Sign in" then routes to the correct dashboard by user type.
-  const status = request.session.data['pom-status']
+  const status = data['pom-status']
   if (status === 'accepted') {
     return response.redirect('/' + version + '/producer/report-packaging/email-accepted')
   }
@@ -237,9 +251,19 @@ router.post('/producer/report-packaging/summary-of-uploads-answer', function (re
   return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
 })
 
-// Check your answers — confirm accuracy, then mark submitted and show confirmation.
+// Check your answers — role decides whether this is a submission or an approval request.
 router.post('/producer/report-packaging/check-your-answers-answer', function (request, response) {
   const data = request.session.data
+  const userRole = data['user-role']
+
+  // Basic team member requests approval — no accuracy declaration required.
+  if (userRole === 'basic-team-member') {
+    data['error-packaging-data-confirmation'] = false
+    data['packaging-data-awaiting-approval'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/awaiting-approval')
+  }
+
+  // Approved person / delegated person — confirm accuracy, then mark submitted.
   const confirmed = request.body['packaging-data-confirmation']
 
   if (isValidationEnabled(request) && !confirmed) {
@@ -250,6 +274,7 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   data['packaging-data-confirmation'] = confirmed
 
   data['packaging-data-submitted'] = true
+  data['packaging-data-awaiting-approval'] = false
   const now = new Date()
   data['packaging-data-submitted-date'] =
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
