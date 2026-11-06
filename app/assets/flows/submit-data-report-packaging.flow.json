@@ -1,0 +1,1042 @@
+{
+  "title": "Submit data \u2014 Report packaging",
+  "description": "CDP v1.0.1. Producer and compliance scheme packaging upload, with validation forks and the basic team member vs approver submit paths.",
+  "topic": "packaging",
+  "slug": "submit-data-report-packaging",
+  "date": "2026-11-06",
+  "tileWidth": 420,
+  "scenarios": [
+    {
+      "group": "Producer",
+      "name": "Invalid file \u2014 template or column headings wrong",
+      "description": "The uploaded CSV fails structural checks. The file must be fixed and uploaded again.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home \u2014 packaging data reporting",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm the period to report",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "template-error",
+              "style": "dashed",
+              "label": "File is invalid"
+            }
+          ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "Column headings missing, incorrect or in the wrong order \u2014 fix and upload again",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Producer",
+      "name": "File has errors \u2014 cannot be uploaded",
+      "description": "The file passes the template check but contains data errors. Errors must be fixed before upload can continue.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home \u2014 packaging data reporting",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm the period to report",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "data-error",
+              "style": "dashed",
+              "label": "File has errors"
+            }
+          ]
+        },
+        {
+          "id": "data-error",
+          "url": "/v1-0-1/producer/report-packaging/check-packaging-data-error",
+          "label": "Your file cannot be uploaded",
+          "note": "Download errors (and warnings), fix errors, return and upload a correct file",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "Producer",
+      "name": "File only has warnings \u2014 approver submits",
+      "description": "Warnings only. The approved or delegated person confirms accuracy and submits to the regulator.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home \u2014 packaging data reporting",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm the period to report",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File only has warnings"
+            }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file contains warnings",
+          "note": "Download warnings, then choose whether to continue",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"summary-decision\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check your submission",
+          "note": "Confirm accuracy, then submit to the regulator",
+          "maxHeight": 1600,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data\")",
+              "to": "success",
+              "label": "Submit packaging data"
+            }
+          ]
+        },
+        {
+          "id": "success",
+          "url": "/v1-0-1/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "note": "Confirmation \u2014 return to the producer dashboard",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "Producer",
+      "name": "File only has warnings \u2014 basic team member requests approval",
+      "description": "Warnings only. The basic team member continues and asks the approver to submit.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home \u2014 packaging data reporting",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"basic-team-member\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm the period to report",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File only has warnings"
+            }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file contains warnings",
+          "note": "Download warnings, then choose whether to continue",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"summary-decision\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check your submission",
+          "note": "Ask the approver to submit",
+          "maxHeight": 1600,
+          "setup": [],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit for approval\")",
+              "to": "awaiting-approval",
+              "label": "Submit for approval"
+            }
+          ]
+        },
+        {
+          "id": "awaiting-approval",
+          "url": "/v1-0-1/producer/report-packaging/awaiting-approval",
+          "label": "Awaiting approval",
+          "note": "Approval request sent \u2014 not yet with the regulator",
+          "maxHeight": 1100
+        }
+      ]
+    },
+    {
+      "group": "Compliance scheme",
+      "name": "Invalid file \u2014 template or column headings wrong",
+      "description": "The uploaded CSV fails structural checks. The file must be fixed and uploaded again.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/compliance-scheme/dashboard",
+          "label": "Compliance scheme dashboard",
+          "note": "Account home \u2014 members\u2019 packaging data",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging?role=cso\"]",
+              "to": "landing",
+              "label": "Members\u2019 packaging data"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"compliance-scheme\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "landing",
+          "url": "/v1-0-1/producer/report-packaging",
+          "label": "Report members\u2019 packaging data",
+          "note": "Reporting periods",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report members\u2019 packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm members\u2019 period",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload members\u2019 packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "template-error",
+              "style": "dashed",
+              "label": "File is invalid"
+            }
+          ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your members\u2019 packaging file",
+          "note": "Column headings missing, incorrect or in the wrong order \u2014 fix and upload again",
+          "maxHeight": 1300
+        }
+      ]
+    },
+    {
+      "group": "Compliance scheme",
+      "name": "File has errors \u2014 cannot be uploaded",
+      "description": "The file passes the template check but contains data errors. Errors must be fixed before upload can continue.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/compliance-scheme/dashboard",
+          "label": "Compliance scheme dashboard",
+          "note": "Account home \u2014 members\u2019 packaging data",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging?role=cso\"]",
+              "to": "landing",
+              "label": "Members\u2019 packaging data"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"compliance-scheme\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "landing",
+          "url": "/v1-0-1/producer/report-packaging",
+          "label": "Report members\u2019 packaging data",
+          "note": "Reporting periods",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report members\u2019 packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm members\u2019 period",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload members\u2019 packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "data-error",
+              "style": "dashed",
+              "label": "File has errors"
+            }
+          ]
+        },
+        {
+          "id": "data-error",
+          "url": "/v1-0-1/producer/report-packaging/check-packaging-data-error",
+          "label": "Your file cannot be uploaded",
+          "note": "Download errors (and warnings), fix errors, return and upload a correct file",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "Compliance scheme",
+      "name": "File only has warnings \u2014 approver submits",
+      "description": "Warnings only. The approved or delegated person confirms accuracy and submits to the regulator.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/compliance-scheme/dashboard",
+          "label": "Compliance scheme dashboard",
+          "note": "Account home \u2014 members\u2019 packaging data",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging?role=cso\"]",
+              "to": "landing",
+              "label": "Members\u2019 packaging data"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"compliance-scheme\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "landing",
+          "url": "/v1-0-1/producer/report-packaging",
+          "label": "Report members\u2019 packaging data",
+          "note": "Reporting periods",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report members\u2019 packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm members\u2019 period",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload members\u2019 packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File only has warnings"
+            }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file contains warnings",
+          "note": "Download warnings, then choose whether to continue",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"summary-decision\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check your submission",
+          "note": "Confirm accuracy, then submit to the regulator",
+          "maxHeight": 1600,
+          "setup": [
+            {
+              "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data\")",
+              "to": "success",
+              "label": "Submit packaging data"
+            }
+          ]
+        },
+        {
+          "id": "success",
+          "url": "/v1-0-1/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "note": "Confirmation \u2014 return to the compliance scheme dashboard",
+          "maxHeight": 1200
+        }
+      ]
+    },
+    {
+      "group": "Compliance scheme",
+      "name": "File only has warnings \u2014 basic team member requests approval",
+      "description": "Warnings only. The basic team member continues and asks the approver to submit.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/compliance-scheme/dashboard",
+          "label": "Compliance scheme dashboard",
+          "note": "Account home \u2014 members\u2019 packaging data",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging?role=cso\"]",
+              "to": "landing",
+              "label": "Members\u2019 packaging data"
+            }
+          ],
+          "setup": [
+            {
+              "goto": "/v1-0-1"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"compliance-scheme\"]"
+            },
+            {
+              "check": "input[name=\"pom-status\"][value=\"none\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"basic-team-member\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ]
+        },
+        {
+          "id": "landing",
+          "url": "/v1-0-1/producer/report-packaging",
+          "label": "Report members\u2019 packaging data",
+          "note": "Reporting periods",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report members\u2019 packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm members\u2019 period",
+          "setup": [
+            {
+              "check": "input[name=\"confirm-report-period\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "upload",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload members\u2019 packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "loading",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/loading-pom",
+          "label": "Uploading packaging data",
+          "note": "Automatic \u2014 the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File only has warnings"
+            }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file contains warnings",
+          "note": "Download warnings, then choose whether to continue",
+          "maxHeight": 1200,
+          "setup": [
+            {
+              "check": "input[name=\"summary-decision\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Yes \u2014 continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check your submission",
+          "note": "Ask the approver to submit",
+          "maxHeight": 1600,
+          "setup": [],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit for approval\")",
+              "to": "awaiting-approval",
+              "label": "Submit for approval"
+            }
+          ]
+        },
+        {
+          "id": "awaiting-approval",
+          "url": "/v1-0-1/producer/report-packaging/awaiting-approval",
+          "label": "Awaiting approval",
+          "note": "Approval request sent \u2014 not yet with the regulator",
+          "maxHeight": 1100
+        }
+      ]
+    }
+  ]
+}
