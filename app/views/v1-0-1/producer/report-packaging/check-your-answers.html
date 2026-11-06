@@ -50,8 +50,8 @@
     }
   },
   {
-    key: { text: "Validation" },
-    value: { html: "0 errors<br>3 warnings" }
+    key: { text: "Warnings" },
+    value: { text: "3 warnings" }
   },
   {
     key: { text: "Date and time uploaded" },
@@ -67,6 +67,54 @@
     key: { text: "Submitted by" },
     value: { text: "Tony Jackson" }
   }]) %}
+{% endif %}
+
+{% set provideWarningInformation = data['provide-warning-information'] %}
+{% set showAdditionalInformation = not data['pom-summary-clean'] %}
+{% set additionalInformationRows = [
+  {
+    key: { text: "Provide information about the warnings" },
+    value: { text: "Yes" if provideWarningInformation === "yes" else "No" },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-1/producer/report-packaging/warning-information",
+          text: "Change",
+          visuallyHiddenText: "whether you want to provide information about the warnings"
+        }
+      ]
+    }
+  }
+] %}
+{% if provideWarningInformation === "yes" %}
+  {% set additionalInformationRows = additionalInformationRows.concat([
+    {
+      key: { text: "Information about the warnings" },
+      value: { text: data['why-warnings'] or "Not provided" },
+      actions: {
+        items: [
+          {
+            href: "/v1-0-1/producer/report-packaging/warning-information",
+            text: "Change",
+            visuallyHiddenText: "information about the warnings"
+          }
+        ]
+      }
+    },
+    {
+      key: { text: "Uploaded evidence" },
+      value: { text: "None" },
+      actions: {
+        items: [
+          {
+            href: "/v1-0-1/producer/report-packaging/warning-information",
+            text: "Change",
+            visuallyHiddenText: "uploaded evidence"
+          }
+        ]
+      }
+    }
+  ]) %}
 {% endif %}
 
 {% block pageTitle %}
@@ -95,6 +143,7 @@
       }) }}
     {% endif %}
 
+    {% include version ~ "/includes/report-period-caption.njk" %}
     <h1 class="govuk-heading-l">Check your submission</h1>
     {% if isBasicTeamMember %}
       <p class="govuk-body">Check your packaging data before asking your approver to submit it.</p>
@@ -104,13 +153,18 @@
 
     {{ govukSummaryList({ rows: summaryRows }) }}
 
+    {% if showAdditionalInformation %}
+      <h2 class="govuk-heading-m">Additional information</h2>
+      {{ govukSummaryList({ rows: additionalInformationRows }) }}
+    {% endif %}
+
     {% if not roleSet %}
       {{ govukInsetText({
         html: 'You need to set a role before you can submit packaging data in this prototype. Go to <a class="govuk-link" href="/v1-0-1">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
       }) }}
     {% elif isBasicTeamMember %}
       <form method="post" action="/v1-0-1/producer/report-packaging/check-your-answers-answer" novalidate>
-        <p class="govuk-body">Submitting this form will notify Tony Jackson requesting that they sign in to approve and submit the packaging data to the regulator.</p>
+        <p class="govuk-body">Submitting this form will notify tony.jackson@bqmld.com requesting that they sign in to approve and submit the packaging data to the regulator.</p>
         {{ govukButton({
           text: "Submit for approval",
           preventDoubleClick: true

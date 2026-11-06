@@ -1,5 +1,6 @@
 {% extends "layouts/v1-0-1.html" %}
 
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
 {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -19,54 +20,83 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    {% include version ~ "/includes/report-period-caption.njk" %}
     <h1 class="govuk-heading-l">Provide information about the warnings</h1>
 
     <form action="warning-information-answer" method="post" enctype="multipart/form-data" novalidate>
 
-      {{ govukCharacterCount({
-        name: "why-warnings",
-        id: "why-warnings",
-        maxlength: 500,
-        label: {
-          text: "Provide information about why you've got the warnings",
-          classes: "govuk-label--m"
-        },
-        rows: 5,
-        value: data['why-warnings']
-      }) }}
+      {% set informationHtml %}
+        {{ govukCharacterCount({
+          name: "why-warnings",
+          id: "why-warnings",
+          maxlength: 500,
+          label: {
+            text: "Provide information about why you've got the warnings",
+            classes: "govuk-label--s"
+          },
+          rows: 5,
+          value: data['why-warnings']
+        }) }}
 
-      <div class="govuk-form-group">
-        <fieldset class="govuk-fieldset">
-          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-            Upload evidence
-          </legend>
-          <div id="evidence-hint" class="govuk-hint">
-            You can upload documents that support your explanation. For example, spreadsheets or correspondence.
-          </div>
-
-          <div id="evidence-uploads">
-            <div class="evidence-upload govuk-!-margin-bottom-4" data-evidence-item>
-              {{ govukFileUpload({
-                id: "warning-evidence-1",
-                name: "warning-evidence",
-                label: {
-                  text: "Upload a file",
-                  classes: "govuk-label--s"
-                },
-                attributes: {
-                  "aria-describedby": "evidence-hint"
-                }
-              }) }}
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+              Upload evidence (optional)
+            </legend>
+            <div id="evidence-hint" class="govuk-hint">
+              You can upload documents that support your explanation. For example, spreadsheets or correspondence.
             </div>
-          </div>
 
-          <p class="govuk-body">
-            <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="add-another-evidence">
-              Add another file
-            </button>
-          </p>
-        </fieldset>
-      </div>
+            <div id="evidence-uploads">
+              <div class="evidence-upload govuk-!-margin-bottom-4" data-evidence-item>
+                {{ govukFileUpload({
+                  id: "warning-evidence-1",
+                  name: "warning-evidence",
+                  label: {
+                    text: "Upload a file",
+                    classes: "govuk-label--s"
+                  },
+                  attributes: {
+                    "aria-describedby": "evidence-hint"
+                  }
+                }) }}
+              </div>
+            </div>
+
+            <p class="govuk-body">
+              <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" id="add-another-evidence">
+                Add another file
+              </button>
+            </p>
+          </fieldset>
+        </div>
+      {% endset %}
+
+      {{ govukRadios({
+        name: "provide-warning-information",
+        idPrefix: "provide-warning-information",
+        fieldset: {
+          legend: {
+            text: "Do you want to provide information about the warnings?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: data['provide-warning-information'] === "yes",
+            conditional: {
+              html: informationHtml
+            }
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: data['provide-warning-information'] === "no"
+          }
+        ]
+      }) }}
 
       {{ govukButton({
         text: "Continue"

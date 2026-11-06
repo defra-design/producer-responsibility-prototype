@@ -238,11 +238,9 @@ router.post('/producer/report-packaging/packaging-report-upload-answer', functio
 
 router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
   const data = request.session.data
-  // On a file with warnings the user chooses: continue (yes), or upload a new file (no).
-  // "No" sends them back to the upload screen (the clean re-upload target is set
-  // client-side), without marking the data submitted.
-  if (request.body['summary-decision'] === 'no' || request.body['summary-decision'] === 'upload-new-file') {
-    return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
+  // On a file with warnings the user chooses: continue (yes), or leave without submitting (no).
+  if (request.body['summary-decision'] === 'no') {
+    return response.redirect('/' + version + '/producer/report-packaging/file-not-submitted')
   }
   // Remember whether this was the clean (no-warnings) summary so check-your-answers
   // can send Change/Back links back with ?clean=1.
