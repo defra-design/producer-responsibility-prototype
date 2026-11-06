@@ -38,7 +38,7 @@
   },
   {
     key: { text: "Uploaded file" },
-    value: { text: "packaging_data_example_file_v2.0 (5).csv" },
+    value: { html: '<a class="govuk-link" href="#">packaging_data_example_file_v2.0 (5).csv</a>' },
     actions: {
       items: [
         {
@@ -48,6 +48,10 @@
         }
       ]
     }
+  },
+  {
+    key: { text: "Validation" },
+    value: { html: "0 errors<br>3 warnings" }
   },
   {
     key: { text: "Date and time uploaded" },
@@ -66,7 +70,7 @@
 {% endif %}
 
 {% block pageTitle %}
-  {% if data['error-packaging-data-confirmation'] %}Error: {% endif %}Check your answers – {{ serviceName }} – GOV.UK
+  {% if data['error-packaging-data-confirmation'] %}Error: {% endif %}Check your submission – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
@@ -91,14 +95,18 @@
       }) }}
     {% endif %}
 
-    <h1 class="govuk-heading-l">Check your answers</h1>
-    <p class="govuk-body">Check your packaging data before you submit it to the regulator.</p>
+    <h1 class="govuk-heading-l">Check your submission</h1>
+    {% if isBasicTeamMember %}
+      <p class="govuk-body">Check your packaging data before asking your approver to submit it.</p>
+    {% else %}
+      <p class="govuk-body">Check your packaging data before you submit it to the regulator.</p>
+    {% endif %}
 
     {{ govukSummaryList({ rows: summaryRows }) }}
 
     {% if not roleSet %}
       {{ govukInsetText({
-        html: 'You need to set a role before you can submit packaging data. Go to <a class="govuk-link" href="/v1-0-1">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
+        html: 'You need to set a role before you can submit packaging data in this prototype. Go to <a class="govuk-link" href="/v1-0-1">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
       }) }}
     {% elif isBasicTeamMember %}
       <form method="post" action="/v1-0-1/producer/report-packaging/check-your-answers-answer" novalidate>
