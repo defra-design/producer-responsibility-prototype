@@ -248,6 +248,14 @@ router.post('/producer/report-packaging/summary-of-uploads-answer', function (re
   // can send Change/Back links back with ?clean=1.
   data['pom-summary-clean'] = !request.body['summary-decision']
   data['error-packaging-data-confirmation'] = false
+  // Warnings path asks for an explanation and optional evidence before check-your-answers.
+  if (request.body['summary-decision'] === 'yes') {
+    return response.redirect('/' + version + '/producer/report-packaging/warning-information')
+  }
+  return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+})
+
+router.post('/producer/report-packaging/warning-information-answer', function (request, response) {
   return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
 })
 
