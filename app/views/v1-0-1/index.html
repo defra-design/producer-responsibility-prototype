@@ -22,7 +22,7 @@
     {% if data['error-user-type'] or data['error-user-role'] %}
       {% set errorList = [] %}
       {% if data['error-user-type'] %}
-        {% set errorList = errorList.concat([{ text: "Select who is using this service", href: "#user-type" }]) %}
+        {% set errorList = errorList.concat([{ text: "Select who is using this service", href: "#organisation" }]) %}
       {% endif %}
       {% if data['error-user-role'] %}
         {% set errorList = errorList.concat([{ text: "Select a role", href: "#user-role" }]) %}
@@ -39,8 +39,8 @@
     <form method="post" action="/v1-0-1/setup" novalidate>
 
       {{ govukRadios({
-        idPrefix: "user-type",
-        name: "user-type",
+        idPrefix: "organisation",
+        name: "organisation",
         fieldset: {
           legend: {
             text: "Organisation",
@@ -50,16 +50,22 @@
         errorMessage: { text: "Select who is using this service" } if data['error-user-type'],
         items: [
           {
-            value: "producer",
-            text: "Producer",
-            hint: { text: "An organisation that supplies or imports packaging." },
-            checked: true if data['user-type'] === "producer"
+            value: "small-producer",
+            text: "Small producer",
+            hint: { text: "An organisation that supplies or imports packaging below the large producer thresholds." },
+            checked: true if data['organisation'] === "small-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "small")
+          },
+          {
+            value: "large-producer",
+            text: "Large producer",
+            hint: { text: "An organisation that supplies or imports packaging at or above the large producer thresholds." },
+            checked: true if data['organisation'] === "large-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "large")
           },
           {
             value: "compliance-scheme",
             text: "Compliance scheme",
             hint: { text: "An organisation that reports on behalf of its members." },
-            checked: true if data['user-type'] === "compliance-scheme"
+            checked: true if data['organisation'] === "compliance-scheme" or data['user-type'] === "compliance-scheme"
           }
         ]
       }) }}

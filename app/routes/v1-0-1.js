@@ -102,11 +102,26 @@ router.get('/', function (request, response) {
 
 router.post('/setup', function (request, response) {
   const data = request.session.data
-  const userType = data['user-type']
+  const organisation = data['organisation']
   const userRole = data['user-role']
 
+  // Map the setup Organisation choice to the existing user-type used elsewhere,
+  // plus organisation-subtype for small vs large producers.
+  if (organisation === 'compliance-scheme') {
+    data['user-type'] = 'compliance-scheme'
+    data['organisation-subtype'] = null
+  } else if (organisation === 'small-producer') {
+    data['user-type'] = 'producer'
+    data['organisation-subtype'] = 'small'
+  } else if (organisation === 'large-producer') {
+    data['user-type'] = 'producer'
+    data['organisation-subtype'] = 'large'
+  }
+
+  const userType = data['user-type']
+
   let hasError = false
-  if (isValidationEnabled(request) && !userType) {
+  if (isValidationEnabled(request) && !organisation) {
     data['error-user-type'] = true
     hasError = true
   } else {
