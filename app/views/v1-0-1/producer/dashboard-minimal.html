@@ -26,10 +26,10 @@
   { year: "2025", deadline: "1 October 2024", deadlinePassed: true, href: "#" }
 ] %}
 {% set packagingPeriods = [
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
   { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
-  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true },
-  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true }
+  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
+  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true },
+  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true }
 ] %}
 {% set anyDeadlinePassed = (registrationYears | selectattr('deadlinePassed') | list | length > 0) or (packagingPeriods | selectattr('deadlinePassed') | list | length > 0) %}
 
@@ -113,7 +113,7 @@
           <td class="govuk-table__cell">{{ p.deadline }}</td>
           <td class="govuk-table__cell">
             {% if p.id in submittedPeriods %}
-              {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif p.deadlinePassed %}
               {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
             {% elif p.canStart %}
@@ -124,7 +124,7 @@
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
             {% if p.id in submittedPeriods %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View submission</a>
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
             {% elif p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}

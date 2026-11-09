@@ -21,15 +21,16 @@
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
 {% set registrationYears = [
-  { year: "2027", deadline: "Registration open", status: "not-started", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
+  { year: "2028", deadline: "1 October 2027", status: "cannot-start-yet" },
+  { year: "2027", deadline: "1 October 2026", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
   { year: "2026", deadline: "1 October 2025", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" },
   { year: "2025", deadline: "1 October 2024", status: "completed", href: "#" }
 ] %}
 {% set packagingPeriods = [
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true },
   { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
-  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true },
-  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true, submitted: true }
+  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true },
+  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true, submitted: true },
+  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true }
 ] %}
 
 <div class="govuk-grid-row">
@@ -60,15 +61,17 @@
           <td class="govuk-table__cell">{{ r.deadline }}</td>
           <td class="govuk-table__cell">
             {% if r.status == "completed" %}
-              {{ govukTag({ text: "Completed", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
+            {% elif r.status == "cannot-start-yet" %}
+              {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
             {% else %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% endif %}
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
             {% if r.status == "completed" %}
-              <a class="govuk-link" href="{{ r.href }}">View registration</a>
-            {% else %}
+              <a class="govuk-link" href="{{ r.href }}">View</a>
+            {% elif r.status == "not-started" %}
               <a class="govuk-link" href="{{ r.href }}">Register now</a>
             {% endif %}
           </td>
@@ -108,7 +111,7 @@
           <td class="govuk-table__cell">{{ p.deadline }}</td>
           <td class="govuk-table__cell">
             {% if p.submitted or p.id in submittedPeriods %}
-              {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif p.canStart %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
@@ -117,7 +120,7 @@
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
             {% if p.submitted or p.id in submittedPeriods %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View submission</a>
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
             {% elif p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}
