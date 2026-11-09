@@ -23,6 +23,17 @@ function isValidationEnabled (request) {
   return request.session.data['errorValidation'] === 'on'
 }
 
+// Account home path for the chosen user type and home-page-variant setup option.
+function homeDashboardPath (data) {
+  const isCso = data['reg-is-cso'] || data['user-type'] === 'compliance-scheme'
+  const base = isCso ? '/compliance-scheme/dashboard' : '/producer/dashboard'
+  const variant = data['home-page-variant']
+  if (variant === 'overdue' || variant === 'happy-path' || variant === 'minimal') {
+    return base + '-' + variant
+  }
+  return base
+}
+
 // ---------------------------------------------------------------------------
 // Role resolution — thread the chosen user type through the shared journey.
 // ---------------------------------------------------------------------------
@@ -118,8 +129,6 @@ router.post('/setup', function (request, response) {
     data['organisation-subtype'] = 'large'
   }
 
-  const userType = data['user-type']
-
   let hasError = false
   if (isValidationEnabled(request) && !organisation) {
     data['error-user-type'] = true
@@ -146,10 +155,7 @@ router.post('/setup', function (request, response) {
   if (status === 'rejected') {
     return response.redirect('/' + version + '/producer/report-packaging/email-rejected')
   }
-  if (userType === 'compliance-scheme') {
-    return response.redirect('/' + version + '/compliance-scheme/dashboard')
-  }
-  return response.redirect('/' + version + '/producer/dashboard')
+  return response.redirect('/' + version + homeDashboardPath(data))
 })
 
 // Contents — list of the replatforming prototype's key pages
@@ -182,16 +188,21 @@ router.get('/sign-in', function (request, response) {
 })
 
 router.post('/sign-in', function (request, response) {
-  const data = request.session.data
-  const dash = (data['reg-is-cso'] || data['user-type'] === 'compliance-scheme')
-    ? '/compliance-scheme/dashboard'
-    : '/producer/dashboard'
-  return response.redirect('/' + version + dash)
+  return response.redirect('/' + version + homeDashboardPath(request.session.data))
 })
 
 // User-type start pages
 router.get('/producer/dashboard', function (request, response) {
   return response.render(version + '/producer/dashboard')
+})
+router.get('/producer/dashboard-overdue', function (request, response) {
+  return response.render(version + '/producer/dashboard-overdue')
+})
+router.get('/producer/dashboard-happy-path', function (request, response) {
+  return response.render(version + '/producer/dashboard-happy-path')
+})
+router.get('/producer/dashboard-minimal', function (request, response) {
+  return response.render(version + '/producer/dashboard-minimal')
 })
 
 // Producer — add a compliance scheme to the account
@@ -204,7 +215,7 @@ router.post('/producer/compliance-scheme/using', function (request, response) {
   }
   // No — stay set up to submit own data, back to dashboard
   request.session.data['using-compliance-scheme'] = 'no'
-  return response.redirect('/' + version + '/producer/dashboard')
+  return response.redirect('/' + version + homeDashboardPath(request.session.data))
 })
 router.get('/producer/compliance-scheme/name', function (request, response) {
   return response.render(version + '/producer/compliance-scheme/name')
@@ -217,7 +228,7 @@ router.get('/producer/compliance-scheme/confirm', function (request, response) {
 })
 router.post('/producer/compliance-scheme/confirm', function (request, response) {
   request.session.data['using-compliance-scheme'] = 'yes'
-  return response.redirect('/' + version + '/producer/dashboard')
+  return response.redirect('/' + version + homeDashboardPath(request.session.data))
 })
 
 // Report packaging data — landing page (period cards). Period "Start now" links
@@ -238,10 +249,7 @@ router.post('/producer/report-packaging/confirm-period-answer', function (reques
   data['error-confirm-report-period'] = false
 
   if (answer === 'no') {
-    const home = data['reg-is-cso']
-      ? '/' + version + '/compliance-scheme/dashboard'
-      : '/' + version + '/producer/dashboard'
-    return response.redirect(home)
+    return response.redirect('/' + version + homeDashboardPath(data))
   }
   return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
 })
@@ -395,6 +403,15 @@ router.get(/^\/producer\/report-packaging\/(.+)$/, function (request, response, 
 
 router.get('/compliance-scheme/dashboard', function (request, response) {
   return response.render(version + '/compliance-scheme/dashboard')
+})
+router.get('/compliance-scheme/dashboard-overdue', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-overdue')
+})
+router.get('/compliance-scheme/dashboard-happy-path', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-happy-path')
+})
+router.get('/compliance-scheme/dashboard-minimal', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-minimal')
 })
 
 // ---------------------------------------------------------------------------

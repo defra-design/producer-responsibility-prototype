@@ -2,8 +2,10 @@
 {% set bodyClasses = "v1-0-1" %}
 {% set version = "v1-0-1" %}
 
-{# Home points at the dashboard for whichever user type was chosen on the setup screen #}
-{% set homeUrl = "/v1-0-1/compliance-scheme/dashboard" if (data['reg-is-cso'] or data['user-type'] == "compliance-scheme") else "/v1-0-1/producer/dashboard" %}
+{# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup #}
+{% set homeDashboardBase = "/v1-0-1/compliance-scheme/dashboard" if (data['reg-is-cso'] or data['user-type'] == "compliance-scheme") else "/v1-0-1/producer/dashboard" %}
+{% set homePageVariant = data['home-page-variant'] %}
+{% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal"] else homeDashboardBase %}
 
 {% block header %}
 
