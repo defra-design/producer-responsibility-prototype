@@ -1,6 +1,7 @@
 {% extends "layouts/v1-0-1.html" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 
 {% block pageTitle %}
   Account home – {{ serviceName }} – GOV.UK Prototype Kit
@@ -19,20 +20,34 @@
 {% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
+{% set registrationYears = [
+  { year: "2027", deadline: "Registration open", deadlinePassed: false, href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
+  { year: "2026", deadline: "1 October 2025", deadlinePassed: true, href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" },
+  { year: "2025", deadline: "1 October 2024", deadlinePassed: true, href: "#" }
+] %}
 {% set packagingPeriods = [
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026 at 11:59pm", canStart: true },
+  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
   { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
   { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true },
   { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true }
 ] %}
+{% set anyDeadlinePassed = (registrationYears | selectattr('deadlinePassed') | list | length > 0) or (packagingPeriods | selectattr('deadlinePassed') | list | length > 0) %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
     <h1 class="govuk-heading-xl">{{ orgName }}</h1>
 
+    {% if anyDeadlinePassed %}
+      {{ govukWarningText({
+        text: "If you’ve missed a deadline, you must still register and report your packaging data for all the years shown. You’ll have to pay a late fee.",
+        iconFallbackText: "Warning",
+        classes: "govuk-!-margin-bottom-6"
+      }) }}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Registration</h2>
     <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
-      <caption class="govuk-table__caption govuk-table__caption--m">Registration</caption>
       <colgroup>
         <col class="app-dashboard-tasks__period">
         <col class="app-dashboard-tasks__deadline">
@@ -48,38 +63,22 @@
         </tr>
       </thead>
       <tbody class="govuk-table__body">
+        {% for r in registrationYears %}
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">2027</th>
-          <td class="govuk-table__cell">Registration open</td>
+          <th scope="row" class="govuk-table__header">{{ r.year }}</th>
+          <td class="govuk-table__cell">{{ r.deadline }}</td>
           <td class="govuk-table__cell">
-            {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
+            {% if r.deadlinePassed %}
+              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+            {% else %}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
+            {% endif %}
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
-            <a class="govuk-link" href="/v1-0-1/registration/scheme-reg-details?role=producer&year=2027">Register now</a>
+            <a class="govuk-link" href="{{ r.href }}">Register now</a>
           </td>
         </tr>
-        <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">2026</th>
-          <td class="govuk-table__cell">
-            1 October 2025
-          </td>
-          <td class="govuk-table__cell">
-            {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
-          </td>
-          <td class="govuk-table__cell govuk-!-text-align-right">
-            <a class="govuk-link" href="/v1-0-1/registration/scheme-reg-details?role=producer&year=2026">Register now</a>
-          </td>
-        </tr>
-        <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">2025</th>
-          <td class="govuk-table__cell">1 October 2024</td>
-          <td class="govuk-table__cell">
-            {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
-          </td>
-          <td class="govuk-table__cell govuk-!-text-align-right">
-            <a class="govuk-link" href="#">Register now</a>
-          </td>
-        </tr>
+        {% endfor %}
       </tbody>
     </table>
     <p class="govuk-body govuk-!-margin-bottom-8">
@@ -87,8 +86,8 @@
       <a class="govuk-link govuk-!-margin-left-4" href="/v1-0-1/registration/resubmit-start?role=producer">Resubmit registration data</a>
     </p>
 
+    <h2 class="govuk-heading-m">Report packaging data</h2>
     <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
-      <caption class="govuk-table__caption govuk-table__caption--m">Report packaging data</caption>
       <colgroup>
         <col class="app-dashboard-tasks__period">
         <col class="app-dashboard-tasks__deadline">
@@ -115,6 +114,8 @@
           <td class="govuk-table__cell">
             {% if p.id in submittedPeriods %}
               {{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}
+            {% elif p.deadlinePassed %}
+              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
             {% elif p.canStart %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
@@ -125,7 +126,7 @@
             {% if p.id in submittedPeriods %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View submission</a>
             {% elif p.canStart %}
-              <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Start now</a>
+              <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}
           </td>
         </tr>
@@ -135,9 +136,6 @@
     <p class="govuk-body">
       <a class="govuk-link" href="/v1-0-1/producer/report-packaging/history">View all packaging data reports</a>
     </p>
-    <div class="govuk-inset-text">
-  If you’ve missed a deadline, you must still register and report your packaging data for all the years shown. You’ll have to pay a late fee. If you need to report packaging data for 2024 or earlier, contact your environmental regulator.
-</div>
     
     <!--
     <div class="govuk-summary-card">
