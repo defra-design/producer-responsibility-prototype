@@ -38,32 +38,6 @@
 
     <form method="post" action="/v1-0-1/setup" novalidate>
 
-      {% set pomStatusItems = [
-        { value: "none", text: "No submission yet", checked: true if (data['pom-status'] === "none" or not data['pom-status']) },
-        { value: "accepted", text: "Submission accepted by regulator", checked: true if data['pom-status'] === "accepted" },
-        { value: "rejected", text: "Submission rejected by regulator", checked: true if data['pom-status'] === "rejected" }
-      ] %}
-
-      {% set pomStatusRadios %}
-        {{ govukRadios({
-          idPrefix: "pom-status",
-          name: "pom-status",
-          fieldset: { legend: { text: "Packaging data submission status", classes: "govuk-fieldset__legend--s" } },
-          hint: { text: "Sets the regulator response shown for the July to December 2023 report." },
-          items: pomStatusItems
-        }) }}
-      {% endset %}
-
-      {% set pomStatusRadiosCso %}
-        {{ govukRadios({
-          idPrefix: "pom-status-cso",
-          name: "pom-status",
-          fieldset: { legend: { text: "Members' packaging data submission status", classes: "govuk-fieldset__legend--s" } },
-          hint: { text: "Sets the regulator response shown for the members' July to December 2023 report." },
-          items: pomStatusItems
-        }) }}
-      {% endset %}
-
       {{ govukRadios({
         idPrefix: "user-type",
         name: "user-type",
@@ -79,15 +53,13 @@
             value: "producer",
             text: "Producer",
             hint: { text: "An organisation that supplies or imports packaging." },
-            checked: true if data['user-type'] === "producer",
-            conditional: { html: pomStatusRadios }
+            checked: true if data['user-type'] === "producer"
           },
           {
             value: "compliance-scheme",
             text: "Compliance scheme",
             hint: { text: "An organisation that reports on behalf of its members." },
-            checked: true if data['user-type'] === "compliance-scheme",
-            conditional: { html: pomStatusRadiosCso }
+            checked: true if data['user-type'] === "compliance-scheme"
           }
         ]
       }) }}
@@ -117,6 +89,35 @@
             value: "approved-person",
             text: "Approved person",
             checked: true if data['user-role'] === "approved-person"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "pom-status",
+        name: "pom-status",
+        fieldset: {
+          legend: {
+            text: "Packaging data submission status",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: { text: "Sets the regulator response shown for the July to December 2023 report." },
+        items: [
+          {
+            value: "none",
+            text: "No submission yet",
+            checked: true if (data['pom-status'] === "none" or not data['pom-status'])
+          },
+          {
+            value: "accepted",
+            text: "Submission accepted by regulator",
+            checked: true if data['pom-status'] === "accepted"
+          },
+          {
+            value: "rejected",
+            text: "Submission rejected by regulator",
+            checked: true if data['pom-status'] === "rejected"
           }
         ]
       }) }}
