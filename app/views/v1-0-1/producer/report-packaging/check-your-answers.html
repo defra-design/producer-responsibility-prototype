@@ -24,7 +24,7 @@
 
 {% set summaryRows = [
   {
-    key: { text: "Reporting period" },
+    key: { text: "Report period" },
     value: { text: periodLabel },
     actions: {
       items: [
@@ -51,11 +51,11 @@
   },
   {
     key: { text: "Warnings" },
-    value: { text: "3 warnings" }
+    value: { text: "3" }
   },
   {
     key: { text: "Date and time uploaded" },
-    value: { text: "28 November 2024, 11:34am" }
+    value: { text: "13 November 2026, 11:34am" }
   },
   {
     key: { text: "Uploaded by" },
@@ -97,8 +97,7 @@
 
     {% include version ~ "/includes/report-period-caption.njk" %}
     {% if isBasicTeamMember %}
-      <h1 class="govuk-heading-l">Ready for submission</h1>
-      <p class="govuk-body">Check your packaging data before asking your approver to submit it.</p>
+      <h1 class="govuk-heading-l">Check your submission</h1>
     {% else %}
       <h1 class="govuk-heading-l">Check your submission</h1>
       <p class="govuk-body">Check your packaging data before you submit it to the regulator.</p>
@@ -111,10 +110,10 @@
         html: 'You need to set a role before you can submit packaging data in this prototype. Go to <a class="govuk-link" href="/v1-0-1">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
       }) }}
     {% elif isBasicTeamMember %}
-      <h2 class="govuk-heading-m">What you need to do next</h2>
-      <p class="govuk-body">You must contact the approver and ask them to sign in to submit the data.</p>
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">You need to get an Approved or Delegated person for your organisation to sign in to Report Packaging Data and submit the file you've uploaded.</p>
       <p class="govuk-body">
-        <a class="govuk-link" href="/v1-0-1/producer/report-packaging">Return to ‘Report your packaging data’</a>
+        <a class="govuk-link" href="/v1-0-1/producer/report-packaging">Return to home</a>
       </p>
     {% else %}
       <form method="post" action="/v1-0-1/producer/report-packaging/check-your-answers-answer" novalidate>
