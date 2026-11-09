@@ -1,6 +1,7 @@
 {% extends "layouts/v1-0-1.html" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 
 {% block pageTitle %}
   Account home – {{ serviceName }} – GOV.UK Prototype Kit
@@ -16,8 +17,7 @@
 
 {% block content %}
 
-{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
-{# Happy path: nothing overdue; prior years/periods done; only the most recent open task is Not started #}
+{# Happy path: prior years/periods done; 2026 H1 open with deadline passed #}
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
 {% set registrationYears = [
@@ -28,15 +28,24 @@
 ] %}
 {% set packagingPeriods = [
   { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true },
+  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
   { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true, submitted: true },
   { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true }
 ] %}
+{% set anyDeadlinePassed = packagingPeriods | selectattr('deadlinePassed') | list | length > 0 %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <h1 class="govuk-heading-xl">{{ orgName }}</h1>
+    <h1 class="govuk-heading-xl">Packaging EPR compliance</h1>
+
+    {% if anyDeadlinePassed %}
+      {{ govukWarningText({
+        text: "If you’ve missed a deadline, you must still register and report your packaging data for all the years shown. You’ll have to pay a late fee.",
+        iconFallbackText: "Warning",
+        classes: "govuk-!-margin-bottom-6"
+      }) }}
+    {% endif %}
 
     <h2 class="govuk-heading-m">Registration</h2>
     <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
@@ -112,6 +121,8 @@
           <td class="govuk-table__cell">
             {% if p.submitted or p.id in submittedPeriods %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
+            {% elif p.deadlinePassed %}
+              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
             {% elif p.canStart %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
