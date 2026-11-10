@@ -56,12 +56,14 @@
   {
     key: { text: "Date and time uploaded" },
     value: { text: "13 November 2026, 11:34am" }
-  },
-  {
-    key: { text: "Uploaded by" },
-    value: { text: "Tom Bond" }
   }
 ] %}
+{% if not canSubmit %}
+  {% set summaryRows = summaryRows.concat([{
+    key: { text: "Uploaded by" },
+    value: { text: "Tom Bond" }
+  }]) %}
+{% endif %}
 {% if canSubmit %}
   {% set summaryRows = summaryRows.concat([{
     key: { text: "Submitted by" },
