@@ -4,15 +4,15 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
-{% set question = "Does any of your filled packaging show a brand?" %}
+{% set question = "Do you have partners?" %}
 
 {% block pageTitle %}
-  {% if data['error-more-than-one-brand'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data['error-have-partners'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
   {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/registration/scheme-reg-details" %}
+  {% set backLinkUrl = "/v1-0-1/registration/more-than-one-brand" %}
   {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -20,38 +20,44 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if data['error-more-than-one-brand'] %}
+    {% if data['error-have-partners'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
           {
-            text: "Select yes if you have more than one main brand",
-            href: "#more-than-one-brand"
+            text: "Select yes if you have partners",
+            href: "#have-partners"
           }
         ]
       }) }}
     {% endif %}
 
     <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-      
 
-{% call govukDetails({
-  summaryText: "What filled packaging means"
-}) %}
-  Filled packaging is packaging that contains goods when you supply it, for example a bottle of shampoo or a box of cereal.
-{% endcall %}
+    <form method="post" action="/v1-0-1/registration/have-partners-answer" novalidate>
+      {{ govukRadios({
+        name: "have-partners",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
         },
-        errorMessage: { text: "Select yes if you have more than one main brand" } if data['error-more-than-one-brand'],
+        hint: {
+          text: "Partners are people who share ownership of a partnership, limited partnership or limited liability partnership (LLP)."
+        },
+        errorMessage: { text: "Select yes if you have partners" } if data['error-have-partners'],
         items: [
           {
             value: "yes",
             text: "Yes",
-            checked: true if data['more-than-one-brand'] === "yes"
+            checked: true if data['have-partners'] === "yes"
           },
           {
             value: "no",
             text: "No",
-            checked: true if data['more-than-one-brand'] === "no"
+            checked: true if data['have-partners'] === "no"
           }
         ]
       }) }}
