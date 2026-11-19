@@ -72,9 +72,20 @@ router.use(function (request, response, next) {
   const regYear = data['reg-year'] || '2026'
   set('reg-year', regYear)
   // Caption size follows the organisation chosen at setup (defaults to small).
+  // Small producers report a full calendar year; large producers and compliance
+  // schemes use half-year periods.
+  const isSmallProducer = !isCso &&
+    data['organisation'] !== 'large-producer' &&
+    data['organisation'] !== 'compliance-scheme' &&
+    data['organisation-subtype'] !== 'large'
   const sizeLabel = data['organisation-subtype'] === 'large' ? 'Large producer' : 'Small producer'
+  set('is-small-producer', isSmallProducer)
   set('reg-size-label', sizeLabel)
   set('reg-caption', sizeLabel + ' ' + regYear + ' registration')
+  // Regulator accepted/rejected status applies to the 2025 submission: full year for
+  // small producers, July–December for large producers / schemes.
+  set('pom-status-period', isSmallProducer ? '2025-P0' : '2026-H2')
+  set('pom-status-period-label', isSmallProducer ? 'January to December 2025' : 'July to December 2025')
   // Hub / wording differences between the two journeys
   set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
@@ -313,17 +324,18 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
 })
 
-// Resubmit (rejected/accepted replacement) final submit — records 2023-H2 as
-// submitted and clears the regulator status so the landing updates.
+// Resubmit (rejected/accepted replacement) final submit — records the 2025
+// status period as submitted and clears the regulator status so the landing updates.
 router.post('/producer/report-packaging/check-and-submit-answer', function (request, response) {
   const data = request.session.data
   data['packaging-data-submitted'] = true
   const now = new Date()
   data['packaging-data-submitted-date'] =
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
-  data['report-period'] = '2023-H2'
+  const period = data['pom-status-period'] || '2026-H2'
+  data['report-period'] = period
   const submitted = data['submitted-periods'] || []
-  if (submitted.indexOf('2023-H2') === -1) { submitted.push('2023-H2') }
+  if (submitted.indexOf(period) === -1) { submitted.push(period) }
   data['submitted-periods'] = submitted
   data['pom-status'] = 'none'   // regulator status resolved by the resubmission
   // Resubmission follows a task list: data done -> view fee + pay -> submit to regulator

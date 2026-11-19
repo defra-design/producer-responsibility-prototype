@@ -20,7 +20,9 @@
 {# Happy path: prior years/periods done; current open period has deadline passed #}
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
-{% set isSmallProducer = data['organisation-subtype'] == 'small' or data['organisation'] == 'small-producer' %}
+{% set isSmallProducer = data['is-small-producer'] %}
+{% set pomStatus = data['pom-status'] %}
+{% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
 {% set registrationYears = [
   { year: "2028", deadline: "1 October 2027", status: "not-started", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2028" },
   { year: "2027", deadline: "1 October 2026", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
@@ -134,7 +136,11 @@
           </th>
           <td class="govuk-table__cell">{{ p.deadline }}</td>
           <td class="govuk-table__cell">
-            {% if p.submitted or p.id in submittedPeriods %}
+            {% if p.id == pomStatusPeriod and pomStatus == "accepted" %}
+              {{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}
+            {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
+              {{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}
+            {% elif p.submitted or p.id in submittedPeriods %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif p.deadlinePassed %}
               {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
@@ -145,7 +151,11 @@
             {% endif %}
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
-            {% if p.submitted or p.id in submittedPeriods %}
+            {% if p.id == pomStatusPeriod and pomStatus == "accepted" %}
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update</a>
+            {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmit-packaging-data">Resubmit packaging data</a>
+            {% elif p.submitted or p.id in submittedPeriods %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
             {% elif p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>

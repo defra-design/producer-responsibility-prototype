@@ -45,16 +45,29 @@
 </div>
 
 {% set submittedPeriods = data['submitted-periods'] or [] %}
-{% set years = [
-  { year: "2026", periods: [
-    { id: "2027-H1", title: "Report packaging data for January to June 2026", deadline: "Deadline: 11:59pm on 1 October 2026", canStart: true },
-    { id: "2027-H2", title: "Report packaging data for July to December 2026", deadline: "Deadline: 11:59pm on 1 April 2027", canStart: false }
-  ] },
-  { year: "2025", periods: [
-    { id: "2026-H1", title: "Report packaging data for January to June 2025", deadline: "Deadline: 11:59pm on 1 October 2025", canStart: true },
-    { id: "2026-H2", title: "Report packaging data for July to December 2025", deadline: "Deadline: 11:59pm on 1 April 2026", canStart: true }
-  ] }
-] %}
+{% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
+{% set isSmallProducer = data['is-small-producer'] %}
+{% if isSmallProducer %}
+  {% set years = [
+    { year: "2026", periods: [
+      { id: "2026-P0", title: "Report packaging data for January to December 2026", deadline: "Deadline: 11:59pm on 1 April 2027", canStart: false }
+    ] },
+    { year: "2025", periods: [
+      { id: "2025-P0", title: "Report packaging data for January to December 2025", deadline: "Deadline: 11:59pm on 1 April 2026", canStart: true }
+    ] }
+  ] %}
+{% else %}
+  {% set years = [
+    { year: "2026", periods: [
+      { id: "2027-H1", title: "Report packaging data for January to June 2026", deadline: "Deadline: 11:59pm on 1 October 2026", canStart: true },
+      { id: "2027-H2", title: "Report packaging data for July to December 2026", deadline: "Deadline: 11:59pm on 1 April 2027", canStart: false }
+    ] },
+    { year: "2025", periods: [
+      { id: "2026-H1", title: "Report packaging data for January to June 2025", deadline: "Deadline: 11:59pm on 1 October 2025", canStart: true },
+      { id: "2026-H2", title: "Report packaging data for July to December 2025", deadline: "Deadline: 11:59pm on 1 April 2026", canStart: true }
+    ] }
+  ] %}
+{% endif %}
 
 {% for y in years %}
 <h2 class="govuk-heading-l govuk-!-margin-top-4">{{ y.year }}</h2>
@@ -64,10 +77,10 @@
     <div class="card-2">
       <h3 class="govuk-heading-m">{{ p.title }}</h3>
       <p class="govuk-body">{{ p.deadline }}</p>
-      {% if p.id == "2023-H2" and pomStatus == "accepted" %}
+      {% if p.id == pomStatusPeriod and pomStatus == "accepted" %}
         <p>{{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update packaging data</a></p>
-      {% elif p.id == "2023-H2" and pomStatus == "rejected" %}
+      {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
         <p>{{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmit-packaging-data">Resubmit packaging data</a></p>
       {% elif p.id in submittedPeriods %}
