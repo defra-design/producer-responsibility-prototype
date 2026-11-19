@@ -1,0 +1,70 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set question = "Do you have partners?" %}
+
+{% block pageTitle %}
+  {% if data['error-have-partners'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "/v1-0-1/registration/more-than-one-brand" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-have-partners'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you have partners",
+            href: "#have-partners"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+
+    <form method="post" action="/v1-0-1/registration/have-partners-answer" novalidate>
+      {{ govukRadios({
+        name: "have-partners",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "Partners are people who share ownership of a partnership, limited partnership or limited liability partnership (LLP)."
+        },
+        errorMessage: { text: "Select yes if you have partners" } if data['error-have-partners'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['have-partners'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['have-partners'] === "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

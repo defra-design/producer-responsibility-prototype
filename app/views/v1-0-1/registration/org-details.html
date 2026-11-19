@@ -6,10 +6,12 @@
 
 {% block beforeContent %}
     {% set showBackLink = true %}
+    {% set backLinkUrl = "ready-to-upload" %}
     {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
@@ -46,33 +48,49 @@
       </li>
     </ul>
     <form method="POST" action="loading-errors" id="org-details-form">
-      <div class="govuk-form-group {% if data.orgDetailsError %}govuk-form-group--error{% endif %}">
-        <p class="govuk-body">
-          Do not close the window while the file is uploading. This may take a few minutes.
-        </p>
-        {% if data.orgDetailsError %}
-          <p id="org-details-error" class="govuk-error-message">
-            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
-          </p>
-        {% endif %}
-        <input class="govuk-file-upload {% if data.orgDetailsError %}govuk-file-upload--error{% endif %}" id="org-details" name="organisation-details-file" type="file" aria-describedby="{% if data.orgDetailsError %}org-details-error{% endif %}">
-      </div>
+      <p class="govuk-body">
+        Do not close the window while the file is uploading. This may take a few minutes.
+      </p>
+      {{ govukFileUpload({
+        id: "org-details",
+        name: "organisation-details-file",
+        label: {
+          text: "Choose organisation details file"
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: { text: "Select a CSV file to upload" } if data.orgDetailsError
+      }) }}
       {{ govukButton({
       text: "Upload file"
       })}}
     </form>
 
     <script>
-      document.getElementById('org-details-form').addEventListener('submit', function(e) {
-        var validationEnabled = localStorage.getItem('errorValidation') === 'on';
-        if (!validationEnabled) return;
-        
-        var fileInput = document.getElementById('org-details');
-        if (!fileInput.files || fileInput.files.length === 0) {
-          e.preventDefault();
-          window.location.href = '?orgDetailsError=true';
-        }
-      });
+      (function () {
+        var form = document.getElementById('org-details-form')
+        // After the errors page, the next upload goes to success instead of errors again.
+        try {
+          if (sessionStorage.getItem('orgDetailsRedirectAfterUpload') === 'org-details-success') {
+            form.action = 'loading-success'
+          }
+        } catch (e) {}
+
+        form.addEventListener('submit', function(e) {
+          var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+          if (!validationEnabled) return;
+
+          var fileInput = document.getElementById('org-details-input') || document.getElementById('org-details');
+          if (!fileInput.files || fileInput.files.length === 0) {
+            e.preventDefault();
+            window.location.href = '?orgDetailsError=true';
+          }
+        });
+      })();
     </script>
   </div>
 </div>

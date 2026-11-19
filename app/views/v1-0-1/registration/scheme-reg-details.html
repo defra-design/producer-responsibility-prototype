@@ -1,23 +1,23 @@
 {% extends "layouts/v1-0-1.html" %}
 
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
 {% block pageTitle %}
   {% if data['reg-is-cso'] %}Scheme registration details{% else %}Registration details{% endif %} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = true %}
+    {% set showBackLink = false %}
     {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
+    <span class="govuk-caption-xl">{{ data['reg-caption'] }}</span>
+    <h1 class="govuk-heading-xl">
       {% if data['reg-is-cso'] %}Scheme registration details{% else %}Registration details{% endif %}
     </h1>
-
-    {% include version ~ "/includes/company-regulator-text.njk" %}
 
     {% include version ~ "/includes/packaging-data-advisory.njk" %}
 
@@ -37,11 +37,11 @@
       <a href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-who-is-affected-and-what-to-do" class="govuk-link" rel="noreferrer noopener" target="_blank">Find out more about packaging responsibilities
         and check if you need to take action (opens in a new tab)</a>
     </p>
-    <div class="govuk-form-group">
-      <form method="POST" action="task-list">
-        <button class="govuk-button">Continue</button>
-      </form>
-    </div>
+    {{ govukButton({
+      text: "Start now",
+      href: "more-than-one-brand",
+      isStartButton: true
+    }) }}
   </div>
 </div>
 

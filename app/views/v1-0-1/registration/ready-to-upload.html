@@ -1,0 +1,81 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set question = "Are you ready to upload?" %}
+{% set needsBrand = data['more-than-one-brand'] === "yes" %}
+{% set needsPartners = data['have-partners'] === "yes" %}
+
+{% block pageTitle %}
+  {% if data['error-ready-to-upload'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = true %}
+  {% set backLinkUrl = "/v1-0-1/registration/have-partners" %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-ready-to-upload'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you are ready to upload",
+            href: "#ready-to-upload"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
+    <h1 class="govuk-heading-l">{{ question }}</h1>
+
+    <p class="govuk-body">Check you have these files ready to upload:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>{{ data['reg-data-owner'] }} organisation details file</li>
+      {% if needsBrand %}
+        <li>brand details file</li>
+      {% endif %}
+      {% if needsPartners %}
+        <li>partners file</li>
+      {% endif %}
+    </ul>
+    <p class="govuk-body">Files must be in CSV format.</p>
+
+    <form method="post" action="/v1-0-1/registration/ready-to-upload-answer" novalidate>
+      {{ govukRadios({
+        name: "ready-to-upload",
+        fieldset: {
+          legend: {
+            text: question,
+            classes: "govuk-visually-hidden"
+          }
+        },
+        errorMessage: { text: "Select yes if you are ready to upload" } if data['error-ready-to-upload'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['ready-to-upload'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['ready-to-upload'] === "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

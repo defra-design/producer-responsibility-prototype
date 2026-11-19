@@ -2,9 +2,10 @@
 // v1-0-1 — Replatforming prototype (iteration of v1-0-0)
 //
 // Copied from v1-0-0. Adds period-based packaging tasks on the producer dashboard
-// and a confirm-period step before upload. Setup chooses organisation type (Producer
-// or Compliance scheme) and role (basic team member, delegated or approved person).
-// Earlier versions (/v1-0-0, /v2, /3r, /testing …) are untouched.
+// and packaging report wording updates made after the v1.0.1 tag. Setup chooses
+// organisation type (Producer or Compliance scheme) and role (basic team member,
+// delegated or approved person). Earlier versions (/v1-0-0, /v2, /3r, /testing …)
+// are untouched.
 //
 // The registration journey under /v1-0-1/registration/ is SHARED by both user types.
 // Content varies by "role" (producer | cso), which is passed in via the URL
@@ -65,10 +66,15 @@ router.use(function (request, response, next) {
   set('reg-org-name', isCso ? 'COMPLIANCE LTD' : 'PRODUCER LIMITED')
   // Registration year — passed in on entry (?year=2027), persisted to session so
   // the caption shows the right date on every reused screen. Default 2026.
-  if (request.query.year === '2026' || request.query.year === '2027') { data['reg-year'] = request.query.year }
+  if (request.query.year === '2026' || request.query.year === '2027' || request.query.year === '2028') {
+    set('reg-year', request.query.year)
+  }
   const regYear = data['reg-year'] || '2026'
   set('reg-year', regYear)
-  set('reg-caption', 'Small producer ' + regYear + ' registration')
+  // Caption size follows the organisation chosen at setup (defaults to small).
+  const sizeLabel = data['organisation-subtype'] === 'large' ? 'Large producer' : 'Small producer'
+  set('reg-size-label', sizeLabel)
+  set('reg-caption', sizeLabel + ' ' + regYear + ' registration')
   // Hub / wording differences between the two journeys
   set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
@@ -77,8 +83,8 @@ router.use(function (request, response, next) {
   // Breadcrumb on the report-packaging landing and start page — content pages, not
   // transaction steps (the steps below them use back links). Path-based, recomputed each request.
   set('pom-landing-breadcrumb', /\/producer\/report-packaging(\/start)?\/?$/.test(request.path))
-  // Breadcrumb on the registration hub (index) — the landing for the registration journey.
-  set('reg-landing-breadcrumb', /\/registration\/index\/?$/.test(request.path))
+  // Breadcrumb on the registration start page and hub — content pages, not transaction steps.
+  set('reg-landing-breadcrumb', /\/registration\/(scheme-reg-details|index)\/?$/.test(request.path))
 
   // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
   // each request so it never sticks onto a later view.
@@ -524,6 +530,52 @@ router.get('/compliance-scheme/members/:id', function (request, response, next) 
 // Shared registration journey branch handlers (mirrors the v2 POST handlers)
 // ---------------------------------------------------------------------------
 
+// Screener questions after registration start (scheme-reg-details).
+router.post('/registration/more-than-one-brand-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['more-than-one-brand']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-more-than-one-brand'] = true
+    return response.redirect('/' + version + '/registration/more-than-one-brand')
+  }
+  data['error-more-than-one-brand'] = false
+  data['more-than-one-brand'] = answer
+
+  return response.redirect('/' + version + '/registration/have-partners')
+})
+
+router.post('/registration/have-partners-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['have-partners']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-have-partners'] = true
+    return response.redirect('/' + version + '/registration/have-partners')
+  }
+  data['error-have-partners'] = false
+  data['have-partners'] = answer
+
+  return response.redirect('/' + version + '/registration/ready-to-upload')
+})
+
+router.post('/registration/ready-to-upload-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['ready-to-upload']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-ready-to-upload'] = true
+    return response.redirect('/' + version + '/registration/ready-to-upload')
+  }
+  data['error-ready-to-upload'] = false
+  data['ready-to-upload'] = answer
+
+  if (answer === 'no') {
+    return response.redirect('/' + version + '/registration/not-ready-to-upload')
+  }
+  return response.redirect('/' + version + '/registration/org-details')
+})
+
 // Payment method selection (how-to-pay page)
 router.post('/pay-form', function (request, response) {
   const howToPay = request.session.data['howToPay']
@@ -546,22 +598,19 @@ router.post('/pay-form', function (request, response) {
   return response.redirect('/' + version + '/registration/pay-by-phone')
 })
 
-// Submit uploaded organisation files decision (summary-of-uploads page)
+// Submit uploaded organisation files (check-your-answers page)
 router.post('/submit-org-files', function (request, response) {
-  const submitOrgFiles = request.session.data['submitOrgFiles']
+  const data = request.session.data
+  const confirmed = request.body['organisation-details-confirmation']
 
-  if (isValidationEnabled(request) && !submitOrgFiles) {
-    request.session.data['submitOrgFilesError'] = true
-    return response.redirect('/' + version + '/registration/summary-of-uploads')
+  if (isValidationEnabled(request) && !confirmed) {
+    data['error-organisation-details-confirmation'] = true
+    return response.redirect('/' + version + '/registration/check-your-answers')
   }
-  request.session.data['submitOrgFilesError'] = false
+  data['error-organisation-details-confirmation'] = false
+  data['organisation-details-confirmation'] = confirmed
 
-  if (submitOrgFiles === 'yes') {
-    request.session.data['submitOrgFiles'] = ''
-    return response.redirect('/' + version + '/registration/declaration')
-  }
-  request.session.data['submitOrgFiles'] = ''
-  return response.redirect('/' + version + '/registration/task-list')
+  return response.redirect('/' + version + '/registration/files-submitted')
 })
 
 // ---------------------------------------------------------------------------

@@ -6,6 +6,7 @@
 
 {% block beforeContent %}
     {% set showBackLink = true %}
+    {% set backLinkUrl = "org-details" %}
     {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -47,6 +48,10 @@
     </form>
 
     <script>
+      try {
+        sessionStorage.removeItem('orgDetailsRedirectAfterUpload')
+      } catch (e) {}
+
       document.getElementById('brand-details-form').addEventListener('submit', function(e) {
         var validationEnabled = localStorage.getItem('errorValidation') === 'on';
         if (!validationEnabled) return;
