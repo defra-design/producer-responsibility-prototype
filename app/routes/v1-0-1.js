@@ -97,6 +97,10 @@ router.use(function (request, response, next) {
   // Breadcrumb on the registration start page and hub — content pages, not transaction steps.
   set('reg-landing-breadcrumb', /\/registration\/(scheme-reg-details|index)\/?$/.test(request.path))
 
+  // Resubmit entry on the packaging start page (?resubmit=1). Recomputed each request
+  // so a normal start does not keep showing the rejection section.
+  set('pom-resubmit', request.query.resubmit === '1')
+
   // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
   // each request so it never sticks onto a later view.
   set('pom-clean', request.query.clean === '1')
