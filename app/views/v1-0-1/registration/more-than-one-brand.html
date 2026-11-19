@@ -152,6 +152,13 @@ Does any of your filled packaging show a brand?
 
 Hint
 A brand is any brand name, trade mark or other distinctive mark on filled packaging. For example, a product name or logo."
+      {% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% call govukDetails({
+  summaryText: "What filled packaging means"
+}) %}
+  Filled packaging is packaging that contains goods when you supply it, for example a bottle of shampoo or a box of cereal.
+{% endcall %}
         },
         errorMessage: { text: "Select yes if you have more than one main brand" } if data['error-more-than-one-brand'],
         items: [
