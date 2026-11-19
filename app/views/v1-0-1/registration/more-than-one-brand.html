@@ -4,7 +4,7 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
-{% set question = "Is your organisation a partnership?" %}
+{% set question = "Does any of your filled packaging show a brand?" %}
 
 {% block pageTitle %}
   {% if data['error-have-partners'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
@@ -45,7 +45,7 @@
           }
         },
         hint: {
-          text: "This means your organisation is legally set up and registered as a partnersip."
+          text: "A brand is any brand name, trade mark or other distinctive mark on filled packaging. For example, a product name or logo."
         },
         errorMessage: { text: "Select yes if you have partners" } if data['error-have-partners'],
         items: [
