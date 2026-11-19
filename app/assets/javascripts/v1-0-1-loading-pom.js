@@ -23,15 +23,14 @@ document.addEventListener('DOMContentLoaded', function () {
     // Already seen the packaging-data error page this session — skip both error screens.
     var resubmit = false
     try { resubmit = sessionStorage.getItem('pomResubmit') === '1' } catch (e) {}
-    path = base + (resubmit ? '/check-and-submit' : '/summary-of-uploads')
+    path = base + (resubmit ? '/check-your-answers' : '/summary-of-uploads')
   } else if (redirectTarget === 'check-packaging-data-error') {
     path = base + '/check-packaging-data-error'
   } else if (redirectTarget === 'summary-of-uploads') {
-    // In a resubmit (rejected/accepted replacement) the final screen shows both
-    // the previous and new submissions instead of the normal single-file summary.
+    // Resubmit skips the single-file summary and goes straight to check-your-answers.
     var resubmitSummary = false
     try { resubmitSummary = sessionStorage.getItem('pomResubmit') === '1' } catch (e) {}
-    path = base + (resubmitSummary ? '/check-and-submit' : '/summary-of-uploads')
+    path = base + (resubmitSummary ? '/check-your-answers' : '/summary-of-uploads')
   }
 
   window.setTimeout(function () { location.href = path }, 1200)

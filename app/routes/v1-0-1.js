@@ -97,9 +97,17 @@ router.use(function (request, response, next) {
   // Breadcrumb on the registration start page and hub — content pages, not transaction steps.
   set('reg-landing-breadcrumb', /\/registration\/(scheme-reg-details|index)\/?$/.test(request.path))
 
-  // Resubmit entry on the packaging start page (?resubmit=1). Recomputed each request
-  // so a normal start does not keep showing the rejection section.
-  set('pom-resubmit', request.query.resubmit === '1')
+  // Resubmit journey flag. Set by ?resubmit=1 (start or upload entry); cleared when
+  // entering the packaging landing or a fresh start without that query.
+  if (request.query.resubmit === '1') {
+    data['pom-resubmit'] = true
+  } else if (
+    /\/producer\/report-packaging\/?$/.test(request.path) ||
+    (/\/producer\/report-packaging\/start\/?$/.test(request.path) && request.query.resubmit !== '1')
+  ) {
+    data['pom-resubmit'] = false
+  }
+  set('pom-resubmit', data['pom-resubmit'] === true)
 
   // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
   // each request so it never sticks onto a later view.
@@ -294,9 +302,11 @@ router.post('/producer/report-packaging/summary-of-uploads-answer', function (re
 })
 
 // Check your answers — role decides whether this is a submission or an approval request.
+// Resubmit (approved/delegated) continues to the resubmission fee/payment journey.
 router.post('/producer/report-packaging/check-your-answers-answer', function (request, response) {
   const data = request.session.data
   const userRole = data['user-role']
+  const isResubmit = data['pom-resubmit'] === true
 
   // Basic team member requests approval — no accuracy declaration required.
   if (userRole === 'basic-team-member') {
@@ -320,33 +330,28 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   const now = new Date()
   data['packaging-data-submitted-date'] =
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
-  // Record the completed reporting period so the landing page shows it submitted
+
+  if (isResubmit) {
+    // Resubmit: record the status period, clear regulator rejection/acceptance,
+    // and continue to payment.
+    const period = data['pom-status-period'] || data['report-period'] || '2026-H2'
+    data['report-period'] = period
+    const submitted = data['submitted-periods'] || []
+    if (submitted.indexOf(period) === -1) { submitted.push(period) }
+    data['submitted-periods'] = submitted
+    data['pom-status'] = 'none'
+    data['resub-data-done'] = 'yes'
+    data['resub-fee-done'] = ''
+    data['resub-submitted'] = ''
+    return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
+  }
+
+  // First-time submit: record the completed reporting period for the landing page.
   const submitted = data['submitted-periods'] || []
   const period = data['report-period']
   if (period && submitted.indexOf(period) === -1) { submitted.push(period) }
   data['submitted-periods'] = submitted
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
-})
-
-// Resubmit (rejected/accepted replacement) final submit — records the 2025
-// status period as submitted and clears the regulator status so the landing updates.
-router.post('/producer/report-packaging/check-and-submit-answer', function (request, response) {
-  const data = request.session.data
-  data['packaging-data-submitted'] = true
-  const now = new Date()
-  data['packaging-data-submitted-date'] =
-    now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
-  const period = data['pom-status-period'] || '2026-H2'
-  data['report-period'] = period
-  const submitted = data['submitted-periods'] || []
-  if (submitted.indexOf(period) === -1) { submitted.push(period) }
-  data['submitted-periods'] = submitted
-  data['pom-status'] = 'none'   // regulator status resolved by the resubmission
-  // Resubmission follows a task list: data done -> view fee + pay -> submit to regulator
-  data['resub-data-done'] = 'yes'
-  data['resub-fee-done'] = ''
-  data['resub-submitted'] = ''
-  return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
 })
 
 // Resubmission fee — payment method choice
@@ -358,9 +363,14 @@ router.post('/producer/report-packaging/resub-pay-form', function (request, resp
   return response.redirect(base + 'resub-pay-card')
 })
 
-// Fee viewed + payment method selected -> task 2 complete, back to the task list
+// Fee viewed + payment method selected -> task 2 complete.
+// Card payment finishes the journey; bank/cheque return to the task list.
 router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
-  request.session.data['resub-fee-done'] = 'yes'
+  const data = request.session.data
+  data['resub-fee-done'] = 'yes'
+  if (data['resub-pay-method'] === 'card') {
+    return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+  }
   return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
 })
 

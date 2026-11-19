@@ -54,15 +54,15 @@
     <p class="govuk-body">You can upload a new file and submit to the environmental regulator. This will replace the last packaging data file that you submitted.</p>
 
     <div class="govuk-button-group">
-      {{ govukButton({ text: "Continue", href: "/v1-0-1/producer/report-packaging/packaging-report-upload" }) }}
+      {{ govukButton({ text: "Continue", href: "/v1-0-1/producer/report-packaging/packaging-report-upload?resubmit=1" }) }}
       <a class="govuk-link" href="/v1-0-1/producer/report-packaging">Cancel</a>
     </div>
   </div>
 </div>
 
 <script>
-  // "Continue" starts a replacement upload — show the full journey and the
-  // two-file "check and submit" screen at the end.
+  // "Continue" starts a replacement upload — show the full journey and
+  // check-your-answers (with Submit and pay) at the end.
   try {
     sessionStorage.removeItem('pomRedirectAfterUpload')
     sessionStorage.setItem('pomResubmit', '1')

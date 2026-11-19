@@ -17,11 +17,13 @@
 } %}
 {% set reportPeriod = data['report-period'] or "2026-H2" %}
 {% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
-{% set summaryBack = "/v1-0-1/producer/report-packaging/summary-of-uploads" + ("?clean=1" if data['pom-summary-clean'] else "") %}
+{% set isResubmit = data['pom-resubmit'] %}
+{% set summaryBack = "/v1-0-1/producer/report-packaging/packaging-report-upload" if isResubmit else ("/v1-0-1/producer/report-packaging/summary-of-uploads" + ("?clean=1" if data['pom-summary-clean'] else "")) %}
 {% set userRole = data['user-role'] %}
 {% set isBasicTeamMember = userRole === "basic-team-member" %}
 {% set canSubmit = userRole === "approved-person" or userRole === "delegated-person" %}
 {% set roleSet = isBasicTeamMember or canSubmit %}
+{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
 {% set summaryRows = [
   {
@@ -141,9 +143,15 @@
         }) }}
 
         {{ govukButton({
-          text: "Submit packaging data",
+          text: "Submit and pay" if isResubmit else "Submit packaging data",
           preventDoubleClick: true
         }) }}
+
+        {% if isResubmit %}
+          <p class="govuk-body">
+            <a class="govuk-link" href="{{ dashboardUrl }}">Save and come back later</a>
+          </p>
+        {% endif %}
       </form>
     {% endif %}
 
