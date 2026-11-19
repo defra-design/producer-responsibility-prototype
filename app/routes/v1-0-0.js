@@ -242,17 +242,18 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
 })
 
-// Resubmit (rejected/accepted replacement) final submit — records 2023-H2 as
-// submitted and clears the regulator status so the landing updates.
+// Resubmit (rejected/accepted replacement) final submit — records 2027-H1
+// (January to June 2026) as submitted and clears the regulator status so the
+// landing updates.
 router.post('/producer/report-packaging/check-and-submit-answer', function (request, response) {
   const data = request.session.data
   data['packaging-data-submitted'] = true
   const now = new Date()
   data['packaging-data-submitted-date'] =
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
-  data['report-period'] = '2023-H2'
+  data['report-period'] = '2027-H1'
   const submitted = data['submitted-periods'] || []
-  if (submitted.indexOf('2023-H2') === -1) { submitted.push('2023-H2') }
+  if (submitted.indexOf('2027-H1') === -1) { submitted.push('2027-H1') }
   data['submitted-periods'] = submitted
   data['pom-status'] = 'none'   // regulator status resolved by the resubmission
   // Resubmission follows a task list: data done -> view fee + pay -> submit to regulator
