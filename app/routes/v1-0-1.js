@@ -333,7 +333,7 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
 
   if (isResubmit) {
     // Resubmit: record the status period, clear regulator rejection/acceptance,
-    // and continue to payment.
+    // then ask whether to pay the fee now.
     const period = data['pom-status-period'] || data['report-period'] || '2026-H2'
     data['report-period'] = period
     const submitted = data['submitted-periods'] || []
@@ -343,7 +343,8 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
     data['resub-data-done'] = 'yes'
     data['resub-fee-done'] = ''
     data['resub-submitted'] = ''
-    return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
+    data['error-pay-now'] = false
+    return response.redirect('/' + version + '/producer/report-packaging/pay-now')
   }
 
   // First-time submit: record the completed reporting period for the landing page.
@@ -352,6 +353,26 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   if (period && submitted.indexOf(period) === -1) { submitted.push(period) }
   data['submitted-periods'] = submitted
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
+// Resubmission — do you want to pay now?
+router.post('/producer/report-packaging/pay-now-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['pay-now']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-pay-now'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/pay-now')
+  }
+  data['error-pay-now'] = false
+
+  if (answer === 'no') {
+    data['packaging-data-awaiting-payment'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/awaiting-payment')
+  }
+
+  data['packaging-data-awaiting-payment'] = false
+  return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
 })
 
 // Resubmission fee — payment method choice

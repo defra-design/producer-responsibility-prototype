@@ -1,0 +1,50 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Awaiting payment – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
+{% set feeAmount = "£512.00" if data['reg-is-cso'] else "£807.00" %}
+{% set bannerHtml %}
+  <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the resubmission fee of {{ feeAmount }}.</h2>
+  <p class="govuk-body">Your packaging data will not be sent to the regulator until the fee has been paid.</p>
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukNotificationBanner({
+      type: "success",
+      disableAutoFocus: true,
+      titleText: "Packaging data submitted",
+      titleHeadingLevel: "1",
+      html: bannerHtml
+    }) }}
+
+    <ul class="app-task-list__items govuk-!-padding-left-0">
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Packaging data submitted</span>
+        {{ govukTag({ text: "Complete", classes: "govuk-tag--green app-task-list__tag" }) }}
+      </li>
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Pay resubmission fee</span>
+        {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow app-task-list__tag" }) }}
+      </li>
+    </ul>
+
+    <p class="govuk-body govuk-!-margin-top-8">
+      <a class="govuk-link" href="{{ dashboardUrl }}">Return to dashboard</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
