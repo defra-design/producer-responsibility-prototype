@@ -17,21 +17,31 @@
 
 {% block content %}
 
-{# Happy path: prior years/periods done; 2026 H1 open with deadline passed #}
+{# Happy path: prior years/periods done; current open period has deadline passed #}
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
+{% set isSmallProducer = data['organisation-subtype'] == 'small' or data['organisation'] == 'small-producer' %}
 {% set registrationYears = [
   { year: "2028", deadline: "1 October 2027", status: "not-started", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2028" },
   { year: "2027", deadline: "1 October 2026", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
   { year: "2026", deadline: "1 October 2025", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" },
   { year: "2025", deadline: "1 October 2024", status: "completed", href: "#" }
 ] %}
-{% set packagingPeriods = [
-  { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
-  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true, submitted: true },
-  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true }
-] %}
+{% if isSmallProducer %}
+  {# Small producers report whole calendar years; deadline is 1 April the following year #}
+  {% set packagingPeriods = [
+    { id: "2026-P0", year: "2026", period: "January to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
+    { id: "2025-P0", year: "2025", period: "January to December", deadline: "1 April 2026", canStart: true, deadlinePassed: true },
+    { id: "2024-P0", year: "2024", period: "January to December", deadline: "1 April 2025", canStart: true, submitted: true }
+  ] %}
+{% else %}
+  {% set packagingPeriods = [
+    { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027 at 11:59pm", canStart: false },
+    { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
+    { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true, submitted: true },
+    { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true }
+  ] %}
+{% endif %}
 {% set anyDeadlinePassed = packagingPeriods | selectattr('deadlinePassed') | list | length > 0 %}
 
 <div class="govuk-grid-row">
@@ -113,7 +123,12 @@
         {% for p in packagingPeriods %}
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">
-            {{ p.year }} ({{ p.id.split('-') | last }})
+            {% set periodCode = p.id.split('-') | last %}
+            {% if periodCode == 'P0' %}
+              {{ p.year }}
+            {% else %}
+              {{ p.year }} ({{ periodCode }})
+            {% endif %}
             <br>
             <span class="govuk-!-font-weight-regular">{{ p.period }}</span>
           </th>
