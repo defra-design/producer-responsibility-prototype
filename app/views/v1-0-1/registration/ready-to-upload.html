@@ -4,7 +4,7 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
-{% set question = "Are you ready to upload?" %}
+{% set question = "You need to upload [n] files" %}
 {% set needsBrand = data['more-than-one-brand'] === "yes" %}
 {% set needsPartners = data['have-partners'] === "yes" %}
 
@@ -37,14 +37,14 @@
     <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
     <h1 class="govuk-heading-l">{{ question }}</h1>
 
-    <p class="govuk-body">Check you have these files ready to upload:</p>
+    <p class="govuk-body">From what you've told us, you'll need to upload seperate files for:</p>
     <ul class="govuk-list govuk-list--bullet">
-      <li>{{ data['reg-data-owner'] }} organisation details file</li>
-      {% if needsBrand %}
-        <li>brand details file</li>
-      {% endif %}
+      <li>{{ data['reg-data-owner'] }} organisation details</li>
       {% if needsPartners %}
-        <li>partners file</li>
+        <li>partners' details</li>
+      {% endif %}
+      {% if needsBrand %}
+        <li>brand details</li>
       {% endif %}
     </ul>
     <p class="govuk-body">Files must be in CSV format.</p>
