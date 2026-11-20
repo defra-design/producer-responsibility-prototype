@@ -6,7 +6,11 @@
 
 {% block beforeContent %}
     {% set showBackLink = true %}
-    {% set backLinkUrl = "ready-to-upload" %}
+    {% if data['have-partners'] === "no" and data['more-than-one-brand'] === "no" %}
+      {% set backLinkUrl = "more-than-one-brand" %}
+    {% else %}
+      {% set backLinkUrl = "ready-to-upload" %}
+    {% endif %}
     {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 

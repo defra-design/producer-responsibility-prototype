@@ -578,7 +578,7 @@ router.get('/compliance-scheme/members/:id', function (request, response, next) 
 // ---------------------------------------------------------------------------
 
 // Screener questions after registration start (scheme-reg-details).
-// Order: partnership → brand → ready-to-upload
+// Order: partnership → brand → ready-to-upload (skipped when both answers are no)
 router.post('/registration/have-partners-answer', function (request, response) {
   const data = request.session.data
   const answer = request.body['have-partners']
@@ -603,6 +603,12 @@ router.post('/registration/more-than-one-brand-answer', function (request, respo
   }
   data['error-more-than-one-brand'] = false
   data['more-than-one-brand'] = answer
+
+  // Only org details needed — skip the "are you ready" screen
+  if (data['have-partners'] === 'no' && answer === 'no') {
+    data['ready-to-upload'] = 'yes'
+    return response.redirect('/' + version + '/registration/org-details')
+  }
 
   return response.redirect('/' + version + '/registration/ready-to-upload')
 })
