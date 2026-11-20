@@ -578,20 +578,7 @@ router.get('/compliance-scheme/members/:id', function (request, response, next) 
 // ---------------------------------------------------------------------------
 
 // Screener questions after registration start (scheme-reg-details).
-router.post('/registration/more-than-one-brand-answer', function (request, response) {
-  const data = request.session.data
-  const answer = request.body['more-than-one-brand']
-
-  if (isValidationEnabled(request) && !answer) {
-    data['error-more-than-one-brand'] = true
-    return response.redirect('/' + version + '/registration/more-than-one-brand')
-  }
-  data['error-more-than-one-brand'] = false
-  data['more-than-one-brand'] = answer
-
-  return response.redirect('/' + version + '/registration/have-partners')
-})
-
+// Order: partnership → brand → ready-to-upload
 router.post('/registration/have-partners-answer', function (request, response) {
   const data = request.session.data
   const answer = request.body['have-partners']
@@ -602,6 +589,20 @@ router.post('/registration/have-partners-answer', function (request, response) {
   }
   data['error-have-partners'] = false
   data['have-partners'] = answer
+
+  return response.redirect('/' + version + '/registration/more-than-one-brand')
+})
+
+router.post('/registration/more-than-one-brand-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['more-than-one-brand']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-more-than-one-brand'] = true
+    return response.redirect('/' + version + '/registration/more-than-one-brand')
+  }
+  data['error-more-than-one-brand'] = false
+  data['more-than-one-brand'] = answer
 
   return response.redirect('/' + version + '/registration/ready-to-upload')
 })

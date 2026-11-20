@@ -25,7 +25,7 @@
         titleText: "There is a problem",
         errorList: [
           {
-            text: "Select yes if you have partners",
+            text: "Select yes if your organisation is a partnership",
             href: "#have-partners"
           }
         ]
@@ -47,17 +47,17 @@
         hint: {
           text: "This means your organisation is legally set up and registered as a partnership."
         },
-        errorMessage: { text: "Select yes if you have partners" } if data['error-have-partners'],
+        errorMessage: { text: "Select yes if your organisation is a partnership" } if data['error-have-partners'],
         items: [
           {
             value: "yes",
             text: "Yes",
-            checked: true if data['more-than-one-brand'] === "yes"
+            checked: true if data['have-partners'] === "yes"
           },
           {
             value: "no",
             text: "No",
-            checked: true if data['more-than-one-brand'] === "no"
+            checked: true if data['have-partners'] === "no"
           }
         ]
       }) }}
