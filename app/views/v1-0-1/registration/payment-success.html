@@ -1,50 +1,31 @@
 {% extends "layouts/v1-0-1.html" %}
 
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% set mainClasses = "govuk-main-wrapper--l" %}
+{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
+{% set feeLabel = "resubmission" if data['resub-updated'] else "registration" %}
+
 {% block pageTitle %}
-  Payment successful – {{ serviceName }} – GOV.UK Prototype Kit
+  Registration complete – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
-
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({
+      titleText: "Registration complete",
+      html: "Your " + feeLabel + " fee has been paid<br><strong>222019EFGF</strong>"
+    }) }}
 
-    <div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
-      <div class="govuk-notification-banner__header">
-        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
-          Payment successful
-        </h2>
-      </div>
-      <div class="govuk-notification-banner__content">
-        <h3 class="govuk-notification-banner__heading">
-          Your {{ (data['organisation-subtype'] or 'small') }} producer {{ data['reg-year'] }} registration fee has been paid
-        </h3>
-      </div>
-    </div>
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      {{ data['reg-org-name'] }}
-    </h1>   
+    <p class="govuk-body">We have sent you a confirmation email.</p>
 
-
-    <form class="form" action="task-list-4" method="post">
-      <p class="govuk-body">We have sent an email confirmation to <a href="email@address.com"> email@address.com</a></p>
-      <p class="govuk-body">Your application reference: <strong>222019EFGF</strong></p>
-      <br>
-      <h2 class="govuk-heading-m">What happens next</h2>
-      <p class="govuk-body">
-        Submit your registration details as the last step before your application is reviewed.
-      </p>
-      <button class="govuk-button" data-module="govuk-button" id="submitButton" onclick="handleSubmit(event)">
-        Submit registration application
-      </button>
-    </form>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ dashboardUrl }}">Return to EPR home page</a>
+    </p>
   </div>
 </div>
-
 {% endblock %}

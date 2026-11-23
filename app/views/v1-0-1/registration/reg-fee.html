@@ -1,11 +1,18 @@
 {% extends "layouts/v1-0-1.html" %}
 
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
 {% block pageTitle %}
-  Registration fee due – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data['error-pay-now'] %}Error: {% endif %}{% if data['resub-updated'] %}Resubmission{% else %}Registration{% endif %} fee due – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block beforeContent %}
     {% set showBackLink = true %}
+    {% if not data['resub-updated'] %}
+      {% set backLinkUrl = "/v1-0-1/registration/check-your-answers" %}
+    {% endif %}
     {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
@@ -15,6 +22,19 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-pay-now'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you want to pay now",
+            href: "#pay-now"
+          }
+        ]
+      }) }}
+    {% endif %}
+
     <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
     <h1 class="govuk-heading-l">
       {% if data['resub-updated'] %}Resubmission fee due{% else %}Registration fee due{% endif %}
@@ -99,8 +119,32 @@
         </tbody>
       </table>
     </div>
-    <form method="POST" action="how-to-pay">
-      <button class="govuk-button">Continue</button>
+
+    <form method="post" action="/v1-0-1/registration/pay-now-answer" novalidate>
+      {{ govukRadios({
+        name: "pay-now",
+        fieldset: {
+          legend: {
+            text: "Do you want to pay now?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select yes if you want to pay now" } if data['error-pay-now'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['pay-now'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['pay-now'] === "no"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
     </form>
   </div>
 </div>

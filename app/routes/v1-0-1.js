@@ -344,7 +344,7 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
     data['resub-fee-done'] = ''
     data['resub-submitted'] = ''
     data['error-pay-now'] = false
-    return response.redirect('/' + version + '/producer/report-packaging/pay-now')
+    return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
   }
 
   // First-time submit: record the completed reporting period for the landing page.
@@ -355,14 +355,14 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
 })
 
-// Resubmission — do you want to pay now?
+// Resubmission fee — do you want to pay now?
 router.post('/producer/report-packaging/pay-now-answer', function (request, response) {
   const data = request.session.data
   const answer = request.body['pay-now']
 
   if (isValidationEnabled(request) && !answer) {
     data['error-pay-now'] = true
-    return response.redirect('/' + version + '/producer/report-packaging/pay-now')
+    return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
   }
   data['error-pay-now'] = false
 
@@ -372,7 +372,7 @@ router.post('/producer/report-packaging/pay-now-answer', function (request, resp
   }
 
   data['packaging-data-awaiting-payment'] = false
-  return response.redirect('/' + version + '/producer/report-packaging/resubmission-fee')
+  return response.redirect('/' + version + '/producer/report-packaging/resub-how-to-pay')
 })
 
 // Resubmission fee — payment method choice
@@ -653,6 +653,7 @@ router.post('/pay-form', function (request, response) {
 })
 
 // Submit uploaded organisation files (check-your-answers page)
+// Continues to the fee screen, which asks whether to pay now.
 router.post('/submit-org-files', function (request, response) {
   const data = request.session.data
   const confirmed = request.body['organisation-details-confirmation']
@@ -663,8 +664,29 @@ router.post('/submit-org-files', function (request, response) {
   }
   data['error-organisation-details-confirmation'] = false
   data['organisation-details-confirmation'] = confirmed
+  data['error-pay-now'] = false
 
-  return response.redirect('/' + version + '/registration/files-submitted')
+  return response.redirect('/' + version + '/registration/reg-fee')
+})
+
+// Registration fee — do you want to pay now?
+router.post('/registration/pay-now-answer', function (request, response) {
+  const data = request.session.data
+  const answer = request.body['pay-now']
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-pay-now'] = true
+    return response.redirect('/' + version + '/registration/reg-fee')
+  }
+  data['error-pay-now'] = false
+
+  if (answer === 'no') {
+    data['registration-data-awaiting-payment'] = true
+    return response.redirect('/' + version + '/registration/awaiting-payment')
+  }
+
+  data['registration-data-awaiting-payment'] = false
+  return response.redirect('/' + version + '/registration/how-to-pay')
 })
 
 // ---------------------------------------------------------------------------

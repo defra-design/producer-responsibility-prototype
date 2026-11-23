@@ -1,0 +1,50 @@
+{% extends "layouts/v1-0-1.html" %}
+
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Awaiting payment – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {% set showBackLink = false %}
+  {% include version ~ "/includes/before-content.njk" %}
+{% endblock %}
+
+{% block content %}
+{% set returnUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
+{% set feeAmount = "£28,156.00" if data['reg-is-cso'] else "£11,599.00" %}
+{% set bannerHtml %}
+  <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the registration fee of {{ feeAmount }}.</h2>
+  <p class="govuk-body">You will not be able to submit your registration application until the fee has been paid.</p>
+{% endset %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukNotificationBanner({
+      type: "success",
+      disableAutoFocus: true,
+      titleText: "Registration data submitted",
+      titleHeadingLevel: "1",
+      html: bannerHtml
+    }) }}
+
+    <ul class="app-task-list__items govuk-!-padding-left-0">
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Registration data submitted</span>
+        {{ govukTag({ text: "Complete", classes: "govuk-tag--green app-task-list__tag" }) }}
+      </li>
+      <li class="app-task-list__item">
+        <span class="app-task-list__task-name">Pay registration fee</span>
+        {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow app-task-list__tag" }) }}
+      </li>
+    </ul>
+
+    <p class="govuk-body govuk-!-margin-top-8">
+      <a class="govuk-link" href="{{ returnUrl }}">Return to dashboard</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
