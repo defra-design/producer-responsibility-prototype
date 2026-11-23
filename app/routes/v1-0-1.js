@@ -101,6 +101,10 @@ router.use(function (request, response, next) {
   // entering the packaging landing or a fresh start without that query.
   if (request.query.resubmit === '1') {
     data['pom-resubmit'] = true
+    // Without ?period=, use the rejected status period so captions/headings match the hub card.
+    if (!request.query.period) {
+      data['report-period'] = data['pom-status-period'] || data['report-period']
+    }
   } else if (
     /\/producer\/report-packaging\/?$/.test(request.path) ||
     (/\/producer\/report-packaging\/start\/?$/.test(request.path) && request.query.resubmit !== '1')

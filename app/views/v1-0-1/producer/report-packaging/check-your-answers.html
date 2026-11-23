@@ -21,6 +21,8 @@
 } %}
 {% set reportPeriod = data['report-period'] or "2026-H2" %}
 {% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
+{% set periodHalf = reportPeriod.split('-') | last %}
+{% set caption = periodLabel if periodHalf == "P0" else periodLabel ~ " (" ~ periodHalf ~ ")" %}
 {% set isResubmit = data['pom-resubmit'] %}
 {% set summaryBack = "/v1-0-1/producer/report-packaging/packaging-report-upload" if isResubmit else ("/v1-0-1/producer/report-packaging/summary-of-uploads" + ("?clean=1" if data['pom-summary-clean'] else "")) %}
 {% set userRole = data['user-role'] %}
@@ -94,11 +96,6 @@
         ]
       }) }}
     {% endif %}
-
-    {% include version ~ "/includes/report-period-caption.njk" %}
-    {% if isBasicTeamMember %}
-      {% else %}
-      {% endif %}
 
     {{ govukSummaryList({ rows: summaryRows }) }}
 

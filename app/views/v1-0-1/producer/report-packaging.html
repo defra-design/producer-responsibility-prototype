@@ -78,7 +78,7 @@
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update packaging data</a></p>
       {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
         <p>{{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}</p>
-        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit packaging data</a></p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit packaging data</a></p>
       {% elif p.id in submittedPeriods %}
         <p>{{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}</p>
         {% if data['packaging-data-submitted-date'] %}

@@ -12,10 +12,20 @@
 {% set pomStatus = data['pom-status'] %}
 {% set isResubmit = data['pom-resubmit'] %}
 {% set membersPrefix = "your members’ " if data['reg-is-cso'] else "" %}
+{% set periodLabels = {
+  "2027-H1": "January to June 2026",
+  "2027-H2": "July to December 2026",
+  "2026-H1": "January to June 2025",
+  "2026-H2": "July to December 2025",
+  "2026-P0": "January to December 2026",
+  "2025-P0": "January to December 2025"
+} %}
+{% set reportPeriod = data['report-period'] or data['pom-status-period'] or "2027-H1" %}
+{% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Report {{ membersPrefix }}packaging data for July to Dec 2026</h1>
+    <h1 class="govuk-heading-xl">Report {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
 
     {% if isResubmit %}
       <p class="govuk-body">You need to resubmit packaging data.</p>
