@@ -50,8 +50,13 @@ router.use(function (request, response, next) {
   response.locals.data = response.locals.data || {}
   const set = function (key, value) { data[key] = value; response.locals.data[key] = value }
 
-  // Remember which reporting period the user started (from ?period= on "Start now")
-  if (request.query.period) { data['report-period'] = request.query.period }
+  // Remember which reporting period the user started (from ?period= on "Start now").
+  // Must use set() so this render's locals see the new value, not the pre-middleware snapshot.
+  // The kit also stores the raw query as data.period; keep report-period as the journey key.
+  if (request.query.period) {
+    set('period', request.query.period)
+    set('report-period', request.query.period)
+  }
 
   let role = request.query.role
   if (role === 'producer' || role === 'cso') {
@@ -103,7 +108,7 @@ router.use(function (request, response, next) {
     data['pom-resubmit'] = true
     // Without ?period=, use the rejected status period so captions/headings match the hub card.
     if (!request.query.period) {
-      data['report-period'] = data['pom-status-period'] || data['report-period']
+      set('report-period', data['pom-status-period'] || data['report-period'])
     }
   } else if (
     /\/producer\/report-packaging\/?$/.test(request.path) ||

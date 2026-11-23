@@ -20,7 +20,8 @@
   "2026-P0": "January to December 2026",
   "2025-P0": "January to December 2025"
 } %}
-{% set reportPeriod = data['report-period'] or data['pom-status-period'] or "2027-H1" %}
+{# Prefer ?period= (stored as data.period by the kit), then session report-period #}
+{% set reportPeriod = data['period'] or data['report-period'] or data['pom-status-period'] or "2027-H1" %}
 {% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
 
 <div class="govuk-grid-row">
