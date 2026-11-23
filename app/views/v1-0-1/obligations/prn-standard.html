@@ -1,4 +1,10 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/accept-prns" %}
+{% set heading = "Packaging recycling note" %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-1/obligations/confirm" %}
+{% set buttonText = "Accept this PRN" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -10,18 +16,8 @@
   Packaging recycling note – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/accept-prns" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <p class="govuk-caption-m">Environment Agency · NIEA · SEPA · Natural Resources Wales</p>
-    <h1 class="govuk-heading-xl">Packaging recycling note</h1>
-
+{% block formContent %}
+<p class="govuk-caption-m">Environment Agency · NIEA · SEPA · Natural Resources Wales</p>
     <div class="govuk-inset-text">
       <p class="govuk-body"><strong>PRN number: STDPRN202611</strong></p>
       <p class="govuk-body govuk-!-margin-bottom-0"><strong>Year of issue: {{ obYear }}</strong></p>
@@ -53,15 +49,14 @@
     }) }}
 
     {# Non-December PRN: skip the year-choice screen, go straight to the confirm #}
-    <form method="post" action="/v1-0-1/obligations/confirm">
-      <input type="hidden" name="accept-year" value="{{ obYear }}">
+    <input type="hidden" name="accept-year" value="{{ obYear }}">
       <input type="hidden" name="accept-tonnage" value="50">
-      <div class="govuk-button-group">
-        {{ govukButton({ text: "Accept this PRN" }) }}
-        {{ govukButton({ text: "Reject this PRN", classes: "govuk-button--warning", href: "#" }) }}
-      </div>
-    </form>
     <p class="govuk-body"><a class="govuk-link" href="#">Download this awaiting acceptance PRN as a PDF</a></p>
+{% endblock %}
+
+{% block formButton %}
+  <div class="govuk-button-group">
+    {{ govukButton({ text: "Accept this PRN", type: "submit" }) }}
+    {{ govukButton({ text: "Reject this PRN", classes: "govuk-button--warning", href: "#" }) }}
   </div>
-</div>
 {% endblock %}

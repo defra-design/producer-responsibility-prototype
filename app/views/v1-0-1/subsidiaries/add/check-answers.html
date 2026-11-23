@@ -1,4 +1,10 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/subsidiaries/add/nation" %}
+{% set heading = "Check your answers" %}
+{% set headingSize = "xl" %}
+{% set formAction = "added" %}
+{% set buttonText = "Confirm and continue" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
@@ -8,19 +14,9 @@
   Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/subsidiaries/add/nation" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set nation = data['subsidiary-nation'] if data['subsidiary-nation'] else "England" %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Check your answers</h1>
-
-    <h2 class="govuk-heading-m">Producer details</h2>
+<h2 class="govuk-heading-m">Producer details</h2>
     {{ govukSummaryList({
       rows: [
         { key: { text: "Producer name" }, value: { text: "ZOOMKIND LTD" } },
@@ -41,9 +37,7 @@
     <p class="govuk-body">By confirming your details, you agree that the information you’ve given is complete and correct.</p>
     {{ govukWarningText({ text: "You can be fined or prosecuted if you give the wrong information.", iconFallbackText: "Warning" }) }}
 
-    <form method="post" action="added">
-      {{ govukButton({ text: "Confirm and continue" }) }}
-    </form>
-  </div>
-</div>
+    {{ govukButton({ text: "Confirm and continue" }) }}
 {% endblock %}
+
+{% block formButton %}{% endblock %}

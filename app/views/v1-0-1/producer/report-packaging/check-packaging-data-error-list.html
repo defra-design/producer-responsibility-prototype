@@ -1,5 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
-
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/check-packaging-data-error" %}
+{% set headingMode = "none" %}
+{% set contentColumn = "full" %}
 
 {% set packagingErrorsGrouped = [
   { message: 'Organisation ID is required', column: 'organisation_id', rowCount: 2, rows: '234, 8765', summary: 'Add an organisation ID', answer: 'Enter the 6-digit organisation ID for your producer organisation.' },
@@ -25,14 +28,14 @@
   Error: Check your packaging data – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/producer/report-packaging/check-packaging-data-error" %}
-  {% include version ~ "/includes/before-content.njk" %}
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="application/json" id="chatbot-fix-responses">
+    {{ groupedErrors | dump | safe }}
+  </script>
 {% endblock %}
 
-{% block content %}
-
+{% block formContent %}
 {% from "3r/includes/ai-alert.njk" import aiAlert %}
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
@@ -99,9 +102,7 @@
   } %}
 {% endif %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {% include version ~ "/includes/report-period-caption.njk" %}
+{% include version ~ "/includes/report-period-caption.njk" %}
     <h1 class="govuk-heading-l" id="check-packaging-data-heading">{% if filterColumn %}Errors in the {{ filterColumn }} column{% else %}Packaging data errors{% endif %}</h1>
     <dl class="govuk-summary-list">
       <div class="govuk-summary-list__row">
@@ -119,11 +120,7 @@
         <dd class="govuk-summary-list__value">John Smith</dd>
       </div>
     </dl>
-  </div>
-</div>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
     <p class="govuk-body">You can download the error file below for the full details of every error, including all the rows affected. This single file covers both errors and advisories.</p>
 
     {% if groupedCount > pageSize %}
@@ -163,14 +160,6 @@
     <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download error file (CSV)</a></p>
 
     <p class="govuk-body"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-packaging-data-error">Back to error summary</a></p>
-  </div>
-</div>
-
 {% endblock %}
 
-{% block bodyEnd %}
-  {{ super() }}
-  <script type="application/json" id="chatbot-fix-responses">
-    {{ groupedErrors | dump | safe }}
-  </script>
-{% endblock %}
+{% block formButton %}{% endblock %}

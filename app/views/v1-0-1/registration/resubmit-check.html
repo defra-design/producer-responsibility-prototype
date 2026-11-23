@@ -1,23 +1,18 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload-partner" %}
+{% set heading = "Check and submit" %}
+{% set formAction = "resubmit-declaration" %}
+{% set buttonText = "Confirm" %}
 
 {% block pageTitle %}
   Check and submit – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "resubmit-upload-partner" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">Check and submit</h1>
-
-    <div class="govuk-summary-card">
+<div class="govuk-summary-card">
       <div class="govuk-summary-card__title-wrapper">
         <h2 class="govuk-summary-card__title">Files uploaded</h2>
         <ul class="govuk-summary-card__actions">
@@ -54,8 +49,7 @@
       </div>
     </div>
 
-    <form action="resubmit-declaration" method="post">
-      {{ govukRadios({
+    {{ govukRadios({
         name: "resubmit-confirm",
         fieldset: {
           legend: {
@@ -69,8 +63,4 @@
         ]
       }) }}
 
-      {{ govukButton({ text: "Confirm" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

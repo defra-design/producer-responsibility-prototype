@@ -1,21 +1,15 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+{% set formAction = "packaging-report-upload-answer" %}
+{% set formId = "packaging-report-upload-form" %}
 
 {% block pageTitle %}
   Error: Report your packaging data – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
-  {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
-  {% set showBackLink = false %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukErrorSummary({
+{% block formContent %}
+{{ govukErrorSummary({
       titleText: "There is a problem",
       errorList: [
         {
@@ -32,8 +26,7 @@
 
     <p class="govuk-body">You can use the <a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data-create-your-reporting-file" target="_blank"> packaging data file generator tool (opens in a new tab)</a> with built-in validations to help you create your file.</p>
 
-    <form method="post" action="packaging-report-upload-answer" id="packaging-report-upload-form">
-      {{ govukFileUpload({
+    {{ govukFileUpload({
         id: "packaging-report-file",
         name: "packaging-report-file",
         label: {
@@ -53,7 +46,6 @@
       {{ govukButton({
         text: "Upload"
       }) }}
-    </form>
   </div>
 </div>
 
@@ -67,5 +59,6 @@
     }
   })
 </script>
-
 {% endblock %}
+
+{% block formButton %}{% endblock %}

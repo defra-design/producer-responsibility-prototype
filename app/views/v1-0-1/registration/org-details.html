@@ -1,25 +1,23 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% if data['have-partners'] === "no" and data['more-than-one-brand'] === "no" %}
+      {% set backLinkHref = "more-than-one-brand" %}
+    {% else %}
+      {% set backLinkHref = "ready-to-upload" %}
+    {% endif %}
+{% set caption = data['reg-caption'] %}
+{% set heading %}Upload {{ data['reg-data-owner'] }} organisation details file{% endset %}
+{% set formAction = "loading-errors" %}
+{% set formId = "org-details-form" %}
+{% set buttonText = "Upload file" %}
 
 {% block pageTitle %}
   {% if data.orgDetailsError %}Error: {% endif %}Report {{ data['reg-data-owner'] }} organisation details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% if data['have-partners'] === "no" and data['more-than-one-brand'] === "no" %}
-      {% set backLinkUrl = "more-than-one-brand" %}
-    {% else %}
-      {% set backLinkUrl = "ready-to-upload" %}
-    {% endif %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data.orgDetailsError %}
+{% if data.orgDetailsError %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -31,12 +29,7 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      Upload {{ data['reg-data-owner'] }} organisation details file
-    </h1>
-    <form method="POST" action="loading-errors" id="org-details-form">
-      <p class="govuk-body">
+    <p class="govuk-body">
         Do not close the window while the file is uploading. This may take a few minutes.
       </p>
       {{ govukFileUpload({
@@ -53,12 +46,7 @@
         },
         errorMessage: { text: "Select a CSV file to upload" } if data.orgDetailsError
       }) }}
-      {{ govukButton({
-      text: "Upload file"
-      })}}
-    </form>
-
-    <script>
+      <script>
       (function () {
         var form = document.getElementById('org-details-form')
         // After the errors page, the next upload goes to success instead of errors again.
@@ -80,6 +68,4 @@
         });
       })();
     </script>
-  </div>
-</div>
 {% endblock %}

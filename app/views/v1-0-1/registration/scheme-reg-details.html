@@ -1,25 +1,21 @@
 {% extends "layouts/v1-0-1.html" %}
-
+{% from "components/heading/macro.njk" import appHeading %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{% set showBackLink = false %}
 
 {% block pageTitle %}
   {% if data['reg-is-cso'] %}Scheme registration details{% else %}Register for EPR for packaging{% endif %} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-xl">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-xl">
-      {% if data['reg-is-cso'] %}Scheme registration details{% else %}Register for EPR for packaging{% endif %}
-    </h1>
-
-    
+    {% set regHeading %}{% if data['reg-is-cso'] %}Scheme registration details{% else %}Register for EPR for packaging{% endif %}{% endset %}
+    {{ appHeading({
+      text: regHeading,
+      caption: data['reg-caption'],
+      size: "xl"
+    }) }}
 
     <p class="govuk-body govuk-!-margin-bottom-4">If you are obligated under the Producer Responsibility Obligations
       (Packaging and Packaging Waste) Regulations 2024, you must register. To apply for registration you must:

@@ -1,4 +1,5 @@
 {% extends "layouts/v1-0-1.html" %}
+{% set showBackLink = true %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
@@ -6,13 +7,6 @@
 
 {% block pageTitle %}
   Subsidiaries – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkText = "Home" %}
-    {% set backLinkUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
-    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
@@ -85,7 +79,7 @@
       <ul class="govuk-pagination__list">
         <li class="govuk-pagination__item govuk-pagination__item--current"><a class="govuk-link govuk-pagination__link" href="#" aria-current="page">1</a></li>
         <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">2</a></li>
-        <li class="govuk-pagination__item govuk-pagination__item--ellipses">⋯</li>
+        <li class="govuk-pagination__item govuk-pagination__item--ellipsis">⋯</li>
         <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">211</a></li>
       </ul>
       <div class="govuk-pagination__next">

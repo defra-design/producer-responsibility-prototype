@@ -2,6 +2,8 @@
 {% set bodyClasses = "fss" %}
 
 {% block header %}
+  <header class="govuk-template__header">
+
   {{ govukHeader() }}
   {{ govukServiceNavigation({
     serviceName: "Extended producer responsibilities for packaging",
@@ -12,6 +14,7 @@
       { href: "/v1-0-0/fees", text: "Payments", active: true }
     ]
   }) }}
+  </header>
 {% endblock %}
 
 {% block beforeContent %}
@@ -20,6 +23,6 @@
     html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
   }) }}
   {% if showBackLink %}
-    {{ govukBackLink({ text: "Back", href: backLinkUrl if backLinkUrl else "javascript:history.back()" }) }}
+    {{ govukBackLink({ text: "Back", href: backLinkHref if backLinkHref else (backLinkUrl if backLinkUrl else "javascript:history.back()") }) }}
   {% endif %}
 {% endblock %}

@@ -1,8 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 
-{% set mainClasses = "govuk-main-wrapper--l" %}
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 {% set feeLabel = "resubmission" if data['resub-updated'] else "registration" %}
 
@@ -10,13 +11,8 @@
   Registration complete – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukPanel({
+{% block formContent %}
+{{ govukPanel({
       titleText: "Registration complete",
       html: "Your " + feeLabel + " fee has been paid<br><strong>222019EFGF</strong>"
     }) }}
@@ -26,6 +22,6 @@
     <p class="govuk-body">
       <a class="govuk-link" href="{{ dashboardUrl }}">Return to EPR home page</a>
     </p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

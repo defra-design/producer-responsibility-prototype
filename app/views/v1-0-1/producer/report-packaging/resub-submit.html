@@ -1,6 +1,10 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/resubmission-task-list" %}
+{% set heading = "Submit your resubmission to the environment regulator" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/resub-submit-answer" %}
+{% set buttonText = "Submit to environment regulator" %}
 
-{% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 
 {% set isCso = data['reg-is-cso'] %}
@@ -10,18 +14,8 @@
   Submit your resubmission to the environment regulator – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/report-packaging/resubmission-task-list" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">Submit your resubmission to the environment regulator</h1>
-
-    <p class="govuk-body">You are about to submit:</p>
+{% block formContent %}
+<p class="govuk-body">You are about to submit:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>your resubmitted packaging data</li>
       <li>a resubmission fee of <strong>{{ feeAmount }}</strong> (payment reference RSB/011025/1)</li>
@@ -31,9 +25,4 @@
 
     <p class="govuk-body">By submitting, you confirm the information you have given is complete and correct.</p>
 
-    <form method="post" action="/v1-0-1/producer/report-packaging/resub-submit-answer">
-      {{ govukButton({ text: "Submit to environment regulator" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

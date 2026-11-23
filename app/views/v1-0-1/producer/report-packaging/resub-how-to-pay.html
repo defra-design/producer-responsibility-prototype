@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/resubmission-fee" %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/resub-pay-form" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -10,17 +14,8 @@
   How do you want to pay the resubmission fee? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/report-packaging/resubmission-fee" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="/v1-0-1/producer/report-packaging/resub-pay-form">
-      {{ govukRadios({
+{% block formContent %}
+{{ govukRadios({
         name: "resub-pay-method",
         fieldset: {
           legend: { text: "How do you want to pay the resubmission fee?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
@@ -32,9 +27,4 @@
           { value: "cheque", text: "Pay by cheque", hint: { text: "Post a cheque to the regulator with your payment reference." } }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

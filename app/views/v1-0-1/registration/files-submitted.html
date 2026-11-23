@@ -1,21 +1,16 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set headingMode = "none" %}
+{% set formAction = "task-list-3" %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-
-{% set mainClasses = "govuk-main-wrapper--l" %}
 
 {% block pageTitle %}
   Registration data submitted – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukPanel({
+{% block formContent %}
+{{ govukPanel({
       titleText: "Registration data submitted",
       html: data['reg-org-name'] or data['reg-caption']
     }) }}
@@ -28,12 +23,6 @@
       <li>pay your registration fee</li>
       <li>apply for registration</li>
     </ul>
-
-    <form method="POST" action="task-list-3">
-      {{ govukButton({
-        text: "Continue"
-      }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

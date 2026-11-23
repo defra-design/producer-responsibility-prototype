@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/accept-prns" %}
+{% set heading = "Check your selection before accepting" %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-1/obligations/multiple-accepted" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
@@ -6,13 +11,7 @@
   Check your selection before accepting – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/accept-prns" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set groups = [
   { material: "Paper, board or fibre-based composite material", rows: [
     { prn: "STDPRN202611", date: "19 Nov 2026", by: "XYZ Reprocessing", tonnage: "50" },
@@ -27,11 +26,7 @@
   ], total: "220" }
 ] %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Check your selection before accepting</h1>
-
-    {% for g in groups %}
+{% for g in groups %}
     <h2 class="govuk-heading-m">{{ g.material }}</h2>
     <table class="govuk-table">
       <thead class="govuk-table__head">
@@ -64,12 +59,10 @@
     </table>
     {% endfor %}
 
-    <form method="post" action="/v1-0-1/obligations/multiple-accepted">
-      <div class="govuk-button-group">
+    <div class="govuk-button-group">
         {{ govukButton({ text: "Accept" }) }}
         {{ govukButton({ text: "Go back", classes: "govuk-button--secondary", href: "/v1-0-1/obligations/accept-prns" }) }}
       </div>
-    </form>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

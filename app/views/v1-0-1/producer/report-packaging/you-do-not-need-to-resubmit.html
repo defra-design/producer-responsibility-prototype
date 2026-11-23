@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging" %}
+{% set heading = "You do not need to resubmit" %}
+{% set headingSize = "xl" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
@@ -7,18 +11,8 @@
   You do not need to resubmit – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/report-packaging" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">You do not need to resubmit</h1>
-
-    <p class="govuk-body">Your packaging data was accepted by the environmental regulator.</p>
+{% block formContent %}
+<p class="govuk-body">Your packaging data was accepted by the environmental regulator.</p>
     <p class="govuk-body">You do not need to resubmit packaging data.</p>
 
     {{ govukWarningText({
@@ -69,3 +63,5 @@
   } catch (e) {}
 </script>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

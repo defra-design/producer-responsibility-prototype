@@ -1,4 +1,6 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
 
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
@@ -7,18 +9,10 @@
   Awaiting approval – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = false %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-   
-    {{ govukNotificationBanner({
+{{ govukNotificationBanner({
       type: "success",
       disableAutoFocus: true,
       titleText: "Request for approval sent",
@@ -40,6 +34,6 @@
     <p class="govuk-body govuk-!-margin-top-8">
       <a class="govuk-link" href="{{ dashboardUrl }}">Return to dashboard</a>
     </p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

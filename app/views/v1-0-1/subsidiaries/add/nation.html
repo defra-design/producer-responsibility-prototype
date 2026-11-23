@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/subsidiaries/add/confirm" %}
+{% set caption = "Add a subsidiary" %}
+{% set headingMode = "legend" %}
+{% set formAction = "check-answers" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -7,17 +12,8 @@
   Where in the UK is the subsidiary based? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/subsidiaries/add/confirm" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="check-answers">
-      {{ govukRadios({
+{% block formContent %}
+{{ govukRadios({
         name: "subsidiary-nation",
         fieldset: {
           legend: {
@@ -34,9 +30,4 @@
           { value: "Northern Ireland", text: "Northern Ireland", checked: true if data['subsidiary-nation'] === "Northern Ireland" }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

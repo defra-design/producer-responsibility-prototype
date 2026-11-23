@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/registration/check-your-answers" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "none" %}
+{% set formAction = "/v1-0-1/registration/pay-now-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -8,22 +13,10 @@
   {% if data['error-pay-now'] %}Error: {% endif %}{% if data['resub-updated'] %}Resubmission{% else %}Registration{% endif %} fee due – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% if not data['resub-updated'] %}
-      {% set backLinkUrl = "/v1-0-1/registration/check-your-answers" %}
-    {% endif %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
+{% block formContent %}
 {% set feeTotal = "£28,156.00" if data['reg-is-cso'] else "£11,599.00" %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-pay-now'] %}
+{% if data['error-pay-now'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -35,7 +28,6 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
     <h1 class="govuk-heading-l">
       {% if data['resub-updated'] %}Resubmission fee due{% else %}Registration fee due{% endif %}
     </h1>
@@ -120,8 +112,7 @@
       </table>
     </div>
 
-    <form method="post" action="/v1-0-1/registration/pay-now-answer" novalidate>
-      {{ govukRadios({
+    {{ govukRadios({
         name: "pay-now",
         fieldset: {
           legend: {
@@ -143,10 +134,6 @@
           }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
-
 {% endblock %}
+
+

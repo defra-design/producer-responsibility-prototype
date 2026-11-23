@@ -1,4 +1,6 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -9,15 +11,8 @@
   You have submitted your {{ obYear }} statement of compliance – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukPanel({ titleText: "You have submitted your " + obYear + " statement of compliance" }) }}
+{% block formContent %}
+{{ govukPanel({ titleText: "You have submitted your " + obYear + " statement of compliance" }) }}
 
     <h2 class="govuk-heading-m govuk-!-margin-top-6">What happens next</h2>
     <p class="govuk-body">We have sent a confirmation email to: user@hanleycompliance.co.uk.</p>
@@ -33,7 +28,6 @@
     <div class="govuk-button-group">
       {{ govukButton({ text: "View statement", href: "/v1-0-1/obligations/statement/view" }) }}
       <a class="govuk-link" href="/v1-0-1/obligations/view">Return to your recycling obligations</a>
-    </div>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

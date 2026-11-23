@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/view" %}
+{% set heading %}About your {{ obYear }} certificate of compliance{% endset %}
+{% set headingSize = "xl" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
@@ -9,17 +13,8 @@
   About your {{ obYear }} certificate of compliance – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/view" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">About your {{ obYear }} certificate of compliance</h1>
-    <p class="govuk-body">Your certificate of compliance tells the Environment Agency whether you have met your recycling obligations for {{ obYear }}.</p>
+{% block formContent %}
+<p class="govuk-body">Your certificate of compliance tells the Environment Agency whether you have met your recycling obligations for {{ obYear }}.</p>
     <p class="govuk-body">You must:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>be an approved or delegated person to submit the certificate of compliance</li>
@@ -40,6 +35,6 @@
     <p class="govuk-body">Your final certificate shows your recycling obligations status. To get a 'met' status, you must have met all of your recycling obligations.</p>
 
     {{ govukButton({ text: "Continue", href: "/v1-0-1/obligations/certificate/check" }) }}
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,100 +1,55 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/packaging-report-upload" %}
+{% set headingMode = "none" %}
+{% set formAction = "summary-of-uploads-answer" %}
 
 {% block pageTitle %}
   Submit packaging data file – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/producer/report-packaging/packaging-report-upload" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
+{% block formContent %}
+{% include version ~ "/includes/report-period-caption.njk" %}
+<h1 class="govuk-heading-l">Your file has 3 warnings</h1>
 
-{% block content %}
+<p class="govuk-body">Warnings are data advisories that do not stop you uploading your file. But they show data that may be wrong, so check them before you continue.</p>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
+<h2 class="govuk-heading-m">What you need to do</h2>
+<ol class="govuk-list govuk-list--number">
+  <li><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>Download the warnings file (CSV)</a></li>
+  <li>Check the warnings and fix anything that’s wrong</li>
+  <li>Upload a correct file or continue to upload the file with warnings</li>
+</ol>
 
-    {% include version ~ "/includes/report-period-caption.njk" %}
-{% if data['pom-clean'] %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-    <h1 class="govuk-heading-l">Comments for the regulator (optional)</h1>
-
-    {% from "govuk/components/character-count/macro.njk" import govukCharacterCount %}
-    <form action="summary-of-uploads-answer" method="post">
-      {{ govukCharacterCount({
-        name: "additional-information-for-regulator",
-        id: "additional-information-for-regulator",
-        maxlength: 500,
-        label: {
-          text: "Additional comments for the regulator",
-          classes: "govuk-label--s"
-        },
-        hint: {
-          text: "Use this section to add any other information for the regulator."
-        },
-        rows: 5,
-        value: data['additional-information-for-regulator']
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
-    </form>
-
-{% else %}
-
-    <h1 class="govuk-heading-l">Your file has 3 warnings</h1>
-    <p class="govuk-body">Warnings are data advisories that do not stop you uploading your file. But they show data that may be wrong, so check them before you continue.</p>
-
-    <h2 class="govuk-heading-m">What you need to do</h2>
-    <ol class="govuk-list govuk-list--number">
-      <li><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>Download the warnings file (CSV)</a></li>
-      <li>Check the warnings and fix anything that’s wrong</li>
-      <li>Upload a correct file or continue to upload the file with warnings</li>
-    </ol>
-
-    {% from "govuk/components/radios/macro.njk" import govukRadios %}
-
-    <form action="summary-of-uploads-answer" method="post" class="govuk-!-margin-top-6">
-      <div class="govuk-warning-text">
-        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
-        <strong class="govuk-warning-text__text">
-          <span class="govuk-visually-hidden">Warning</span>
-          If you submit your data and need to correct it later, you may have to pay a resubmission fee.
-        </strong>
-      </div>
-
-      {{ govukRadios({
-        name: "summary-decision",
-        fieldset: {
-          legend: {
-            text: "Do you want to continue uploading the file with warnings?",
-            classes: "govuk-fieldset__legend--m"
-          }
-        },
-        items: [
-          {
-            value: "yes",
-            text: "Yes",
-            checked: true if data['summary-decision'] === "yes"
-          },
-          {
-            value: "no",
-            text: "No",
-            checked: true if data['summary-decision'] === "no"
-          }
-        ]
-      }) }}
-
-      {{ govukButton({
-        text: "Continue"
-      }) }}
-    </form>
-
-{% endif %}
-
-  </div>
+<div class="govuk-warning-text govuk-!-margin-top-6">
+  <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+  <strong class="govuk-warning-text__text">
+    <span class="govuk-visually-hidden">Warning</span>
+    If you submit your data and need to correct it later, you may have to pay a resubmission fee.
+  </strong>
 </div>
 
+{{ govukRadios({
+  name: "summary-decision",
+  fieldset: {
+    legend: {
+      text: "Do you want to continue uploading the file with warnings?",
+      classes: "govuk-fieldset__legend--m"
+    }
+  },
+  items: [
+    {
+      value: "yes",
+      text: "Yes",
+      checked: true if data['summary-decision'] === "yes"
+    },
+    {
+      value: "no",
+      text: "No",
+      checked: true if data['summary-decision'] === "no"
+    }
+  ]
+}) }}
 {% endblock %}

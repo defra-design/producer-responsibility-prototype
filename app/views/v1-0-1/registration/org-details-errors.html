@@ -1,23 +1,14 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "File cannot be uploaded" %}
 
 {% block pageTitle %}
   Your file cannot be uploaded – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      File cannot be uploaded
-    </h1>
-    <p class="govuk-body">There are 3 errors in your file. </p>
+{% block formContent %}
+<p class="govuk-body">There are 3 errors in your file. </p>
 
     <h2 class="govuk-heading-m">
       Fix your errors
@@ -39,5 +30,4 @@
     sessionStorage.setItem('orgDetailsRedirectAfterUpload', 'org-details-success')
   } catch (e) {}
 </script>
-
 {% endblock %}

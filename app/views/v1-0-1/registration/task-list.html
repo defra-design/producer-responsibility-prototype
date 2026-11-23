@@ -1,22 +1,21 @@
 {% extends "layouts/v1-0-1.html" %}
 
+{% from "components/heading/macro.njk" import appHeading %}
+{% set showBackLink = true %}
+
 {% block pageTitle %}
   Task list – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-      <h1 class="govuk-heading-l">
-        {{ data['reg-org-name'] }}
-      </h1>
+      {{ appHeading({
+      text: data['reg-org-name'],
+      caption: data['reg-caption'],
+      size: "l"
+    }) }}
       <ul class="app-task-list__items govuk-!-padding-left-0">
           <li class="app-task-list__item">
             <span class="app-task-list__task-name">

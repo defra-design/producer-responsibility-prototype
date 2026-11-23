@@ -1,22 +1,15 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Pay by bank transfer" %}
+{% set formAction = "task-list-4" %}
 
 {% block pageTitle %}
   Pay by bank transfer – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      Pay by bank transfer
-    </h1>
-    <p class="govuk-body">Pay the registration fee of <strong>£8,290.00 </strong> by bank transfer.</p>
+{% block formContent %}
+<p class="govuk-body">Pay the registration fee of <strong>£8,290.00 </strong> by bank transfer.</p>
 
     <h2 class="govuk-heading-m">Payment details</h2>
 
@@ -39,13 +32,5 @@
         Continue registration application
       </li>
     </ol>
-    <p class="govuk-body govuk-!-padding-bottom-6">You can <a href="#"  onclick="window.print();">print or save this page as a PDF</a>.</p>
-    <div class="govuk-form-group">
-      <form method="POST" action="task-list-4">
-        <button class="govuk-button">Continue</button>
-      </form>
-    </div>
-  </div>
-</div>
-
+<p class="govuk-body govuk-!-padding-bottom-6">You can <a href="#" onclick="window.print();">print or save this page as a PDF</a>.</p>
 {% endblock %}

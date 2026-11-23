@@ -1,19 +1,19 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Declaration" %}
+{% set formAction = "files-submitted" %}
+{% set formId = "declaration-form" %}
+{% set buttonText = "Confirm and submit" %}
+{% set buttonClasses = "govuk-!-margin-top-4" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 
 {% block pageTitle %}
   {% if data.declarationError %}Error: {% endif %}Declaration – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data.declarationError %}
+{% block formContent %}
+{% if data.declarationError %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -25,18 +25,13 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      Declaration
-    </h1>
     <p class="govuk-body">By entering your name and submitting the files to the environmental regulator, you are confirming that: </p>
     <ul class="govuk-list govuk-list--bullet">
       <li>you can act on behalf of your organisation</li>
       <li>the data you are submitting is accurate</li>
     </ul>
 
-    <form id="declaration-form" method="post" action="files-submitted">
-      <div class="govuk-form-group {% if data.declarationError %}govuk-form-group--error{% endif %}">
+    <div class="govuk-form-group {% if data.declarationError %}govuk-form-group--error{% endif %}">
         <label class="govuk-label govuk-label--m" for="full-name">
           Enter your full name
         </label>
@@ -56,13 +51,6 @@
         </strong>
       </div>
 
-      {{ govukButton({
-        text: "Confirm and submit",
-        preventDoubleClick: true,
-        classes: 'govuk-!-margin-top-4'
-      }) }}
-    </form>
-
     <script>
       document.getElementById('declaration-form').addEventListener('submit', function(e) {
         var validationEnabled = localStorage.getItem('errorValidation') === 'on';
@@ -75,6 +63,13 @@
         }
       });
     </script>
-  </div>
-</div>
+{% endblock %}
+
+{% block formButton %}
+  {{ govukButton({
+    text: buttonText,
+    preventDoubleClick: true,
+    classes: buttonClasses,
+    type: "submit"
+  }) }}
 {% endblock %}

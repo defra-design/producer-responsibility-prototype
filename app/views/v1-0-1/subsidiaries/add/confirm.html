@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/subsidiaries/add/companies-house-number" %}
+{% set heading = "Confirm subsidiary details" %}
+{% set headingSize = "xl" %}
+{% set formAction = "nation" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/details/macro.njk" import govukDetails %}
@@ -7,18 +12,8 @@
   Confirm subsidiary details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/subsidiaries/add/companies-house-number" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Confirm subsidiary details</h1>
-
-    <div class="govuk-inset-text">
+{% block formContent %}
+<div class="govuk-inset-text">
       <p class="govuk-body"><strong>ZOOMKIND LTD</strong></p>
       <p class="govuk-body">Company number:<br>09922615</p>
       <p class="govuk-body govuk-!-margin-bottom-0">Registered address:<br>22 King Street<br>Leeds<br>West Yorkshire<br>LS27 9ER</p>
@@ -32,10 +27,4 @@
       </ul>
     {% endset %}
     {{ govukDetails({ summaryText: "These details are wrong", html: wrongHtml }) }}
-
-    <form method="post" action="nation">
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

@@ -1,17 +1,12 @@
 {% extends "layouts/v1-0-1.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/dashboard" %}
 
 {% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
 {% set schemeName = data['compliance-scheme-name'] if data['compliance-scheme-name'] else "your compliance scheme" %}
 
 {% block pageTitle %}
   Account home – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkText = "Home" %}
-    {% set backLinkUrl = "/v1-0-1/producer/dashboard" %}
-    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}

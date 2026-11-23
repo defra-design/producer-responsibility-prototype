@@ -1,4 +1,10 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "partner-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Check your uploads" %}
+{% set formAction = "/v1-0-1/submit-org-files" %}
+{% set buttonText = "Confirm and continue to view fees" %}
 
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
@@ -74,17 +80,8 @@
   {% if canSubmit and data['error-organisation-details-confirmation'] %}Error: {% endif %}Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "partner-details" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if canSubmit and data['error-organisation-details-confirmation'] %}
+{% block formContent %}
+{% if canSubmit and data['error-organisation-details-confirmation'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -95,9 +92,6 @@
         ]
       }) }}
     {% endif %}
-
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">Check your uploads</h1>
 
     {{ govukSummaryList({ rows: summaryRows }) }}
 
@@ -112,9 +106,7 @@
         <a class="govuk-link" href="/v1-0-1/producer/dashboard">Return to home</a>
       </p>
     {% else %}
-      <form action="/v1-0-1/submit-org-files" method="post" novalidate>
-
-        {{ govukWarningText({
+      {{ govukWarningText({
           text: "Your organisation may face enforcement action if the data you upload is inaccurate",
           iconFallbackText: "Warning"
         }) }}
@@ -134,13 +126,14 @@
           ]
         }) }}
 
-        {{ govukButton({
-          text: "Confirm and continue to view fees",
-          preventDoubleClick: true
-        }) }}
-      </form>
     {% endif %}
+{% endblock %}
 
-  </div>
-</div>
+{% block formButton %}
+  {% if roleSet and not isBasicTeamMember %}
+    {{ govukButton({
+      text: buttonText,
+      preventDoubleClick: true
+    }) }}
+  {% endif %}
 {% endblock %}

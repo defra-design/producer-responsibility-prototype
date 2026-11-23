@@ -1,24 +1,20 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/view" %}
+{% set obYear = data['ob-year'] or "2026" %}
+{% set heading %}Accept or reject PRNs and PERNs for {{ obYear }}{% endset %}
+{% set headingSize = "xl" %}
+{% set contentColumn = "full" %}
+{% set formAction = "/v1-0-1/obligations/check-selection" %}
+{% set buttonText = "Accept selected PRNs and PERNs" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
-{% from "govuk/components/button/macro.njk" import govukButton %}
-
-{% set obYear = data['ob-year'] or "2026" %}
 
 {% block pageTitle %}
   Accept or reject PRNs and PERNs for {{ obYear }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/view" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
-    <h1 class="govuk-heading-xl">Accept or reject PRNs and PERNs for {{ obYear }}</h1>
+{% block formContent %}
     <p class="govuk-body">Select the PRNs or PERNs you want to accept. You can also review each one by opening it and selecting 'accept' or 'reject'.</p>
 
     <div class="govuk-button-group govuk-!-margin-bottom-4" style="align-items: flex-end;">
@@ -41,8 +37,7 @@
       <a class="govuk-link" href="/v1-0-1/obligations/accept-prns">Clear filter</a>
     </div>
 
-    <form method="post" action="/v1-0-1/obligations/check-selection">
-      <table class="govuk-table">
+    <table class="govuk-table">
         <thead class="govuk-table__head">
           <tr class="govuk-table__row">
             <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select</span></th>
@@ -94,8 +89,4 @@
 
       <p class="govuk-body govuk-!-text-align-right">Showing 1 to 2 of 2</p>
 
-      {{ govukButton({ text: "Accept selected PRNs and PERNs" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

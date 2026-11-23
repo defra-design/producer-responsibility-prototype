@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/resub-how-to-pay" %}
+{% set heading = "Pay by bank transfer (BACS)" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/resub-fee-done" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
@@ -10,17 +14,8 @@
   Pay by bank transfer – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/report-packaging/resub-how-to-pay" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-l">Pay by bank transfer (BACS)</h1>
-    <p class="govuk-body">Pay <strong>{{ feeAmount }}</strong> to the Environment Agency using the details below. You must include your payment reference so we can match the payment to your account.</p>
+{% block formContent %}
+<p class="govuk-body">Pay <strong>{{ feeAmount }}</strong> to the Environment Agency using the details below. You must include your payment reference so we can match the payment to your account.</p>
 
     {{ govukSummaryList({ rows: [
       { key: { text: "Payment reference" }, value: { html: "<strong>RSB/011025/1</strong>" } },
@@ -31,10 +26,4 @@
     ] }) }}
 
     <p class="govuk-body">Payments usually take 3 working days to reach us. We will update your account when the payment is received.</p>
-
-    <form method="post" action="/v1-0-1/producer/report-packaging/resub-fee-done">
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

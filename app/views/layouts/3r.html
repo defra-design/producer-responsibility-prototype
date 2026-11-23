@@ -3,6 +3,8 @@
 {% set version = "3r" %}
 
 {% block header %}
+  <header class="govuk-template__header">
+
 
     {{ govukHeader() }}
     {{ govukServiceNavigation({
@@ -25,7 +27,7 @@
             }
           ]
     })}}
-
+  </header>
 {% endblock %}
 
 {% block pageScripts %}
@@ -47,7 +49,7 @@
   {% include "3r/includes/chatbot.njk" %}
 {% endblock %}
 
-{% block footer %}
+{% block govukFooter %}
   {% if v4ReportCreator %}
     {% include (reportCreatorViewRoot or "3r/pom/report-creator/v4") ~ "/includes/prototype-footer.njk" %}
   {% else %}

@@ -1,10 +1,13 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set backLinkHref = "/v1-0-1/registration/more-than-one-brand" %}
+{% set caption = data['reg-caption'] %}
+{% set question = "You need to upload [n] annual registration files" %}
+{% set heading = question %}
+{% set formAction = "/v1-0-1/registration/ready-to-upload-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
-{% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
-{% set question = "You need to upload [n] annual registration files" %}
 {% set needsBrand = data['more-than-one-brand'] === "yes" %}
 {% set needsPartners = data['have-partners'] === "yes" %}
 
@@ -12,17 +15,8 @@
   {% if data['error-ready-to-upload'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/registration/more-than-one-brand" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-ready-to-upload'] %}
+{% block formContent %}
+{% if data['error-ready-to-upload'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -33,9 +27,6 @@
         ]
       }) }}
     {% endif %}
-
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">{{ question }}</h1>
 
     <p class="govuk-body">From what you've told us, you'll need to upload seperate files for:</p>
     <ul class="govuk-list govuk-list--bullet">
@@ -49,15 +40,12 @@
     </ul>
     <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="https://www.gov.uk/guidance/register-for-epr-for-packaging-create-your-registration-file#templates-for-registration-details" target="_blank">Templates are available on GOV.UK  (opens in a new tab)</a> to help you structure your files correctly.</p>
 
-    <h2 class="govuk-heading-m">Are you ready to upload your files?</h2>
-
-    <form method="post" action="/v1-0-1/registration/ready-to-upload-answer" novalidate>
-      {{ govukRadios({
+    {{ govukRadios({
         name: "ready-to-upload",
         fieldset: {
           legend: {
-            text: question,
-            classes: "govuk-visually-hidden"
+            text: "Are you ready to upload your files?",
+            classes: "govuk-fieldset__legend--m"
           }
         },
         errorMessage: { text: "Select yes if you are ready to upload" } if data['error-ready-to-upload'],
@@ -74,10 +62,4 @@
           }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-
-  </div>
-</div>
 {% endblock %}

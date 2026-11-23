@@ -1,4 +1,6 @@
 {% extends "layouts/v1-0-1.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -23,12 +25,6 @@
 
 {% block pageTitle %}
   {% if yearNum < 2026 %}Your {{ complianceDoc }} record for {{ obYear }}{% else %}Manage your {{ obYear }} recycling obligations{% endif %} – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations" %}
-    {% include version ~ "/includes/before-content.njk" %}
 {% endblock %}
 
 {% block content %}

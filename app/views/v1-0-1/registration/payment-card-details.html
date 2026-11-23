@@ -1,23 +1,15 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Enter payment details" %}
+{% set formAction = "confirm-payment" %}
 
 {% block pageTitle %}
   Enter payment details – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      Enter payment details
-    </h1>
-
-    {{ govukInsetText({
+{% block formContent %}
+{{ govukInsetText({
       html: '<h2 class="govuk-heading-m">Payment summary</h2>
         <p class="govuk-body">' + data["reg-org-name"] + '<br>Application payment reference: <strong>222019EFGF</strong></p>
         <p class="govuk-body">Total amount:<br><span class="govuk-heading-m govuk-!-margin-bottom-0">£8,290.00</span></p>'
@@ -38,9 +30,7 @@
 
     <h2 class="govuk-heading-m">Enter card details</h2>
 
-    <form method="POST" action="confirm-payment">
-
-      {{ govukInput({
+    {{ govukInput({
         label: {
           text: "Card number"
         },
@@ -198,17 +188,9 @@
         value: "sam.fisher@email.com"
       }) }}
 
-      {{ govukButton({
-        text: "Continue"
-      }) }}
-
-    </form>
-
-    <p class="govuk-body">
+      <p class="govuk-body">
       <a class="govuk-link" href="how-to-pay">
         Cancel payment
       </a>
     </p>
-  </div>
-</div>
 {% endblock %}

@@ -1,4 +1,6 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set headingMode = "none" %}
 
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
@@ -6,27 +8,17 @@
   Your file cannot be processed – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = homeUrl %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
+{% block formContent %}
 {# ?advisories=none simulates a file with errors but no advisories. #}
 {% set hasAdvisories = not data['pom-no-advisories'] %}
 {% set csvFilename = '2026-packaging-data.csv' %}
 {# Number shown in the error summary (defaults to 8, override with ?errors=N). #}
 {% set errorCount = (data['sim-error-types'] or 8) | int %}
 
-
 {% include version ~ "/includes/report-period-caption.njk" %}
 <h1 class="govuk-heading-l" id="check-packaging-data-heading">File cannot be uploaded</h1>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <p class="govuk-body">The file you're trying to upload contains:</p>
+<p class="govuk-body">The file you're trying to upload contains:</p>
     <ul class="govuk-list govuk-list--bullet">
       <li>3 errors which must be fixed before you can upload your file</li>
       <li>12 warnings - data advisories that do not stop you uploading your file</li>
@@ -38,7 +30,6 @@
       <li>Check any warnings. They show where there might be a problem with the values you've entered, so should be checked.</li>
       <li><a class="govuk-link" href="{{ homeUrl }}">Return to Report packaging data</a> and upload a correct file.</li>
     </ol>
-  </div>
-</div>
-
 {% endblock %}
+
+{% block formButton %}{% endblock %}

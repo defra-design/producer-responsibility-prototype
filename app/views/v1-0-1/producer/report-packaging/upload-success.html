@@ -1,20 +1,14 @@
-{% extends "layouts/v1-0-1.html" %}
-
-{% set mainClasses = "govuk-main-wrapper--l" %}
+{% extends "layouts/form.html" %}
+{% set headingMode = "none" %}
 
 {% block pageTitle %}
   Packaging data submitted – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {{ govukPanel({
+{{ govukPanel({
       titleText: "Packaging report submitted",
       html: "July to December (2026-H2)"
     }) }}
@@ -33,6 +27,6 @@
     <p class="govuk-body">
       <a class="govuk-link" href="{{ homeUrl }}">Return to EPR home</a>
     </p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

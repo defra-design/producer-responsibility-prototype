@@ -1,6 +1,11 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/statement/about" %}
+{% set heading %}Check and submit your {{ obYear }} statement of compliance{% endset %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-1/obligations/statement/confirmation" %}
+{% set buttonText = "Confirm and submit" %}
 
-{% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
@@ -12,18 +17,9 @@
   Check and submit your {{ obYear }} statement of compliance – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/statement/about" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set met = govukTag({ text: "Met", classes: "govuk-tag--green" }) %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Check and submit your {{ obYear }} statement of compliance</h1>
-    <div class="govuk-inset-text">If anything on this page is incorrect, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</div>
+<div class="govuk-inset-text">If anything on this page is incorrect, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</div>
 
     {{ govukSummaryList({ rows: [
       { key: { text: "Compliance scheme" }, value: { text: "Hanley Compliance" } },
@@ -58,8 +54,7 @@
     </table>
 
     <h2 class="govuk-heading-l">Regulation 43</h2>
-    <form method="post" action="/v1-0-1/obligations/statement/confirmation">
-      {{ govukRadios({
+    {{ govukRadios({
         name: "reg43-complied",
         fieldset: { legend: { text: "In addition to the recycling obligations above, have you complied with all other requirements in regulation 43 of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024?", classes: "govuk-fieldset__legend--s" } },
         items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
@@ -75,10 +70,6 @@
 
       {{ govukInput({ label: { text: "Enter your full name", classes: "govuk-label--s" }, id: "full-name", name: "full-name" }) }}
       <div class="govuk-button-group">
-        {{ govukButton({ text: "Confirm and submit" }) }}
         <a class="govuk-link" href="/v1-0-1/obligations/view">Cancel</a>
       </div>
-    </form>
-  </div>
-</div>
 {% endblock %}

@@ -1,3 +1,8 @@
+{#
+  Legacy include — prefer the chrome in layouts/v1-0-1.html (phase banner,
+  language toggle, breadcrumbs, back link). Kept for any residual callers;
+  prefer setting showBackLink / backLinkHref / showBreadcrumbs on the page instead.
+#}
 {{ govukPhaseBanner({
   tag: { text: "Prototype" },
   html: versionDisplay
@@ -18,18 +23,9 @@
   }) }}
 {% endif %}
 
-<div class="govuk-!-margin-top-3" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
-  <div>
-    {% if showBackLink %}
-      {{ govukBackLink({
-        text: backLinkText if backLinkText else "Back",
-        href: backLinkUrl if backLinkUrl else "javascript:history.back()"
-      }) }}
-    {% endif %}
-  </div>
-  <div>
-    <p class="govuk-body-s govuk-!-margin-bottom-0">
-      English &nbsp; | &nbsp; <a href="#" class="govuk-link govuk-link--no-visited-state">Cymraeg</a>
-    </p>
-  </div>
-</div>
+{% if showBackLink %}
+  {{ govukBackLink({
+    text: backLinkText if backLinkText else "Back",
+    href: backLinkHref if backLinkHref else "javascript:history.back()"
+  }) }}
+{% endif %}

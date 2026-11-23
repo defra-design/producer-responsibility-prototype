@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/check-your-answers" %}
+{% set heading = "Packaging data resubmission fee due" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/pay-now-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -8,20 +12,11 @@
   {% if data['error-pay-now'] %}Error: {% endif %}Packaging data resubmission fee due – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/report-packaging/check-your-answers" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set isCso = data['reg-is-cso'] %}
 {% set feeAmount = "£512.00" if isCso else "£807.00" %}
 {% set feeDesc = "Packaging data resubmission for 1 member" if isCso else "Packaging data resubmission" %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-pay-now'] %}
+{% if data['error-pay-now'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -32,8 +27,6 @@
         ]
       }) }}
     {% endif %}
-
-    <h1 class="govuk-heading-l">Packaging data resubmission fee due</h1>
 
     <p class="govuk-body">A packaging data resubmission fee of <strong>{{ feeAmount }}</strong> is due.</p>
     <p class="govuk-body">Resubmission fees are calculated from the information you have supplied.</p>
@@ -75,8 +68,7 @@
       </tbody>
     </table>
 
-    <form method="post" action="/v1-0-1/producer/report-packaging/pay-now-answer" novalidate>
-      {{ govukRadios({
+    {{ govukRadios({
         name: "pay-now",
         fieldset: {
           legend: {
@@ -98,9 +90,4 @@
           }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

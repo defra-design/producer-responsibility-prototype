@@ -1,24 +1,17 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set heading = "File not uploaded" %}
 
 {% block pageTitle %}
   File not submitted – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = false %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard-minimal" %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {% include version ~ "/includes/report-period-caption.njk" %}
-    <h1 class="govuk-heading-l">File not uploaded</h1>
-
+{% include version ~ "/includes/report-period-caption.njk" %}
     <p class="govuk-body">Your packaging data has not been uploaded to the regulator.</p>
     <p class="govuk-body"><a class="govuk-link" href="{{ dashboardUrl }}">Return to Report packaging data</a> to upload your file.</p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,23 +1,18 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/pay-form" %}
 
 {% block pageTitle %}
   {% if data.howToPayError %}Error: {% endif %}How to pay your registration fee – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
+{% block formContent %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data.howToPayError %}
+{% if data.howToPayError %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -28,11 +23,7 @@
         ]
       }) }}
     {% endif %}
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-
-    <form action="/v1-0-1/pay-form" method="post" novalidate>
-
-        {{ govukRadios({
+    {{ govukRadios({
           name: "howToPay",
           errorMessage: { text: "Select how you want to pay your registration fee" } if data.howToPayError,
           fieldset: {
@@ -58,11 +49,4 @@
             }
           ]
         }) }}
-
-        {{ govukButton({
-          text: "Continue"
-        }) }}
-      </form>
-    </div>
-  </div>
 {% endblock %}

@@ -1,24 +1,18 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload" %}
+{% set headingMode = "none" %}
 
 {% block pageTitle %}
   Organisation details uploaded – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "resubmit-upload" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {{ govukNotificationBanner({
+{{ govukNotificationBanner({
       type: "success",
       html: '<h3 class="govuk-notification-banner__heading">Organisation details uploaded</h3><p class="govuk-body">orgdetails1.csv</p>'
     }) }}
@@ -38,6 +32,6 @@
     }) }}
 
     <p class="govuk-body"><a class="govuk-link" href="{{ dashboardUrl }}">Return to the dashboard</a></p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

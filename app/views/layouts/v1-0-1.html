@@ -1,6 +1,15 @@
 {% extends "layouts/main.html" %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% from "components/heading/macro.njk" import appHeading %}
+
 {% set bodyClasses = "v1-0-1" %}
 {% set version = "v1-0-1" %}
+{# Same main element as epr-packaging-submit-frontend page.njk.
+   govuk-main-wrapper stays (the template always adds it); app-main-wrapper
+   replaces its 40px tablet padding. See application.scss. #}
+{% set mainClasses = "app-main-wrapper" %}
 {% set versionDisplay = version | replace("-", ".") %}
 
 {# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup #}
@@ -9,6 +18,18 @@
 {% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal"] else homeDashboardBase %}
 
 {% block header %}
+  <header class="govuk-template__header">
+
+  {# Sign out sits in slots.end, aligned inline, matching epr-packaging-submit-frontend main.njk. #}
+  {% set signOutHtml %}
+    <ul class="govuk-service-navigation__list">
+      <li class="govuk-service-navigation__item">
+        <a class="govuk-service-navigation__link" href="/v1-0-1">
+          Sign out
+        </a>
+      </li>
+    </ul>
+  {% endset %}
 
   {{ govukHeader() }}
   {{ govukServiceNavigation({
@@ -21,13 +42,58 @@
       },
       {
         href: "#",
-        text: "Manage account"
-      },
-      {
-        href: "/v1-0-1",
-        text: "Sign out"
+        text: "Manage Account"
       }
-    ]
+    ],
+    slots: {
+      end: {
+        html: signOutHtml,
+        align: "inline"
+      }
+    }
+  }) }}
+  </header>
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: versionDisplay
   }) }}
 
+  <nav class="wce-language-toggle" aria-label="Language toggle">
+    <ul class="wce-language-toggle__list">
+      <li class="wce-language-toggle__list-item" aria-current="true">
+        English
+      </li>
+      <li class="wce-language-toggle__list-item">
+        <a href="#" hreflang="cy" lang="cy" rel="alternate" class="govuk-link">Cymraeg</a>
+      </li>
+    </ul>
+  </nav>
+
+  {% if showBreadcrumbs or data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
+    {% if data['pom-landing-breadcrumb'] %}
+      {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
+    {% elif data['reg-landing-breadcrumb'] %}
+      {% set crumbSecond = data['reg-hub-title'] %}
+    {% endif %}
+    {% if breadcrumbs and breadcrumbs.length %}
+      {{ govukBreadcrumbs({ items: breadcrumbs }) }}
+    {% elif crumbSecond %}
+      {{ govukBreadcrumbs({
+        items: [
+          { text: "Packaging EPR", href: homeUrl },
+          { text: crumbSecond }
+        ]
+      }) }}
+    {% endif %}
+  {% endif %}
+
+  {% if showBackLink %}
+    {{ govukBackLink({
+      text: backLinkText if backLinkText else "Back",
+      href: backLinkHref if backLinkHref else "javascript:history.back()"
+    }) }}
+  {% endif %}
 {% endblock %}

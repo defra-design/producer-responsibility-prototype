@@ -1,4 +1,6 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
 
@@ -6,16 +8,8 @@
   Member removed – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = false %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {{ govukPanel({
+{% block formContent %}
+{{ govukPanel({
       titleText: "Member removed",
       html: member.name + " has been removed"
     }) }}
@@ -28,7 +22,6 @@
     <p class="govuk-body">
       <a class="govuk-link" href="/v1-0-1/compliance-scheme/dashboard">Go to account home</a>
     </p>
-
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

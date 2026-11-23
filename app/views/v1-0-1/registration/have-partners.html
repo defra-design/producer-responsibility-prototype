@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/registration/scheme-reg-details" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/registration/have-partners-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -10,17 +15,8 @@
   {% if data['error-have-partners'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/registration/scheme-reg-details" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-have-partners'] %}
+{% block formContent %}
+{% if data['error-have-partners'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -32,10 +28,7 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-
-    <form method="post" action="/v1-0-1/registration/have-partners-answer" novalidate>
-      {{ govukRadios({
+    {{ govukRadios({
         name: "have-partners",
         fieldset: {
           legend: {
@@ -69,10 +62,4 @@
 }) %}
   Any organisation that is legally set up and registered as a partnership. It does not include organisations you work with, such as, business or commerical partners, suppliers, joint ventures or other organisations in your supply chain.
 {% endcall %}{% from "govuk/components/details/macro.njk" import govukDetails %}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-
-  </div>
-</div>
 {% endblock %}

@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/subsidiaries" %}
+{% set headingMode = "legend" %}
+{% set formAction = "confirm" %}
 
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -7,17 +11,8 @@
   What is the Companies House number of the organisation? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/subsidiaries" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="confirm">
-      {{ govukInput({
+{% block formContent %}
+{{ govukInput({
         label: {
           text: "What is the Companies House number of the organisation?",
           isPageHeading: true,
@@ -30,9 +25,4 @@
       }) }}
 
       <p class="govuk-body"><a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">Find Companies House number (opens in a new tab)</a></p>
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
 {% endblock %}

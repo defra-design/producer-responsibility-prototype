@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/check-packaging-data-error" %}
+{% set heading = "Packaging data advisories" %}
+{% set contentColumn = "full" %}
 
 {% set packagingAdvisoriesAll = [
   { message: 'Reported material weight exceeds the small producer threshold', column: 'packaging_material_weight', rowCount: 19, rows: '332, 1890, 4201', summary: 'Check your total reported weight', answer: 'If the weight is correct, you will need to update your registration details. If it is wrong, correct the weights in your file before you reupload.' },
@@ -17,14 +21,7 @@
   Packaging data advisories – {{ serviceName }} – GOV.UK
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/producer/report-packaging/check-packaging-data-error" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
+{% block formContent %}
 {% from "3r/includes/ai-alert.njk" import aiAlert %}
 {% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
@@ -78,10 +75,7 @@
   } %}
 {% endif %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {% include version ~ "/includes/report-period-caption.njk" %}
-    <h1 class="govuk-heading-l">Packaging data advisories</h1>
+{% include version ~ "/includes/report-period-caption.njk" %}
     <dl class="govuk-summary-list">
       <div class="govuk-summary-list__row">
         <dt class="govuk-summary-list__key">File name</dt>
@@ -98,11 +92,7 @@
         <dd class="govuk-summary-list__value">John Smith</dd>
       </div>
     </dl>
-  </div>
-</div>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-full">
     <p class="govuk-body">You can download the error file below for the full details of every advisory, including all the rows affected. This single file covers both errors and advisories.</p>
 
     {% if totalAdvisories > pageSize %}
@@ -142,7 +132,4 @@
     <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download error file (CSV)</a></p>
 
     <p class="govuk-body"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-packaging-data-error">Back to check your packaging data</a></p>
-  </div>
-</div>
-
 {% endblock %}

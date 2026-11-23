@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/obligations/accept-prns" %}
+{% set heading = "Packaging recycling note" %}
+{% set headingSize = "xl" %}
+{% set buttonText = "Accept this PRN" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -8,18 +13,8 @@
   Packaging recycling note – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/obligations/accept-prns" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <p class="govuk-caption-m">Environment Agency · NIEA · SEPA · Natural Resources Wales</p>
-    <h1 class="govuk-heading-xl">Packaging recycling note</h1>
-
+{% block formContent %}
+<p class="govuk-caption-m">Environment Agency · NIEA · SEPA · Natural Resources Wales</p>
     <div class="govuk-inset-text">
       <p class="govuk-body"><strong>PRN number: DWPRN202612</strong></p>
       <p class="govuk-body"><strong>Year of issue: 2026</strong></p>
@@ -56,6 +51,6 @@
       {{ govukButton({ text: "Reject this PRN", classes: "govuk-button--warning", href: "#" }) }}
     </div>
     <p class="govuk-body"><a class="govuk-link" href="#">Download this awaiting acceptance PRN as a PDF</a></p>
-  </div>
-</div>
 {% endblock %}
+
+{% block formButton %}{% endblock %}

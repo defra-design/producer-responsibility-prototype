@@ -1,4 +1,8 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/report-packaging/start" %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/confirm-period-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -21,17 +25,8 @@
   {% if data['error-confirm-report-period'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/producer/report-packaging/start" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-confirm-report-period'] %}
+{% block formContent %}
+{% if data['error-confirm-report-period'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -45,8 +40,7 @@
 
     {% include version ~ "/includes/report-period-caption.njk" %}
 
-    <form method="post" action="/v1-0-1/producer/report-packaging/confirm-period-answer">
-      {{ govukRadios({
+    {{ govukRadios({
         name: "confirm-report-period",
         fieldset: {
           legend: {
@@ -69,10 +63,4 @@
           }
         ]
       }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-
-  </div>
-</div>
 {% endblock %}

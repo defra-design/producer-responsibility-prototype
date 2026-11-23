@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/compliance-scheme/using" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/producer/compliance-scheme/name" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -8,13 +13,7 @@
   What is the name of the compliance scheme you’re using? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/compliance-scheme/using" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set schemes = [
   "Beyondly", "Beyondly (NIEA)", "Biffpack", "BiffPack (NIEA)",
   "Co2 Compliance (NIEA)", "Co2 Compliance (SEPA)", "Comply with Clarity", "Comply with Clarity (NIEA)",
@@ -36,21 +35,13 @@
   <p class="govuk-body">You must work with a compliance scheme that’s on the public register.</p>
 {% endset %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="/v1-0-1/producer/compliance-scheme/name">
-      {{ govukRadios({
-        name: "compliance-scheme-name",
-        fieldset: {
-          legend: { text: "What is the name of the compliance scheme you’re using?", isPageHeading: true, classes: "govuk-fieldset__legend--xl" }
-        },
-        items: items
-      }) }}
+{{ govukRadios({
+  name: "compliance-scheme-name",
+  fieldset: {
+    legend: { text: "What is the name of the compliance scheme you’re using?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+  },
+  items: items
+}) }}
 
-      {{ govukDetails({ summaryText: "My compliance scheme is not listed", html: notListedHtml }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
+{{ govukDetails({ summaryText: "My compliance scheme is not listed", html: notListedHtml }) }}
 {% endblock %}

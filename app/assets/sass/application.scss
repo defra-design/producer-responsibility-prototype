@@ -5,6 +5,78 @@
 
 // Add extra styles here
 
+// Main content spacing from epr-packaging-submit-frontend .app-main-wrapper.
+// Overrides .govuk-main-wrapper (20px, then 40px from tablet).
+body.v1-0-1 .govuk-main-wrapper {
+  padding-top: govuk-spacing(4);
+  padding-bottom: govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    padding-top: govuk-spacing(4);
+    padding-bottom: govuk-spacing(3);
+  }
+}
+
+// appHeading — matches epr-packaging-submit-frontend heading component
+.app-heading {
+  margin-bottom: govuk-spacing(4);
+
+  // Match govuk-grid-column-two-thirds width without using a floated
+  // grid column (floats interact badly with the language toggle).
+  // Used when the heading sits in the full-width main, as on hub pages.
+  @include govuk-media-query($from: tablet) {
+    max-width: govuk-grid-width(two-thirds);
+  }
+}
+
+// Form pages already place the heading inside a grid column. The max-width
+// above would shrink it to two-thirds of that column, narrower than the fields.
+.govuk-grid-column-two-thirds .app-heading,
+.govuk-grid-column-full .app-heading {
+  max-width: none;
+}
+
+.app-heading-secondary-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.app-heading-entities {
+  display: flex;
+  margin-top: govuk-spacing(2);
+  margin-bottom: govuk-spacing(4);
+}
+
+// Language toggle — matches epr-packaging-submit-frontend (wce prefix)
+.wce-language-toggle {
+  @include govuk-font($size: 16);
+}
+
+.wce-language-toggle__list {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding: 0;
+  float: right;
+  text-align: right;
+  list-style-type: none;
+}
+
+.wce-language-toggle__list-item {
+  display: inline-block;
+
+  &:first-child::after {
+    content: "";
+    display: inline-block;
+    position: relative;
+    top: 0.1875em;
+    height: 1em;
+    margin-right: govuk-spacing(1);
+    margin-left: govuk-spacing(1);
+    border-right: 1px solid govuk-colour("black");
+  }
+}
+
 // The JS-enhanced file upload (drop zone) has no error variant in the Design System,
 // so inside an error form group only the left bar + message turn red. Give the upload
 // button's dashed border the error colour so the whole upload field reads as an error.
@@ -68,22 +140,31 @@
     padding: 1.5em;
 }
 
-.govuk-header {
-  background-color: #000000;
-}
-
-// Regulator layout: old black GOV.UK header (per screenshot)
-// Single dark bar with white crown + GOV.UK + service name, thin blue line underneath
-body.regulator-layout .govuk-header {
+// Regulator layout: black GOV.UK bar with the service name beside it.
+// Frontend 6 puts the service name in service navigation, under the logo bar.
+body.regulator-layout .govuk-template__header {
   background-color: #0b0c0c;
   border-bottom: 4px solid #1d70b8;
+}
 
+body.regulator-layout .govuk-header,
+body.regulator-layout .govuk-service-navigation {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+body.regulator-layout .govuk-service-navigation {
+  // Frontend 6 link mixins read this custom property (higher specificity
+  // than a plain colour on .govuk-service-navigation__link).
+  --govuk-text-colour: #ffffff;
+}
+
+body.regulator-layout .govuk-header {
   .govuk-header__container {
     border-bottom: 0;
   }
 
-  // Logo: white crown and GOV.UK text on dark (no separate blue block)
-  .govuk-header__link--homepage,
+  .govuk-header__homepage-link,
   .govuk-header__logo a {
     color: #ffffff;
     padding: 0;
@@ -103,51 +184,48 @@ body.regulator-layout .govuk-header {
     }
   }
 
-  // Crown and GOV.UK text white
-  .govuk-header__link--homepage .govuk-header__logotype,
+  .govuk-header__homepage-link .govuk-header__logotype,
   .govuk-header__logo .govuk-header__logotype,
-  .govuk-header__link--homepage svg,
+  .govuk-header__homepage-link svg,
   .govuk-header__logo svg {
     fill: #ffffff;
   }
+}
 
-  .govuk-header__link--homepage,
-  .govuk-header__logo {
+body.regulator-layout .govuk-service-navigation__service-name,
+body.regulator-layout .govuk-service-navigation__service-name .govuk-service-navigation__link,
+body.regulator-layout .govuk-service-navigation__link,
+body.regulator-layout .govuk-service-navigation__text {
+  color: #ffffff;
+
+  &:hover {
     color: #ffffff;
   }
 
-  .govuk-header__link--service-name {
-    color: #ffffff;
-  }
-
-  .govuk-header__navigation-item a {
-    color: #ffffff;
-
-    &:hover {
-      text-decoration: underline;
-    }
-
-    &:focus {
-      color: #0b0c0c;
-    }
+  &:focus {
+    color: #0b0c0c;
+    background-color: #ffdd00;
   }
 }
 
-// 3r layout: push last service nav item (language toggle) to the right
-.govuk-service-navigation__container {
-  display: flex;
-  width: 100%;
-}
-.govuk-service-navigation__wrapper {
-  flex: 1;
-}
-.govuk-service-navigation__list {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-}
-.app-service-nav__item--end {
-  margin-left: auto;
+// 3r layout: push last service nav item (language toggle) to the right.
+// Scoped so it does not override Frontend 6 inline end slots on other layouts.
+body[class~="3r"] {
+  .govuk-service-navigation__container {
+    display: flex;
+    width: 100%;
+  }
+  .govuk-service-navigation__wrapper {
+    flex: 1;
+  }
+  .govuk-service-navigation__list {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .app-service-nav__item--end {
+    margin-left: auto;
+  }
 }
 
 // Dashboard registration / packaging task tables — shared column widths so
@@ -496,13 +574,14 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   }
 }
 
-// Prevent summary list actions from wrapping
-.govuk-summary-list__actions-list {
+// Prevent summary list actions from wrapping.
+// v1-0-1 keeps the Design System 20% actions column used by
+// epr-packaging-submit-frontend.
+body:not(.v1-0-1) .govuk-summary-list__actions-list {
   white-space: nowrap;
 }
 
-// Remove width constraint from summary list actions column
-.govuk-summary-list__actions {
+body:not(.v1-0-1) .govuk-summary-list__actions {
   width: auto;
 }
 
@@ -897,8 +976,10 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   white-space: nowrap;
 }
 
-/* 40px spacing above each h2 section heading */
-.govuk-main-wrapper h2.govuk-heading-l {
+/* 40px spacing above each h2 section heading.
+   Not applied on v1-0-1: epr-packaging-submit-frontend uses Design System
+   heading margins (no extra margin-top on h2). */
+body:not(.v1-0-1) .govuk-main-wrapper h2.govuk-heading-l {
   margin-top: 40px;
 }
 
@@ -909,7 +990,7 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 
 /* Packaging item explanation diagrams (report-creator v4 start) */
 .app-diagram-wrap {
-  background: govuk-colour("light-grey");
+  background: govuk-colour("black", $variant: "tint-95");
   padding: govuk-spacing(6) govuk-spacing(3);
   margin-top: govuk-spacing(3);
   margin-bottom: govuk-spacing(3);

@@ -288,6 +288,15 @@ router.post('/producer/report-packaging/packaging-report-upload-answer', functio
   return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
 })
 
+// No-advisories uploads skip the warnings summary (there is no regulator comments step).
+router.get('/producer/report-packaging/summary-of-uploads', function (request, response, next) {
+  if (request.query.clean === '1') {
+    request.session.data['pom-summary-clean'] = true
+    return response.redirect('/' + version + '/producer/report-packaging/check-your-answers')
+  }
+  next()
+})
+
 router.post('/producer/report-packaging/summary-of-uploads-answer', function (request, response) {
   const data = request.session.data
   // On a file with warnings the user chooses: continue (yes), or leave without submitting (no).

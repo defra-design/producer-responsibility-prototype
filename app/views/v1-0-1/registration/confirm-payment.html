@@ -1,23 +1,16 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Confirm your payment" %}
+{% set formAction = "payment-success" %}
+{% set buttonText = "Confirm payment" %}
 
 {% block pageTitle %}
   Confirm your payment – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-    <h1 class="govuk-heading-l">
-      Confirm your payment
-    </h1>
-    <div class="govuk-inset-text">
+{% block formContent %}
+<div class="govuk-inset-text">
       <h2 class="govuk-heading-m">Payment summary</h2>
       <p class="govuk-body">
         {{ data['reg-org-name'] }} <br>Application reference: <strong>222019EFGF</strong>
@@ -58,19 +51,8 @@
         </dd>
       </div>
     </dl>
-    <form method="POST" action="payment-success">
-      <input type="hidden" name="answers-checked" value="true">
-      <button class="govuk-button" data-module="govuk-button">
-        Confirm payment
-      </button>
-      <br>
-      <p class="govuk-body">
-        <a href="how-to-pay">
-          Cancel payment
-        </a>
-      </p>
-    </form>
-  </div>
-</div>
-
+<input type="hidden" name="answers-checked" value="true">
+<p class="govuk-body">
+  <a href="how-to-pay">Cancel payment</a>
+</p>
 {% endblock %}

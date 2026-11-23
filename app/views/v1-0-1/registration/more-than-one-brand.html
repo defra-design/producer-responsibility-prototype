@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/registration/have-partners" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/registration/more-than-one-brand-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -11,17 +16,8 @@
   {% if data['error-more-than-one-brand'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-  {% set showBackLink = true %}
-  {% set backLinkUrl = "/v1-0-1/registration/have-partners" %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-
-    {% if data['error-more-than-one-brand'] %}
+{% block formContent %}
+{% if data['error-more-than-one-brand'] %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
         errorList: [
@@ -33,10 +29,7 @@
       }) }}
     {% endif %}
 
-    <span class="govuk-caption-l">{{ data['reg-caption'] }}</span>
-
-    <form method="post" action="/v1-0-1/registration/more-than-one-brand-answer" novalidate>
-      {{ govukRadios({
+    {{ govukRadios({
         name: "more-than-one-brand",
         fieldset: {
           legend: {
@@ -68,10 +61,4 @@
       }) %}
         Filled packaging is packaging that contains goods when you supply it, for example a bottle of shampoo or a box of cereal.
       {% endcall %}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-
-  </div>
-</div>
 {% endblock %}

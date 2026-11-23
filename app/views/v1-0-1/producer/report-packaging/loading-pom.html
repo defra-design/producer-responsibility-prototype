@@ -1,27 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set heading = "Uploading packaging data" %}
 
 {% block pageTitle %}
   Uploading packaging data – {{ serviceName }} – GOV.UK Prototype Kit
-{% endblock %}
-
-{% block beforeContent %}
-  {% set showBackLink = false %}
-  {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    {% include version ~ "/includes/report-period-caption.njk" %}
-    <h1 class="govuk-heading-l">Uploading packaging data</h1>
-    <p class="govuk-body">This will take a few seconds.</p>
-    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
-    <p>
-      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
-    </p>
-  </div>
-</div>
-
 {% endblock %}
 
 {% block scripts %}
@@ -32,5 +14,13 @@
   <script src="/public/javascripts/v1-0-1-loading-pom.js"></script>
 {% endblock %}
 
+{% block formContent %}
+{% include version ~ "/includes/report-period-caption.njk" %}
+    <p class="govuk-body">This will take a few seconds.</p>
+    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
+    <p>
+      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
+    </p>
+{% endblock %}
 
-
+{% block formButton %}{% endblock %}

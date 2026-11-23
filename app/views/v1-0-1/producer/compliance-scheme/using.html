@@ -1,4 +1,9 @@
-{% extends "layouts/v1-0-1.html" %}
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-1/producer/dashboard" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-1/producer/compliance-scheme/using" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
@@ -8,13 +13,7 @@
   Are you using a compliance scheme? – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
-{% block beforeContent %}
-    {% set showBackLink = true %}
-    {% set backLinkUrl = "/v1-0-1/producer/dashboard" %}
-    {% include version ~ "/includes/before-content.njk" %}
-{% endblock %}
-
-{% block content %}
+{% block formContent %}
 {% set whatHtml %}
   <p class="govuk-body">Compliance schemes are third parties that help organisations meet the EPR for packaging requirements.</p>
   <p class="govuk-body">Compliance schemes can:</p>
@@ -27,24 +26,16 @@
   <p class="govuk-body">A compliance scheme cannot pay your waste management fee.</p>
 {% endset %}
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="/v1-0-1/producer/compliance-scheme/using">
-      {{ govukRadios({
-        name: "using-cs-choice",
-        fieldset: {
-          legend: { text: "Are you using a compliance scheme?", isPageHeading: true, classes: "govuk-fieldset__legend--xl" }
-        },
-        items: [
-          { value: "yes", text: "Yes", checked: true if data['using-cs-choice'] === "yes" },
-          { value: "no", text: "No", checked: true if data['using-cs-choice'] === "no" }
-        ]
-      }) }}
+{{ govukRadios({
+  name: "using-cs-choice",
+  fieldset: {
+    legend: { text: "Are you using a compliance scheme?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+  },
+  items: [
+    { value: "yes", text: "Yes", checked: true if data['using-cs-choice'] === "yes" },
+    { value: "no", text: "No", checked: true if data['using-cs-choice'] === "no" }
+  ]
+}) }}
 
-      {{ govukDetails({ summaryText: "What is a compliance scheme?", html: whatHtml }) }}
-
-      {{ govukButton({ text: "Continue" }) }}
-    </form>
-  </div>
-</div>
+{{ govukDetails({ summaryText: "What is a compliance scheme?", html: whatHtml }) }}
 {% endblock %}
