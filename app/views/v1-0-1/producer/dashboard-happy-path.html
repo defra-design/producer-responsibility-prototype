@@ -149,7 +149,7 @@
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit packaging data</a>
             {% elif p.submitted or p.id in submittedPeriods %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
             {% elif p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}
