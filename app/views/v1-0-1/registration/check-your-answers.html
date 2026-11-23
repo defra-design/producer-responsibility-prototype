@@ -115,7 +115,7 @@
       <form action="/v1-0-1/submit-org-files" method="post" novalidate>
 
         {{ govukWarningText({
-          text: "Your organisation may face enforcement action if the data you submit is inaccurate",
+          text: "Your organisation may face enforcement action if the data you upload is inaccurate",
           iconFallbackText: "Warning"
         }) }}
 
@@ -123,12 +123,12 @@
           name: "organisation-details-confirmation",
           idPrefix: "organisation-details-confirmation",
           errorMessage: {
-            text: "Confirm that the data you are submitting is accurate"
+            text: "Confirm that the data you are uploading is accurate"
           } if data['error-organisation-details-confirmation'] else false,
           items: [
             {
               value: "confirmed",
-              text: "The data I have uploaded is accurate to the best of my knowledge.",
+              text: "The data I am uploading is accurate to the best of my knowledge.",
               checked: data['organisation-details-confirmation'] === "confirmed"
             }
           ]
