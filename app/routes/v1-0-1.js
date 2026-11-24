@@ -399,6 +399,7 @@ router.post('/producer/report-packaging/resub-pay-form', function (request, resp
   const m = request.session.data['resub-pay-method']
   if (m === 'bank-transfer') { return response.redirect(base + 'resub-pay-bank') }
   if (m === 'cheque') { return response.redirect(base + 'resub-pay-cheque') }
+  if (m === 'phone') { return response.redirect(base + 'resub-pay-phone') }
   return response.redirect(base + 'resub-pay-card')
 })
 
