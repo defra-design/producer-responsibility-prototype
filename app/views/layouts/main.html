@@ -4,17 +4,12 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
-{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-{% block header %}
-  <header class="govuk-template__header">
-
-
-    {{ govukHeader() }}
-    <!--{{ govukServiceNavigation({
-        serviceName: serviceName
-    })}}-->
-
-    {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
-  </header>
+{# Leave header to GOV.UK Frontend so <header class="govuk-template__header"> stays.
+   The kit sets serviceName globally; an empty service-navigation block keeps
+   journeys that do not supply their own bar crown-only. #}
+{% block govukHeader %}
+  {{ govukHeader() }}
 {% endblock %}
+
+{% block govukServiceNavigation %}{% endblock %}

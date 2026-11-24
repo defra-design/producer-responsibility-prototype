@@ -17,21 +17,22 @@
 {% set homePageVariant = data['home-page-variant'] %}
 {% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal"] else homeDashboardBase %}
 
-{% block header %}
-  <header class="govuk-template__header">
+{# Sign out sits in slots.end, aligned inline, matching epr-packaging-submit-frontend main.njk. #}
+{% set signOutHtml %}
+  <ul class="govuk-service-navigation__list">
+    <li class="govuk-service-navigation__item">
+      <a class="govuk-service-navigation__link" href="/v1-0-1">
+        Sign out
+      </a>
+    </li>
+  </ul>
+{% endset %}
 
-  {# Sign out sits in slots.end, aligned inline, matching epr-packaging-submit-frontend main.njk. #}
-  {% set signOutHtml %}
-    <ul class="govuk-service-navigation__list">
-      <li class="govuk-service-navigation__item">
-        <a class="govuk-service-navigation__link" href="/v1-0-1">
-          Sign out
-        </a>
-      </li>
-    </ul>
-  {% endset %}
-
+{% block govukHeader %}
   {{ govukHeader() }}
+{% endblock %}
+
+{% block govukServiceNavigation %}
   {{ govukServiceNavigation({
     serviceName: "Report packaging data",
     serviceUrl: homeUrl,
@@ -52,15 +53,16 @@
       }
     }
   }) }}
-  </header>
 {% endblock %}
 
-{% block beforeContent %}
+{% block headerEnd %}
   {{ govukPhaseBanner({
     tag: { text: "Prototype" },
     html: versionDisplay
   }) }}
+{% endblock %}
 
+{% block beforeContent %}
   <nav class="wce-language-toggle" aria-label="Language toggle">
     <ul class="wce-language-toggle__list">
       <li class="wce-language-toggle__list-item" aria-current="true">
