@@ -2,7 +2,6 @@
 {% set showBackLink = true %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
-{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
 
 {% block pageTitle %}
   Account home – {{ serviceName }} – GOV.UK Prototype Kit
@@ -20,9 +19,7 @@
 {% set awaitingPaymentPeriod = data['report-period'] or pomStatusPeriod %}
 {% set registrationYears = [
   { year: "2028", deadline: "1 October 2027", status: "not-started", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2028" },
-  { year: "2027", deadline: "1 October 2026", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
-  { year: "2026", deadline: "1 October 2025", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" },
-  { year: "2025", deadline: "1 October 2024", status: "completed", href: "#" }
+  { year: "2026", deadline: "1 October 2025", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" }
 ] %}
 {% if isSmallProducer %}
   {# Small producers report whole calendar years; deadline is 1 April the following year #}
@@ -39,7 +36,6 @@
     { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true, submitted: true }
   ] %}
 {% endif %}
-{% set anyDeadlinePassed = packagingPeriods | selectattr('deadlinePassed') | list | length > 0 %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
