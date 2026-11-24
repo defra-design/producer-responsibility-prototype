@@ -3,6 +3,7 @@
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
 
 {% block pageTitle %}
   {% if data['error-user-type'] or data['error-user-role'] %}Error: {% endif %}Prototype setup – {{ serviceName }} – GOV.UK Prototype Kit
@@ -29,7 +30,36 @@
     <h1 class="govuk-heading-l">Prototype setup</h1>
     <p class="govuk-body">This sets up the journey for your organisation type and role.</p>
 
-    <form method="post" action="/v1-0-1/setup" novalidate>
+    <h2 class="govuk-heading-m">Report packaging data state</h2>
+    <p class="govuk-body">Opens the happy path account home with the chosen state for the current reporting period (2025 for small producers; January to June 2026 for large producers).</p>
+
+    {{ govukTaskList({
+      idPrefix: "report-packaging-state",
+      items: [
+        {
+          title: { text: "Deadline passed, no submission yet" },
+          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=deadline-passed">View</a>' }
+        },
+        {
+          title: { text: "Awaiting payment" },
+          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=awaiting-payment">View</a>' }
+        },
+        {
+          title: { text: "Rejected by regulator (resubmission not required)" },
+          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=rejected-no-resubmit">View</a>' }
+        },
+        {
+          title: { text: "Rejected by regulator (resubmission required)" },
+          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=rejected-resubmit">View</a>' }
+        },
+        {
+          title: { text: "Approved by regulator" },
+          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=approved">View</a>' }
+        }
+      ]
+    }) }}
+
+    <form method="post" action="/v1-0-1/setup" novalidate class="govuk-!-margin-top-8">
 
       {{ govukRadios({
         idPrefix: "organisation",
@@ -52,7 +82,7 @@
             value: "large-producer",
             text: "Large producer",
             hint: { text: "An organisation that supplies or imports packaging at or above the large producer thresholds." },
-            checked: true if data['organisation'] === "large-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "large")
+            checked: true if data['organisation'] === "large-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "large") or (not data['organisation'] and not data['user-type'])
           },
           {
             value: "compliance-scheme",
@@ -87,36 +117,7 @@
           {
             value: "approved-person",
             text: "Approved person",
-            checked: true if data['user-role'] === "approved-person"
-          }
-        ]
-      }) }}
-
-      {{ govukRadios({
-        idPrefix: "pom-status",
-        name: "pom-status",
-        fieldset: {
-          legend: {
-            text: "Packaging data submission status",
-            classes: "govuk-fieldset__legend--m"
-          }
-        },
-        hint: { text: "Sets the regulator response shown for the 2025 packaging data submission (January to December for small producers; July to December for large producers)." },
-        items: [
-          {
-            value: "none",
-            text: "No submission yet",
-            checked: true if (data['pom-status'] === "none" or not data['pom-status'])
-          },
-          {
-            value: "accepted",
-            text: "Submission accepted by regulator",
-            checked: true if data['pom-status'] === "accepted"
-          },
-          {
-            value: "rejected",
-            text: "Submission rejected by regulator",
-            checked: true if data['pom-status'] === "rejected"
+            checked: true if data['user-role'] === "approved-person" or not data['user-role']
           }
         ]
       }) }}

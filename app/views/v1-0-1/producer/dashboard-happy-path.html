@@ -14,9 +14,10 @@
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% set pomStatus = data['pom-status'] %}
-{% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
+{% set pomStatusPeriod = data['pom-status-period'] or "2027-H1" %}
 {% set awaitingPayment = data['packaging-data-awaiting-payment'] %}
 {% set awaitingPaymentPeriod = data['report-period'] or pomStatusPeriod %}
+{% set resubmissionRequired = data['pom-resubmission-required'] != "no" %}
 {% set registrationYears = [
   { year: "2028", deadline: "1 October 2027", status: "not-started", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2028" },
   { year: "2026", deadline: "1 October 2025", status: "completed", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" }
@@ -141,7 +142,11 @@
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update</a>
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit packaging data</a>
+              {% if resubmissionRequired %}
+                <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit packaging data</a>
+              {% else %}
+                <a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update</a>
+              {% endif %}
             {% elif p.submitted or p.id in submittedPeriods %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
             {% elif p.canStart %}

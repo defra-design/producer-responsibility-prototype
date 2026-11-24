@@ -87,10 +87,10 @@ router.use(function (request, response, next) {
   set('is-small-producer', isSmallProducer)
   set('reg-size-label', sizeLabel)
   set('reg-caption', sizeLabel + ' ' + regYear + ' registration')
-  // Regulator accepted/rejected status applies to the 2025 submission: full year for
-  // small producers, July–December for large producers / schemes.
-  set('pom-status-period', isSmallProducer ? '2025-P0' : '2026-H2')
-  set('pom-status-period-label', isSmallProducer ? 'January to December 2025' : 'July to December 2025')
+  // Regulator / packaging-task status applies to the current deadline-passed period:
+  // full 2025 year for small producers; January–June 2026 (H1) for large producers / schemes.
+  set('pom-status-period', isSmallProducer ? '2025-P0' : '2027-H1')
+  set('pom-status-period-label', isSmallProducer ? 'January to December 2025' : 'January to June 2026')
   // Hub / wording differences between the two journeys
   set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
@@ -141,11 +141,54 @@ router.use(function (request, response, next) {
   if (request.query.updated === '1') { data['resub-updated'] = true }
   set('resub-updated', data['resub-updated'] === true)
 
+  // Setup task-list links: ?report-packaging-state=… must update session AND locals
+  // before render (the kit snapshots locals earlier; session-only writes show on reload).
+  const reportPackagingState = request.query['report-packaging-state']
+  if (reportPackagingState) {
+    const clear = function (key) {
+      delete data[key]
+      delete response.locals.data[key]
+    }
+    set('home-page-variant', 'happy-path')
+    clear('packaging-data-awaiting-payment')
+    clear('pom-resubmission-required')
+
+    if (reportPackagingState === 'deadline-passed') {
+      set('pom-status', 'none')
+    } else if (reportPackagingState === 'awaiting-payment') {
+      set('pom-status', 'none')
+      set('packaging-data-awaiting-payment', true)
+      set('report-period', data['pom-status-period'] || data['report-period'])
+    } else if (reportPackagingState === 'rejected-no-resubmit') {
+      set('pom-status', 'rejected')
+      set('pom-resubmission-required', 'no')
+    } else if (reportPackagingState === 'rejected-resubmit') {
+      set('pom-status', 'rejected')
+      set('pom-resubmission-required', 'yes')
+    } else if (reportPackagingState === 'approved') {
+      set('pom-status', 'accepted')
+    }
+  }
+
   next()
 })
 
-// Setup screen — choose user type
+// Setup screen — choose user type. Arriving here seeds the same defaults as
+// Continue with Large producer + Approved person (and the other radio defaults),
+// so the rest of the prototype works before the user submits the form.
 router.get('/', function (request, response) {
+  const data = request.session.data
+  if (!data['organisation'] && !data['user-type']) {
+    data['organisation'] = 'large-producer'
+    data['user-type'] = 'producer'
+    data['organisation-subtype'] = 'large'
+  }
+  if (!data['user-role']) {
+    data['user-role'] = 'approved-person'
+  }
+  if (!data['home-page-variant']) {
+    data['home-page-variant'] = 'happy-path'
+  }
   return response.render(version + '/index')
 })
 
@@ -184,15 +227,6 @@ router.post('/setup', function (request, response) {
     return response.redirect('/' + version)
   }
 
-  // Either user type can have a regulator response — show that email first (for context).
-  // The email's "Sign in" then routes to the correct dashboard by user type.
-  const status = data['pom-status']
-  if (status === 'accepted') {
-    return response.redirect('/' + version + '/producer/report-packaging/email-accepted')
-  }
-  if (status === 'rejected') {
-    return response.redirect('/' + version + '/producer/report-packaging/email-rejected')
-  }
   return response.redirect('/' + version + homeDashboardPath(data))
 })
 
