@@ -4,6 +4,7 @@
 
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% block pageTitle %}
   Awaiting approval – {{ serviceName }} – GOV.UK
@@ -31,9 +32,7 @@
       </li>
     </ul>
 
-    <p class="govuk-body govuk-!-margin-top-8">
-      <a class="govuk-link" href="{{ dashboardUrl }}">Return to dashboard</a>
-    </p>
+    {{ appReturnToEpr({ href: dashboardUrl }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

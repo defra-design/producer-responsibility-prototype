@@ -9,6 +9,7 @@
 
 {% block formContent %}
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
@@ -27,7 +28,7 @@
       href: "resubmit-upload-partner"
     }) }}
 
-    <p class="govuk-body"><a class="govuk-link" href="{{ dashboardUrl }}">Return to the dashboard</a></p>
+    {{ appReturnToEpr({ href: dashboardUrl, classes: "govuk-body" }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

@@ -2,6 +2,7 @@
 {% set showBackLink = false %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% set feeDone = data['resub-fee-done'] == 'yes' %}
 {% set submitted = data['resub-submitted'] == 'yes' %}
@@ -59,7 +60,7 @@
       </li>
     </ul>
 
-    <p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link" href="/v1-0-1/producer/dashboard">Return to the dashboard</a></p>
+    {{ appReturnToEpr({ href: "/v1-0-1/producer/dashboard", classes: "govuk-body govuk-!-margin-top-6" }) }}
   </div>
 </div>
 {% endblock %}

@@ -8,6 +8,7 @@
 
 {% block content %}
 {% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% set updated = data['resub-updated'] %}
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
@@ -35,7 +36,7 @@
       items: [ updateTask, feesTask, submitTask ]
     }) }}
 
-    <p class="govuk-body govuk-!-margin-top-6"><a class="govuk-link" href="{{ dashboardUrl }}">Return to the dashboard</a></p>
+    {{ appReturnToEpr({ href: dashboardUrl, classes: "govuk-body govuk-!-margin-top-6" }) }}
   </div>
 </div>
 {% endblock %}

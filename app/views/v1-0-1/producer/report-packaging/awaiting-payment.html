@@ -4,6 +4,7 @@
 
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% block pageTitle %}
   Awaiting payment – {{ serviceName }} – GOV.UK
@@ -14,7 +15,7 @@
 {% set feeAmount = "£512.00" if data['reg-is-cso'] else "£807.00" %}
 {% set bannerHtml %}
   <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the resubmission fee of {{ feeAmount }}.</h2>
-  <p class="govuk-body">Your packaging data will not be sent to the regulator until the fee has been paid.</p>
+  <p class="govuk-body">Your packaging data is ready and will be reviewed by the regulator when the fee has been paid.</p>
 {% endset %}
 
 {{ govukNotificationBanner({
@@ -27,8 +28,8 @@
 
     <ul class="app-task-list__items govuk-!-padding-left-0">
       <li class="app-task-list__item">
-        <span class="app-task-list__task-name">Packaging data submitted</span>
-        {{ govukTag({ text: "Complete", classes: "govuk-tag--green app-task-list__tag" }) }}
+        <span class="app-task-list__task-name">Packaging data upload</span>
+        {{ govukTag({ text: "Ready", classes: "govuk-tag--blue app-task-list__tag" }) }}
       </li>
       <li class="app-task-list__item">
         <span class="app-task-list__task-name">Pay resubmission fee</span>
@@ -36,9 +37,7 @@
       </li>
     </ul>
 
-    <p class="govuk-body govuk-!-margin-top-8">
-      <a class="govuk-link" href="{{ dashboardUrl }}">Return to dashboard</a>
-    </p>
+    {{ appReturnToEpr({ href: dashboardUrl }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}
