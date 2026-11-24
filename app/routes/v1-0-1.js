@@ -407,10 +407,23 @@ router.post('/producer/report-packaging/resub-pay-form', function (request, resp
 router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
   const data = request.session.data
   data['resub-fee-done'] = 'yes'
+  data['packaging-data-awaiting-payment'] = false
   if (data['resub-pay-method'] === 'card') {
     return response.redirect('/' + version + '/producer/report-packaging/upload-success')
   }
   return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
+})
+
+// Visiting awaiting-payment (e.g. from contents) sets the dashboard status for that period.
+router.get('/producer/report-packaging/awaiting-payment', function (request, response) {
+  const data = request.session.data
+  data['packaging-data-awaiting-payment'] = true
+  const period = data['report-period'] || data['pom-status-period'] || '2026-H2'
+  data['report-period'] = period
+  const submitted = data['submitted-periods'] || []
+  if (submitted.indexOf(period) === -1) { submitted.push(period) }
+  data['submitted-periods'] = submitted
+  return response.render(version + '/producer/report-packaging/awaiting-payment')
 })
 
 // Submit to the environment regulator -> task 3 complete, confirmation
