@@ -429,16 +429,23 @@ router.post('/producer/report-packaging/pay-now-answer', function (request, resp
 
 // Resubmission fee — payment method choice
 router.post('/producer/report-packaging/resub-pay-form', function (request, response) {
+  const data = request.session.data
   const base = '/' + version + '/producer/report-packaging/'
-  const m = request.session.data['resub-pay-method']
-  if (m === 'bank-transfer') { return response.redirect(base + 'resub-pay-bank') }
+  const m = data['resub-pay-method']
+  // Bank transfer has no Continue — fee task completes when details are shown
+  if (m === 'bank-transfer') {
+    data['resub-fee-done'] = 'yes'
+    data['packaging-data-awaiting-payment'] = false
+    return response.redirect(base + 'resub-pay-bank')
+  }
   if (m === 'cheque') { return response.redirect(base + 'resub-pay-cheque') }
   if (m === 'phone') { return response.redirect(base + 'resub-pay-phone') }
   return response.redirect(base + 'resub-pay-card')
 })
 
 // Fee viewed + payment method selected -> task 2 complete.
-// Card payment finishes the journey; bank/cheque return to the task list.
+// Card payment finishes the journey; cheque/phone return to the task list.
+// Bank transfer completes on method choice (see resub-pay-form) and uses Return to EPR.
 router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
   const data = request.session.data
   data['resub-fee-done'] = 'yes'

@@ -16,6 +16,7 @@
 {% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
 {% set awaitingPayment = data['packaging-data-awaiting-payment'] %}
 {% set awaitingPaymentPeriod = data['report-period'] or pomStatusPeriod %}
+{% set resubmissionRequired = data['pom-resubmission-required'] != "no" %}
 {% set registrationYears = [
   { year: "2027", deadline: "Registration open", deadlinePassed: false, href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" },
   { year: "2026", deadline: "1 October 2025", deadlinePassed: true, href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2026" }
@@ -113,9 +114,9 @@
             {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
               {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow" }) }}
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
-              {{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
-              {{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
             {% elif p.id in submittedPeriods %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif p.deadlinePassed %}
@@ -130,9 +131,11 @@
             {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmission-fee">Pay now</a>
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update</a>
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Resubmit data</a>
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit packaging data</a>
+              {% if resubmissionRequired %}
+                <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit data</a>
+              {% endif %}
             {% elif p.id in submittedPeriods %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
             {% elif p.canStart %}

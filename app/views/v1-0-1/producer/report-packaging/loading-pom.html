@@ -2,6 +2,19 @@
 {% set showBackLink = false %}
 {% set heading = "Uploading packaging data" %}
 
+{% set periodLabels = {
+  "2027-H1": "Jan to June 2026",
+  "2027-H2": "July to Dec 2026",
+  "2026-H1": "Jan to June 2025",
+  "2026-H2": "July to Dec 2025",
+  "2026-P0": "Jan to Dec 2026",
+  "2025-P0": "Jan to Dec 2025"
+} %}
+{% set reportPeriod = data['report-period'] or "2027-H2" %}
+{% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
+{% set periodHalf = reportPeriod.split('-') | last %}
+{% set caption = periodLabel if periodHalf == "P0" else periodLabel ~ " (" ~ periodHalf ~ ")" %}
+
 {% block pageTitle %}
   Uploading packaging data – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
@@ -15,7 +28,6 @@
 {% endblock %}
 
 {% block formContent %}
-{% include version ~ "/includes/report-period-caption.njk" %}
     <p class="govuk-body">This will take a few seconds.</p>
     <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
     <p>
