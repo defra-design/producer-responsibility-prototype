@@ -2,6 +2,8 @@
 {% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% from "govuk/components/language-navigation/macro.njk" import govukLanguageNavigation %}
+{% from "service-header/service-header.njk" import govukOneLoginServiceHeader %}
 {% from "components/heading/macro.njk" import appHeading %}
 
 {% set bodyClasses = "v1-0-1" %}
@@ -17,19 +19,43 @@
 {% set homePageVariant = data['home-page-variant'] %}
 {% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal"] else homeDashboardBase %}
 
-{# Sign out sits in slots.end, aligned inline, matching epr-packaging-submit-frontend main.njk. #}
-{% set signOutHtml %}
-  <ul class="govuk-service-navigation__list">
-    <li class="govuk-service-navigation__item">
-      <a class="govuk-service-navigation__link" href="/v1-0-1">
-        Sign out
-      </a>
-    </li>
-  </ul>
+{# This layout is the signed-in Report packaging data service.
+   page.njk shows the One Login header in development and when authenticated. #}
+{% set isAuthenticated = true if isAuthenticated is not defined else isAuthenticated %}
+
+{% set languageNavigationHtml %}
+  {{ govukLanguageNavigation({
+    items: [
+      {
+        text: "English",
+        lang: "en",
+        href: "#",
+        current: true
+      },
+      {
+        text: "Cymraeg",
+        lang: "cy",
+        href: "#"
+      }
+    ]
+  }) }}
 {% endset %}
 
 {% block govukHeader %}
-  {{ govukHeader() }}
+  {# The One Login header is shown here in development, and in production only when the request is authenticated.
+     Sign out returns to prototype setup; the service uses /oidc/logout. #}
+  {% if GOVUKPrototypeKit.isDevelopment or isAuthenticated %}
+    {{ govukOneLoginServiceHeader({
+      signOutLink: "/v1-0-1"
+    }) }}
+  {% else %}
+    {{ govukHeader({
+      homepageUrl: "https://www.gov.uk/",
+      classes: "app-header",
+      containerClasses: "govuk-width-container",
+      useTudorCrown: true
+    }) }}
+  {% endif %}
 {% endblock %}
 
 {% block govukServiceNavigation %}
@@ -48,7 +74,7 @@
     ],
     slots: {
       end: {
-        html: signOutHtml,
+        html: languageNavigationHtml,
         align: "inline"
       }
     }
@@ -63,17 +89,7 @@
 {% endblock %}
 
 {% block beforeContent %}
-  <nav class="wce-language-toggle" aria-label="Language toggle">
-    <ul class="wce-language-toggle__list">
-      <li class="wce-language-toggle__list-item" aria-current="true">
-        English
-      </li>
-      <li class="wce-language-toggle__list-item">
-        <a href="#" hreflang="cy" lang="cy" rel="alternate" class="govuk-link">Cymraeg</a>
-      </li>
-    </ul>
-  </nav>
-
+  {# GOV.UK Design System: do not show breadcrumbs and a back link together #}
   {% if showBreadcrumbs or data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
     {% if data['pom-landing-breadcrumb'] %}
       {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
@@ -90,9 +106,7 @@
         ]
       }) }}
     {% endif %}
-  {% endif %}
-
-  {% if showBackLink %}
+  {% elif showBackLink %}
     {{ govukBackLink({
       text: backLinkText if backLinkText else "Back",
       href: backLinkHref if backLinkHref else "javascript:history.back()"
