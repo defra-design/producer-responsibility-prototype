@@ -79,15 +79,14 @@
   <div class="govuk-grid-column-full">
 
     <h1 class="govuk-heading-xl">EPR for packaging</h1>
-    <p class="govuk-body-l">Registering and reporting packaging data.</p>
 
     {% for y in years %}
     <h2 class="govuk-heading-l govuk-!-margin-top-6">
       {{ y.year }}
       {% if y.status == "incomplete" %}
-        {{ govukTag({ text: "Incomplete", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
+        {{ govukTag({ text: "Action required", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
       {% elif y.status == "compliant" %}
-        {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+        {{ govukTag({ text: "Up to date", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
       {% endif %}
     </h2>
 
