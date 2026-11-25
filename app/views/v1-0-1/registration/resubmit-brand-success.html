@@ -11,7 +11,6 @@
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
 {{ govukNotificationBanner({
       type: "success",
@@ -28,7 +27,7 @@
       href: "resubmit-upload-partner"
     }) }}
 
-    {{ appReturnToEpr({ href: dashboardUrl, classes: "govuk-body" }) }}
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

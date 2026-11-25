@@ -1,19 +1,7 @@
 {% extends "layouts/form.html" %}
 {% set showBackLink = false %}
 {% set heading = "Uploading packaging data" %}
-
-{% set periodLabels = {
-  "2027-H1": "Jan to June 2026",
-  "2027-H2": "July to Dec 2026",
-  "2026-H1": "Jan to June 2025",
-  "2026-H2": "July to Dec 2025",
-  "2026-P0": "Jan to Dec 2026",
-  "2025-P0": "Jan to Dec 2025"
-} %}
-{% set reportPeriod = data['report-period'] or "2027-H2" %}
-{% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
-{% set periodHalf = reportPeriod.split('-') | last %}
-{% set caption = periodLabel if periodHalf == "P0" else periodLabel ~ " (" ~ periodHalf ~ ")" %}
+{% set caption = data['pom-caption'] %}
 
 {% block pageTitle %}
   Uploading packaging data – {{ serviceName }} – GOV.UK Prototype Kit
@@ -21,10 +9,7 @@
 
 {% block scripts %}
   {{ super() }}
-  <script>
-    window.pomSkipToSummary = {{ 'true' if data['pom-seen-packaging-data-error'] else 'false' }}
-  </script>
-  <script src="/public/javascripts/v1-0-1-loading-pom.js"></script>
+  <script src="/public/javascripts/v1-0-1-loading.js"></script>
 {% endblock %}
 
 {% block formContent %}
@@ -33,6 +18,7 @@
     <p>
       <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
     </p>
+    <span id="loading-redirect" data-next="{{ pomNextPath }}" data-delay="1200" hidden></span>
 {% endblock %}
 
 {% block formButton %}{% endblock %}

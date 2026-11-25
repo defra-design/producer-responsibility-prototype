@@ -61,6 +61,90 @@
 
     <form method="post" action="/v1-0-1/setup" novalidate class="govuk-!-margin-top-8">
 
+      <h2 class="govuk-heading-m">Report packaging journey</h2>
+      <p class="govuk-body">Choose which problems to show after a packaging data file is uploaded. Each problem that is on is shown once. Select Continue to apply this and show those problems from the start of the journey again.</p>
+
+      {{ govukRadios({
+        idPrefix: "pom-catastrophic-errors",
+        name: "pom-catastrophic-errors",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "‘Catastrophic’ errors during journey",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file cannot be read because the column headings are missing, incorrect or in the wrong order."
+        },
+        items: [
+          {
+            value: "on",
+            text: "On",
+            checked: true if data['pom-catastrophic-errors'] === "on"
+          },
+          {
+            value: "off",
+            text: "Off",
+            checked: true if data['pom-catastrophic-errors'] !== "on"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "pom-data-file-errors",
+        name: "pom-data-file-errors",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Errors in data file",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file contains errors that must be fixed before it can be uploaded."
+        },
+        items: [
+          {
+            value: "on",
+            text: "On",
+            checked: true if data['pom-data-file-errors'] === "on"
+          },
+          {
+            value: "off",
+            text: "Off",
+            checked: true if data['pom-data-file-errors'] !== "on"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "pom-data-file-warnings",
+        name: "pom-data-file-warnings",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Warnings in data file",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file can be uploaded, but it contains warnings to check before submitting."
+        },
+        items: [
+          {
+            value: "on",
+            text: "On",
+            checked: true if data['pom-data-file-warnings'] === "on"
+          },
+          {
+            value: "off",
+            text: "Off",
+            checked: true if data['pom-data-file-warnings'] !== "on"
+          }
+        ]
+      }) }}
+
       {{ govukRadios({
         idPrefix: "organisation",
         name: "organisation",

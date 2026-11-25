@@ -8,7 +8,6 @@
 
 {% set isCso = data['reg-is-cso'] %}
 {% set feeAmount = "£512.00" if isCso else "£807.00" %}
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if isCso else "/v1-0-1/producer/dashboard" %}
 
 {% block pageTitle %}
   Pay by bank transfer – {{ serviceName }} – GOV.UK Prototype Kit
@@ -27,7 +26,7 @@
 
     <p class="govuk-body">Payments usually take 3 working days to reach us. We will update your account when the payment is received.</p>
 
-    {{ appReturnToEpr({ href: dashboardUrl }) }}
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

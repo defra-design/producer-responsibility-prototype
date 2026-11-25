@@ -2,22 +2,14 @@
 {% set showBackLink = true %}
 {% set backLinkHref = "/v1-0-1/producer/report-packaging/start" %}
 {% set headingMode = "legend" %}
+{% set caption = data['pom-caption'] %}
 {% set formAction = "/v1-0-1/producer/report-packaging/confirm-period-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
-{% set periodLabels = {
-  "2027-H1": "January to June 2026",
-  "2027-H2": "July to December 2026",
-  "2026-H1": "January to June 2025",
-  "2026-H2": "July to December 2025",
-  "2026-P0": "January to December 2026",
-  "2025-P0": "January to December 2025"
-} %}
-{% set reportPeriod = data['report-period'] or "2027-H1" %}
-{% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
+{% set periodLabel = data['pom-period-label'] %}
 {% set membersPrefix = "your members’ " if data['reg-is-cso'] else "" %}
 {% set question = "Do you want to report " + membersPrefix + "packaging data for " + periodLabel + "?" %}
 
@@ -37,8 +29,6 @@
         ]
       }) }}
     {% endif %}
-
-    {% include version ~ "/includes/report-period-caption.njk" %}
 
     {{ govukRadios({
         name: "confirm-report-period",

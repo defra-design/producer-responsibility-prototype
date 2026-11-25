@@ -113,9 +113,10 @@ router.use(function (request, response, next) {
   set('pom-status-period', isSmallProducer ? '2025-P0' : '2027-H1')
   set('pom-status-period-label', isSmallProducer ? 'January to December 2025' : 'January to June 2026')
   // Hub / wording differences between the two journeys
-  set('reg-hub-title', isCso ? 'Register your members' : 'Register your organisation')
+  const regHubTitle = isCso ? 'Register your members' : 'Register your organisation'
+  set('reg-hub-title', regHubTitle)
   set('reg-data-owner', isCso ? "your members'" : 'your')       // "Report {owner} organisation details"
-  set('reg-return-text', isCso ? 'Return to register your members' : 'Return to registration')
+  set('reg-return-text', 'Return to ' + regHubTitle)
 
   // Breadcrumb on the report-packaging landing and start page — content pages, not
   // transaction steps (the steps below them use back links). Path-based, recomputed each request.
@@ -167,9 +168,14 @@ router.use(function (request, response, next) {
   // check-packaging-data-error defaults to the flat view; ?tabs=true shows the tabbed view.
   set('pom-error-tabs', request.query.tabs === 'true')
 
-  // check-packaging-data-error can simulate errors with no advisories (?advisories=none).
+  // Warnings copy on the data-error page. ?advisories=none or ?advisories=show overrides
+  // this request; otherwise follow the Report packaging journey setup toggle.
   // Recomputed each request so it never sticks onto a later view.
-  set('pom-no-advisories', request.query.advisories === 'none')
+  const advisoriesQuery = request.query.advisories
+  const showDataFileWarnings = advisoriesQuery === 'show' ||
+    (advisoriesQuery !== 'none' && data['pom-data-file-warnings'] === 'on')
+  set('pom-show-data-file-warnings', showDataFileWarnings)
+  set('pom-no-advisories', !showDataFileWarnings)
 
   // Resubmission-of-registration task progress. The registration-data update is automatic,
   // so once it is confirmed (return from the "Registration details updated" page with
@@ -265,6 +271,10 @@ router.post('/setup', function (request, response) {
   if (hasError) {
     return response.redirect('/' + version)
   }
+
+  // Applying setup starts the packaging upload problems from the beginning.
+  data['pom-seen-catastrophic-error'] = false
+  data['pom-seen-packaging-data-error'] = false
 
   return response.redirect('/' + version + homeDashboardPath(data))
 })
@@ -374,9 +384,33 @@ router.post('/producer/report-packaging/confirm-period-answer', function (reques
   return response.redirect('/' + version + '/producer/report-packaging/packaging-report-upload')
 })
 
+// Next page after the upload spinner.
+// Each problem turned on in prototype setup is shown once. Later uploads move on
+// to the next problem that is still on, then to check your answers.
+// Warnings stay on the summary for every later upload while that option is on.
+function packagingUploadNextPath (data) {
+  const base = '/' + version + '/producer/report-packaging/'
+  if (data['pom-catastrophic-errors'] === 'on' && data['pom-seen-catastrophic-error'] !== true) {
+    return base + 'packaging-report-template-error'
+  }
+  if (data['pom-data-file-errors'] === 'on' && data['pom-seen-packaging-data-error'] !== true) {
+    return base + 'check-packaging-data-error'
+  }
+  if (data['pom-data-file-warnings'] === 'on') {
+    return base + 'summary-of-uploads'
+  }
+  return base + 'check-your-answers'
+}
+
 // Upload journey POST handlers
 router.post('/producer/report-packaging/packaging-report-upload-answer', function (request, response) {
   return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
+})
+
+router.get('/producer/report-packaging/loading-pom', function (request, response) {
+  return response.render(version + '/producer/report-packaging/loading-pom', {
+    pomNextPath: packagingUploadNextPath(request.session.data)
+  })
 })
 
 // No-advisories uploads skip the warnings summary (there is no regulator comments step).
@@ -541,8 +575,12 @@ router.post('/producer/report-packaging/resub-submit-answer', function (request,
   return response.redirect('/' + version + '/producer/report-packaging/resub-submitted')
 })
 
-// First visit to the packaging-data error page: set a session flag so the next
-// upload skips the template-error and data-error screens and goes to summary.
+// Visiting an upload problem marks it as shown, so the next upload moves on.
+router.get('/producer/report-packaging/packaging-report-template-error', function (request, response) {
+  request.session.data['pom-seen-catastrophic-error'] = true
+  return response.render(version + '/producer/report-packaging/packaging-report-template-error')
+})
+
 router.get('/producer/report-packaging/check-packaging-data-error', function (request, response) {
   request.session.data['pom-seen-packaging-data-error'] = true
   return response.render(version + '/producer/report-packaging/check-packaging-data-error')
@@ -712,7 +750,11 @@ router.post('/compliance-scheme/members/:id/remove', function (request, response
 router.get('/compliance-scheme/members/:id/removed', function (request, response, next) {
   const m = findMember(request.params.id)
   if (!m) { return next() }
-  return response.render(version + '/compliance-scheme/members/removed', { member: m, schemeName: SCHEME_NAME })
+  return response.render(version + '/compliance-scheme/members/removed', {
+    member: m,
+    schemeName: SCHEME_NAME,
+    schemeDisplay: SCHEME_DISPLAY
+  })
 })
 
 // Member detail

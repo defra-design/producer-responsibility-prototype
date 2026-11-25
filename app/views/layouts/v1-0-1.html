@@ -14,10 +14,15 @@
 {% set mainClasses = "app-main-wrapper" %}
 {% set versionDisplay = version | replace("-", ".") %}
 
-{# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup #}
-{% set homeDashboardBase = "/v1-0-1/compliance-scheme/dashboard" if (data['reg-is-cso'] or data['user-type'] == "compliance-scheme") else "/v1-0-1/producer/dashboard" %}
+{# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup.
+   homePageTitle is that page's h1, so return links can use the same words. #}
+{% set isSchemeUser = data['reg-is-cso'] or data['user-type'] == "compliance-scheme" %}
+{% set homeDashboardBase = "/v1-0-1/compliance-scheme/dashboard" if isSchemeUser else "/v1-0-1/producer/dashboard" %}
 {% set homePageVariant = data['home-page-variant'] %}
 {% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal", "epr", "epr-2", "epr-submissions"] else homeDashboardBase %}
+{# "EPR for packaging" is the parent of the report dashboards. That page is dashboard-epr-2. #}
+{% set eprForPackagingUrl = "/v1-0-1/producer/dashboard-epr-2" %}
+{% set homePageTitle = "COMPLIANCE LTD" if isSchemeUser else ("EPR for packaging" if homePageVariant == "epr-2" else "Report packaging data") %}
 
 {# This layout is the signed-in EPR for packaging service.
    page.njk shows the One Login header in development and when authenticated. #}
@@ -91,6 +96,20 @@
 
 {% block beforeContent %}
   {# GOV.UK Design System: do not show breadcrumbs and a back link together #}
+  {% if dashboardBreadcrumb == "report-packaging" %}
+    {% set showBreadcrumbs = true %}
+    {% set breadcrumbs = [
+      { text: "Waste and circular economy", href: "/3r/circular-economy" },
+      { text: "EPR for packaging", href: eprForPackagingUrl },
+      { text: "Report packaging data" }
+    ] %}
+  {% elif dashboardBreadcrumb == "epr-for-packaging" %}
+    {% set showBreadcrumbs = true %}
+    {% set breadcrumbs = [
+      { text: "Waste and circular economy", href: "/3r/circular-economy" },
+      { text: "EPR for packaging" }
+    ] %}
+  {% endif %}
   {% if showBreadcrumbs or data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
     {% if data['pom-landing-breadcrumb'] %}
       {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
@@ -99,10 +118,18 @@
     {% endif %}
     {% if breadcrumbs and breadcrumbs.length %}
       {{ govukBreadcrumbs({ items: breadcrumbs }) }}
+    {% elif data['pom-landing-breadcrumb'] and crumbSecond %}
+      {{ govukBreadcrumbs({
+        items: [
+          { text: "Waste and circular economy", href: "/3r/circular-economy" },
+          { text: "EPR for packaging", href: eprForPackagingUrl },
+          { text: crumbSecond }
+        ]
+      }) }}
     {% elif crumbSecond %}
       {{ govukBreadcrumbs({
         items: [
-          { text: "EPR for packaging", href: homeUrl },
+          { text: "EPR for packaging", href: eprForPackagingUrl },
           { text: crumbSecond }
         ]
       }) }}

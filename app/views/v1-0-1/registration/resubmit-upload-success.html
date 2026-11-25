@@ -11,8 +11,6 @@
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
-
 {{ govukNotificationBanner({
       type: "success",
       html: '<h3 class="govuk-notification-banner__heading">Organisation details uploaded</h3><p class="govuk-body">orgdetails1.csv</p>'
@@ -32,7 +30,7 @@
       href: "resubmit-upload-brand"
     }) }}
 
-    {{ appReturnToEpr({ href: dashboardUrl, classes: "govuk-body" }) }}
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

@@ -1,6 +1,7 @@
 {% extends "layouts/form.html" %}
 {% set showBackLink = true %}
 {% set heading = "Check your upload" %}
+{% set caption = data['pom-caption'] %}
 {% set formAction = "/v1-0-1/producer/report-packaging/check-your-answers-answer" %}
 {% set buttonText = "Submit packaging data" %}
 
@@ -11,18 +12,7 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
 
-{% set periodLabels = {
-  "2027-H1": "Jan to June 2026",
-  "2027-H2": "July to Dec 2026",
-  "2026-H1": "Jan to June 2025",
-  "2026-H2": "July to Dec 2025",
-  "2026-P0": "Jan to Dec 2026",
-  "2025-P0": "Jan to Dec 2025"
-} %}
-{% set reportPeriod = data['report-period'] or "2026-H2" %}
-{% set periodLabel = periodLabels[reportPeriod] or reportPeriod %}
-{% set periodHalf = reportPeriod.split('-') | last %}
-{% set caption = periodLabel if periodHalf == "P0" else periodLabel ~ " (" ~ periodHalf ~ ")" %}
+{% set periodLabel = data['pom-period-label'] %}
 {% set isResubmit = data['pom-resubmit'] %}
 {% set summaryBack = "/v1-0-1/producer/report-packaging/packaging-report-upload" if isResubmit else ("/v1-0-1/producer/report-packaging/summary-of-uploads" + ("?clean=1" if data['pom-summary-clean'] else "")) %}
 {% set userRole = data['user-role'] %}
@@ -31,6 +21,7 @@
 {% set roleSet = isBasicTeamMember or canSubmit %}
 {% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 
+{% set warningCount = "3" if data['pom-data-file-warnings'] === "on" else "None" %}
 {% set summaryRows = [
   {
     key: { text: "Report period" },
@@ -60,7 +51,7 @@
   },
   {
     key: { text: "Warnings" },
-    value: { text: "3" }
+    value: { text: warningCount }
   },
   {
     key: { text: "Date and time uploaded" },
@@ -107,7 +98,7 @@
       <h2 class="govuk-heading-m">What happens next</h2>
       <p class="govuk-body">You need to get an Approved or Delegated person from your organisation to sign in to Report packaging data and submit the file you've uploaded.</p>
       <p class="govuk-body">
-        <a class="govuk-link" href="/v1-0-1/producer/dashboard">Return to home</a>
+        <a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a>
       </p>
     {% else %}
       {{ govukWarningText({

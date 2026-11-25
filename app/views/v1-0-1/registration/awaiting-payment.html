@@ -11,7 +11,6 @@
 {% endblock %}
 
 {% block formContent %}
-{% set returnUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 {% set feeAmount = "£28,156.00" if data['reg-is-cso'] else "£11,599.00" %}
 {% set bannerHtml %}
   <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the registration fee of {{ feeAmount }}.</h2>
@@ -37,7 +36,7 @@
       </li>
     </ul>
 
-    {{ appReturnToEpr({ href: returnUrl }) }}
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

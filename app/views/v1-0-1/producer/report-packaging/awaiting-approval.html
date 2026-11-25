@@ -11,8 +11,6 @@
 {% endblock %}
 
 {% block formContent %}
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
-
 {{ govukNotificationBanner({
       type: "success",
       disableAutoFocus: true,
@@ -32,7 +30,7 @@
       </li>
     </ul>
 
-    {{ appReturnToEpr({ href: dashboardUrl }) }}
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

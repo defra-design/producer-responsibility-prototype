@@ -3,8 +3,8 @@
 {% set headingMode = "none" %}
 
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
 {% set feeLabel = "resubmission" if data['resub-updated'] else "registration" %}
 
 {% block pageTitle %}
@@ -19,9 +19,7 @@
 
     <p class="govuk-body">We have sent you a confirmation email.</p>
 
-    <p class="govuk-body">
-      <a class="govuk-link" href="{{ dashboardUrl }}">Return to EPR home page</a>
-    </p>
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}

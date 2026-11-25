@@ -1,17 +1,15 @@
 {% extends "layouts/form.html" %}
 {% set showBackLink = false %}
 {% set heading = "File not uploaded" %}
+{% set caption = data['pom-caption'] %}
 
 {% block pageTitle %}
   File not submitted – {{ serviceName }} – GOV.UK
 {% endblock %}
 
 {% block formContent %}
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard-minimal" %}
-
-{% include version ~ "/includes/report-period-caption.njk" %}
     <p class="govuk-body">Your packaging data has not been uploaded to the regulator.</p>
-    <p class="govuk-body"><a class="govuk-link" href="{{ dashboardUrl }}">Return to Report packaging data</a> to upload your file.</p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a> to upload your file.</p>
 {% endblock %}
 
 {% block formButton %}{% endblock %}

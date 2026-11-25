@@ -7,6 +7,9 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {% set obYear = data['ob-year'] or "2026" %}
+{% set isCso = data['reg-is-cso'] %}
+{% set complianceDoc = "statement of compliance" if isCso else "certificate of compliance" %}
+{% set obligationsTitle = "Your " + complianceDoc + " record for " + obYear if (obYear | int) < 2026 else "Manage your " + obYear + " recycling obligations" %}
 
 {% block pageTitle %}
   {{ obYear }} certificate of compliance – {{ serviceName }} – GOV.UK Prototype Kit
@@ -64,7 +67,7 @@
     <p class="govuk-body">Certificate verified by: <strong>Typed Name</strong></p>
 
     <div class="govuk-button-group">
-      {{ govukButton({ text: "Return to your recycling obligations", classes: "govuk-button--secondary", href: "/v1-0-1/obligations/view" }) }}
+      {{ govukButton({ text: "Return to " + obligationsTitle, classes: "govuk-button--secondary", href: "/v1-0-1/obligations/view" }) }}
       <a class="govuk-link" href="#">Download or print PDF</a>
     </div>
   </div>

@@ -7,6 +7,9 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {% set obYear = data['ob-year'] or "2026" %}
+{% set isCso = data['reg-is-cso'] %}
+{% set complianceDoc = "statement of compliance" if isCso else "certificate of compliance" %}
+{% set obligationsTitle = "Your " + complianceDoc + " record for " + obYear if (obYear | int) < 2026 else "Manage your " + obYear + " recycling obligations" %}
 
 {% block pageTitle %}
   {{ obYear }} statement of compliance – {{ serviceName }} – GOV.UK Prototype Kit
@@ -66,7 +69,7 @@
 
     <div class="govuk-button-group">
       {{ govukButton({ text: "Download this statement as a PDF", classes: "govuk-button--secondary", href: "#" }) }}
-      <a class="govuk-link" href="/v1-0-1/obligations/view">Return to your recycling obligations</a>
+      <a class="govuk-link" href="/v1-0-1/obligations/view">Return to {{ obligationsTitle }}</a>
     </div>
   </div>
 </div>

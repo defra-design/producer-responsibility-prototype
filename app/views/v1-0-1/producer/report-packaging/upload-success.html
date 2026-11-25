@@ -8,10 +8,11 @@
 
 {% block formContent %}
 {% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {{ govukPanel({
       titleText: "Packaging report submitted",
-      html: "July to December (2026-H2)"
+      html: data['pom-period-label']
     }) }}
 
     <p class="govuk-body">We have sent you a confirmation email.</p>
@@ -21,13 +22,11 @@
       We've sent your report to the regulator for approval. They will contact you if they need more information.
     </p>
     <p class="govuk-body">
-      You can view the status of your packaging report from <a class="govuk-link" href="{{ homeUrl }}">Report packaging data</a>.
+      You can view the status of your packaging report from <a class="govuk-link" href="{{ homeUrl }}">{{ homePageTitle }}</a>.
     </p>
     <p class="govuk-body">The regulator needs to approve your report before you can manage your obligations or view your waste disposal fees.</p>
 
-    <p class="govuk-body">
-      <a class="govuk-link" href="{{ homeUrl }}">Return to EPR home</a>
-    </p>
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
 {% endblock %}
 
 {% block formButton %}{% endblock %}
