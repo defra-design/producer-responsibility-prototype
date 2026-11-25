@@ -18,7 +18,6 @@
       {
         todo: "Submit Jan to June 2025 packaging data to PackUK",
         deadline: "31 Oct 2025",
-        status: "deadline-passed",
         action: { text: "Report now", href: packagingJourneyStart + "?period=2026-H1" }
       }
     ]
@@ -26,25 +25,11 @@
   {
     year: "2026",
     status: "compliant",
-    tasks: [
-      {
-        todo: "Register for 2027",
-        deadline: "31 Oct 2026",
-        status: "complete",
-        action: { text: "View", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" }
-      },
-      {
-        todo: "Pay registration fee",
-        deadline: "31 Oct 2026",
-        status: "complete",
-        action: { text: "View", href: "/v1-0-1/registration/scheme-reg-details?role=producer&year=2027" }
-      },
-      {
-        todo: "Submit Jan to June 2026 packaging data (H1)",
-        deadline: "31 Oct 2026",
-        status: "complete",
-        action: { text: "View", href: packagingJourneyStart + "?period=2027-H1" }
-      }
+    links: [
+      { text: "View registrations", href: "/v1-0-1/registration/scheme-reg-details?role=producer" },
+      { text: "View data submissions", href: "/v1-0-1/producer/dashboard-epr-submissions" },
+      { text: "View recycling obligations", href: "/v1-0-1/obligations" },
+      { text: "View waste disposal fees", href: "/v1-0-1/fees" }
     ]
   },
   {
@@ -53,23 +38,19 @@
     tasks: [
       {
         todo: "Submit July to Dec 2026 packaging data (H2)",
-        deadline: "1 April 2027",
-        status: "cannot-start-yet"
+        deadline: "1 April 2027"
       },
       {
         todo: "Register for 2028",
-        deadline: "31 Oct 2027",
-        status: "cannot-start-yet"
+        deadline: "31 Oct 2027"
       },
       {
         todo: "Pay registration fee",
-        deadline: "31 Oct 2027",
-        status: "cannot-start-yet"
+        deadline: "31 Oct 2027"
       },
       {
         todo: "Submit Jan to June 2027 packaging data (H1)",
-        deadline: "31 Oct 2027",
-        status: "cannot-start-yet"
+        deadline: "31 Oct 2027"
       }
     ]
   }
@@ -79,30 +60,36 @@
   <div class="govuk-grid-column-full">
 
     <h1 class="govuk-heading-xl">EPR for packaging</h1>
-    <p class="govuk-body-l">Registering and reporting packaging data.</p>
 
     {% for y in years %}
     <h2 class="govuk-heading-l govuk-!-margin-top-6">
       {{ y.year }}
       {% if y.status == "incomplete" %}
-        {{ govukTag({ text: "Incomplete", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
+        {{ govukTag({ text: "Action required", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
       {% elif y.status == "compliant" %}
-        {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+        {{ govukTag({ text: "Up to date", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
       {% endif %}
     </h2>
 
+    {% if y.links %}
+    <ul class="govuk-list">
+      {% for link in y.links %}
+      <li>
+        <a class="govuk-link" href="{{ link.href }}">{{ link.text }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% elif y.tasks %}
     <table class="govuk-table app-dashboard-tasks app-dashboard-tasks--by-year">
       <colgroup>
         <col class="app-dashboard-tasks__todo">
         <col class="app-dashboard-tasks__deadline">
-        <col class="app-dashboard-tasks__status">
         <col class="app-dashboard-tasks__action">
       </colgroup>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
-          <th scope="col" class="govuk-table__header">To do</th>
+          <th scope="col" class="govuk-table__header">Outstanding task</th>
           <th scope="col" class="govuk-table__header">Deadline</th>
-          <th scope="col" class="govuk-table__header">Status</th>
           <th scope="col" class="govuk-table__header govuk-!-text-align-right">Action</th>
         </tr>
       </thead>
@@ -111,17 +98,6 @@
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">{{ t.todo }}</th>
           <td class="govuk-table__cell">{{ t.deadline }}</td>
-          <td class="govuk-table__cell">
-            {% if t.status == "complete" %}
-              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
-            {% elif t.status == "deadline-passed" %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
-            {% elif t.status == "cannot-start-yet" %}
-              {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
-            {% elif t.status == "not-started" %}
-              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
-            {% endif %}
-          </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
             {% if t.action %}
               <a class="govuk-link" href="{{ t.action.href }}">{{ t.action.text }}</a>
@@ -131,6 +107,7 @@
         {% endfor %}
       </tbody>
     </table>
+    {% endif %}
     {% endfor %}
 
     <p class="govuk-body govuk-!-margin-top-6">
