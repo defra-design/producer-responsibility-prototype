@@ -1,15 +1,16 @@
 {% extends "layouts/v1-0-1.html" %}
-{% set showBackLink = true %}
+{% set dashboardBreadcrumb = "report-packaging" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {% block pageTitle %}
-  Packaging data submissions – {{ serviceName }} – GOV.UK Prototype Kit
+  Report packaging data – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
 {% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set awaitingSubmissionPeriods = data['awaiting-submission-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% set pomStatus = data['pom-status'] %}
@@ -56,8 +57,10 @@
       </thead>
       <tbody class="govuk-table__body">
         {% for p in packagingPeriods %}
-          {% set isCompleted = p.submitted or p.id in submittedPeriods or (p.id == pomStatusPeriod and pomStatus == "accepted") %}
-          {% set isCannotStart = not p.canStart and not isCompleted %}
+          {% set isAwaitingSubmission = p.id in awaitingSubmissionPeriods %}
+          {% set isAwaitingRegulator = (p.id in submittedPeriods) and not (p.id == pomStatusPeriod and (pomStatus == "accepted" or pomStatus == "rejected")) %}
+          {% set isCompleted = not isAwaitingSubmission and not isAwaitingRegulator and (p.submitted or (p.id == pomStatusPeriod and pomStatus == "accepted")) %}
+          {% set isCannotStart = not isAwaitingSubmission and not isAwaitingRegulator and not p.canStart and not isCompleted %}
           {% if not isCannotStart and not isCompleted %}
           <tr class="govuk-table__row">
             <th scope="row" class="govuk-table__header">
@@ -72,10 +75,14 @@
             </th>
             <td class="govuk-table__cell">{{ p.deadline }}</td>
             <td class="govuk-table__cell">
-              {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
+              {% if p.id in awaitingSubmissionPeriods %}
+                {{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+              {% elif awaitingPayment and p.id == awaitingPaymentPeriod %}
                 {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow" }) }}
               {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
                 {{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
+              {% elif isAwaitingRegulator %}
+                {{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}
               {% elif p.deadlinePassed %}
                 {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
               {% else %}
@@ -83,12 +90,16 @@
               {% endif %}
             </td>
             <td class="govuk-table__cell govuk-!-text-align-right">
-              {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
+              {% if p.id in awaitingSubmissionPeriods %}
+                <a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a>
+              {% elif awaitingPayment and p.id == awaitingPaymentPeriod %}
                 <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmission-fee">Pay now</a>
               {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
                 {% if resubmissionRequired %}
                   <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit data</a>
                 {% endif %}
+              {% elif isAwaitingRegulator %}
+                <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
               {% else %}
                 <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
               {% endif %}
@@ -117,8 +128,10 @@
       </thead>
       <tbody class="govuk-table__body">
         {% for p in packagingPeriods %}
-          {% set isCompleted = p.submitted or p.id in submittedPeriods or (p.id == pomStatusPeriod and pomStatus == "accepted") %}
-          {% set isCannotStart = not p.canStart and not isCompleted %}
+          {% set isAwaitingSubmission = p.id in awaitingSubmissionPeriods %}
+          {% set isAwaitingRegulator = (p.id in submittedPeriods) and not (p.id == pomStatusPeriod and (pomStatus == "accepted" or pomStatus == "rejected")) %}
+          {% set isCompleted = not isAwaitingSubmission and not isAwaitingRegulator and (p.submitted or (p.id == pomStatusPeriod and pomStatus == "accepted")) %}
+          {% set isCannotStart = not isAwaitingSubmission and not isAwaitingRegulator and not p.canStart and not isCompleted %}
           {% if isCannotStart %}
           <tr class="govuk-table__row">
             <th scope="row" class="govuk-table__header">
@@ -160,7 +173,9 @@
       </thead>
       <tbody class="govuk-table__body">
         {% for p in packagingPeriods %}
-          {% set isCompleted = p.submitted or p.id in submittedPeriods or (p.id == pomStatusPeriod and pomStatus == "accepted") %}
+          {% set isAwaitingSubmission = p.id in awaitingSubmissionPeriods %}
+          {% set isAwaitingRegulator = (p.id in submittedPeriods) and not (p.id == pomStatusPeriod and (pomStatus == "accepted" or pomStatus == "rejected")) %}
+          {% set isCompleted = not isAwaitingSubmission and not isAwaitingRegulator and (p.submitted or (p.id == pomStatusPeriod and pomStatus == "accepted")) %}
           {% if isCompleted %}
           <tr class="govuk-table__row">
             <th scope="row" class="govuk-table__header">

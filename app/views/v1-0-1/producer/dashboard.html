@@ -1,15 +1,16 @@
 {% extends "layouts/v1-0-1.html" %}
-{% set showBackLink = true %}
+{% set dashboardBreadcrumb = "report-packaging" %}
 
 {% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {% block pageTitle %}
-  Account home – {{ serviceName }} – GOV.UK Prototype Kit
+  Report packaging data – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block content %}
 
 {% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set awaitingSubmissionPeriods = data['awaiting-submission-periods'] or [] %}
 {% set packagingJourneyStart = "/v1-0-1/producer/report-packaging/start" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% set pomStatus = data['pom-status'] %}
@@ -38,7 +39,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <h1 class="govuk-heading-xl">EPR for packaging</h1>
+    <h1 class="govuk-heading-xl">Report packaging data</h1>
 
     <h2 class="govuk-heading-m">Registration</h2>
    <table class="govuk-table app-dashboard-tasks govuk-!-margin-bottom-2">
@@ -111,14 +112,16 @@
           </th>
           <td class="govuk-table__cell">{{ p.deadline }}</td>
           <td class="govuk-table__cell">
-            {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
+            {% if p.id in awaitingSubmissionPeriods %}
+              {{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+            {% elif awaitingPayment and p.id == awaitingPaymentPeriod %}
               {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow" }) }}
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
               {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
               {{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
             {% elif p.id in submittedPeriods %}
-              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}
             {% elif p.deadlinePassed %}
               {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
             {% elif p.canStart %}
@@ -128,7 +131,9 @@
             {% endif %}
           </td>
           <td class="govuk-table__cell govuk-!-text-align-right">
-            {% if awaitingPayment and p.id == awaitingPaymentPeriod %}
+            {% if p.id in awaitingSubmissionPeriods %}
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a>
+            {% elif awaitingPayment and p.id == awaitingPaymentPeriod %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmission-fee">Pay now</a>
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit data</a>
@@ -137,7 +142,7 @@
                 <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit data</a>
               {% endif %}
             {% elif p.id in submittedPeriods %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/upload-success">View</a>
+              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
             {% elif p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}

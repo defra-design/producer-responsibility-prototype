@@ -24,6 +24,27 @@ function isValidationEnabled (request) {
   return request.session.data['errorValidation'] === 'on'
 }
 
+// Period the packaging journey is currently reporting. Set from ?period= on entry.
+function reportedPeriod (data) {
+  return data['report-period'] || data['period'] || ''
+}
+
+// Basic team member has uploaded and reached check your answers, but cannot submit.
+function markAwaitingSubmission (data) {
+  const period = reportedPeriod(data)
+  if (!period) return
+  const awaiting = data['awaiting-submission-periods'] || []
+  if (awaiting.indexOf(period) === -1) awaiting.push(period)
+  data['awaiting-submission-periods'] = awaiting
+}
+
+function clearAwaitingSubmission (data, period) {
+  const awaiting = data['awaiting-submission-periods']
+  if (!period || !awaiting) return
+  const index = awaiting.indexOf(period)
+  if (index !== -1) awaiting.splice(index, 1)
+}
+
 // Account home path for the chosen user type and home-page-variant setup option.
 function homeDashboardPath (data) {
   const isCso = data['reg-is-cso'] || data['user-type'] === 'compliance-scheme'
@@ -109,6 +130,8 @@ router.use(function (request, response, next) {
     // Without ?period=, use the rejected status period so captions/headings match the hub card.
     if (!request.query.period) {
       set('report-period', data['pom-status-period'] || data['report-period'])
+      // Start page prefers data.period. Keep it in step so the heading matches this period.
+      set('period', data['report-period'])
     }
   } else if (
     /\/producer\/report-packaging\/?$/.test(request.path) ||
@@ -117,6 +140,21 @@ router.use(function (request, response, next) {
     data['pom-resubmit'] = false
   }
   set('pom-resubmit', data['pom-resubmit'] === true)
+
+  // Period wording used in the start-page heading. Journey captions repeat it
+  // exactly (no half-year code). Same fallback chain as the start page.
+  const pomPeriodLabels = {
+    '2027-H1': 'Jan to June 2026',
+    '2027-H2': 'July to Dec 2026',
+    '2026-H1': 'Jan to June 2025',
+    '2026-H2': 'July to Dec 2025',
+    '2026-P0': 'Jan to Dec 2026',
+    '2025-P0': 'Jan to Dec 2025'
+  }
+  const pomPeriod = data['period'] || data['report-period'] || data['pom-status-period'] || '2027-H1'
+  const pomPeriodLabel = pomPeriodLabels[pomPeriod] || pomPeriod
+  set('pom-period-label', pomPeriodLabel)
+  set('pom-caption', pomPeriodLabel)
 
   // Clean re-upload state for the packaging-data summary (set via ?clean=1). Recomputed
   // each request so it never sticks onto a later view.
@@ -152,6 +190,7 @@ router.use(function (request, response, next) {
     set('home-page-variant', 'happy-path')
     clear('packaging-data-awaiting-payment')
     clear('pom-resubmission-required')
+    clear('awaiting-submission-periods')
 
     if (reportPackagingState === 'deadline-passed') {
       set('pom-status', 'none')
@@ -373,6 +412,7 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   if (userRole === 'basic-team-member') {
     data['error-packaging-data-confirmation'] = false
     data['packaging-data-awaiting-approval'] = true
+    markAwaitingSubmission(data)
     return response.redirect('/' + version + '/producer/report-packaging/awaiting-approval')
   }
 
@@ -393,14 +433,17 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
 
   if (isResubmit) {
-    // Resubmit: record the status period, clear regulator rejection/acceptance,
-    // then ask whether to pay the fee now.
-    const period = data['pom-status-period'] || data['report-period'] || '2026-H2'
+    // Resubmit the period the journey was started for. Fall back to the
+    // regulator status period when the link had no ?period=.
+    const period = data['report-period'] || data['pom-status-period'] || '2026-H2'
     data['report-period'] = period
     const submitted = data['submitted-periods'] || []
     if (submitted.indexOf(period) === -1) { submitted.push(period) }
     data['submitted-periods'] = submitted
-    data['pom-status'] = 'none'
+    clearAwaitingSubmission(data, period)
+    if (period === data['pom-status-period']) {
+      data['pom-status'] = 'none'
+    }
     data['resub-data-done'] = 'yes'
     data['resub-fee-done'] = ''
     data['resub-submitted'] = ''
@@ -413,7 +456,22 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
   const period = data['report-period']
   if (period && submitted.indexOf(period) === -1) { submitted.push(period) }
   data['submitted-periods'] = submitted
+  clearAwaitingSubmission(data, period)
+  // A new submission replaces any earlier regulator decision for this period.
+  if (period && period === data['pom-status-period']) {
+    data['pom-status'] = 'none'
+  }
   return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
+// Basic team member cannot submit. Reaching check your answers on a first submit
+// or a resubmit leaves that period awaiting an approved or delegated person.
+router.get('/producer/report-packaging/check-your-answers', function (request, response) {
+  const data = request.session.data
+  if (data['user-role'] === 'basic-team-member') {
+    markAwaitingSubmission(data)
+  }
+  return response.render(version + '/producer/report-packaging/check-your-answers')
 })
 
 // Resubmission fee — do you want to pay now?

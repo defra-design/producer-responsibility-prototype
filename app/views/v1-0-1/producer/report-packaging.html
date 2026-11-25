@@ -41,6 +41,7 @@
 </div>
 
 {% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set awaitingSubmissionPeriods = data['awaiting-submission-periods'] or [] %}
 {% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% if isSmallProducer %}
@@ -73,14 +74,17 @@
     <div class="card-2">
       <h3 class="govuk-heading-m">{{ p.title }}</h3>
       <p class="govuk-body">{{ p.deadline }}</p>
-      {% if p.id == pomStatusPeriod and pomStatus == "accepted" %}
+      {% if p.id in awaitingSubmissionPeriods %}
+        <p>{{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a></p>
+      {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
         <p>{{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update packaging data</a></p>
       {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
         <p>{{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit packaging data</a></p>
       {% elif p.id in submittedPeriods %}
-        <p>{{ govukTag({ text: "Submitted", classes: "govuk-tag--green" }) }}</p>
+        <p>{{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}</p>
         {% if data['packaging-data-submitted-date'] %}
           <p class="govuk-body govuk-!-margin-bottom-1">Submitted on {{ data['packaging-data-submitted-date'] }}</p>
         {% endif %}
@@ -106,8 +110,8 @@
 </div>
 
 <script>
-  // Fresh start: clear the upload-stage markers so the first upload shows the
-  // template/column-headings error screen and the single-file summary.
+  // Clear client-side upload markers. Which problem appears next is decided
+  // on the server from the Report packaging journey setup options.
   try {
     sessionStorage.removeItem('pomRedirectAfterUpload')
     sessionStorage.removeItem('pomResubmit')
