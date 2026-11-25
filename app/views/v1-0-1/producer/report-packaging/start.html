@@ -13,12 +13,12 @@
 {% set isResubmit = data['pom-resubmit'] %}
 {% set membersPrefix = "your members’ " if data['reg-is-cso'] else "" %}
 {% set periodLabels = {
-  "2027-H1": "January to June 2026",
-  "2027-H2": "July to December 2026",
-  "2026-H1": "January to June 2025",
-  "2026-H2": "July to December 2025",
-  "2026-P0": "January to December 2026",
-  "2025-P0": "January to December 2025"
+  "2027-H1": "Jan to June 2026",
+  "2027-H2": "July to Dec 2026",
+  "2026-H1": "Jan to June 2025",
+  "2026-H2": "July to Dec 2025",
+  "2026-P0": "Jan to Dec 2026",
+  "2025-P0": "Jan to Dec 2025"
 } %}
 {# Prefer ?period= (stored as data.period by the kit), then session report-period #}
 {% set reportPeriod = data['period'] or data['report-period'] or data['pom-status-period'] or "2027-H1" %}
@@ -26,13 +26,15 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <h1 class="govuk-heading-xl">Report {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
+    {% if isResubmit %}
+    <h1 class="govuk-heading-xl">Resubmit {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
 
-    {% if isResubmit and pomStatus != "accepted" %}
+      {% if pomStatus != "accepted" %}
       <p class="govuk-body">You need to resubmit packaging data.</p>
       <p class="govuk-body">Your packaging data was rejected by the environmental regulator because:</p>
 
       <div class="govuk-inset-text">There appears to be missing data</div>
+      {% endif %}
 
       <div class="govuk-summary-card">
         <div class="govuk-summary-card__title-wrapper">
@@ -43,14 +45,14 @@
             <thead class="govuk-table__head">
               <tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">File name</th>
-                <th scope="col" class="govuk-table__header">Date and time submitted</th>
+                <th scope="col" class="govuk-table__header">Date</th>
                 <th scope="col" class="govuk-table__header">Submitted by</th>
               </tr>
             </thead>
             <tbody class="govuk-table__body">
               <tr class="govuk-table__row">
                 <td class="govuk-table__cell">packaging_data_example_file_v2.0 (3).csv</td>
-                <td class="govuk-table__cell">27 November 2024, 07:05pm</td>
+                <td class="govuk-table__cell">27 November 2024</td>
                 <td class="govuk-table__cell">Adele Smith</td>
               </tr>
             </tbody>
@@ -58,7 +60,10 @@
         </div>
       </div>
 
-      <p class="govuk-body">Upload a new file and submit to environmental regulator. This will replace the last packaging data file that you submitted.</p>
+      <p class="govuk-body">Uploading a new file will replace the file already submitted.</p>
+      <p class="govuk-body">You will need to pay a resubmission fee.</p>
+    {% else %}
+    <h1 class="govuk-heading-xl">Report {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
     {% endif %}
 
     <h2 class="govuk-heading-m">Before you start</h2>
@@ -73,7 +78,7 @@
     <p class="govuk-body">You can use an AI assistant to help you understand what to report and check your file. Give it the guidance listed.</p>
     <p class="govuk-body">You’re still responsible for making sure your data is accurate, so check what it tells you against the guidance.</p>
 
-    {% if pomStatus == "accepted" %}
+    {% if pomStatus == "accepted" and not isResubmit %}
       {{ govukWarningText({
         text: "You have accepted files. This does not mean the accepted data is correct or accurate. It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.",
         iconFallbackText: "Warning"
