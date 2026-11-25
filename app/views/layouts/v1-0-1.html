@@ -17,7 +17,7 @@
 {# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup #}
 {% set homeDashboardBase = "/v1-0-1/compliance-scheme/dashboard" if (data['reg-is-cso'] or data['user-type'] == "compliance-scheme") else "/v1-0-1/producer/dashboard" %}
 {% set homePageVariant = data['home-page-variant'] %}
-{% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal"] else homeDashboardBase %}
+{% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal", "epr", "epr-2", "epr-submissions"] else homeDashboardBase %}
 
 {# This layout is the signed-in Report packaging data service.
    page.njk shows the One Login header in development and when authenticated. #}

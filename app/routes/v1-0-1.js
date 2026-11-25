@@ -29,7 +29,7 @@ function homeDashboardPath (data) {
   const isCso = data['reg-is-cso'] || data['user-type'] === 'compliance-scheme'
   const base = isCso ? '/compliance-scheme/dashboard' : '/producer/dashboard'
   const variant = data['home-page-variant']
-  if (variant === 'overdue' || variant === 'happy-path' || variant === 'minimal') {
+  if (variant === 'overdue' || variant === 'happy-path' || variant === 'minimal' || variant === 'epr' || variant === 'epr-2' || variant === 'epr-submissions') {
     return base + '-' + variant
   }
   return base
@@ -275,6 +275,15 @@ router.get('/producer/dashboard-happy-path', function (request, response) {
 })
 router.get('/producer/dashboard-minimal', function (request, response) {
   return response.render(version + '/producer/dashboard-minimal')
+})
+router.get('/producer/dashboard-epr', function (request, response) {
+  return response.render(version + '/producer/dashboard-epr')
+})
+router.get('/producer/dashboard-epr-2', function (request, response) {
+  return response.render(version + '/producer/dashboard-epr-2')
+})
+router.get('/producer/dashboard-epr-submissions', function (request, response) {
+  return response.render(version + '/producer/dashboard-epr-submissions')
 })
 
 // Producer — add a compliance scheme to the account
@@ -538,6 +547,15 @@ router.get('/compliance-scheme/dashboard-happy-path', function (request, respons
 })
 router.get('/compliance-scheme/dashboard-minimal', function (request, response) {
   return response.render(version + '/compliance-scheme/dashboard-minimal')
+})
+router.get('/compliance-scheme/dashboard-epr', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-epr')
+})
+router.get('/compliance-scheme/dashboard-epr-2', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-epr-2')
+})
+router.get('/compliance-scheme/dashboard-epr-submissions', function (request, response) {
+  return response.render(version + '/compliance-scheme/dashboard-epr-submissions')
 })
 
 // ---------------------------------------------------------------------------

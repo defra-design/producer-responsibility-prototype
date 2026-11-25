@@ -1,0 +1,53 @@
+{% extends "layouts/v1-0-1.html" %}
+{% set showBackLink = true %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  EPR for packaging – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">EPR for packaging</h1>
+
+    <h2 class="govuk-heading-m">
+      Registrations
+      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+    </h2>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/registration/scheme-reg-details?role=producer">View Registrations</a>
+    </p>
+
+    <h2 class="govuk-heading-m">
+      Data submissions
+      {{ govukTag({ text: "Not compliant", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
+    </h2>
+    <p class="govuk-body">You have outstanding tasks.</p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/producer/dashboard-epr-submissions">View data submissions</a>
+    </p>
+
+    <h2 class="govuk-heading-m">
+      Recycling obligations
+      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+    </h2>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/obligations">View Recycling obligations</a>
+    </p>
+
+    <h2 class="govuk-heading-m">
+      Waste disposal fees
+      {{ govukTag({ text: "Compliant", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+    </h2>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-1/fees">View Waste disposal fees</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}
