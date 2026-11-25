@@ -19,7 +19,7 @@
 {% set homePageVariant = data['home-page-variant'] %}
 {% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal", "epr", "epr-2", "epr-submissions"] else homeDashboardBase %}
 
-{# This layout is the signed-in Report packaging data service.
+{# This layout is the signed-in EPR for packaging service.
    page.njk shows the One Login header in development and when authenticated. #}
 {% set isAuthenticated = true if isAuthenticated is not defined else isAuthenticated %}
 
@@ -43,14 +43,15 @@
 
 {% block govukHeader %}
   {# The One Login header is shown here in development, and in production only when the request is authenticated.
-     Sign out returns to prototype setup; the service uses /oidc/logout. #}
+     The GOV.UK logo and sign out return to prototype setup; the service uses /oidc/logout. #}
   {% if GOVUKPrototypeKit.isDevelopment or isAuthenticated %}
     {{ govukOneLoginServiceHeader({
+      homepageLink: "/v1-0-1",
       signOutLink: "/v1-0-1"
     }) }}
   {% else %}
     {{ govukHeader({
-      homepageUrl: "https://www.gov.uk/",
+      homepageUrl: "/v1-0-1",
       classes: "app-header",
       containerClasses: "govuk-width-container",
       useTudorCrown: true
@@ -60,7 +61,7 @@
 
 {% block govukServiceNavigation %}
   {{ govukServiceNavigation({
-    serviceName: "Report packaging data",
+    serviceName: "EPR for packaging",
     serviceUrl: homeUrl,
     navigation: [
       {
@@ -69,7 +70,7 @@
       },
       {
         href: "#",
-        text: "Manage Account"
+        text: "Manage account"
       }
     ],
     slots: {
@@ -101,7 +102,7 @@
     {% elif crumbSecond %}
       {{ govukBreadcrumbs({
         items: [
-          { text: "Packaging EPR", href: homeUrl },
+          { text: "EPR for packaging", href: homeUrl },
           { text: crumbSecond }
         ]
       }) }}
