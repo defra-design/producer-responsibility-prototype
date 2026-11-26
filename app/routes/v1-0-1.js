@@ -604,15 +604,21 @@ router.post('/producer/report-packaging/resub-pay-bank-made-answer', function (r
   return response.redirect(base + 'upload-success')
 })
 
+// Card payment → confirmation
+router.post('/producer/report-packaging/resub-pay-card-answer', function (request, response) {
+  const data = request.session.data
+  data['resub-pay-method'] = 'card'
+  data['resub-fee-done'] = 'yes'
+  data['packaging-data-awaiting-payment'] = false
+  return response.redirect('/' + version + '/producer/report-packaging/upload-success')
+})
+
 // Fee viewed + payment method selected -> task 2 complete.
-// Card and bank transfer finish the journey; cheque/phone return to the task list.
+// Cheque/phone return to the task list (card and bank transfer finish the journey).
 router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
   const data = request.session.data
   data['resub-fee-done'] = 'yes'
   data['packaging-data-awaiting-payment'] = false
-  if (data['resub-pay-method'] === 'card') {
-    return response.redirect('/' + version + '/producer/report-packaging/upload-success')
-  }
   return response.redirect('/' + version + '/producer/report-packaging/resubmission-task-list')
 })
 
