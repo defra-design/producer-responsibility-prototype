@@ -14,6 +14,9 @@
 {% set submittedPeriods = data['submitted-periods'] or [] %}
 {% set pomStatus = data['pom-status'] %}
 {% set pomStatusPeriod = data['pom-status-period'] %}
+{% set awaitingPayment = data['packaging-data-awaiting-payment'] %}
+{% set awaitingPaymentPeriod = data['report-period'] or pomStatusPeriod %}
+{% set resubmissionRequired = data['pom-resubmission-required'] != "no" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% set packagingPeriods = [
   { id: "2025-P0", year: "2025", period: "January to December", deadline: "1 April 2026" },
@@ -27,7 +30,14 @@
 ] %}
 {% set liveRows %}
   {% for p in packagingPeriods %}
-    {% if (p.id in awaitingSubmissionPeriods) or ((p.id in submittedPeriods) and not (p.id == pomStatusPeriod and (pomStatus == "accepted" or pomStatus == "rejected"))) %}
+    {% set isCurrentPeriod = p.id == pomStatusPeriod %}
+    {% set isAwaitingSubmission = p.id in awaitingSubmissionPeriods %}
+    {% set isAwaitingPayment = awaitingPayment and p.id == awaitingPaymentPeriod %}
+    {% set isAccepted = isCurrentPeriod and pomStatus == "accepted" %}
+    {% set isRejected = isCurrentPeriod and pomStatus == "rejected" %}
+    {% set isAwaitingRegulator = (p.id in submittedPeriods) and not isAccepted and not isRejected %}
+    {% set isDeadlinePassed = isCurrentPeriod and not isAwaitingSubmission and not isAwaitingPayment and not isAccepted and not isRejected and not isAwaitingRegulator %}
+    {% if isCurrentPeriod or isAwaitingSubmission or isAwaitingRegulator %}
     <tr class="govuk-table__row">
       <th scope="row" class="govuk-table__header">
         {% set periodCode = p.id.split('-') | last %}
@@ -41,17 +51,37 @@
       </th>
       <td class="govuk-table__cell">{{ p.deadline }}</td>
       <td class="govuk-table__cell">
-        {% if p.id in awaitingSubmissionPeriods %}
-          {{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+        {% if isAwaitingSubmission %}
+          {{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+        {% elif isAwaitingPayment %}
+          {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow" }) }}
+        {% elif isAccepted %}
+          {{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
+        {% elif isRejected %}
+          {{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
+        {% elif isAwaitingRegulator %}
+          {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
+        {% elif isDeadlinePassed %}
+          {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
         {% else %}
-          {{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}
+          {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
         {% endif %}
       </td>
       <td class="govuk-table__cell govuk-!-text-align-right">
-        {% if p.id in awaitingSubmissionPeriods %}
+        {% if isAwaitingSubmission %}
           <a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a>
-        {% else %}
+        {% elif isAwaitingPayment %}
+          <a class="govuk-link" href="/v1-0-1/producer/report-packaging/resubmission-fee">Pay now</a>
+        {% elif isAccepted %}
           <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
+        {% elif isRejected %}
+          {% if resubmissionRequired %}
+            <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
+          {% endif %}
+        {% elif isAwaitingRegulator %}
+          <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a>
+        {% else %}
+          <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
         {% endif %}
       </td>
     </tr>
@@ -80,24 +110,7 @@
         </tr>
       </thead>
       <tbody class="govuk-table__body">
-        {% if liveRows | trim %}
-          {{ liveRows | safe }}
-        {% else %}
-        <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">
-            2026
-            <br>
-            <span class="govuk-!-font-weight-regular">July to Dec (H2)</span>
-          </th>
-          <td class="govuk-table__cell">1 April 2027</td>
-          <td class="govuk-table__cell">
-            {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
-          </td>
-          <td class="govuk-table__cell govuk-!-text-align-right">
-            <a class="govuk-link" href="{{ packagingJourneyStart }}?period=2027-H2">Report now</a>
-          </td>
-        </tr>
-        {% endif %}
+        {{ liveRows | safe }}
       </tbody>
     </table>
 

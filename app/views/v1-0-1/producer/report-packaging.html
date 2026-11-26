@@ -75,7 +75,7 @@
       <h3 class="govuk-heading-m">{{ p.title }}</h3>
       <p class="govuk-body">{{ p.deadline }}</p>
       {% if p.id in awaitingSubmissionPeriods %}
-        <p>{{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}</p>
+        <p>{{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a></p>
       {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
         <p>{{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}</p>
@@ -84,7 +84,7 @@
         <p>{{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}</p>
         <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit packaging data</a></p>
       {% elif p.id in submittedPeriods %}
-        <p>{{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}</p>
+        <p>{{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}</p>
         {% if data['packaging-data-submitted-date'] %}
           <p class="govuk-body govuk-!-margin-bottom-1">Submitted on {{ data['packaging-data-submitted-date'] }}</p>
         {% endif %}

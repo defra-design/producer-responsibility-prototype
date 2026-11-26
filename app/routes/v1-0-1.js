@@ -185,42 +185,61 @@ router.use(function (request, response, next) {
   if (request.query.updated === '1') { data['resub-updated'] = true }
   set('resub-updated', data['resub-updated'] === true)
 
-  // Setup task-list links: ?report-packaging-state=… must update session AND locals
-  // before render (the kit snapshots locals earlier; session-only writes show on reload).
-  const reportPackagingState = request.query['report-packaging-state']
-  if (reportPackagingState) {
-    const clear = function (key) {
-      delete data[key]
-      delete response.locals.data[key]
-    }
-    set('home-page-variant', 'happy-path')
-    clear('packaging-data-awaiting-payment')
-    clear('pom-resubmission-required')
-    clear('awaiting-submission-periods')
-
-    if (reportPackagingState === 'deadline-passed') {
-      set('pom-status', 'none')
-    } else if (reportPackagingState === 'awaiting-payment') {
-      set('pom-status', 'none')
-      set('packaging-data-awaiting-payment', true)
-      set('report-period', data['pom-status-period'] || data['report-period'])
-    } else if (reportPackagingState === 'rejected-no-resubmit') {
-      set('pom-status', 'rejected')
-      set('pom-resubmission-required', 'no')
-    } else if (reportPackagingState === 'rejected-resubmit') {
-      set('pom-status', 'rejected')
-      set('pom-resubmission-required', 'yes')
-    } else if (reportPackagingState === 'approved') {
-      set('pom-status', 'accepted')
-    }
-  }
-
   next()
 })
 
+// Apply the setup "Report packaging data state" choice to pom-status and related flags.
+function applyReportPackagingState (data, state) {
+  if (!state) return
+
+  delete data['packaging-data-awaiting-payment']
+  delete data['pom-resubmission-required']
+  delete data['awaiting-submission-periods']
+  delete data['submitted-periods']
+  delete data['pom-uploaded-by-basic']
+  data['pom-resubmit'] = false
+
+  if (state === 'deadline-passed') {
+    data['pom-status'] = 'none'
+  } else if (state === 'awaiting-submission' || state === 'awaiting-resubmission') {
+    // Basic team member has uploaded; approved/delegated person still needs to submit.
+    // Dashboard links to check your answers with Uploaded by. Resubmission also sets
+    // pom-resubmit so the tag says Awaiting resubmission and submit continues to the fee.
+    data['pom-status'] = 'none'
+    const period = data['pom-status-period'] || data['report-period']
+    if (period) {
+      data['report-period'] = period
+      data['period'] = period
+      data['awaiting-submission-periods'] = [period]
+    }
+    data['pom-uploaded-by-basic'] = true
+    data['pom-resubmit'] = state === 'awaiting-resubmission'
+  } else if (state === 'awaiting-payment') {
+    data['pom-status'] = 'none'
+    data['packaging-data-awaiting-payment'] = true
+    data['report-period'] = data['pom-status-period'] || data['report-period']
+  } else if (state === 'awaiting-decision') {
+    data['pom-status'] = 'none'
+    const period = data['pom-status-period'] || data['report-period']
+    if (period) {
+      data['report-period'] = period
+      data['submitted-periods'] = [period]
+    }
+  } else if (state === 'rejected-no-resubmit') {
+    data['pom-status'] = 'rejected'
+    data['pom-resubmission-required'] = 'no'
+  } else if (state === 'rejected-resubmit') {
+    data['pom-status'] = 'rejected'
+    data['pom-resubmission-required'] = 'yes'
+  } else if (state === 'approved') {
+    data['pom-status'] = 'accepted'
+  }
+}
+
 // Setup screen — choose user type. Arriving here seeds the same defaults as
-// Continue with Large producer + Approved person (and the other radio defaults),
-// so the rest of the prototype works before the user submits the form.
+// Continue with: no submission yet, errors/warnings off, Large producer,
+// Approved person, Minimal — so the rest of the prototype works before the
+// user submits the form.
 router.get('/', function (request, response) {
   const data = request.session.data
   if (!data['organisation'] && !data['user-type']) {
@@ -232,7 +251,19 @@ router.get('/', function (request, response) {
     data['user-role'] = 'approved-person'
   }
   if (!data['home-page-variant']) {
-    data['home-page-variant'] = 'happy-path'
+    data['home-page-variant'] = 'minimal'
+  }
+  if (!data['report-packaging-state']) {
+    data['report-packaging-state'] = 'deadline-passed'
+  }
+  if (!data['pom-catastrophic-errors']) {
+    data['pom-catastrophic-errors'] = 'off'
+  }
+  if (!data['pom-data-file-errors']) {
+    data['pom-data-file-errors'] = 'off'
+  }
+  if (!data['pom-data-file-warnings']) {
+    data['pom-data-file-warnings'] = 'off'
   }
   return response.render(version + '/index')
 })
@@ -271,6 +302,8 @@ router.post('/setup', function (request, response) {
   if (hasError) {
     return response.redirect('/' + version)
   }
+
+  applyReportPackagingState(data, data['report-packaging-state'])
 
   // Applying setup starts the packaging upload problems from the beginning.
   data['pom-seen-catastrophic-error'] = false
@@ -404,6 +437,10 @@ function packagingUploadNextPath (data) {
 
 // Upload journey POST handlers
 router.post('/producer/report-packaging/packaging-report-upload-answer', function (request, response) {
+  const data = request.session.data
+  // Remember if a basic team member uploaded, so an approved or delegated person
+  // later sees both Uploaded by and Submitted by on check your answers.
+  data['pom-uploaded-by-basic'] = data['user-role'] === 'basic-team-member'
   return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
 })
 
@@ -462,6 +499,7 @@ router.post('/producer/report-packaging/check-your-answers-answer', function (re
 
   data['packaging-data-submitted'] = true
   data['packaging-data-awaiting-approval'] = false
+  data['pom-uploaded-by-basic'] = false
   const now = new Date()
   data['packaging-data-submitted-date'] =
     now.getDate() + ' ' + now.toLocaleString('en-GB', { month: 'long' }) + ' ' + now.getFullYear()
@@ -504,6 +542,7 @@ router.get('/producer/report-packaging/check-your-answers', function (request, r
   const data = request.session.data
   if (data['user-role'] === 'basic-team-member') {
     markAwaitingSubmission(data)
+    data['pom-uploaded-by-basic'] = true
   }
   return response.render(version + '/producer/report-packaging/check-your-answers')
 })
@@ -533,20 +572,40 @@ router.post('/producer/report-packaging/resub-pay-form', function (request, resp
   const data = request.session.data
   const base = '/' + version + '/producer/report-packaging/'
   const m = data['resub-pay-method']
-  // Bank transfer has no Continue — fee task completes when details are shown
-  if (m === 'bank-transfer') {
-    data['resub-fee-done'] = 'yes'
-    data['packaging-data-awaiting-payment'] = false
-    return response.redirect(base + 'resub-pay-bank')
-  }
+  if (m === 'bank-transfer') { return response.redirect(base + 'resub-pay-bank') }
   if (m === 'cheque') { return response.redirect(base + 'resub-pay-cheque') }
   if (m === 'phone') { return response.redirect(base + 'resub-pay-phone') }
   return response.redirect(base + 'resub-pay-card')
 })
 
+// Bank transfer details → confirm they have paid
+router.post('/producer/report-packaging/resub-pay-bank-answer', function (request, response) {
+  return response.redirect('/' + version + '/producer/report-packaging/resub-pay-bank-made')
+})
+
+// Have you made the bank transfer?
+router.post('/producer/report-packaging/resub-pay-bank-made-answer', function (request, response) {
+  const data = request.session.data
+  const answer = data['bank-transfer-made']
+  const base = '/' + version + '/producer/report-packaging/'
+
+  if (isValidationEnabled(request) && !answer) {
+    data['error-bank-transfer-made'] = true
+    return response.redirect(base + 'resub-pay-bank-made')
+  }
+  data['error-bank-transfer-made'] = false
+
+  if (answer === 'no') {
+    return response.redirect(base + 'resub-pay-bank')
+  }
+
+  data['resub-fee-done'] = 'yes'
+  data['packaging-data-awaiting-payment'] = false
+  return response.redirect(base + 'upload-success')
+})
+
 // Fee viewed + payment method selected -> task 2 complete.
-// Card payment finishes the journey; cheque/phone return to the task list.
-// Bank transfer completes on method choice (see resub-pay-form) and uses Return to EPR.
+// Card and bank transfer finish the journey; cheque/phone return to the task list.
 router.post('/producer/report-packaging/resub-fee-done', function (request, response) {
   const data = request.session.data
   data['resub-fee-done'] = 'yes'

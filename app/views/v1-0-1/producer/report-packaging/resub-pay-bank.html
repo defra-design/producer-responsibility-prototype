@@ -2,9 +2,9 @@
 {% set showBackLink = true %}
 {% set backLinkHref = "/v1-0-1/producer/report-packaging/resub-how-to-pay" %}
 {% set heading = "Pay by bank transfer (BACS)" %}
+{% set formAction = "/v1-0-1/producer/report-packaging/resub-pay-bank-answer" %}
 
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
-{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% set isCso = data['reg-is-cso'] %}
 {% set feeAmount = "£512.00" if isCso else "£807.00" %}
@@ -26,7 +26,5 @@
 
     <p class="govuk-body">Payments usually take 3 working days to reach us. We will update your account when the payment is received.</p>
 
-    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
+    <p class="govuk-body">Only continue when you have made the bank transfer.</p>
 {% endblock %}
-
-{% block formButton %}{% endblock %}

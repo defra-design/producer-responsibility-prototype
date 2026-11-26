@@ -19,9 +19,14 @@
 {% set isBasicTeamMember = userRole === "basic-team-member" %}
 {% set canSubmit = userRole === "approved-person" or userRole === "delegated-person" %}
 {% set roleSet = isBasicTeamMember or canSubmit %}
-{% set dashboardUrl = "/v1-0-1/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-1/producer/dashboard" %}
-
-{% set warningCount = "3" if data['pom-data-file-warnings'] === "on" else "None" %}
+{% set hasWarnings = data['pom-data-file-warnings'] === "on" %}
+{% if hasWarnings %}
+  {% set warningsValue = {
+    html: '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>pom_submission_warnings_report.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>'
+  } %}
+{% else %}
+  {% set warningsValue = { text: "None" } %}
+{% endif %}
 {% set summaryRows = [
   {
     key: { text: "Report period" },
@@ -51,14 +56,19 @@
   },
   {
     key: { text: "Warnings" },
-    value: { text: warningCount }
+    value: warningsValue
   },
   {
     key: { text: "Date and time uploaded" },
     value: { text: "13 November 2026, 11:34am" }
   }
 ] %}
-{% if not canSubmit %}
+{# Basic uploader always shows Uploaded by. After a role switch to approved or
+   delegated, keep Uploaded by and also show Submitted by with the current user. #}
+{% set awaitingPeriods = data['awaiting-submission-periods'] or [] %}
+{% set uploadedByBasic = data['pom-uploaded-by-basic'] or (data['report-period'] and data['report-period'] in awaitingPeriods) %}
+{% set showUploadedBy = isBasicTeamMember or uploadedByBasic %}
+{% if showUploadedBy %}
   {% set summaryRows = summaryRows.concat([{
     key: { text: "Uploaded by" },
     value: { text: "Tom Bond" }
@@ -67,7 +77,7 @@
 {% if canSubmit %}
   {% set summaryRows = summaryRows.concat([{
     key: { text: "Submitted by" },
-    value: { text: "Tony Jackson" }
+    value: { text: "Helen Carter" }
   }]) %}
 {% endif %}
 
@@ -120,12 +130,6 @@
             }
           ]
         }) }}
-
-        {% if isResubmit %}
-          <p class="govuk-body">
-            <a class="govuk-link" href="{{ dashboardUrl }}">Save and come back later</a>
-          </p>
-        {% endif %}
     {% endif %}
 {% endblock %}
 

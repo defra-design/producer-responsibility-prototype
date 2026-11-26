@@ -122,7 +122,7 @@
           <td class="govuk-table__cell">{{ p.deadline }}</td>
           <td class="govuk-table__cell">
             {% if p.id in awaitingSubmissionPeriods %}
-              {{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+              {{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}
             {% elif awaitingPayment and p.id == awaitingPaymentPeriod %}
               {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow" }) }}
             {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
@@ -130,7 +130,7 @@
             {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
               {{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
             {% elif p.id in submittedPeriods %}
-              {{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}
+              {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
             {% elif p.submitted %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif p.deadlinePassed %}

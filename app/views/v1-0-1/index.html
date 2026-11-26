@@ -3,7 +3,6 @@
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
-{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
 
 {% block pageTitle %}
   {% if data['error-user-type'] or data['error-user-role'] %}Error: {% endif %}Prototype setup – {{ serviceName }} – GOV.UK Prototype Kit
@@ -30,36 +29,65 @@
     <h1 class="govuk-heading-l">Prototype setup</h1>
     <p class="govuk-body">This sets up the journey for your organisation type and role.</p>
 
-    <h2 class="govuk-heading-m">Report packaging data state</h2>
-    <p class="govuk-body">Opens the happy path account home with the chosen state for the current reporting period (2025 for small producers; January to June 2026 for large producers).</p>
+    <form method="post" action="/v1-0-1/setup" novalidate>
 
-    {{ govukTaskList({
-      idPrefix: "report-packaging-state",
-      items: [
-        {
-          title: { text: "Deadline passed, no submission yet" },
-          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=deadline-passed">View</a>' }
+      {{ govukRadios({
+        idPrefix: "report-packaging-state",
+        name: "report-packaging-state",
+        fieldset: {
+          legend: {
+            text: "Report packaging data state",
+            classes: "govuk-fieldset__legend--m"
+          }
         },
-        {
-          title: { text: "Awaiting payment" },
-          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=awaiting-payment">View</a>' }
+        hint: {
+          text: "Sets the status shown for the current reporting period (2025 for small producers; January to June 2026 for large producers)."
         },
-        {
-          title: { text: "Rejected by regulator (resubmission not required)" },
-          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=rejected-no-resubmit">View</a>' }
-        },
-        {
-          title: { text: "Rejected by regulator (resubmission required)" },
-          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=rejected-resubmit">View</a>' }
-        },
-        {
-          title: { text: "Approved by regulator" },
-          status: { html: '<a class="govuk-link" href="/v1-0-1/producer/dashboard-happy-path?report-packaging-state=approved">View</a>' }
-        }
-      ]
-    }) }}
-
-    <form method="post" action="/v1-0-1/setup" novalidate class="govuk-!-margin-top-8">
+        items: [
+          {
+            value: "deadline-passed",
+            text: "Deadline passed, no submission yet",
+            checked: true if data['report-packaging-state'] === "deadline-passed" or not data['report-packaging-state']
+          },
+          {
+            value: "awaiting-submission",
+            text: "Awaiting submission",
+            hint: { text: "A basic team member has uploaded a file. The dashboard links to check your answers, which shows who uploaded it." },
+            checked: true if data['report-packaging-state'] === "awaiting-submission"
+          },
+          {
+            value: "awaiting-resubmission",
+            text: "Awaiting resubmission",
+            hint: { text: "A basic team member has uploaded a resubmission file. The dashboard links to check your answers, which shows who uploaded it." },
+            checked: true if data['report-packaging-state'] === "awaiting-resubmission"
+          },
+          {
+            value: "awaiting-payment",
+            text: "Awaiting payment",
+            checked: true if data['report-packaging-state'] === "awaiting-payment"
+          },
+          {
+            value: "awaiting-decision",
+            text: "Awaiting decision",
+            checked: true if data['report-packaging-state'] === "awaiting-decision"
+          },
+          {
+            value: "rejected-no-resubmit",
+            text: "Rejected by regulator (resubmission not required)",
+            checked: true if data['report-packaging-state'] === "rejected-no-resubmit"
+          },
+          {
+            value: "rejected-resubmit",
+            text: "Rejected by regulator (resubmission required)",
+            checked: true if data['report-packaging-state'] === "rejected-resubmit"
+          },
+          {
+            value: "approved",
+            text: "Approved by regulator",
+            checked: true if data['report-packaging-state'] === "approved"
+          }
+        ]
+      }) }}
 
       <h2 class="govuk-heading-m">Report packaging journey</h2>
       <p class="govuk-body">Choose which problems to show after a packaging data file is uploaded. Each problem that is on is shown once. Select Continue to apply this and show those problems from the start of the journey again.</p>
@@ -224,12 +252,12 @@
           {
             value: "happy-path",
             text: "Happy path",
-            checked: true if (data['home-page-variant'] === "happy-path" or not data['home-page-variant'])
+            checked: true if data['home-page-variant'] === "happy-path"
           },
           {
             value: "minimal",
             text: "Minimal",
-            checked: true if data['home-page-variant'] === "minimal"
+            checked: true if data['home-page-variant'] === "minimal" or not data['home-page-variant']
           },
           {
             value: "epr",

@@ -115,9 +115,9 @@
           <td class="govuk-table__cell">{{ t.deadline }}</td>
           <td class="govuk-table__cell">
             {% if awaitingSubmission %}
-              {{ govukTag({ text: "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+              {{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}
             {% elif awaitingRegulator %}
-              {{ govukTag({ text: "Awaiting regulator decision", classes: "govuk-tag--yellow" }) }}
+              {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
             {% elif t.status == "complete" %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif t.status == "deadline-passed" %}
