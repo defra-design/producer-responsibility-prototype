@@ -21,20 +21,25 @@
 {% set canSubmit = userRole === "approved-person" or userRole === "delegated-person" %}
 {% set roleSet = isBasicTeamMember or canSubmit %}
 {% set hasWarnings = data['pom-data-file-warnings'] === "on" %}
-{% set warningsDetails %}
+{# Basic uploader always shows Uploaded by. After a role switch to approved or
+   delegated, keep Uploaded by and also show Submitted by with the current user. #}
+{% set awaitingPeriods = data['awaiting-submission-periods'] or [] %}
+{% set uploadedByBasic = data['pom-uploaded-by-basic'] or (data['report-period'] and data['report-period'] in awaitingPeriods) %}
+{% set showUploadedBy = isBasicTeamMember or uploadedByBasic %}
+{# Explain warnings only when the period is awaiting submission or resubmission
+   and the file has warnings, so an approved person can understand what they are. #}
+{% set warningsValueHtml = '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>check_results.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>' if hasWarnings else 'None' %}
+{% if hasWarnings and uploadedByBasic %}
+  {% set warningsDetails %}
 {{ govukDetails({
   summaryText: "What warnings mean",
   text: "Warnings show values that might be wrong but do not stop you submitting the file.",
   classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
 }) }}
-{% endset %}
-{% if hasWarnings %}
-  {% set warningsValue = {
-    html: '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>check_results.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>' + warningsDetails
-  } %}
-{% else %}
-  {% set warningsValue = { html: 'None' + warningsDetails } %}
+  {% endset %}
+  {% set warningsValueHtml = warningsValueHtml + warningsDetails %}
 {% endif %}
+{% set warningsValue = { html: warningsValueHtml } %}
 {% set summaryRows = [
   {
     key: { text: "Report period" },
@@ -71,11 +76,6 @@
     value: { text: "13 November 2026, 11:34am" }
   }
 ] %}
-{# Basic uploader always shows Uploaded by. After a role switch to approved or
-   delegated, keep Uploaded by and also show Submitted by with the current user. #}
-{% set awaitingPeriods = data['awaiting-submission-periods'] or [] %}
-{% set uploadedByBasic = data['pom-uploaded-by-basic'] or (data['report-period'] and data['report-period'] in awaitingPeriods) %}
-{% set showUploadedBy = isBasicTeamMember or uploadedByBasic %}
 {% if showUploadedBy %}
   {% set summaryRows = summaryRows.concat([{
     key: { text: "Uploaded by" },
