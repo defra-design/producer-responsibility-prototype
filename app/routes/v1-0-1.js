@@ -173,7 +173,7 @@ router.use(function (request, response, next) {
   // Recomputed each request so it never sticks onto a later view.
   const advisoriesQuery = request.query.advisories
   const showDataFileWarnings = advisoriesQuery === 'show' ||
-    (advisoriesQuery !== 'none' && data['pom-data-file-warnings'] === 'on')
+    (advisoriesQuery !== 'none' && data['pom-data-file-warnings'] === 'yes')
   set('pom-show-data-file-warnings', showDataFileWarnings)
   set('pom-no-advisories', !showDataFileWarnings)
 
@@ -237,7 +237,7 @@ function applyReportPackagingState (data, state) {
 }
 
 // Setup screen — choose user type. Arriving here seeds the same defaults as
-// Continue with: no submission yet, errors/warnings off, Large producer,
+// Continue with: no submission yet, errors/warnings no, Large producer,
 // Approved person, Minimal — so the rest of the prototype works before the
 // user submits the form.
 router.get('/', function (request, response) {
@@ -257,13 +257,13 @@ router.get('/', function (request, response) {
     data['report-packaging-state'] = 'deadline-passed'
   }
   if (!data['pom-catastrophic-errors']) {
-    data['pom-catastrophic-errors'] = 'off'
+    data['pom-catastrophic-errors'] = 'no'
   }
   if (!data['pom-data-file-errors']) {
-    data['pom-data-file-errors'] = 'off'
+    data['pom-data-file-errors'] = 'no'
   }
   if (!data['pom-data-file-warnings']) {
-    data['pom-data-file-warnings'] = 'off'
+    data['pom-data-file-warnings'] = 'no'
   }
   return response.render(version + '/index')
 })
@@ -418,18 +418,18 @@ router.post('/producer/report-packaging/confirm-period-answer', function (reques
 })
 
 // Next page after the upload spinner.
-// Each problem turned on in prototype setup is shown once. Later uploads move on
-// to the next problem that is still on, then to check your answers.
-// Warnings stay on the summary for every later upload while that option is on.
+// Each problem set to yes in prototype setup is shown once. Later uploads move on
+// to the next problem that is still yes, then to check your answers.
+// Warnings stay on the summary for every later upload while that option is yes.
 function packagingUploadNextPath (data) {
   const base = '/' + version + '/producer/report-packaging/'
-  if (data['pom-catastrophic-errors'] === 'on' && data['pom-seen-catastrophic-error'] !== true) {
+  if (data['pom-catastrophic-errors'] === 'yes' && data['pom-seen-catastrophic-error'] !== true) {
     return base + 'packaging-report-template-error'
   }
-  if (data['pom-data-file-errors'] === 'on' && data['pom-seen-packaging-data-error'] !== true) {
+  if (data['pom-data-file-errors'] === 'yes' && data['pom-seen-packaging-data-error'] !== true) {
     return base + 'check-packaging-data-error'
   }
-  if (data['pom-data-file-warnings'] === 'on') {
+  if (data['pom-data-file-warnings'] === 'yes') {
     return base + 'summary-of-uploads'
   }
   return base + 'check-your-answers'
