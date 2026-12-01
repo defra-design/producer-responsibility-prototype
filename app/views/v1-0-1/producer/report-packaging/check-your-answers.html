@@ -23,14 +23,14 @@
 {% set hasWarnings = data['pom-data-file-warnings'] === "on" %}
 {% set warningsDetails %}
 {{ govukDetails({
-  summaryText: "What are warnings?",
-  text: "Warnings are data advisories that do not stop you uploading your file. But they show data that may be wrong, so check them before you continue.",
+  summaryText: "What warnings mean",
+  text: "Warnings show values that might be wrong but do not stop you submitting the file.",
   classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
 }) }}
 {% endset %}
 {% if hasWarnings %}
   {% set warningsValue = {
-    html: '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>pom_submission_warnings_report.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>' + warningsDetails
+    html: '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>check_results.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>' + warningsDetails
   } %}
 {% else %}
   {% set warningsValue = { html: 'None' + warningsDetails } %}
