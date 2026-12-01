@@ -25,6 +25,15 @@
     return '/3r/pom'
   }
 
+  // v1-0-1 renamed the loading screen; earlier journeys still use loading-pom.
+  function getLoadingPageHref () {
+    var base = getPomJourneyBase()
+    if (base.indexOf('/v1-0-1/') === 0) {
+      return base + '/checking-packaging-data-file'
+    }
+    return base + '/loading-pom'
+  }
+
   /**
    * Parse CSV text into { headers: string[], rows: string[][] }
    * Handles \n and \r\n, simple comma split (no quoted commas).
@@ -174,7 +183,7 @@
         } catch (e) {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '', uploadedAt: uploadedAt.toISOString() }))
         }
-        window.location.href = getPomJourneyBase() + '/loading-pom'
+        window.location.href = getLoadingPageHref()
       }
 
       if (!file) {
@@ -210,7 +219,7 @@
         useCsvText(text, file.name || '')
       }
       reader.onerror = function () {
-        window.location.href = getPomJourneyBase() + '/loading-pom'
+        window.location.href = getLoadingPageHref()
       }
       reader.readAsText(file, 'UTF-8')
     })
