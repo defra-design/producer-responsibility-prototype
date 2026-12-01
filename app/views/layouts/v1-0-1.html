@@ -3,7 +3,7 @@
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
 {% from "govuk/components/language-navigation/macro.njk" import govukLanguageNavigation %}
-{% from "service-header/service-header.njk" import govukOneLoginServiceHeader %}
+{% from "govuk/macros/logo.njk" import govukLogo %}
 {% from "components/heading/macro.njk" import appHeading %}
 
 {% set bodyClasses = "v1-0-1" %}
@@ -25,7 +25,7 @@
 {% set homePageTitle = "COMPLIANCE LTD" if isSchemeUser else ("EPR for packaging" if homePageVariant == "epr-2" else "Report packaging data") %}
 
 {# This layout is the signed-in EPR for packaging service.
-   page.njk shows the One Login header in development and when authenticated. #}
+   page.njk shows Sign out in development and when authenticated. #}
 {% set isAuthenticated = true if isAuthenticated is not defined else isAuthenticated %}
 
 {% set languageNavigationHtml %}
@@ -47,19 +47,35 @@
 {% endset %}
 
 {% block govukHeader %}
-  {# The One Login header is shown here in development, and in production only when the request is authenticated.
+  {# Sign out uses the same placement and link styling as the former GOV.UK One Login header.
      The GOV.UK logo and sign out return to prototype setup; the service uses /oidc/logout. #}
   {% if GOVUKPrototypeKit.isDevelopment or isAuthenticated %}
-    {{ govukOneLoginServiceHeader({
-      homepageLink: "/v1-0-1",
-      signOutLink: "/v1-0-1"
-    }) }}
+    <div class="govuk-header app-header">
+      <div class="govuk-header__container govuk-width-container app-header__container">
+        <div class="govuk-header__logo">
+          <a href="/v1-0-1" class="govuk-header__homepage-link">
+            {{ govukLogo({
+              classes: "govuk-header__logotype",
+              ariaLabelText: "GOV.UK"
+            }) | trim }}
+          </a>
+        </div>
+        <nav aria-label="Account" class="app-header__nav">
+          <ul class="app-header__nav-list">
+            <li class="app-header__nav-list-item">
+              <a class="app-header__nav-link" href="/v1-0-1">
+                <span class="app-header__sign-out">Sign out</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
   {% else %}
     {{ govukHeader({
       homepageUrl: "/v1-0-1",
       classes: "app-header",
-      containerClasses: "govuk-width-container",
-      useTudorCrown: true
+      containerClasses: "govuk-width-container"
     }) }}
   {% endif %}
 {% endblock %}
