@@ -441,12 +441,14 @@ router.post('/producer/report-packaging/packaging-report-upload-answer', functio
   // Remember if a basic team member uploaded, so an approved or delegated person
   // later sees both Uploaded by and Submitted by on check your answers.
   data['pom-uploaded-by-basic'] = data['user-role'] === 'basic-team-member'
-  return response.redirect('/' + version + '/producer/report-packaging/loading-pom')
+  return response.redirect('/' + version + '/producer/report-packaging/checking-uploaded-file')
 })
 
-router.get('/producer/report-packaging/loading-pom', function (request, response) {
-  return response.render(version + '/producer/report-packaging/loading-pom', {
-    pomNextPath: packagingUploadNextPath(request.session.data)
+router.get('/producer/report-packaging/checking-uploaded-file', function (request, response) {
+  return response.render(version + '/producer/report-packaging/checking-uploaded-file', {
+    pomNextPath: packagingUploadNextPath(request.session.data),
+    // ?redirect=off keeps the spinner on screen (for contents links / screenshots)
+    pomRedirect: request.query.redirect !== 'off'
   })
 })
 
