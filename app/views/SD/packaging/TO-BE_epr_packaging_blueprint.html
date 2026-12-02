@@ -1582,6 +1582,9 @@ function setPrintFormat(format) {
 /* Stages with a built detailed view. Add a stage number here as each file is authored. */
 const DETAIL_BUILT = new Set([3, 4, 5, 6, 7, 8, 9, 10]);
 const PROCMAP_BUILT = new Set([3, 6, 7, 8]); // stages with a detailed/stageN-process-map.html
+/* Stages owned by the W&CE Platform layer — their detailed views live in the Circular Economy prototype */
+const WCE_PLATFORM_URL = 'https://circular-economy-delivery-9293a1933887.herokuapp.com/Manage%20Account/SD/DEFRA-ID_account-to-service_journey.html';
+const DETAIL_EXTERNAL = { 3: WCE_PLATFORM_URL, 4: WCE_PLATFORM_URL };
 const STAGE_NAMES = {
   1: 'Awareness', 2: 'Eligibility', 3: 'Authentication & account creation',
   4: 'Waste & CE Profile', 5: 'pEPR account', 6: 'Registration & Data Submission',
@@ -1599,7 +1602,12 @@ function updateZoomCta(s) {
   const name = STAGE_NAMES[s] || ('Stage ' + s);
   label.textContent = 'Stage ' + s + ' · ' + name;
   // Detailed blueprint link
-  if (DETAIL_BUILT.has(s)) {
+  if (DETAIL_EXTERNAL[s]) {
+    detail.classList.remove('is-soon');
+    detail.href = DETAIL_EXTERNAL[s];
+    detail.removeAttribute('aria-disabled');
+    detailLabel.innerHTML = 'Detailed view <span class="zoom-cta-tag">W&amp;CE Platform ↗</span>';
+  } else if (DETAIL_BUILT.has(s)) {
     detail.classList.remove('is-soon');
     detail.href = 'detailed/stage' + s + '.html';
     detail.removeAttribute('aria-disabled');
