@@ -3,7 +3,7 @@
 {% set headingMode = "none" %}
 
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
-{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
 {% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
 
 {% block pageTitle %}
@@ -25,16 +25,19 @@
       html: bannerHtml
     }) }}
 
-    <ul class="app-task-list__items govuk-!-padding-left-0">
-      <li class="app-task-list__item">
-        <span class="app-task-list__task-name">Packaging data upload</span>
-        {{ govukTag({ text: "Ready", classes: "govuk-tag--blue app-task-list__tag" }) }}
-      </li>
-      <li class="app-task-list__item">
-        <span class="app-task-list__task-name">Resubmission fee</span>
-        {{ govukTag({ text: "Awaiting payment", classes: "govuk-tag--yellow app-task-list__tag" }) }}
-      </li>
-    </ul>
+    {{ govukTaskList({
+      idPrefix: "awaiting-payment",
+      items: [
+        {
+          title: { text: "Packaging data upload" },
+          status: { tag: { text: "Ready", classes: "govuk-tag--blue" } }
+        },
+        {
+          title: { text: "Resubmission fee" },
+          status: { tag: { text: "Awaiting payment", classes: "govuk-tag--yellow" } }
+        }
+      ]
+    }) }}
 
     {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
 {% endblock %}
