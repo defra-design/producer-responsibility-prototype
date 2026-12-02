@@ -8,12 +8,17 @@
 {% endblock %}
 
 {% block header %}
+  <header class="govuk-template__header">
+
   {{ govukHeader({
     homepageUrl: "https://www.gov.uk/",
-    serviceName: "Report packaging data",
-    serviceUrl: "/v2",
     containerClasses: "govuk-width-container"
   }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    serviceUrl: "/v2"
+  }) }}
+  </header>
 {% endblock %}
 
 {% block beforeContent %}
@@ -91,7 +96,7 @@
   (function () {
     var app = document.getElementById('sign-in-app')
     var panel = document.getElementById('pr-no-js-panel')
-    var homeLink = document.querySelector('.govuk-header__link--homepage')
+    var homeLink = document.querySelector('.govuk-header__homepage-link')
     if (!app || !panel) return
     panel.removeAttribute('hidden')
     panel.setAttribute('aria-hidden', 'false')

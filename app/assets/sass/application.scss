@@ -5,6 +5,161 @@
 
 // Add extra styles here
 
+// Main content spacing from epr-packaging-submit-frontend .app-main-wrapper.
+// Overrides .govuk-main-wrapper (20px, then 40px from tablet).
+body.v1-0-1 .govuk-main-wrapper {
+  padding-top: govuk-spacing(4);
+  padding-bottom: govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    padding-top: govuk-spacing(4);
+    padding-bottom: govuk-spacing(3);
+  }
+}
+
+// Sign out in the GOV.UK header — matches epr-packaging-submit-frontend .app-header.
+$app-header-link-underline-thickness: 3px;
+$app-header-sign-out-height: 30px;
+$app-light-grey: #f8f8f8;
+
+.app-header {
+  border-bottom-color: $app-light-grey;
+}
+
+.app-header__container {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-header__nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-list-item {
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-link {
+  @include govuk-font($size: 16, $weight: bold);
+
+  &:link,
+  &:visited {
+    @include govuk-link-style-inverse;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: $app-header-link-underline-thickness;
+
+      @if $govuk-link-underline-offset {
+        text-underline-offset: $govuk-link-underline-offset;
+      }
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  @include govuk-media-query($from: tablet) {
+    position: relative;
+    padding: govuk-spacing(3) 0;
+
+    &:after {
+      content: "";
+      display: none;
+      position: absolute;
+      height: $app-header-link-underline-thickness;
+      width: calc(100% - #{govuk-spacing(6)});
+      bottom: 0;
+      left: govuk-spacing(3);
+    }
+
+    &:link:hover,
+    &:visited:hover,
+    &:link:active,
+    &:visited:active {
+      text-decoration: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("white");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+
+    &:link:focus,
+    &:visited:focus {
+      box-shadow: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("black");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+  }
+}
+
+.app-header__sign-out {
+  display: flex;
+  align-items: center;
+  padding: 0 govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    height: $app-header-sign-out-height;
+  }
+}
+
+// appHeading — matches epr-packaging-submit-frontend heading component
+.app-heading {
+  margin-bottom: govuk-spacing(4);
+
+  // Match govuk-grid-column-two-thirds width without using a floated grid column.
+  // Used when the heading sits in the full-width main, as on hub pages.
+  @include govuk-media-query($from: tablet) {
+    max-width: govuk-grid-width(two-thirds);
+  }
+}
+
+// Form pages already place the heading inside a grid column. The max-width
+// above would shrink it to two-thirds of that column, narrower than the fields.
+.govuk-grid-column-two-thirds .app-heading,
+.govuk-grid-column-full .app-heading {
+  max-width: none;
+}
+
+.app-heading-secondary-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.app-heading-entities {
+  display: flex;
+  margin-top: govuk-spacing(2);
+  margin-bottom: govuk-spacing(4);
+}
+
 // The JS-enhanced file upload (drop zone) has no error variant in the Design System,
 // so inside an error form group only the left bar + message turn red. Give the upload
 // button's dashed border the error colour so the whole upload field reads as an error.
@@ -68,22 +223,31 @@
     padding: 1.5em;
 }
 
-.govuk-header {
-  background-color: #000000;
-}
-
-// Regulator layout: old black GOV.UK header (per screenshot)
-// Single dark bar with white crown + GOV.UK + service name, thin blue line underneath
-body.regulator-layout .govuk-header {
+// Regulator layout: black GOV.UK bar with the service name beside it.
+// Frontend 6 puts the service name in service navigation, under the logo bar.
+body.regulator-layout .govuk-template__header {
   background-color: #0b0c0c;
   border-bottom: 4px solid #1d70b8;
+}
 
+body.regulator-layout .govuk-header,
+body.regulator-layout .govuk-service-navigation {
+  background-color: transparent;
+  border-bottom: 0;
+}
+
+body.regulator-layout .govuk-service-navigation {
+  // Frontend 6 link mixins read this custom property (higher specificity
+  // than a plain colour on .govuk-service-navigation__link).
+  --govuk-text-colour: #ffffff;
+}
+
+body.regulator-layout .govuk-header {
   .govuk-header__container {
     border-bottom: 0;
   }
 
-  // Logo: white crown and GOV.UK text on dark (no separate blue block)
-  .govuk-header__link--homepage,
+  .govuk-header__homepage-link,
   .govuk-header__logo a {
     color: #ffffff;
     padding: 0;
@@ -103,51 +267,90 @@ body.regulator-layout .govuk-header {
     }
   }
 
-  // Crown and GOV.UK text white
-  .govuk-header__link--homepage .govuk-header__logotype,
+  .govuk-header__homepage-link .govuk-header__logotype,
   .govuk-header__logo .govuk-header__logotype,
-  .govuk-header__link--homepage svg,
+  .govuk-header__homepage-link svg,
   .govuk-header__logo svg {
     fill: #ffffff;
   }
+}
 
-  .govuk-header__link--homepage,
-  .govuk-header__logo {
+body.regulator-layout .govuk-service-navigation__service-name,
+body.regulator-layout .govuk-service-navigation__service-name .govuk-service-navigation__link,
+body.regulator-layout .govuk-service-navigation__link,
+body.regulator-layout .govuk-service-navigation__text {
+  color: #ffffff;
+
+  &:hover {
     color: #ffffff;
   }
 
-  .govuk-header__link--service-name {
-    color: #ffffff;
+  &:focus {
+    color: #0b0c0c;
+    background-color: #ffdd00;
+  }
+}
+
+// 3r layout: push last service nav item (language toggle) to the right.
+// Scoped so it does not override Frontend 6 inline end slots on other layouts.
+body[class~="3r"] {
+  .govuk-service-navigation__container {
+    display: flex;
+    width: 100%;
+  }
+  .govuk-service-navigation__wrapper {
+    flex: 1;
+  }
+  .govuk-service-navigation__list {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .app-service-nav__item--end {
+    margin-left: auto;
+  }
+}
+
+// Dashboard registration / packaging task tables — shared column widths so
+// Deadline and Status left edges align between stacked tables
+.app-dashboard-tasks {
+  table-layout: fixed;
+  width: 100%;
+
+  .app-dashboard-tasks__period {
+    width: 20%;
   }
 
-  .govuk-header__navigation-item a {
-    color: #ffffff;
+  .app-dashboard-tasks__deadline {
+    width: 40%;
+  }
 
-    &:hover {
-      text-decoration: underline;
+  .app-dashboard-tasks__status {
+    width: 22%;
+  }
+
+  .app-dashboard-tasks__action {
+    width: 18%;
+  }
+
+  // Year-organised dashboard: longer task labels in the first column
+  &--by-year {
+    .app-dashboard-tasks__todo {
+      width: 46%;
     }
 
-    &:focus {
-      color: #0b0c0c;
+    .app-dashboard-tasks__deadline {
+      width: 18%;
+    }
+
+    .app-dashboard-tasks__status {
+      width: 20%;
+    }
+
+    .app-dashboard-tasks__action {
+      width: 16%;
     }
   }
-}
-
-// 3r layout: push last service nav item (language toggle) to the right
-.govuk-service-navigation__container {
-  display: flex;
-  width: 100%;
-}
-.govuk-service-navigation__wrapper {
-  flex: 1;
-}
-.govuk-service-navigation__list {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-}
-.app-service-nav__item--end {
-  margin-left: auto;
 }
 
 // Equal height cards in rows
@@ -473,13 +676,14 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   }
 }
 
-// Prevent summary list actions from wrapping
-.govuk-summary-list__actions-list {
+// Prevent summary list actions from wrapping.
+// v1-0-1 keeps the Design System 20% actions column used by
+// epr-packaging-submit-frontend.
+body:not(.v1-0-1) .govuk-summary-list__actions-list {
   white-space: nowrap;
 }
 
-// Remove width constraint from summary list actions column
-.govuk-summary-list__actions {
+body:not(.v1-0-1) .govuk-summary-list__actions {
   width: auto;
 }
 
@@ -874,8 +1078,10 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
   white-space: nowrap;
 }
 
-/* 40px spacing above each h2 section heading */
-.govuk-main-wrapper h2.govuk-heading-l {
+/* 40px spacing above each h2 section heading.
+   Not applied on v1-0-1: epr-packaging-submit-frontend uses Design System
+   heading margins (no extra margin-top on h2). */
+body:not(.v1-0-1) .govuk-main-wrapper h2.govuk-heading-l {
   margin-top: 40px;
 }
 
@@ -886,7 +1092,7 @@ $hmrc-timeline-tick-colour: #1d70b8; // GOV.UK blue
 
 /* Packaging item explanation diagrams (report-creator v4 start) */
 .app-diagram-wrap {
-  background: govuk-colour("light-grey");
+  background: govuk-colour("black", $variant: "tint-95");
   padding: govuk-spacing(6) govuk-spacing(3);
   margin-top: govuk-spacing(3);
   margin-bottom: govuk-spacing(3);

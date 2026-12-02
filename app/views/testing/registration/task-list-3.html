@@ -1,4 +1,5 @@
 {% extends "/layouts/testing.html" %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
 
 {% block pageTitle %}
   Task list – {{ serviceName }} – GOV.UK Prototype Kit
@@ -17,31 +18,29 @@
       <h1 class="govuk-heading-l">
         COMPLIANCE LTD
       </h1>
-      <h2 class="app-task-list__section">Registration steps</h2>
-      <ul class="app-task-list__items govuk-!-padding-left-0">
-        <li class="app-task-list__item">
-          <span class="app-task-list__task-name">
-            Submit registration data
-            <p class="govuk-!-margin-bottom-0">You have submitted organisation, brand and partner details</p>
-          </span><strong class="govuk-tag govuk-tag--blue app-task-list__tag" id="contact-information-status">Completed</strong><br>
-          </li>
-          <li class="app-task-list__item">
-            <span class="app-task-list__task-name">
-              <a href="reg-fee" aria-describedby="#" class="#">
-                View registration fee
-              </a>
-            </span>
-            <strong class="govuk-tag govuk-tag--grey app-task-list__tag" id="contact-information-status">Not started</strong><br>
-          </li>
-          <li class="app-task-list__item">
-            <span class="app-task-list__task-name">
-              Submit registration application
-            </span>
-            <strong class="govuk-tag govuk-tag--grey app-task-list__tag" id="contact-information-status">Cannot start
-              yet</strong><br>
-          </li>
-        </ul>
-        <p>  <a href="index-pending.html">Return to register your members</a></p>
+      <h2 class="govuk-heading-m">Registration steps</h2>
+
+      {{ govukTaskList({
+        idPrefix: "registration",
+        items: [
+          {
+            title: { text: "Submit registration data" },
+            hint: { text: "You have submitted organisation, brand and partner details" },
+            status: { text: "Completed" }
+          },
+          {
+            title: { text: "View registration fee" },
+            href: "reg-fee",
+            status: { tag: { text: "Not started", classes: "govuk-tag--grey" } }
+          },
+          {
+            title: { text: "Submit registration application" },
+            status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } }
+          }
+        ]
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="index-pending.html">Return to register your members</a></p>
     </div>
   </div>
 

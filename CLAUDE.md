@@ -5,7 +5,7 @@ GOV.UK Prototype Kit 13 prototype of Defra's producer responsibility services (P
 Read before editing:
 
 - **Routes** (`app/routes/`): `app/routes/CLAUDE.md`, which maps every URL area to its router, version and view folder.
-- **Views** (`app/views/`): `app/views/CLAUDE.md`.
+- **Views** (`app/views/`): `app/views/CLAUDE.md` (including v1-0-1 `layouts/form.html` and `layouts/v1-0-1.html` — see `app/views/AGENTS.md`).
 - **Decision-tree pages** (`decision-tree.html`): `app/views/decision-trees.md`.
 
 ## Conventions across the whole prototype

@@ -32,26 +32,12 @@
     </ul>
      <h2 class="govuk-heading-m">What you need to do</h2>
     <ol class="govuk-list govuk-list--number">
-      <li><a class="govuk-link" href="/3r/pom/default-packaging-data.csv" download>Download {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %} file (CSV)</a> </li>
+      <li><a class="govuk-link" href="/public/downloads/pom_submission_error_report.csv" download>Download {% if hasAdvisories %}errors and warnings{% else %}errors{% endif %} file (CSV)</a> </li>
       <li>Fix the errors. You cannot upload a file that contains errors.</li>
       <li>Check any warnings. They show where there might be a problem with the values you've entered, so should be checked.</li>
       <li><a class="govuk-link" href="/v1-0-0/producer/report-packaging">Return to report packaging data</a> and upload a correct file.</li>
     </ol>
   </div>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    // Continuing to upload a corrected file from here comes back to the summary (success) stage.
-    var uploadLink = document.getElementById('upload-corrected-file-link')
-    if (uploadLink) {
-      uploadLink.addEventListener('click', function () {
-        try {
-          sessionStorage.setItem('pomRedirectAfterUpload', 'summary-of-uploads')
-        } catch (e) {}
-      })
-    }
-  })
-</script>
 
 {% endblock %}

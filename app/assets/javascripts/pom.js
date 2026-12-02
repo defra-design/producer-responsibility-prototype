@@ -11,8 +11,10 @@
 
   function getPomJourneyBase () {
     var path = window.location.pathname || ''
-    if (path.indexOf('/v1-0-0/producer/report-packaging') === 0) {
-      return '/v1-0-0/producer/report-packaging'
+    // Replatforming versions: /v1-0-0, /v1-0-1, …
+    var versionMatch = path.match(/^(\/v1-0-\d+\/producer\/report-packaging)/)
+    if (versionMatch) {
+      return versionMatch[1]
     }
     if (path.indexOf('/3r/pom/file-upload/v2') === 0) {
       return '/3r/pom/file-upload/v2'
@@ -21,6 +23,15 @@
       return '/3r/pom/file-upload'
     }
     return '/3r/pom'
+  }
+
+  // v1-0-1 renamed the loading screen; earlier journeys still use loading-pom.
+  function getLoadingPageHref () {
+    var base = getPomJourneyBase()
+    if (base.indexOf('/v1-0-1/') === 0) {
+      return base + '/checking-packaging-data-file'
+    }
+    return base + '/loading-pom'
   }
 
   /**
@@ -172,7 +183,7 @@
         } catch (e) {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ headers: [], rows: [], filename: '', uploadedAt: uploadedAt.toISOString() }))
         }
-        window.location.href = getPomJourneyBase() + '/loading-pom'
+        window.location.href = getLoadingPageHref()
       }
 
       if (!file) {
@@ -208,7 +219,7 @@
         useCsvText(text, file.name || '')
       }
       reader.onerror = function () {
-        window.location.href = getPomJourneyBase() + '/loading-pom'
+        window.location.href = getLoadingPageHref()
       }
       reader.readAsText(file, 'UTF-8')
     })

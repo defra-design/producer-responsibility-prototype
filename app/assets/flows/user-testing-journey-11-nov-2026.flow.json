@@ -1,0 +1,247 @@
+{
+  "title": "User testing journey 11-NOV-2026",
+  "description": "Large producer, approved person, no submission, happy-path home — report packaging data for 2026 (H1), through template and data errors, then a successful upload.",
+  "topic": "packaging",
+  "slug": "user-testing-journey-11-nov-2026",
+  "date": "2026-11-11",
+  "tileWidth": 400,
+  "scenarios": [
+    {
+      "name": "Report packaging data 2026 (H1) — errors then success",
+      "description": "Template error, then data error, return home, retry and submit.",
+      "steps": [
+        {
+          "id": "setup",
+          "url": "/v1-0-1",
+          "label": "Prototype setup",
+          "note": "Large producer · Approved person · No submission · Happy path",
+          "maxHeight": 1400,
+          "setup": [
+            { "check": "input[name=\"organisation\"][value=\"large-producer\"]" },
+            { "check": "input[name=\"user-role\"][value=\"approved-person\"]" },
+            { "check": "input[name=\"pom-status\"][value=\"none\"]" },
+            { "check": "input[name=\"home-page-variant\"][value=\"happy-path\"]" }
+          ],
+          "next": [
+            { "click": "button:has-text(\"Continue\")", "to": "dashboard", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard-happy-path",
+          "label": "Account home",
+          "note": "Happy path — report 2026 (H1)",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Report now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "2026 (H1) — January to June",
+          "setup": [
+            { "check": "input[name=\"confirm-report-period\"][value=\"yes\"]" }
+          ],
+          "next": [
+            { "click": "button:has-text(\"Continue\")", "to": "upload", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "First upload",
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Automatic check",
+          "maxHeight": 700,
+          "next": [
+            { "to": "template-error", "style": "dashed", "label": "File is invalid" }
+          ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "Column headings missing, incorrect or in the wrong order",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading-2",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading-2",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Second upload — automatic check",
+          "maxHeight": 700,
+          "next": [
+            { "to": "data-error", "style": "dashed", "label": "File has errors" }
+          ]
+        },
+        {
+          "id": "data-error",
+          "url": "/v1-0-1/producer/report-packaging/check-packaging-data-error",
+          "label": "Your file cannot be uploaded",
+          "note": "Fix errors, then return home and upload again",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a.govuk-link:has-text(\"Return to home\")",
+              "to": "dashboard-retry",
+              "label": "Return to home"
+            }
+          ]
+        },
+        {
+          "id": "dashboard-retry",
+          "url": "/v1-0-1/producer/dashboard-happy-path",
+          "label": "Account home",
+          "note": "Retry 2026 (H1) after fixing the file",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start-retry",
+              "label": "Report now"
+            }
+          ]
+        },
+        {
+          "id": "start-retry",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Retry — before you start",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "confirm-period-retry",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "confirm-period-retry",
+          "url": "/v1-0-1/producer/report-packaging/confirm-period",
+          "label": "Confirm reporting period",
+          "note": "Confirm 2026 (H1) again",
+          "setup": [
+            { "check": "input[name=\"confirm-report-period\"][value=\"yes\"]" }
+          ],
+          "next": [
+            { "click": "button:has-text(\"Continue\")", "to": "upload-retry", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "upload-retry",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Corrected file",
+          "next": [
+            {
+              "click": "#packaging-report-upload-form button:has-text(\"Upload\")",
+              "to": "loading-3",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "loading-3",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Third upload — succeeds",
+          "maxHeight": 700,
+          "next": [
+            { "to": "warnings", "style": "dashed", "label": "File uploaded" }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file has warnings",
+          "note": "Warnings only — continue to submit",
+          "maxHeight": 1200,
+          "setup": [
+            { "check": "input[name=\"summary-decision\"][value=\"yes\"]" }
+          ],
+          "next": [
+            { "click": "button:has-text(\"Continue\")", "to": "check-answers", "label": "Continue" }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check your submission",
+          "note": "Approved person confirms accuracy",
+          "maxHeight": 1600,
+          "setup": [
+            { "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]" }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data\")",
+              "to": "upload-success",
+              "label": "Submit packaging data"
+            }
+          ]
+        },
+        {
+          "id": "upload-success",
+          "url": "/v1-0-1/producer/report-packaging/upload-success",
+          "label": "Packaging data submitted",
+          "note": "Confirmation",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a.govuk-link:has-text(\"Return to Packaging EPR compliance\")",
+              "to": "dashboard-final",
+              "label": "Return to Packaging EPR compliance"
+            }
+          ]
+        },
+        {
+          "id": "dashboard-final",
+          "url": "/v1-0-1/producer/dashboard-happy-path",
+          "label": "Account home",
+          "note": "2026 (H1) complete",
+          "maxHeight": 1400
+        }
+      ]
+    }
+  ]
+}
