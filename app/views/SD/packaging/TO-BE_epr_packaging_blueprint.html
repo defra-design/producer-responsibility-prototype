@@ -1426,6 +1426,13 @@ body.is-overview .zoom-cta { display:none !important; }
       <div class="chip c-team">Manage Account</div>
       <div class="chip c-team">Regulator Tooling</div>
       <div class="chip c-team">Submit Data</div>
+      <div class="chip" data-act="4.9" onclick="openActDrawer(this)"><span class="act-n">4.9</span>Manage group structure — a parent company confirms its <strong>subsidiaries once, in the organisation record</strong>: look each up by Companies House number, add in bulk for large groups, search the list. Subsidiary identifiers then flow into registration and packaging data <strong>without re-keying</strong>. Lives in the W&amp;CE profile only; users can also <strong>navigate to it from the pEPR account</strong> to make changes — not duplicated there. <em>AS-IS: a separate subsidiaries page, IDs created one at a time or by CSV and re-keyed into every file</em> <span class="val-tag val-assumption">Assumption</span></div>
+      <div class="chip">"I need to tell you about my group of companies once, not re-key subsidiary IDs into every file" <span class="val-tag val-assumption">Assumption</span></div>
+      <div class="chip">Group structure screen — parent and subsidiaries, Companies House lookup to add one, bulk upload for large groups, search</div>
+      <div class="chip">Organisation service holds the group hierarchy (parent ↔ subsidiary); subsidiary identifiers exposed to submission and fee services</div>
+      <div class="chip">Subsidiaries managed on a separate page — IDs created one by one or by CSV, then re-keyed into organisation and packaging data files; adding one after registering means resubmitting the registration file <em>(from the AS-IS service screens)</em></div>
+      <div class="chip">Group structure held once — subsidiaries flow into registration, data and fees without re-keying <span class="val-tag val-assumption">Assumption</span></div>
+      <div class="chip">'Manage subsidiaries' link in the pEPR account — goes to the group structure screen in the W&amp;CE profile (Stage 4, activity 4.9)</div>
     </div></div>
   </div>
 
@@ -1686,12 +1693,13 @@ const ACT_META = {
   '3.7':  { teams:['acct'],                       deps:['3.6'],             enables:['4.1'],          caps:['25'] },
   '4.1':  { teams:['acct'],                       deps:['3.7'],             enables:['4.2','4.6','4.7'], caps:['25'] },
   '4.2':  { teams:['acct'],                       deps:['4.1'],             enables:[],               caps:['19','22'] },
-  '4.3':  { teams:['acct'],                       deps:['4.1'],             enables:[],               caps:['03'] },
+  '4.3':  { teams:['acct'],                       deps:['4.1'],             enables:['4.9'],               caps:['03'] },
   '4.4':  { teams:['acct'],                       deps:['4.1'],             enables:[],               caps:['07','25'] },
   '4.5':  { teams:['acct'],                       deps:['4.1'],             enables:['10.2'],          caps:['25'] },
   '4.6':  { teams:['acct','bat'],                 deps:['4.1'],             enables:['5.1'],          caps:['03'] },
   '4.7':  { teams:['acct','subdata'],             deps:['4.1'],             enables:['6.1'],          caps:['25'] },
   '4.8':  { teams:['acct','bat'],                 deps:['4.6'],             enables:[],               caps:['03'] },
+  '4.9':  { teams:['acct'],                       deps:['4.3'],             enables:['6.1'],          caps:['03'] },
   '5.1':  { teams:['acct'],                       deps:['4.6'],             enables:['5.2','10.5'],    caps:['03'] },
   '5.2':  { teams:['subdata'],                    deps:['5.1'],             enables:['5.3'],          caps:['03'] },
   '5.3':  { teams:['subdata','regtool'],          deps:['5.2'],             enables:['5.4'],          caps:['03'] },

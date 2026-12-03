@@ -472,9 +472,9 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><span class="lov-txt">Producer sees: GOV.UK guidance, eligibility checker result</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: account creation &amp; sign-in (Azure), Defra Forms enrolment (organisation details, personal details, compliance-scheme option, declaration), account management &amp; delegation (team members, roles), producer dashboard</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: team management &amp; delegation — add team members, assign roles (Director / Delegate / Admin / Basic User), delegate, accept invitations, view status</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: RPD CSV upload, validation feedback, registration number, dashboard status (Registered / Action required)</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: subsidiaries list (search, add a single subsidiary, create subsidiary IDs by file upload, warnings report), RPD CSV upload, validation feedback, registration number, dashboard status (Registered / Action required)</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: NPWD evidence dashboard, PRN marketplace (external)</span></div>
+      <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</span></div>
       <div class="swc"><span class="lov-txt">Producer sees: compliance status badge, certificate download</span></div>
     </div>
   </div>
@@ -521,6 +521,11 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-div">Assumed order: registration data → POM data → fee payment. In practice the two submissions can be done together or separately (only ~50% submit both together). <strong>CSV upload only</strong> — no web form and no pre-filled data</span>
+        <span class="chip c-div">0 · Subsidiaries (parent companies with a group structure) — from the producer dashboard, before registration</span>
+        <span class="chip c-all"><span class="act-n">4s.1</span>Add a single subsidiary — enter its Companies House number, confirm the matched company details, select its UK nation, check answers and add</span>
+        <span class="chip c-all"><span class="act-n">4s.2</span>Create subsidiary IDs by file upload — download the subsidiary file template, complete it offline and upload the CSV; download the warnings report, fix the file and re-upload if any subsidiaries could not be added</span>
+        <span class="chip c-all"><span class="act-n">4s.3</span>Search the subsidiaries list by subsidiary name, subsidiary ID, parent ID or Companies House number; download the list</span>
+        <span class="chip c-all"><span class="act-n">4s.4</span>Use the subsidiary IDs in the organisation details file and all packaging data submissions; a subsidiary added after registering means updating and resubmitting the registration file</span>
         <span class="chip c-div">1 · Registration data</span>
         <span class="chip c-all"><span class="act-n">4a.1</span>Upload CSV files — Organisation, Brand, Partner</span>
         <span class="chip c-all"><span class="act-n">4a.2</span>Declare, submit and wait</span>
@@ -600,6 +605,9 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys">Invitation email — the new member creates their own account (Azure: email verification &amp; sign in) and adds personal details</span>
       </div></div>
       <div class="swc"><div class="chips">
+        <span class="chip c-sys">Subsidiaries page — searchable, paginated subsidiaries list (name, subsidiary ID, parent ID, Companies House number), 'Download subsidiaries list', 'Add a single subsidiary' and 'Create subsidiary IDs' file upload</span>
+        <span class="chip c-sys">Add a single subsidiary — Companies House number → confirm details → UK nation → check answers → 'Subsidiary added' confirmation</span>
+        <span class="chip c-sys">Subsidiary file upload — 'Uploading and validating' page, then 'File processed – check the warnings' with a downloadable warnings report (CSV) and an option to upload a new file</span>
         <span class="chip c-sys">RPD — Report Packaging Data portal (registration + POM upload)</span>
         <span class="chip c-sys">CSV drag-and-drop upload interface — up to 3 files (organisation, activities, materials)</span>
         <span class="chip c-sys">'Check Your Answers' page — error rows highlighted</span>
@@ -660,6 +668,8 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys">Organisation and personal-detail changes written back to the account record</span>
       </div></div>
       <div class="swc"><div class="chips">
+        <span class="chip c-sys">Subsidiary Companies House number looked up and matched against Companies House</span>
+        <span class="chip c-sys">Subsidiary file validated; subsidiary IDs created and linked to the parent organisation ID; problems written to a downloadable warnings report</span>
         <span class="chip c-sys">Antivirus scans applied to uploaded CSVs before processing</span>
         <span class="chip c-sys">RPD parses CSV immediately on upload</span>
         <span class="chip c-sys">Validation engine runs rules: material totals, weight constraints, taxonomy match</span>
@@ -848,7 +858,8 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys">RPD — Report Packaging Data (registration + POM submission portal)</span>
         <span class="chip c-sys">Antivirus scanning system</span>
         <span class="chip c-sys">Validation engine (CSV rules checker)</span>
-        <span class="chip c-sys">Companies House API — organisation verification</span>
+        <span class="chip c-sys">Companies House API — organisation and subsidiary verification</span>
+        <span class="chip c-sys">Subsidiary register — subsidiary IDs linked to parent IDs, reused in organisation and packaging data files</span>
         <span class="chip c-sys">Defra Policy Rules Engine — registration + fee logic</span>
         <span class="chip c-sys">GOV.UK Pay (EA) / Stripe (devolved) — registration fee</span>
         <span class="chip c-sys">PackUK Data Warehouse — validated registration data</span>
@@ -923,6 +934,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-pain">Horizontal templates unreadable</span>
         <span class="chip c-pain">Long delay for CSV upload — browser time-outs</span>
         <span class="chip c-pain">Confusion over templates and what data needs to be added</span>
+        <span class="chip c-pain">Subsidiaries are a separate step before registration — a subsidiary added later means updating and resubmitting the registration file; when the file has problems, none of its subsidiaries may be added (hypothesis — from the service screens, not yet validated in UR)</span>
         <span class="chip c-pain">No API submission for direct reporters — manual CSV only</span>
         <span class="chip c-pain">Resubmission required for minor data errors — no in-line correction</span>
         <span class="chip c-pain">Statutory timeframe for regulator review not always met; holding emails without resolution</span>
