@@ -23,7 +23,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sticky-h) + 16px)}
   --r-producer:#f0f7ff; --r-frontstage:#f9fafb; --r-backstage:#f4f0fa;
   --r-packuk:#fff8f0; --r-regulator:#fffbf0; --r-systems:#f8f9fa;
   --r-data:#faf7ff; --r-pain:#fff5f5; --r-opp:#f0fdf4; --r-lov:#fff1f1;
-  --col-min:192px; --lbl-w:160px; --sticky-h:0px;
+  --col-min:260px; --lbl-w:160px; --sticky-h:0px;
   --ease:cubic-bezier(0.4,0,0.2,1);
   --accent:#c05621;
 }
@@ -115,9 +115,9 @@ body[data-zoom="overview"] .fp{display:none}
 .bp-canvas{overflow-x:auto;padding-bottom:40px;max-height:calc(100vh - var(--sticky-h));overflow-y:auto}
 
 /* ─── STAGE HDR ────────────────────────── */
-.shdr{display:grid;position:sticky;top:0;z-index:200}
+.shdr{display:grid;position:sticky;top:0;z-index:200;min-width:calc(var(--lbl-w) + 7 * var(--col-min))}
 .shdr.v-asis{grid-template-columns:var(--lbl-w) repeat(7,minmax(var(--col-min),1fr))}
-.shc-lbl{background:#0f172a;border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;padding:10px 12px 8px}
+.shc-lbl{position:sticky;left:0;z-index:210;background:#0f172a;border-right:1px solid rgba(255,255,255,0.12);display:flex;align-items:flex-end;padding:10px 12px 8px}
 .shc-lbl-t{font-size:9px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.06em}
 .shc{padding:10px 12px 8px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:filter .12s;border-right:1px solid rgba(255,255,255,0.12)}
 .shc:last-child{border-right:none}
@@ -128,7 +128,7 @@ body[data-zoom="overview"] .fp{display:none}
 .sd{font-size:11px;color:rgba(255,255,255,0.65);line-height:1.4}
 
 /* ─── SWIMLANE ROWS ────────────────────────── */
-.sw{display:flex;transition:opacity .15s}
+.sw{display:flex;transition:opacity .15s;min-width:calc(var(--lbl-w) + 7 * var(--col-min))}
 .sw.hidden{display:none}
 .swl{width:var(--lbl-w);min-width:var(--lbl-w);max-width:var(--lbl-w);padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-start;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;position:sticky;left:0;z-index:10;background:inherit}
 .swl-t{font-size:12px;font-weight:700;color:#374151;line-height:1.3}
@@ -354,7 +354,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
   <div style="padding:0 20px">
     <div class="ov-meta" id="ov-meta">AS-IS Service Blueprint &nbsp;·&nbsp; EPR for Packaging</div>
     <div class="ov-title" id="ov-title">Packaging EPR — how the service works today</div>
-    <div class="ov-sub" id="ov-sub">Seven stages from awareness to compliance. Covers small and large producer routes, compliance scheme (CSO) intermediaries, PackUK as scheme administrator, and the RPD/NPWD data infrastructure.</div>
+    <div class="ov-sub" id="ov-sub">Seven stages from awareness to compliance. Covers small and large producer routes, compliance scheme (CSO) intermediaries, PackUK as scheme administrator, and the RPD data infrastructure.</div>
   </div>
 
   <!-- AS-IS tiles -->
@@ -382,7 +382,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <button class="tile s5" onclick="goDeep(5)">
       <div class="t-n">STAGE 05</div>
       <div class="t-name">Meet Obligations</div>
-      <div class="t-desc">Purchase PRN/PERNs from accredited reprocessors / exporters. Evidence validated in NPWD.</div>
+      <div class="t-desc">Acquire PRN/PERNs from accredited reprocessors / exporters. Obligations calculated and PRN/PERNs accepted in RPD.</div>
     </button>
     <button class="tile s6" onclick="goDeep(6)">
       <div class="t-n">STAGE 06</div>
@@ -405,7 +405,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <li><strong>Large producer</strong> — 50t+ or £2m+ turnover. Full obligations: registration, data, disposal fees, PRNs.</li>
       <li><strong>Compliance scheme (CSO)</strong> — large producers may join a compliance scheme which manages reporting and PRN obligations on their behalf.</li>
       <li><strong>PackUK</strong> — Scheme Administrator. Calculates disposal fees via PayCal, distributes funds to local authorities.</li>
-      <li><strong>RPD</strong> — Report Packaging Data. The submission portal for POM data. Separate from NPWD which holds PRN evidence.</li>
+      <li><strong>RPD</strong> — Report Packaging Data. The submission portal for POM data. Also calculates recycling obligations and handles PRN/PERN acceptance — producers no longer use NPWD.</li>
       <li><strong>Regulator detail (Stage 4) is validated UR.</strong> Chips marked <span class="val-badge-dr">DR UR · 2026</span> come from cross-regulator user research across EA, NI, SEPA &amp; NRW — see the <a href="AS-IS_regulator_direct-registrants_blueprint.html#blueprint" style="color:#0e7490;font-weight:600">Regulator deep-dive</a> and <a href="insights/direct-registrants.md" style="color:#0e7490;font-weight:600">direct-registrants.md</a>. One common spine, four operating models.</li>
     </ul>
   </div>
@@ -469,13 +469,13 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <span class="swl-s">Producer-visible above / backstage below</span>
     </div>
     <div class="swb v-asis">
-      <div class="swc"><span class="lov-txt">Producer sees: GOV.UK guidance, eligibility checker result</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: account creation &amp; sign-in (Azure), EPR service (RPD) enrolment (organisation details, personal details, compliance-scheme option, declaration), account management &amp; delegation (team members, roles), producer dashboard</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: team management &amp; delegation — add team members, assign roles (Director / Delegate / Admin / Basic User), delegate, accept invitations, view status, subsidiaries list (search, add a single subsidiary, create subsidiary IDs by file upload, warnings report)</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: RPD CSV upload, validation feedback, registration fee, registration number, dashboard status (Registered / Action required)</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: NPWD evidence dashboard, PRN marketplace (external)</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</span></div>
-      <div class="swc"><span class="lov-txt">Producer sees: compliance status badge, certificate download</span></div>
+      <div class="swc"><span class="lov-txt">Sees: GOV.UK guidance, eligibility result</span></div>
+      <div class="swc"><span class="lov-txt">Sees: sign-in, RPD enrolment, producer dashboard</span></div>
+      <div class="swc"><span class="lov-txt">Sees: team, roles, delegation, subsidiaries</span></div>
+      <div class="swc"><span class="lov-txt">Sees: RPD CSV upload, validation, fee, registration status</span></div>
+      <div class="swc"><span class="lov-txt">Sees: RPD obligations, PRN acceptance, certificate</span></div>
+      <div class="swc"><span class="lov-txt">Sees: Notice of Liability, fee breakdown, payment</span></div>
+      <div class="swc"><span class="lov-txt">Sees: compliance status badge, certificate</span></div>
     </div>
   </div>
 
@@ -498,65 +498,67 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-div">Account creation — bespoke Azure authentication</span>
-        <span class="chip c-all"><span class="act-n">2.1</span>Create an account — email, verify by code, set a password, sign in</span>
+        <span class="chip c-all"><span class="act-n">2.1</span>Create an account</span>
         <span class="chip c-div">Enrolment — EPR service (RPD)</span>
-        <span class="chip c-all"><span class="act-n">2.2</span>Provide organisation details — Companies House data pre-filled / confirmed</span>
-        <span class="chip c-all"><span class="act-n">2.3</span>Provide personal details, including the approved person — the account must be created by a <strong>director, company secretary, partner or member</strong>; if you are not one, share a link so they create it. <strong>Triggers regulator approval of the approved person</strong></span>
-        <span class="chip c-all"><span class="act-n">2.4</span>Check details and declaration — confirm and submit the enrolment</span>
-        <span class="chip c-all"><span class="act-n">2.5</span>Use of compliance scheme — submit directly, or report via a CSO</span>
-        <span class="chip c-all"><span class="act-n">2.6</span>Reach the producer dashboard (Account home) — can now manage the team and submit registration &amp; POM data</span>
-        <span class="chip c-gap">No registration fee at this stage — the fee is paid after the registration data is submitted (Stage 04)</span>
+        <span class="chip c-all"><span class="act-n">2.2</span>Provide organisation details</span>
+        <span class="chip c-all"><span class="act-n">2.3</span>Provide personal details, including the approved person — triggers regulator approval</span>
+        <span class="chip c-all"><span class="act-n">2.4</span>Check details and declaration</span>
+        <span class="chip c-all"><span class="act-n">2.5</span>Use of compliance scheme</span>
+        <span class="chip c-all"><span class="act-n">2.6</span>Reach the producer dashboard (Account home)</span>
+        <span class="chip c-gap">No registration fee at this stage — paid after registration data is submitted</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-div">Delegation</span>
         <span class="chip c-all"><span class="act-n">3.1</span>Sign in</span>
-        <span class="chip c-all"><span class="act-n">3.2</span>Delegate to a team member — send a delegation invitation (<strong>triggers regulator approval of the delegated person</strong>)</span>
+        <span class="chip c-all"><span class="act-n">3.2</span>Delegate to a team member — triggers regulator approval</span>
         <span class="chip c-all"><span class="act-n">3.3</span>Accept invitation</span>
         <span class="chip c-all"><span class="act-n">3.4</span>View status</span>
         <span class="chip c-div">Account management — roles: Director · Delegate · Admin · Basic User</span>
-        <span class="chip c-all"><span class="act-n">3.5</span>Add a team member — invite by email; the new member creates their own account (email verification &amp; sign in) and adds their personal details</span>
+        <span class="chip c-all"><span class="act-n">3.5</span>Add a team member</span>
         <span class="chip c-all"><span class="act-n">3.6</span>Manage organisation details</span>
-        <span class="chip c-all"><span class="act-n">3.7</span>Manage personal details — Director &amp; Delegate</span>
-        <span class="chip c-all"><span class="act-n">3.8</span>Manage personal details — Admin &amp; Basic User</span>
+        <span class="chip c-all"><span class="act-n">3.7</span>Manage personal details (Director &amp; Delegate)</span>
+        <span class="chip c-all"><span class="act-n">3.8</span>Manage personal details (Admin &amp; Basic User)</span>
         <span class="chip c-div">Subsidiaries — parent companies with a group structure (Manage account, before registration)</span>
-        <span class="chip c-all"><span class="act-n">3.9</span>Add a single subsidiary — enter its Companies House number, confirm the matched company details, select its UK nation, check answers and add</span>
-        <span class="chip c-all"><span class="act-n">3.10</span>Create subsidiary IDs by file upload — download the subsidiary file template, complete it offline and upload the CSV; download the warnings report, fix the file and re-upload if any subsidiaries could not be added</span>
-        <span class="chip c-all"><span class="act-n">3.11</span>Search the subsidiaries list by subsidiary name, subsidiary ID, parent ID or Companies House number; download the list</span>
-        <span class="chip c-all"><span class="act-n">3.12</span>Use the subsidiary IDs in the organisation details file and all packaging data submissions; a subsidiary added after registering means updating and resubmitting the registration file in Registration &amp; Data Submission</span>
+        <span class="chip c-all"><span class="act-n">3.9</span>Add a single subsidiary</span>
+        <span class="chip c-all"><span class="act-n">3.10</span>Create subsidiary IDs by file upload</span>
+        <span class="chip c-all"><span class="act-n">3.11</span>Search and download the subsidiaries list</span>
+        <span class="chip c-all"><span class="act-n">3.12</span>Use subsidiary IDs in registration and packaging data files</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-div">Assumed order: registration data → fee payment → POM data. In practice the registration and POM submissions can be done together or separately (only ~50% submit both together). <strong>CSV upload only</strong> — no web form and no pre-filled data. Subsidiaries are set up beforehand in Manage account (Stage 03)</span>
         <span class="chip c-div">1 · Registration data</span>
-        <span class="chip c-all"><span class="act-n">4a.1</span>Upload CSV files — Organisation, Brand, Partner</span>
+        <span class="chip c-all"><span class="act-n">4a.1</span>Upload CSV files</span>
         <span class="chip c-all"><span class="act-n">4a.2</span>Declare, submit and wait</span>
         <span class="chip c-div">2 · Fee payment</span>
-        <span class="chip c-all"><span class="act-n">4b.1</span>View fee — the calculated registration fee, once it appears</span>
+        <span class="chip c-all"><span class="act-n">4b.1</span>View fee</span>
         <span class="chip c-lp"><span class="act-n">4b.2</span>Pay the fee via GOV.UK Pay (EA) or Stripe (devolved)</span>
-        <span class="chip c-all"><span class="act-n">4b.3</span>On payment, the application enters the regulator review queue — <strong>a regulator will not review until the fee is paid</strong></span>
+        <span class="chip c-all"><span class="act-n">4b.3</span>On payment, the application enters the regulator review queue</span>
         <span class="chip c-all"><span class="act-n">4b.4</span>Await regulator review; check dashboard status (Registered / Action required)</span>
         <span class="chip c-all"><span class="act-n">4b.5</span>Appear on public register on approval</span>
-        <span class="chip c-lp"><span class="act-n">4b.6</span>PackUK notified on approval — disposal-fee liability triggered</span>
-        <span class="chip c-gap">Fees often go unpaid — the calculated fee can take a long time to show, so submissions stall unreviewed</span>
+        <span class="chip c-lp"><span class="act-n">4b.6</span>PackUK notified on approval</span>
+        <span class="chip c-gap">Fees often go unpaid</span>
         <span class="chip c-gap">Poor validation and no pre-filled data drive repeated back-and-forth with regulators</span>
         <span class="chip c-div">3 · Packaging (POM) data submission (H1 — January; H2 — October)</span>
-        <span class="chip c-all"><span class="act-n">4c.1</span>Upload packaging data — CSV files only (up to 3 depending on org structure)</span>
+        <span class="chip c-all"><span class="act-n">4c.1</span>Upload packaging data</span>
         <span class="chip c-all"><span class="act-n">4c.2</span>Submit packaging data</span>
-        <span class="chip c-all"><span class="act-n">4c.3</span>Resubmit rejected submission — fix errors offline and re-upload the whole file</span>
+        <span class="chip c-all"><span class="act-n">4c.3</span>Resubmit rejected submission</span>
         <span class="chip c-all"><span class="act-n">4c.4</span>View accepted submission</span>
         <span class="chip c-all"><span class="act-n">4c.5</span>View submission history</span>
-        <span class="chip c-sp">Small producer: data submission only — no PRN obligation applies</span>
+        <span class="chip c-sp">Small producer: data submission only</span>
         <span class="chip c-cs"><span class="act-n">4c.6</span>CSO submits POM data for all members via API or bulk upload; maintains member list and joiner / leaver records</span>
         <span class="chip c-div">Both routes</span>
         <span class="chip c-all"><span class="act-n">4.9</span>Organisational and data-driven MYC (mid-year change) submissions</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">No PRN obligation</span>
-        <span class="chip c-lp"><span class="act-n">5.1</span>Calculate PRN tonnage obligation from POM data</span>
+        <span class="chip c-lp"><span class="act-n">5.1</span>View recycling obligations in RPD</span>
         <span class="chip c-lp"><span class="act-n">5.2</span>Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)</span>
-        <span class="chip c-lp"><span class="act-n">5.3</span>Purchase PRN/PERNs from accredited reprocessors / exporters</span>
-        <span class="chip c-lp"><span class="act-n">5.4</span>Upload PRN/PERN evidence certificates to NPWD</span>
-        <span class="chip c-lp"><span class="act-n">5.5</span>Confirm obligations met (process open 1 Jan – 31 Jan)</span>
-        <span class="chip c-cs">CSO acquires PRN/PERNs on behalf of members; uploads evidence</span>
+        <span class="chip c-lp"><span class="act-n">5.3</span>Acquire PRN/PERNs from accredited reprocessors / exporters</span>
+        <span class="chip c-lp"><span class="act-n">5.4</span>Accept or reject the PRNs/PERNs issued to you in RPD</span>
+        <span class="chip c-lp"><span class="act-n">5.5</span>Track progress by material (incl. glass re-melt minimum of 76%)</span>
+        <span class="chip c-lp"><span class="act-n">5.6</span>Submit the certificate of compliance</span>
+        <span class="chip c-cs">CSO acquires PRN/PERNs on behalf of members, accepts them in RPD and submits the <strong>statement of compliance</strong></span>
+        <span class="chip c-gap">Next year's obligations are not calculated until this year's POM data is accepted</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">Not liable for disposal fees</span>
@@ -566,8 +568,8 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-lp"><span class="act-n">6.4</span>Receive payment confirmation</span>
         <span class="chip c-lp"><span class="act-n">6.5</span>PackUK reconciles payments; funds distributed to LAPS / FSS</span>
         <span class="chip c-cs">CSO manages disposal fee obligations on behalf of members</span>
-        <span class="chip c-gap">No forecasting tool — producers cannot project fee liability ahead of NoL</span>
-        <span class="chip c-gap">CSOs distrust RPD calculations — send regulator payments based on their own calculations instead</span>
+        <span class="chip c-gap">No forecasting tool</span>
+        <span class="chip c-gap">CSOs distrust RPD calculations</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-all"><span class="act-n">7.1</span>Monitor compliance status: Pending / Compliant / At Risk</span>
@@ -622,11 +624,12 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">NPWD — evidence upload dashboard</span>
+        <span class="chip c-sys">RPD — choose a year (previous / current / next) from the "Manage your recycling obligations" tile</span>
+        <span class="chip c-sys">Obligations progress table by material, plus glass re-melt / remaining glass breakdown; status Met / Not met / No data yet</span>
         <span class="chip c-sys">PRN/PERN marketplaces (external: t2e, Clarity, Valpak, Ecosurety)</span>
-        <span class="chip c-sys">'Upload PRN Evidence' button within NPWD</span>
-        <span class="chip c-sys">Evidence status: Submitted / Verified / Rejected</span>
-        <span class="chip c-sys">NPWD evidence allocation dashboard</span>
+        <span class="chip c-sys">Accept or reject PRNs/PERNs — bulk select, check selection, confirm; search and CSV download</span>
+        <span class="chip c-sys">Submit certificate (producer) / statement (CSO) of compliance</span>
+        <span class="chip c-sys">Previous years — record page only (certificates processed outside the service are not shown)</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">PackUK producer portal — invoice and payment progress</span>
@@ -689,11 +692,11 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
  <span class="chip c-sys">Accredited reprocessors/exporters (AATF/AE) issue PRNs/PERNs</span>
-        <span class="chip c-sys">PRN issued on NPWD; linked to tonnage and material type</span>
-        <span class="chip c-sys">Producer uploads PRN evidence; NPWD stores and validates</span>
+        <span class="chip c-sys">PRN issued to the producer; linked to tonnage and material type</span>
+        <span class="chip c-sys">RPD obligations calculation — from accepted H1/H2 POM data; acceptance allocates PRN/PERN tonnage to a year</span>
         <span class="chip c-sys">PackUK checks evidence completeness for scheme members</span>
         <span class="chip c-sys">Regulator reconciles evidence against producer obligation</span>
-        <span class="chip c-sys">Process window: 1 January – 31 January each compliance year</span>
+        <span class="chip c-sys">Compliance declaration due by 31 January following the obligation year</span>
 
       </div></div>
       <div class="swc"><div class="chips">
@@ -765,7 +768,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-pk">Aggregates verified funds into grant pool; LAPS/FSS distribute to local authorities</span>
         <span class="chip c-pk">Feeds aggregated payment and performance data into national reporting dashboards</span>
         <span class="chip c-gap">PayCal methodology is a 'black box' — producers and CSOs distrust calculations</span>
-        <span class="chip c-gap">CSOs need granular per-member fee breakdowns (NPWD used to provide this; RPD does not)</span>
+        <span class="chip c-gap">CSOs need granular per-member fee breakdowns (the previous system, NPWD, provided this; RPD does not)</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-pk">Issues compliance certificates to compliant producers</span>
@@ -810,7 +813,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-reg">Accredit reprocessors and exporters (AATF/AE)</span>
-        <span class="chip c-reg">Oversee PRN/PERN issuance integrity via NPWD</span>
+        <span class="chip c-reg">Oversee PRN/PERN issuance integrity</span>
         <span class="chip c-reg">Validate PRN/PERN transactions and cross-check evidence</span>
         <span class="chip c-reg">Reconcile PRN evidence against producer obligation</span>
         <span class="chip c-reg">Trigger audits; approve compliance and issue Certificates / Statements of Compliance</span>
@@ -873,10 +876,10 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — EA "Raw data dump", NIEA "Master spreadsheet", FAME cross-check, and accuracy / resubmission checker spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">NPWD — National Packaging Waste Database (PRN/PERN issuance + allocation)</span>
+        <span class="chip c-sys">RPD — obligations calculation and PRN/PERN acceptance</span>
         <span class="chip c-sys">PRN marketplaces — t2e, Clarity, Valpak, Ecosurety</span>
         <span class="chip c-sys">AATF/AE accreditation registry</span>
-        <span class="chip c-sys">PRN issuance module within NPWD</span>
+        <span class="chip c-sys">PRN/PERN issuance — reprocessors and exporters (RREPW)</span>
         <span class="chip c-sys">Compliance scheme evidence-tracking portals</span>
       </div></div>
             <div class="swc"><div class="chips">
@@ -894,7 +897,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><div class="chips">
         <span class="chip c-sys">Regulator case management (SmartView)</span>
         <span class="chip c-sys">Compliance monitoring dashboard</span>
-        <span class="chip c-sys">NPWD — evidence verification</span>
+        <span class="chip c-sys">RPD — obligation and PRN acceptance data for compliance checks</span>
         <span class="chip c-sys">Public register — enforcement decisions</span>
         <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — Bespoke EA PowerBI reports (RAM-based audit, H1/H2 cross-checks, advanced risk auditing)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
         <span class="chip c-sys" style="background:#fef3c7;border:1px dashed #d97706">Grey IT — NIEA case-worker individual producer spreadsheets (one per producer assigned to a case worker)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
@@ -957,33 +960,35 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-mot">Am I officially registered AND submitted? — relief when registration number arrives</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">No forecasting tools — producers cannot project fee liability ahead of NoL</span>
-        <span class="chip c-pain">'Black box' PayCal calculation — distrust; schemes cannot verify</span>
-        <span class="chip c-pain">CSOs distrust RPD calculations including registration fees, disposal fees and obligations — and recalculations after changes/resubmissions</span>
-        <span class="chip c-pain">CSOs need granular per-member fee breakdowns to compare and ask payment from members — NPWD used to give them this; RPD doesn't</span>
-        <span class="chip c-pain">Some CSOs don't even look at the RPD total and send regulator payment for their own calculations</span>
-        <span class="chip c-pain">Admin and disposal fee (NoL) based on last reporting period — producer's recycling obligations are for the current year (mismatch)</span>
-        <span class="chip c-pain">Current design misalignment between RPD and FSS</span>
-        <span class="chip c-pain">Bottleneck towards deadline — CoC want to automate to make it easier for regulators to handle</span>
-        <span class="chip c-pain">NPWD being phased out in 2026 — transitioning to RPD long term</span>
-        <span class="chip c-pain">Fee payments held outside NPWD — no single financial view</span>
-        <span class="chip c-pain">Uncertainty around future cost increases and impact on profitability</span>
-        <span class="chip c-pain"><em>"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."</em> — RPD has no FSS connection<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">Refunds tracked in a "PR Refunds 2026" spreadsheet — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-mot">Do I clearly understand what I owe? — confusion at first NoL is common</span>
-      </div></div>
-      <div class="swc"><div class="chips">
         <span class="chip c-pain">No official calculator helping forecast costs — producers have had to create their own Excel sheets</span>
         <span class="chip c-pain">Unclear guidance on RAM (Recyclability Assessment Methodology)</span>
         <span class="chip c-pain">Modulated fees are additional changes producers have to accommodate — needs process and financial change management</span>
         <span class="chip c-pain">Producers conscious of PRN quality — but hard to find out about the 'fate' of their packaging</span>
         <span class="chip c-pain">Must raise an internal invoice to pay PRN costs — only BACS or cheque accepted</span>
         <span class="chip c-pain">Unclear breakdowns of recycling obligation calculations</span>
-        <span class="chip c-pain">PRN obligation (NPWD) and fee data (PackUK) in separate systems</span>
+        <span class="chip c-pain">PRN obligation (RPD) and fee data (PackUK) in separate systems</span>
         <span class="chip c-pain">PRN market price volatility — no predictability for producers</span>
         <span class="chip c-pain">PRN fraud risk — duplicate or invalid certificates hard to detect</span>
         <span class="chip c-pain">Small producers confused about PRN exemption</span>
+        <span class="chip c-pain">Previous years are not fully in the service — obligations for 2025 and earlier were processed outside it, so producers only see a record page and must email the regulator with queries <em>(from the service screens, not yet validated in UR)</em></span>
+        <span class="chip c-pain">December-waste PRNs/PERNs show as awaiting acceptance in two years until allocated — needs an explainer in the service <em>(hypothesis — from the service screens, not yet validated in UR)</em></span>
+        <span class="chip c-pain">"Tonnage outstanding" can mislead — Simplify PRN is testing "Left to buy" <em>(idea in validation)</em></span>
         <span class="chip c-mot">Am I compliant with recycling obligation? — hard to confirm without contacting PackUK</span>
+      </div></div>
+      <div class="swc"><div class="chips">
+        <span class="chip c-pain">No forecasting tools — producers cannot project fee liability ahead of NoL</span>
+        <span class="chip c-pain">'Black box' PayCal calculation — distrust; schemes cannot verify</span>
+        <span class="chip c-pain">CSOs distrust RPD calculations including registration fees, disposal fees and obligations — and recalculations after changes/resubmissions</span>
+        <span class="chip c-pain">CSOs need granular per-member fee breakdowns to compare and ask payment from members — the previous system, NPWD, used to give them this; RPD doesn't</span>
+        <span class="chip c-pain">Some CSOs don't even look at the RPD total and send regulator payment for their own calculations</span>
+        <span class="chip c-pain">Admin and disposal fee (NoL) based on last reporting period — producer's recycling obligations are for the current year (mismatch)</span>
+        <span class="chip c-pain">Current design misalignment between RPD and FSS</span>
+        <span class="chip c-pain">Bottleneck towards deadline — CoC want to automate to make it easier for regulators to handle</span>
+        <span class="chip c-pain">Fee payments held outside RPD — no single financial view</span>
+        <span class="chip c-pain">Uncertainty around future cost increases and impact on profitability</span>
+        <span class="chip c-pain"><em>"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."</em> — RPD has no FSS connection<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain">Refunds tracked in a "PR Refunds 2026" spreadsheet — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-mot">Do I clearly understand what I owe? — confusion at first NoL is common</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-pain">No automated enforcement triggers — regulator action is reactive</span>
@@ -1039,17 +1044,19 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-opp">Official cost calculator — replace producers' own Excel forecasts</span>
         <span class="chip c-opp">Clearer RAM guidance with worked examples and modulated fee impact preview</span>
         <span class="chip c-opp">Modern payment channels for PRN purchases — beyond BACS / cheque</span>
-        <span class="chip c-opp">Unified compliance dashboard: PRN evidence + fee payment in one view</span>
+        <span class="chip c-opp">Unified compliance dashboard: obligations, PRN acceptance + fee payment in one view</span>
         <span class="chip c-opp">PRN fraud detection — cross-reference issued vs claimed certificates</span>
         <span class="chip c-opp">Clear PRN exemption signposting for small producers</span>
+        <span class="chip c-opp"><strong>Committed (Meet Obligations roadmap):</strong> multi-year obligations — next year's obligation visible from 1 December, December waste allocated to either year, previous years accessible; PRN pages rebuilt on CDP; historic certificates and statements of compliance</span>
+        <span class="chip c-opp">Simplify PRN (in validation): clearer obligations table, "Left to buy", Meet obligations timeline, PRN messaging carried through from Submit Data</span>
         <span class="chip c-opp">Producer-side visibility of the 'fate' of their packaging — chain-of-custody traceability</span>
       </div></div>
             <div class="swc"><div class="chips">
         <span class="chip c-opp">Fee forecast tool — let producers see projected liability before NoL</span>
         <span class="chip c-opp">Publish PayCal methodology — restore producer and CSO trust</span>
-        <span class="chip c-opp">Provide granular per-member fee breakdowns to CSOs (parity with what NPWD used to give)</span>
+        <span class="chip c-opp">Provide granular per-member fee breakdowns to CSOs (parity with what the previous system, NPWD, used to give)</span>
         <span class="chip c-opp">Align NoL period with current-year recycling obligation period — close the mismatch</span>
-        <span class="chip c-opp">Unified view: combine PackUK fee data and NPWD evidence</span>
+        <span class="chip c-opp">Unified view: combine PackUK fee data and RPD obligations</span>
         <span class="chip c-opp">Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution</span>
         <span class="chip c-opp">Smooth submission load before the deadline — automated reminders and progressive disclosure of obligations</span>
         <span class="chip c-opp">Live BACS / payment ↔ producer linkage — kill the manual "sift the FSS list for the right reference" workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
@@ -1108,7 +1115,7 @@ function goDeep(n){
 
 /* ─── Detailed phase views (packaging/detailed/) ─── */
 /* Stages with a built detailed view → file path. Add entries as each is authored. */
-const DETAIL_BUILT={4:'detailed/as-is-stage3.html'};
+const DETAIL_BUILT={1:'detailed/as-is-stage-1.html',2:'detailed/as-is-stage-2.html',5:'detailed/as-is-stage-5.html',6:'detailed/as-is-stage-6.html',7:'detailed/as-is-stage-7.html',3:'https://circular-economy-delivery-9293a1933887.herokuapp.com/Manage%20Account/SD/DEFRA-ID_account-to-service_journey.html',4:'detailed/as-is-stage3.html'};
 const STAGE_NAMES={1:'Awareness & Assessment',2:'Account Creation & Enrolment',3:'Team management',4:'Registration & Data Submission',5:'Meet Obligations',6:'Manage Liabilities',7:'Audit & Compliance'};
 function updateZoomCta(n){
   const cta=document.getElementById('zoom-cta'); if(!cta) return;
@@ -1118,6 +1125,7 @@ function updateZoomCta(n){
   if(DETAIL_BUILT[n]){
     cta.classList.remove('is-soon');
     cta.href=DETAIL_BUILT[n];
+    if(/^https?:/.test(DETAIL_BUILT[n])){cta.target='_blank';cta.rel='noopener'}else{cta.removeAttribute('target');cta.removeAttribute('rel')}
     cta.removeAttribute('aria-disabled');
     label.textContent='Zoom into Stage '+n+' · '+name+' →';
   } else {

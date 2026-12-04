@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS-IS Stage 6 · Manage Liabilities — Detailed Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#0F6E56; --stage-dark:#0a4d3c; --stage-tint:#ecfdf5;
+  --col-min:256px; --label-w:176px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:15px; font-weight:700; letter-spacing:0.02em; }
+.asis-pill { font-size:9px; font-weight:700; letter-spacing:0.06em; background:rgba(255,255,255,0.28); padding:1px 5px; border-radius:3px; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── VIEW TOGGLE (Direct producer / Compliance scheme) ─── */
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 15px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+
+/* Show/hide content by selected actor view */
+body.view-direct [data-view="scheme"] { display:none !important; }
+body.view-scheme [data-view="direct"] { display:none !important; }
+
+/* ─── PHASE NAV ─── */
+.phase-nav { display:flex; flex-wrap:wrap; gap:5px; padding:0 20px 11px; align-items:center; }
+.phase-nav-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:4px; }
+.pn { font-size:11px; font-weight:700; border:1.5px solid #d1d5db; background:#fff; color:#9ca3af; border-radius:6px; padding:4px 9px; text-decoration:none; cursor:not-allowed; }
+.pn.current { background:var(--stage); border-color:var(--stage); color:#fff; cursor:default; }
+.pn .soon { font-size:8px; font-weight:700; opacity:0.7; margin-left:3px; }
+
+/* ─── MENTAL-MODEL DISCLOSURE ─── */
+.mm { margin-top:12px; max-width:1040px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; -webkit-tap-highlight-color:transparent; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm > summary:focus-visible { outline:3px solid #ffdd00; outline-offset:2px; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#7f1d1d; background:#fef2f2; border:1px solid #fecaca; padding:1px 6px; border-radius:3px; }
+.mm-body { background:#fff7f7; border:1px solid #fecaca; border-left:4px solid var(--g-red); border-radius:6px; padding:12px 16px; margin-top:8px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:#7f1d1d; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:5px; }
+.mm-body p { font-size:13px; color:#7f1d1d; line-height:1.6; max-width:none; }
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 18px; }
+.mm-wrap .mm { margin-top:0; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + 5 * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); background:var(--stage); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.78); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+.sh-track { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.22); padding:1px 6px; border-radius:3px; margin-top:6px; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 5 * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-action   { background:#fffbf0; } .lane-action   .lane-lbl { border-right-color:#fcd34d; } .lane-action   .lane-lbl-t { color:#92400e; }
+.lane-cs       { background:#f5f2ff; } .lane-cs       .lane-lbl { border-right-color:#c4b5fd; } .lane-cs       .lane-lbl-t { color:#5b21b6; }
+.lane-lp       { background:#fffaf0; } .lane-lp       .lane-lbl { border-right-color:#fbbf24; } .lane-lp       .lane-lbl-t { color:#92400e; }
+.lane-front    { background:#f0f6ff; } .lane-front    .lane-lbl { border-right-color:#60a5fa; } .lane-front    .lane-lbl-t { color:#1e3a5f; }
+.lane-back     { background:#f4f0fa; } .lane-back     .lane-lbl { border-right-color:#a78bfa; } .lane-back     .lane-lbl-t { color:#3b0764; }
+.lane-packuk   { background:#fff8f0; } .lane-packuk   .lane-lbl { border-right-color:#fdba74; } .lane-packuk   .lane-lbl-t { color:#7c2d12; }
+.lane-reg      { background:#fffbeb; } .lane-reg      .lane-lbl { border-right-color:#fbbf24; } .lane-reg      .lane-lbl-t { color:#713f12; }
+.lane-sys      { background:#f8f9fa; } .lane-sys      .lane-lbl { border-right-color:#9ca3af; } .lane-sys      .lane-lbl-t { color:#374151; }
+.lane-pain     { background:#fff5f5; } .lane-pain     .lane-lbl { border-right-color:#fca5a5; } .lane-pain     .lane-lbl-t { color:#7f1d1d; }
+.lane-opp      { background:#f0fdf4; } .lane-opp      .lane-lbl { border-right-color:#6ee7b7; } .lane-opp      .lane-lbl-t { color:#14532d; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + 5 * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.lane-action .chip { border-left:3px solid #d97706; }
+.lane-cs     .chip { border-left:3px solid #7c3aed; }
+.lane-lp     .chip { border-left:3px solid #d97706; font-style:italic; }
+.lane-front  .chip { border-left:3px solid #2563eb; }
+.lane-back   .chip { border-left:3px solid #7c3aed; }
+.lane-packuk .chip { border-left:3px solid #c05621; }
+.lane-reg    .chip { border-left:3px solid #d97706; }
+.lane-sys    .chip { border-left:3px solid #6b7280; }
+.lane-pain   .chip { border-left:3px solid #dc2626; color:#7f1d1d; }
+.lane-opp    .chip { border-left:3px solid #16a34a; color:#14532d; }
+.chip.grey-it { background:#fef3c7; border:1px dashed #d97706; border-left:3px dashed #d97706; color:#7c2d12; }
+.chip.moment { background:#fffbeb; border-left:3px solid #d97706; font-style:italic; color:#92400e; }
+.chip.na-chip { background:#f3f4f6; color:#9ca3af; font-style:italic; border:1px dashed #d1d5db; border-left:1px dashed #d1d5db; }
+
+.badge-dr { display:inline-block; background:#0e7490; color:#e0f7ff; font-size:8.5px; font-weight:700; padding:0 4px; border-radius:2px; margin-left:5px; letter-spacing:0.03em; text-transform:uppercase; vertical-align:1px; }
+.badge-greyit { display:inline-block; background:#92400e; color:#fff7ed; font-size:8.5px; font-weight:700; padding:0 4px; border-radius:2px; margin-left:5px; letter-spacing:0.03em; text-transform:uppercase; vertical-align:1px; }
+.to-be-link { display:inline-block; margin-top:4px; font-size:10.5px; font-weight:700; color:#14532d; text-decoration:none; border-bottom:1px dotted #16a34a; }
+.to-be-link:hover { color:#0a3d20; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── COPY ROW (export a lane to clipboard, left→right order, for Mural etc.) ─── */
+.copy-row { margin-top:9px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; font-family:var(--font); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#475569; background:#fff; border:1.5px solid #cbd5e1; border-radius:999px; padding:4px 9px; cursor:pointer; transition:all 0.12s; }
+.copy-row:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.copy-row:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.copy-row.copied { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+.copy-row svg { width:11px; height:11px; flex-shrink:0; }
+.copy-toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px); background:#0f172a; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.18s, transform 0.18s; z-index:1000; }
+.copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@page { size:1300mm 580mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .phase-nav, .copy-row, .copy-toast { display:none !important; } }
+</style>
+</head>
+<body class="view-direct">
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">06 <span class="asis-pill">AS-IS</span></span>
+      <div><h1>Manage Liabilities — detailed blueprint</h1><p>AS-IS · EPR for Packaging · Stage 6 detail · the full breakdown of how it works today</p></div>
+    </div>
+    <a class="back-link" href="../epr_packaging_blueprint.html#blueprint">← Back to full blueprint</a>
+  </div>
+  <div class="phase-nav">
+    <span class="phase-nav-label">AS-IS stages</span>
+    <a class="pn built" href="as-is-stage-1.html">1 · Awareness &amp; Assessment</a>
+    <a class="pn built" href="as-is-stage-2.html">2 · Account Creation &amp; Enrolment</a>
+    <a class="pn built" href="as-is-stage-3.html">3 · Team management</a>
+    <a class="pn built" href="as-is-stage3.html">4 · Registration &amp; Data Submission</a>
+    <a class="pn built" href="as-is-stage-5.html">5 · Meet Obligations</a>
+    <span class="pn current">6 · Manage Liabilities</span>
+    <a class="pn built" href="as-is-stage-7.html">7 · Audit &amp; Compliance</a>
+  </div>
+</div>
+<div class="canvas">
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh"><div class="sh-num">6.1</div><div class="sh-name">Receive Notice of Liability (NoL) from PackUK / PayCal</div><span class="sh-track"></span></div>
+    <div class="sh"><div class="sh-num">6.2</div><div class="sh-name">Review fee breakdown (admin + disposal + modulated fee)</div><span class="sh-track"></span></div>
+    <div class="sh"><div class="sh-num">6.3</div><div class="sh-name">Pay invoice via GOV.UK Pay (Stripe for EA transactions)</div><span class="sh-track"></span></div>
+    <div class="sh"><div class="sh-num">6.4</div><div class="sh-name">Receive payment confirmation</div><span class="sh-track"></span></div>
+    <div class="sh"><div class="sh-num">6.5</div><div class="sh-name">PackUK reconciles payments; funds distributed to LAPS / FSS</div><span class="sh-track"></span></div>
+  </div>
+<div class="lov"><div class="lov-lbl"><span>Line of visibility</span></div><div class="lov-body">Producer sees: Notice of Liability (NoL), fee breakdown, GOV.UK Pay invoice flow, payment confirmation</div></div>
+  <div class="lane lane-action">
+    <div class="lane-lbl"><div class="lane-lbl-t">Producer activities</div><div class="lane-lbl-s">What producers do at each stage</div></div>
+      <div class="cell"><div class="chip">Not liable for disposal fees</div><div class="chip"><span class="act-n">6.1</span>Receive Notice of Liability (NoL) from PackUK / PayCal</div><div class="chip">No forecasting tool — producers cannot project fee liability ahead of NoL</div></div>
+      <div class="cell"><div class="chip"><span class="act-n">6.2</span>Review fee breakdown (admin + disposal + modulated fee)</div><div class="chip">CSOs distrust RPD calculations — send regulator payments based on their own calculations instead</div></div>
+      <div class="cell"><div class="chip"><span class="act-n">6.3</span>Pay invoice via GOV.UK Pay (Stripe for EA transactions)</div><div class="chip">CSO manages disposal fee obligations on behalf of members</div></div>
+      <div class="cell"><div class="chip"><span class="act-n">6.4</span>Receive payment confirmation</div></div>
+      <div class="cell"><div class="chip"><span class="act-n">6.5</span>PackUK reconciles payments; funds distributed to LAPS / FSS</div></div>
+  </div>
+  <div class="lane lane-front">
+    <div class="lane-lbl"><div class="lane-lbl-t">Front stage</div><div class="lane-lbl-s">What producers see and interact with</div></div>
+      <div class="cell"><div class="chip">PackUK producer portal — invoice and payment progress</div><div class="chip">Notice of Obligation (NoO) — recycling obligation document</div></div>
+      <div class="cell"><div class="chip">Notice of Liability (NoL) — fee breakdown screen</div></div>
+      <div class="cell"><div class="chip">GOV.UK Pay — invoice payment flow (Stripe for EA transactions)</div><div class="chip">Compliance Scheme Portal — group invoices, member reconciliation</div></div>
+      <div class="cell"><div class="chip">Payment confirmation screen</div></div>
+      <div class="cell"><div class="chip">Finance dashboard: fees owed / paid</div></div>
+  </div>
+  <div class="lane lane-back">
+    <div class="lane-lbl"><div class="lane-lbl-t">Behind the scenes</div><div class="lane-lbl-s">Processing invisible to producers</div></div>
+      <div class="cell"><div class="chip">PackUK sends verified data to PayCal</div><div class="chip">PayCal calculates obligations using DEFRA modulated fee tables (admin + disposal)</div><div class="chip">PayCal recalculates LAPCAP disposal fees and modulated fee adjustments (from 2026)</div><div class="chip">Notice of Liability (NoL) generated and issued; Notice of Obligation (NoO) for recycling</div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">Payment received via GOV.UK Pay; reconciled against invoice</div></div>
+      <div class="cell"><div class="chip">FSS / LAPS issue LA invoices and record payments from grant pool</div><div class="chip">Funds distributed to local authorities via LAPS/FSS</div><div class="chip">DEFRA Finance reconciles national payment records</div><div class="chip">RPD has no connection to FSS — the only system that logs BACS payments (the majority channel). Regulator manually cross-checks BACS in a separate finance spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div><div class="chip">Refunds tracked in a "PR Refunds 2026" spreadsheet (Company · Fee Type · Date refund requested · Cheque/BACS · Receipt · Refund amount · Date refund issued) — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div><div class="chip">Linking a BACS payment to the right producer is hard when the producer's reference is missing or wrong — manual sifting through the FSS list<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div></div>
+  </div>
+  <div class="lane lane-packuk">
+    <div class="lane-lbl"><div class="lane-lbl-t">PackUK</div><div class="lane-lbl-s">Scheme administrator</div></div>
+      <div class="cell"><div class="chip">Triggers PayCal calculation engine after data submission deadline</div><div class="chip">Applies DEFRA modulated fee tables to calculate obligations</div><div class="chip">Issues Notice of Liability (NoL) and Notice of Obligation (NoO) to each obligated producer</div><div class="chip">NoL / NoO and deadline reminders go out as one-off emails and letters, issued per regulator with no unified send record and no producer channel preference — the same producer can be contacted separately by each regime</div></div>
+      <div class="cell"><div class="chip">PayCal methodology is a 'black box' — producers and CSOs distrust calculations</div><div class="chip">CSOs need granular per-member fee breakdowns (the previous system, NPWD, provided this; RPD does not)</div></div>
+      <div class="cell"><div class="chip">Manages invoicing queries and payment failures</div></div>
+      <div class="cell"><div class="chip">Reconciles payment receipts against obligations</div></div>
+      <div class="cell"><div class="chip">Aggregates verified funds into grant pool; LAPS/FSS distribute to local authorities</div><div class="chip">Feeds aggregated payment and performance data into national reporting dashboards</div></div>
+  </div>
+  <div class="lane lane-reg">
+    <div class="lane-lbl"><div class="lane-lbl-t">Regulator</div><div class="lane-lbl-s">EA / SEPA / NRW / NIEA</div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">Review and audit PayCal calculation logic and payment summaries</div><div class="chip">Spot-check producer obligations against submitted POM data</div><div class="chip">Fee calculation engine sits in PackUK / PayCal</div></div>
+      <div class="cell"><div class="chip">Monitor payment compliance and issue enforcement notices for non-payment</div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">Monitor fee collection totals against expected revenue</div></div>
+  </div>
+  <div class="lane lane-sys">
+    <div class="lane-lbl"><div class="lane-lbl-t">Systems &amp; tools</div><div class="lane-lbl-s">Incl. grey IT</div></div>
+      <div class="cell"><div class="chip">PackUK producer portal</div><div class="chip">PackUK Platform — generates NoL / NoO; reconciles national data</div></div>
+      <div class="cell"><div class="chip">PayCal — disposal fee + modulated fee calculation engine</div></div>
+      <div class="cell"><div class="chip">GOV.UK Pay — invoice payment (Stripe for EA)</div><div class="chip">Compliance Scheme Portal — group invoices and member reconciliation</div><div class="chip">Helpdesk systems (ServiceNow, Zendesk)</div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">LAPS — Local Authority Payments Service</div><div class="chip">FSS — funding and grant distribution</div></div>
+  </div>
+  <div class="lane lane-pain">
+    <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">Friction &amp; moments</div></div>
+      <div class="cell"><div class="chip">No forecasting tools — producers cannot project fee liability ahead of NoL</div><div class="chip">Admin and disposal fee (NoL) based on last reporting period — producer's recycling obligations are for the current year (mismatch)</div><div class="chip moment">Do I clearly understand what I owe? — confusion at first NoL is common</div></div>
+      <div class="cell"><div class="chip">'Black box' PayCal calculation — distrust; schemes cannot verify</div><div class="chip">CSOs distrust RPD calculations including registration fees, disposal fees and obligations — and recalculations after changes/resubmissions</div><div class="chip">CSOs need granular per-member fee breakdowns to compare and ask payment from members — the previous system, NPWD, used to give them this; RPD doesn't</div><div class="chip">Some CSOs don't even look at the RPD total and send regulator payment for their own calculations</div><div class="chip">Uncertainty around future cost increases and impact on profitability</div></div>
+      <div class="cell"><div class="chip">Bottleneck towards deadline — CoC want to automate to make it easier for regulators to handle</div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">Current design misalignment between RPD and FSS</div><div class="chip">Fee payments held outside RPD — no single financial view</div><div class="chip"><em>"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."</em> — RPD has no FSS connection<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div><div class="chip">Refunds tracked in a "PR Refunds 2026" spreadsheet — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div></div>
+  </div>
+  <div class="lane lane-opp">
+    <div class="lane-lbl"><div class="lane-lbl-t">Opportunities</div><div class="lane-lbl-s">How the future fixes it</div></div>
+      <div class="cell"><div class="chip">Fee forecast tool — let producers see projected liability before NoL</div><div class="chip">Align NoL period with current-year recycling obligation period — close the mismatch</div></div>
+      <div class="cell"><div class="chip">Publish PayCal methodology — restore producer and CSO trust</div><div class="chip">Provide granular per-member fee breakdowns to CSOs (parity with what the previous system, NPWD, used to give)</div></div>
+      <div class="cell"><div class="chip">Smooth submission load before the deadline — automated reminders and progressive disclosure of obligations</div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chip">Unified view: combine PackUK fee data and RPD obligations</div><div class="chip">Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution</div><div class="chip">Live BACS / payment ↔ producer linkage — kill the manual "sift the FSS list for the right reference" workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div><div class="chip">In-service refund workflow with audit trail — replace the "PR Refunds 2026" spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></div></div>
+  </div>
+</div>
+<footer><strong>EPR for Packaging · Stage 6 detailed blueprint · AS-IS.</strong> The high-level tiles in the full blueprint are headlines only; the full wording is here.</footer>
+<script>
+/* ─── Actor view toggle (Direct producer / Compliance scheme) ─── */
+function setActorView(view) {
+  const isScheme = view === 'scheme';
+  document.body.classList.toggle('view-direct', !isScheme);
+  document.body.classList.toggle('view-scheme', isScheme);
+  const d = document.getElementById('vt-direct');
+  const s = document.getElementById('vt-scheme');
+  d.classList.toggle('on', !isScheme); d.setAttribute('aria-pressed', String(!isScheme));
+  s.classList.toggle('on', isScheme);  s.setAttribute('aria-pressed', String(isScheme));
+  if (window.location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
+}
+/* Respect hash on load (#scheme opens the compliance-scheme view directly) */
+if (window.location.hash === '#scheme') setActorView('scheme');
+</script>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+<script>
+/* ─── Copy a lane's steps to the clipboard in left→right order ───
+   The lanes are flex rows with a sticky label inside a horizontally-scrolling canvas,
+   so a manual select-and-copy can land in the wrong order when pasted into Mural.
+   This writes clean text — one line per step, in step order — so paste keeps the sequence. */
+(function () {
+  const stepNums = [...document.querySelectorAll('.step-hdr .sh .sh-num')].map(n => n.textContent.trim());
+  const range = stepNums.length ? `${stepNums[0]} → ${stepNums[stepNums.length - 1]}` : 'left → right';
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+
+  // Only chips actually visible in the current actor view (hidden ones have display:none → no offsetParent).
+  const visibleChips = cell => [...cell.querySelectorAll('.chip')].filter(c => c.offsetParent !== null);
+
+  function laneSteps(lane) {
+    const cells = [...lane.querySelectorAll(':scope > .cell')];
+    const out = [];
+    cells.forEach((cell, i) => {
+      const chips = visibleChips(cell);
+      if (!chips.length) return;                 // empty cell for this view — skip, keep step numbers aligned
+      const text = chips.map(c => c.textContent.replace(/\s+/g, ' ').trim()).join(' — ');
+      out.push({ n: stepNums[i] || String(i + 1), text });
+    });
+    return out;
+  }
+
+  function flash(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(flash._t); flash._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  async function writeClip(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) { /* fall back below (e.g. file:// or denied) */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+
+  function onCopy(lane, btn) {
+    const steps = laneSteps(lane);
+    if (!steps.length) { flash('Nothing to copy in this row'); return; }
+    const text = steps.map(s => `${s.n}  ${s.text}`).join('\n');   // one step per line, in order
+    writeClip(text).then(ok => {
+      const name = (lane.querySelector('.lane-lbl-t') || {}).textContent || 'Row';
+      if (ok) {
+        flash(`Copied ${steps.length} steps · ${name.trim()} · left → right`);
+        btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1400);
+      } else { flash('Copy failed — select the row and copy manually'); }
+    });
+  }
+
+  document.querySelectorAll('.lane').forEach(lane => {
+    const lbl = lane.querySelector('.lane-lbl');
+    if (!lbl) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-row';
+    btn.innerHTML = ICON + '<span>Copy row</span>';
+    btn.title = `Copy this row’s steps in order (${range}) — paste into Mural as ordered sticky notes`;
+    btn.addEventListener('click', () => onCopy(lane, btn));
+    lbl.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>

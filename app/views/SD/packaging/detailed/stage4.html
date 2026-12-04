@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{--font:'DM Sans','Helvetica Neue',sans-serif;--stage:#6d4fa6;--stage-dark:#4c3a7e;--col-min:250px;--label-w:172px;--cols:7;}
+:root{--font:'DM Sans','Helvetica Neue',sans-serif;--stage:#6d4fa6;--stage-dark:#4c3a7e;--col-min:250px;--label-w:172px;--cols:14;}
 body{font-family:var(--font);background:#eceef0;color:#0b0c0c;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 .shell{position:sticky;top:0;z-index:900;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);border-bottom:1px solid #dbe1e7;box-shadow:0 4px 20px rgba(15,23,42,0.05);}
 .shell-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 20px 11px;flex-wrap:wrap;}
@@ -108,8 +108,8 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
     <span class="pn current">4 · Waste & CE Profile</span>
     <a class="pn built" href="stage5.html">5 · pEPR account</a>
     <a class="pn built" href="stage6.html">6 · Registration & data</a>
-    <a class="pn built" href="stage7.html">7 · Manage Liabilities</a>
-    <a class="pn built" href="stage8.html">8 · Meet Obligations</a>
+    <a class="pn built" href="stage7.html">7 · Meet Obligations</a>
+    <a class="pn built" href="stage8.html">8 · Manage Liabilities</a>
     <a class="pn built" href="stage9.html">9 · Certification</a>
     <a class="pn built" href="stage10.html">10 · Cross-cutting</a>
   </div>
@@ -125,6 +125,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
     <div class="sh"><div class="sh-num">4.5</div><div class="sh-name">Manage notifications</div></div>
     <div class="sh"><div class="sh-num">4.6</div><div class="sh-name">Add or manage waste services</div></div>
     <div class="sh"><div class="sh-num">4.7</div><div class="sh-name">Generate and manage API tokens to integrate …</div></div>
+    <div class="sh"><div class="sh-num">4.8</div><div class="sh-name">Add future EPR services</div></div>
+    <div class="sh"><div class="sh-num">4.9</div><div class="sh-name">Manage subsidiaries (group structure)</div></div>
+    <div class="sh"><div class="sh-num">4.10</div><div class="sh-name">Add EPR Packaging</div></div>
+    <div class="sh"><div class="sh-num">4.11</div><div class="sh-name">Confirm the approved person and declare</div></div>
+    <div class="sh"><div class="sh-num">4.12a</div><div class="sh-name">Compliance scheme preferences — Direct</div></div>
+    <div class="sh"><div class="sh-num">4.12b</div><div class="sh-name">Compliance scheme preferences — via a scheme</div></div>
+    <div class="sh"><div class="sh-num">4.13</div><div class="sh-name">Switch reporting route mid-cycle</div></div>
   </div>
   <div class="lane" data-view="direct">
     <div class="lane-lbl"><div class="lane-lbl-t">User actions</div><div class="lane-lbl-s">producer · direct &amp; scheme-routed</div></div>
@@ -135,6 +142,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.5</span>Manage notifications — channels and frequency for reminders, deadlines and regulator queries. Invitation emails should name the <strong>service and role</strong>, not only the organisation</div></div></div>
       <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.6</span>Add or manage waste services — single tile catalogue: EPR Packaging, EPR Batteries, Re/Ex, digital waste tracking. Adding a service is a <strong>request pending regulator approval</strong> for some regimes, not an instant grant</div></div></div>
       <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.7</span>Generate and manage API tokens to integrate producer ERP / accounting systems — scope, expiry and rotation handled in-service. Available once the producer API ships — a later option, not offered initially <span class="val-tag val-nexthorizon">API later</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.8</span>Add future EPR services — one-click extension for batteries, WEEE and others, reusing the same organisation and waste profile. <strong>Cross-regime, so it lives here in the profile, not in the packaging-only pEPR account</strong></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.9</span>Manage group structure — a parent company confirms its <strong>subsidiaries once, in the organisation record</strong>: look each up by Companies House number, add in bulk for large groups, search the list. Subsidiary identifiers then flow into registration and packaging data <strong>without re-keying</strong>. Lives in the W&amp;CE profile only; the pEPR account links in to it — not duplicated there. <em>AS-IS: a separate subsidiaries page, IDs created one at a time or by CSV and re-keyed into every file</em> <span class="val-tag val-assumption">Assumption</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.10</span>Add EPR Packaging — from the service catalogue. Requires <strong>service roles</strong> for this service; someone invited through Defra ID must request them first. <strong>Outside the pEPR account</strong> — done in the W&amp;CE profile</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.11</span>Confirm the approved person and declare — the approved person is captured at <strong>W&amp;CE enrolment (Stage 3)</strong> and pulled in here to confirm and declare for this service's registration. <strong>Guard:</strong> if the approved person later leaves the organisation in Defra ID, the service must flag it</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip c-direct"><span class="act-n">4.12a</span><span class="act-who">Direct</span>Set reporting route to Direct — the producer submits and pays themselves</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip c-cs-route"><span class="act-n">4.12b</span><span class="act-who">Scheme</span>Set reporting route to Compliance Scheme — the scheme acts on the producer's account by delegation. <strong>Blocked:</strong> the current model invites individual people by email, which does not scale to a scheme acting for hundreds of producers — an org-to-org answer is needed before packaging EPR depends on it <span class="val-tag val-challenged">Blocked</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="act-n">4.13</span>Switch reporting route mid-cycle — with an effective date, switching-window logic enforced server-side, and clear visibility of in-flight obligations during handover</div></div></div>
   </div>
   <div class="lane" data-view="scheme">
     <div class="lane-lbl"><div class="lane-lbl-t">User actions</div><div class="lane-lbl-s">compliance scheme</div></div>
@@ -144,6 +158,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip">Scheme can mirror what a producer-member sees, for support purposes (subject to permissions)</div></div></div>
       <div class="cell"></div>
       <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">When a producer sets reporting route to "scheme", the scheme is auto-notified and confirms acceptance via API</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Scheme onboarding flow can be configured to require additional commercial documentation</div></div></div>
       <div class="cell"></div>
   </div>
   <div class="lane">
@@ -155,6 +176,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip">"I need to delegate access without paper forms or supplier intervention" <span class="val-tag val-assumption">Assumption</span></div></div></div>
       <div class="cell"></div>
       <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">"I need to choose direct or scheme submission with clear trade-offs" <span class="val-tag val-assumption">Assumption</span></div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">"I need to see at a glance which services I've added and what's outstanding" <span class="val-tag val-assumption">Assumption</span></div></div></div>
+      <div class="cell"></div>
   </div>
   <div class="lane">
     <div class="lane-lbl"><div class="lane-lbl-t">Touchpoints</div><div class="lane-lbl-s">UI &amp; system surfaces</div></div>
@@ -164,6 +192,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip">User &amp; delegation management screen with audit trail</div></div></div>
       <div class="cell"></div>
       <div class="cell"><div class="chips"><div class="chip">API token management screen — generate, scope, rotate and revoke producer access tokens (ships with the producer API — a later option)</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Service catalogue with one-click "Add service"</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Reporting-route chooser (Direct vs Compliance Scheme) with trade-offs</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">EPR Packaging service dashboard</div></div></div>
       <div class="cell"></div>
   </div>
   <div class="lane">
@@ -175,6 +210,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"></div>
       <div class="cell"></div>
       <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">ReEx accreditation is a separate service in the catalogue — applies-for is a separate flow from EPR Packaging registration</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Producer-side reporting-route choice (direct vs scheme) flows downstream into who can issue PRNs/PERNs against their material</div></div></div>
+      <div class="cell"></div>
   </div>
   <div class="lane">
     <div class="lane-lbl"><div class="lane-lbl-t">Backstage — Regulator</div><div class="lane-lbl-s">PackUK · EA · devolved</div></div>
@@ -184,6 +226,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"></div>
       <div class="cell"><div class="chips"><div class="chip">PackUK access-recovery workflow for locked accounts (e.g. admin user has left the organisation)</div></div></div>
       <div class="cell"><div class="chips"><div class="chip">PackUK monitors organisation name / CRN changes for potential debt-avoidance signals</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">PackUK resolves CSO-switching disputes — debt attribution, refusal of acceptance, competing claims</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Monitor producers who have set up an EPR service but not yet submitted — gentle nudge workflow</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Automated identity pre-screening — Companies House, offence / insolvency and sanctions datasets cross-referenced before approval</div></div></div>
       <div class="cell"></div>
   </div>
   <div class="lane">
@@ -195,6 +244,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip">EPR Organisation API — <code>GET /organisation</code> returns the canonical record; <code>PATCH</code> updates operational fields with audit-trail capture</div></div></div>
       <div class="cell"><div class="chips"><div class="chip">API token service — issue, scope, rotate and revoke producer system-integration tokens</div></div></div>
       <div class="cell"><div class="chips"><div class="chip">User management &amp; delegation service — time-bound roles, revocation, full audit trail</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">PackUK and devolved internal systems auto-notified on approval via webhook; public register updated in real time</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Service-add workflow with policy-owned terms and acknowledgements</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Do less, iterate — the UI flow ships first (present held data, collect the small delta); API submission is offered as CSOs build trust and choose to adopt it. Channel choice (UI / API / scheme) is permanent, keeping the market open for all CSOs. Supported by UR13 — schemes value fit with existing systems over a mandated API <span class="ur-ref ur-study">UR13</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Auto-approval engine — completeness check determines whether a registration auto-decisions or routes to the exception queue</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Completeness gate enforces data + payment before queue entry — prevents incomplete applications wasting regulator time</div></div></div>
+      <div class="cell"></div>
   </div>
   <div class="lane">
     <div class="lane-lbl"><div class="lane-lbl-t">Capabilities</div><div class="lane-lbl-s">37-capability matrix</div></div>
@@ -204,6 +260,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"></div>
       <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#19</a></span>Maintain &amp; publish producer register</div></div></div>
       <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#03</a></span>Register &amp; maintain producers</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip"><span class="cap-tag"><a href="../../CircularEconomy/shared/capabilities.html">#04</a></span>Register compliance schemes / collective PRPs</div></div></div>
       <div class="cell"></div>
   </div>
   <div class="lane">
@@ -215,6 +278,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"></div>
       <div class="cell"><div class="chips"><div class="chip">Producer never has to enter the same data twice — design principle: reduce duplication</div></div></div>
       <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Corporate-group consolidation — register the group once, members auto-enrolled <span class="val-tag val-nexthorizon">Next horizon</span></div></div></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">Single platform for all EPR services (packaging, batteries, WEEE, future regimes) — was separate</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Channel set up for CSOs from day one — connection configured here, not retrofitted. <strong>Day-one channel for schemes is the improved CSV</strong>; system-to-system API deferred until the downstream producer data API is in scope <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">API deferred</span></div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Design for change — new EPR regimes plug in without redesign</div></div></div>
+      <div class="cell"><div class="chips"><div class="chip">Exception-based regulator review — standard cases auto-decisioned; humans handle anomalies only</div></div></div>
+      <div class="cell"></div>
   </div>
   <div class="lane">
     <div class="lane-lbl"><div class="lane-lbl-t">Pain points</div><div class="lane-lbl-s">AS-IS today</div></div>
@@ -224,6 +294,13 @@ footer strong{color:#0b0c0c;} footer a{color:#1d70b8;}
       <div class="cell"><div class="chips"><div class="chip">Helpdesk cannot see producer-facing view — diagnosis takes longer <span class="ur-ref">E-101</span></div></div></div>
       <div class="cell"></div>
       <div class="cell"><div class="chips"><div class="chip">Same data entered into multiple regime portals — duplication risk</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"><div class="chips"><div class="chip">No "add a service" pattern — each EPR regime is a separate onboarding from scratch</div></div></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
       <div class="cell"></div>
   </div>
   <div class="lov">
