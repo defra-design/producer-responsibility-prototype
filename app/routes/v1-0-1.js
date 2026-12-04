@@ -70,6 +70,18 @@ router.use(function (request, response, next) {
   // the POST-redirect flow) and res.locals.data (so this render sees it).
   response.locals.data = response.locals.data || {}
   const set = function (key, value) { data[key] = value; response.locals.data[key] = value }
+  const applyingSetupFromQuery = queryHasSetupKeys(request.query)
+
+  // Setup query params are stored by the kit's autoStoreData; map organisation
+  // before size/period derivation so captions and pom-status-period match.
+  if (applyingSetupFromQuery) {
+    applyOrganisationChoice(data)
+    if (data['user-type'] === 'compliance-scheme') {
+      set('reg-role', 'cso')
+    } else if (data['user-type'] === 'producer') {
+      set('reg-role', 'producer')
+    }
+  }
 
   // Remember which reporting period the user started (from ?period= on "Start now").
   // Must use set() so this render's locals see the new value, not the pre-middleware snapshot.
@@ -185,6 +197,11 @@ router.use(function (request, response, next) {
   if (request.query.updated === '1') { data['resub-updated'] = true }
   set('resub-updated', data['resub-updated'] === true)
 
+  // After pom-status-period is set, apply packaging state and reset seen-problem flags.
+  if (applyingSetupFromQuery) {
+    applySetupSideEffects(data)
+  }
+
   next()
 })
 
@@ -236,6 +253,47 @@ function applyReportPackagingState (data, state) {
   }
 }
 
+// Map the setup Organisation choice to the existing user-type used elsewhere,
+// plus organisation-subtype for small vs large producers.
+function applyOrganisationChoice (data) {
+  const organisation = data['organisation']
+  if (organisation === 'compliance-scheme') {
+    data['user-type'] = 'compliance-scheme'
+    data['organisation-subtype'] = null
+  } else if (organisation === 'small-producer') {
+    data['user-type'] = 'producer'
+    data['organisation-subtype'] = 'small'
+  } else if (organisation === 'large-producer') {
+    data['user-type'] = 'producer'
+    data['organisation-subtype'] = 'large'
+  }
+}
+
+// Derived setup effects: organisation mapping, packaging status flags, and
+// resetting packaging upload problems so they show from the start again.
+function applySetupSideEffects (data) {
+  applyOrganisationChoice(data)
+  applyReportPackagingState(data, data['report-packaging-state'])
+  data['pom-seen-catastrophic-error'] = false
+  data['pom-seen-packaging-data-error'] = false
+}
+
+const setupQueryKeys = [
+  'report-packaging-state',
+  'pom-catastrophic-errors',
+  'pom-data-file-errors',
+  'pom-data-file-warnings',
+  'organisation',
+  'user-role',
+  'home-page-variant'
+]
+
+function queryHasSetupKeys (query) {
+  return setupQueryKeys.some(function (key) {
+    return Object.prototype.hasOwnProperty.call(query, key)
+  })
+}
+
 // Setup screen — choose user type. Arriving here seeds the same defaults as
 // Continue with: no submission yet, errors/warnings no, Large producer,
 // Approved person, Minimal — so the rest of the prototype works before the
@@ -273,19 +331,6 @@ router.post('/setup', function (request, response) {
   const organisation = data['organisation']
   const userRole = data['user-role']
 
-  // Map the setup Organisation choice to the existing user-type used elsewhere,
-  // plus organisation-subtype for small vs large producers.
-  if (organisation === 'compliance-scheme') {
-    data['user-type'] = 'compliance-scheme'
-    data['organisation-subtype'] = null
-  } else if (organisation === 'small-producer') {
-    data['user-type'] = 'producer'
-    data['organisation-subtype'] = 'small'
-  } else if (organisation === 'large-producer') {
-    data['user-type'] = 'producer'
-    data['organisation-subtype'] = 'large'
-  }
-
   let hasError = false
   if (isValidationEnabled(request) && !organisation) {
     data['error-user-type'] = true
@@ -303,11 +348,7 @@ router.post('/setup', function (request, response) {
     return response.redirect('/' + version)
   }
 
-  applyReportPackagingState(data, data['report-packaging-state'])
-
-  // Applying setup starts the packaging upload problems from the beginning.
-  data['pom-seen-catastrophic-error'] = false
-  data['pom-seen-packaging-data-error'] = false
+  applySetupSideEffects(data)
 
   return response.redirect('/' + version + homeDashboardPath(data))
 })
