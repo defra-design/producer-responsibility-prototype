@@ -277,10 +277,92 @@
         ]
       }) }}
 
+      <p class="govuk-body">To apply these settings on any page without using this form, add these parameters to any page URL:</p>
+      <div class="govuk-inset-text">
+        <code id="setup-query-string">?report-packaging-state={{ data['report-packaging-state'] or 'deadline-passed' }}&amp;pom-catastrophic-errors={{ data['pom-catastrophic-errors'] or 'no' }}&amp;pom-data-file-errors={{ data['pom-data-file-errors'] or 'no' }}&amp;pom-data-file-warnings={{ data['pom-data-file-warnings'] or 'no' }}&amp;organisation={{ data['organisation'] or 'large-producer' }}&amp;user-role={{ data['user-role'] or 'approved-person' }}&amp;home-page-variant={{ data['home-page-variant'] or 'minimal' }}</code>
+        <p class="govuk-body govuk-!-margin-top-2 govuk-!-margin-bottom-0">
+          <a href="#" class="govuk-link" id="setup-query-copy">Copy to clipboard</a>
+        </p>
+      </div>
+
       {{ govukButton({ text: "Continue" }) }}
 
     </form>
 
   </div>
 </div>
+
+<script>
+  (function () {
+    var setupKeys = [
+      'report-packaging-state',
+      'pom-catastrophic-errors',
+      'pom-data-file-errors',
+      'pom-data-file-warnings',
+      'organisation',
+      'user-role',
+      'home-page-variant'
+    ]
+    var queryEl = document.getElementById('setup-query-string')
+    var copyLink = document.getElementById('setup-query-copy')
+    var form = document.querySelector('form[action="/v1-0-1/setup"]')
+    if (!queryEl || !form) return
+
+    function updateSetupQueryString () {
+      var parts = []
+      setupKeys.forEach(function (name) {
+        var checked = form.querySelector('input[name="' + name + '"]:checked')
+        if (checked) {
+          parts.push(encodeURIComponent(name) + '=' + encodeURIComponent(checked.value))
+        }
+      })
+      queryEl.textContent = parts.length ? '?' + parts.join('&') : ''
+      if (copyLink) {
+        copyLink.textContent = 'Copy to clipboard'
+      }
+    }
+
+    function copySetupQueryString () {
+      var text = queryEl.textContent || ''
+      if (!text) return Promise.resolve(false)
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true }).catch(function () { return false })
+      }
+      var textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.setAttribute('readonly', '')
+      textarea.style.position = 'absolute'
+      textarea.style.left = '-9999px'
+      document.body.appendChild(textarea)
+      textarea.select()
+      var ok = false
+      try {
+        ok = document.execCommand('copy')
+      } catch (e) {
+        ok = false
+      }
+      document.body.removeChild(textarea)
+      return Promise.resolve(ok)
+    }
+
+    form.addEventListener('change', function (event) {
+      if (event.target && setupKeys.indexOf(event.target.name) !== -1) {
+        updateSetupQueryString()
+      }
+    })
+
+    if (copyLink) {
+      copyLink.addEventListener('click', function (event) {
+        event.preventDefault()
+        copySetupQueryString().then(function (ok) {
+          if (ok) {
+            copyLink.textContent = 'Copied'
+          }
+        })
+      })
+    }
+
+    updateSetupQueryString()
+  })()
+</script>
 {% endblock %}
