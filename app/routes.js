@@ -64,6 +64,81 @@ function detectFlowVersion (manifest) {
   return 'other'
 }
 
+// Human labels for setup radios captured in flow manifests (v1-0-1 listing bullets).
+const FLOW_PARAM_LABELS = {
+  'report-packaging-state': {
+    'deadline-passed': 'Deadline passed',
+    'awaiting-submission': 'Awaiting submission',
+    'awaiting-resubmission': 'Awaiting resubmission',
+    'awaiting-payment': 'Awaiting payment',
+    'awaiting-decision': 'Awaiting decision',
+    'rejected-no-resubmit': 'Rejected by regulator (resubmission not required)',
+    'rejected-resubmit': 'Rejected by regulator (resubmission required)',
+    approved: 'Approved by regulator'
+  },
+  organisation: {
+    'small-producer': 'Small producer',
+    'large-producer': 'Large producer',
+    'compliance-scheme': 'Compliance scheme'
+  },
+  'user-type': {
+    producer: 'Producer',
+    'compliance-scheme': 'Compliance scheme'
+  },
+  'user-role': {
+    'basic-team-member': 'Basic team member',
+    'delegated-person': 'Delegated person',
+    'approved-person': 'Approved person'
+  },
+  'home-page-variant': {
+    overdue: 'Overdue home',
+    'happy-path': 'Happy path home',
+    minimal: 'Minimal home',
+    epr: 'EPR home',
+    'epr-2': 'EPR 2 home',
+    'epr-submissions': 'EPR submissions home'
+  },
+  'pom-status': {
+    none: 'No submission yet',
+    accepted: 'Accepted by regulator',
+    rejected: 'Rejected by regulator'
+  }
+}
+
+function parametersFromSetup (setup) {
+  if (!Array.isArray(setup)) return []
+  const labels = []
+  const seen = new Set()
+  setup.forEach(action => {
+    if (!action || typeof action.check !== 'string') return
+    const match = action.check.match(/input\[name=["']([^"']+)["']\]\[value=["']([^"']+)["']\]/)
+    if (!match) return
+    const [, name, value] = match
+    const map = FLOW_PARAM_LABELS[name]
+    if (!map || !Object.prototype.hasOwnProperty.call(map, value)) return
+    const label = map[value]
+    if (!label || seen.has(label)) return
+    seen.add(label)
+    labels.push(label)
+  })
+  return labels
+}
+
+function scenarioParameters (scenario) {
+  const firstStep = Array.isArray(scenario.steps) ? scenario.steps[0] : null
+  return parametersFromSetup(firstStep && firstStep.setup)
+}
+
+function sharedParameters (scenarios) {
+  if (!scenarios.length) return []
+  const first = scenarios[0].parameters || []
+  if (!first.length) return []
+  const shared = first.filter(label =>
+    scenarios.every(scenario => (scenario.parameters || []).includes(label))
+  )
+  return shared
+}
+
 function loadFlows () {
   const flowsDir = path.join(__dirname, 'assets/flows')
   let flows = []
@@ -73,13 +148,19 @@ function loadFlows () {
       .map(f => {
         try {
           const j = JSON.parse(fs.readFileSync(path.join(flowsDir, f), 'utf8'))
+          const scenarios = (j.scenarios || []).map(s => ({
+            name: s.name,
+            steps: (s.steps || []).length,
+            parameters: scenarioParameters(s)
+          }))
           return {
             slug: j.slug || f.replace('.flow.json', ''),
             title: j.title || j.slug || f,
             description: j.description || '',
             date: j.date || '',
             version: detectFlowVersion(j),
-            scenarios: (j.scenarios || []).map(s => ({ name: s.name, steps: (s.steps || []).length }))
+            parameters: sharedParameters(scenarios),
+            scenarios
           }
         } catch (e) { return null }
       })

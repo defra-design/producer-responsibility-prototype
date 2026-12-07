@@ -18,7 +18,7 @@
     <span class="govuk-caption-xl">Service design artefacts</span>
     {% if versionFilter %}
       <h1 class="govuk-heading-xl">Userflow diagrams — {{ versionLabel }}</h1>
-      <p class="govuk-body-l">Journeys for this prototype version. Each scenario is a lane of screenshots, with the clicked button highlighted and an arrow to the next screen.</p>
+      <p class="govuk-body-l">Journeys for this prototype version.</p>
     {% else %}
       <h1 class="govuk-heading-xl">Userflow diagrams</h1>
       <p class="govuk-body-l">Visual walkthroughs of key journeys in the prototype, organised by version. Each scenario is a lane of screenshots, with the clicked button highlighted and an arrow to the next screen. Every page links to the live prototype, and each scenario can be downloaded as a PNG or copied into Mural.</p>
@@ -36,9 +36,20 @@
             <a class="govuk-link" href="/public/flows/{{ flow.slug }}.html">{{ flow.title }}</a>
           </h3>
           {% if flow.description %}<p class="govuk-body govuk-!-margin-bottom-1">{{ flow.description }}</p>{% endif %}
-          <p class="govuk-body-s govuk-!-margin-bottom-4" style="color:#505a5f">
-            {% for s in flow.scenarios %}{{ s.name }} <span style="color:#b1b4b6">({{ s.steps }} screens)</span>{% if not loop.last %} &middot; {% endif %}{% endfor %}{% if flow.date %} &middot; {{ flow.date }}{% endif %}
-          </p>
+          {% if section.id == "v1-0-1" %}
+            {% if flow.parameters.length %}
+              <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-1">
+                {% for param in flow.parameters %}
+                  <li>{{ param }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if flow.date %}<p class="govuk-body-s govuk-!-margin-bottom-4" style="color:#505a5f">{{ flow.date }}</p>{% else %}<div class="govuk-!-margin-bottom-4"></div>{% endif %}
+          {% else %}
+            <p class="govuk-body-s govuk-!-margin-bottom-4" style="color:#505a5f">
+              {% for s in flow.scenarios %}{{ s.name }} <span style="color:#b1b4b6">({{ s.steps }} screens)</span>{% if not loop.last %} &middot; {% endif %}{% endfor %}{% if flow.date %} &middot; {{ flow.date }}{% endif %}
+            </p>
+          {% endif %}
           {% if not loop.last %}<hr class="govuk-section-break govuk-section-break--visible govuk-section-break--m">{% endif %}
         {% endfor %}
         {% if not versionFilter and not loop.last %}
