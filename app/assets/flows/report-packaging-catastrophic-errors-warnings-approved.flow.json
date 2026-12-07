@@ -1,0 +1,222 @@
+{
+  "title": "Report packaging — catastrophic, then errors, then warnings (approved)",
+  "description": "Deadline passed, large producer, approved person, minimal home. First upload fails template checks; re-upload hits data errors; return home and upload again to reach warnings; continue with warnings, confirm accuracy and submit.",
+  "topic": "packaging",
+  "slug": "report-packaging-catastrophic-errors-warnings-approved",
+  "date": "2026-12-07",
+  "tileWidth": 420,
+  "scenarios": [
+    {
+      "group": "Producer",
+      "name": "Catastrophic then data errors then warnings — approver submits",
+      "description": "All three validation toggles on. Template failure, then data errors, then continue with warnings; approved person confirms accuracy and submits.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-1/producer/dashboard-minimal",
+          "label": "Report packaging data",
+          "note": "Minimal home — deadline passed",
+          "maxHeight": 1400,
+          "setup": [
+            { "goto": "/v1-0-1" },
+            { "check": "input[name=\"report-packaging-state\"][value=\"deadline-passed\"]" },
+            { "check": "input[name=\"pom-catastrophic-errors\"][value=\"yes\"]" },
+            { "check": "input[name=\"pom-data-file-errors\"][value=\"yes\"]" },
+            { "check": "input[name=\"pom-data-file-warnings\"][value=\"yes\"]" },
+            { "check": "input[name=\"organisation\"][value=\"large-producer\"]" },
+            { "check": "input[name=\"user-role\"][value=\"approved-person\"]" },
+            { "check": "input[name=\"home-page-variant\"][value=\"minimal\"]" },
+            { "click": "button:has-text(\"Continue\")" }
+          ],
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start",
+              "label": "Report now"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start — Jan to June 2026",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "upload",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "upload",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Choose a CSV and upload",
+          "next": [
+            {
+              "to": "checking-1",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "checking-1",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Automatic — the file is checked",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "template-error",
+              "style": "dashed",
+              "label": "File is invalid"
+            }
+          ]
+        },
+        {
+          "id": "template-error",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-template-error",
+          "label": "Check your packaging file",
+          "note": "Column headings wrong — fix and upload again",
+          "maxHeight": 1300,
+          "next": [
+            {
+              "to": "checking-2",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "checking-2",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Automatic — catastrophic already seen",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "data-error",
+              "style": "dashed",
+              "label": "File has errors"
+            }
+          ]
+        },
+        {
+          "id": "data-error",
+          "url": "/v1-0-1/producer/report-packaging/check-packaging-data-error",
+          "label": "File cannot be uploaded",
+          "note": "Fix errors, then return home and upload again",
+          "maxHeight": 1200,
+          "next": [
+            {
+              "click": "a.govuk-link:has-text(\"Return to Report packaging data\")",
+              "to": "dashboard-2",
+              "label": "Return to Report packaging data"
+            }
+          ]
+        },
+        {
+          "id": "dashboard-2",
+          "url": "/v1-0-1/producer/dashboard-minimal",
+          "label": "Report packaging data",
+          "note": "Upload again after fixing errors",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a[href*=\"/producer/report-packaging/start?period=2027-H1\"]",
+              "to": "start-2",
+              "label": "Report now"
+            }
+          ]
+        },
+        {
+          "id": "start-2",
+          "url": "/v1-0-1/producer/report-packaging/start",
+          "label": "Report packaging data",
+          "note": "Before you start again",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
+              "to": "upload-2",
+              "label": "Start now"
+            }
+          ]
+        },
+        {
+          "id": "upload-2",
+          "url": "/v1-0-1/producer/report-packaging/packaging-report-upload",
+          "label": "Upload packaging data",
+          "note": "Third upload — warnings path",
+          "next": [
+            {
+              "to": "checking-3",
+              "style": "dashed",
+              "label": "Upload"
+            }
+          ]
+        },
+        {
+          "id": "checking-3",
+          "url": "/v1-0-1/producer/report-packaging/checking-packaging-data-file",
+          "label": "Checking packaging data file",
+          "note": "Automatic — template and data errors already seen",
+          "maxHeight": 700,
+          "next": [
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File has warnings"
+            }
+          ]
+        },
+        {
+          "id": "warnings",
+          "url": "/v1-0-1/producer/report-packaging/summary-of-uploads",
+          "label": "Your file has warnings",
+          "note": "Continue with this file",
+          "maxHeight": 1200,
+          "setup": [
+            { "check": "input[name=\"summary-decision\"][value=\"yes\"]" }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Yes — continue"
+            }
+          ]
+        },
+        {
+          "id": "check-answers",
+          "url": "/v1-0-1/producer/report-packaging/check-your-answers",
+          "label": "Check and submit",
+          "note": "Confirm accuracy, then submit to the regulator",
+          "maxHeight": 1600,
+          "setup": [
+            { "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]" }
+          ],
+          "next": [
+            {
+              "click": "button:has-text(\"Submit packaging data\")",
+              "to": "confirmation",
+              "label": "Submit packaging data"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/v1-0-1/producer/report-packaging/upload-success",
+          "label": "Packaging report submitted",
+          "note": "Confirmation — return to Report packaging data",
+          "maxHeight": 1200,
+          "next": []
+        }
+      ]
+    }
+  ]
+}
