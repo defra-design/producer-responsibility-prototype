@@ -1,6 +1,7 @@
 {% extends "layouts/form.html" %}
+{% from "components/heading/macro.njk" import appHeading %}
 {% set showBackLink = false %}
-{% set heading = "Checking packaging data file" %}
+{% set headingMode = "none" %}
 {% set caption = data['pom-caption'] %}
 
 {% block pageTitle %}
@@ -15,14 +16,20 @@
 {% endblock %}
 
 {% block formContent %}
-    <p class="govuk-body">This will take a few seconds.</p>
+  {# Home Office CSS spinner: https://design.homeoffice.gov.uk/design-system/components?name=Loading+spinner #}
+  <div class="hods-loading-spinner" role="status">
+    {{ appHeading({
+      text: "Checking your file",
+      caption: caption,
+      size: "l"
+    }) }}
+    <p class="govuk-body">This usually takes a few seconds.</p>
     <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
-    <p>
-      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
-    </p>
-    {% if pomRedirect !== false %}
-    <span id="loading-redirect" data-next="{{ pomNextPath }}" data-delay="1200" hidden></span>
-    {% endif %}
+    <div class="hods-loading-spinner__spinner"></div>
+  </div>
+  {% if pomRedirect !== false %}
+  <span id="loading-redirect" data-next="{{ pomNextPath }}" data-delay="1200" hidden></span>
+  {% endif %}
 {% endblock %}
 
 {% block formButton %}{% endblock %}
