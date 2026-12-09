@@ -3,7 +3,7 @@
 {% set heading = "Check and submit" %}
 {% set caption = data['pom-caption'] %}
 {% set formAction = "/v1-0-1/producer/report-packaging/check-your-answers-answer" %}
-{% set buttonText = "Submit" %}
+{% set buttonText = "Confirm and submit" %}
 
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
@@ -33,7 +33,7 @@
   {% set warningsDetails %}
 {{ govukDetails({
   summaryText: "What warnings mean",
-  text: "Warnings show values that might be wrong but do not stop you submitting the file.",
+  text: "Warnings show figures that look unusual. You can still submit your file.",
   classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
 }) }}
   {% endset %}
@@ -146,7 +146,7 @@
     {{ govukButton({
       text: buttonText,
       preventDoubleClick: true,
-      type: "submit"
+      type: "Confirm and submit"
     }) }}
   {% endif %}
 {% endblock %}
