@@ -157,12 +157,12 @@ router.use(function (request, response, next) {
   // Period wording used in the start-page heading. Journey captions repeat it
   // exactly (no half-year code). Same fallback chain as the start page.
   const pomPeriodLabels = {
-    '2027-H1': 'Jan to June 2026',
-    '2027-H2': 'July to Dec 2026',
-    '2026-H1': 'Jan to June 2025',
-    '2026-H2': 'July to Dec 2025',
-    '2026-P0': 'Jan to Dec 2026',
-    '2025-P0': 'Jan to Dec 2025'
+    '2027-H1': 'January to June (H1) 2026',
+    '2027-H2': 'July to December (H2) 2026',
+    '2026-H1': 'January to June (H1) 2025',
+    '2026-H2': 'July to December (H2) 2025',
+    '2026-P0': 'January to December (P0) 2026',
+    '2025-P0': 'January to December (P0) 2025'
   }
   const pomPeriod = data['period'] || data['report-period'] || data['pom-status-period'] || '2027-H1'
   const pomPeriodLabel = pomPeriodLabels[pomPeriod] || pomPeriod
