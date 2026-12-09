@@ -141,26 +141,34 @@ body[data-zoom="overview"] .fp{display:none}
 .swc.focused{opacity:1}
 
 /* ─── CHIPS ────────────────────────── */
-.chips{display:flex;flex-wrap:wrap;gap:4px}
-.chip{display:inline-block;font-size:12px;padding:5px 9px;border-radius:3px;line-height:1.4;font-weight:500}
-.c-sp {background:#dcfce7;color:#14532d;border-left:3px solid #16a34a}
-.c-lp {background:#dbeafe;color:#1e3a5f;border-left:3px solid #1d70b8}
-.c-cs {background:#ede9fe;color:#3b0764;border-left:3px solid #7c3aed}
-.c-pk {background:#fff7ed;color:#7c2d12;border-left:3px solid #c05621}
-.c-reg{background:#fef9c3;color:#713f12;border-left:3px solid #d97706}
-.c-all{background:#dbeafe;color:#1e3a5f}
-.c-pain{background:#fee2e2;color:#3b0000;border-left:3px solid #dc2626}
-.c-gap {background:#fee2e2;color:#3b0000;font-weight:700;border-left:3px solid #dc2626}
-.c-opp {background:#dcfce7;color:#14532d;border-left:3px solid #16a34a}
-.c-sys {background:#e2e8f0;color:#0f172a;border:0.5px solid #64748b;font-weight:500}
-.c-data{background:#ede9fe;color:#2e1065;border:0.5px solid #7c3aed}
-.c-mot {background:#fef3c7;color:#78350f;border-left:3px solid #d97706;font-style:italic}
-.c-na  {background:#f3f4f6;color:#9ca3af;border:1px dashed #d1d5db;font-style:italic}
-.c-div {background:#e8edf5;color:#374151;font-size:11px;font-weight:700;width:100%;text-align:left;letter-spacing:0.02em}
-.c-auto{background:#cffafe;color:#155e75;border-left:3px solid #0e7490}
-.c-new {background:#f0fdf4;color:#14532d;border-left:3px solid #22c55e;font-weight:600}
+.chips{display:flex;flex-direction:column;gap:5px}
+.chip{display:block;font-size:13px;padding:7px 10px;border-radius:3px;line-height:1.45;font-weight:400;background:#fff;color:#0b0c0c;border:1px solid rgba(0,0,0,0.06);border-left:3px solid var(--edge,#9ca3af);user-select:text}
+/* tile edge colour = swimlane; actor chips override it */
+.sw-producer{--edge:#d97706}
+.sw-frontstage{--edge:#1d70b8}
+.sw-backstage{--edge:#6b7280}
+.sw-packuk{--edge:#c05621}
+.sw-regulator{--edge:#d4351c}
+.sw-pain{--edge:#7f1d1d}
+.sw-opp{--edge:#16a34a}
+.c-sp{border-left-color:#16a34a}
+.c-lp{border-left-color:#1d70b8}
+.c-cs{border-left-color:#7c3aed}
+.c-pk{border-left-color:#c05621}
+.c-reg{border-left-color:#d4351c}
+.c-all{}
+.c-sys{}
+.c-data{border-left-color:#7c3aed}
+.c-pain{color:#7f1d1d;border-left-color:#7f1d1d}
+.c-gap{background:#fef0e7;border-left-color:#f47738;font-weight:600}
+.c-opp{border-left-color:#16a34a}
+.c-mot{font-style:italic;border-left-color:#d97706}
+.c-na{background:#f3f4f6;color:#64748b;font-style:italic;border:1px dashed #d1d5db}
+.c-div{background:none;border:0;border-radius:0;padding:8px 0 2px;color:#374151;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+.c-auto{border-left-color:#0e7490}
+.c-new{border-left-color:#22c55e;font-weight:600}
 .actor-chip-dim{opacity:0.12;pointer-events:none}
-.act-n{display:inline-block;font-size:10px;font-weight:700;background:rgba(0,0,0,0.07);color:#374151;border-radius:3px;padding:1px 4px;margin-right:3px;vertical-align:middle}
+.act-n{display:inline-block;font-size:11px;font-weight:700;background:rgba(0,0,0,0.07);color:#374151;border-radius:2px;padding:1px 6px;margin-right:7px;vertical-align:1px;white-space:nowrap}
 .lov-txt{font-size:11px;color:#450a0a;line-height:1.5}
 
 /* ─── SWIMLANE TINTS ────────────────────────── */
@@ -236,6 +244,10 @@ body.pain-hidden .chip.c-gap{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ─── ACTIVITY DRAWER ────────────────────────── */
+.sw .chip:not(.c-div){cursor:pointer}
+.sw .chip:not(.c-div):hover{filter:brightness(0.97);box-shadow:0 1px 5px rgba(15,23,42,0.16)}
+.sw .chip:not(.c-div):focus-visible{outline:3px solid #ffdd00;outline-offset:0}
+.bpd-detail{font-size:13px;line-height:1.55;color:#0b0c0c;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #1d70b8;border-radius:3px;padding:10px 12px}
 .sw-producer .chip:not(.c-div){cursor:pointer}
 .sw-producer .chip:not(.c-div):hover{filter:brightness(0.97);box-shadow:0 1px 5px rgba(15,23,42,0.16)}
 .bpd-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.45);opacity:0;visibility:hidden;transition:opacity .18s;z-index:500}
@@ -343,14 +355,14 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         </div>
         <div class="fg" id="lg">
           <span class="fgl">Swimlanes <span class="fgh">show / hide rows</span></span>
-          <button class="pill lp on"  data-t=".sw-storyboard" onclick="togLane('.sw-storyboard',this)">Storyboard</button>
+          <button class="pill lp"     data-t=".sw-storyboard" onclick="togLane('.sw-storyboard',this)">Storyboard</button>
           <button class="pill lp on"  data-t=".sw-producer"   onclick="togLane('.sw-producer',this)">Producer</button>
           <button class="pill lp on"  data-t=".sw-frontstage" onclick="togLane('.sw-frontstage',this)">What the producer sees</button>
           <button class="pill lp on"  data-t=".sw-backstage"  onclick="togLane('.sw-backstage',this)">Backstage</button>
           <button class="pill lp on"  data-t=".sw-packuk"     onclick="togLane('.sw-packuk',this)">PackUK</button>
           <button class="pill lp on"  data-t=".sw-regulator"  onclick="togLane('.sw-regulator',this)">Regulator</button>
           <button class="pill lp"     data-t=".sw-pain"       onclick="togLane('.sw-pain',this)">Pain points</button>
-          <button class="pill lp on"  data-t=".sw-opp"        onclick="togLane('.sw-opp',this)">Opportunities</button>
+          <button class="pill lp"     data-t=".sw-opp"        onclick="togLane('.sw-opp',this)">Opportunities</button>
         </div>
       </div>
     </div>
@@ -491,12 +503,12 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-div">Account creation — bespoke Azure authentication</span>
         <span class="chip c-all"><span class="act-n">2.1</span>Create an account (email verification and sign in)</span>
         <span class="chip c-div">Enrolment — EPR service (RPD)</span>
-        <span class="chip c-all"><span class="act-n">2.2</span>Provide organisation details (pre-filled from Companies House)</span>
-        <span class="chip c-all"><span class="act-n">2.3</span>Provide personal details, including the approved person — triggers regulator approval</span>
+        <span class="chip c-all" data-full="Provide organisation details (pre-filled from Companies House)"><span class="act-n">2.2</span>Provide organisation details</span>
+        <span class="chip c-all" data-full="Provide personal details, including the approved person — triggers regulator approval"><span class="act-n">2.3</span>Provide personal details (approved person)</span>
         <span class="chip c-all"><span class="act-n">2.4</span>Check details and declaration</span>
         <span class="chip c-all"><span class="act-n">2.5</span>Use of compliance scheme</span>
         <span class="chip c-all"><span class="act-n">2.6</span>Reach the producer dashboard (Account home)</span>
-        <span class="chip c-gap">No registration fee at this stage — paid after registration data is submitted</span>
+        <span class="chip c-gap" data-full="No registration fee at this stage — paid after registration data is submitted">No registration fee at this stage</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-div">Delegation</span>
@@ -516,39 +528,40 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-all"><span class="act-n">3.12</span>Use subsidiary IDs in registration and packaging data files</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-div">Assumed order: registration data → fee payment → POM data. In practice the registration and POM submissions can be done together or separately (only ~50% submit both together). <strong>CSV upload only</strong> — no web form and no pre-filled data. Subsidiaries are set up beforehand in Manage account (Stage 03)</span>
-        <span class="chip c-div">1 · Registration data</span>
-        <span class="chip c-all"><span class="act-n">4a.1</span>Upload CSV files (up to 3: organisation, activities, materials)</span>
+        <span class="chip c-div">1 · Submit registration data</span>
+        <span class="chip c-all" data-full="Upload CSV files (up to 3: organisation, activities, materials)"><span class="act-n">4a.1</span>Upload CSV files</span>
         <span class="chip c-all"><span class="act-n">4a.2</span>Declare, submit and wait</span>
-        <span class="chip c-div">2 · Fee payment</span>
+        <span class="chip c-div">2 · View registration fee and pay</span>
         <span class="chip c-all"><span class="act-n">4b.1</span>View fee</span>
         <span class="chip c-lp"><span class="act-n">4b.2</span>Pay the fee via GOV.UK Pay (EA) or Stripe (devolved)</span>
-        <span class="chip c-all"><span class="act-n">4b.3</span>On payment, the application enters the regulator review queue</span>
-        <span class="chip c-all"><span class="act-n">4b.4</span>Await regulator review; check dashboard status (Registered / Action required)</span>
-        <span class="chip c-all"><span class="act-n">4b.5</span>Appear on public register on approval</span>
-        <span class="chip c-lp"><span class="act-n">4b.6</span>PackUK notified on approval</span>
-        <span class="chip c-gap">Poor validation and no pre-filled data drive repeated back-and-forth with regulators</span>
-        <span class="chip c-div">3 · Packaging (POM) data submission (H1 — January; H2 — October)</span>
-        <span class="chip c-all"><span class="act-n">4c.1</span>Upload packaging data</span>
-        <span class="chip c-all"><span class="act-n">4c.2</span>Submit packaging data</span>
-        <span class="chip c-all"><span class="act-n">4c.3</span>Resubmit rejected submission</span>
-        <span class="chip c-all"><span class="act-n">4c.4</span>View accepted submission</span>
-        <span class="chip c-all"><span class="act-n">4c.5</span>View submission history</span>
+        <span class="chip c-div">3 · Submit registration application</span>
+        <span class="chip c-all"><span class="act-n">4c.1</span>Submit registration application</span>
+        <span class="chip c-all" data-full="Once the registration fee is paid and the application is submitted, it enters the regulator review queue"><span class="act-n">4c.2</span>Application enters regulator review queue</span>
+        <span class="chip c-all" data-full="Await regulator review; check dashboard status (Registered / Action required)"><span class="act-n">4c.3</span>Await regulator review; check status</span>
+        <span class="chip c-all"><span class="act-n">4c.4</span>Appear on public register on approval</span>
+        <span class="chip c-lp"><span class="act-n">4c.5</span>PackUK notified on approval</span>
+        <span class="chip c-gap" data-full="Poor validation and no pre-filled data drive repeated back-and-forth with regulators">Poor validation drives back-and-forth</span>
+        <span class="chip c-div">4 · Packaging (POM) data submission (H1 — January; H2 — October)</span>
+        <span class="chip c-all"><span class="act-n">4d.1</span>Upload packaging data</span>
+        <span class="chip c-all"><span class="act-n">4d.2</span>Submit packaging data</span>
+        <span class="chip c-all"><span class="act-n">4d.3</span>Resubmit rejected submission</span>
+        <span class="chip c-all"><span class="act-n">4d.4</span>View accepted submission</span>
+        <span class="chip c-all"><span class="act-n">4d.5</span>View submission history</span>
         <span class="chip c-sp">Small producer: data submission only</span>
-        <span class="chip c-cs"><span class="act-n">4c.6</span>CSO submits POM data for all members via API or bulk upload; maintains member list and joiner / leaver records</span>
+        <span class="chip c-cs" data-full="CSO submits POM data for all members via API or bulk upload; maintains member list and joiner / leaver records"><span class="act-n">4d.6</span>CSO submits POM data for all members</span>
         <span class="chip c-div">Both routes</span>
-        <span class="chip c-all"><span class="act-n">4.9</span>Organisational and data-driven MYC (mid-year change) submissions — business details, packaging data or scheme membership</span>
+        <span class="chip c-all" data-full="Organisational and data-driven MYC (mid-year change) submissions — business details, packaging data or scheme membership"><span class="act-n">4.9</span>Submit mid-year change (MYC) data</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">No PRN obligation</span>
         <span class="chip c-lp"><span class="act-n">5.1</span>View recycling obligations in RPD</span>
-        <span class="chip c-lp"><span class="act-n">5.2</span>Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)</span>
+        <span class="chip c-lp" data-full="Browse PRN/PERN availability on marketplaces (t2e, Clarity, Valpak, Ecosurety)"><span class="act-n">5.2</span>Browse PRN/PERN marketplaces</span>
         <span class="chip c-lp"><span class="act-n">5.3</span>Acquire PRN/PERNs from accredited reprocessors / exporters</span>
-        <span class="chip c-lp"><span class="act-n">5.4</span>Accept or reject the PRNs/PERNs issued to you in RPD — bulk select, check selection, confirm</span>
-        <span class="chip c-lp"><span class="act-n">5.5</span>Track progress by material (incl. glass re-melt minimum of 76%); status Met / Not met / No data yet</span>
+        <span class="chip c-lp" data-full="Accept or reject the PRNs/PERNs issued to you in RPD — bulk select, check selection, confirm"><span class="act-n">5.4</span>Accept or reject PRNs/PERNs in RPD</span>
+        <span class="chip c-lp" data-full="Track progress by material (incl. glass re-melt minimum of 76%); status Met / Not met / No data yet"><span class="act-n">5.5</span>Track progress by material</span>
         <span class="chip c-lp"><span class="act-n">5.6</span>Submit the certificate of compliance</span>
-        <span class="chip c-cs">CSO acquires PRN/PERNs on behalf of members, accepts them in RPD and submits the <strong>statement of compliance</strong></span>
-        <span class="chip c-gap">Next year's obligations are not calculated until this year's POM data is accepted</span>
+        <span class="chip c-cs" data-full="CSO acquires PRN/PERNs on behalf of members, accepts them in RPD and submits the &lt;strong&gt;statement of compliance&lt;/strong&gt;">CSO acquires and accepts PRNs for members</span>
+        <span class="chip c-gap" data-full="Next year&#x27;s obligations are not calculated until this year&#x27;s POM data is accepted">Next year's obligations wait on POM acceptance</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sp">Not liable for disposal fees</span>
@@ -561,9 +574,9 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-all"><span class="act-n">7.1</span>Monitor compliance status: Pending / Compliant / At Risk</span>
-        <span class="chip c-all"><span class="act-n">7.2</span>Respond to audit requests; supply supporting documents if needed</span>
+        <span class="chip c-all" data-full="Respond to audit requests; supply supporting documents if needed"><span class="act-n">7.2</span>Respond to audit requests</span>
         <span class="chip c-all"><span class="act-n">7.3</span>Receive notification when compliance confirmed</span>
-        <span class="chip c-all"><span class="act-n">7.4</span>Regulator reviews the submitted Certificate / Statement of Compliance and confirms status</span>
+        <span class="chip c-all" data-full="Regulator reviews the submitted Certificate / Statement of Compliance and confirms status"><span class="act-n">7.4</span>Regulator reviews submitted certificate</span>
         <span class="chip c-all"><span class="act-n">7.5</span>Download the submitted certificate (PDF)</span>
         <span class="chip c-lp"><span class="act-n">7.6</span>Respond to enforcement notice if non-compliant</span>
         <span class="chip c-all"><span class="act-n">7.7</span>Retain PRN receipts, certificates and audit records</span>
@@ -582,11 +595,11 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-all">Clear result: small / large producer / exempt</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Producer dashboard (Account home) — Registration, Report org details, Packaging data, recycling obligations</span>
+        <span class="chip c-sys" data-full="Producer dashboard (Account home) — Registration, Report org details, Packaging data, recycling obligations">Producer dashboard (Account home)</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Invitation email — the new member creates their own account (Azure: email verification &amp; sign in) and adds personal details</span>
-        <span class="chip c-sys">Subsidiary file upload — validation page, then a downloadable warnings report (CSV)</span>
+        <span class="chip c-sys" data-full="Invitation email — the new member creates their own account (Azure: email verification &amp;amp; sign in) and adds personal details">Invitation email to new member</span>
+        <span class="chip c-sys" data-full="Subsidiary file upload — validation page, then a downloadable warnings report (CSV)">Subsidiary file upload and warnings report</span>
       </div><ul class="flow-list"><li><a class="flow-link" href="/public/flows/subsidiaries-manage.html" target="_blank" rel="noopener">Subsidiaries<span class="vh"> (opens in a new tab)</span> ↗</a></li></ul></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">'Check Your Answers' page — error rows highlighted</span>
@@ -597,13 +610,13 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div><ul class="flow-list"><li><a class="flow-link" href="/public/flows/cso-small-producer-registration.html" target="_blank" rel="noopener">CSO – Register your members<span class="vh"> (opens in a new tab)</span> ↗</a></li><li><a class="flow-link" href="/public/flows/registration-submit-data-team.html" target="_blank" rel="noopener">Registration<span class="vh"> (opens in a new tab)</span> ↗</a></li><li><a class="flow-link" href="/public/flows/report-packaging-csv-upload.html" target="_blank" rel="noopener">Report packaging data<span class="vh"> (opens in a new tab)</span> ↗</a></li><li><a class="flow-link" href="/public/flows/myc-pom-resubmission.html" target="_blank" rel="noopener">Mid-year change: resubmit packaging data (POM)<span class="vh"> (opens in a new tab)</span> ↗</a></li></ul></div>
       
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Previous years — record page only (certificates processed outside the service are not shown)</span>
+        <span class="chip c-sys" data-full="Previous years — record page only (certificates processed outside the service are not shown)">Previous years: record page only</span>
       </div><ul class="flow-list"><li><a class="flow-link" href="/public/flows/obligations-manage.html" target="_blank" rel="noopener">Manage your recycling obligations<span class="vh"> (opens in a new tab)</span> ↗</a></li></ul></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">PackUK producer portal — invoice and payment progress</span>
         <span class="chip c-sys">Notice of Liability (NoL) — fee breakdown screen</span>
         <span class="chip c-sys">Notice of Obligation (NoO) — recycling obligation document</span>
-        <span class="chip c-sys">Compliance Scheme Portal — group invoices, member reconciliation</span>
+        <span class="chip c-sys" data-full="Compliance Scheme Portal — group invoices, member reconciliation">Compliance Scheme Portal</span>
         <span class="chip c-sys">Finance dashboard: fees owed / paid</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -634,14 +647,14 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <div class="swl"><span class="swl-t">Behind the scenes</span><span class="swl-s">Processing invisible to producers</span></div>
     <div class="swb v-asis">
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Defra/EA policy team maintain eligibility thresholds on GOV.UK</span>
+        <span class="chip c-sys" data-full="Defra/EA policy team maintain eligibility thresholds on GOV.UK">Policy team maintains eligibility thresholds</span>
         <span class="chip c-sys">Industry bodies (INCPEN, WRAP) disseminate rules to members</span>
         <span class="chip c-data">Threshold rules: £1m/£2m turnover; 25t/50t packaging</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Bespoke Azure authentication handles account, email verification and sign-in; enrolment collected in the EPR service (RPD) (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)</span>
-        <span class="chip c-sys">Companies House API pre-populates org details; golden record assembled against the CRN</span>
-        <span class="chip c-sys">Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography</span>
+        <span class="chip c-sys" data-full="Bespoke Azure authentication handles account, email verification and sign-in; enrolment collected in the EPR service (RPD) (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)">Azure authentication; enrolment in RPD</span>
+        <span class="chip c-sys" data-full="Companies House API pre-populates org details; golden record assembled against the CRN">Companies House pre-populates org details</span>
+        <span class="chip c-sys" data-full="Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography">Application routed to regulator by geography</span>
         <span class="chip c-sys">Statutory timeframe tracking begins on receipt</span>
         <span class="chip c-sys">Regulator review queue populated</span>
       
@@ -649,61 +662,61 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-sys">System: GOV.UK Notify — confirmation emails</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">Role model applied — Director, Delegate, Admin, Basic User; permissions determine what each person can do</span>
-        <span class="chip c-sys">Invitation issued and tracked; the new member's account is provisioned via bespoke Azure authentication on acceptance</span>
-        <span class="chip c-sys">Delegated-person application routed to the correct regulator (EA / SEPA / NRW / NIEA) for approval</span>
-        <span class="chip c-sys">Organisation and personal-detail changes written back to the account record</span>
-        <span class="chip c-sys">Subsidiary Companies House number looked up and matched against Companies House</span>
-        <span class="chip c-sys">Subsidiary file validated; subsidiary IDs created and linked to the parent organisation ID; problems written to a downloadable warnings report</span>
+        <span class="chip c-sys" data-full="Role model applied — Director, Delegate, Admin, Basic User; permissions determine what each person can do">Role model applied</span>
+        <span class="chip c-sys" data-full="Invitation issued and tracked; the new member&#x27;s account is provisioned via bespoke Azure authentication on acceptance">Invitation issued; account provisioned</span>
+        <span class="chip c-sys" data-full="Delegated-person application routed to the correct regulator (EA / SEPA / NRW / NIEA) for approval">Delegated-person application routed to regulator</span>
+        <span class="chip c-sys" data-full="Organisation and personal-detail changes written back to the account record">Account changes written back to record</span>
+        <span class="chip c-sys" data-full="Subsidiary Companies House number looked up and matched against Companies House">Subsidiary matched to Companies House</span>
+        <span class="chip c-sys" data-full="Subsidiary file validated; subsidiary IDs created and linked to the parent organisation ID; problems written to a downloadable warnings report">Subsidiary file validated; IDs created</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">Antivirus scans applied to uploaded CSVs before processing</span>
         <span class="chip c-sys">RPD parses CSV immediately on upload</span>
-        <span class="chip c-sys">Validation engine runs rules: material totals, weight constraints, taxonomy match</span>
+        <span class="chip c-sys" data-full="Validation engine runs rules: material totals, weight constraints, taxonomy match">Validation engine runs CSV rules</span>
         <span class="chip c-sys">Row-level error reports generated (Code 89/99 errors common)</span>
-        <span class="chip c-sys">Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography</span>
+        <span class="chip c-sys" data-full="Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography">Application routed to regulator by geography</span>
         <span class="chip c-sys">Companies House API cross-check on org details</span>
         <span class="chip c-sys">Defra Policy Rules Engine applies registration + fee logic</span>
-        <span class="chip c-sys">Statutory timeframe tracking begins on receipt; regulator review queue populated</span>
+        <span class="chip c-sys" data-full="Statutory timeframe tracking begins on receipt; regulator review queue populated">Statutory timer starts; review queue populated</span>
         <span class="chip c-sys">PackUK Data Warehouse stores validated registration data</span>
         <span class="chip c-sys">Registration number auto-assigned on approval</span>
-        <span class="chip c-sys">MYC events flagged as ObligationChange / LiabilityChange / CombinedChange; sent to PayCal for recalculation</span>
-        <span class="chip c-gap">RPD and PowerBI are separate — no integrated analytical view; no single producer view, so regulators rebuild one in spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">Grey-IT stack runs the real casework — EA "Raw data dump", NIEA "Master spreadsheet", FAME cross-check, Resubmission Checkers, overwritten data with no audit trail<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-sys" data-full="MYC events flagged as ObligationChange / LiabilityChange / CombinedChange; sent to PayCal for recalculation">MYC events flagged and sent to PayCal</span>
+        <span class="chip c-gap" data-full="RPD and PowerBI are separate — no integrated analytical view; no single producer view, so regulators rebuild one in spreadsheets">RPD and PowerBI are separate<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="Grey-IT stack runs the real casework — EA &quot;Raw data dump&quot;, NIEA &quot;Master spreadsheet&quot;, FAME cross-check, Resubmission Checkers, overwritten data with no audit trail">Grey-IT stack runs the real casework<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       
-        <span class="chip c-sys">System: Regulator portals (EA, SEPA, NRW, NIEA) — review and approval</span>
+        <span class="chip c-sys" data-full="System: Regulator portals (EA, SEPA, NRW, NIEA) — review and approval">System: Regulator portals</span>
         <span class="chip c-sys">System: Helpdesk / CRM (e.g. Zendesk)</span>
         <span class="chip c-sys">System: Data Lake &amp; PowerBI — analytics and reporting</span>
       </div></div>
       <div class="swc"><div class="chips">
- <span class="chip c-sys">Accredited reprocessors/exporters (AATF/AE) issue PRNs/PERNs via RREPW</span>
-        <span class="chip c-sys">PRN issued to the producer; linked to tonnage and material type</span>
-        <span class="chip c-sys">RPD obligations calculation — from accepted H1/H2 POM data; acceptance allocates PRN/PERN tonnage to a year</span>
-        <span class="chip c-sys">Compliance declaration due by 31 January following the obligation year</span>
+ <span class="chip c-sys" data-full="Accredited reprocessors/exporters (AATF/AE) issue PRNs/PERNs via RREPW">Reprocessors and exporters issue PRNs/PERNs</span>
+        <span class="chip c-sys" data-full="PRN issued to the producer; linked to tonnage and material type">PRN issued and linked to tonnage</span>
+        <span class="chip c-sys" data-full="RPD obligations calculation — from accepted H1/H2 POM data; acceptance allocates PRN/PERN tonnage to a year">RPD calculates obligations from POM data</span>
+        <span class="chip c-sys" data-full="Compliance declaration due by 31 January following the obligation year">Compliance declaration due 31 January</span>
 
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-sys">PayCal calculates obligations using DEFRA modulated fee tables (admin + disposal)</span>
-        <span class="chip c-sys">PayCal recalculates LAPCAP disposal fees and modulated fee adjustments (from 2026)</span>
+        <span class="chip c-sys" data-full="PayCal calculates obligations using DEFRA modulated fee tables (admin + disposal)">PayCal calculates obligations</span>
+        <span class="chip c-sys" data-full="PayCal recalculates LAPCAP disposal fees and modulated fee adjustments (from 2026)">PayCal recalculates LAPCAP and modulated fees</span>
         <span class="chip c-sys">Payment received via GOV.UK Pay</span>
-        <span class="chip c-sys">FSS / LAPS issue LA invoices and record payments from grant pool</span>
+        <span class="chip c-sys" data-full="FSS / LAPS issue LA invoices and record payments from grant pool">FSS / LAPS issue LA invoices</span>
         <span class="chip c-sys">Funds distributed to local authorities via LAPS/FSS</span>
         <span class="chip c-sys">DEFRA Finance reconciles national payment records</span>
-        <span class="chip c-gap">RPD has no connection to FSS — the only system that logs BACS payments (the majority channel). Regulator manually cross-checks BACS in a separate finance spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">Refunds tracked in a "PR Refunds 2026" spreadsheet (Company · Fee Type · Date refund requested · Cheque/BACS · Receipt · Refund amount · Date refund issued) — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">Linking a BACS payment to the right producer is hard when the producer's reference is missing or wrong — manual sifting through the FSS list<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="RPD has no connection to FSS — the only system that logs BACS payments (the majority channel). Regulator manually cross-checks BACS in a separate finance spreadsheet">RPD not connected to FSS (BACS)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="Refunds tracked in a &quot;PR Refunds 2026&quot; spreadsheet (Company · Fee Type · Date refund requested · Cheque/BACS · Receipt · Refund amount · Date refund issued) — no in-RPD refund workflow">Refunds tracked in a spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="Linking a BACS payment to the right producer is hard when the producer&#x27;s reference is missing or wrong — manual sifting through the FSS list">BACS payments hard to link to producer<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
              
-        <span class="chip c-sys">System: PackUK Platform — generates NoL / NoO; reconciles national data</span>
+        <span class="chip c-sys" data-full="System: PackUK Platform — generates NoL / NoO; reconciles national data">System: PackUK Platform (NoL / NoO)</span>
         <span class="chip c-sys">System: Helpdesk systems (ServiceNow, Zendesk)</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys">Compliance status calculated from fee payment + PRN evidence</span>
         <span class="chip c-sys">Status updated to Compliant when all evidence accepted</span>
         <span class="chip c-sys">Enforcement queue managed by EA case management</span>
-        <span class="chip c-gap">RPD removes all data (except "pending" states) from view after 6 months — historical compliance comparison only possible from SharePoint-stored data dumps<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based calculations, H1/H2 comparisons, cross-data checks — outside RPD<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">NIEA case workers each own "their" producers — small regulator, individual producer-profile spreadsheets alongside shared sheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-gap">No 1-to-1 correlation between process and spreadsheet — modular mix-and-match depending on whether the task is registration data, packaging data, allocations or resubmission<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="RPD removes all data (except &quot;pending&quot; states) from view after 6 months — historical compliance comparison only possible from SharePoint-stored data dumps">RPD hides data after 6 months<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based calculations, H1/H2 comparisons, cross-data checks — outside RPD">EA audits in bespoke PowerBI reports<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="NIEA case workers each own &quot;their&quot; producers — small regulator, individual producer-profile spreadsheets alongside shared sheets">NIEA case workers own their producers<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-gap" data-full="No 1-to-1 correlation between process and spreadsheet — modular mix-and-match depending on whether the task is registration data, packaging data, allocations or resubmission">Spreadsheets don't map to process steps<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       
         <span class="chip c-sys">System: Regulator case management (SmartView)</span>
         <span class="chip c-sys">System: Compliance monitoring dashboard</span>
@@ -717,7 +730,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <div class="swb v-asis">
       <div class="swc"><div class="chips">
         <span class="chip c-pk">Maintains eligibility guidance and helpdesk</span>
-        <span class="chip c-pk">Clarifies packaging activity definitions for borderline cases</span>
+        <span class="chip c-pk" data-full="Clarifies packaging activity definitions for borderline cases">Clarifies packaging activity definitions</span>
         <span class="chip c-pk">Provides threshold guidance (borderline turnover/tonnage)</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -725,32 +738,32 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-pk">Helps compliance schemes link to producer clients</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-na">PackUK not directly involved — account roles and delegated persons are managed in the account and approved by the regulator</span>
+        <span class="chip c-na" data-full="PackUK not directly involved — account roles and delegated persons are managed in the account and approved by the regulator">PackUK not directly involved</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-pk">Updates internal system with producer registration details</span>
         <span class="chip c-pk">Issues deadline reminders to non-compliant producers</span>
         <span class="chip c-pk">Supports producers with CSV formatting errors</span>
         <span class="chip c-pk">Flags data anomalies to regulator</span>
-        <span class="chip c-pk">Determines full-year liability owner for MYC events (Reg 46 / Sch 9)</span>
-        <span class="chip c-pk">On the regulator's signal that disposal fee liability is triggered (LP), initiates fee calculation workflow for new registrant</span>
+        <span class="chip c-pk" data-full="Determines full-year liability owner for MYC events (Reg 46 / Sch 9)">Determines MYC full-year liability owner</span>
+        <span class="chip c-pk" data-full="On the regulator&#x27;s signal that disposal fee liability is triggered (LP), initiates fee calculation workflow for new registrant">Initiates fee calculation for new registrant</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-pk">Performs administrative check of PRN evidence completeness</span>
         <span class="chip c-pk">Verifies PRN tonnage matches obligation for scheme members</span>
-        <span class="chip c-pk">Passes the evidence check result to the regulator for their review of the submitted certificate</span>
+        <span class="chip c-pk" data-full="Passes the evidence check result to the regulator for their review of the submitted certificate">Passes evidence check result to regulator</span>
       </div></div>
             <div class="swc"><div class="chips">
-        <span class="chip c-pk">Triggers PayCal calculation engine after data submission deadline</span>
-        <span class="chip c-pk">Issues Notice of Liability (NoL) and Notice of Obligation (NoO) to each obligated producer</span>
-        <span class="chip c-pain">NoL / NoO and deadline reminders go out as one-off emails and letters, issued per regulator with no unified send record and no producer channel preference — the same producer can be contacted separately by each regime</span>
+        <span class="chip c-pk" data-full="Triggers PayCal calculation engine after data submission deadline">Triggers PayCal after submission deadline</span>
+        <span class="chip c-pk" data-full="Issues Notice of Liability (NoL) and Notice of Obligation (NoO) to each obligated producer">Issues NoL and NoO to producers</span>
+        <span class="chip c-pain" data-full="NoL / NoO and deadline reminders go out as one-off emails and letters, issued per regulator with no unified send record and no producer channel preference — the same producer can be contacted separately by each regime">NoL / NoO sent as one-off emails and letters</span>
         <span class="chip c-pk">Manages invoicing queries and payment failures</span>
         <span class="chip c-pk">Reconciles payment receipts against obligations</span>
         <span class="chip c-pk">Aggregates verified funds into grant pool</span>
-        <span class="chip c-pk">Feeds aggregated payment and performance data into national reporting dashboards</span>
+        <span class="chip c-pk" data-full="Feeds aggregated payment and performance data into national reporting dashboards">Feeds national reporting dashboards</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pk">Provides payment and evidence status to the regulator for compliance decisions</span>
+        <span class="chip c-pk" data-full="Provides payment and evidence status to the regulator for compliance decisions">Provides payment and evidence status</span>
         <span class="chip c-pk">Flags non-responders and non-payers to regulator</span>
       </div></div>
     </div>
@@ -766,42 +779,42 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-reg">Defra sets policy thresholds; regulators implement</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-reg">Manage applications for approved and delegated persons — triggered by the producer's check details &amp; declaration; review and approve or reject</span>
-        <span class="chip c-reg">Verify identity of the approved person — director, company secretary, partner or member (fit and proper)</span>
+        <span class="chip c-reg" data-full="Manage applications for approved and delegated persons — triggered by the producer&#x27;s check details &amp;amp; declaration; review and approve or reject">Review approved and delegated person applications</span>
+        <span class="chip c-reg" data-full="Verify identity of the approved person — director, company secretary, partner or member (fit and proper)">Verify approved person identity</span>
         <span class="chip c-reg">Account access review and approval (EA / SEPA / NRW / NIEA)</span>
         <span class="chip c-reg">Cross-check Companies House data on enrolment</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-reg">Manage applications for delegated persons — triggered when a producer delegates to a team member; review and approve or reject</span>
-        <span class="chip c-reg">Verify identity and permissions of delegated persons (fit and proper)</span>
-        <span class="chip c-gap">Delegation approvals handled outside a unified in-service workflow — status not always visible to the producer</span>
+        <span class="chip c-reg" data-full="Manage applications for delegated persons — triggered when a producer delegates to a team member; review and approve or reject">Review delegated person applications</span>
+        <span class="chip c-reg" data-full="Verify identity and permissions of delegated persons (fit and proper)">Verify delegated person identity</span>
+        <span class="chip c-gap" data-full="Delegation approvals handled outside a unified in-service workflow — status not always visible to the producer">Delegation approvals outside in-service workflow</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-reg">Assess application eligibility and completeness (registration + POM in one submission)</span>
-        <span class="chip c-reg">Cross-check company and packaging information against Companies House and previous submissions</span>
-        <span class="chip c-reg">Download and review submitted CSVs; validate accuracy and completeness</span>
-        <span class="chip c-reg">Monitor data streams for anomalies and macro-trends; spot-check vs POM</span>
+        <span class="chip c-reg" data-full="Assess application eligibility and completeness (registration + POM in one submission)">Assess eligibility and completeness</span>
+        <span class="chip c-reg" data-full="Cross-check company and packaging information against Companies House and previous submissions">Cross-check against Companies House</span>
+        <span class="chip c-reg" data-full="Download and review submitted CSVs; validate accuracy and completeness">Download and review submitted CSVs</span>
+        <span class="chip c-reg" data-full="Monitor data streams for anomalies and macro-trends; spot-check vs POM">Monitor data for anomalies</span>
         <span class="chip c-reg">Issue approval or rejection within statutory timeframe</span>
         <span class="chip c-reg">Notify PackUK of new registration; update public register</span>
-        <span class="chip c-reg">Process MYC submissions and audit overlapping liability periods</span>
+        <span class="chip c-reg" data-full="Process MYC submissions and audit overlapping liability periods">Process MYC submissions</span>
         <span class="chip c-reg">Signal to PackUK when disposal fee liability triggered</span>
-        <span class="chip c-reg">Allocate to caseworker — four divergent models (EA central 64 / NI postcode / SEPA speciality / NRW 2-officer); compare Reg/H1, H1/H2 &amp; YoY manually; chase fees and non-submitters by email<span class="val-badge-dr">DR UR · 2026</span></span>
-        <span class="chip c-gap">Monitoring is manual — no automated free-rider detection; master producer list kept outside RPD; drop-offs spotted by hand<span class="val-badge-dr">DR UR · 2026</span></span>
-        <span class="chip c-gap">Resubmissions indistinguishable from new; Masterscript + blob + grey-IT tracker are the real system of record — RPD used narrowly<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-reg" data-full="Allocate to caseworker — four divergent models (EA central 64 / NI postcode / SEPA speciality / NRW 2-officer); compare Reg/H1, H1/H2 &amp;amp; YoY manually; chase fees and non-submitters by email">Allocate to caseworker (four models)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-gap" data-full="Monitoring is manual — no automated free-rider detection; master producer list kept outside RPD; drop-offs spotted by hand">Monitoring is manual<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-gap" data-full="Resubmissions indistinguishable from new; Masterscript + blob + grey-IT tracker are the real system of record — RPD used narrowly">Resubmissions indistinguishable from new<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-reg">Accredit reprocessors and exporters (AATF/AE)</span>
         <span class="chip c-reg">Oversee PRN/PERN issuance integrity</span>
-        <span class="chip c-reg">Validate PRN/PERN transactions and cross-check evidence against the producer obligation</span>
-        <span class="chip c-reg">Trigger audits; review submitted Certificates / Statements of Compliance and confirm compliance</span>
+        <span class="chip c-reg" data-full="Validate PRN/PERN transactions and cross-check evidence against the producer obligation">Validate PRN/PERN transactions</span>
+        <span class="chip c-reg" data-full="Trigger audits; review submitted Certificates / Statements of Compliance and confirm compliance">Review submitted certificates / statements</span>
         <span class="chip c-reg">Audit reprocessors and exporters periodically</span>
-        <span class="chip c-gap">PRN market unregulated — price volatility not managed by regulator</span>
+        <span class="chip c-gap" data-full="PRN market unregulated — price volatility not managed by regulator">PRN market unregulated</span>
       </div></div>
             <div class="swc"><div class="chips">
         <span class="chip c-reg">Monitor fee collection totals against expected revenue</span>
-        <span class="chip c-reg">Review and audit PayCal calculation logic and payment summaries</span>
+        <span class="chip c-reg" data-full="Review and audit PayCal calculation logic and payment summaries">Audit PayCal logic and payments</span>
         <span class="chip c-reg">Spot-check producer obligations against submitted POM data</span>
-        <span class="chip c-reg">Monitor payment compliance and issue enforcement notices for non-payment</span>
+        <span class="chip c-reg" data-full="Monitor payment compliance and issue enforcement notices for non-payment">Enforce non-payment</span>
         <span class="chip c-na">Fee calculation engine sits in PackUK / PayCal</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -819,95 +832,95 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <div class="swl"><span class="swl-t">Pain points &amp; moments</span><span class="swl-s">Gaps, friction, design constraints</span></div>
     <div class="swb v-asis">
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">Threshold definitions complex — large vs small boundary unclear without specialist help</span>
+        <span class="chip c-pain" data-full="Threshold definitions complex — large vs small boundary unclear without specialist help">Threshold definitions unclear</span>
         <span class="chip c-pain">Borderline cases require trade body or consultant advice</span>
         <span class="chip c-pain">No single authoritative self-service eligibility tool</span>
         <span class="chip c-mot">Am I in scope? — producers need an instant, confident answer</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-pain">Returning users treated as new — no account memory</span>
-        <span class="chip c-pain">Companies House data sometimes outdated — manual correction needed</span>
-        <span class="chip c-pain">No cross-regime identity — separate registrations for packaging, batteries, WEEE</span>
-        <span class="chip c-mot">Is my organisation set up correctly? — magic moment when details pre-fill</span>
+        <span class="chip c-pain" data-full="Companies House data sometimes outdated — manual correction needed">Companies House data sometimes outdated</span>
+        <span class="chip c-pain" data-full="No cross-regime identity — separate registrations for packaging, batteries, WEEE">No cross-regime identity</span>
+        <span class="chip c-mot" data-full="Is my organisation set up correctly? — magic moment when details pre-fill">Is my organisation set up correctly?</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">Delegation historically managed by paper form and email, not fully in-service</span>
-        <span class="chip c-pain">Delegated-person approval status not always visible to the producer — unclear whether a colleague can act yet</span>
-        <span class="chip c-pain">Role definitions (Director / Delegate / Admin / Basic User) not always clear to users</span>
-        <span class="chip c-pain">Offboarding unclear — no obvious path when the account creator or sole admin leaves</span>
-        <span class="chip c-pain">Subsidiaries are a separate step in Manage account before registration — a subsidiary added later means updating and resubmitting the registration file; when the file has problems, none of its subsidiaries may be added (hypothesis — from the service screens, not yet validated in UR)</span>
-        <span class="chip c-mot">Can my colleague act on my behalf yet? — relief when delegation is approved and visible</span>
+        <span class="chip c-pain" data-full="Delegation historically managed by paper form and email, not fully in-service">Delegation by paper form and email</span>
+        <span class="chip c-pain" data-full="Delegated-person approval status not always visible to the producer — unclear whether a colleague can act yet">Delegation approval status not visible</span>
+        <span class="chip c-pain" data-full="Role definitions (Director / Delegate / Admin / Basic User) not always clear to users">Role definitions unclear</span>
+        <span class="chip c-pain" data-full="Offboarding unclear — no obvious path when the account creator or sole admin leaves">Offboarding unclear</span>
+        <span class="chip c-pain" data-full="Subsidiaries are a separate step in Manage account before registration — a subsidiary added later means updating and resubmitting the registration file; when the file has problems, none of its subsidiaries may be added (hypothesis — from the service screens, not yet validated in UR)">Subsidiaries are a separate step before registration</span>
+        <span class="chip c-mot" data-full="Can my colleague act on my behalf yet? — relief when delegation is approved and visible">Can my colleague act on my behalf yet?</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">Why can't we input data online? CSVs feel archaic — CSV upload is the only channel</span>
-        <span class="chip c-pain">No pre-filled data — organisation and registration details are re-entered from scratch every submission, not carried over from the account</span>
-        <span class="chip c-pain">Data manually entered on CSV is cumbersome and error-prone (up to 3 files depending on org structure)</span>
-        <span class="chip c-pain">Code 89/99 errors, formatting mismatches, missing headers, blank rows</span>
-        <span class="chip c-pain">Validation error messages unclear — expert interpretation often required</span>
-        <span class="chip c-pain">Error messages don't match actual spreadsheet issues; error reports cite only cell refs</span>
+        <span class="chip c-pain" data-full="Why can&#x27;t we input data online? CSVs feel archaic — CSV upload is the only channel">CSV upload is the only channel</span>
+        <span class="chip c-pain" data-full="No pre-filled data — organisation and registration details are re-entered from scratch every submission, not carried over from the account">No pre-filled data</span>
+        <span class="chip c-pain" data-full="Data manually entered on CSV is cumbersome and error-prone (up to 3 files depending on org structure)">CSV entry cumbersome and error-prone</span>
+        <span class="chip c-pain" data-full="Code 89/99 errors, formatting mismatches, missing headers, blank rows">Code 89/99 and formatting errors</span>
+        <span class="chip c-pain" data-full="Validation error messages unclear — expert interpretation often required">Validation messages unclear</span>
+        <span class="chip c-pain" data-full="Error messages don&#x27;t match actual spreadsheet issues; error reports cite only cell refs">Error reports cite only cell references</span>
         <span class="chip c-pain">Horizontal templates unreadable</span>
         <span class="chip c-pain">Long delay for CSV upload — browser time-outs</span>
         <span class="chip c-pain">Confusion over templates and what data needs to be added</span>
         <span class="chip c-pain">No API submission for direct reporters — manual CSV only</span>
-        <span class="chip c-pain">Resubmission required for minor data errors — no in-line correction</span>
-        <span class="chip c-pain">Statutory timeframe for regulator review not always met; holding emails without resolution</span>
-        <span class="chip c-pain">Rejection results in resubmission of registration data AND fee</span>
-        <span class="chip c-pain">Confusion over early registration for future years (e.g., 2026 before 2025 ends)</span>
-        <span class="chip c-pain">No mandatory requirement for suppliers to provide packaging data — must chase details and conduct weighing exercises</span>
-        <span class="chip c-pain">Fee gates review — a submission is not reviewed by a regulator until the registration fee is paid</span>
-        <span class="chip c-pain">Calculated fee is slow to appear, so producers can't pay promptly — fees often go unpaid and submissions stall unreviewed</span>
+        <span class="chip c-pain" data-full="Resubmission required for minor data errors — no in-line correction">Minor errors force full resubmission</span>
+        <span class="chip c-pain" data-full="Statutory timeframe for regulator review not always met; holding emails without resolution">Statutory review timeframe not always met</span>
+        <span class="chip c-pain" data-full="Rejection results in resubmission of registration data AND fee">Rejection means resubmitting data and fee</span>
+        <span class="chip c-pain" data-full="Confusion over early registration for future years (e.g., 2026 before 2025 ends)">Confusion over early registration</span>
+        <span class="chip c-pain" data-full="No mandatory requirement for suppliers to provide packaging data — must chase details and conduct weighing exercises">No duty on suppliers to provide data</span>
+        <span class="chip c-pain" data-full="Fee gates review — a submission is not reviewed by a regulator until the registration fee is paid">Fee gates regulator review</span>
+        <span class="chip c-pain" data-full="Calculated fee is slow to appear, so producers can&#x27;t pay promptly — fees often go unpaid and submissions stall unreviewed">Fee slow to appear; fees go unpaid</span>
         <span class="chip c-pain">Inability to pay registration fees via credit card</span>
-        <span class="chip c-pain">Late fee disputes; payment links previously redirected to sandbox/test environments</span>
-        <span class="chip c-pain">No alerts / reminders; unclear submission status; no confirmation emails; lack of audit trails</span>
+        <span class="chip c-pain" data-full="Late fee disputes; payment links previously redirected to sandbox/test environments">Late fee disputes; test-site payment links</span>
+        <span class="chip c-pain" data-full="No alerts / reminders; unclear submission status; no confirmation emails; lack of audit trails">No alerts, reminders or audit trail</span>
         <span class="chip c-pain">RPD and PowerBI are separate — no integrated regulator view</span>
         <span class="chip c-pain">H1/H2 cadence — no in-year visibility for regulators</span>
         <span class="chip c-pain">Delay in data coming through to regulators</span>
-        <span class="chip c-pain">Master list of producers (CSV) managed by regulator — outside RPD</span>
-        <span class="chip c-pain">No single source of truth across regulator teams — "everyone working on different copies"; casework, audit trail and producer view all live in grey-IT spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">Resubmissions indistinguishable from new (#1 universal pain); reg + packaging tracked separately (~50% submit together); Power BI distrusted; comparison tool is the #1 gap<span class="val-badge-dr">DR UR · 2026</span></span>
-        <span class="chip c-mot">Am I officially registered AND submitted? — relief when registration number arrives</span>
+        <span class="chip c-pain" data-full="Master list of producers (CSV) managed by regulator — outside RPD">Regulator master producer list outside RPD</span>
+        <span class="chip c-pain" data-full="No single source of truth across regulator teams — &quot;everyone working on different copies&quot;; casework, audit trail and producer view all live in grey-IT spreadsheets">No single source of truth across regulators<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain" data-full="Resubmissions indistinguishable from new (#1 universal pain); reg + packaging tracked separately (~50% submit together); Power BI distrusted; comparison tool is the #1 gap">Resubmissions not distinguishable (#1 pain)<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-mot" data-full="Am I officially registered AND submitted? — relief when registration number arrives">Am I registered AND submitted?</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">No official calculator helping forecast costs — producers have had to create their own Excel sheets</span>
-        <span class="chip c-pain">Unclear guidance on RAM (Recyclability Assessment Methodology)</span>
-        <span class="chip c-pain">Modulated fees are additional changes producers have to accommodate — needs process and financial change management</span>
-        <span class="chip c-pain">Producers conscious of PRN quality — but hard to find out about the 'fate' of their packaging</span>
-        <span class="chip c-pain">Must raise an internal invoice to pay PRN costs — only BACS or cheque accepted</span>
+        <span class="chip c-pain" data-full="No official calculator helping forecast costs — producers have had to create their own Excel sheets">No official cost calculator</span>
+        <span class="chip c-pain" data-full="Unclear guidance on RAM (Recyclability Assessment Methodology)">Unclear RAM guidance</span>
+        <span class="chip c-pain" data-full="Modulated fees are additional changes producers have to accommodate — needs process and financial change management">Modulated fees need change management</span>
+        <span class="chip c-pain" data-full="Producers conscious of PRN quality — but hard to find out about the &#x27;fate&#x27; of their packaging">Hard to learn the 'fate' of packaging</span>
+        <span class="chip c-pain" data-full="Must raise an internal invoice to pay PRN costs — only BACS or cheque accepted">PRN payment: BACS or cheque only</span>
         <span class="chip c-pain">Unclear breakdowns of recycling obligation calculations</span>
-        <span class="chip c-pain">PRN obligation (RPD) and fee data (PackUK) in separate systems</span>
-        <span class="chip c-pain">PRN market price volatility — no predictability for producers</span>
-        <span class="chip c-pain">PRN fraud risk — duplicate or invalid certificates hard to detect</span>
+        <span class="chip c-pain" data-full="PRN obligation (RPD) and fee data (PackUK) in separate systems">PRN and fee data in separate systems</span>
+        <span class="chip c-pain" data-full="PRN market price volatility — no predictability for producers">PRN price volatility</span>
+        <span class="chip c-pain" data-full="PRN fraud risk — duplicate or invalid certificates hard to detect">PRN fraud risk</span>
         <span class="chip c-pain">Small producers confused about PRN exemption</span>
-        <span class="chip c-pain">Previous years are not fully in the service — obligations for 2025 and earlier were processed outside it, so producers only see a record page and must email the regulator with queries <em>(from the service screens, not yet validated in UR)</em></span>
-        <span class="chip c-pain">December-waste PRNs/PERNs show as awaiting acceptance in two years until allocated — needs an explainer in the service <em>(hypothesis — from the service screens, not yet validated in UR)</em></span>
-        <span class="chip c-pain">"Tonnage outstanding" can mislead — Simplify PRN is testing "Left to buy" <em>(idea in validation)</em></span>
-        <span class="chip c-mot">Am I compliant with recycling obligation? — hard to confirm without contacting PackUK</span>
+        <span class="chip c-pain" data-full="Previous years are not fully in the service — obligations for 2025 and earlier were processed outside it, so producers only see a record page and must email the regulator with queries &lt;em&gt;(from the service screens, not yet validated in UR)&lt;/em&gt;">Previous years not fully in the service</span>
+        <span class="chip c-pain" data-full="December-waste PRNs/PERNs show as awaiting acceptance in two years until allocated — needs an explainer in the service &lt;em&gt;(hypothesis — from the service screens, not yet validated in UR)&lt;/em&gt;">December-waste PRNs shown in two years</span>
+        <span class="chip c-pain" data-full="&quot;Tonnage outstanding&quot; can mislead — Simplify PRN is testing &quot;Left to buy&quot; &lt;em&gt;(idea in validation)&lt;/em&gt;">'Tonnage outstanding' can mislead</span>
+        <span class="chip c-mot" data-full="Am I compliant with recycling obligation? — hard to confirm without contacting PackUK">Am I compliant with my recycling obligation?</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">No forecasting tools — producers cannot project fee liability ahead of NoL</span>
-        <span class="chip c-pain">'Black box' PayCal calculation — distrust; schemes cannot verify</span>
-        <span class="chip c-pain">CSOs distrust RPD calculations including registration fees, disposal fees and obligations — and recalculations after changes/resubmissions</span>
-        <span class="chip c-pain">CSOs need granular per-member fee breakdowns to compare and ask payment from members — the previous system, NPWD, used to give them this; RPD doesn't</span>
-        <span class="chip c-pain">Some CSOs don't even look at the RPD total and send regulator payment for their own calculations</span>
-        <span class="chip c-pain">Admin and disposal fee (NoL) based on last reporting period — producer's recycling obligations are for the current year (mismatch)</span>
+        <span class="chip c-pain" data-full="No forecasting tools — producers cannot project fee liability ahead of NoL">No forecasting tools</span>
+        <span class="chip c-pain" data-full="&#x27;Black box&#x27; PayCal calculation — distrust; schemes cannot verify">PayCal is a 'black box'</span>
+        <span class="chip c-pain" data-full="CSOs distrust RPD calculations including registration fees, disposal fees and obligations — and recalculations after changes/resubmissions">CSOs distrust RPD calculations</span>
+        <span class="chip c-pain" data-full="CSOs need granular per-member fee breakdowns to compare and ask payment from members — the previous system, NPWD, used to give them this; RPD doesn&#x27;t">CSOs need per-member fee breakdowns</span>
+        <span class="chip c-pain" data-full="Some CSOs don&#x27;t even look at the RPD total and send regulator payment for their own calculations">CSOs pay on their own calculations</span>
+        <span class="chip c-pain" data-full="Admin and disposal fee (NoL) based on last reporting period — producer&#x27;s recycling obligations are for the current year (mismatch)">NoL period mismatches obligation year</span>
         <span class="chip c-pain">Current design misalignment between RPD and FSS</span>
-        <span class="chip c-pain">Bottleneck towards deadline — CoC want to automate to make it easier for regulators to handle</span>
+        <span class="chip c-pain" data-full="Bottleneck towards deadline — CoC want to automate to make it easier for regulators to handle">Bottleneck towards the deadline</span>
         <span class="chip c-pain">Fee payments held outside RPD — no single financial view</span>
-        <span class="chip c-pain">Uncertainty around future cost increases and impact on profitability</span>
-        <span class="chip c-pain"><em>"I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing."</em> — RPD has no FSS connection<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">Refunds tracked in a "PR Refunds 2026" spreadsheet — no in-RPD refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-mot">Do I clearly understand what I owe? — confusion at first NoL is common</span>
+        <span class="chip c-pain" data-full="Uncertainty around future cost increases and impact on profitability">Uncertainty over future cost increases</span>
+        <span class="chip c-pain" data-full="&lt;em&gt;&quot;I check BACS payments on a spreadsheet provided by finance. It can be difficult to sift through the list to link payments to individual producers, especially if reference data is missing.&quot;&lt;/em&gt; — RPD has no FSS connection">BACS checked on a finance spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain" data-full="Refunds tracked in a &quot;PR Refunds 2026&quot; spreadsheet — no in-RPD refund workflow">Refunds tracked in a spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-mot" data-full="Do I clearly understand what I owe? — confusion at first NoL is common">Do I understand what I owe?</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-pain">No automated enforcement triggers — regulator action is reactive</span>
+        <span class="chip c-pain" data-full="No automated enforcement triggers — regulator action is reactive">No automated enforcement triggers</span>
         <span class="chip c-pain">Fear of inadvertent non-compliance due to complex rules</span>
-        <span class="chip c-pain">Review of submitted certificates / statements is not fully automated — confirmation is delayed</span>
-        <span class="chip c-pain">Non-compliance discovered late — producers not warned when At Risk</span>
-        <span class="chip c-pain"><em>"We rely on data dumps stored on Sharepoint to access historical data for our compliance work. It's not on RPD."</em> — RPD removes data from view after 6 months<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based, H1/H2 comparisons, cross-data checks — entirely outside RPD<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">NIEA case workers own "their own" producers in individual spreadsheets — small-regulator workflow without system support<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-pain">EA pulls data via R-script pipeline (raw data dump); NIEA uses curated Master spreadsheet. Devolved divergence means different regulators see different shapes of the same data<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-mot">Am I officially compliant? — the green tick / certificate is the relief moment</span>
+        <span class="chip c-pain" data-full="Review of submitted certificates / statements is not fully automated — confirmation is delayed">Certificate review not fully automated</span>
+        <span class="chip c-pain" data-full="Non-compliance discovered late — producers not warned when At Risk">Non-compliance found late</span>
+        <span class="chip c-pain" data-full="&lt;em&gt;&quot;We rely on data dumps stored on Sharepoint to access historical data for our compliance work. It&#x27;s not on RPD.&quot;&lt;/em&gt; — RPD removes data from view after 6 months">History held in SharePoint dumps<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain" data-full="EA runs wider compliance / risk auditing in bespoke PowerBI reports — RAM-based, H1/H2 comparisons, cross-data checks — entirely outside RPD">EA audits via bespoke PowerBI<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain" data-full="NIEA case workers own &quot;their own&quot; producers in individual spreadsheets — small-regulator workflow without system support">NIEA producers in individual spreadsheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-pain" data-full="EA pulls data via R-script pipeline (raw data dump); NIEA uses curated Master spreadsheet. Devolved divergence means different regulators see different shapes of the same data">EA and NIEA data shapes diverge<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-mot" data-full="Am I officially compliant? — the green tick / certificate is the relief moment">Am I officially compliant?</span>
       </div></div>
     </div>
   </div>
@@ -917,65 +930,65 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
     <div class="swl"><span class="swl-t">Opportunities</span><span class="swl-s">Design and policy interventions</span></div>
     <div class="swb v-asis">
       <div class="swc"><div class="chips">
-        <span class="chip c-opp">Single authoritative eligibility tool — plain-language result</span>
+        <span class="chip c-opp" data-full="Single authoritative eligibility tool — plain-language result">Single eligibility tool</span>
         <span class="chip c-opp">Pre-populate eligibility result into registration journey</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-opp">Shared producer identity across packaging, batteries, WEEE — register once</span>
+        <span class="chip c-opp" data-full="Shared producer identity across packaging, batteries, WEEE — register once">Shared identity across regimes</span>
         <span class="chip c-opp">Magic moment: pre-fill org details from Companies House</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-opp"><strong>TO-BE: consolidated into the shared Waste &amp; CE Manage Account level</strong> — not a separate stage. Delegation, roles and team management sit in the account layer every service (packaging, batteries, Re/Ex, DWT) inherits, so it is set up once and reused</span>
-        <span class="chip c-opp">In-service delegation management — replace the paper form; visible approval status, reminders and a handover path</span>
-        <span class="chip c-opp">Org-to-org intermediary model so a compliance scheme can act for many producers without one invite per person</span>
-        <span class="chip c-opp">Clear offboarding — reassign the account when the creator or sole admin leaves</span>
+        <span class="chip c-opp" data-full="&lt;strong&gt;TO-BE: consolidated into the shared Waste &amp;amp; CE Manage Account level&lt;/strong&gt; — not a separate stage. Delegation, roles and team management sit in the account layer every service (packaging, batteries, Re/Ex, DWT) inherits, so it is set up once and reused">TO-BE: shared Manage Account layer</span>
+        <span class="chip c-opp" data-full="In-service delegation management — replace the paper form; visible approval status, reminders and a handover path">In-service delegation management</span>
+        <span class="chip c-opp" data-full="Org-to-org intermediary model so a compliance scheme can act for many producers without one invite per person">Org-to-org intermediary model</span>
+        <span class="chip c-opp" data-full="Clear offboarding — reassign the account when the creator or sole admin leaves">Clear offboarding</span>
         <span class="chip c-opp">Self-service role management with clear role definitions</span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-opp">Replace CSV upload with in-service data entry — let producers input data online rather than wrangle horizontal templates</span>
+        <span class="chip c-opp" data-full="Replace CSV upload with in-service data entry — let producers input data online rather than wrangle horizontal templates">In-service data entry, not CSV</span>
         <span class="chip c-opp">API submission for large producers and compliance schemes</span>
-        <span class="chip c-opp">In-line error correction — fix and submit row-by-row instead of full file resubmission</span>
-        <span class="chip c-opp">Clear, plain-language validation messages (not just cell refs and Code 89/99)</span>
+        <span class="chip c-opp" data-full="In-line error correction — fix and submit row-by-row instead of full file resubmission">In-line error correction</span>
+        <span class="chip c-opp" data-full="Clear, plain-language validation messages (not just cell refs and Code 89/99)">Plain-language validation messages</span>
         <span class="chip c-opp">Confirmation emails + audit trail per submission</span>
-        <span class="chip c-opp">Status alerts and reminders for upcoming deadlines and pending submissions</span>
-        <span class="chip c-opp">Auto-assign registration number on approval; real-time public register update</span>
+        <span class="chip c-opp" data-full="Status alerts and reminders for upcoming deadlines and pending submissions">Status alerts and reminders</span>
+        <span class="chip c-opp" data-full="Auto-assign registration number on approval; real-time public register update">Auto-assign registration number</span>
         <span class="chip c-opp">Embed analytics into RPD — remove PowerBI split</span>
         <span class="chip c-opp">In-year data submission for earlier regulator visibility</span>
-        <span class="chip c-opp">Automated free-rider detection via Companies House cross-reference</span>
+        <span class="chip c-opp" data-full="Automated free-rider detection via Companies House cross-reference">Automated free-rider detection</span>
         <span class="chip c-opp">Credit-card payment option for registration fees</span>
-        <span class="chip c-opp">Bring MYC workflow into the same journey — handle joiner / leaver / data-driven changes with one form</span>
-        <span class="chip c-opp">In-service case management + single producer view + single source of truth — retire the grey-IT casework sheets<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-opp">Versioned history with diff, new-vs-resubmission status, and a comparison / change-detection tool (the #1 requested capability)<span class="val-badge-dr">DR UR · 2026</span></span>
-        <span class="chip c-opp">Full Companies House integration; flexible caseworker allocation; arrival notifications — replace daily manual checking<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp" data-full="Bring MYC workflow into the same journey — handle joiner / leaver / data-driven changes with one form">MYC in the same journey</span>
+        <span class="chip c-opp" data-full="In-service case management + single producer view + single source of truth — retire the grey-IT casework sheets">In-service case management, single producer view<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp" data-full="Versioned history with diff, new-vs-resubmission status, and a comparison / change-detection tool (the #1 requested capability)">Versioned history and change detection<span class="val-badge-dr">DR UR · 2026</span></span>
+        <span class="chip c-opp" data-full="Full Companies House integration; flexible caseworker allocation; arrival notifications — replace daily manual checking">Full Companies House integration<span class="val-badge-dr">DR UR · 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
-        <span class="chip c-opp">Official cost calculator — replace producers' own Excel forecasts</span>
-        <span class="chip c-opp">Clearer RAM guidance with worked examples and modulated fee impact preview</span>
-        <span class="chip c-opp">Modern payment channels for PRN purchases — beyond BACS / cheque</span>
-        <span class="chip c-opp">Unified compliance dashboard: obligations, PRN acceptance + fee payment in one view</span>
-        <span class="chip c-opp">PRN fraud detection — cross-reference issued vs claimed certificates</span>
+        <span class="chip c-opp" data-full="Official cost calculator — replace producers&#x27; own Excel forecasts">Official cost calculator</span>
+        <span class="chip c-opp" data-full="Clearer RAM guidance with worked examples and modulated fee impact preview">Clearer RAM guidance</span>
+        <span class="chip c-opp" data-full="Modern payment channels for PRN purchases — beyond BACS / cheque">Modern PRN payment channels</span>
+        <span class="chip c-opp" data-full="Unified compliance dashboard: obligations, PRN acceptance + fee payment in one view">Unified compliance dashboard</span>
+        <span class="chip c-opp" data-full="PRN fraud detection — cross-reference issued vs claimed certificates">PRN fraud detection</span>
         <span class="chip c-opp">Clear PRN exemption signposting for small producers</span>
-        <span class="chip c-opp"><strong>Committed (Meet Obligations roadmap):</strong> multi-year obligations — next year's obligation visible from 1 December, December waste allocated to either year, previous years accessible; PRN pages rebuilt on CDP; historic certificates and statements of compliance</span>
-        <span class="chip c-opp">Simplify PRN (in validation): clearer obligations table, "Left to buy", Meet obligations timeline, PRN messaging carried through from Submit Data</span>
-        <span class="chip c-opp">Producer-side visibility of the 'fate' of their packaging — chain-of-custody traceability</span>
+        <span class="chip c-opp" data-full="&lt;strong&gt;Committed (Meet Obligations roadmap):&lt;/strong&gt; multi-year obligations — next year&#x27;s obligation visible from 1 December, December waste allocated to either year, previous years accessible; PRN pages rebuilt on CDP; historic certificates and statements of compliance">Committed: multi-year obligations roadmap</span>
+        <span class="chip c-opp" data-full="Simplify PRN (in validation): clearer obligations table, &quot;Left to buy&quot;, Meet obligations timeline, PRN messaging carried through from Submit Data">Simplify PRN (in validation)</span>
+        <span class="chip c-opp" data-full="Producer-side visibility of the &#x27;fate&#x27; of their packaging — chain-of-custody traceability">Visibility of packaging 'fate'</span>
       </div></div>
             <div class="swc"><div class="chips">
-        <span class="chip c-opp">Fee forecast tool — let producers see projected liability before NoL</span>
+        <span class="chip c-opp" data-full="Fee forecast tool — let producers see projected liability before NoL">Fee forecast tool</span>
         <span class="chip c-opp">Publish PayCal methodology — restore producer and CSO trust</span>
-        <span class="chip c-opp">Provide granular per-member fee breakdowns to CSOs (parity with what the previous system, NPWD, used to give)</span>
-        <span class="chip c-opp">Align NoL period with current-year recycling obligation period — close the mismatch</span>
+        <span class="chip c-opp" data-full="Provide granular per-member fee breakdowns to CSOs (parity with what the previous system, NPWD, used to give)">Per-member fee breakdowns for CSOs</span>
+        <span class="chip c-opp" data-full="Align NoL period with current-year recycling obligation period — close the mismatch">Align NoL period with obligation year</span>
         <span class="chip c-opp">Unified view: combine PackUK fee data and RPD obligations</span>
-        <span class="chip c-opp">Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution</span>
-        <span class="chip c-opp">Smooth submission load before the deadline — automated reminders and progressive disclosure of obligations</span>
-        <span class="chip c-opp">Live BACS / payment ↔ producer linkage — kill the manual "sift the FSS list for the right reference" workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-opp">In-service refund workflow with audit trail — replace the "PR Refunds 2026" spreadsheet<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp" data-full="Resolve RPD ↔ FSS design misalignment — one source of truth for LA funding distribution">Resolve RPD / FSS misalignment</span>
+        <span class="chip c-opp" data-full="Smooth submission load before the deadline — automated reminders and progressive disclosure of obligations">Smooth pre-deadline submission load</span>
+        <span class="chip c-opp" data-full="Live BACS / payment ↔ producer linkage — kill the manual &quot;sift the FSS list for the right reference&quot; workflow">Live BACS-to-producer linkage<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp" data-full="In-service refund workflow with audit trail — replace the &quot;PR Refunds 2026&quot; spreadsheet">In-service refund workflow<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp">Automated compliance status update when evidence verified</span>
         <span class="chip c-opp">Proactive 'At Risk' alert — notify producers before deadline</span>
         <span class="chip c-opp">Automated enforcement triggers based on data flags</span>
-        <span class="chip c-opp">Embedded compliance analytics — RAM-based, H1/H2 comparisons, cross-data checks built into the service (retire EA bespoke PowerBI)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
-        <span class="chip c-opp">Producer-portfolio assignment in-service — case workers can have "their own" producers natively, with shared visibility (replaces NIEA-style individual spreadsheets)<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp" data-full="Embedded compliance analytics — RAM-based, H1/H2 comparisons, cross-data checks built into the service (retire EA bespoke PowerBI)">Embedded compliance analytics<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
+        <span class="chip c-opp" data-full="Producer-portfolio assignment in-service — case workers can have &quot;their own&quot; producers natively, with shared visibility (replaces NIEA-style individual spreadsheets)">In-service producer-portfolio assignment<span class="val-badge-greyit">Grey IT R1 · Feb 2026</span></span>
       </div></div>
     </div>
   </div>
@@ -1004,7 +1017,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
 
 <script>
 let zoom='overview', actor='all', focusedS=null;
-const lv={'.sw-storyboard':true,'.sw-producer':true,'.sw-frontstage':true,'.sw-backstage':true,'.sw-packuk':true,'.sw-regulator':true,'.sw-data':true,'.sw-pain':false,'.sw-opp':true};
+const lv={'.sw-storyboard':false,'.sw-producer':true,'.sw-frontstage':true,'.sw-backstage':true,'.sw-packuk':true,'.sw-regulator':true,'.sw-data':true,'.sw-pain':false,'.sw-opp':false};
 const ACTOR_CHIPS={sp:['c-sp','c-all'],lp:['c-lp','c-cs','c-all'],cs:['c-cs','c-lp','c-all']};
 
 function setZoom(z){
@@ -1119,7 +1132,14 @@ function bpLaneChips(sel,idx){
   const cell=swb.children[idx];
   if(!cell) return [];
   return Array.from(cell.querySelectorAll('.chip')).filter(c=>!c.classList.contains('c-div')).map(c=>{
-    const clone=c.cloneNode(true); clone.classList.remove('actor-chip-dim'); return clone.outerHTML;
+    const clone=c.cloneNode(true); clone.classList.remove('actor-chip-dim');
+    clone.removeAttribute('tabindex'); clone.removeAttribute('role');
+    if(c.dataset.full){
+      const n=c.querySelector('.act-n'), g=c.querySelector('[class^="val-badge"]');
+      clone.innerHTML=(n?n.outerHTML:'')+c.dataset.full+(g?g.outerHTML:'');
+      clone.removeAttribute('data-full');
+    }
+    return clone.outerHTML;
   });
 }
 function openBpd(chip){
@@ -1129,16 +1149,21 @@ function openBpd(chip){
   const stage=BP_STAGES[idx]; if(!stage) return;
   const actEl=chip.querySelector('.act-n');
   const actNum=actEl?actEl.textContent.trim():'';
-  const actText=(actEl?chip.textContent.replace(actEl.textContent,''):chip.textContent).trim();
+  const _c=chip.cloneNode(true); _c.querySelectorAll('.act-n,[class^="val-badge"]').forEach(x=>x.remove());
+  const actText=_c.textContent.trim();
   let actor='All producers';
   if(chip.classList.contains('c-sp')) actor='Small producer';
   else if(chip.classList.contains('c-lp')) actor='Large producer';
   else if(chip.classList.contains('c-cs')) actor='Compliance scheme';
   document.getElementById('bpd-head').style.background=stage.color;
   document.getElementById('bpd-eyebrow').textContent='Stage '+stage.n+' · '+stage.name;
+  const laneEl=chip.closest('.sw');
+  const laneDef=BP_LANES.find(l=>laneEl&&laneEl.matches(l[1]));
+  const isProd=laneEl&&laneEl.classList.contains('sw-producer');
   document.getElementById('bpd-title').textContent=actText;
-  document.getElementById('bpd-tags').innerHTML=(actNum?'<span class="tag">Activity '+actNum+'</span>':'')+'<span class="tag">'+actor+'</span>';
-  let html='<p class="bpd-intro">This producer activity sits in <strong>Stage '+stage.n+' · '+stage.name+'</strong>. Below is the supporting detail recorded for this stage — what the producer sees, what happens behind the scenes, and the pain points and opportunities.</p>';
+  document.getElementById('bpd-tags').innerHTML=(actNum?'<span class="tag">Activity '+actNum+'</span>':'')+(isProd?'<span class="tag">'+actor+'</span>':'<span class="tag">'+(laneDef?laneDef[0]:'Producer activities')+'</span>');
+  let html='<p class="bpd-intro">This '+(isProd?'producer activity':'item')+' sits in <strong>Stage '+stage.n+' · '+stage.name+'</strong>. Below is the supporting detail recorded for this stage — what the producer sees, what happens behind the scenes, and the pain points and opportunities.</p>';
+  if(chip.dataset.full) html+='<div class="bpd-card"><h4>Detail</h4><div class="bpd-detail">'+chip.dataset.full+'</div></div>';
   BP_LANES.forEach(([label,sel])=>{
     const chips=bpLaneChips(sel,idx);
     if(!chips.length) return;
@@ -1153,9 +1178,13 @@ function closeBpd(){
   const d=document.getElementById('bpd'); d.classList.remove('open'); d.setAttribute('aria-hidden','true');
 }
 document.addEventListener('click',e=>{
-  const chip=e.target.closest('.sw-producer .chip');
+  const chip=e.target.closest('.sw .chip');
   if(chip && !chip.classList.contains('c-div')) openBpd(chip);
 });
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sw .chip:not(.c-div)')){ e.preventDefault(); openBpd(e.target); }
+});
+document.querySelectorAll('.sw .chip:not(.c-div)').forEach(c=>{ c.setAttribute('tabindex','0'); c.setAttribute('role','button'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBpd(); });
 
 /* ─── STORYBOARD IMAGES ─── each frame names its illustration via data-sb (Team management has none yet); placeholder stays if a file is missing */

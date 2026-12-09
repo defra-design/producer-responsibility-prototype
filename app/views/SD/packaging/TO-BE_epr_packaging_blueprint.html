@@ -250,6 +250,11 @@ body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-s
 .chip[data-act]:hover::after, .chip[data-act].active-drawer::after { opacity:1; }
 
 /* ─── ACTIVITY SIDE DRAWER ─── */
+.chip[data-full] { cursor:pointer; transition:background 0.12s, box-shadow 0.12s; }
+.chip[data-full]:hover { background:rgba(59,130,246,0.06); box-shadow:0 0 0 2px rgba(59,130,246,0.35); }
+.chip[data-full]:focus-visible { outline:3px solid #ffdd00; }
+.chip[data-full].active-drawer { background:rgba(59,130,246,0.10); box-shadow:0 0 0 2px rgba(59,130,246,0.55); }
+.act-drawer-detail { font-size:13px; line-height:1.6; color:#0f172a; }
 .act-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.35); opacity:0; pointer-events:none; transition:opacity 0.25s; z-index:8999; }
 .act-backdrop.open { opacity:1; pointer-events:auto; }
 .act-drawer { position:fixed; top:0; right:0; width:420px; max-width:92vw; height:100vh; background:#fff; box-shadow:-8px 0 32px rgba(15,23,42,0.18); border-left:1px solid #d1d5db; transform:translateX(100%); transition:transform 0.28s cubic-bezier(0.4,0,0.2,1); z-index:9000; display:flex; flex-direction:column; }
@@ -850,26 +855,26 @@ body.is-overview .zoom-cta { display:none !important; }
     <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">User actions</div><div class="sw-lbl-sub">compliance scheme · acts for scheme-routed producers</div></div></div>
 
     <div class="sw-cell" data-s="1"><div class="chips">
-      <div class="chip">Outreach to in-scope organisations — events, member comms, market mapping</div>
-      <div class="chip">Maintain scheme-side guidance referenced by the platform's signposting</div>
+      <div class="chip" data-full="Outreach to in-scope organisations — events, member comms, market mapping" onclick="openChipDetail(this)">Outreach to in-scope organisations</div>
+      <div class="chip" data-full="Maintain scheme-side guidance referenced by the platform&#x27;s signposting" onclick="openChipDetail(this)">Maintain scheme-side guidance</div>
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
-      <div class="chip">CSOs can support producers through the eligibility check via their own intake forms — the platform's decision logic is the same</div>
+      <div class="chip" data-full="CSOs can support producers through the eligibility check via their own intake forms — the platform&#x27;s decision logic is the same" onclick="openChipDetail(this)">Support producers through eligibility check</div>
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
-      <div class="chip">CSO users sign in via Defra ID with delegated authority on behalf of their producer members</div>
+      <div class="chip" data-full="CSO users sign in via Defra ID with delegated authority on behalf of their producer members" onclick="openChipDetail(this)">Sign in via Defra ID with delegated authority</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
-      <div class="chip">Scheme has its own scheme-side dashboard listing all member producers, statuses and outstanding actions</div>
-      <div class="chip">Scheme can mirror what a producer-member sees, for support purposes (subject to permissions)</div>
+      <div class="chip" data-full="Scheme has its own scheme-side dashboard listing all member producers, statuses and outstanding actions" onclick="openChipDetail(this)">Scheme dashboard of all member producers</div>
+      <div class="chip" data-full="Scheme can mirror what a producer-member sees, for support purposes (subject to permissions)" onclick="openChipDetail(this)">Mirror a producer-member's view for support</div>
     </div></div>
 
     <div class="sw-cell" data-s="5"><div class="chips">
-      <div class="chip">When a producer sets reporting route to "scheme", the scheme is auto-notified and confirms acceptance via API</div>
-      <div class="chip">Scheme onboarding flow can be configured to require additional commercial documentation</div>
+      <div class="chip" data-full="When a producer sets reporting route to &quot;scheme&quot;, the scheme is auto-notified and confirms acceptance via API" onclick="openChipDetail(this)">Auto-notified when producer chooses scheme route</div>
+      <div class="chip" data-full="Scheme onboarding flow can be configured to require additional commercial documentation" onclick="openChipDetail(this)">Configure scheme onboarding documentation</div>
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
@@ -877,32 +882,32 @@ body.is-overview .zoom-cta { display:none !important; }
         <span class="ur-callout-h">Evidence update · submission-method concept testing <span class="ur-ref ur-study">UR13</span></span>
         Concept testing with 8 compliance schemes found <strong>limited support for API-first submission</strong>: <strong>5 of 8 chose an improved CSV</strong>, 3 the API. The driver was fit with existing systems and low technical effort — <strong>not dissatisfaction</strong> with today's process. Schemes saw the API as a <strong>transport mechanism, not a functional improvement</strong>, and as proposed it would not support the incremental, selective submission they expected. <strong>Evidenced near-term channel: the improved CSV</strong>, with validation at the point of submission; a scheme API is <strong>deferred</strong> until the downstream producer data API is in scope. Caveat: qualitative depth is one scheme (Beyondly) — treat as illustrative, not representative; further CS interviews are needed before any API scoping.
       </div>
-      <div class="chip">Scheme maintains members' registration reference data — keeps organisation, approved-person and EPR details current as part of normal account management, not a yearly re-submission <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">API deferred</span></div>
-      <div class="chip">Scheme submits packaging (POM) data on behalf of members — per-member, per-material, per-nation; validation per record. <strong>Near-term via improved CSV</strong> (system-to-system API deferred, see evidence update) <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">Rethink</span></div>
-      <div class="chip">Scheme handles bulk submissions atomically; no 9-tab Excel file dependency</div>
-      <div class="chip">Scheme is alerted to conflicts (another scheme submitting for the same producer) and resolves collaboratively in-service</div>
-      <div class="chip">Scheme attaches its governing artefacts to the consolidated application — <strong>Scheme Details</strong> (constitution, member rules, enforcement procedures) and the rolling 3-year <strong>Operational Plan</strong> — held as versioned documents the regulator reviews and approves in-service; the platform stamps the version &amp; date, so no offline-first approval and no manual re-dating</div>
-      <div class="chip">The scheme's approved person signs off the whole package (member POM data + Scheme Details + Operational Plan) — producers don't sign the regulator submission</div>
+      <div class="chip" data-full="Scheme maintains members&#x27; registration reference data — keeps organisation, approved-person and EPR details current as part of normal account management, not a yearly re-submission" onclick="openChipDetail(this)">Maintain members' registration reference data <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">API deferred</span></div>
+      <div class="chip" data-full="Scheme submits packaging (POM) data on behalf of members — per-member, per-material, per-nation; validation per record. &lt;strong&gt;Near-term via improved CSV&lt;/strong&gt; (system-to-system API deferred, see evidence update)" onclick="openChipDetail(this)">Submit packaging (POM) data for members <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">Rethink</span></div>
+      <div class="chip" data-full="Scheme handles bulk submissions atomically; no 9-tab Excel file dependency" onclick="openChipDetail(this)">Handle bulk submissions atomically</div>
+      <div class="chip" data-full="Scheme is alerted to conflicts (another scheme submitting for the same producer) and resolves collaboratively in-service" onclick="openChipDetail(this)">Alerted to conflicting scheme submissions</div>
+      <div class="chip" data-full="Scheme attaches its governing artefacts to the consolidated application — &lt;strong&gt;Scheme Details&lt;/strong&gt; (constitution, member rules, enforcement procedures) and the rolling 3-year &lt;strong&gt;Operational Plan&lt;/strong&gt; — held as versioned documents the regulator reviews and approves in-service; the platform stamps the version &amp;amp; date, so no offline-first approval and no manual re-dating" onclick="openChipDetail(this)">Attach governing artefacts to scheme application</div>
+      <div class="chip" data-full="The scheme&#x27;s approved person signs off the whole package (member POM data + Scheme Details + Operational Plan) — producers don&#x27;t sign the regulator submission" onclick="openChipDetail(this)">Approved person signs off the whole package</div>
     </div></div>
 
     <div class="sw-cell" data-s="7"><div class="chips">
-      <div class="chip">Scheme manages PRN / PERN pool on behalf of all members — buy, transfer, allocate</div>
-      <div class="chip">Live evidence-vs-obligation reconciliation dashboard; chemistry- and material-aware</div>
+      <div class="chip" data-full="Scheme manages PRN / PERN pool on behalf of all members — buy, transfer, allocate" onclick="openChipDetail(this)">Manage PRN / PERN pool for members</div>
+      <div class="chip" data-full="Live evidence-vs-obligation reconciliation dashboard; chemistry- and material-aware" onclick="openChipDetail(this)">Live evidence-vs-obligation dashboard</div>
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip">Scheme pays scheme fees and disposal fees on behalf of members; allocates costs to individual members per their commercial agreement</div>
-      <div class="chip">Scheme receives the consolidated Notice of Liability across its member pool; reconciles payment via GOV.UK Pay</div>
+      <div class="chip" data-full="Scheme pays scheme fees and disposal fees on behalf of members; allocates costs to individual members per their commercial agreement" onclick="openChipDetail(this)">Pay scheme and disposal fees for members</div>
+      <div class="chip" data-full="Scheme receives the consolidated Notice of Liability across its member pool; reconciles payment via GOV.UK Pay" onclick="openChipDetail(this)">Receive consolidated Notice of Liability</div>
     </div></div>
 
     <div class="sw-cell" data-s="9"><div class="chips">
-      <div class="chip">Scheme receives compliance determination for the scheme as a whole</div>
-      <div class="chip">Per-member compliance status visible in scheme-side dashboard; scheme can export records for member relations</div>
+      <div class="chip" data-full="Scheme receives compliance determination for the scheme as a whole" onclick="openChipDetail(this)">Receive compliance determination for the scheme</div>
+      <div class="chip" data-full="Per-member compliance status visible in scheme-side dashboard; scheme can export records for member relations" onclick="openChipDetail(this)">Per-member compliance status in dashboard</div>
     </div></div>
     <div class="sw-cell" data-s="10"><div class="chips">
-      <div class="chip">Cross-scheme intelligence sharing — duplicate-member detection, evidence-conflict resolution</div>
-      <div class="chip">Multi-regime scheme operations — some CSOs operate across packaging, batteries and WEEE under one platform integration</div>
-      <div class="chip">ESPR passport contribution — schemes can act on behalf of members for passport registration</div>
+      <div class="chip" data-full="Cross-scheme intelligence sharing — duplicate-member detection, evidence-conflict resolution" onclick="openChipDetail(this)">Cross-scheme intelligence sharing</div>
+      <div class="chip" data-full="Multi-regime scheme operations — some CSOs operate across packaging, batteries and WEEE under one platform integration" onclick="openChipDetail(this)">Multi-regime scheme operations</div>
+      <div class="chip" data-full="ESPR passport contribution — schemes can act on behalf of members for passport registration" onclick="openChipDetail(this)">ESPR passport contribution for members</div>
     </div></div>
   </div>
 
@@ -965,83 +970,83 @@ body.is-overview .zoom-cta { display:none !important; }
     <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Backstage</div><div class="sw-lbl-sub">regulator · PackUK · EA · devolved</div></div></div>
 
     <div class="sw-cell" data-s="1"><div class="chips">
-      <div class="chip">Publish and maintain regulatory guidance via in-service CMS — deep-linked into the producer journey, not standalone GOV.UK pages</div>
-      <div class="chip">Update guidance when policy changes — rules-as-code, no supplier change request</div>
+      <div class="chip" data-full="Publish and maintain regulatory guidance via in-service CMS — deep-linked into the producer journey, not standalone GOV.UK pages" onclick="openChipDetail(this)">Publish and maintain guidance in-service</div>
+      <div class="chip" data-full="Update guidance when policy changes — rules-as-code, no supplier change request" onclick="openChipDetail(this)">Update guidance as rules-as-code</div>
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
-      <div class="chip">Configure eligibility decision logic — thresholds, materials, exemptions — without dev cycle</div>
-      <div class="chip">Monitor eligibility-check completion and outcomes for service insight (volumes, drop-off, in-scope rate)</div>
+      <div class="chip" data-full="Configure eligibility decision logic — thresholds, materials, exemptions — without dev cycle" onclick="openChipDetail(this)">Configure eligibility decision logic</div>
+      <div class="chip" data-full="Monitor eligibility-check completion and outcomes for service insight (volumes, drop-off, in-scope rate)" onclick="openChipDetail(this)">Monitor eligibility-check outcomes</div>
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
-      <div class="chip"><strong>Verify accounts and access</strong> — approving "approved persons" (approve the legally responsible individual for the organisation); delegation approval (approve requests to delegate account access and permissions); timeframe management (manage and progress account and delegation approvals)</div>
-      <div class="chip">Regulator users (PackUK, EA, SEPA, NRW, NIEA, OPSS) authenticate via Defra ID — same backbone as producers, different permissions</div>
-      <div class="chip">PackUK can administer producer access roles where statutory powers require</div>
+      <div class="chip" data-full="&lt;strong&gt;Verify accounts and access&lt;/strong&gt; — approving &quot;approved persons&quot; (approve the legally responsible individual for the organisation); delegation approval (approve requests to delegate account access and permissions); timeframe management (manage and progress account and delegation approvals)" onclick="openChipDetail(this)">Verify accounts and access</div>
+      <div class="chip" data-full="Regulator users (PackUK, EA, SEPA, NRW, NIEA, OPSS) authenticate via Defra ID — same backbone as producers, different permissions" onclick="openChipDetail(this)">Regulator users sign in via Defra ID</div>
+      <div class="chip" data-full="PackUK can administer producer access roles where statutory powers require" onclick="openChipDetail(this)">PackUK administers producer access roles</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
-      <div class="chip">Read-only access to a producer's dashboard for support — helpdesk can see what the producer sees</div>
-      <div class="chip">Regulator dashboard view aggregates submission status, outstanding actions, and risk flags</div>
-      <div class="chip">Standard account changes (email, phone, delegated user) require no regulator intervention — exception-based oversight</div>
-      <div class="chip">PackUK access-recovery workflow for locked accounts (e.g. admin user has left the organisation)</div>
-      <div class="chip">PackUK monitors organisation name / CRN changes for potential debt-avoidance signals</div>
+      <div class="chip" data-full="Read-only access to a producer&#x27;s dashboard for support — helpdesk can see what the producer sees" onclick="openChipDetail(this)">Read-only view of producer dashboard for support</div>
+      <div class="chip" data-full="Regulator dashboard view aggregates submission status, outstanding actions, and risk flags" onclick="openChipDetail(this)">Regulator dashboard: status, actions, risk flags</div>
+      <div class="chip" data-full="Standard account changes (email, phone, delegated user) require no regulator intervention — exception-based oversight" onclick="openChipDetail(this)">Standard account changes need no regulator action</div>
+      <div class="chip" data-full="PackUK access-recovery workflow for locked accounts (e.g. admin user has left the organisation)" onclick="openChipDetail(this)">Access recovery for locked accounts</div>
+      <div class="chip" data-full="PackUK monitors organisation name / CRN changes for potential debt-avoidance signals" onclick="openChipDetail(this)">Monitor name / CRN changes (debt avoidance)</div>
     </div></div>
 
     <div class="sw-cell" data-s="5"><div class="chips">
-      <div class="chip">Monitor producers who have set up an EPR service but not yet submitted — gentle nudge workflow</div>
-      <div class="chip">Auditable view of which schemes are acting on behalf of which producers</div>
-      <div class="chip">Exception-based registration review — standard cases auto-approved on completeness; only flagged cases reach a manual queue</div>
-      <div class="chip">Automated identity pre-screening — Companies House, offence / insolvency and sanctions datasets cross-referenced before approval</div>
-      <div class="chip">Monitor CSO switching activity — ensure no producer falls outside scheme coverage during a handover</div>
-      <div class="chip">PackUK resolves CSO-switching disputes — debt attribution, refusal of acceptance, competing claims</div>
+      <div class="chip" data-full="Monitor producers who have set up an EPR service but not yet submitted — gentle nudge workflow" onclick="openChipDetail(this)">Nudge producers who haven't yet submitted</div>
+      <div class="chip" data-full="Auditable view of which schemes are acting on behalf of which producers" onclick="openChipDetail(this)">Auditable view of scheme-producer links</div>
+      <div class="chip" data-full="Exception-based registration review — standard cases auto-approved on completeness; only flagged cases reach a manual queue" onclick="openChipDetail(this)">Exception-based registration review</div>
+      <div class="chip" data-full="Automated identity pre-screening — Companies House, offence / insolvency and sanctions datasets cross-referenced before approval" onclick="openChipDetail(this)">Automated identity pre-screening</div>
+      <div class="chip" data-full="Monitor CSO switching activity — ensure no producer falls outside scheme coverage during a handover" onclick="openChipDetail(this)">Monitor CSO switching activity</div>
+      <div class="chip" data-full="PackUK resolves CSO-switching disputes — debt attribution, refusal of acceptance, competing claims" onclick="openChipDetail(this)">Resolve CSO-switching disputes</div>
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
-      <div class="chip"><strong>Assess registrations</strong> — notify PackUK of fee-liable producers; validate organisation details (turnover, legal status, eligibility); "fit and proper person" test (schemes, reprocessors, exporters suitable, competent, trustworthy); grant or refuse applications; assign registration numbers</div>
-      <div class="chip"><strong>Validate data and methods</strong> — monitor data accuracy; assess methodologies (how packaging data and RAM are calculated / collected); verify Certificates / Statements of Compliance (audit annual CoC (direct producers) / SCoC (CSOs) declarations against accepted PRNs / PERNs); error resolution (process resubmissions, correct data issues)</div>
-      <div class="chip"><strong>Submission-status model</strong> — every registration / data submission tagged new vs resubmission and producer-initiated vs regulator-requested, so resubmissions are never lost in a generic "pending" queue; comparison built in (Reg↔H1, H1↔H2, year-on-year)</div>
-      <div class="chip">Review submitted data with cross-submission reconciliation built in (POM ↔ payment ↔ obligation)</div>
-      <div class="chip">Approve / reject / send back for amendment in-service; rejection reason is recorded against the submission, not emailed</div>
-      <div class="chip">Trusted live data — no need to export to spreadsheets to verify position</div>
-      <div class="chip">Flag suspicious tonnage or material patterns for targeted audit</div>
-      <div class="chip">Automated anomaly detection with confidence scoring — narrows manual review to high-confidence flags</div>
-      <div class="chip">Review and approve the scheme's governing artefacts in-service — <strong>Scheme Details</strong> (constitution, member rules, enforcement procedures) and the rolling 3-year <strong>Operational Plan</strong> — submitted with the consolidated scheme application; decision and document version recorded against the scheme, replacing the AS-IS offline pre-approval</div>
-      <div class="chip">Re-approval triggered only when a scheme artefact materially changes — no annual re-review of an unchanged Operational Plan, and no manual re-dating by the scheme</div>
+      <div class="chip" data-full="&lt;strong&gt;Assess registrations&lt;/strong&gt; — notify PackUK of fee-liable producers; validate organisation details (turnover, legal status, eligibility); &quot;fit and proper person&quot; test (schemes, reprocessors, exporters suitable, competent, trustworthy); grant or refuse applications; assign registration numbers" onclick="openChipDetail(this)">Assess registrations</div>
+      <div class="chip" data-full="&lt;strong&gt;Validate data and methods&lt;/strong&gt; — monitor data accuracy; assess methodologies (how packaging data and RAM are calculated / collected); verify Certificates / Statements of Compliance (audit annual CoC (direct producers) / SCoC (CSOs) declarations against accepted PRNs / PERNs); error resolution (process resubmissions, correct data issues)" onclick="openChipDetail(this)">Validate data and methods</div>
+      <div class="chip" data-full="&lt;strong&gt;Submission-status model&lt;/strong&gt; — every registration / data submission tagged new vs resubmission and producer-initiated vs regulator-requested, so resubmissions are never lost in a generic &quot;pending&quot; queue; comparison built in (Reg↔H1, H1↔H2, year-on-year)" onclick="openChipDetail(this)">Submission-status model (new vs resubmission)</div>
+      <div class="chip" data-full="Review submitted data with cross-submission reconciliation built in (POM ↔ payment ↔ obligation)" onclick="openChipDetail(this)">Review data with built-in reconciliation</div>
+      <div class="chip" data-full="Approve / reject / send back for amendment in-service; rejection reason is recorded against the submission, not emailed" onclick="openChipDetail(this)">Approve, reject or send back in-service</div>
+      <div class="chip" data-full="Trusted live data — no need to export to spreadsheets to verify position" onclick="openChipDetail(this)">Trusted live data, no spreadsheet exports</div>
+      <div class="chip" data-full="Flag suspicious tonnage or material patterns for targeted audit" onclick="openChipDetail(this)">Flag suspicious tonnage or material patterns</div>
+      <div class="chip" data-full="Automated anomaly detection with confidence scoring — narrows manual review to high-confidence flags" onclick="openChipDetail(this)">Automated anomaly detection with confidence scoring</div>
+      <div class="chip" data-full="Review and approve the scheme&#x27;s governing artefacts in-service — &lt;strong&gt;Scheme Details&lt;/strong&gt; (constitution, member rules, enforcement procedures) and the rolling 3-year &lt;strong&gt;Operational Plan&lt;/strong&gt; — submitted with the consolidated scheme application; decision and document version recorded against the scheme, replacing the AS-IS offline pre-approval" onclick="openChipDetail(this)">Review scheme governing artefacts in-service</div>
+      <div class="chip" data-full="Re-approval triggered only when a scheme artefact materially changes — no annual re-review of an unchanged Operational Plan, and no manual re-dating by the scheme" onclick="openChipDetail(this)">Re-approve only when artefacts materially change</div>
     </div></div>
 
     <div class="sw-cell" data-s="7"><div class="chips">
-      <div class="chip"><strong>Accredit and oversee reprocessors &amp; exporters (Re/Ex)</strong> — <em>operator accreditation:</em> approve SIPs (Sampling and Inspection Plans), verify BES (Broadly Equivalent Standards for export accreditation), grant or refuse accreditation to issue PRNs / PERNs; <em>recycling evidence oversight:</em> monitor PRN / PERN issuance on the system and audit quarterly returns to prevent over-issuance or double-counting</div>
-      <div class="chip">Monitor recycling-obligation positions (evidence vs targets) across all producers and schemes in real time</div>
-      <div class="chip">Issue the Notice of Obligation (recycling target) to each obligated producer; sent through the same central Notification engine</div>
+      <div class="chip" data-full="&lt;strong&gt;Accredit and oversee reprocessors &amp;amp; exporters (Re/Ex)&lt;/strong&gt; — &lt;em&gt;operator accreditation:&lt;/em&gt; approve SIPs (Sampling and Inspection Plans), verify BES (Broadly Equivalent Standards for export accreditation), grant or refuse accreditation to issue PRNs / PERNs; &lt;em&gt;recycling evidence oversight:&lt;/em&gt; monitor PRN / PERN issuance on the system and audit quarterly returns to prevent over-issuance or double-counting" onclick="openChipDetail(this)">Accredit and oversee reprocessors and exporters</div>
+      <div class="chip" data-full="Monitor recycling-obligation positions (evidence vs targets) across all producers and schemes in real time" onclick="openChipDetail(this)">Monitor recycling-obligation positions live</div>
+      <div class="chip" data-full="Issue the Notice of Obligation (recycling target) to each obligated producer; sent through the same central Notification engine" onclick="openChipDetail(this)">Issue the Notice of Obligation</div>
       <div class="chip">Auto-flag duplicate PRN issuance or unusual market activity</div>
-      <div class="chip">Exception-based PRN evidence review — standard cases approved automatically; only anomalies reach a regulator</div>
-      <div class="chip">Evidence shortfall against target feeds the enforcement case-management workflow</div>
+      <div class="chip" data-full="Exception-based PRN evidence review — standard cases approved automatically; only anomalies reach a regulator" onclick="openChipDetail(this)">Exception-based PRN evidence review</div>
+      <div class="chip" data-full="Evidence shortfall against target feeds the enforcement case-management workflow" onclick="openChipDetail(this)">Evidence shortfall feeds enforcement</div>
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip">Monitor liability positions across all producers and schemes in real time</div>
-      <div class="chip"><strong>PackUK · Task 1 — calculate &amp; collect scheme fees:</strong> ingest verified <strong>RPD</strong> data (tonnage, activity, self-managed offsets, RAM) → <strong>PayCal</strong> calculates the liability (Defra base rates − offsets × RAM modulation, Regs 61–66) → generate &amp; serve the <strong>Notice of Liability</strong> (disposal + admin fees, instalment schedule, Reg 67) → receive &amp; process payments (GOV.UK Pay / direct; schemes route to the central account, Reg 68) → reconcile &amp; confirm status. The Notice and its chasers go through the central Notification engine, not ad-hoc email</div>
-      <div class="chip"><strong>PackUK · Task 2 — reconcile &amp; distribute scheme funds:</strong> validate registration &amp; liability signals from the regulators (EA/SEPA/NRW/NIEA) → pool &amp; reconcile the central fund ("the Pot"), separating LA disposal funds from Scheme Administrator overheads → calculate LA allocations (council waste-management costs − recyclate revenue, four nations) → disburse to local authorities via <strong>LAPS / FSS</strong> (Reg 76) → financial &amp; performance reporting to Defra, the Devolved Administrations &amp; the regulators</div>
-      <div class="chip">Non-payment of the Notice of Liability (<strong>50 days past the due date</strong>) feeds the enforcement case-management workflow and notifies the environmental regulator</div>
+      <div class="chip" data-full="Monitor liability positions across all producers and schemes in real time" onclick="openChipDetail(this)">Monitor liability positions live</div>
+      <div class="chip" data-full="&lt;strong&gt;PackUK · Task 1 — calculate &amp;amp; collect scheme fees:&lt;/strong&gt; ingest verified &lt;strong&gt;RPD&lt;/strong&gt; data (tonnage, activity, self-managed offsets, RAM) → &lt;strong&gt;PayCal&lt;/strong&gt; calculates the liability (Defra base rates − offsets × RAM modulation, Regs 61–66) → generate &amp;amp; serve the &lt;strong&gt;Notice of Liability&lt;/strong&gt; (disposal + admin fees, instalment schedule, Reg 67) → receive &amp;amp; process payments (GOV.UK Pay / direct; schemes route to the central account, Reg 68) → reconcile &amp;amp; confirm status. The Notice and its chasers go through the central Notification engine, not ad-hoc email" onclick="openChipDetail(this)">PackUK task 1: calculate and collect scheme fees</div>
+      <div class="chip" data-full="&lt;strong&gt;PackUK · Task 2 — reconcile &amp;amp; distribute scheme funds:&lt;/strong&gt; validate registration &amp;amp; liability signals from the regulators (EA/SEPA/NRW/NIEA) → pool &amp;amp; reconcile the central fund (&quot;the Pot&quot;), separating LA disposal funds from Scheme Administrator overheads → calculate LA allocations (council waste-management costs − recyclate revenue, four nations) → disburse to local authorities via &lt;strong&gt;LAPS / FSS&lt;/strong&gt; (Reg 76) → financial &amp;amp; performance reporting to Defra, the Devolved Administrations &amp;amp; the regulators" onclick="openChipDetail(this)">PackUK task 2: reconcile and distribute funds</div>
+      <div class="chip" data-full="Non-payment of the Notice of Liability (&lt;strong&gt;50 days past the due date&lt;/strong&gt;) feeds the enforcement case-management workflow and notifies the environmental regulator" onclick="openChipDetail(this)">Non-payment of NoL feeds enforcement</div>
     </div></div>
 
     <div class="sw-cell" data-s="9"><div class="chips">
-      <div class="chip"><strong>Ongoing RPD compliance &amp; enforcement</strong> — monitor and enforce compliance (statutory obligations fulfilled); identify free riders (obligated organisations not registered); compliance audits; impose sanctions (civil penalties / compliance actions); cancel registrations (revoke registration or accreditation)</div>
-      <div class="chip"><strong>Process changes &amp; late refusals</strong> — handle Change of Circumstance and apply the late-registration refusal (31 Dec cut-off); a discrete regulator route, distinct from the PackUK Notice of Liability</div>
-      <div class="chip"><strong>Allocate &amp; manage cases</strong> — allocate the exception queue (central / speciality / ad-hoc) and carry H1 case notes through to H2 automatically — no re-keying between registration and packaging</div>
-      <div class="chip">Verify the producer / scheme-submitted evidence and Certificate of Compliance — exception-based in-service review with full audit trail</div>
-      <div class="chip">Record the accepted CoC against the public register — the CoC is submitted by the producer / scheme, not issued by the regulator</div>
-      <div class="chip">Maintain auditable history of submissions, verifications and outcomes — queryable, exportable, long-term retained</div>
-      <div class="chip">Year-on-year comparison built in — supports oversight and policy reporting without manual compilation</div>
-      <div class="chip">Algorithmic free-rider detection — cross-reference Companies House to surface producers who appear to be in-scope but never registered</div>
-      <div class="chip">Automated enforcement triggers — persistent non-compliance opens a case-management workflow without manual handoff</div>
+      <div class="chip" data-full="&lt;strong&gt;Ongoing RPD compliance &amp;amp; enforcement&lt;/strong&gt; — monitor and enforce compliance (statutory obligations fulfilled); identify free riders (obligated organisations not registered); compliance audits; impose sanctions (civil penalties / compliance actions); cancel registrations (revoke registration or accreditation)" onclick="openChipDetail(this)">Ongoing compliance and enforcement</div>
+      <div class="chip" data-full="&lt;strong&gt;Process changes &amp;amp; late refusals&lt;/strong&gt; — handle Change of Circumstance and apply the late-registration refusal (31 Dec cut-off); a discrete regulator route, distinct from the PackUK Notice of Liability" onclick="openChipDetail(this)">Process changes and late refusals</div>
+      <div class="chip" data-full="&lt;strong&gt;Allocate &amp;amp; manage cases&lt;/strong&gt; — allocate the exception queue (central / speciality / ad-hoc) and carry H1 case notes through to H2 automatically — no re-keying between registration and packaging" onclick="openChipDetail(this)">Allocate and manage cases</div>
+      <div class="chip" data-full="Verify the producer / scheme-submitted evidence and Certificate of Compliance — exception-based in-service review with full audit trail" onclick="openChipDetail(this)">Verify submitted evidence and Certificate of Compliance</div>
+      <div class="chip" data-full="Record the accepted CoC against the public register — the CoC is submitted by the producer / scheme, not issued by the regulator" onclick="openChipDetail(this)">Record accepted CoC on public register</div>
+      <div class="chip" data-full="Maintain auditable history of submissions, verifications and outcomes — queryable, exportable, long-term retained" onclick="openChipDetail(this)">Auditable history of submissions and outcomes</div>
+      <div class="chip" data-full="Year-on-year comparison built in — supports oversight and policy reporting without manual compilation" onclick="openChipDetail(this)">Year-on-year comparison built in</div>
+      <div class="chip" data-full="Algorithmic free-rider detection — cross-reference Companies House to surface producers who appear to be in-scope but never registered" onclick="openChipDetail(this)">Algorithmic free-rider detection</div>
+      <div class="chip" data-full="Automated enforcement triggers — persistent non-compliance opens a case-management workflow without manual handoff" onclick="openChipDetail(this)">Automated enforcement triggers</div>
     </div></div>
     <div class="sw-cell" data-s="10"><div class="chips">
-      <div class="chip">Devolved regulators (PackUK, EA, SEPA, NRW, NIEA) coordinate via the shared platform — common workflows, partitioned data</div>
+      <div class="chip" data-full="Devolved regulators (PackUK, EA, SEPA, NRW, NIEA) coordinate via the shared platform — common workflows, partitioned data" onclick="openChipDetail(this)">Devolved regulators coordinate on shared platform</div>
       <div class="chip">OPSS visibility for cross-regulator product-safety overlaps</div>
-      <div class="chip">Defra Policy team gets aggregated cross-regime trend view for evidence-based policymaking</div>
-      <div class="chip">Cross-regime enforcement coordination — a single case can span multiple regimes</div>
+      <div class="chip" data-full="Defra Policy team gets aggregated cross-regime trend view for evidence-based policymaking" onclick="openChipDetail(this)">Aggregated cross-regime trend view for Defra Policy</div>
+      <div class="chip" data-full="Cross-regime enforcement coordination — a single case can span multiple regimes" onclick="openChipDetail(this)">Cross-regime enforcement coordination</div>
     </div></div>
   </div>
 
@@ -1051,90 +1056,90 @@ body.is-overview .zoom-cta { display:none !important; }
 
     <div class="sw-cell" data-s="1"><div class="chips">
       <div class="chip">Guidance CMS with deep-link API into in-service workflows</div>
-      <div class="chip">Eligibility content rules-as-code; Policy can update without redeploy</div>
+      <div class="chip" data-full="Eligibility content rules-as-code; Policy can update without redeploy" onclick="openChipDetail(this)">Eligibility content as rules-as-code</div>
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
       <div class="chip">Eligibility decision engine (configurable)</div>
-      <div class="chip">Companies House lookup integration — verified org identity at the front door</div>
-      <div class="chip">Decision audit trail captured even before sign-in (for re-check journeys)</div>
+      <div class="chip" data-full="Companies House lookup integration — verified org identity at the front door" onclick="openChipDetail(this)">Companies House lookup integration</div>
+      <div class="chip" data-full="Decision audit trail captured even before sign-in (for re-check journeys)" onclick="openChipDetail(this)">Decision audit trail before sign-in</div>
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
-      <div class="chip">Defra ID / GOV.UK One Login integration — single identity for life</div>
+      <div class="chip" data-full="Defra ID / GOV.UK One Login integration — single identity for life" onclick="openChipDetail(this)">Defra ID / GOV.UK One Login integration</div>
       <div class="chip">Companies House live sync on org details</div>
-      <div class="chip">Shared producer / operator identifier — one ID across all EPR regimes (replaces fragmented BPRN / packaging ID / WEEE ID)</div>
+      <div class="chip" data-full="Shared producer / operator identifier — one ID across all EPR regimes (replaces fragmented BPRN / packaging ID / WEEE ID)" onclick="openChipDetail(this)">Shared producer / operator identifier</div>
       <div class="chip">Approved-person record with legal-responsibility metadata</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
-      <div class="chip">Tile-based dashboard, RBAC-driven; same pattern as Future Regulator Platform dashboard</div>
-      <div class="chip">Notification engine — the single place regulator → producer comms are sent from, preference-driven channels (email, in-service, push, API webhook). Owned as a shared capability: Regulator Tooling for case-driven comms (Notices, decisions, chasers), Manage Account for the producer inbox &amp; channel preferences. Emails sent by individual services today migrate onto it.</div>
+      <div class="chip" data-full="Tile-based dashboard, RBAC-driven; same pattern as Future Regulator Platform dashboard" onclick="openChipDetail(this)">Tile-based, RBAC-driven dashboard</div>
+      <div class="chip" data-full="Notification engine — the single place regulator → producer comms are sent from, preference-driven channels (email, in-service, push, API webhook). Owned as a shared capability: Regulator Tooling for case-driven comms (Notices, decisions, chasers), Manage Account for the producer inbox &amp;amp; channel preferences. Emails sent by individual services today migrate onto it." onclick="openChipDetail(this)">Notification engine</div>
       <div class="chip">Service catalogue with one-click "Add service" extensibility</div>
-      <div class="chip">Organisation service — field-level RBAC (CRN / Companies House fields locked; operational fields editable); audit log on every change</div>
-      <div class="chip">EPR Organisation API — <code>GET /organisation</code> returns the canonical record; <code>PATCH</code> updates operational fields with audit-trail capture</div>
-      <div class="chip">API token service — issue, scope, rotate and revoke producer system-integration tokens</div>
-      <div class="chip">User management &amp; delegation service — time-bound roles, revocation, full audit trail</div>
+      <div class="chip" data-full="Organisation service — field-level RBAC (CRN / Companies House fields locked; operational fields editable); audit log on every change" onclick="openChipDetail(this)">Organisation service with field-level RBAC</div>
+      <div class="chip" data-full="EPR Organisation API — &lt;code&gt;GET /organisation&lt;/code&gt; returns the canonical record; &lt;code&gt;PATCH&lt;/code&gt; updates operational fields with audit-trail capture" onclick="openChipDetail(this)">EPR Organisation API</div>
+      <div class="chip" data-full="API token service — issue, scope, rotate and revoke producer system-integration tokens" onclick="openChipDetail(this)">API token service</div>
+      <div class="chip" data-full="User management &amp;amp; delegation service — time-bound roles, revocation, full audit trail" onclick="openChipDetail(this)">User management and delegation service</div>
     </div></div>
 
     <div class="sw-cell" data-s="5"><div class="chips">
-      <div class="chip">Service-add workflow with policy-owned terms and acknowledgements</div>
-      <div class="chip">API connection wizard for CSOs — sandbox, test data, OAuth flow</div>
-      <div class="chip">Do less, iterate — the UI flow ships first (present held data, collect the small delta); API submission is offered as CSOs build trust and choose to adopt it. Channel choice (UI / API / scheme) is permanent, keeping the market open for all CSOs. Supported by UR13 — schemes value fit with existing systems over a mandated API <span class="ur-ref ur-study">UR13</span></div>
+      <div class="chip" data-full="Service-add workflow with policy-owned terms and acknowledgements" onclick="openChipDetail(this)">Service-add workflow</div>
+      <div class="chip" data-full="API connection wizard for CSOs — sandbox, test data, OAuth flow" onclick="openChipDetail(this)">API connection wizard for CSOs</div>
+      <div class="chip" data-full="Do less, iterate — the UI flow ships first (present held data, collect the small delta); API submission is offered as CSOs build trust and choose to adopt it. Channel choice (UI / API / scheme) is permanent, keeping the market open for all CSOs. Supported by UR13 — schemes value fit with existing systems over a mandated API" onclick="openChipDetail(this)">Do less, iterate: UI first, API as adopted <span class="ur-ref ur-study">UR13</span></div>
       <div class="chip">Cross-regime service catalogue API for partner products</div>
-      <div class="chip">Auto-approval engine — completeness check determines whether a registration auto-decisions or routes to the exception queue</div>
-      <div class="chip">Completeness gate enforces data + payment before queue entry — prevents incomplete applications wasting regulator time</div>
-      <div class="chip">CSO relationship registry — tracks producer-scheme links over time including switching history and handover events</div>
-      <div class="chip">Switching-window logic — server-enforced start-date rules, in-flight obligation handover, dispute holds</div>
-      <div class="chip">PackUK and devolved internal systems auto-notified on approval via webhook; public register updated in real time</div>
+      <div class="chip" data-full="Auto-approval engine — completeness check determines whether a registration auto-decisions or routes to the exception queue" onclick="openChipDetail(this)">Auto-approval engine</div>
+      <div class="chip" data-full="Completeness gate enforces data + payment before queue entry — prevents incomplete applications wasting regulator time" onclick="openChipDetail(this)">Completeness gate before queue entry</div>
+      <div class="chip" data-full="CSO relationship registry — tracks producer-scheme links over time including switching history and handover events" onclick="openChipDetail(this)">CSO relationship registry</div>
+      <div class="chip" data-full="Switching-window logic — server-enforced start-date rules, in-flight obligation handover, dispute holds" onclick="openChipDetail(this)">Switching-window logic</div>
+      <div class="chip" data-full="PackUK and devolved internal systems auto-notified on approval via webhook; public register updated in real time" onclick="openChipDetail(this)">Auto-notify internal systems on approval</div>
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
-      <div class="chip">Registration is reference data, not a submission — captured once at account creation, held canonically (<code>GET /organisation</code>, <code>GET /registration</code>), and pulled into the return for the approved person to declare accurate. Only POM data and the fee are new each cycle</div>
-      <div class="chip">Source-agnostic ingest — accepts any submission shape up-front (UI, system-to-system, file); every web-form field has an equivalent API contract, so new submission types are added without re-platforming. <strong>For compliance schemes the improved CSV is the primary near-term channel</strong>, not merely an optional adapter <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">Qualified</span></div>
-      <div class="chip">Real-time validation with explainable error messages; no offline error XLSX cycle</div>
-      <div class="chip">GOV.UK Pay integration; receipts retained in producer record permanently</div>
-      <div class="chip">Submission history &amp; amendment trace — every version preserved with diff</div>
-      <div class="chip">Conflict detection — platform refuses or flags two schemes submitting for the same producer</div>
+      <div class="chip" data-full="Registration is reference data, not a submission — captured once at account creation, held canonically (&lt;code&gt;GET /organisation&lt;/code&gt;, &lt;code&gt;GET /registration&lt;/code&gt;), and pulled into the return for the approved person to declare accurate. Only POM data and the fee are new each cycle" onclick="openChipDetail(this)">Registration is reference data, not a submission</div>
+      <div class="chip" data-full="Source-agnostic ingest — accepts any submission shape up-front (UI, system-to-system, file); every web-form field has an equivalent API contract, so new submission types are added without re-platforming. &lt;strong&gt;For compliance schemes the improved CSV is the primary near-term channel&lt;/strong&gt;, not merely an optional adapter" onclick="openChipDetail(this)">Source-agnostic ingest <span class="ur-ref ur-study">UR13</span> <span class="val-tag val-challenged">Qualified</span></div>
+      <div class="chip" data-full="Real-time validation with explainable error messages; no offline error XLSX cycle" onclick="openChipDetail(this)">Real-time validation with explainable errors</div>
+      <div class="chip" data-full="GOV.UK Pay integration; receipts retained in producer record permanently" onclick="openChipDetail(this)">GOV.UK Pay integration</div>
+      <div class="chip" data-full="Submission history &amp;amp; amendment trace — every version preserved with diff" onclick="openChipDetail(this)">Submission history and amendment trace</div>
+      <div class="chip" data-full="Conflict detection — platform refuses or flags two schemes submitting for the same producer" onclick="openChipDetail(this)">Conflict detection across schemes</div>
     </div></div>
 
     <div class="sw-cell" data-s="7"><div class="chips">
-      <div class="chip"><strong>Recycling obligation — its own stage.</strong> The <strong>Meet Obligations</strong> back-stage process: PRN/PERN evidence reconciled against material-specific recycling targets derived from the same submitted POM data.</div>
-      <div class="chip">Real-time obligation calculation engine (configurable; policy-owned rules)</div>
-      <div class="chip">PRN / PERN reconciliation engine — automatic match, anomaly flag, allocation tracking</div>
+      <div class="chip" data-full="&lt;strong&gt;Recycling obligation — its own stage.&lt;/strong&gt; The &lt;strong&gt;Meet Obligations&lt;/strong&gt; back-stage process: PRN/PERN evidence reconciled against material-specific recycling targets derived from the same submitted POM data." onclick="openChipDetail(this)">Recycling obligation: its own stage</div>
+      <div class="chip" data-full="Real-time obligation calculation engine (configurable; policy-owned rules)" onclick="openChipDetail(this)">Real-time obligation calculation engine</div>
+      <div class="chip" data-full="PRN / PERN reconciliation engine — automatic match, anomaly flag, allocation tracking" onclick="openChipDetail(this)">PRN / PERN reconciliation engine</div>
       <div class="chip">Notice of Obligation (recycling) workflow integration</div>
-      <div class="chip">Evidence-market monitoring — issuance, transfers and prices visible to regulators; anomaly auto-flag</div>
+      <div class="chip" data-full="Evidence-market monitoring — issuance, transfers and prices visible to regulators; anomaly auto-flag" onclick="openChipDetail(this)">Evidence-market monitoring</div>
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip"><strong>Financial obligation — its own stage, mirroring the AS-IS.</strong> Driven by the same submitted POM data as Stage 7, but runs as a distinct back-stage process (<strong>Manage Liabilities</strong>): fee engine → Notice of Liability → GOV.UK Pay → LAPS/FSS. Kept separate from the recycling obligation (Stage 7) even though the producer experiences both as "meeting obligations".</div>
-      <div class="chip">Disposal-fee engine — RAM modulation with governed fee sets (Red/Amber/Green), closed-loop recycling deductions, and a PoM cut-off so late submissions don't change the fee</div>
-      <div class="chip">RAM modulation calculator — what-if API for forward-looking fees</div>
+      <div class="chip" data-full="&lt;strong&gt;Financial obligation — its own stage, mirroring the AS-IS.&lt;/strong&gt; Driven by the same submitted POM data as Stage 7, but runs as a distinct back-stage process (&lt;strong&gt;Manage Liabilities&lt;/strong&gt;): fee engine → Notice of Liability → GOV.UK Pay → LAPS/FSS. Kept separate from the recycling obligation (Stage 7) even though the producer experiences both as &quot;meeting obligations&quot;." onclick="openChipDetail(this)">Financial obligation: its own stage</div>
+      <div class="chip" data-full="Disposal-fee engine — RAM modulation with governed fee sets (Red/Amber/Green), closed-loop recycling deductions, and a PoM cut-off so late submissions don&#x27;t change the fee" onclick="openChipDetail(this)">Disposal-fee engine</div>
+      <div class="chip" data-full="RAM modulation calculator — what-if API for forward-looking fees" onclick="openChipDetail(this)">RAM modulation calculator</div>
       <div class="chip">Notice of Liability workflow integration</div>
-      <div class="chip">Disposal-fee payment via GOV.UK Pay with instalment plans; payments reconciled against the Notice of Liability</div>
-      <div class="chip">Verified funds distributed to local authorities via LAPS / FSS</div>
-      <div class="chip">Freerider handling — run the fee engine for a specific freerider and generate a Notice of Liability</div>
+      <div class="chip" data-full="Disposal-fee payment via GOV.UK Pay with instalment plans; payments reconciled against the Notice of Liability" onclick="openChipDetail(this)">Disposal-fee payment with instalments</div>
+      <div class="chip" data-full="Verified funds distributed to local authorities via LAPS / FSS" onclick="openChipDetail(this)">Distribute funds to local authorities</div>
+      <div class="chip" data-full="Freerider handling — run the fee engine for a specific freerider and generate a Notice of Liability" onclick="openChipDetail(this)">Freerider handling</div>
       <div class="chip">GOV.UK Pay for scheme fees; receipts held permanently</div>
-      <div class="chip">PackUK distribution &amp; reconciliation system — automated fund flow to local authorities; reconciles fee receipts in-service</div>
+      <div class="chip" data-full="PackUK distribution &amp;amp; reconciliation system — automated fund flow to local authorities; reconciles fee receipts in-service" onclick="openChipDetail(this)">PackUK distribution and reconciliation system</div>
     </div></div>
 
     <div class="sw-cell" data-s="9"><div class="chips">
-      <div class="chip">Compliance determination workflow with structured decision capture</div>
-      <div class="chip">Digital certificate generation; QR-verifiable; tied to public register</div>
-      <div class="chip">Long-term audit trail across producer, scheme, regulator decisions</div>
-      <div class="chip">Year-on-year comparison views — built into the data model, not bolted on</div>
+      <div class="chip" data-full="Compliance determination workflow with structured decision capture" onclick="openChipDetail(this)">Compliance determination workflow</div>
+      <div class="chip" data-full="Digital record of the submitted Certificate / Statement of Compliance — QR-verifiable; tied to the public register" onclick="openChipDetail(this)">Digital record of submitted certificate</div>
+      <div class="chip" data-full="Long-term audit trail across producer, scheme, regulator decisions" onclick="openChipDetail(this)">Long-term audit trail</div>
+      <div class="chip" data-full="Year-on-year comparison views — built into the data model, not bolted on" onclick="openChipDetail(this)">Year-on-year comparison views</div>
       <div class="chip">Historical data retained in-service indefinitely</div>
-      <div class="chip">Certification service — auto-triggers on evidence approval; produces verifiable PDF + public-register entry</div>
-      <div class="chip">Regulator admin tool — exception queue, decision-capture form, evidence reviewer</div>
-      <div class="chip">Enforcement case management — case opened automatically on persistent non-compliance triggers; manual escalation only for complex cases</div>
+      <div class="chip" data-full="Compliance record service — once the regulator accepts the producer / scheme-submitted evidence and certificate, auto-generates a verifiable PDF record and the public-register entry" onclick="openChipDetail(this)">Compliance record service</div>
+      <div class="chip" data-full="Regulator admin tool — exception queue, decision-capture form, evidence reviewer" onclick="openChipDetail(this)">Regulator admin tool</div>
+      <div class="chip" data-full="Enforcement case management — case opened automatically on persistent non-compliance triggers; manual escalation only for complex cases" onclick="openChipDetail(this)">Enforcement case management</div>
     </div></div>
     <div class="sw-cell" data-s="10"><div class="chips">
       <div class="chip">Defra ID / GOV.UK One Login — cross-regime identity backbone</div>
       <div class="chip">Cross-regime data lake with permissioned access</div>
-      <div class="chip">Migration tooling — current packaging EPR service → unified Waste &amp; CE platform</div>
-      <div class="chip">ESPR product passport API — horizontal capability, not bolted on per regime</div>
-      <div class="chip">Long-term data retention beyond service decommission lifecycle</div>
-      <div class="chip">Devolved data partitioning — NI / GB splits native to the data model</div>
+      <div class="chip" data-full="Migration tooling — current packaging EPR service → unified Waste &amp;amp; CE platform" onclick="openChipDetail(this)">Migration tooling</div>
+      <div class="chip" data-full="ESPR product passport API — horizontal capability, not bolted on per regime" onclick="openChipDetail(this)">ESPR product passport API</div>
+      <div class="chip" data-full="Long-term data retention beyond service decommission lifecycle" onclick="openChipDetail(this)">Long-term data retention</div>
+      <div class="chip" data-full="Devolved data partitioning — NI / GB splits native to the data model" onclick="openChipDetail(this)">Devolved data partitioning</div>
     </div></div>
   </div>
 
@@ -1351,7 +1356,7 @@ body.is-overview .zoom-cta { display:none !important; }
     </div></div>
 
     <div class="sw-cell" data-s="9"><div class="chips">
-      <div class="chip">Digital determination and certificate replace email-based outcomes</div>
+      <div class="chip">Digital determination and accepted-certificate record replace email-based outcomes</div>
       <div class="chip">Queryable history within service — closes long-term-data-retention gap<span class="ur-ref">E-005</span></div>
       <div class="chip">Structured decision records with full audit trail<span class="ur-ref">E-010</span></div>
       <div class="chip">In-service messaging replaces email tennis for queries<span class="ur-ref">E-104</span></div>
@@ -1449,6 +1454,10 @@ body.is-overview .zoom-cta { display:none !important; }
     <div class="act-drawer-title" id="drawer-title">Select an activity to see details</div>
   </div>
   <div class="act-drawer-body">
+    <div class="act-drawer-section" id="drawer-detail-sec" style="display:none">
+      <h4>Detail</h4>
+      <div class="act-drawer-detail" id="drawer-detail"></div>
+    </div>
     <div class="act-drawer-section">
       <h4>Delivery teams</h4>
       <div id="drawer-teams"><span class="act-drawer-empty">—</span></div>
@@ -1751,7 +1760,34 @@ function getActText(chip) {
   return clone.textContent.trim().replace(/\s+/g, ' ');
 }
 
+function setDrawerMode(mode) {
+  document.querySelectorAll('#actDrawer .act-drawer-section').forEach(sec => {
+    const isDetail = sec.id === 'drawer-detail-sec';
+    sec.style.display = (mode === 'detail') === isDetail ? '' : 'none';
+  });
+}
+function openChipDetail(chipEl) {
+  const cell = chipEl.closest('.sw-cell'), lane = chipEl.closest('.sw');
+  const stage = cell ? cell.dataset.s : '?';
+  const lt = lane && lane.querySelector('.sw-lbl-title'), ls = lane && lane.querySelector('.sw-lbl-sub');
+  const laneName = (lt ? lt.textContent.trim() : '') + (ls ? ' · ' + ls.textContent.split('·')[0].trim() : '');
+  setDrawerMode('detail');
+  document.getElementById('drawer-stage').textContent = 'Stage ' + stage + ' · ' + laneName;
+  document.getElementById('drawer-title').textContent = getActText(chipEl);
+  document.getElementById('drawer-detail').innerHTML = chipEl.dataset.full;
+  document.querySelectorAll('.chip.active-drawer').forEach(c => c.classList.remove('active-drawer'));
+  chipEl.classList.add('active-drawer');
+  document.getElementById('actDrawer').classList.add('open');
+  document.getElementById('actBackdrop').classList.add('open');
+  document.getElementById('actDrawer').setAttribute('aria-hidden', 'false');
+}
+document.querySelectorAll('.chip[data-full]').forEach(c => { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); });
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.chip[data-full]')) { e.preventDefault(); openChipDetail(e.target); }
+});
+
 function openActDrawer(chipEl) {
+  setDrawerMode('act');
   const actId = chipEl.dataset.act;
   const meta = ACT_META[actId] || { teams: [], deps: [], enables: [], caps: [] };
   const stageCell = chipEl.closest('.sw-cell');
