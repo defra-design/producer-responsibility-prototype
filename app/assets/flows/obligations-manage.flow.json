@@ -1,0 +1,347 @@
+{
+  "title": "Manage your recycling obligations (producer)",
+  "description": "A producer opening Manage your recycling obligations from the dashboard and choosing the current, next or last year, then the journeys that follow from the obligations view.",
+  "topic": "obligations",
+  "slug": "obligations-manage",
+  "date": "2026-12-09",
+  "scenarios": [
+    {
+      "name": "Accept PRNs and PERNs",
+      "group": "Current year (2026)",
+      "description": "Producer views progress against this year's obligations and accepts PRNs and PERNs.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            {
+              "goto": "/v1-0-0"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "a[href=\"/v1-0-0/obligations\"]",
+              "to": "year",
+              "label": "Manage your recycling obligations"
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "url": "/v1-0-0/obligations",
+          "label": "Choose a year",
+          "note": "2026 selected (current year)",
+          "setup": [
+            {
+              "check": "input[name=\"ob-year\"][value=\"2026\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "view",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "view",
+          "url": "/v1-0-0/obligations/view",
+          "label": "2026 obligations",
+          "note": "Progress, deadline and PRNs awaiting acceptance",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a:has-text(\"Accept or reject PRNs and PERNs\")",
+              "to": "accept",
+              "label": "Accept or reject PRNs and PERNs"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "url": "/v1-0-0/obligations/accept-prns",
+          "label": "Accept or reject PRNs and PERNs",
+          "setup": [
+            {
+              "check": "#sel-1"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Accept selected\")",
+              "to": "check",
+              "label": "Accept selected PRNs and PERNs"
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "url": "/v1-0-0/obligations/check-selection",
+          "label": "Check your selection",
+          "next": [
+            {
+              "click": "main form button:has-text(\"Accept\")",
+              "to": "accepted",
+              "label": "Accept"
+            }
+          ]
+        },
+        {
+          "id": "accepted",
+          "url": "/v1-0-0/obligations/multiple-accepted",
+          "label": "PRNs accepted",
+          "note": "Link back to obligations progress"
+        }
+      ]
+    },
+    {
+      "name": "Submit certificate of compliance",
+      "group": "Current year (2026)",
+      "description": "Producer submits the certificate of compliance for this year.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            {
+              "goto": "/v1-0-0"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "a[href=\"/v1-0-0/obligations\"]",
+              "to": "year",
+              "label": "Manage your recycling obligations"
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "url": "/v1-0-0/obligations",
+          "label": "Choose a year",
+          "note": "2026 selected (current year)",
+          "setup": [
+            {
+              "check": "input[name=\"ob-year\"][value=\"2026\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "view",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "view",
+          "url": "/v1-0-0/obligations/view",
+          "label": "2026 obligations",
+          "note": "Submit certificate card at the bottom",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a:has-text(\"Submit certificate\")",
+              "to": "about",
+              "label": "Submit certificate"
+            }
+          ]
+        },
+        {
+          "id": "about",
+          "url": "/v1-0-0/obligations/certificate/about",
+          "label": "About your certificate of compliance",
+          "next": [
+            {
+              "click": "a:has-text(\"Continue\")",
+              "to": "check",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "url": "/v1-0-0/obligations/certificate/check",
+          "label": "Check and submit",
+          "next": [
+            {
+              "click": "main button:has-text(\"Confirm and submit\")",
+              "to": "confirmation",
+              "label": "Confirm and submit"
+            }
+          ]
+        },
+        {
+          "id": "confirmation",
+          "url": "/v1-0-0/obligations/certificate/confirmation",
+          "label": "Certificate submitted",
+          "next": [
+            {
+              "click": "a:has-text(\"View your certificate\")",
+              "to": "certview",
+              "label": "View your certificate"
+            }
+          ]
+        },
+        {
+          "id": "certview",
+          "url": "/v1-0-0/obligations/certificate/view",
+          "label": "Certificate of compliance"
+        }
+      ]
+    },
+    {
+      "name": "View obligations and go to accepting PRNs and PERNs",
+      "group": "Next year (2027)",
+      "description": "Future year: obligations are not yet set, PRNs and PERNs issued early can be accepted.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            {
+              "goto": "/v1-0-0"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "a[href=\"/v1-0-0/obligations\"]",
+              "to": "year",
+              "label": "Manage your recycling obligations"
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "url": "/v1-0-0/obligations",
+          "label": "Choose a year",
+          "note": "2027 selected (next year)",
+          "setup": [
+            {
+              "check": "input[name=\"ob-year\"][value=\"2027\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "view",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "view",
+          "url": "/v1-0-0/obligations/view",
+          "label": "2027 obligations",
+          "note": "Future year, no data yet",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a:has-text(\"Accept or reject PRNs and PERNs\")",
+              "to": "accept",
+              "label": "Accept or reject PRNs and PERNs"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "url": "/v1-0-0/obligations/accept-prns",
+          "label": "Accept or reject PRNs and PERNs"
+        }
+      ]
+    },
+    {
+      "name": "View the year's record and search PRNs and PERNs",
+      "group": "Last year (2025)",
+      "description": "Past year: a record of the year, with PRNs and PERNs searchable.",
+      "steps": [
+        {
+          "id": "dashboard",
+          "url": "/v1-0-0/producer/dashboard",
+          "label": "Producer dashboard",
+          "note": "Account home",
+          "setup": [
+            {
+              "goto": "/v1-0-0"
+            },
+            {
+              "check": "input[name=\"user-type\"][value=\"producer\"]"
+            },
+            {
+              "click": "button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "a[href=\"/v1-0-0/obligations\"]",
+              "to": "year",
+              "label": "Manage your recycling obligations"
+            }
+          ]
+        },
+        {
+          "id": "year",
+          "url": "/v1-0-0/obligations",
+          "label": "Choose a year",
+          "note": "2025 selected (last year)",
+          "setup": [
+            {
+              "check": "input[name=\"ob-year\"][value=\"2025\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button:has-text(\"Continue\")",
+              "to": "view",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "view",
+          "url": "/v1-0-0/obligations/view",
+          "label": "2025 record",
+          "note": "Past year, record only",
+          "maxHeight": 1400,
+          "next": [
+            {
+              "click": "a:has-text(\"View your PRNs and PERNs for 2025\")",
+              "to": "search",
+              "label": "View your PRNs and PERNs"
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "url": "/v1-0-0/obligations/search",
+          "label": "Search PRNs and PERNs"
+        }
+      ]
+    }
+  ]
+}
