@@ -19,14 +19,14 @@
 {% set resubmissionRequired = data['pom-resubmission-required'] != "no" %}
 {% set isSmallProducer = data['is-small-producer'] %}
 {% set packagingPeriods = [
-  { id: "2025-P0", year: "2025", period: "January to December", deadline: "1 April 2026" },
-  { id: "2026-P0", year: "2026", period: "January to December", deadline: "1 April 2027" },
-  { id: "2024-P0", year: "2024", period: "January to December", deadline: "1 April 2025" }
+  { id: "2025-P0", year: "2025", period: "1 January to 31 December", deadline: "1 April 2026" },
+  { id: "2026-P0", year: "2026", period: "1 January to 31 December", deadline: "1 April 2027" },
+  { id: "2024-P0", year: "2024", period: "1 January to 31 December", deadline: "1 April 2025" }
 ] if isSmallProducer else [
-  { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026" },
-  { id: "2027-H2", year: "2026", period: "July to Dec (H2)", deadline: "1 April 2027" },
-  { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026" },
-  { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025" }
+  { id: "2027-H1", year: "2026", period: "1 January to 30 June", deadline: "1 October 2026" },
+  { id: "2027-H2", year: "2026", period: "1 July to 31 December", deadline: "1 April 2027" },
+  { id: "2026-H2", year: "2025", period: "1 July to 31 December", deadline: "1 April 2026" },
+  { id: "2026-H1", year: "2025", period: "1 January to 30 June", deadline: "1 October 2025" }
 ] %}
 {% set liveRows %}
   {% for p in packagingPeriods %}
@@ -41,11 +41,7 @@
     <tr class="govuk-table__row">
       <th scope="row" class="govuk-table__header">
         {% set periodCode = p.id.split('-') | last %}
-        {% if periodCode == 'P0' %}
-          {{ p.year }}
-        {% else %}
-          {{ p.year }} ({{ periodCode }})
-        {% endif %}
+        {{ p.year }} ({{ periodCode }})
         <br>
         <span class="govuk-!-font-weight-regular">{{ p.period }}</span>
       </th>
