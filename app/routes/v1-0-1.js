@@ -214,6 +214,9 @@ function applyReportPackagingState (data, state) {
   delete data['awaiting-submission-periods']
   delete data['submitted-periods']
   delete data['pom-uploaded-by-basic']
+  delete data['resub-data-done']
+  delete data['resub-fee-done']
+  delete data['resub-submitted']
   data['pom-resubmit'] = false
 
   if (state === 'deadline-passed') {

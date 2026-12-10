@@ -1,0 +1,38 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{# Resubmission completion flags — fee/task-list paths set these; first submit does not. #}
+{% set wasResubmit = data['resub-submitted'] == 'yes' or data['resub-fee-done'] == 'yes' or data['resub-data-done'] == 'yes' %}
+
+{% block pageTitle %}
+  {% if wasResubmit %}Resubmission submitted{% else %}Packaging data submitted for approval{% endif %} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+  {% if wasResubmit %}
+    <h1 class="govuk-heading-l">Resubmission submitted</h1>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+    <p class="govuk-body">The environment regulator will review your resubmitted packaging data. They will contact you if they need more information.</p>
+    <p class="govuk-body">Your resubmission fee will be updated to show as paid once the regulator has received your payment.</p>
+  {% else %}
+    <h1 class="govuk-heading-l">Packaging data submitted for approval</h1>
+    {% if data['pom-period-label'] %}
+      <p class="govuk-body">{{ data['pom-period-label'] }}</p>
+    {% endif %}
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">The regulator will contact you if they need more information.</p>
+    <p class="govuk-body">The regulator needs to approve your report before you can manage your obligations or view your waste disposal fees.</p>
+  {% endif %}
+
+  {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}
