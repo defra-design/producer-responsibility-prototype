@@ -1,15 +1,15 @@
 {
   "title": "Report packaging — catastrophic, then errors, then warnings (approved)",
-  "description": "First upload fails template checks; re-upload hits data errors; return home and upload again to reach warnings; continue with warnings, confirm accuracy and submit.",
+  "description": "First upload fails template checks; re-upload hits data errors; return home and upload again to reach warnings; continue with warnings, confirm accuracy, submit, then return to the dashboard showing Awaiting decision.",
   "topic": "packaging",
   "slug": "report-packaging-catastrophic-errors-warnings-approved",
-  "date": "2026-12-07",
+  "date": "2026-12-15",
   "tileWidth": 420,
   "scenarios": [
     {
       "group": "Producer",
       "name": "Catastrophic then data errors then warnings — approver submits",
-      "description": "All three validation toggles on. Template failure, then data errors, then continue with warnings; approved person confirms accuracy and submits.",
+      "description": "All three validation toggles on. Template failure, then data errors, then continue with warnings; approved person confirms accuracy, submits, and returns to the dashboard awaiting decision.",
       "steps": [
         {
           "id": "dashboard",
@@ -214,7 +214,20 @@
           "label": "Packaging report submitted",
           "note": "Confirmation — return to Report packaging data",
           "maxHeight": 1200,
-          "next": []
+          "next": [
+            {
+              "click": "a.govuk-link:has-text(\"Return to Report packaging data\")",
+              "to": "dashboard-final",
+              "label": "Return to Report packaging data"
+            }
+          ]
+        },
+        {
+          "id": "dashboard-final",
+          "url": "/v1-0-1/producer/dashboard-minimal",
+          "label": "Report packaging data",
+          "note": "2026 (H1) awaiting decision",
+          "maxHeight": 1400
         }
       ]
     }
