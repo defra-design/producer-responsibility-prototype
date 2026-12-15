@@ -508,6 +508,10 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-all"><span class="act-n">2.4</span>Check details and declaration</span>
         <span class="chip c-all"><span class="act-n">2.5</span>Use of compliance scheme</span>
         <span class="chip c-all"><span class="act-n">2.6</span>Reach the producer dashboard (Account home)</span>
+        <span class="chip c-div">Companies House unavailable or not applicable — offline route</span>
+        <span class="chip c-all" data-full="Used when organisation details can&#x27;t be pre-filled from Companies House — the lookup is unavailable, or the organisation isn&#x27;t registered there. Offline, off-service forms: one per organisation type (mutual society, limited company, local authority consortium, unincorporated company, limited partnership, limited liability partnership, company without a UK registered office, sole trader, joint venture); all follow one template and capture the same data (organisation ID, full name, trading name where applicable). Source: Regulator tooling team analysis of the forms. Working assumption, not yet validated: the Companies House API being down is the trigger for the registered types."><span class="act-n">2.7</span>Complete the declaration form for your organisation type</span>
+        <span class="chip c-all" data-full="The form names who may be the approved person, which depends on organisation type — e.g. a director / company secretary, a member, the individual with control or management, or the sole trader (or someone authorised to act for them). They complete signature, printed name and date under type-specific declaration wording."><span class="act-n">2.8</span>Approved person signs the declaration</span>
+        <span class="chip c-all" data-full="The approved person emails the signed form to the regulator. The forms are addressed to the Environment Agency, which receives the approved person&#x27;s verification before data is submitted. Working assumption, not yet validated: return by email; how it links to the producer&#x27;s account and the devolved regulators&#x27; equivalents are still to confirm."><span class="act-n">2.9</span>Email the signed form to the regulator</span>
         <span class="chip c-gap" data-full="No registration fee at this stage — paid after registration data is submitted">No registration fee at this stage</span>
       </div></div>
       <div class="swc"><div class="chips">
@@ -596,6 +600,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys" data-full="Producer dashboard (Account home) — Registration, Report org details, Packaging data, recycling obligations">Producer dashboard (Account home)</span>
+        <span class="chip c-all" data-full="Nine downloadable declaration forms share one template: regulatory context (the approved person verifies data before submission), an information table, a signature block, and delegation guidance (apply to delegate via the Report packaging data service on GOV.UK). Only who may be the approved person and the declaration wording change. Used when Companies House pre-fill isn&#x27;t available.">Offline declaration forms (one per organisation type)</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-sys" data-full="Invitation email — the new member creates their own account (Azure: email verification &amp;amp; sign in) and adds personal details">Invitation email to new member</span>
@@ -654,6 +659,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><div class="chips">
         <span class="chip c-sys" data-full="Bespoke Azure authentication handles account, email verification and sign-in; enrolment collected in the EPR service (RPD) (Defra ID / Customer IDM only being explored for the planned CDP re-platform, not in the AS-IS service)">Azure authentication; enrolment in RPD</span>
         <span class="chip c-sys" data-full="Companies House API pre-populates org details; golden record assembled against the CRN">Companies House pre-populates org details</span>
+        <span class="chip c-all" data-full="Working assumption, not yet validated: when the Companies House API is unavailable, organisation details can&#x27;t be pre-populated and the golden record can&#x27;t be assembled against the CRN, so the approved person completes the signed offline form instead.">Companies House down: offline form fallback</span>
         <span class="chip c-sys" data-full="Application routed to correct regulator (EA/SEPA/NRW/NIEA) by geography">Application routed to regulator by geography</span>
         <span class="chip c-sys">Statutory timeframe tracking begins on receipt</span>
         <span class="chip c-sys">Regulator review queue populated</span>
@@ -783,6 +789,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
         <span class="chip c-reg" data-full="Verify identity of the approved person — director, company secretary, partner or member (fit and proper)">Verify approved person identity</span>
         <span class="chip c-reg">Account access review and approval (EA / SEPA / NRW / NIEA)</span>
         <span class="chip c-reg">Cross-check Companies House data on enrolment</span>
+        <span class="chip c-reg" data-full="Signed declaration forms arrive by email. Check the signer is eligible for that organisation type, then proceed with the account approval. Working assumption, not yet validated: email handling; who receives them, where they are recorded and how they feed account approval is to be confirmed with the Regulator tooling team.">Receive and check signed forms by email</span>
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-reg" data-full="Manage applications for delegated persons — triggered when a producer delegates to a team member; review and approve or reject">Review delegated person applications</span>
@@ -840,6 +847,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       <div class="swc"><div class="chips">
         <span class="chip c-pain">Returning users treated as new — no account memory</span>
         <span class="chip c-pain" data-full="Companies House data sometimes outdated — manual correction needed">Companies House data sometimes outdated</span>
+        <span class="chip c-pain" data-full="When Companies House pre-fill isn&#x27;t available (API down, or organisation not on Companies House), enrolment moves to nine near-identical signed forms returned by email — outside the service, with no pre-fill and no in-service status. Source: Regulator tooling team forms analysis; impact on producers not yet validated in UR.">Enrolment falls back to offline forms</span>
         <span class="chip c-pain" data-full="No cross-regime identity — separate registrations for packaging, batteries, WEEE">No cross-regime identity</span>
         <span class="chip c-mot" data-full="Is my organisation set up correctly? — magic moment when details pre-fill">Is my organisation set up correctly?</span>
       </div></div>
@@ -935,6 +943,7 @@ body[data-zoom="overview"] .zoom-cta{display:none!important}
       </div></div>
       <div class="swc"><div class="chips">
         <span class="chip c-opp" data-full="Shared producer identity across packaging, batteries, WEEE — register once">Shared identity across regimes</span>
+        <span class="chip c-opp" data-full="Replace nine near-identical forms with a single in-service declaration whose approved-person eligibility and wording adapt to the organisation type, with the same audit trail as other approved-person approvals. Pair it with a Companies House lookup that degrades gracefully, so an API outage doesn&#x27;t push producers offline. Hypothesis.">One in-service declaration, wording by organisation type</span>
         <span class="chip c-opp">Magic moment: pre-fill org details from Companies House</span>
       </div></div>
       <div class="swc"><div class="chips">
