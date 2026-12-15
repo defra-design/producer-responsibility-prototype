@@ -14,16 +14,37 @@
           "id": "setup",
           "url": "/v1-0-1",
           "label": "Prototype setup",
-          "note": "Large producer · Approved person · No submission · Happy path",
+          "note": "Large producer · Approved person · Deadline passed · Happy path · All validation problems",
           "maxHeight": 1400,
           "setup": [
-            { "check": "input[name=\"organisation\"][value=\"large-producer\"]" },
-            { "check": "input[name=\"user-role\"][value=\"approved-person\"]" },
-            { "check": "input[name=\"pom-status\"][value=\"none\"]" },
-            { "check": "input[name=\"home-page-variant\"][value=\"happy-path\"]" }
+            {
+              "check": "input[name=\"report-packaging-state\"][value=\"deadline-passed\"]"
+            },
+            {
+              "check": "input[name=\"pom-catastrophic-errors\"][value=\"yes\"]"
+            },
+            {
+              "check": "input[name=\"pom-data-file-errors\"][value=\"yes\"]"
+            },
+            {
+              "check": "input[name=\"pom-data-file-warnings\"][value=\"yes\"]"
+            },
+            {
+              "check": "input[name=\"organisation\"][value=\"large-producer\"]"
+            },
+            {
+              "check": "input[name=\"user-role\"][value=\"approved-person\"]"
+            },
+            {
+              "check": "input[name=\"home-page-variant\"][value=\"happy-path\"]"
+            }
           ],
           "next": [
-            { "click": "button:has-text(\"Continue\")", "to": "dashboard", "label": "Continue" }
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "dashboard",
+              "label": "Continue"
+            }
           ]
         },
         {
@@ -49,21 +70,9 @@
           "next": [
             {
               "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
-              "to": "confirm-period",
+              "to": "upload",
               "label": "Start now"
             }
-          ]
-        },
-        {
-          "id": "confirm-period",
-          "url": "/v1-0-1/producer/report-packaging/confirm-period",
-          "label": "Confirm reporting period",
-          "note": "2026 (H1) — January to June",
-          "setup": [
-            { "check": "input[name=\"confirm-report-period\"][value=\"yes\"]" }
-          ],
-          "next": [
-            { "click": "button:has-text(\"Continue\")", "to": "upload", "label": "Continue" }
           ]
         },
         {
@@ -86,7 +95,11 @@
           "note": "Automatic check",
           "maxHeight": 700,
           "next": [
-            { "to": "template-error", "style": "dashed", "label": "File is invalid" }
+            {
+              "to": "template-error",
+              "style": "dashed",
+              "label": "File is invalid"
+            }
           ]
         },
         {
@@ -110,7 +123,11 @@
           "note": "Second upload — automatic check",
           "maxHeight": 700,
           "next": [
-            { "to": "data-error", "style": "dashed", "label": "File has errors" }
+            {
+              "to": "data-error",
+              "style": "dashed",
+              "label": "File has errors"
+            }
           ]
         },
         {
@@ -121,9 +138,9 @@
           "maxHeight": 1200,
           "next": [
             {
-              "click": "a.govuk-link:has-text(\"Return to home\")",
+              "click": "a.govuk-link:has-text(\"Return to Report packaging data\")",
               "to": "dashboard-retry",
-              "label": "Return to home"
+              "label": "Return to Report packaging data"
             }
           ]
         },
@@ -150,21 +167,9 @@
           "next": [
             {
               "click": "a.govuk-button--start, a.govuk-button:has-text(\"Start now\")",
-              "to": "confirm-period-retry",
+              "to": "upload-retry",
               "label": "Start now"
             }
-          ]
-        },
-        {
-          "id": "confirm-period-retry",
-          "url": "/v1-0-1/producer/report-packaging/confirm-period",
-          "label": "Confirm reporting period",
-          "note": "Confirm 2026 (H1) again",
-          "setup": [
-            { "check": "input[name=\"confirm-report-period\"][value=\"yes\"]" }
-          ],
-          "next": [
-            { "click": "button:has-text(\"Continue\")", "to": "upload-retry", "label": "Continue" }
           ]
         },
         {
@@ -187,7 +192,11 @@
           "note": "Third upload — succeeds",
           "maxHeight": 700,
           "next": [
-            { "to": "warnings", "style": "dashed", "label": "File uploaded" }
+            {
+              "to": "warnings",
+              "style": "dashed",
+              "label": "File uploaded"
+            }
           ]
         },
         {
@@ -197,10 +206,16 @@
           "note": "Warnings only — continue to submit",
           "maxHeight": 1200,
           "setup": [
-            { "check": "input[name=\"summary-decision\"][value=\"yes\"]" }
+            {
+              "check": "input[name=\"summary-decision\"][value=\"yes\"]"
+            }
           ],
           "next": [
-            { "click": "button:has-text(\"Continue\")", "to": "check-answers", "label": "Continue" }
+            {
+              "click": "button:has-text(\"Continue\")",
+              "to": "check-answers",
+              "label": "Continue"
+            }
           ]
         },
         {
@@ -210,7 +225,9 @@
           "note": "Approved person confirms accuracy",
           "maxHeight": 1600,
           "setup": [
-            { "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]" }
+            {
+              "check": "input[name=\"packaging-data-confirmation\"][value=\"confirmed\"]"
+            }
           ],
           "next": [
             {
@@ -228,9 +245,9 @@
           "maxHeight": 1200,
           "next": [
             {
-              "click": "a.govuk-link:has-text(\"Return to Packaging EPR compliance\")",
+              "click": "a.govuk-link:has-text(\"Return to Report packaging data\")",
               "to": "dashboard-final",
-              "label": "Return to Packaging EPR compliance"
+              "label": "Return to Report packaging data"
             }
           ]
         },
