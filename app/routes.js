@@ -67,7 +67,7 @@ function detectFlowVersion (manifest) {
 // Human labels for setup radios captured in flow manifests (v1-0-1 listing bullets).
 const FLOW_PARAM_LABELS = {
   'report-packaging-state': {
-    'deadline-passed': 'Deadline passed',
+    'deadline-passed': 'Not started',
     'awaiting-submission': 'Awaiting submission',
     'awaiting-resubmission': 'Awaiting resubmission',
     'awaiting-payment': 'Awaiting payment',

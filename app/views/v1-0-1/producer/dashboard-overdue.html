@@ -66,7 +66,7 @@
             {% if r.status == "cannot-start-yet" %}
               {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
             {% elif r.deadlinePassed %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% endif %}
@@ -123,7 +123,7 @@
             {% elif p.id in submittedPeriods %}
               {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
             {% elif p.deadlinePassed %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% elif p.canStart %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
