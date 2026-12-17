@@ -24,15 +24,15 @@
 ] %}
 {% if isSmallProducer %}
   {% set packagingPeriods = [
-    { id: "2026-P0", year: "2026", period: "January to December", deadline: "1 April 2027", canStart: false },
-    { id: "2025-P0", year: "2025", period: "January to December", deadline: "1 April 2026", canStart: true, deadlinePassed: true }
+    { id: "2026-P0", year: "2026", period: "1 January to 31 December", deadline: "1 April 2027", canStart: false },
+    { id: "2025-P0", year: "2025", period: "1 January to 31 December", deadline: "1 April 2026", canStart: true, deadlinePassed: true }
   ] %}
 {% else %}
   {% set packagingPeriods = [
-    { id: "2027-H2", year: "2026", period: "July to December", deadline: "1 April 2027", canStart: false },
-    { id: "2027-H1", year: "2026", period: "January to June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
-    { id: "2026-H2", year: "2025", period: "July to December", deadline: "1 April 2026", canStart: true },
-    { id: "2026-H1", year: "2025", period: "January to June", deadline: "1 October 2025", canStart: true }
+    { id: "2027-H2", year: "2026", period: "1 July to 31 December", deadline: "1 April 2027", canStart: false },
+    { id: "2027-H1", year: "2026", period: "1 January to 30 June", deadline: "1 October 2026", canStart: true, deadlinePassed: true },
+    { id: "2026-H2", year: "2025", period: "1 July to 31 December", deadline: "1 April 2026", canStart: true },
+    { id: "2026-H1", year: "2025", period: "1 January to 30 June", deadline: "1 October 2025", canStart: true }
   ] %}
 {% endif %}
 
@@ -64,7 +64,7 @@
           <td class="govuk-table__cell">{{ r.deadline }}</td>
           <td class="govuk-table__cell">
             {% if r.deadlinePassed %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% endif %}
@@ -102,11 +102,7 @@
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">
             {% set periodCode = p.id.split('-') | last %}
-            {% if periodCode == 'P0' %}
-              {{ p.year }}
-            {% else %}
-              {{ p.year }} ({{ periodCode }})
-            {% endif %}
+            {{ p.year }} ({{ periodCode }})
             <br>
             <span class="govuk-!-font-weight-regular">{{ p.period }}</span>
           </th>
@@ -123,7 +119,7 @@
             {% elif p.id in submittedPeriods %}
               {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
             {% elif p.deadlinePassed %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% elif p.canStart %}
               {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% else %}
@@ -141,9 +137,7 @@
               {% if resubmissionRequired %}
                 <a class="govuk-link" href="/v1-0-1/producer/report-packaging/start?resubmit=1">Resubmit data</a>
               {% endif %}
-            {% elif p.id in submittedPeriods %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/awaiting-decision?period={{ p.id }}">View</a>
-            {% elif p.canStart %}
+            {% elif p.id not in submittedPeriods and p.canStart %}
               <a class="govuk-link" href="{{ packagingJourneyStart }}?period={{ p.id }}">Report now</a>
             {% endif %}
           </td>

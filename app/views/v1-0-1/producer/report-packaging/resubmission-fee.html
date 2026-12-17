@@ -1,7 +1,7 @@
 {% extends "layouts/form.html" %}
 {% set showBackLink = true %}
 {% set backLinkHref = "/v1-0-1/producer/report-packaging/check-your-answers" %}
-{% set heading = "Packaging data resubmission fee due" %}
+{% set heading = "Packaging data resubmission fee" %}
 {% set formAction = "/v1-0-1/producer/report-packaging/pay-now-answer" %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
@@ -9,7 +9,7 @@
 {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
 
 {% block pageTitle %}
-  {% if data['error-pay-now'] %}Error: {% endif %}Packaging data resubmission fee due – {{ serviceName }} – GOV.UK Prototype Kit
+  {% if data['error-pay-now'] %}Error: {% endif %}Packaging data resubmission fee – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block formContent %}
@@ -28,41 +28,31 @@
       }) }}
     {% endif %}
 
-    <p class="govuk-body">A packaging data resubmission fee of <strong>{{ feeAmount }}</strong> is due.</p>
     <p class="govuk-body">Resubmission fees are calculated from the information you have supplied.</p>
     <p class="govuk-body">Payment reference: <strong>RSB/011025/1</strong></p>
-    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noreferrer noopener">More about extended producer responsibility (EPR) fees and charges</a></p>
-
+   
     <table class="govuk-table govuk-!-margin-top-6">
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
           <th scope="col" class="govuk-table__header">Items</th>
-          <th scope="col" class="govuk-table__header">Description</th>
+          <th scope="col" class="govuk-table__header">Units</th>
           <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount</th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header" colspan="3">Chargeable items</th>
-        </tr>
-        <tr class="govuk-table__row">
           <td class="govuk-table__cell">Packaging data resubmission fee</td>
-          <td class="govuk-table__cell">{{ feeDesc }}</td>
+          <td class="govuk-table__cell">1</td>
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ feeAmount }}</td>
         </tr>
         <tr class="govuk-table__row">
-          <th scope="row" class="govuk-table__header">Total chargeable items</th>
-          <td class="govuk-table__cell"></td>
-          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ feeAmount }}</strong></td>
-        </tr>
-        <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">Previous payments received</th>
-          <td class="govuk-table__cell">Total previous payments received by the regulator</td>
+          <th scope="row" class="govuk-table__header"></th>
           <td class="govuk-table__cell govuk-table__cell--numeric">£0.00</td>
         </tr>
         <tr class="govuk-table__row">
           <th scope="row" class="govuk-table__header">Total outstanding</th>
-          <td class="govuk-table__cell"></td>
+          <th scope="row" class="govuk-table__header"></th>
           <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ feeAmount }}</strong></td>
         </tr>
       </tbody>

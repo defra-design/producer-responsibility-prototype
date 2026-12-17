@@ -121,7 +121,7 @@
             {% elif t.status == "complete" %}
               {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
             {% elif t.status == "deadline-passed" %}
-              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
             {% elif t.status == "cannot-start-yet" %}
               {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
             {% elif t.status == "not-started" %}
@@ -131,9 +131,7 @@
           <td class="govuk-table__cell govuk-!-text-align-right">
             {% if awaitingSubmission %}
               <a class="govuk-link" href="/v1-0-1/producer/report-packaging/check-your-answers?period={{ t.period }}">View details</a>
-            {% elif awaitingRegulator %}
-              <a class="govuk-link" href="/v1-0-1/producer/report-packaging/awaiting-decision?period={{ t.period }}">View</a>
-            {% elif t.action %}
+            {% elif not awaitingRegulator and t.action %}
               <a class="govuk-link" href="{{ t.action.href }}">{{ t.action.text }}</a>
             {% endif %}
           </td>
