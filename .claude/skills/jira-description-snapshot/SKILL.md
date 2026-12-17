@@ -46,6 +46,10 @@ available.
    - ADF: `jira_get_issue` with `description_format=adf`, fields at least
      `description`. Use the returned `description` object exactly — the
      native ADF document (`type`/`version`/`content`), not rendered HTML.
+     If this call omits `description` (or returns a non-document), **stop**:
+     do not write a snapshot pair from Markdown alone, and do not start a
+     description edit. Ask the user before any Markdown-only workaround
+     (see **jira-ticket-update** “If ADF is unavailable”).
    - Markdown: `jira_get_issue` with default `description_format=text` (or
      omit it), fields at least `description`. Use the returned `description`
      string exactly — the Markdown/text export, not rendered HTML.
